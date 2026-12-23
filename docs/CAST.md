@@ -2,7 +2,7 @@
 
 A pitch for Tyler to edit. 13 playable units, 3 residents. Class facts were read from the Sacred Stones decomp (`src/data_classes.c`, `src/classchg-data.c`) on 2026-12-23. Levels and roles are proposals.
 
-**Class picks are on hold.** Tyler wants to start from the list of original classes in [CLASSES.md](CLASSES.md), then choose.
+**Class picks are on hold.** Tyler wants to start from the list of original classes in [CLASSES.md](CLASSES.md), then choose. The hold or ride idea below is also being replaced: Tyler wants the focus on holding. See [GROWTH.md](GROWTH.md).
 
 ## The idea: hold or ride
 

@@ -12,11 +12,12 @@ A short, original hack of Fire Emblem: The Sacred Stones (US). You command the r
 
 Working title: **The Long Siege**.
 
+**Principle:** fun is the focus, and much of that fun is progression and planning how a unit grows. How that works is pitched in [GROWTH.md](GROWTH.md); it adds behaviors here once Tyler has reacted to it.
+
 ## 2. Non-goals
 
 - A full-length campaign, route splits or a world map
-- A skill system, new weapon types or a rework of core combat math
-- New classes beyond the Mason and the Sapper
+- New weapon types or a rework of core combat math
 - Random maps or roguelite runs
 - A new engine, or support for other Fire Emblem games
 - A public release
@@ -133,9 +134,10 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 **Questions for Tyler**
 
-1. Who makes the art? (Story: Tyler gives outlines; Claude drafts dialogue from them for Tyler to edit.)
-2. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
-3. Is a clean US ROM available on the PC? M1 needs one.
+1. Does the growth plan in GROWTH.md feel right? It decides whether we adopt the C-SkillSys add-on.
+2. Who makes the art? (Story: Tyler gives outlines; Claude drafts dialogue from them for Tyler to edit.)
+3. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
+4. Is a clean US ROM available on the PC? M1 needs one.
 
 **Risks**
 
