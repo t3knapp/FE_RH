@@ -45,15 +45,15 @@ Working title: **The Long Siege**.
 - **B13:** The mason's job repairs a breached section. It is intact next chapter.
 - **B14:** The blacksmith's job restores a weapon's uses or improves it.
 - **B15:** The herbalist's job makes healing items or a one-chapter stat tonic.
-- **B16:** The nurse's job heals wounded units. Units otherwise start the next chapter with the health they ended the last one with.
+- **B16:** Units start the next chapter with the health they ended the last one with. The nurse is the only way to heal between chapters.
 - **B17:** An enemy that reaches the infirmary can sack it. The nurse then has no job to offer in the next lull, and is back for the one after.
 
 **Residents in battle**
 
 - **B26:** Before each chapter the player sets each living resident to shelter or work. A sheltered resident is not on the map and cannot be hurt, but makes nothing.
 - **B27:** A working resident stands at their station as a green (other) unit that enemies can attack and kill.
-- **B28:** A working resident has a production action ready every second turn. A player unit next to them uses it. Unused actions do not stack, and each resident has at most 4 per chapter.
-- **B29:** Production in battle costs no hours or salvage, and adds to what the lull provides.
+- **B28:** A working resident banks one production action every second turn, up to 4 per chapter. No player unit has to be near them.
+- **B29:** When the chapter is cleared, the player spends each surviving resident's banked actions. They cost no hours or salvage and add to what the lull provides. A resident who died gives nothing, including what they had banked.
 - **B30:** A resident who dies is gone for the rest of the game, along with their lull jobs. Losing residents never loses the game.
 
 **Assaults**
@@ -82,7 +82,7 @@ clean US ROM (local only, never committed) ---+
 - **Chapter start:** reads the flags and applies breached tiles and remaining caches to the shared map.
 - **Breach:** when a wall or gate falls, sets that section's flag.
 - **Gates:** opening and closing needs a new unit command.
-- **Residents:** placed by the chapter start as green units if alive and set to work. They hold still. Production is a new unit command, offered next to a resident who is ready.
+- **Residents:** placed by the chapter start as green units if alive and set to work. They hold still. Banked actions follow from the turn count, and are spent on the lull screen, so battle needs no new command for them.
 - **Lull screen:** a new menu between chapters that lists the residents, spends hours and salvage, and applies the results.
 - **Wounds:** the original game refills health between chapters in a few known places (`bmio.c`, `bmsave.c`, `eventcall.c` in the decomp). B16 means changing those.
 - **Losing:** the original game already ends when no player units are left. A lord's death ends it only because their death entry says so, so B22 is a data choice.
