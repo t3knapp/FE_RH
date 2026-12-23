@@ -79,7 +79,9 @@ Community default base is the US version of Sacred Stones ([getting started](htt
 - A chapter holds at most 64 trap entries, and breakable walls are one kind (`include/bmtrick.h`).
 - Map size is bounded by a fixed 1,976-byte pool per map layer (`src/bmmap.c`). By that formula a 30x30 map fits and 40x40 does not.
 
-## Community rules that affect us
+## Community rules
+
+These matter only if the hack is ever released. As of 2026-12-23 it is a personal project.
 
 Fire Emblem Universe (FEU) is where hacks are normally released. FEE3 is its yearly showcase.
 

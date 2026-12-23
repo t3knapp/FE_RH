@@ -5,12 +5,14 @@
 ## Current state
 
 - **Done:** nothing yet
-- **In progress:** design session. `docs/RESEARCH.md` written; first draft of `docs/DESIGN.md` assumes the Long Siege concept
-- **Next:** Tyler picks a concept, then settle the open questions, approve `docs/DESIGN.md`, then Milestone 0
-- **Blocked:** concept choice (Tyler)
+- **In progress:** design session. Concept is The Long Siege; `docs/DESIGN.md` and `docs/CAMPAIGN.md` drafted
+- **Next:** Tyler reviews both, settle the open questions, approve `docs/DESIGN.md`, then Milestone 0
+- **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
 2026-12-23 - Surveyed existing hacks, tools and community rules. Compared four concepts. Next: concept choice.
+
+2026-12-23 - Tyler chose The Long Siege, as a personal project. Drafted the fortress, stone economy, eight assaults and cast.

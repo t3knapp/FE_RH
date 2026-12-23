@@ -4,11 +4,11 @@
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
-> First draft, written around the concept recommended in [RESEARCH.md](RESEARCH.md). Tyler has not picked a concept yet. Numbers are starting proposals.
+> Concept chosen 2026-12-23: The Long Siege. Chapters, map and cast are in [CAMPAIGN.md](CAMPAIGN.md), background in [RESEARCH.md](RESEARCH.md). Numbers are starting proposals.
 
 ## 1. Goal
 
-A short, original hack of Fire Emblem: The Sacred Stones (US) in which the whole game is the defense of one fortress. Damage to the fortress carries from chapter to chapter, so each player ends up defending a different map. It is for Fire Emblem fans who want a tight campaign of a few evenings.
+A short, original hack of Fire Emblem: The Sacred Stones (US) in which the whole game is the defense of one fortress. Damage to the fortress carries from chapter to chapter, so each player ends up defending a different map. It is a personal project for Tyler to play, sized for a few evenings.
 
 Working title: **The Long Siege**.
 
@@ -18,8 +18,7 @@ Working title: **The Long Siege**.
 - A skill system, new weapon types or a rework of core combat math
 - Random maps or roguelite runs
 - A new engine, or support for other Fire Emblem games
-- AI-generated art or music
-- Distributing a ROM; we ship a patch only
+- A public release
 
 ## 3. Behaviors
 
@@ -37,31 +36,34 @@ Working title: **The Long Siege**.
 - **B7:** Between chapters the player can spend stone to repair breached sections. A repaired section is intact in the next chapter.
 - **B8:** A repair the player cannot afford is refused, and nothing is spent.
 - **B9:** Unspent stone carries over.
+- **B10:** During a chapter, the mason can restore health to a damaged section that is still standing. The mason cannot rebuild a breached one.
 
 **Assaults**
 
-- **B10:** The campaign is 8 chapters on the fortress map, played in a fixed order.
-- **B11:** Every chapter can be started and cleared with all sections intact and with all sections breached.
-- **B12:** Each chapter shows its win and loss conditions. The game is lost if the lord dies or an enemy seizes the keep.
-- **B13:** Reinforcements are announced at least one turn before they arrive.
+- **B11:** Enemies marked as sappers go for the nearest standing section and attack it instead of chasing units.
+- **B12:** The campaign is 8 chapters on the fortress map, played in a fixed order.
+- **B13:** Every chapter can be started and cleared with all sections intact and with all sections breached.
+- **B14:** Each chapter shows its win and loss conditions. The game is lost if the lord dies or an enemy seizes the keep.
+- **B15:** Reinforcements are announced at least one turn before they arrive.
 
-**Release**
+**Build**
 
-- **B14:** One command turns a clean US ROM and the repo into the hacked ROM and a patch file.
-- **B15:** The build refuses a base ROM whose checksum is wrong, and says why.
-- **B16:** The build fails if any imported asset has no entry in the credits file.
+- **B16:** One command turns a clean US ROM and the repo into the hacked ROM.
+- **B17:** The build refuses a base ROM whose checksum is wrong, and says why.
 
 ## 4. Architecture
 
 ```
 maps, events, tables, text, graphics (repo) --+
-C source for the siege code ------------------+--> build script --> hacked ROM --> patch
+C source for the siege code ------------------+--> build script --> hacked ROM
 clean US ROM (local only, never committed) ---+
 ```
 
 - **Siege state:** one permanent event flag per section, plus the stone count. The game already saves 200 permanent flags, so section state should need no save format change. Where the stone count lives is still open.
 - **Chapter start:** reads the section flags and applies the breached tiles to the shared map.
 - **Breach:** when a wall or gate falls, sets that section's flag.
+- **Sappers:** the original game already has an enemy AI script that seeks out and attacks breakable walls (`gAiScript_AttackWallsSnags` in the decomp), so B11 should not need new AI code.
+- **Wall health:** the original game gives all breakable walls in a chapter one shared starting health value. Different health per section would need code; the plan assumes one value.
 - **Repair screen:** runs between chapters, spends stone and clears flags.
 - **Chapter data:** each chapter has its own enemies, events and dialogue, and points at the same map.
 
@@ -80,26 +82,23 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 ## 6. Milestones
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
-- **M1: Build pipeline** - covers B14, B15. A clean ROM goes in; a ROM with one changed line of text comes out.
-- **M2: Lasting damage** - covers B1 to B5, with a placeholder map and two test chapters
-- **M3: Repairs** - covers B6 to B9
-- **M4: First playable** - covers B12, B13, B16. The real fortress map and chapters 1 and 2. Decide here if the idea is fun before making more.
-- **M5: Full campaign** - covers B10, B11
-- **M6: Release** - balance pass, credits, AI disclosure, patch
+- **M1: Build pipeline** - covers B16, B17. A clean ROM goes in; a ROM with one changed line of text comes out.
+- **M2: Lasting damage** - covers B1 to B5 and B11, with a placeholder map and two test chapters
+- **M3: Repairs** - covers B6 to B10
+- **M4: First playable** - covers B14, B15. The real fortress map and chapters 1 to 3. Decide here if the idea is fun before making more.
+- **M5: Full campaign** - covers B12, B13. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks
 
 **Questions for Tyler**
 
-1. Which concept?
-2. Will it be released publicly? Fire Emblem Universe bans AI art and music and requires disclosure of AI code and writing. Its FEE3 showcase bans generative AI content in the project.
-3. Who writes the story and dialogue? Tyler writing it keeps the most release options open.
-4. How hard should it be, and is permadeath always on?
-5. Is a clean US ROM available on the PC?
+1. Who writes the story and dialogue, and who makes the art?
+2. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
+3. Is a clean US ROM available on the PC? M1 needs one.
 
 **Risks**
 
 - **Repetition:** eight chapters on one map must each pose a new problem. M4 is the checkpoint.
-- **Death spiral:** a bad chapter leaves more breaches, which makes the next one harder. The fixed stone award and B11 are the guard.
+- **Death spiral:** a bad chapter leaves more breaches, which makes the next one harder. The fixed stone award, sallying out through breaches, and B13 are the guards.
 - **Balance range:** intact and ruined fortresses must both be fair, so playtesting costs more per chapter.
 - **Emulator tests:** we have not shown that scripted tests in mGBA work for this. Without them, some behaviors need a manual checklist, which the testing rules would have to allow.
