@@ -12,7 +12,7 @@ A short, original hack of Fire Emblem: The Sacred Stones (US). You command the r
 
 Working title: **The Long Siege**.
 
-**Principle:** fun is the focus, and much of that fun is progression and planning how a unit grows. How that works is pitched in [GROWTH.md](GROWTH.md); it adds behaviors here once Tyler has reacted to it.
+**Principle:** fun is the focus, and much of that fun is progression and planning how a unit grows. The model is Three Houses style training, planned around weapon supply and choke points. How that works is pitched in [GROWTH.md](GROWTH.md); it adds behaviors here once Tyler has reacted to it.
 
 ## 2. Non-goals
 

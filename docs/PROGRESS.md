@@ -26,3 +26,5 @@
 2026-12-23 - Moved the cast to `docs/CAST.md` with classes, promotions, backups per assault and bonds.
 
 2026-12-23 - Tyler set the principle: fun first, through unit growth, with a focus on holding. Pitched `docs/GROWTH.md`: perks, promotion by level, trinkets, keepsakes.
+
+2026-12-23 - Tyler named Three Houses as the model, with planning driven by weapon supply and choke points. Rewrote `docs/GROWTH.md` around training, skills and class goals.
