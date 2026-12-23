@@ -29,6 +29,7 @@ Working title: **The Long Siege**.
 - **B3:** A section breached during a chapter is still breached at the start of the next chapter.
 - **B4:** Saving, turning the game off and loading keeps the state of every section.
 - **B5:** Restarting a chapter puts every section back to how it was when that chapter began.
+- **B18:** Each standing tower holds a ballista the player can use. A breached tower has none.
 
 **Repairs**
 
@@ -83,7 +84,7 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build pipeline** - covers B16, B17. A clean ROM goes in; a ROM with one changed line of text comes out.
-- **M2: Lasting damage** - covers B1 to B5 and B11, with a placeholder map and two test chapters
+- **M2: Lasting damage** - covers B1 to B5, B11 and B18, with a placeholder map and two test chapters
 - **M3: Repairs** - covers B6 to B10
 - **M4: First playable** - covers B14, B15. The real fortress map and chapters 1 to 3. Decide here if the idea is fun before making more.
 - **M5: Full campaign** - covers B12, B13. Chapters 4 to 8 and a balance pass.
