@@ -8,23 +8,9 @@ The first wave is already over. The castle is broken, most of the garrison is de
 
 ## The map
 
-32 wide by 30 tall. The castle is large, about 20x17, but fills only the upper middle. The rest is ground worth going out for.
+32 wide by 30 tall. The castle is 20 by 17 and fills the upper middle, about a third of the map. The rest is ground worth going out for. This is a design sketch, not the final tile map.
 
-```
-   woods          north road            river
-     .     +------[ Postern ]------+      |
-     .     | infirmary   THRONE    |      |
-     .     |      +-[Inner gate]-+ |      |
-     .     | RUINED              | |      |
-     .  [West   WEST  courtyard  [Water gate]
-     .  [wall   WING   smithy    [East wall ]
-     .     | (caches)  herb garden |      |
-     .  [W tower]--[Main gate]--[E tower] |
-     .                                    |
-   old camp      battlefield       burned village
-   (caches)       (caches)            (caches)
-                enemy siege camp
-```
+![Castle map sketch](castle-map.png)
 
 | Section | Losing it means | Salvage to repair |
 |---|---|---|
@@ -36,6 +22,27 @@ The first wave is already over. The castle is broken, most of the garrison is de
 | East tower | You lose its ballista | 2 |
 | Postern | The rear is open, right beside the infirmary | 1 |
 | Inner gate | Last barrier before the throne | 3 |
+
+### What the distances say
+
+Measured in movement cost on the sketch, with rubble and forest costing 2. Most foot units move 5.
+
+| From | To | Cost | About |
+|---|---|---|---|
+| Enemy camp | Throne, through the main and inner gates | 23 | 5 turns |
+| Enemy camp | Throne, through the west breach | 44 | 9 turns |
+| River landing | Herb garden, over the east wall | 8 | 2 turns |
+| North road | Infirmary, through the postern | 12 | 3 turns |
+| Inner gate | Main gate or water gate | 9 | 2 turns |
+| Inner gate | East wall | 12 | 3 turns |
+| Inner gate | West wall | 15 | 3 turns |
+| Inner gate | Postern | 20 | 4 turns |
+
+- **The inner gate is the natural reserve spot.** From there most points are 2 or 3 turns away.
+- **The postern is the weak nerve.** It is the farthest point to reinforce and the closest to the nurse, so someone has to stand there alone or you gamble.
+- **The herbalist is the easiest resident to lose.** Climbers over the east wall reach the garden in 2 turns.
+- **With every section intact, nothing on foot can reach the throne.** Each breach is what lets the game be lost.
+- **The old camp is about 30 from the inner gate**, a whole chapter's trip on foot. That is where the best loot goes.
 
 **The infirmary** is at the back beside the throne. Enemies can attack it, and if they sack it, the nurse cannot work in the next lull.
 
@@ -52,7 +59,7 @@ Better loot is farther from safety.
 | Burned village | Medicine, salvage | Cut off by the river side |
 | Old camp in the woods | Strong weapons, trinkets | Far, easy to be surrounded |
 
-About 20 caches in total. Clearing two or three a chapter is a good pace, so nobody gets them all without taking risks.
+18 caches in total, with two of them on the lonely strips beside the river and the cliffs. Clearing two or three a chapter is a good pace, so nobody gets them all without taking risks.
 
 ## Between chapters: the lull
 
@@ -140,4 +147,4 @@ Suggested by Claude, open to change:
 ## Still to design
 
 - Exact stats, growths, items (see [CAST.md](CAST.md)) and enemy lists
-- The finished tile map, and which existing castle tileset to use
+- The real tile map, built from this sketch, and which existing castle tileset to use
