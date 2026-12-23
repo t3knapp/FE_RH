@@ -71,7 +71,7 @@ The **mason** is the signature unit: a weak fighter who can patch a damaged wall
 
 ## Story sketch
 
-Placeholder until we settle who writes it. The capital orders the castellan to hold the fortress for thirty days until relief comes. By the middle of the campaign it is clear that nobody was ever sent, and the garrison has to decide what they are holding it for.
+Placeholder. Tyler will give the story outline, and it replaces this. The capital orders the castellan to hold the fortress for thirty days until relief comes. By the middle of the campaign it is clear that nobody was ever sent, and the garrison has to decide what they are holding it for.
 
 ## Still to design
 

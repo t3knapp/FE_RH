@@ -93,7 +93,7 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 **Questions for Tyler**
 
-1. Who writes the story and dialogue, and who makes the art?
+1. Who makes the art? (Story: Tyler gives outlines; Claude drafts dialogue from them for Tyler to edit.)
 2. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
 3. Is a clean US ROM available on the PC? M1 needs one.
 
