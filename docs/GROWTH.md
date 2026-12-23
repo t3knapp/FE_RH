@@ -1,6 +1,6 @@
 # How units grow
 
-A pitch for Tyler to react to. Nothing here is settled. Numbers are starting guesses to tune by playing.
+Tyler liked this direction on 2026-12-23. The tables of subjects, skills and classes are in [TRAINING.md](TRAINING.md). Numbers are starting guesses to tune by playing.
 
 ## What we are after
 
@@ -49,46 +49,14 @@ Weapons wear out, and supply is lopsided on purpose.
 
 If your only silver lance is found in chapter 5, someone should have been training lances since chapter 2. That is the plan paying off.
 
-## Training
+## Training, skills and classes
 
-- Each lull, every unit gets **one training focus** for free: a weapon type, armor, riding, flying or staves.
-- For **1 hour** you can tutor one unit, which doubles their progress. This competes with repairs, healing and smithing.
-- Units also gain weapon progress by fighting, as in the original game.
-- Each unit has **strengths and weaknesses** that speed up or slow down a subject. Bram is good with axes and bad at riding.
-- There are seven lulls. That is enough to master one weapon, or be decent with two, but not everything.
+- **Training:** one free focus per unit each lull, or double progress for 1 hour of tutoring.
+- **Skills:** raising a subject teaches a skill. Each unit equips up to three before battle.
+- **Classes:** goals with training requirements, open to anyone who meets them from level 8.
+- **Strengths and weaknesses** make some paths natural and others a long investment.
 
-## Skills
-
-- **Raising a weapon or subject teaches a skill.** Lances at C might teach *Steady Stance*, armor at C might teach *Obstruct*. You can see every reward in advance.
-- **Each unit equips up to three** of the skills they know, chosen before battle. You can re-equip for the next assault.
-
-Examples that suit holding, all of which exist in the C-SkillSys add-on:
-
-| Skill | Effect |
-|---|---|
-| Steady Stance | +6 defense when attacked |
-| Obstruct | Enemies cannot slip past while you are above half health |
-| Provoke | Enemies prefer to attack you |
-| Renewal | Heal 30% each turn |
-| Darting Stance | +6 speed when attacked |
-| Vantage | Strike first when below half health |
-| Bond | Allies within 3 tiles hit harder |
-
-## Classes
-
-Like Three Houses, a class is a goal with requirements, not a fixed path.
-
-| Goal | Needs, for example | Holds by |
-|---|---|---|
-| General | Level 8, lances C, armor C | Being impossible to move |
-| Swordmaster | Level 8, swords B | Dodging and striking back |
-| Warrior | Level 8, axes C, bows D | Hitting hard, near or far |
-| Sniper | Level 8, bows B | Covering a point from a tower |
-| Sage | Level 8, magic B | Hitting over a wall, healing a little |
-| Bishop | Level 8, staves C | Keeping the line standing |
-| Great Knight | Level 8, lances C, riding C | Plugging whichever gap opens next |
-
-Units still start in a class and lean toward some goals, but you may send them somewhere unusual if you invest.
+Full tables are in [TRAINING.md](TRAINING.md).
 
 ## Pace
 

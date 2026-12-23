@@ -50,7 +50,7 @@ Better loot is farther from safety.
 | Ruined west wing | Salvage, common weapons | Low, unless the west wall is still down |
 | Battlefield outside the main gate | Weapons and armor of the dead | In the path of every assault |
 | Burned village | Medicine, salvage | Cut off by the river side |
-| Old camp in the woods | Strong weapons, promotion items | Far, easy to be surrounded |
+| Old camp in the woods | Strong weapons, trinkets | Far, easy to be surrounded |
 
 About 20 caches in total. Clearing two or three a chapter is a good pace, so nobody gets them all without taking risks.
 
@@ -60,11 +60,12 @@ You get **4 hours**, plus 1 for each optional objective. Hours do not carry over
 
 | Resident | Job | Hours | Salvage |
 |---|---|---|---|
-| Mason | Repair one breached section | 1 | 1 to 3, see above |
+| Repair crew | Repair one breached section | 1 | 1 to 3, see above |
 | Blacksmith | Restore one weapon's uses | 1 | 1 |
 | Blacksmith | Improve one weapon for good | 2 | 2 |
 | Herbalist | Make two vulneraries | 1 | 0 |
 | Herbalist | Brew a tonic: one unit gets a stat boost for a chapter | 1 | 0 |
+| Anyone | Tutor one unit: double training this lull | 1 | 0 |
 | Nurse | Fully heal three units | 1 | 0 |
 | Nurse | Get one incapacitated unit back on their feet, at half health | 1 | 0 |
 
@@ -138,6 +139,5 @@ Suggested by Claude, open to change:
 
 ## Still to design
 
-- What happens to repairs if the mason dies (proposal: they cost double the hours)
 - Exact stats, growths, items (see [CAST.md](CAST.md)) and enemy lists
 - The finished tile map, and which existing castle tileset to use

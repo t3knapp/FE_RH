@@ -1,62 +1,56 @@
 # Cast and classes
 
-A pitch for Tyler to edit. 13 playable units, 3 residents. Class facts were read from the Sacred Stones decomp (`src/data_classes.c`, `src/classchg-data.c`) on 2026-12-23. Levels and roles are proposals.
-
-**Class picks are on hold.** Tyler wants to start from the list of original classes in [CLASSES.md](CLASSES.md), then choose. The hold or ride idea below is also being replaced: Tyler wants the focus on holding. See [GROWTH.md](GROWTH.md).
-
-## The idea: hold or ride
-
-Sacred Stones already gives almost every class a choice of two promotions. In this hack that choice carries one question: **does this person hold the castle, or ride out of it?** Holders are better on a wall or in a gap. Riders are better at reaching loot and getting home.
-
-Promotion items are scarce: about 5 in the whole game for 13 units, mostly in far caches. You have to ride out to get stronger at staying in.
+A pitch for Tyler to edit. 13 playable units, 3 residents. Starting classes are all from the original game ([CLASSES.md](CLASSES.md)). Where each unit can go from there is in [TRAINING.md](TRAINING.md).
 
 ## Able in chapter 1
 
-| Name | Class | Level | Hold | Ride | Job in the siege |
+| Name | Starts as | Level | Strengths | Weakness | Starts with |
 |---|---|---|---|---|---|
-| **Tamsin** | Lord (sword) | 3 | - | Great Lord (mounted) | Fast, fragile duelist. Good against axes, bad at holding a gap. |
-| **Harrod** | Knight (lance) | 6 | General | Great Knight | The plug. Highest defense in the cast, move 4, so where you put him is where he stays. |
-| **Joss** | Cavalier (sword, lance) | 4 | - | Paladin or Great Knight | The one who can reach a cache and be back the same chapter. |
-| **Odo** | Mason (axe) | 2 | Warrior | - | Patches walls in battle. Weak fighter. |
+| **Tamsin** | Lord | 2 | Sword, Riding | Axe | Sword D |
+| **Harrod** | Knight | 3 | Lance, Armor | Riding, Magic | Lance D, Armor D |
+| **Joss** | Cavalier | 2 | Riding, Sword | Armor | Lance D, Riding D |
+| **Odo** | Fighter | 1 | Siegecraft, Armor | Sword | Siegecraft D, a little Axe |
 
 - **Tamsin**, 19. Castellan since yesterday, when her father died on the wall. Gives orders she is not sure of.
 - **Harrod**, 58. Has served three castellans. Certain that relief is coming, because it always has.
 - **Joss**, 24. Rode out in the last charge and was the only one to ride back. Starts wounded, beside the nurse.
-- **Odo**, 45. Built half the walls that just fell, and takes it personally.
+- **Odo**, 45. The mason. Built half the walls that just fell, and takes it personally. The only one who can patch walls at first.
 
 Sword, lance and axe are all here, so chapter 1 can teach the weapon triangle.
 
 ## Incapacitated at the start
 
-The nurse's hours decide who gets up first. Each one answers a different need, so there is no single right order.
+The nurse's hours decide who gets up first. Each answers a different need, so there is no single right order.
 
-| Name | Class | Level | Hold | Ride | Wake them first if you want |
-|---|---|---|---|---|---|
-| **Wren** | Archer (bow) | 4 | Sniper | Ranger | The ballistae |
-| **Pell** | Cleric (staff) | 3 | Bishop | Valkyrie | Healing during battle |
-| **Bram** | Fighter (axe) | 5 | Warrior | Hero | Raw damage, and an axe who can really fight |
-| **Kesh** | Myrmidon (sword) | 6 | Swordmaster | Assassin | The strongest fighter right now |
+| Name | Starts as | Level | Strengths | Weakness | Starts with | Wake them first if you want |
+|---|---|---|---|---|---|---|
+| **Wren** | Archer | 2 | Bow, Siegecraft | Armor | Bow D, Siegecraft C | The ballistae, right away |
+| **Pell** | Cleric | 2 | Staves, Magic | Axe | Staves D | Healing during battle |
+| **Bram** | Fighter | 3 | Axe, Bow | Riding | Axe D | Raw damage |
+| **Kesh** | Myrmidon | 3 | Sword | Staves | Sword, halfway to C | The strongest fighter right now |
 
-- **Wren**, 27. A poacher given a choice between the noose and the wall. In the original game Archers and Snipers can fire ballistae but Rangers cannot, so promoting her to Ranger gives up the towers.
+- **Wren**, 27. A poacher given a choice between the noose and the wall.
 - **Pell**, 31. Prayed with the dying until she collapsed. No longer sure anyone was listening.
-- **Bram**, 38. A farmer. The burned village outside is his. Warrior adds bows, which helps against wyverns.
+- **Bram**, 38. A farmer. The burned village outside is his.
 - **Kesh**, 33. A hired sword who was never paid. Good company, and asks too many questions about the relief.
 
 ## Join later
 
-| Name | Class | Joins | Hold | Ride | What they add |
+They arrive with unspent training, so you still shape them.
+
+| Name | Starts as | Joins | Strengths | Weakness | Starts with |
 |---|---|---|---|---|---|
-| **Lio** | Thief (sword) | Ch. 2, in the west wing | - | Rogue or Assassin | Move 6, steals. Marks nearby caches before you risk anyone. |
-| **Ilse** | Mage (anima) | Ch. 3 | Sage | Mage Knight | The answer to enemy knights. Hits over a wall from two tiles away. |
-| **Sefa** | Pegasus Knight (lance) | Ch. 4, by night | - | Falcon Knight or Wyvern Knight | Ignores walls. Reaches the farthest caches, dies to one archer. |
-| **Dorran** | Mercenary (sword) | Ch. 5, freed in the camp | Hero | Ranger | A strong late fighter if your roster has thinned out. |
-| **Vikt** | Sapper (axe) | Ch. 6 | Warrior | Berserker | Extra damage to walls and rubble. Can also fire ballistae. |
+| **Lio** | Thief | Ch. 2, in the west wing | Sword, Bow | Armor | A little Sword |
+| **Ilse** | Mage | Ch. 3 | Magic, Siegecraft | Armor | Magic D |
+| **Sefa** | Pegasus Knight | Ch. 4, by night | Riding, Lance | Armor | Lance D, Riding D |
+| **Dorran** | Mercenary | Ch. 5, freed in the camp | Sword, Armor | Magic | Sword C, Axe D |
+| **Vikt** | Brigand | Ch. 6 | Axe, Siegecraft | Riding | Axe C, Siegecraft C |
 
 - **Lio**, 16. A looter caught in the ruins. Claims to be protecting the place.
 - **Ilse**, 29. Came to study the castle's history and got stuck in it.
 - **Sefa**, 22. A messenger from the reinforcements. Her letter is nine days old.
 - **Dorran**, 41. Captured in the first wave. Everyone thought he was dead, and Harrod had already written to his wife.
-- **Vikt**, 35. An enemy engineer who deserted. He knows exactly how he would take this castle.
+- **Vikt**, 35. An enemy engineer who deserted. He knows exactly how he would take this castle, and deals extra damage to walls and rubble.
 
 ## Residents
 
@@ -74,8 +68,8 @@ Green units who do not fight and can be killed.
 | 2 | Ladders | Two small teams: Harrod and Odo, Tamsin and Joss | Anyone woken joins the thinner side |
 | 3 | The Sappers | Fast killers: Kesh, Joss, Bram | Ilse joins this chapter |
 | 4 | Night Raid | Lio and Tamsin against thieves | Sefa arrives mid-chapter |
-| 5 | The Sally | Riders | Dorran can be freed on the way |
-| 6 | Black Wings | Wren on a ballista, Ilse | Vikt joins at the start and can take the ballista |
+| 5 | The Sally | Anyone fast, or trained in Riding | Dorran can be freed on the way |
+| 6 | Black Wings | A trained ballista crew, bows, Ilse | Vikt joins at the start and can crew one |
 | 7 | The Traitor | Whoever is near the inner gate | A guard replaces Kesh if he is gone |
 | 8 | The Last Wall | Everyone left | - |
 
@@ -105,15 +99,7 @@ GBA supports, kept to pairs that say something about the siege:
 - **Odo and Vikt:** one builds walls, the other brings them down. They get along at once.
 - **Joss and Dorran:** two people who each thought they were the only survivor.
 
-## What this needs built
-
-- **Existing classes, no new code:** everyone except Odo and Vikt.
-- **Mason and Sapper:** new classes made by reusing class slots we do not need, such as the trainee ones. Existing axe-fighter art can stand in at first. Patching walls is a new command. Extra damage to walls and rubble needs a small code change.
-- **Ballista use** is a yes or no setting on each class, so giving it to Sappers is a data change.
-- **Lio marking caches** is new, and the first thing to cut if it proves costly.
-
 ## Still to design
 
 - Exact stats and growths
 - Starting weapons and items
-- Whether Tamsin should get a "hold" promotion. That means a new class with its own art.

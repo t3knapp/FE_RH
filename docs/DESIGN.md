@@ -12,7 +12,7 @@ A short, original hack of Fire Emblem: The Sacred Stones (US). You command the r
 
 Working title: **The Long Siege**.
 
-**Principle:** fun is the focus, and much of that fun is progression and planning how a unit grows. The model is Three Houses style training, planned around weapon supply and choke points. How that works is pitched in [GROWTH.md](GROWTH.md); it adds behaviors here once Tyler has reacted to it.
+**Principle:** fun is the focus, and much of that fun is progression and planning how a unit grows. The model is Three Houses style training, planned around weapon supply and choke points. See [GROWTH.md](GROWTH.md) and [TRAINING.md](TRAINING.md).
 
 ## 2. Non-goals
 
@@ -33,7 +33,7 @@ Working title: **The Long Siege**.
 - **B5:** Saving, turning the game off and loading keeps the state of every section.
 - **B6:** Restarting a chapter puts sections, caches, wounds and salvage back to how they were when it began.
 - **B7:** Each standing tower holds a ballista the player can use. A breached tower has none.
-- **B8:** During a chapter, the mason can restore health to a damaged section that is still standing, but cannot rebuild a breached one.
+- **B8:** During a chapter, a unit with Siegecraft D can restore health to a damaged section that is still standing, but cannot rebuild a breached one.
 
 **Pushing out**
 
@@ -44,7 +44,7 @@ Working title: **The Long Siege**.
 
 - **B11:** Each lull gives a fixed number of hours, plus one for each optional objective met. Unspent hours are lost.
 - **B12:** Every resident's job costs hours, and some cost salvage. A job the player cannot afford is refused, and nothing is spent. Unspent salvage carries over.
-- **B13:** The mason's job repairs a breached section. It is intact next chapter.
+- **B13:** The repair crew's job repairs a breached section. It is always available. It is intact next chapter.
 - **B14:** The blacksmith's job restores a weapon's uses or improves it.
 - **B15:** The herbalist's job makes healing items or a one-chapter stat tonic.
 - **B16:** Units start the next chapter with the health they ended the last one with. The nurse is the only way to heal between chapters.
@@ -76,9 +76,22 @@ Working title: **The Long Siege**.
 
 **Classes**
 
-- **B35:** A unit's promotion offers the choices listed for them in `CAST.md`.
-- **B36:** Archers, Snipers and Sappers can fire ballistae. No other class can.
-- **B37:** Sappers, on either side, deal extra damage to walls and rubble.
+- **B35:** From level 8, a unit can change to any class in `TRAINING.md` whose training they meet, and to no other.
+- **B36:** Units with Siegecraft C can fire ballistae. No others can.
+- **B37:** Enemy sappers and Vikt deal extra damage to walls and rubble.
+
+**Growth**
+
+- **B38:** Each lull, every living unit has one free training focus. It adds 3 points in a strength, 2 in a normal subject and 1 in a weakness.
+- **B39:** Tutoring costs 1 hour and doubles one unit's training that lull.
+- **B40:** A unit who fights in a chapter gains 1 point in the weapon they used most.
+- **B41:** Reaching a rank teaches the skill listed for it. The player can see every reward in advance.
+- **B42:** A unit can equip up to three learned skills before a battle. Only equipped skills and the class skill have an effect.
+- **B43:** Every level-up raises at least two stats, unless fewer than two can still rise.
+- **B44:** Before each lull ends, the player sees a scout report: which sections the next assault targets, its main enemy types, and one line on the assault after.
+- **B45:** A unit who joins late has one unspent training focus for each lull they missed.
+- **B46:** Each unit can hold one trinket. Trinkets can be moved between units in the lull.
+- **B47:** A unit who dies leaves a keepsake: a trinket that gives its holder one skill the dead unit had learned.
 
 **Build**
 
@@ -114,6 +127,7 @@ Proposed, to be proven by the first milestone after setup:
 - **Base:** Fire Emblem: The Sacred Stones (US), the community default with the most tools and assets.
 - **Buildfile with Event Assembler:** all content is text in git, so it can be diffed, reviewed and rebuilt.
 - **C, using the fireemblem8u decomp as reference:** for siege state, gates and the lull screen.
+- **C-SkillSys add-on:** supplies most skills and the screen to equip them. A spike must show it builds and works with our code before we depend on it.
 - **Python:** build script, data checks and tests.
 - **mGBA:** play testing, and scripted tests in the emulator if a spike shows that works.
 
@@ -127,21 +141,23 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 - **M3: Pushing out** - covers B3, B8, B9, B10, B36, B37
 - **M4: The lull** - covers B11 to B17, B31 to B33, and the rest of B6
 - **M5: Residents in battle** - covers B26 to B30
-- **M6: First playable** - covers B23, B34. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
-- **M7: Full campaign** - covers B19, B20, B35. Chapters 4 to 8 and a balance pass.
+- **M6: Training** - covers B35, B38 to B45
+- **M7: Trinkets** - covers B46, B47
+- **M8: First playable** - covers B23, B34. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
+- **M9: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks
 
 **Questions for Tyler**
 
-1. Does the growth plan in GROWTH.md feel right? It decides whether we adopt the C-SkillSys add-on.
+1. Do the class goals in TRAINING.md look right, and is any favorite class missing?
 2. Who makes the art? (Story: Tyler gives outlines; Claude drafts dialogue from them for Tyler to edit.)
 3. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
 4. Is a clean US ROM available on the PC? M1 needs one.
 
 **Risks**
 
-- **Repetition:** eight chapters on one map must each pose a new problem. M6 is the checkpoint.
+- **Repetition:** eight chapters on one map must each pose a new problem. M8 is the checkpoint, though a rough test of the lull and training should come sooner.
 - **Death spiral:** breaches, wounds and deaths all carry over, so one bad chapter can sink a run. Fixed hours, supplies outside the walls, new recruits and B20 are the guards.
 - **Stalling to heal:** if wounds carry over, players may drag out a won fight to heal up. The same goes for production, which is why B28 has a cap. Turn limits on defense chapters help; chapters 3, 5 and 7 need another answer.
 - **Story with no safe characters:** if the lord can die, every later scene needs a version without them.

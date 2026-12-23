@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-23 - Growth works like Three Houses
+
+- **Why:** Tyler loved planning growth in Three Houses, wants it driven by weapon supply and choke points, and said to keep going with this plan.
+- **Filled in by Claude, open to change:** nine subjects, skills per rank, class requirements, strengths, Siegecraft in place of special Mason and Sapper classes.
+- **Alternatives rejected:** perks chosen one of two at set levels; scarce promotion items; a "hold or ride" split in every promotion
+
 ## 2026-12-23 - Small starting roster, others incapacitated
 
 - **Why:** Tyler's idea: few units in chapter 1, some start incapacitated, and one starts near the nurse as the healing tutorial.
