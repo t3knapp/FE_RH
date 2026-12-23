@@ -8,7 +8,7 @@
 
 ## 1. Goal
 
-A short, original hack of Fire Emblem: The Sacred Stones (US) in which the whole game is the defense of one fortress. Damage to the fortress carries from chapter to chapter, so each player ends up defending a different map. It is a personal project for Tyler to play, sized for a few evenings.
+A short, original hack of Fire Emblem: The Sacred Stones (US). You command the remnants of a garrison that barely beat a first wave. The second wave will reach the broken castle before your reinforcements do, if they come at all. Damage, wounds and losses carry from chapter to chapter, time between assaults is short, and the best supplies lie outside the walls. It is a personal project for Tyler to play, sized for a few evenings.
 
 Working title: **The Long Siege**.
 
@@ -22,35 +22,45 @@ Working title: **The Long Siege**.
 
 ## 3. Behaviors
 
-**Fortress**
+**Castle**
 
-- **B1:** The fortress has a fixed list of sections (walls, gates, towers). Each is either intact or breached.
-- **B2:** An intact wall or gate blocks movement. A breached one can be walked through.
-- **B3:** A section breached during a chapter is still breached at the start of the next chapter.
-- **B4:** Saving, turning the game off and loading keeps the state of every section.
-- **B5:** Restarting a chapter puts every section back to how it was when that chapter began.
-- **B18:** Each standing tower holds a ballista the player can use. A breached tower has none.
+- **B1:** The castle has a fixed list of sections (walls, gates, towers). Each is either intact or breached, and some start the game breached.
+- **B2:** An intact wall or closed gate blocks movement. A breached section can be walked through by anyone.
+- **B3:** A player unit next to an intact gate can open or close it. Anyone can walk through an open gate.
+- **B4:** A section breached during a chapter is still breached at the start of the next chapter.
+- **B5:** Saving, turning the game off and loading keeps the state of every section.
+- **B6:** Restarting a chapter puts sections, caches, wounds and salvage back to how they were when it began.
+- **B7:** Each standing tower holds a ballista the player can use. A breached tower has none.
+- **B8:** During a chapter, the mason can restore health to a damaged section that is still standing, but cannot rebuild a breached one.
 
-**Repairs**
+**Pushing out**
 
-- **B6:** Clearing a chapter awards stone: a fixed amount, plus a bonus for each optional objective met.
-- **B7:** Between chapters the player can spend stone to repair breached sections. A repaired section is intact in the next chapter.
-- **B8:** A repair the player cannot afford is refused, and nothing is spent.
-- **B9:** Unspent stone carries over.
-- **B10:** During a chapter, the mason can restore health to a damaged section that is still standing. The mason cannot rebuild a breached one.
+- **B9:** Caches of weapons, equipment and salvage sit outside the walls and in ruined parts of the castle. A unit standing on one can collect it.
+- **B10:** A collected cache stays empty for the rest of the game. An uncollected one is still there next chapter.
+
+**Between chapters**
+
+- **B11:** Each lull gives a fixed number of hours, plus one for each optional objective met. Unspent hours are lost.
+- **B12:** Every resident's job costs hours, and some cost salvage. A job the player cannot afford is refused, and nothing is spent. Unspent salvage carries over.
+- **B13:** The mason's job repairs a breached section. It is intact next chapter.
+- **B14:** The blacksmith's job restores a weapon's uses or improves it.
+- **B15:** The herbalist's job makes healing items or a one-chapter stat tonic.
+- **B16:** The nurse's job heals wounded units. Units otherwise start the next chapter with the health they ended the last one with.
+- **B17:** An enemy that reaches the infirmary can sack it. The nurse then has no job to offer in the next lull, and is back for the one after.
 
 **Assaults**
 
-- **B11:** Enemies marked as sappers go for the nearest standing section and attack it instead of chasing units.
-- **B12:** The campaign is 8 chapters on the fortress map, played in a fixed order.
-- **B13:** Every chapter can be started and cleared with all sections intact and with all sections breached.
-- **B14:** Each chapter shows its win and loss conditions. The game is lost if the lord dies or an enemy seizes the keep.
-- **B15:** Reinforcements are announced at least one turn before they arrive.
+- **B18:** Enemies marked as sappers go for the nearest standing section and attack it instead of chasing units.
+- **B19:** The campaign is 8 chapters on the same map, played in a fixed order. Clearing the last one brings the reinforcements and the ending.
+- **B20:** Every chapter can be started and cleared with all sections intact and with all sections breached.
+- **B21:** The game is lost when an enemy seizes the throne or when no player unit is left alive. Nothing else loses it.
+- **B22:** Any unit can die for good, including the lord, and the campaign continues.
+- **B23:** Reinforcements are announced at least one turn before they arrive.
 
 **Build**
 
-- **B16:** One command turns a clean US ROM and the repo into the hacked ROM.
-- **B17:** The build refuses a base ROM whose checksum is wrong, and says why.
+- **B24:** One command turns a clean US ROM and the repo into the hacked ROM.
+- **B25:** The build refuses a base ROM whose checksum is wrong, and says why.
 
 ## 4. Architecture
 
@@ -60,12 +70,16 @@ C source for the siege code ------------------+--> build script --> hacked ROM
 clean US ROM (local only, never committed) ---+
 ```
 
-- **Siege state:** one permanent event flag per section, plus the stone count. The game already saves 200 permanent flags, so section state should need no save format change. Where the stone count lives is still open.
-- **Chapter start:** reads the section flags and applies the breached tiles to the shared map.
+- **Siege state:** one permanent event flag per section and per cache, plus one for the infirmary. The game already saves 200 permanent flags, so these should need no save format change. Where the salvage count lives is still open.
+- **Chapter start:** reads the flags and applies breached tiles and remaining caches to the shared map.
 - **Breach:** when a wall or gate falls, sets that section's flag.
-- **Sappers:** the original game already has an enemy AI script that seeks out and attacks breakable walls (`gAiScript_AttackWallsSnags` in the decomp), so B11 should not need new AI code.
-- **Wall health:** the original game gives all breakable walls in a chapter one shared starting health value. Different health per section would need code; the plan assumes one value.
-- **Repair screen:** runs between chapters, spends stone and clears flags.
+- **Gates:** opening and closing needs a new unit command.
+- **Lull screen:** a new menu between chapters that lists the residents, spends hours and salvage, and applies the results.
+- **Wounds:** the original game refills health between chapters in a few known places (`bmio.c`, `bmsave.c`, `eventcall.c` in the decomp). B16 means changing those.
+- **Losing:** the original game already ends when no player units are left. A lord's death ends it only because their death entry says so, so B22 is a data choice.
+- **Sappers:** the original game already has an enemy AI script that attacks breakable walls (`gAiScript_AttackWallsSnags`), so B18 should not need new AI code.
+- **Wall health:** the original game gives all breakable walls in a chapter one starting health value. The plan accepts that.
+- **Map size:** the original map buffer holds at most 1,023 tiles, so the plan is 32 wide by 30 tall (960).
 - **Chapter data:** each chapter has its own enemies, events and dialogue, and points at the same map.
 
 ## 5. Stack and why
@@ -74,7 +88,7 @@ Proposed, to be proven by the first milestone after setup:
 
 - **Base:** Fire Emblem: The Sacred Stones (US), the community default with the most tools and assets.
 - **Buildfile with Event Assembler:** all content is text in git, so it can be diffed, reviewed and rebuilt.
-- **C, using the fireemblem8u decomp as reference:** for siege state and the repair screen.
+- **C, using the fireemblem8u decomp as reference:** for siege state, gates and the lull screen.
 - **Python:** build script, data checks and tests.
 - **mGBA:** play testing, and scripted tests in the emulator if a spike shows that works.
 
@@ -83,11 +97,12 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 ## 6. Milestones
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
-- **M1: Build pipeline** - covers B16, B17. A clean ROM goes in; a ROM with one changed line of text comes out.
-- **M2: Lasting damage** - covers B1 to B5, B11 and B18, with a placeholder map and two test chapters
-- **M3: Repairs** - covers B6 to B10
-- **M4: First playable** - covers B14, B15. The real fortress map and chapters 1 to 3. Decide here if the idea is fun before making more.
-- **M5: Full campaign** - covers B12, B13. Chapters 4 to 8 and a balance pass.
+- **M1: Build pipeline** - covers B24, B25. A clean ROM goes in; a ROM with one changed line of text comes out.
+- **M2: Lasting damage** - covers B1, B2, B4 to B7 (sections only for B6), B18, B21, B22, with a placeholder map and two test chapters
+- **M3: Pushing out** - covers B3, B8, B9, B10
+- **M4: The lull** - covers B11 to B17, and the rest of B6
+- **M5: First playable** - covers B23. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
+- **M6: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks
 
@@ -99,7 +114,9 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 **Risks**
 
-- **Repetition:** eight chapters on one map must each pose a new problem. M4 is the checkpoint.
-- **Death spiral:** a bad chapter leaves more breaches, which makes the next one harder. The fixed stone award, sallying out through breaches, and B13 are the guards.
-- **Balance range:** intact and ruined fortresses must both be fair, so playtesting costs more per chapter.
+- **Repetition:** eight chapters on one map must each pose a new problem. M5 is the checkpoint.
+- **Death spiral:** breaches, wounds and deaths all carry over, so one bad chapter can sink a run. Fixed hours, supplies outside the walls, new recruits and B20 are the guards.
+- **Stalling to heal:** if wounds carry over, players may drag out a won fight to heal up. Turn limits on defense chapters help; chapters 3, 5 and 7 need another answer.
+- **Story with no safe characters:** if the lord can die, every later scene needs a version without them.
+- **Balance range:** an intact castle and a ruined one must both be fair, so playtesting costs more per chapter.
 - **Emulator tests:** we have not shown that scripted tests in mGBA work for this. Without them, some behaviors need a manual checklist, which the testing rules would have to allow.

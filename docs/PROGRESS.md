@@ -16,3 +16,5 @@
 2026-12-23 - Surveyed existing hacks, tools and community rules. Compared four concepts. Next: concept choice.
 
 2026-12-23 - Tyler chose The Long Siege, as a personal project. Drafted the fortress, stone economy, eight assaults and cast.
+
+2026-12-23 - Reworked the design around Tyler's ideas: remnants, residents, time between chapters, loot outside the walls, new lose conditions.

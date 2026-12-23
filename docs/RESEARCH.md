@@ -77,7 +77,7 @@ Community default base is the US version of Sacred Stones ([getting started](htt
 
 - The game keeps 25 bytes (200) of permanent event flags in each save (`include/bmsave.h`, `permanentFlags[0x19]`), separate from the per-chapter flags. Remembering which walls are down could use these with no change to the save format.
 - A chapter holds at most 64 trap entries, and breakable walls are one kind (`include/bmtrick.h`).
-- Map size is bounded by a fixed 1,976-byte pool per map layer (`src/bmmap.c`). By that formula a 30x30 map fits and 40x40 does not.
+- The map is unpacked into a 2,048-byte buffer at two bytes per tile plus a two-byte header (`src/bmmap.c`), so a map can hold at most 1,023 tiles. 32x30 fits.
 
 ## Community rules
 
