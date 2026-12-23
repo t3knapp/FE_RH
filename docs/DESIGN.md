@@ -56,12 +56,19 @@ Working title: **The Long Siege**.
 - **B29:** When the chapter is cleared, the player spends each surviving resident's banked actions. They cost no hours or salvage and add to what the lull provides. A resident who died gives nothing, including what they had banked.
 - **B30:** A resident who dies is gone for the rest of the game, along with their lull jobs. Losing residents never loses the game.
 
+**Incapacitated units**
+
+- **B31:** Some units start the game incapacitated. They are listed in the roster but cannot be deployed.
+- **B32:** The nurse can get an incapacitated unit up, as a lull job or a banked action. They can be deployed next chapter.
+- **B33:** Any unit still incapacitated after chapter 4 recovers without the nurse.
+- **B34:** In chapter 1, the nurse heals one wounded unit during battle as a tutorial. This happens once.
+
 **Assaults**
 
 - **B18:** Enemies marked as sappers go for the nearest standing section and attack it instead of chasing units.
 - **B19:** The campaign is 8 chapters on the same map, played in a fixed order. Clearing the last one brings the reinforcements and the ending.
 - **B20:** Every chapter can be started and cleared with all sections intact and with all sections breached.
-- **B21:** The game is lost when an enemy seizes the throne or when no player unit is left alive. Nothing else loses it.
+- **B21:** The game is lost when an enemy seizes the throne or when no player unit able to fight is left alive. Nothing else loses it.
 - **B22:** Any unit can die for good, including the lord, and the campaign continues.
 - **B23:** Reinforcements are announced at least one turn before they arrive.
 
@@ -85,6 +92,7 @@ clean US ROM (local only, never committed) ---+
 - **Residents:** placed by the chapter start as green units if alive and set to work. They hold still. Banked actions follow from the turn count, and are spent on the lull screen, so battle needs no new command for them.
 - **Lull screen:** a new menu between chapters that lists the residents, spends hours and salvage, and applies the results.
 - **Wounds:** the original game refills health between chapters in a few known places (`bmio.c`, `bmsave.c`, `eventcall.c` in the decomp). B16 means changing those.
+- **Incapacitated units:** in the party from the start, with a marker that keeps them out of deployment. Falling in battle is still permanent death, not incapacitation.
 - **Losing:** the original game already ends when no player units are left. A lord's death ends it only because their death entry says so, so B22 is a data choice.
 - **Sappers:** the original game already has an enemy AI script that attacks breakable walls (`gAiScript_AttackWallsSnags`), so B18 should not need new AI code.
 - **Wall health:** the original game gives all breakable walls in a chapter one starting health value. The plan accepts that.
@@ -109,9 +117,9 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 - **M1: Build pipeline** - covers B24, B25. A clean ROM goes in; a ROM with one changed line of text comes out.
 - **M2: Lasting damage** - covers B1, B2, B4 to B7 (sections only for B6), B18, B21, B22, with a placeholder map and two test chapters
 - **M3: Pushing out** - covers B3, B8, B9, B10
-- **M4: The lull** - covers B11 to B17, and the rest of B6
+- **M4: The lull** - covers B11 to B17, B31 to B33, and the rest of B6
 - **M5: Residents in battle** - covers B26 to B30
-- **M6: First playable** - covers B23. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
+- **M6: First playable** - covers B23, B34. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
 - **M7: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks

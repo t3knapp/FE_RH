@@ -66,9 +66,11 @@ You get **4 hours**, plus 1 for each optional objective. Hours do not carry over
 | Herbalist | Make two vulneraries | 1 | 0 |
 | Herbalist | Brew a tonic: one unit gets a stat boost for a chapter | 1 | 0 |
 | Nurse | Fully heal three units | 1 | 0 |
+| Nurse | Get one incapacitated unit back on their feet, at half health | 1 | 0 |
 
 - **Objectives buy time. Pushing out buys salvage.** A pure turtle has hours but nothing to build with.
-- **Wounds carry over, and only the nurse heals between chapters.** If the nurse dies, you rely on staves and vulneraries in battle for the rest of the game.
+- **Wounds carry over, and only the nurse heals between chapters.** The nurse also decides who gets back up, so your early roster depends on where those hours go. Anyone still down after chapter 4 recovers alone, so losing the nurse early does not lock them out.
+- If the nurse dies, you rely on staves and vulneraries in battle for the rest of the game.
 
 ## Residents in battle
 
@@ -83,7 +85,7 @@ You collect at the end of the chapter, and only from residents who lived. If one
 |---|---|---|
 | Blacksmith | Smithy, in the courtyard | Restore 10 uses to one weapon |
 | Herbalist | Herb garden, in the courtyard | One vulnerary, or one antitoxin |
-| Nurse | Infirmary, by the throne | Fully heal one unit |
+| Nurse | Infirmary, by the throne | Fully heal one unit, or get one incapacitated unit up |
 
 These are smaller than the lull jobs but free. The price is the danger, and it grows through the chapter as the bank fills up. The smithy and garden are more exposed than the infirmary, so those two are the bigger gamble.
 
@@ -101,22 +103,57 @@ Each one asks a different question of the same map.
 | 4 | **Night Raid** | Fog of war. Thieves slip toward the infirmary while pirates try the water gate. Survive 8 turns. | Infirmary not sacked; water gate intact |
 | 5 | **The Sally** | You attack. Leave the walls to burn the siege camp, with few defenders left behind. Destroy the camp. | Burn all three engines; infirmary not sacked |
 | 6 | **Black Wings** | Wyverns ignore walls. Ballistae and archers matter most, so your towers do too. Survive 9 turns. | A tower still standing; infirmary not sacked |
-| 7 | **The Traitor** | One of your own opens a gate from inside. Hold a fight on two fronts. Defeat the boss. | Capture the traitor alive; inner gate intact |
+| 7 | **The Traitor** | One of your own opens a gate from inside. Hold a fight on two fronts. Defeat the boss. | Talk the traitor down; inner gate intact |
 | 8 | **The Last Wall** | Everything comes at once, through every hole you left. Hold the throne. After 12 turns the reinforcements arrive. | None |
 
 Chapter 5 sits in the middle on purpose, to break up seven defenses with one attack.
 
 ## Cast
 
-About 14 units, 8 to 10 deployed, so everyone matters. Anyone can die for good, the lord included. You lose only if the throne falls or everyone is dead.
+First pitch, for Tyler to edit. 13 units: 4 able at the start, 4 incapacitated, 5 who join later. Anyone can die for good, the lord included. You lose only if the throne falls or no unit able to fight is left.
 
-- **The remnants (6):** the lord (a young castellan), an old knight, an archer, a cavalier, a cleric, a mason
-- **Join in chapters 2 to 4 (5):** mage, thief, fighter, myrmidon, pegasus knight
-- **Join in chapters 5 to 7 (3):** a freed prisoner, an enemy deserter, a relief scout
+**Able in chapter 1**
 
-The **mason** is the signature unit: a weak fighter who can patch a damaged wall in the middle of a battle, and who does the repairs in the lull.
+| Name | Class | Who they are |
+|---|---|---|
+| **Tamsin** | Lord | 19. Castellan since yesterday, when her father died on the wall. Gives orders she is not sure of. |
+| **Harrod** | Knight | 58. Has served three castellans. Certain that relief is coming, because it always has. |
+| **Joss** | Cavalier | Rode out in the last charge and was the only one to ride back. Starts wounded, beside the nurse. |
+| **Odo** | Mason | Built half the walls that just fell. Weak in a fight, patches walls in battle, and does the repairs in the lull. |
 
-The **blacksmith**, **herbalist** and **nurse** are residents: green units who do not fight and can be killed.
+**Incapacitated at the start**
+
+| Name | Class | Who they are | Why wake them first |
+|---|---|---|---|
+| **Wren** | Archer | A poacher given a choice between the noose and the wall. | The only one who can use the ballistae |
+| **Pell** | Cleric | Prayed with the dying until she collapsed. No longer sure anyone was listening. | Healing during battle |
+| **Bram** | Fighter | A farmer whose village is the burned one outside. | Strong, and wants to go out there |
+| **Kesh** | Myrmidon | A hired sword who was never paid. Good company, asks too many questions about the relief. | The best fighter of the four |
+
+**Join later**
+
+| Name | Class | Joins | Who they are |
+|---|---|---|---|
+| **Lio** | Thief | Ch. 2 | A looter caught in the ruined west wing. Knows where the caches are. |
+| **Ilse** | Mage | Ch. 3 | A scholar who came to study the castle and got stuck in it. |
+| **Sefa** | Pegasus knight | Ch. 4 | A messenger from the reinforcements. Her letter is nine days old. |
+| **Dorran** | Mercenary | Ch. 5 | A prisoner in the enemy camp, freed if you reach him. |
+| **Vikt** | Sapper | Ch. 6 | An enemy deserter who knows how to bring walls down, including yours. |
+
+**Residents** (green, do not fight, can be killed): **Gunda** the blacksmith, **Fenn** the herbalist, **Mirel** the nurse.
+
+**Enemy commander:** **Marshal Roake**, patient and polite, who sends terms before every assault.
+
+**The traitor:** Kesh. He has worked out that nobody can promise relief, and trades a gate for the garrison's lives. The questions he asks from the start are the clue. Any unit can talk him down in chapter 7 instead of killing him. If he is dead or never woke, a frightened guard opens the gate instead.
+
+## Chapter 1 in detail
+
+A small roster and a small fight, so there is room to teach.
+
+1. Tamsin, Harrod and Odo start in the courtyard. Joss starts at the infirmary, badly hurt, with Mirel next to him. Wren, Pell, Bram and Kesh lie in the beds.
+2. **Healing lesson:** on turn 1 Mirel heals Joss in a short scene and says it plainly: she can do this once now, and after this only between battles. Joss is mounted, so he still reaches the front in time.
+3. The Vanguard comes through the breached west wall and at the main gate.
+4. In the first lull, Mirel's hours are the lesson: heal the hurt, or get one of the four back up. You cannot do everything.
 
 ## Story outline
 
@@ -129,13 +166,12 @@ From Tyler:
 Suggested by Claude, open to change:
 
 - News comes between chapters and never settles the question: a late rider, smoke on the wrong horizon, a letter that contradicts the last one.
-- The traitor in chapter 7 is someone who has decided nobody is coming.
+- Kesh, the traitor in chapter 7, has decided nobody is coming. Harrod never stops believing it.
 - Chapter 8 does not say how long you must hold, so the relief is a surprise. The objective reads only "Hold the throne".
 - Every scene needs a version for when the lord is dead.
 
 ## Still to design
 
-- Which unit is the traitor, and whether the player can work it out early
 - What happens to repairs if the mason dies (proposal: they cost double the hours)
 - Exact stats, growths, items and enemy lists
 - The finished tile map, and which existing castle tileset to use

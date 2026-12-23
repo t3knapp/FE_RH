@@ -20,3 +20,5 @@
 2026-12-23 - Reworked the design around Tyler's ideas: remnants, residents, time between chapters, loot outside the walls, new lose conditions.
 
 2026-12-23 - Residents became killable green units with production during battle.
+
+2026-12-23 - Pitched a named cast and a detailed chapter 1. Waiting on Tyler's edits.

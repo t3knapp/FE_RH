@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-23 - Small starting roster, others incapacitated
+
+- **Why:** Tyler's idea: few units in chapter 1, some start incapacitated, and one starts near the nurse as the healing tutorial.
+- **Filled in by Claude, open to change:** the nurse's hours get people back up; anyone left recovers after chapter 4; the whole named cast.
+- **Alternatives rejected:** six able units at the start
+
 ## 2026-12-23 - Residents are green units who can die
 
 - **Why:** Tyler's idea: the blacksmith, nurse and herbalist can be killed, and can be risked in battle for extra production about every two turns, collected at the end of the chapter. Wounds carry over and only the nurse heals between chapters.
