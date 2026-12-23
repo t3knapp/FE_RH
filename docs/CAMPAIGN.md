@@ -110,41 +110,7 @@ Chapter 5 sits in the middle on purpose, to break up seven defenses with one att
 
 ## Cast
 
-First pitch, for Tyler to edit. 13 units: 4 able at the start, 4 incapacitated, 5 who join later. Anyone can die for good, the lord included. You lose only if the throne falls or no unit able to fight is left.
-
-**Able in chapter 1**
-
-| Name | Class | Who they are |
-|---|---|---|
-| **Tamsin** | Lord | 19. Castellan since yesterday, when her father died on the wall. Gives orders she is not sure of. |
-| **Harrod** | Knight | 58. Has served three castellans. Certain that relief is coming, because it always has. |
-| **Joss** | Cavalier | Rode out in the last charge and was the only one to ride back. Starts wounded, beside the nurse. |
-| **Odo** | Mason | Built half the walls that just fell. Weak in a fight, patches walls in battle, and does the repairs in the lull. |
-
-**Incapacitated at the start**
-
-| Name | Class | Who they are | Why wake them first |
-|---|---|---|---|
-| **Wren** | Archer | A poacher given a choice between the noose and the wall. | The only one who can use the ballistae |
-| **Pell** | Cleric | Prayed with the dying until she collapsed. No longer sure anyone was listening. | Healing during battle |
-| **Bram** | Fighter | A farmer whose village is the burned one outside. | Strong, and wants to go out there |
-| **Kesh** | Myrmidon | A hired sword who was never paid. Good company, asks too many questions about the relief. | The best fighter of the four |
-
-**Join later**
-
-| Name | Class | Joins | Who they are |
-|---|---|---|---|
-| **Lio** | Thief | Ch. 2 | A looter caught in the ruined west wing. Knows where the caches are. |
-| **Ilse** | Mage | Ch. 3 | A scholar who came to study the castle and got stuck in it. |
-| **Sefa** | Pegasus knight | Ch. 4 | A messenger from the reinforcements. Her letter is nine days old. |
-| **Dorran** | Mercenary | Ch. 5 | A prisoner in the enemy camp, freed if you reach him. |
-| **Vikt** | Sapper | Ch. 6 | An enemy deserter who knows how to bring walls down, including yours. |
-
-**Residents** (green, do not fight, can be killed): **Gunda** the blacksmith, **Fenn** the herbalist, **Mirel** the nurse.
-
-**Enemy commander:** **Marshal Roake**, patient and polite, who sends terms before every assault.
-
-**The traitor:** Kesh. He has worked out that nobody can promise relief, and trades a gate for the garrison's lives. The questions he asks from the start are the clue. Any unit can talk him down in chapter 7 instead of killing him. If he is dead or never woke, a frightened guard opens the gate instead.
+13 playable units and 3 residents: see [CAST.md](CAST.md). Four are able in chapter 1, four start incapacitated and five join later. Anyone can die for good, the lord included. You lose only if the throne falls or no unit able to fight is left.
 
 ## Chapter 1 in detail
 
@@ -173,5 +139,5 @@ Suggested by Claude, open to change:
 ## Still to design
 
 - What happens to repairs if the mason dies (proposal: they cost double the hours)
-- Exact stats, growths, items and enemy lists
+- Exact stats, growths, items (see [CAST.md](CAST.md)) and enemy lists
 - The finished tile map, and which existing castle tileset to use

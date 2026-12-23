@@ -22,3 +22,5 @@
 2026-12-23 - Residents became killable green units with production during battle.
 
 2026-12-23 - Pitched a named cast and a detailed chapter 1. Waiting on Tyler's edits.
+
+2026-12-23 - Moved the cast to `docs/CAST.md` with classes, promotions, backups per assault and bonds.

@@ -4,7 +4,7 @@
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
-> Concept chosen 2026-12-23: The Long Siege. Chapters, map and cast are in [CAMPAIGN.md](CAMPAIGN.md), background in [RESEARCH.md](RESEARCH.md). Numbers are starting proposals.
+> Concept chosen 2026-12-23: The Long Siege. Chapters and map are in [CAMPAIGN.md](CAMPAIGN.md), characters and classes in [CAST.md](CAST.md), background in [RESEARCH.md](RESEARCH.md). Numbers are starting proposals.
 
 ## 1. Goal
 
@@ -16,6 +16,7 @@ Working title: **The Long Siege**.
 
 - A full-length campaign, route splits or a world map
 - A skill system, new weapon types or a rework of core combat math
+- New classes beyond the Mason and the Sapper
 - Random maps or roguelite runs
 - A new engine, or support for other Fire Emblem games
 - A public release
@@ -72,6 +73,12 @@ Working title: **The Long Siege**.
 - **B22:** Any unit can die for good, including the lord, and the campaign continues.
 - **B23:** Reinforcements are announced at least one turn before they arrive.
 
+**Classes**
+
+- **B35:** A unit's promotion offers the choices listed for them in `CAST.md`.
+- **B36:** Archers, Snipers and Sappers can fire ballistae. No other class can.
+- **B37:** Sappers, on either side, deal extra damage to walls and rubble.
+
 **Build**
 
 - **B24:** One command turns a clean US ROM and the repo into the hacked ROM.
@@ -116,11 +123,11 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build pipeline** - covers B24, B25. A clean ROM goes in; a ROM with one changed line of text comes out.
 - **M2: Lasting damage** - covers B1, B2, B4 to B7 (sections only for B6), B18, B21, B22, with a placeholder map and two test chapters
-- **M3: Pushing out** - covers B3, B8, B9, B10
+- **M3: Pushing out** - covers B3, B8, B9, B10, B36, B37
 - **M4: The lull** - covers B11 to B17, B31 to B33, and the rest of B6
 - **M5: Residents in battle** - covers B26 to B30
 - **M6: First playable** - covers B23, B34. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
-- **M7: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
+- **M7: Full campaign** - covers B19, B20, B35. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks
 
