@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-23 - Residents are green units who can die
+
+- **Why:** Tyler's idea: the blacksmith, nurse and herbalist can be killed, and can be risked in battle for extra production about every two turns.
+- **Filled in by Claude, open to change:** the shelter or work choice, a player unit collecting in person, the cap of 4, small free production.
+- **Alternatives rejected:** residents who exist only in the menu between chapters
+
 ## 2026-12-23 - Remnants, residents, time, and new lose conditions
 
 - **Why:** Tyler's ideas: play the remnants after a huge siege; a blacksmith, herbalist and nurse with limited time between chapters; rewards outside the gates and in ruins; an attackable infirmary near the throne; lose only by losing the throne or everyone. The second wave beats the reinforcements to the castle; whether relief comes stays unclear until the last chapter is cleared.

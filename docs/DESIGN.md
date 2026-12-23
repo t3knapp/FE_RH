@@ -48,6 +48,14 @@ Working title: **The Long Siege**.
 - **B16:** The nurse's job heals wounded units. Units otherwise start the next chapter with the health they ended the last one with.
 - **B17:** An enemy that reaches the infirmary can sack it. The nurse then has no job to offer in the next lull, and is back for the one after.
 
+**Residents in battle**
+
+- **B26:** Before each chapter the player sets each living resident to shelter or work. A sheltered resident is not on the map and cannot be hurt, but makes nothing.
+- **B27:** A working resident stands at their station as a green (other) unit that enemies can attack and kill.
+- **B28:** A working resident has a production action ready every second turn. A player unit next to them uses it. Unused actions do not stack, and each resident has at most 4 per chapter.
+- **B29:** Production in battle costs no hours or salvage, and adds to what the lull provides.
+- **B30:** A resident who dies is gone for the rest of the game, along with their lull jobs. Losing residents never loses the game.
+
 **Assaults**
 
 - **B18:** Enemies marked as sappers go for the nearest standing section and attack it instead of chasing units.
@@ -70,10 +78,11 @@ C source for the siege code ------------------+--> build script --> hacked ROM
 clean US ROM (local only, never committed) ---+
 ```
 
-- **Siege state:** one permanent event flag per section and per cache, plus one for the infirmary. The game already saves 200 permanent flags, so these should need no save format change. Where the salvage count lives is still open.
+- **Siege state:** one permanent event flag per section, per cache and per resident (alive or dead), plus one for the infirmary. The game already saves 200 permanent flags, so these should need no save format change. Where the salvage count lives is still open.
 - **Chapter start:** reads the flags and applies breached tiles and remaining caches to the shared map.
 - **Breach:** when a wall or gate falls, sets that section's flag.
 - **Gates:** opening and closing needs a new unit command.
+- **Residents:** placed by the chapter start as green units if alive and set to work. They hold still. Production is a new unit command, offered next to a resident who is ready.
 - **Lull screen:** a new menu between chapters that lists the residents, spends hours and salvage, and applies the results.
 - **Wounds:** the original game refills health between chapters in a few known places (`bmio.c`, `bmsave.c`, `eventcall.c` in the decomp). B16 means changing those.
 - **Losing:** the original game already ends when no player units are left. A lord's death ends it only because their death entry says so, so B22 is a data choice.
@@ -101,8 +110,9 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 - **M2: Lasting damage** - covers B1, B2, B4 to B7 (sections only for B6), B18, B21, B22, with a placeholder map and two test chapters
 - **M3: Pushing out** - covers B3, B8, B9, B10
 - **M4: The lull** - covers B11 to B17, and the rest of B6
-- **M5: First playable** - covers B23. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
-- **M6: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
+- **M5: Residents in battle** - covers B26 to B30
+- **M6: First playable** - covers B23. The real map and chapters 1 to 3. Decide here if the idea is fun before making more.
+- **M7: Full campaign** - covers B19, B20. Chapters 4 to 8 and a balance pass.
 
 ## 7. Open questions and risks
 
@@ -114,9 +124,9 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 **Risks**
 
-- **Repetition:** eight chapters on one map must each pose a new problem. M5 is the checkpoint.
+- **Repetition:** eight chapters on one map must each pose a new problem. M6 is the checkpoint.
 - **Death spiral:** breaches, wounds and deaths all carry over, so one bad chapter can sink a run. Fixed hours, supplies outside the walls, new recruits and B20 are the guards.
-- **Stalling to heal:** if wounds carry over, players may drag out a won fight to heal up. Turn limits on defense chapters help; chapters 3, 5 and 7 need another answer.
+- **Stalling to heal:** if wounds carry over, players may drag out a won fight to heal up. The same goes for production, which is why B28 has a cap. Turn limits on defense chapters help; chapters 3, 5 and 7 need another answer.
 - **Story with no safe characters:** if the lord can die, every later scene needs a version without them.
 - **Balance range:** an intact castle and a ruined one must both be fair, so playtesting costs more per chapter.
 - **Emulator tests:** we have not shown that scripted tests in mGBA work for this. Without them, some behaviors need a manual checklist, which the testing rules would have to allow.

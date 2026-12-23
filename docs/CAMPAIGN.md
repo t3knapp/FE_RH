@@ -70,6 +70,23 @@ You get **4 hours**, plus 1 for each optional objective. Hours do not carry over
 - **Objectives buy time. Pushing out buys salvage.** A pure turtle has hours but nothing to build with.
 - **Wounds carry over.** Without the nurse, a hurt unit starts the next fight hurt.
 
+## Residents in battle
+
+The blacksmith, herbalist and nurse are green units who can be killed for good. Before each chapter you choose, for each of them:
+
+- **Shelter:** they hide in the keep. Safe, but they make nothing.
+- **Work:** they stay at their station on the map, where enemies can reach them. Every second turn they have a production action ready, and one of your units standing next to them uses it.
+
+| Resident | Station | Production action |
+|---|---|---|
+| Blacksmith | Smithy, in the courtyard | Restore 10 uses to one weapon |
+| Herbalist | Herb garden, in the courtyard | One vulnerary, or one antitoxin |
+| Nurse | Infirmary, by the throne | Heal the unit next to them by 20 HP |
+
+These are smaller than the lull jobs but free, up to 4 per resident per chapter. The price is the danger, and pulling a fighter off the wall to collect. The smithy and garden are more exposed than the infirmary, so those two are the bigger gamble.
+
+If a resident dies, their lull jobs are gone too.
+
 ## The eight assaults
 
 Each one asks a different question of the same map.
@@ -97,7 +114,7 @@ About 14 units, 8 to 10 deployed, so everyone matters. Anyone can die for good, 
 
 The **mason** is the signature unit: a weak fighter who can patch a damaged wall in the middle of a battle, and who does the repairs in the lull.
 
-The **blacksmith**, **herbalist** and **nurse** are residents. They do not fight.
+The **blacksmith**, **herbalist** and **nurse** are residents: green units who do not fight and can be killed.
 
 ## Story outline
 
@@ -118,6 +135,5 @@ Suggested by Claude, open to change:
 
 - Which unit is the traitor, and whether the player can work it out early
 - What happens to repairs if the mason dies (proposal: they cost double the hours)
-- Whether the smithy and herb garden can be sacked like the infirmary
 - Exact stats, growths, items and enemy lists
 - The finished tile map, and which existing castle tileset to use
