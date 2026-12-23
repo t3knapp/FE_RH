@@ -2,6 +2,8 @@
 
 A pitch for Tyler to edit. 13 playable units, 3 residents. Class facts were read from the Sacred Stones decomp (`src/data_classes.c`, `src/classchg-data.c`) on 2026-12-23. Levels and roles are proposals.
 
+**Class picks are on hold.** Tyler wants to start from the list of original classes in [CLASSES.md](CLASSES.md), then choose.
+
 ## The idea: hold or ride
 
 Sacred Stones already gives almost every class a choice of two promotions. In this hack that choice carries one question: **does this person hold the castle, or ride out of it?** Holders are better on a wall or in a gap. Riders are better at reaching loot and getting home.
