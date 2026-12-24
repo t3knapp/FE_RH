@@ -2,6 +2,11 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-24 - Learn by building chapter 1 first
+
+- **Why:** Tyler: "start by building a first chapter and tweaking and learning what feels good and what doesn't." The raider stays.
+- **Alternatives rejected:** building every system before playing anything
+
 ## 2026-12-24 - Castle layout and class list are the working versions
 
 - **Why:** Tyler said "okay for now" to the castle map and named no missing classes. Both can still change.

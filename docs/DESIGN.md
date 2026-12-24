@@ -135,6 +135,8 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 ## 6. Milestones
 
+Before M0, a chapter 1 prototype, if Tyler declares it a spike: see [PROTOTYPE.md](PROTOTYPE.md). Tyler wants to start by building and tweaking a first chapter, so what it teaches may change the milestones below.
+
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build pipeline** - covers B24, B25. A clean ROM goes in; a ROM with one changed line of text comes out.
 - **M2: Lasting damage** - covers B1, B2, B4 to B7 (sections only for B6), B18, B21, B22, with a placeholder map and two test chapters
@@ -153,11 +155,11 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 1. Do the class goals in TRAINING.md look right, and is any favorite class missing?
 2. Who makes the art? (Story: Tyler gives outlines; Claude drafts dialogue from them for Tyler to edit.)
 3. How hard should it be? The draft assumes roughly Sacred Stones hard mode.
-4. Is a clean US ROM available on the PC? M1 needs one.
+4. Is a clean US ROM available on the PC? The prototype and M1 need one.
 
 **Risks**
 
-- **Repetition:** eight chapters on one map must each pose a new problem. M8 is the checkpoint, though a rough test of the lull and training should come sooner.
+- **Repetition:** eight chapters on one map must each pose a new problem. The chapter 1 prototype is the first checkpoint and M8 the second.
 - **Death spiral:** breaches, wounds and deaths all carry over, so one bad chapter can sink a run. Fixed hours, supplies outside the walls, new recruits and B20 are the guards.
 - **Stalling to heal:** if wounds carry over, players may drag out a won fight to heal up. The same goes for production, which is why B28 has a cap. Turn limits on defense chapters help; chapters 3, 5 and 7 need another answer.
 - **Story with no safe characters:** if the lord can die, every later scene needs a version without them.
