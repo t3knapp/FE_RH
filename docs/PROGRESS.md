@@ -32,3 +32,5 @@
 2026-12-23 - Tyler liked the growth direction. Added `docs/TRAINING.md`, growth behaviors B38 to B47, and rebuilt the cast on original classes.
 
 2026-12-23 - Drew the castle map sketch (`docs/castle-map.png`) and measured travel distances.
+
+2026-12-24 - Castle map okay for now. Designed chapter 1 on paper (`docs/chapters/01-vanguard.md`). Next: Tyler's reaction, then chapter 2 or a playable test.

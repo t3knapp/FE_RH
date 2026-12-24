@@ -2,6 +2,11 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-24 - Castle layout and class list are the working versions
+
+- **Why:** Tyler said "okay for now" to the castle map and named no missing classes. Both can still change.
+- **Alternatives rejected:** none yet
+
 ## 2026-12-23 - Growth works like Three Houses
 
 - **Why:** Tyler loved planning growth in Three Houses, wants it driven by weapon supply and choke points, and said to keep going with this plan.

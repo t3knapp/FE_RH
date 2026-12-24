@@ -120,14 +120,9 @@ Chapter 5 sits in the middle on purpose, to break up seven defenses with one att
 
 13 playable units and 3 residents: see [CAST.md](CAST.md). Four are able in chapter 1, four start incapacitated and five join later. Anyone can die for good, the lord included. You lose only if the throne falls or no unit able to fight is left.
 
-## Chapter 1 in detail
+## Chapters in detail
 
-A small roster and a small fight, so there is room to teach.
-
-1. Tamsin, Harrod and Odo start in the courtyard. Joss starts at the infirmary, badly hurt, with Mirel next to him. Wren, Pell, Bram and Kesh lie in the beds.
-2. **Healing lesson:** on turn 1 Mirel heals Joss in a short scene and says it plainly: she can do this once now, and after this only between battles. Joss is mounted, so he still reaches the front in time.
-3. The Vanguard comes through the breached west wall and at the main gate.
-4. In the first lull, Mirel's hours are the lesson: heal the hurt, or get one of the four back up. You cannot do everything.
+- [Chapter 1: The Vanguard](chapters/01-vanguard.md)
 
 ## Story outline
 
