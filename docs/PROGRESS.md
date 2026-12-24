@@ -4,10 +4,10 @@
 
 ## Current state
 
-- **Done:** nothing yet
-- **In progress:** design session. Concept is The Long Siege; `docs/DESIGN.md` and `docs/CAMPAIGN.md` drafted
-- **Next:** Tyler declares the chapter 1 prototype a spike (`docs/PROTOTYPE.md`) and supplies a clean US ROM, then build it
-- **Blocked:** no code until the spike is declared or `docs/DESIGN.md` is approved
+- **Done:** chapter 1 prototype, version 1, built and played by script on a stand-in ROM (`spikes/chapter-1/README.md`)
+- **In progress:** design session. `docs/DESIGN.md` is still a draft
+- **Next:** build version 1 from Tyler's ROM, check menus and battle animations, then Tyler plays it and says what to tweak
+- **Blocked:** waiting for Tyler's clean US ROM, in its own folder on their PC (expected 2026-12-25)
 
 ## Log
 
@@ -36,3 +36,5 @@
 2026-12-24 - Castle map okay for now. Designed chapter 1 on paper (`docs/chapters/01-vanguard.md`). Next: Tyler's reaction, then chapter 2 or a playable test.
 
 2026-12-24 - Raider stays. Tyler wants to learn by building chapter 1. Wrote the prototype plan and checked that the build tools work.
+
+2026-12-24 - Tyler declared the prototype a spike. Built version 1: map, units, timed events, Patch, raider, caches, win and lose conditions. Next: the real ROM.

@@ -1,0 +1,125 @@
+# Every number worth changing lives here. Edit, then run build.py.
+version = 1
+
+[chapter]
+hold_turns = 6          # you win at the start of the turn after this one
+captain_turn = 4        # the captain stops watching and rides
+reinforcement_turn = 4  # the two late soldiers appear (announced one turn before)
+exp_multiplier = 2
+
+[gate]
+health = 45             # each half of the gate; the two halves break separately
+patch = 10              # what Odo restores to each half
+
+[rubble]
+move_cost = 2
+avoid = 20
+defence = 1
+
+# stats: health, strength, skill, speed, luck, defence, resistance.
+# These are the totals you see in the game; the build works out the rest.
+# id is the game's character slot. face is a portrait number, 0 for none.
+
+[player.tamsin]
+id = 0x01
+name = "Tamsin"
+class = "EIRIKA_LORD"
+face = 0x02
+level = 2
+at = [14, 12]
+stats = [18, 5, 8, 9, 5, 4, 2]
+weapon = "SWORD_IRON"
+
+[player.harrod]
+id = 0x03
+name = "Harrod"
+class = "ARMOR_KNIGHT"
+face = 0x05
+level = 3
+at = [13, 14]
+stats = [22, 7, 4, 2, 3, 10, 1]
+weapon = "LANCE_IRON"
+
+[player.joss]
+id = 0x11
+name = "Joss"
+class = "CAVALIER"
+face = 0x18
+level = 2
+at = [10, 6]
+stats = [21, 6, 5, 6, 4, 6, 1]
+weapon = "LANCE_IRON"
+start_health = 6        # before Mirel heals him in the opening scene
+
+[player.odo]
+id = 0x0A
+name = "Odo"
+class = "FIGHTER"
+face = 0x0E
+level = 1
+at = [16, 14]
+stats = [20, 5, 3, 3, 3, 4, 0]
+weapon = "AXE_IRON"
+
+[resident.mirel]
+id = 0x0D               # the enemies' "leave her alone" behaviour looks for this slot
+name = "Mirel"
+class = "CLERIC"
+face = 0x11
+level = 1
+at = [9, 5]
+stats = [16, 1, 2, 2, 3, 0, 6]
+
+# plan: "throne" walks to the throne, "gate" breaks walls then hunts,
+# "infirmary" goes for the beds, "wait" stands still until captain_turn.
+
+[enemy.west_soldiers]
+id = 0x84
+name = "Soldier"
+class = "SOLDIER"
+level = 2
+at = [[5, 20], [4, 21]]
+stats = [18, 4, 1, 2, 0, 1, 0]
+weapon = "LANCE_IRON"
+plan = "throne"
+
+[enemy.raider]
+id = 0x85
+name = "Raider"
+class = "BRIGAND"
+level = 2
+at = [[5, 21]]
+stats = [20, 4, 1, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "infirmary"
+
+[enemy.gate_brigands]
+id = 0x86
+name = "Brigand"
+class = "BRIGAND"
+level = 2
+at = [[14, 24], [17, 24]]
+stats = [20, 4, 1, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "gate"
+
+[enemy.captain]
+id = 0x87
+name = "Captain"
+class = "CAVALIER"
+level = 5
+at = [[15, 22]]
+stats = [24, 7, 4, 6, 2, 7, 1]
+weapon = "LANCE_IRON"
+plan = "wait"
+
+[enemy.late_soldiers]
+id = 0x88
+name = "Soldier"
+class = "SOLDIER"
+level = 2
+at = [[4, 17], [4, 18]]
+stats = [18, 4, 1, 2, 0, 1, 0]
+weapon = "LANCE_IRON"
+plan = "throne"
+late = true

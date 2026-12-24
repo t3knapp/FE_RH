@@ -1,6 +1,6 @@
 # Chapter 1 prototype plan
 
-The simplest version of [chapter 1](chapters/01-vanguard.md) you can play, built to learn what feels good. Not started: it waits for Tyler to declare it a spike (see `CLAUDE.md`, section 3).
+The simplest version of [chapter 1](chapters/01-vanguard.md) you can play, built to learn what feels good. Tyler declared it a spike on 2026-12-24. Version 1 is built in [`spikes/chapter-1`](../spikes/chapter-1/README.md) and waits for the real game file.
 
 ## The question it answers
 
@@ -37,12 +37,12 @@ Unit stats, enemy positions, gate health and turn counts live in one small file 
 
 ## How it is built
 
-- **Method:** buildfile. Event Assembler applies text files and compiled C to a clean ROM.
-- **Checked on 2026-12-24 in the cloud workspace:** the Event Assembler core ([ColorzCore](https://github.com/FireEmblemUniverse/ColorzCore)) and the compiler from the decomp community ([agbcc](https://github.com/pret/agbcc)) both build there. Nothing has been applied to a ROM yet.
+- **Method:** C code compiled against the community's decompiled source, then added to a clean ROM by one Python script. This replaced Event Assembler; see `DECISIONS.md`.
+- **Checked on 2026-12-24:** builds and plays from start to finish in an emulator, on a stand-in for the real game file. Battle animations and menus still need the real file.
 - **Where it lives:** `spikes/chapter-1/`. By our rules it is never merged as it is, and it ends with a note in `DESIGN.md` on what we learned.
 
 ## What Tyler needs
 
 - **The game:** your own copy of Fire Emblem: The Sacred Stones, **US version**, as a `.gba` file. Its SHA-1 must be `c25b145e37456171ada4b0d440bf88a19f4d509f`; the build checks this and says so if it is wrong. The European and Japanese versions will not work.
-- **Where to put it:** a new folder on your PC with only that file in it. Never in the GitHub repository. `.gitignore` should block `.gba` files before any building starts.
+- **Where to put it:** a new folder on your PC with only that file in it. Never in the GitHub repository. `.gitignore` blocks `.gba` files.
 - **To play:** the [mGBA](https://mgba.io) emulator.

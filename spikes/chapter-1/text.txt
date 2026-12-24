@@ -1,0 +1,102 @@
+# Everything the chapter says. "## NAME" starts an entry; blank lines are ignored.
+# [A] waits for a button. [Left]/[Right] pick a speaker's side, [Face:11] loads a portrait.
+# Keep lines under about 28 characters: two lines fit in a box.
+
+## CHAPTER_TITLE
+The Vanguard
+
+## GOAL_WINDOW
+Hold the throne
+
+## GOAL_STATUS
+Hold for six turns
+
+## PATCH_HELP
+Repair the main gate from
+the tile beside it.
+
+## SCENE_HEAL
+[Left][Face:11][Right][Face:18]
+[Left]There. That is the last
+of the good thread.[A]
+[Right]I can ride.[A]
+[Left]You can sit on a horse.
+Listen to me.[A]
+After today I get one night
+between fights, and there are[A]
+four more in these beds.[A]
+Do not make me choose
+you again.[A]
+
+## TIP_GOAL
+Hold the throne for six turns.
+If an enemy reaches it, you lose.[A]
+
+## TIP_GAPS
+The west wall is already down.
+Two gaps lead out of the ruins,[A]
+each one tile wide. One fighter
+in a gap is as good as a wall.[A]
+Rubble is slow to cross, but
+it shelters whoever stands in it.[A]
+
+## TIP_GATE
+Brigands are breaking the gate.
+Stand Odo right behind it and[A]
+choose Patch to repair it.
+Point at the gate for its health.[A]
+
+## WARN_HORNS
+Horns in the west! Two more
+soldiers will reach the breach[A]
+next turn.[A]
+
+## WARN_CAPTAIN
+The captain rides for the gate.
+His lance beats Tamsin's sword.[A]
+Send two others, or keep the
+gate standing between you.[A]
+
+## SACKED
+The infirmary is sacked. Mirel
+is safe, but her stores are gone.[A]
+She cannot heal anyone
+tonight.[A]
+
+## THRONE_LOST
+The throne is taken.
+The castle falls.[A]
+
+## CACHE_SALVAGE
+Two loads of good timber
+and iron. Salvage for repairs.[A]
+
+## CACHE_BOW
+An iron bow, still strung.
+Someone will want this.[A]
+
+## ENDING
+They are pulling back. A rider
+leaves a letter at the gate.[A]
+"To the keeper of the castle:
+You held well today.[A]
+My engineers send their regards
+to your west wall.[A]
+I hope your wounded sleep.
+Marshal Roake"[A]
+
+## END_GATE
+The main gate is still standing.
+That saves an hour tonight.[A]
+
+## END_CACHE
+You searched the west wing.
+That saves an hour tonight.[A]
+
+## END_SACKED
+The infirmary was sacked.
+Nobody heals tonight.[A]
+
+## END_THANKS
+End of the chapter 1 test.
+What felt good? What did not?[A]

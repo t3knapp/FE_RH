@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Play the chapter by script and check what happens. Takes under a minute.
+
+    python3 testing/test_chapter.py build/the-long-siege.gba
+
+Battle animations are switched off. Moves are written for the positions in tuning.toml
+version 1; after moving units, expect to update them.
+"""
+
+import struct
+import subprocess
+import sys
+import tomllib
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent.parent
+TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
+TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
+
+PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
+CHARACTERS = 0x08803D64
+ARMIES = {"blue": (0x0202BE4C, 8), "red": (0x0202CFBC, 12), "green": (0x0202DDCC, 4)}
+ACTED, DEAD = 0x2, 0x4
+
+
+def message_names():
+    lines = (HERE / "build/generated.h").read_text().splitlines()
+    pairs = [line.split()[1:] for line in lines if line.startswith("#define MSG_") and "MSG_FIRST" not in line]
+    return {int(value): name[4:] for name, value in pairs}
+
+
+class Game:
+    def __init__(self, rom):
+        self.names, self.seen, self.log = message_names(), [], []
+        self.process = subprocess.Popen([HERE / "build/harness", rom], stdin=-1, stdout=-1, text=True)
+        self.wait(400)
+        for _ in range(11):
+            self.press("S", 9)
+        self.wait(700)
+        self.take_control()
+        for _ in range(20):
+            if self.turn == 0:
+                self.wait(30)
+        self.send(f"p {PLAY_STATE + 0x42:x} 22")  # battle animations off
+
+    def send(self, order):
+        self.process.stdin.write(order + "\n")
+        self.process.stdin.flush()
+
+    def read(self, address, size):
+        self.send(f"r {address:x} {size}")
+        return bytes.fromhex(self.process.stdout.readline())
+
+    def wait(self, frames):
+        self.send(f"w {frames}")
+
+    def press(self, key, then=10):
+        self.send(f"k {key} 3")
+        self.wait(then)
+
+    @property
+    def turn(self):
+        return struct.unpack("<H", self.read(PLAY_STATE + 0x10, 2))[0]
+
+    def cursor(self):
+        return struct.unpack("<hh", self.read(BATTLE_STATE + 0x14, 4))
+
+    def units(self, army):
+        start, count = ARMIES[army]
+        data = self.read(start, count * 0x48)
+        for at in range(0, len(data), 0x48):
+            u = data[at : at + 0x48]
+            character, state = struct.unpack_from("<I", u)[0], struct.unpack_from("<I", u, 12)[0]
+            if character:
+                yield dict(id=(character - CHARACTERS) // 52 + 1, state=state, at=(u[16], u[17]), health=u[19], items=u[30:40:2])
+
+    def unit(self, number):
+        return next(u for army in ARMIES for u in self.units(army) if u["id"] == number)
+
+    def gate(self):
+        data = self.read(TRAPS, 64)
+        return [data[i + 3] for i in range(0, 64, 8) if data[i + 2] == 2]
+
+    def restarted(self):
+        return self.turn == 0 and any(self.units("blue"))
+
+    def take_control(self, tries=250):
+        """Press A through scenes and enemy turns until the cursor answers. False if the game restarted."""
+        for i in range(tries):
+            message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
+            if message and not message.startswith("NAME_") and message not in self.seen:
+                self.seen.append(message)
+            if len(self.seen) > 3 and self.restarted():
+                return False
+            opening = self.turn == 0 and len(self.seen) <= 3
+            if opening or self.turn > 0 and self.read(PLAY_STATE + 0xF, 1)[0] == 0:
+                before = self.cursor()
+                self.press("D", 8)
+                after = self.cursor()
+                self.press("U", 8)
+                if after != before:
+                    return True
+                if self.cursor() != before:
+                    self.press("D", 8)
+                    return True
+            self.press("B" if i % 6 == 5 else "A", 21)  # B closes a menu that a stray A opened
+        raise AssertionError("the game stopped answering")
+
+    def back_out(self):
+        """The last A press that closed a message may also have picked a unit up."""
+        for _ in range(3):
+            self.press("B")
+        self.wait(30)
+
+    def point(self, x, y):
+        for _ in range(60):
+            cx, cy = self.cursor()
+            if (cx, cy) == (x, y):
+                return
+            self.press("R" if cx < x else "L" if cx > x else "D" if cy < y else "U", 5)
+        raise AssertionError(f"the cursor never reached {x}, {y}")
+
+    def command(self, number, x, y, choice):
+        """Move a unit, then pick a command: 0 is the first, -1 the last (always Wait)."""
+        self.back_out()
+        self.point(*self.unit(number)["at"])
+        self.press("A", 40)
+        self.point(x, y)
+        self.press("A", 110)
+        for _ in range(abs(choice)):
+            self.press("U" if choice < 0 else "D", 8)
+        self.press("A", 60)
+
+    def end_turn(self):
+        self.log.append((self.turn, self.gate(), [(hex(u["id"]), u["at"], u["health"]) for u in self.units("blue")]))
+        self.back_out()
+        before = self.turn
+        taken = {u["at"] for army in ARMIES for u in self.units(army) if not u["state"] & DEAD}
+        x, y = self.cursor()
+        spots = [(x + dx, y + dy) for d in range(1, 8) for dx, dy in ((d, 0), (0, -d), (-d, 0), (0, d))]
+        self.point(*next(s for s in spots if s not in taken and 0 < s[0] < 31 and 0 < s[1] < 29))
+        self.wait(10)
+        self.press("A", 40)
+        self.press("U")
+        self.press("A", 60)
+        going = self.take_control()
+        assert not going or self.turn == before + 1, "the turn did not end"
+        return going
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.wait()
+
+
+def opening_matches_tuning(game):
+    for group in ("player", "resident"):
+        for unit in TUNING[group].values():
+            found = game.unit(unit["id"])
+            assert (found["at"], found["health"]) == (tuple(unit["at"]), unit["stats"][0]), unit["name"]
+    assert "SCENE_HEAL" in game.seen, "Mirel never spoke"
+    assert game.gate() == [TUNING["gate"]["health"]] * 2
+
+
+def patching_and_loot(game):
+    game.command(ODO, 16, 17, -1)
+    game.command(TAMSIN, 11, 11, -1)
+    game.command(JOSS, 12, 8, -1)
+    game.end_turn()
+    game.command(TAMSIN, 9, 12, 0)
+    game.take_control()
+    game.end_turn()
+    before = game.gate()
+    assert max(before) < TUNING["gate"]["health"], "the brigands should have hit the gate by turn 3"
+    game.command(ODO, 16, 17, 0)
+    assert game.gate() == [h + TUNING["gate"]["patch"] for h in before], "Patch should repair both halves"
+    assert game.unit(ODO)["state"] & ACTED, "Patch should use up Odo's turn"
+    while game.turn < 6:
+        game.end_turn()
+        if len(game.gate()) == 2 and max(game.gate()) < TUNING["gate"]["health"]:
+            game.command(ODO, 16, 17, 0)
+    assert "SACKED" in game.seen, "nobody stopped the raider, so the infirmary should be sacked"
+    assert game.unit(0x0D)["health"] == TUNING["resident"]["mirel"]["stats"][0], "nobody should hurt Mirel"
+    assert game.end_turn() is False, "the chapter should end after turn 6"
+    assert game.seen[-5:] == ["ENDING", "END_GATE", "END_CACHE", "END_SACKED", "END_THANKS"], game.seen
+
+
+def throne_can_fall(game):
+    start, count = ARMIES["blue"]
+    for i, spot in enumerate([(24, 3), (24, 4), (24, 5), (24, 6)]):  # out of everyone's way
+        for offset, value in zip((0x10, 0x11), spot):
+            game.send(f"p {start + i * 0x48 + offset:x} {value:x}")
+    alive = True
+    while alive and game.turn < 7:
+        alive = game.end_turn()
+    assert not alive and "THRONE_LOST" in game.seen, game.seen
+
+
+def make_fragile(game):
+    for i, u in enumerate(list(game.units("blue"))):
+        if not u["state"] & DEAD:
+            game.send(f"p {ARMIES['blue'][0] + i * 0x48 + 0x13:x} 1")
+
+
+def lord_may_die(game):
+    while not game.unit(TAMSIN)["state"] & DEAD:
+        assert game.turn < 6, "Tamsin never died, so this run shows nothing"
+        make_fragile(game)
+        assert game.end_turn(), "the game ended before Tamsin died"
+
+
+def losing_everyone_ends_it(game):
+    joss = ARMIES["blue"][0] + 2 * 0x48  # beside the others, where the enemy will find him
+    game.send(f"p {joss + 0x10:x} {12:x}")
+    game.send(f"p {joss + 0x11:x} {11:x}")
+    alive = True
+    while alive and game.turn < 7:
+        make_fragile(game)
+        alive = game.end_turn()
+    assert not alive and "ENDING" not in game.seen, "losing everyone should end the game"
+
+
+def run(test):
+    game = Game(sys.argv[1])
+    try:
+        test(game)
+        return f"pass {test.__name__}"
+    except AssertionError as error:
+        game.send(f"s {HERE / 'build' / (test.__name__ + '.ppm')}")
+        return f"FAIL {test.__name__} - {error}\n  " + "\n  ".join(map(str, game.log))
+    finally:
+        game.close()
+
+
+def main():
+    tests = [opening_matches_tuning, patching_and_loot, throne_can_fall, lord_may_die, losing_everyone_ends_it]
+    with ThreadPoolExecutor() as pool:
+        failed = False
+        for done in as_completed(pool.submit(run, test) for test in tests):
+            print(done.result(), flush=True)
+            failed |= done.result().startswith("FAIL")
+    sys.exit(failed)
+
+
+if __name__ == "__main__":
+    main()

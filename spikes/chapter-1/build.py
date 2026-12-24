@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Build the chapter 1 prototype from your own copy of the game.
+
+    python3 build.py path/to/game.gba
+
+Writes build/the-long-siege.gba. The input file is only read, never changed.
+README.md says what to install first.
+"""
+
+import argparse
+import hashlib
+import os
+import re
+import struct
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "tools"))
+import make_map  # noqa: E402
+
+CLEAN_SHA1 = "c25b145e37456171ada4b0d440bf88a19f4d509f"
+ROM_BASE = 0x08000000
+OUR_BASE = 0x09000000  # the game fills 16 MB; everything new goes after it
+MSG_FIRST = 0x1000
+
+CHARACTER_SIZE, CLASS_SIZE, CHAPTER_SIZE, MENU_ITEM_SIZE = 52, 84, 148, 36
+WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2}
+PLANS = {
+    "throne": "AI_FIGHT, AI_PLAN_THRONE",
+    "infirmary": "AI_IGNORE, AI_PLAN_INFIRMARY",
+    "gate": "AI_FIGHT, AI_PLAN_GATE",
+    "wait": "AI_FIGHT, AI_PLAN_WAIT",
+}
+
+
+def run(cmd, **kwargs):
+    done = subprocess.run([str(c) for c in cmd], capture_output=True, **kwargs)
+    if done.returncode:
+        sys.exit(f"{Path(str(cmd[0])).name} failed:\n{done.stderr.decode(errors='replace')}")
+    return done.stdout
+
+
+# ---------------------------------------------------------------- text
+
+
+def read_text(path):
+    entries, name = {}, None
+    for line in path.read_text().splitlines():
+        if line.startswith("## "):
+            name = line[3:].strip()
+            entries[name] = []
+        elif line.strip() and not line.startswith("#"):
+            entries[name].append(line)
+    return {name: encode_text(name, lines) for name, lines in entries.items()}
+
+
+def encode_text(name, lines):
+    for line in lines:
+        shown = re.sub(r"\[.*?\]", "", line)
+        if len(shown) > 34:
+            sys.exit(f"text.txt, {name}: this line is too long for a box: {shown}")
+    text = "\n".join(lines)
+    text = re.sub(r"(\](?:\[[^\]]*\])*)\n(?=\[(?:Left|Right)\])", r"\1", text)  # a new speaker starts clean
+    codes = {"A": b"\x03", "Left": b"\x09", "Right": b"\x0c"}
+    out = b""
+    for part in re.split(r"(\[.*?\])", text):
+        if part.startswith("[Face:"):
+            out += bytes([0x10, int(part[6:-1], 16), 1])
+        elif part.startswith("["):
+            out += codes[part[1:-1]]
+        else:
+            out += part.encode("ascii").replace(b"\n", b"\x01")
+    return out + b"\0"
+
+
+# ---------------------------------------------------------------- generated source
+
+
+def everyone(tuning):
+    for group in ("player", "resident", "enemy"):
+        for key, unit in tuning[group].items():
+            yield group, key, unit
+
+
+def write_generated(tuning, text, rows, out):
+    where = {c: [(x, y) for y, row in enumerate(rows) for x, k in enumerate(row) if k == c] for c in "GHNC"}
+    chests = sorted(where["C"], key=lambda p: p[1])
+    chapter = tuning["chapter"]
+    joss = tuning["player"]["joss"]
+    defines = {
+        "MSG_FIRST": MSG_FIRST,
+        **{f"MSG_{name}": MSG_FIRST + i for i, name in enumerate(text)},
+        **{f"PID_{key.upper()}": u["id"] for _, key, u in everyone(tuning)},
+        "HOLD_TURNS": chapter["hold_turns"],
+        "CAPTAIN_TURN": chapter["captain_turn"],
+        "REINFORCEMENT_TURN": chapter["reinforcement_turn"],
+        "EXP_MULTIPLIER": chapter["exp_multiplier"],
+        "GATE_HEALTH": tuning["gate"]["health"],
+        "PATCH_AMOUNT": tuning["gate"]["patch"],
+        "JOSS_HEALTH": joss["stats"][0],
+        "JOSS_START_HEALTH": joss["start_health"],
+        "GATE_X": where["G"][0][0],
+        "GATE_Y": where["G"][0][1],
+        "THRONE_X": where["H"][0][0],
+        "THRONE_Y": where["H"][0][1],
+        "INFIRMARY_X": where["N"][0][0],
+        "INFIRMARY_Y": where["N"][0][1],
+        "BOW_X": chests[0][0],
+        "BOW_Y": chests[0][1],
+        "SALVAGE_X": chests[1][0],
+        "SALVAGE_Y": chests[1][1],
+        "BREACH_X": 6,
+        "BREACH_Y": 12,
+        "GAP_X": 10,
+        "GAP_Y": 11,
+        "TILE_RUBBLE": make_map.RUBBLE_TILES[0] * 4,
+        "TILE_CHEST_OPEN": make_map.CHEST_OPEN * 4,
+    }
+    lines = ["/* Written by build.py. Do not edit. */", "#ifndef GENERATED_H", "#define GENERATED_H", ""]
+    lines += [f"#define {k} {v}" for k, v in defines.items()] + ["", "#endif", ""]
+    (out / "generated.h").write_text("\n".join(lines))
+
+    groups = {"Units_Player": [], "Units_Resident": [], "Units_Enemy": [], "Units_Late": []}
+    for group, key, u in everyone(tuning):
+        name = "Units_Late" if u.get("late") else f"Units_{group.capitalize()}"
+        spots = u["at"] if isinstance(u["at"][0], list) else [u["at"]]
+        ai = {"player": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[group]
+        side = {"player": 0, "resident": 1, "enemy": 2}[group]
+        items = f"ITEM_{u['weapon']}" if "weapon" in u else "0"
+        for x, y in spots:
+            groups[name].append(
+                f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
+                f" .allegiance = {side}, .level = {u['level']}, .xPosition = {x}, .yPosition = {y},"
+                f" .items = {{ {items} }}, .ai = {{ {ai} }} }},"
+            )
+    units = ["/* Written by build.py from tuning.toml. Do not edit. */"]
+    for name, entries in groups.items():
+        units += ["", f"CONST_DATA struct UnitDefinition {name}[] = {{", *entries, "    { 0 },", "};"]
+    (out / "units.inc").write_text("\n".join(units) + "\n")
+
+    table = ["/* Written by build.py from text.txt. Do not edit. */"]
+    for name, data in text.items():
+        table.append(f"static const char Text_{name}[] = {{ {', '.join(str(b) for b in data)} }};")
+    table += ["", "const char * const gOurText[] = {", *(f"    Text_{n}," for n in text), "};", ""]
+    (out / "text.c").write_text("\n".join(table))
+
+
+# ---------------------------------------------------------------- compiling
+
+
+def compile_code(decomp, out, symbols):
+    """Compile everything to one block that sits at OUR_BASE. Returns its bytes and symbols."""
+    agbcc = decomp / "tools/agbcc/bin/agbcc"
+    if not agbcc.exists():
+        sys.exit(f"No compiler at {agbcc}. See README.md, 'What to install'.")
+    objects = []
+    for source in (HERE / "src/chapter.c", HERE / "src/hooks.c", out / "text.c"):
+        flags = ["-nostdinc", "-undef", "-I", decomp / "tools/agbcc/include", "-iquote", decomp / "include"]
+        flags += ["-iquote", decomp, "-iquote", out, "-iquote", HERE / "src"]
+        c = run(["arm-none-eabi-cpp", *flags, source])
+        asm, obj = out / f"{source.stem}.s", out / f"{source.stem}.o"
+        run([agbcc, "-mthumb-interwork", "-Wimplicit", "-Wparentheses", "-Werror", "-O2", "-fhex-asm", "-o", asm], input=c)
+        with asm.open("a") as f:
+            f.write("\n\t.text\n\t.align 2, 0\n")
+        run(["arm-none-eabi-as", "-mcpu=arm7tdmi", "-mthumb-interwork", asm, "-o", obj])
+        objects.append(obj)
+
+    game = out / "game_symbols.s"
+    lines = [".syntax unified", ".thumb"]
+    for name, (address, kind) in symbols.items():
+        lines.append(f".global {name}")
+        if kind == "code":
+            lines += [".thumb_func", f".type {name}, %function", f".set {name}, {address + 1:#x}"]
+        else:
+            lines.append(f".set {name}, {address:#x}")
+    game.write_text("\n".join(lines) + "\n")
+    run(["arm-none-eabi-as", game, "-o", out / "game_symbols.o"])
+
+    script = out / "link.ld"
+    script.write_text(
+        f"SECTIONS {{ . = {OUR_BASE:#x}; .rom : {{ *(.text*) . = ALIGN(4); *(.rodata*) . = ALIGN(4);"
+        " *(.data*) . = ALIGN(4); } /DISCARD/ : { *(.comment) *(.ARM.attributes) } .bss : { *(.bss*) *(COMMON) }"
+        ' ASSERT(SIZEOF(.bss) == 0, "no room for new variables in RAM") }\n'
+    )
+    elf, binary = out / "ours.elf", out / "ours.bin"
+    run(["arm-none-eabi-ld", "-T", script, "-e", "0", *objects, out / "game_symbols.o", "-o", elf])
+    run(["arm-none-eabi-objcopy", "-O", "binary", "-j", ".rom", elf, binary])
+    ours = {}
+    for line in run(["arm-none-eabi-nm", elf]).decode().splitlines():
+        address, _, name = line.split()
+        ours[name] = int(address, 16)
+    return binary.read_bytes(), ours
+
+
+# ---------------------------------------------------------------- the ROM
+
+
+class Rom:
+    def __init__(self, data):
+        self.data = bytearray(data)
+
+    def read(self, address, size):
+        return bytes(self.data[address - ROM_BASE : address - ROM_BASE + size])
+
+    def write(self, address, data):
+        self.data[address - ROM_BASE : address - ROM_BASE + len(data)] = data
+
+    def u32(self, address):
+        return struct.unpack("<I", self.read(address, 4))[0]
+
+    def write_u32(self, address, value):
+        self.write(address, struct.pack("<I", value))
+
+    def append(self, data):
+        while len(self.data) % 4:
+            self.data.append(0)
+        address = ROM_BASE + len(self.data)
+        self.data += data
+        return address
+
+    def replace_function(self, address, new):
+        """Make the game's function at address jump straight to ours."""
+        assert address % 4 == 0
+        self.write(address, struct.pack("<HHI", 0x4B00, 0x4718, new | 1))  # ldr r3, =new; bx r3
+
+
+def lz77_unpack(rom, address):
+    header = rom.u32(address)
+    assert header & 0xFF == 0x10, "expected compressed data"
+    size, out, pos = header >> 8, bytearray(), address + 4
+    while len(out) < size:
+        flags, pos = rom.read(pos, 1)[0], pos + 1
+        for bit in range(7, -1, -1):
+            if len(out) >= size:
+                break
+            if flags >> bit & 1:
+                a, b = rom.read(pos, 2)
+                pos += 2
+                back = ((a & 15) << 8 | b) + 1
+                for _ in range((a >> 4) + 3):
+                    out.append(out[-back])
+            else:
+                out += rom.read(pos, 1)
+                pos += 1
+    return bytes(out[:size])
+
+
+def lz77_store(data):
+    """The game's compressed format, without bothering to make it smaller."""
+    out = bytearray(struct.pack("<I", 0x10 | len(data) << 8))
+    for i in range(0, len(data), 8):
+        out += b"\0" + data[i : i + 8]
+    return bytes(out)
+
+
+def class_numbers(decomp):
+    header = (decomp / "include/constants/classes.h").read_text()
+    return {name: int(n, 0) for name, n in re.findall(r"CLASS_(\w+)\s*=\s*(0x[0-9A-Fa-f]+|\d+)", header)}
+
+
+def set_characters(rom, symbols, tuning, classes, message):
+    seen = set()
+    for _, key, u in everyone(tuning):
+        assert u["id"] not in seen, f"{key} shares its id with someone else"
+        seen.add(u["id"])
+        at = symbols["gCharacterData"][0] + (u["id"] - 1) * CHARACTER_SIZE
+        number = classes[u["class"]]
+        base = struct.unpack("6b", rom.read(symbols["gClassData"][0] + (number - 1) * CLASS_SIZE + 0x0B, 6))
+        health, power, skill, speed, luck, defence, resistance = u["stats"]
+        own = [a - b for a, b in zip((health, power, skill, speed, defence, resistance), base)]
+        rom.write(at, struct.pack("<H", message[f"NAME_{key.upper()}"]))
+        rom.write(at + 5, struct.pack("<BH", number, u.get("face", 0)))
+        rom.write(at + 0x0B, struct.pack("8b", u["level"], *own, luck))
+        ranks = bytearray(8)
+        if "weapon" in u:
+            ranks[WEAPON_RANK_SLOT[u["weapon"].split("_")[0]]] = 1
+        rom.write(at + 0x14, ranks)
+        rom.write_u32(at + 0x2C, 0)  # no support partners
+
+
+def set_terrain(rom, symbols, rubble):
+    spot = make_map.RUBBLE
+    for name, (address, _) in symbols.items():
+        if name.startswith("TerrainTable_MovCost_") and rom.read(address + spot, 1)[0] < 0x80:
+            rom.write(address + spot, bytes([rubble["move_cost"]]))
+    rom.write(symbols["TerrainTable_Avo_Common"][0] + spot, bytes([rubble["avoid"]]))
+    rom.write(symbols["TerrainTable_Def_Common"][0] + spot, bytes([rubble["defence"]]))
+
+
+def set_chapter(rom, symbols, ours, tuning, rows, message):
+    assets, chapter = symbols["gChapterDataAssetTable"][0], symbols["gChapterDataTable"][0]
+
+    config = bytearray(lz77_unpack(rom, rom.u32(assets + 110 * 4)))
+    for tile, terrain in make_map.TERRAIN_OVERRIDES.items():
+        config[0x2000 + tile] = terrain
+    layout = make_map.map_bytes(make_map.choose_tiles(rows))
+
+    # Slots 3, 4, 6 and 7 belong to the original prologue, which this chapter replaces.
+    rom.write_u32(assets + 3 * 4, rom.append(lz77_store(bytes(config))))
+    rom.write_u32(assets + 4 * 4, rom.append(lz77_store(layout)))
+    rom.write_u32(assets + 6 * 4, ours["Chapter_MapChanges"])
+    rom.write_u32(assets + 7 * 4, ours["Chapter_Events"])
+
+    rom.write(chapter + 4, bytes([108, 0, 109, 3, 4, 5, 0, 6]))
+    rom.write(chapter + 0x10, bytes([8, 4]))  # where the camera starts
+    rom.write(chapter + 0x13, bytes([19]))  # castle battle backgrounds
+    rom.write(chapter + 0x2C, bytes([tuning["gate"]["health"]]))
+    rom.write(chapter + 0x70, struct.pack("<HHB", message["CHAPTER_TITLE"], message["CHAPTER_TITLE"], 7))
+    rom.write(
+        chapter + 0x88,
+        struct.pack("<HHBBB", message["GOAL_STATUS"], message["GOAL_WINDOW"], 2, tuning["chapter"]["hold_turns"] + 1, 0),
+    )
+
+
+def set_hooks(rom, symbols, ours):
+    rom.replace_function(symbols["GetStringFromIndex"][0], ours["Hook_GetString"])
+    rom.replace_function(symbols["GetStringFromIndexInBuffer"][0], ours["Hook_GetStringInBuffer"])
+    rom.replace_function(symbols["GetBattleUnitExpGain"][0], ours["Hook_BattleExp"])
+
+    # Without this, "Attack" beside the gate offers to break your own gate.
+    rom.write(symbols["TryAddTrapsToTargetList"][0], b"\x70\x47")  # bx lr
+
+    # The title screen's "open the save menu" step becomes our quick start.
+    script, old = symbols["gProcScr_GameControl"][0], symbols["StartSaveMenu"][0] | 1
+    steps = [a for a in range(script, script + 0x400, 8) if rom.u32(a) == 2 and rom.u32(a + 4) == old]
+    assert len(steps) == 1
+    rom.write_u32(steps[0] + 4, ours["Hook_StartSaveMenu"] | 1)
+
+    # Nobody has scripted last words, and Tamsin can die without ending the game.
+    rom.write(symbols["gDefeatTalkList"][0], b"\xff\xff")
+
+    # Two new enemy plans at the end of the game's table of them.
+    plans = symbols["gpAi2Table"][0]
+    table = rom.read(rom.u32(plans), 0x13 * 4)
+    table += struct.pack("<II", ours["AiPlan_Throne"], ours["AiPlan_Infirmary"])
+    address = rom.append(table)
+    for i in range(3):
+        rom.write_u32(plans + i * 4, address)
+
+    # Patch goes right below Seize and the two kinds of Attack.
+    menu = symbols["gUnitActionMenuDef"][0] + 8
+    items, start = [], rom.u32(menu)
+    while rom.read(start, MENU_ITEM_SIZE) != bytes(MENU_ITEM_SIZE):
+        items.append(rom.read(start, MENU_ITEM_SIZE))
+        start += MENU_ITEM_SIZE
+    items.insert(3, rom.read(ours["Patch_MenuItem"], MENU_ITEM_SIZE))
+    rom.write_u32(menu, rom.append(b"".join(items) + bytes(MENU_ITEM_SIZE)))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("-o", "--output", type=Path, default=HERE / "build/the-long-siege.gba")
+    parser.add_argument("--decomp", type=Path, default=os.environ.get("FE8_DECOMP", HERE / "build/fireemblem8u"))
+    parser.add_argument("--stand-in", action="store_true", help="accept a ROM that is not the real game (tests only)")
+    args = parser.parse_args()
+
+    data = args.rom.read_bytes()
+    found = hashlib.sha1(data).hexdigest()
+    if found != CLEAN_SHA1 and not args.stand_in:
+        sys.exit(
+            "This is not an unchanged US copy of Fire Emblem: The Sacred Stones.\n"
+            f"  its SHA-1:  {found}\n  needed:     {CLEAN_SHA1}"
+        )
+    assert len(data) == OUR_BASE - ROM_BASE, "the game should be exactly 16 MB"
+    if args.output.resolve() == args.rom.resolve():
+        sys.exit("The output would overwrite your original game file.")
+
+    out = HERE / "build"
+    out.mkdir(exist_ok=True)
+    tuning = tomllib.loads((HERE / "tuning.toml").read_text())
+    rows = make_map.read_grid(HERE / "map.txt")
+    text = read_text(HERE / "text.txt")
+    for _, key, u in everyone(tuning):
+        text[f"NAME_{key.upper()}"] = u["name"].encode("ascii") + b"\0"
+    message = {name: MSG_FIRST + i for i, name in enumerate(text)}
+    symbols = {}
+    for line in (HERE / "symbols.txt").read_text().splitlines():
+        if line and not line.startswith("#"):
+            name, address, kind = line.split()
+            symbols[name] = (int(address, 16), kind)
+
+    write_generated(tuning, text, rows, out)
+    decomp = Path(args.decomp).resolve()
+    code, ours = compile_code(decomp, out, symbols)
+
+    rom = Rom(data)
+    assert rom.append(code) == OUR_BASE
+    set_characters(rom, symbols, tuning, class_numbers(decomp), message)
+    set_terrain(rom, symbols, tuning["rubble"])
+    set_chapter(rom, symbols, ours, tuning, rows, message)
+    set_hooks(rom, symbols, ours)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(rom.data)
+    print(f"Version {tuning['version']}: wrote {args.output} ({len(rom.data) - len(data):,} bytes added)")
+
+
+if __name__ == "__main__":
+    main()

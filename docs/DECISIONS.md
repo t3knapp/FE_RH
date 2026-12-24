@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-24 - The prototype is C on the decomp's headers, not Event Assembler
+
+- **Why:** one language for events, units and new rules, with the game's real names checked by the compiler. No .NET needed. One script goes from a clean ROM to a playable one.
+- **Scope:** the chapter 1 spike only. The buildfile choice in `DESIGN.md` stands until Tyler and Claude revisit it. The open cost is the skill system add-on, which expects an Event Assembler buildfile.
+- **Alternatives rejected:** Event Assembler with separately compiled C; building the whole decomp, which needs the ROM's data for every build
+
 ## 2026-12-24 - Learn by building chapter 1 first
 
 - **Why:** Tyler: "start by building a first chapter and tweaking and learning what feels good and what doesn't." The raider stays.

@@ -1,0 +1,205 @@
+/* New behaviour, and the places where it plugs into the game.
+   build.py patches the ROM so that the game calls the Hook_ functions. */
+
+#include "global.h"
+#include "proc.h"
+#include "bm.h"
+#include "bmbattle.h"
+#include "bmmap.h"
+#include "bmmind.h"
+#include "bmsave.h"
+#include "bmtrick.h"
+#include "bmunit.h"
+#include "event.h"
+#include "eventinfo.h"
+#include "gamecontrol.h"
+#include "hardware.h"
+#include "soundwrapper.h"
+#include "uimenu.h"
+#include "constants/terrains.h"
+
+#include "generated.h"
+#include "chapter.h"
+
+/* Text: ids from MSG_FIRST up are ours, stored plain. The rest is the game's own. */
+
+extern struct MsgBuffer sMsgString;
+extern int sActiveMsg;
+void CallARM_DecompText(const char * src, char * dst);
+void SetMsgTerminator(signed char * str);
+
+extern const char * const gOurText[];
+
+char * Hook_GetStringInBuffer(int index, char * buffer)
+{
+    if (index >= MSG_FIRST)
+    {
+        const char * src = gOurText[index - MSG_FIRST];
+        char * dst = buffer;
+
+        while ((*dst++ = *src++) != 0)
+            ;
+
+        return buffer;
+    }
+
+    CallARM_DecompText(gMsgTable[index], buffer);
+    SetMsgTerminator((signed char *) buffer);
+    return buffer;
+}
+
+char * Hook_GetString(int index)
+{
+    if (index != sActiveMsg)
+    {
+        Hook_GetStringInBuffer(index, sMsgString.buffer1);
+        sActiveMsg = index;
+    }
+
+    return sMsgString.buffer1;
+}
+
+/* Quick start: straight into the chapter, unless Select is held. */
+
+void StartSaveMenu(ProcPtr proc);
+
+void Hook_StartSaveMenu(ProcPtr proc)
+{
+    gBmSt.lock = 0; /* a lost chapter leaves this set, and the next one would never start */
+
+    if (gKeyStatusPtr->heldKeys & SELECT_BUTTON)
+    {
+        StartSaveMenu(proc);
+        return;
+    }
+
+    WriteNewGameSave(0, FALSE, 1, 1);
+    Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
+}
+
+/* Experience */
+
+int Hook_BattleExp(struct BattleUnit * actor, struct BattleUnit * target)
+{
+    int result;
+
+    if (!CanBattleUnitGainLevels(actor) || actor->unit.curHP == 0
+        || (UNIT_CATTRIBUTES(&target->unit) & CA_NEGATE_LETHALITY))
+        return 0;
+
+    if (!actor->nonZeroDamage)
+        return 1;
+
+    result = GetUnitRoundExp(&actor->unit, &target->unit);
+    result += GetUnitKillExpBonus(&actor->unit, &target->unit);
+    result *= EXP_MULTIPLIER;
+
+    if (result > 100)
+        result = 100;
+
+    if (result < 1)
+        result = 1;
+
+    return result;
+}
+
+/* The gate, and Odo's Patch command */
+
+static struct Trap * GetGateHalf(int half)
+{
+    struct Trap * trap = GetTrapAt(GATE_X + half, GATE_Y);
+
+    if (trap == NULL || trap->type != TRAP_OBSTACLE)
+        return NULL;
+
+    return trap;
+}
+
+static bool IsBesideGate(struct Unit * unit)
+{
+    int dy = ABS(unit->yPos - GATE_Y);
+    int dx = unit->xPos < GATE_X ? GATE_X - unit->xPos
+           : unit->xPos > GATE_X + 1 ? unit->xPos - GATE_X - 1 : 0;
+
+    return dx + dy == 1;
+}
+
+u8 Patch_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    int i;
+
+    if (UNIT_CHAR_ID(gActiveUnit) != PID_ODO || (gActiveUnit->state & US_HAS_MOVED)
+        || !IsBesideGate(gActiveUnit))
+        return MENU_NOTSHOWN;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct Trap * trap = GetGateHalf(i);
+
+        if (trap != NULL && trap->extra < GATE_HEALTH)
+            return MENU_ENABLED;
+    }
+
+    return MENU_NOTSHOWN;
+}
+
+u8 Patch_OnSelect(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    int i;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct Trap * trap = GetGateHalf(i);
+
+        if (trap == NULL)
+            continue;
+
+        if (trap->extra + PATCH_AMOUNT > GATE_HEALTH)
+            trap->extra = GATE_HEALTH;
+        else
+            trap->extra += PATCH_AMOUNT;
+    }
+
+    gActionData.unitActionType = UNIT_ACTION_WAIT;
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+/* build.py puts this right after the game's own Attack command. */
+CONST_DATA struct MenuItemDef Patch_MenuItem = {
+    " Patch", 0, MSG_PATCH_HELP, 0, 0x6A, Patch_IsAvailable, 0, Patch_OnSelect, 0, 0, 0,
+};
+
+/* Checks the chapter's events ask for, after every unit's action */
+
+static bool IsRedAt(int x, int y)
+{
+    int id = gBmMapUnit[y][x];
+    return id != 0 && (id & 0xC0) == FACTION_RED;
+}
+
+s8 Check_ThroneTaken(struct EventInfo * info)
+{
+    return IsRedAt(THRONE_X, THRONE_Y);
+}
+
+s8 Check_InfirmaryReached(struct EventInfo * info)
+{
+    return IsRedAt(INFIRMARY_X, INFIRMARY_Y)
+        || IsRedAt(INFIRMARY_X + 1, INFIRMARY_Y) || IsRedAt(INFIRMARY_X, INFIRMARY_Y + 1)
+        || IsRedAt(INFIRMARY_X, INFIRMARY_Y - 1);
+}
+
+void Ask_GateStands(void)
+{
+    gEventSlots[EVT_SLOT_C] = GetGateHalf(0) != NULL && GetGateHalf(1) != NULL;
+}
+
+void Ask_CacheOpened(void)
+{
+    gEventSlots[EVT_SLOT_C] = CheckFlag(FLAG_SALVAGE) || CheckFlag(FLAG_BOW);
+}
+
+void Ask_Sacked(void)
+{
+    gEventSlots[EVT_SLOT_C] = CheckFlag(FLAG_SACKED);
+}
