@@ -29,3 +29,14 @@ venv/
 .mypy_cache/
 coverage/
 .coverage
+
+# Game files. Never commit a ROM, a patched build, or a save
+*.gba
+*.GBA
+*.agb
+*.sav
+*.srm
+*.ss[0-9]
+*.ups
+*.bps
+*.ips
