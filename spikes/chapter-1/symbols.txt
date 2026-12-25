@@ -2,8 +2,12 @@
 CallARM_DecompText 0x08002ba4 code
 CanBattleUnitGainLevels 0x0802b9f4 code
 CheckFlag 0x08083da8 code
+CopyToPaletteBuffer 0x08000db8 code
+CpuFastSet 0x080d1674 code
+Decompress 0x08012f50 code
 EventScr_GameOver 0x08592104 data
 GetBattleUnitExpGain 0x0802c534 code
+GetROMChapterStruct 0x08034618 code
 GetStringFromIndex 0x0800a240 code
 GetStringFromIndexInBuffer 0x0800a280 code
 GetTrapAt 0x0802e1f0 code
@@ -61,6 +65,7 @@ TerrainTable_MovCost_ThiefNormal 0x0880b9cf data
 TerrainTable_MovCost_ThiefRain 0x0880be20 data
 TerrainTable_MovCost_ThiefSnow 0x0880c230 data
 TryAddTrapsToTargetList 0x080250bc code
+UnpackChapterMapGraphics 0x0801990c code
 WriteNewGameSave 0x080a4e70 code
 gActionData 0x0203a958 data
 gActiveUnit 0x03004e50 data

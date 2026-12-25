@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** chapter 1 prototype, version 1, built and played by script on a stand-in ROM (`spikes/chapter-1/README.md`)
+- **Done:** chapter 1 prototype, version 2: furnished castle, two people to talk to, a storeroom (`spikes/chapter-1/README.md`)
 - **In progress:** design session. `docs/DESIGN.md` is still a draft
-- **Next:** Tyler plays version 1 on their phone (Pizza Boy Pro) and says what to tweak. Menus and battle animations have not been checked on the real game
+- **Next:** Tyler plays version 2 on their phone (Pizza Boy Pro) and says what to tweak
 - **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file (`spikes/chapter-1/README.md`)
 
 ## Log
@@ -40,3 +40,5 @@
 2026-12-24 - Tyler declared the prototype a spike. Built version 1: map, units, timed events, Patch, raider, caches, win and lose conditions. Next: the real ROM.
 
 2026-12-25 - Tyler wants to play on their Android phone. Added `tools/make_patch.py` and made the version 1 patch. Next: Tyler's first play.
+
+2026-12-25 - Tyler played version 1 on their phone: it works, but the castle is boring and empty, and patching the gate was unclear. Made version 2 for that. Next: their reaction.

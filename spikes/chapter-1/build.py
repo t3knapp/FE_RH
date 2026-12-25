@@ -19,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
+import art  # noqa: E402
 import make_map  # noqa: E402
 
 CLEAN_SHA1 = "c25b145e37456171ada4b0d440bf88a19f4d509f"
@@ -27,6 +28,8 @@ OUR_BASE = 0x09000000  # the game fills 16 MB; everything new goes after it
 MSG_FIRST = 0x1000
 
 CHARACTER_SIZE, CLASS_SIZE, CHAPTER_SIZE, MENU_ITEM_SIZE = 52, 84, 148, 36
+# Places in the game's table of map graphics: tile set 3, and the colours of Renais castle.
+CASTLE_PIECES, CASTLE_TILES, CASTLE_COLOURS, CASTLE_WATER, WATER_COLOURS = 24, 26, 72, 28, 25
 WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2}
 PLANS = {
     "throne": "AI_FIGHT, AI_PLAN_THRONE",
@@ -87,7 +90,7 @@ def everyone(tuning):
 
 def write_generated(tuning, text, rows, out):
     where = {c: [(x, y) for y, row in enumerate(rows) for x, k in enumerate(row) if k == c] for c in "GHNC"}
-    chests = sorted(where["C"], key=lambda p: p[1])
+    stores, bow, salvage = sorted(where["C"], key=lambda p: p[1])
     chapter = tuning["chapter"]
     joss = tuning["player"]["joss"]
     defines = {
@@ -108,10 +111,12 @@ def write_generated(tuning, text, rows, out):
         "THRONE_Y": where["H"][0][1],
         "INFIRMARY_X": where["N"][0][0],
         "INFIRMARY_Y": where["N"][0][1],
-        "BOW_X": chests[0][0],
-        "BOW_Y": chests[0][1],
-        "SALVAGE_X": chests[1][0],
-        "SALVAGE_Y": chests[1][1],
+        "STORES_X": stores[0],
+        "STORES_Y": stores[1],
+        "BOW_X": bow[0],
+        "BOW_Y": bow[1],
+        "SALVAGE_X": salvage[0],
+        "SALVAGE_Y": salvage[1],
         "BREACH_X": 6,
         "BREACH_Y": 12,
         "GAP_X": 10,
@@ -148,6 +153,19 @@ def write_generated(tuning, text, rows, out):
     (out / "text.c").write_text("\n".join(table))
 
 
+def write_pictures(pieces, places, out):
+    lines = [
+        "/* Written by build.py from art.txt. Do not edit. */",
+        '#include "global.h"',
+        "",
+        f"const int gOurPieceCount = {len(places)};",
+        f"const u16 gOurPiecePlaces[] = {{ {', '.join(map(str, places))} }};",
+        f"const u32 gOurPieces[] = {{ {', '.join(map(hex, struct.unpack(f'<{len(pieces) // 4}I', pieces)))} }};",
+        "",
+    ]
+    (out / "pictures.c").write_text("\n".join(lines))
+
+
 # ---------------------------------------------------------------- compiling
 
 
@@ -157,12 +175,15 @@ def compile_code(decomp, out, symbols):
     if not agbcc.exists():
         sys.exit(f"No compiler at {agbcc}. See README.md, 'What to install'.")
     objects = []
-    for source in (HERE / "src/chapter.c", HERE / "src/hooks.c", out / "text.c"):
+    for source in (HERE / "src/chapter.c", HERE / "src/hooks.c", out / "text.c", out / "pictures.c"):
         flags = ["-nostdinc", "-undef", "-I", decomp / "tools/agbcc/include", "-iquote", decomp / "include"]
         flags += ["-iquote", decomp, "-iquote", out, "-iquote", HERE / "src"]
         c = run(["arm-none-eabi-cpp", *flags, source])
         asm, obj = out / f"{source.stem}.s", out / f"{source.stem}.o"
-        run([agbcc, "-mthumb-interwork", "-Wimplicit", "-Wparentheses", "-Werror", "-O2", "-fhex-asm", "-o", asm], input=c)
+        run(
+            [agbcc, "-mthumb-interwork", "-Wimplicit", "-Wparentheses", "-Werror", "-O2", "-fhex-asm", "-o", asm],
+            input=c,
+        )
         with asm.open("a") as f:
             f.write("\n\t.text\n\t.align 2, 0\n")
         run(["arm-none-eabi-as", "-mcpu=arm7tdmi", "-mthumb-interwork", asm, "-o", obj])
@@ -290,34 +311,52 @@ def set_terrain(rom, symbols, rubble):
     rom.write(symbols["TerrainTable_Def_Common"][0] + spot, bytes([rubble["defence"]]))
 
 
-def set_chapter(rom, symbols, ours, tuning, rows, message):
+def draw_map(rom, symbols, rows):
+    """The chapter's map, and the castle tile set with our own pictures added."""
+
+    def asset(number):
+        return rom.u32(symbols["gChapterDataAssetTable"][0] + number * 4)
+
+    tiles = art.TileSet(
+        lz77_unpack(rom, asset(CASTLE_PIECES)),
+        lz77_unpack(rom, asset(CASTLE_TILES)),
+        rom.read(asset(CASTLE_COLOURS), 320),
+        rom.read(asset(WATER_COLOURS), 32),
+    )
+    grid = make_map.choose_tiles(rows, tiles, art.read_art(HERE / "art.txt"))
+    used = {tile for row in grid for tile in row} | {make_map.CHEST_OPEN, make_map.RUBBLE_TILES[0]}
+    return make_map.map_bytes(grid), *tiles.finish(used)
+
+
+def set_chapter(rom, symbols, ours, tuning, drawn, message):
     assets, chapter = symbols["gChapterDataAssetTable"][0], symbols["gChapterDataTable"][0]
+    layout, config, colours = drawn
 
-    config = bytearray(lz77_unpack(rom, rom.u32(assets + 110 * 4)))
-    for tile, terrain in make_map.TERRAIN_OVERRIDES.items():
-        config[0x2000 + tile] = terrain
-    layout = make_map.map_bytes(make_map.choose_tiles(rows))
-
-    # Slots 3, 4, 6 and 7 belong to the original prologue, which this chapter replaces.
-    rom.write_u32(assets + 3 * 4, rom.append(lz77_store(bytes(config))))
+    # Slots 3, 4, 6, 7 and 8 belong to the original prologue and chapter 1, which this replaces.
+    rom.write_u32(assets + 3 * 4, rom.append(lz77_store(config)))
     rom.write_u32(assets + 4 * 4, rom.append(lz77_store(layout)))
     rom.write_u32(assets + 6 * 4, ours["Chapter_MapChanges"])
     rom.write_u32(assets + 7 * 4, ours["Chapter_Events"])
 
-    rom.write(chapter + 4, bytes([108, 0, 109, 3, 4, 5, 0, 6]))
+    rom.write_u32(assets + 8 * 4, rom.append(colours))
+
+    rom.write(chapter + 4, bytes([CASTLE_PIECES, 0, 8, 3, 4, CASTLE_WATER, 0, 6]))
     rom.write(chapter + 0x10, bytes([8, 4]))  # where the camera starts
     rom.write(chapter + 0x13, bytes([19]))  # castle battle backgrounds
     rom.write(chapter + 0x2C, bytes([tuning["gate"]["health"]]))
     rom.write(chapter + 0x70, struct.pack("<HHB", message["CHAPTER_TITLE"], message["CHAPTER_TITLE"], 7))
     rom.write(
         chapter + 0x88,
-        struct.pack("<HHBBB", message["GOAL_STATUS"], message["GOAL_WINDOW"], 2, tuning["chapter"]["hold_turns"] + 1, 0),
+        struct.pack(
+            "<HHBBB", message["GOAL_STATUS"], message["GOAL_WINDOW"], 2, tuning["chapter"]["hold_turns"] + 1, 0
+        ),
     )
 
 
 def set_hooks(rom, symbols, ours):
     rom.replace_function(symbols["GetStringFromIndex"][0], ours["Hook_GetString"])
     rom.replace_function(symbols["GetStringFromIndexInBuffer"][0], ours["Hook_GetStringInBuffer"])
+    rom.replace_function(symbols["UnpackChapterMapGraphics"][0], ours["Hook_UnpackMapGraphics"])
     rom.replace_function(symbols["GetBattleUnitExpGain"][0], ours["Hook_BattleExp"])
 
     # Without this, "Attack" beside the gate offers to break your own gate.
@@ -383,15 +422,17 @@ def main():
             name, address, kind = line.split()
             symbols[name] = (int(address, 16), kind)
 
+    rom = Rom(data)
+    layout, config, colours, pieces, places = draw_map(rom, symbols, rows)
     write_generated(tuning, text, rows, out)
+    write_pictures(pieces, places, out)
     decomp = Path(args.decomp).resolve()
     code, ours = compile_code(decomp, out, symbols)
 
-    rom = Rom(data)
     assert rom.append(code) == OUR_BASE
     set_characters(rom, symbols, tuning, class_numbers(decomp), message)
     set_terrain(rom, symbols, tuning["rubble"])
-    set_chapter(rom, symbols, ours, tuning, rows, message)
+    set_chapter(rom, symbols, ours, tuning, (layout, config, colours), message)
     set_hooks(rom, symbols, ours)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

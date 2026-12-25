@@ -4,7 +4,7 @@
     python3 testing/test_chapter.py build/the-long-siege.gba
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 1; after moving units, expect to update them.
+version 2; after moving units, expect to update them.
 """
 
 import struct
@@ -17,6 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
 TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
+HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
 CHARACTERS = 0x08803D64
@@ -73,7 +74,13 @@ class Game:
             u = data[at : at + 0x48]
             character, state = struct.unpack_from("<I", u)[0], struct.unpack_from("<I", u, 12)[0]
             if character:
-                yield dict(id=(character - CHARACTERS) // 52 + 1, state=state, at=(u[16], u[17]), health=u[19], items=u[30:40:2])
+                yield dict(
+                    id=(character - CHARACTERS) // 52 + 1,
+                    state=state,
+                    at=(u[16], u[17]),
+                    health=u[19],
+                    items=u[30:40:2],
+                )
 
     def unit(self, number):
         return next(u for army in ARMIES for u in self.units(army) if u["id"] == number)
@@ -91,9 +98,9 @@ class Game:
             message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
             if message and not message.startswith("NAME_") and message not in self.seen:
                 self.seen.append(message)
-            if len(self.seen) > 3 and self.restarted():
+            if "TIP_ROOMS" in self.seen and len(self.seen) > 5 and self.restarted():
                 return False
-            opening = self.turn == 0 and len(self.seen) <= 3
+            opening = self.turn == 0 and self.seen and self.seen[-1] == "TIP_ROOMS"
             if opening or self.turn > 0 and self.read(PLAY_STATE + 0xF, 1)[0] == 0:
                 before = self.cursor()
                 self.press("D", 8)
@@ -165,7 +172,7 @@ def opening_matches_tuning(game):
 def patching_and_loot(game):
     game.command(ODO, 16, 17, -1)
     game.command(TAMSIN, 11, 11, -1)
-    game.command(JOSS, 12, 8, -1)
+    game.command(JOSS, 12, 4, -1)
     game.end_turn()
     game.command(TAMSIN, 9, 12, 0)
     game.take_control()
@@ -185,9 +192,28 @@ def patching_and_loot(game):
     assert game.seen[-5:] == ["ENDING", "END_GATE", "END_CACHE", "END_SACKED", "END_THANKS"], game.seen
 
 
+def rooms_hold_something(game):
+    game.command(ODO, 21, 14, 0)
+    game.take_control()
+    assert "SCENE_GUNDA" in game.seen and HAND_AXE in game.unit(ODO)["items"], "Gunda should give a hand axe"
+    game.command(TAMSIN, 17, 14, -1)
+    game.end_turn()
+    game.command(TAMSIN, 22, 14, 0)
+    game.take_control()
+    assert "SCENE_FENN" in game.seen and VULNERARY in game.unit(TAMSIN)["items"], "Fenn should give a vulnerary"
+    game.end_turn()
+    game.command(TAMSIN, 20, 11, -1)
+    game.end_turn()
+    game.command(TAMSIN, 22, 8, -1)
+    game.end_turn()
+    game.command(TAMSIN, 22, 5, 0)
+    game.take_control()
+    assert "STORES" in game.seen and JAVELIN in game.unit(TAMSIN)["items"], "the storeroom should hold a javelin"
+
+
 def throne_can_fall(game):
     start, count = ARMIES["blue"]
-    for i, spot in enumerate([(24, 3), (24, 4), (24, 5), (24, 6)]):  # out of everyone's way
+    for i, spot in enumerate([(23, 5), (24, 5), (22, 6), (23, 6)]):  # out of everyone's way
         for offset, value in zip((0x10, 0x11), spot):
             game.send(f"p {start + i * 0x48 + offset:x} {value:x}")
     alive = True
@@ -233,7 +259,14 @@ def run(test):
 
 
 def main():
-    tests = [opening_matches_tuning, patching_and_loot, throne_can_fall, lord_may_die, losing_everyone_ends_it]
+    tests = [
+        opening_matches_tuning,
+        patching_and_loot,
+        rooms_hold_something,
+        throne_can_fall,
+        lord_may_die,
+        losing_everyone_ends_it,
+    ]
     with ThreadPoolExecutor() as pool:
         failed = False
         for done in as_completed(pool.submit(run, test) for test in tests):

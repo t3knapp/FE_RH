@@ -2,10 +2,10 @@
 #define CHAPTER_H
 
 /* Flags up to 40 are cleared when a chapter starts. */
-enum { FLAG_SALVAGE = 20, FLAG_BOW, FLAG_SACKED };
+enum { FLAG_SALVAGE = 20, FLAG_BOW, FLAG_SACKED, FLAG_STORES, FLAG_GUNDA, FLAG_FENN };
 
 /* Changes 0 and 1 belong to the two halves of the gate. */
-enum { CHANGE_SALVAGE = 2, CHANGE_BOW };
+enum { CHANGE_SALVAGE = 2, CHANGE_BOW, CHANGE_STORES };
 
 /* AI_PLAN_THRONE and AI_PLAN_INFIRMARY are added to the end of the game's table. */
 enum {

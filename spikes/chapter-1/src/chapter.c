@@ -45,6 +45,7 @@ CONST_DATA struct MapChange Chapter_MapChanges[] = {
     { 1, GATE_X + 1, GATE_Y, 1, 1, Tiles_Rubble },
     { CHANGE_SALVAGE, SALVAGE_X, SALVAGE_Y, 1, 1, Tiles_ChestOpen },
     { CHANGE_BOW,     BOW_X,     BOW_Y,     1, 1, Tiles_ChestOpen },
+    { CHANGE_STORES,  STORES_X,  STORES_Y,  1, 1, Tiles_ChestOpen },
     { -1 },
 };
 
@@ -79,6 +80,10 @@ CONST_DATA EventListScr Scene_Opening[] = {
     SET_HP(PID_JOSS)
     CAMERA_CAHR(PID_TAMSIN)
     TIP(MSG_TIP_GOAL)
+    CAMERA_CAHR(PID_GUNDA)
+    FlashCursor(PID_GUNDA, 40)
+    TIP(MSG_TIP_ROOMS)
+    CAMERA_CAHR(PID_TAMSIN)
     ENDA
 };
 
@@ -149,6 +154,28 @@ CONST_DATA EventListScr Scene_CacheBow[] = {
     ENDA
 };
 
+CONST_DATA EventListScr Scene_Stores[] = {
+    TILECHANGE(CHANGE_STORES)
+    TIP(MSG_STORES)
+    SVAL(EVT_SLOT_3, ITEM_LANCE_JAVELIN)
+    GIVEITEMTO(-1)
+    ENDA
+};
+
+CONST_DATA EventListScr Scene_Gunda[] = {
+    Text(MSG_SCENE_GUNDA)
+    SVAL(EVT_SLOT_3, ITEM_AXE_HANDAXE)
+    GIVEITEMTO(-1)
+    ENDA
+};
+
+CONST_DATA EventListScr Scene_Fenn[] = {
+    Text(MSG_SCENE_FENN)
+    SVAL(EVT_SLOT_3, ITEM_VULNERARY)
+    GIVEITEMTO(-1)
+    ENDA
+};
+
 CONST_DATA EventListScr Scene_Ending[] = {
     MUSC(SONG_VICTORY)
     TIP(MSG_ENDING)
@@ -183,6 +210,20 @@ CONST_DATA EventListScr When_Turn[] = {
 CONST_DATA EventListScr When_Location[] = {
     House(FLAG_SALVAGE, Scene_CacheSalvage, SALVAGE_X, SALVAGE_Y)
     House(FLAG_BOW, Scene_CacheBow, BOW_X, BOW_Y)
+    House(FLAG_STORES, Scene_Stores, STORES_X, STORES_Y)
+    END_MAIN
+};
+
+/* Anyone may do the talking, but each resident only gives something once. */
+CONST_DATA EventListScr When_Talking[] = {
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_TAMSIN, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_HARROD, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_JOSS, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_ODO, PID_GUNDA)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_TAMSIN, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_HARROD, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_JOSS, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_ODO, PID_FENN)
     END_MAIN
 };
 
@@ -197,7 +238,7 @@ CONST_DATA EventListScr * NoTutorial[] = { NULL };
 
 CONST_DATA struct ChapterEventGroup Chapter_Events = {
     .turnBasedEvents = When_Turn,
-    .characterBasedEvents = When_Never,
+    .characterBasedEvents = When_Talking,
     .locationBasedEvents = When_Location,
     .miscBasedEvents = When_Misc,
     .specialEventsWhenUnitSelected = When_Never,

@@ -9,6 +9,7 @@ A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), built to 
 | Stats, positions, gate health, turn counts | `tuning.toml` |
 | Anything the game says | `text.txt` |
 | The map | `map.txt` (the legend is below) |
+| Furniture and other small pictures | `art.txt`, drawn in letters |
 | What happens on which turn | `src/chapter.c` |
 | New rules, such as Patch | `src/hooks.c` |
 
@@ -35,14 +36,14 @@ gcc -O2 -DM_CORE_GBA -DENABLE_VFS -o build/harness testing/harness.c -lmgba
 python3 testing/test_chapter.py build/the-long-siege.gba
 ```
 
-This plays the chapter by script in about ten seconds: the opening, patching, both caches, the raider, winning, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
+This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
 ## Make the patch for Tyler's phone
 
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v1.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v2.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -58,11 +59,20 @@ Lasting damage, the time between chapters, training, skills, trinkets (so the ca
 
 ## Map legend
 
-`#` wall, `G` main gate, `_` floor, `=` road, `r` rubble, `H` throne, `N` Mirel, `C` cache, `^` thicket nobody can cross, `T` forest, `~` river, `v` burned house, `M` enemy camp, `.` grass
+- **Castle:** `#` top of a wall, `F` its front, `G` main gate, `_` tiled floor, `q` cobbles, `s` stairs, `P` pillars you can stand behind, `r` rubble (rocks when outdoors)
+- **Throne hall:** `H` throne, `c` carpet, `W` window
+- **Things to use:** `N` infirmary, `C` chest
+- **Furniture nobody can cross:** `b` bed, `e` bed with someone in it, `t` table, `S` shelves, `X` crate, `B` barrel, `x` wreckage, `f` forge, `a` anvil, `R` weapon rack, `w` well, `i` brazier, `y` training dummy, `(` `)` cart, `l` timber, `h` herbs, `n` flowers
+- **Outside:** `.` grass, `=` road, `M` enemy camp, `A` tent, `T` forest, `^` thicket nobody can cross, `~` river, `v` burned house
 
 ## Version log
 
-- **1** (2026-12-24, not yet played by Tyler): as designed on paper. The raider starts one step closer, so that he reaches the infirmary on turn 5 as planned.
+- **2** (2026-12-25): Tyler found the castle "boring and way too empty". It now has a throne hall, an infirmary with beds, a storeroom, a smithy, a herb garden and a wrecked barracks, in the game's richer castle tiles plus our own furniture. Gunda gives a hand axe, Fenn a vulnerary, and the storeroom has a javelin. The way into the throne hall is three tiles wide instead of two. The gate tip says when Patch appears.
+- **1** (2026-12-24): as designed on paper. The raider starts one step closer, so that he reaches the infirmary on turn 5 as planned.
+
+## What Tyler said
+
+- Version 1 (2026-12-25): "it works and is a good proof of concept". The castle felt boring and empty. It was not clear whether fixing the gate is an action: the tip told them to choose Patch before the command existed.
 
 ## Seen in scripted runs of version 1
 

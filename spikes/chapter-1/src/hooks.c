@@ -5,11 +5,13 @@
 #include "proc.h"
 #include "bm.h"
 #include "bmbattle.h"
+#include "bmlib.h"
 #include "bmmap.h"
 #include "bmmind.h"
 #include "bmsave.h"
 #include "bmtrick.h"
 #include "bmunit.h"
+#include "chapterdata.h"
 #include "event.h"
 #include "eventinfo.h"
 #include "gamecontrol.h"
@@ -57,6 +59,33 @@ char * Hook_GetString(int index)
     }
 
     return sMsgString.buffer1;
+}
+
+/* Our own pictures go into pieces of the castle tile set that the map leaves unused. */
+
+extern const int gOurPieceCount;
+extern const u16 gOurPiecePlaces[];
+extern const u32 gOurPieces[];
+
+#define MAP_PIECES (BG_VRAM + 0x8000)
+#define PIECE_SIZE 0x20
+
+void Hook_UnpackMapGraphics(int chapterId)
+{
+    const struct ROMChapterData * chapter = GetROMChapterStruct(chapterId);
+    int i;
+
+    Decompress(gChapterDataAssetTable[chapter->map.obj1Id], (void *) MAP_PIECES);
+
+    if (gChapterDataAssetTable[chapter->map.obj2Id])
+        Decompress(gChapterDataAssetTable[chapter->map.obj2Id], (void *) (MAP_PIECES + 0x200 * PIECE_SIZE));
+
+    if (chapterId == 0)
+        for (i = 0; i < gOurPieceCount; i++)
+            CpuFastSet(gOurPieces + i * (PIECE_SIZE / 4),
+                (void *) (MAP_PIECES + gOurPiecePlaces[i] * PIECE_SIZE), PIECE_SIZE / 4);
+
+    CopyToPaletteBuffer(gChapterDataAssetTable[chapter->map.paletteId], 6 * 0x20, 10 * 0x20);
 }
 
 /* Quick start: straight into the chapter, unless Select is held. */

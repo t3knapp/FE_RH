@@ -32,6 +32,13 @@ you again.[A]
 Hold the throne for six turns.
 If an enemy reaches it, you lose.[A]
 
+## TIP_ROOMS
+Gunda the smith and Fenn, in
+the herb garden, can help.[A]
+Stand beside them and choose
+Talk. The storeroom next to[A]
+the throne hall has a chest.[A]
+
 ## TIP_GAPS
 The west wall is already down.
 Two gaps lead out of the ruins,[A]
@@ -41,10 +48,12 @@ Rubble is slow to cross, but
 it shelters whoever stands in it.[A]
 
 ## TIP_GATE
-Brigands are breaking the gate.
-Stand Odo right behind it and[A]
-choose Patch to repair it.
-Point at the gate for its health.[A]
+Brigands have come for the
+gate. Once it is damaged,[A]
+stand Odo right behind it and
+choose Patch. It takes his[A]
+whole turn. Point at the gate
+to see its health.[A]
 
 ## WARN_HORNS
 Horns in the west! Two more
@@ -74,6 +83,24 @@ and iron. Salvage for repairs.[A]
 ## CACHE_BOW
 An iron bow, still strung.
 Someone will want this.[A]
+
+## STORES
+A javelin, behind the flour.
+It reaches over a gate.[A]
+
+## SCENE_GUNDA
+[Left][Face:60]I am not leaving the forge.
+If they want it, they can[A]
+carry me out with it.[A]
+Here. It throws true, and it
+comes back if you kill him.[A]
+Odo knows how to use it.[A]
+
+## SCENE_FENN
+[Left][Face:5D]Oh good, a customer! I am
+out of nearly everything.[A]
+Nearly. Take this. Please do
+not bleed on the seedlings.[A]
 
 ## ENDING
 They are pulling back. A rider

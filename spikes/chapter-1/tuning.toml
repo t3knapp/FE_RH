@@ -1,5 +1,5 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 1
+version = 2
 
 [chapter]
 hold_turns = 6          # you win at the start of the turn after this one
@@ -69,6 +69,24 @@ face = 0x11
 level = 1
 at = [9, 5]
 stats = [16, 1, 2, 2, 3, 0, 6]
+
+[resident.gunda]
+id = 0x0B
+name = "Gunda"
+class = "CIVILIAN_F1"
+face = 0x60
+level = 1
+at = [21, 13]
+stats = [20, 3, 2, 2, 2, 3, 0]
+
+[resident.fenn]
+id = 0x0C
+name = "Fenn"
+class = "CIVILIAN_M1"
+face = 0x5D
+level = 1
+at = [22, 15]
+stats = [16, 1, 2, 4, 4, 1, 2]
 
 # plan: "throne" walks to the throne, "gate" breaks walls then hunts,
 # "infirmary" goes for the beds, "wait" stands still until captain_turn.
