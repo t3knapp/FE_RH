@@ -37,6 +37,17 @@ python3 testing/test_chapter.py build/the-long-siege.gba
 
 This plays the chapter by script in about ten seconds: the opening, patching, both caches, the raider, winning, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
+## Make the patch for Tyler's phone
+
+Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
+
+1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v1.ups`
+
+The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
+
+On the phone: open [UniPatcher](https://f-droid.org/en/packages/org.emunix.unipatcher), pick the patch, the US game file (unzipped) and a new name for the output, tap the button at the bottom, then open the new file in Pizza Boy. Never commit the patch: `.gitignore` blocks it.
+
 ## Playing it
 
 Press Start at the title and the chapter begins. Hold Select while you press Start for the original menu, which can resume a suspended chapter.
