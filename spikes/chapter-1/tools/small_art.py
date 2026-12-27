@@ -20,6 +20,13 @@ TITLES = {
         (7, 149, 162),  # "ar"
         (27, 132, 140),  # "d"
     ],
+    "Ch.2: Ladders": [
+        (2, 40, 78),  # "Ch.2: "
+        (25, 70, 87),  # "La"
+        (8, 113, 120),  # "d"
+        (8, 113, 120),  # "d"
+        (8, 90, 109),  # "ers"
+    ],
 }
 
 # Where the head is in a big portrait: left, top, size.

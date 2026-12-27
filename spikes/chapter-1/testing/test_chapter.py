@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Play the chapter by script and check what happens. Takes under a minute.
 
-    python3 testing/test_chapter.py build/the-long-siege.gba
+    python3 testing/test_chapter.py build/the-long-siege.gba [test names]
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 4; after moving units, expect to update them.
+version 5; after moving units, expect to update them.
 """
 
 import struct
@@ -17,10 +17,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
 TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
+EAST_LADDER, STAIRS = (25, 16), 0x2D
 HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
-CHARACTERS = 0x08803D64
+CHARACTERS, TERRAIN_MAP = 0x08803D64, 0x0202E4DC
 ARMIES = {"blue": (0x0202BE4C, 8), "red": (0x0202CFBC, 12), "green": (0x0202DDCC, 4)}
 ACTED, DEAD = 0x2, 0x4
 
@@ -32,12 +33,19 @@ def message_names():
 
 
 class Game:
-    def __init__(self, rom):
+    def __init__(self, rom, evening=False):
+        """Start chapter 1, or with evening=True hold L at the title to skip past it."""
         self.names, self.seen, self.log = message_names(), [], []
+        self.at_ending = None
         self.process = subprocess.Popen([HERE / "build/harness", rom], stdin=-1, stdout=-1, text=True)
         self.wait(400)
         for _ in range(11):
             self.press("S", 9)
+        if evening:
+            for _ in range(5):
+                self.send("k l 150")
+                self.send("k lS 3")
+            self.send("k l 150")
         self.wait(700)
         self.take_control()
         for _ in range(20):
@@ -64,6 +72,10 @@ class Game:
     def turn(self):
         return struct.unpack("<H", self.read(PLAY_STATE + 0x10, 2))[0]
 
+    @property
+    def chapter(self):
+        return self.read(PLAY_STATE + 0xE, 1)[0] + 1
+
     def cursor(self):
         return struct.unpack("<hh", self.read(BATTLE_STATE + 0x14, 4))
 
@@ -89,16 +101,29 @@ class Game:
         data = self.read(TRAPS, 64)
         return [data[i + 3] for i in range(0, 64, 8) if data[i + 2] == 2]
 
+    def terrain(self, x, y):
+        rows = struct.unpack("<I", self.read(TERRAIN_MAP, 4))[0]
+        return self.read(struct.unpack("<I", self.read(rows + 4 * y, 4))[0] + x, 1)[0]
+
+    def chests(self):
+        return [self.terrain(*spot) for spot in ((9, 12), (22, 5))]
+
     def restarted(self):
         return self.turn == 0 and any(self.units("blue"))
 
     def take_control(self, tries=250):
-        """Press A through scenes and enemy turns until the cursor answers. False if the game restarted."""
+        """Press A through scenes and enemy turns until the cursor answers.
+
+        False if a chapter began instead: the next one, or this one again after losing.
+        """
         for i in range(tries):
             message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
             if message and not message.startswith("NAME_") and message not in self.seen:
                 self.seen.append(message)
-            if "TIP_ROOMS" in self.seen and len(self.seen) > 5 and self.restarted():
+                if message == "ENDING":
+                    self.at_ending = {u["id"]: u for u in self.units("blue")}, self.gate(), self.chests()
+            first = {"TIP_ROOMS", "LADDERS_GOAL"} & set(self.seen)
+            if first and self.seen[-1] not in first and self.restarted():
                 return False
             opening = self.turn == 0 and self.seen and self.seen[-1] == "TIP_ROOMS"
             if opening or self.turn > 0 and self.read(PLAY_STATE + 0xF, 1)[0] == 0:
@@ -190,7 +215,58 @@ def patching_and_loot(game):
     assert game.unit(0x0D)["health"] == TUNING["resident"]["mirel"]["stats"][0], "nobody should hurt Mirel"
     assert game.end_turn() is False, "the chapter should end after turn 6"
     # Since version 4, Odo patching alone wins the chapter but cannot save the gate.
-    assert game.seen[-4:] == ["ENDING", "END_CACHE", "END_SACKED", "END_THANKS"], game.seen
+    assert game.seen[-3:] == ["ENDING", "END_CACHE", "END_SACKED"], game.seen
+
+
+def into_chapter_two(game):
+    """After winning chapter 1: past the save menu, until chapter 2 can be played."""
+    game.seen.clear()
+    assert game.take_control() and (game.chapter, game.turn) == (2, 1), "chapter 2 should follow"
+
+
+def chapter_two_remembers(game):
+    patching_and_loot(game)
+    before, gate, chests = game.at_ending
+    into_chapter_two(game)
+    full = {u["id"]: u["stats"][0] for u in TUNING["player"].values()}
+    assert any(u["health"] < full[number] for number, u in before.items()), "nobody was hurt, so this shows nothing"
+    for unit in game.units("blue"):
+        old = before[unit["id"]]
+        assert unit["state"] & DEAD == old["state"] & DEAD, unit
+        assert unit["state"] & DEAD or unit["health"] == old["health"], (unit, old)
+        assert unit["items"] == old["items"], (unit, old)
+    assert game.gate() == gate, "each half of the gate should be as it was"
+    assert len(set(chests)) == 2, "one chest was opened and one was not"
+    assert game.chests() == chests, "chests should stay as they were left"
+
+    # Switched off without suspending: Start opens the menu, and the chapter begins again unchanged.
+    here = [(u["id"], u["at"], u["health"]) for u in game.units("blue")]
+    game.send("x")
+    game.wait(400)
+    for _ in range(11):
+        game.press("S", 9)
+    game.wait(500)
+    game.press("S", 120)
+    into_chapter_two(game)
+    assert [(u["id"], u["at"], u["health"]) for u in game.units("blue")] == here
+    assert game.gate() == gate
+
+
+def ladders_go_up(game):
+    game.end_turn()
+    assert "WARN_LADDER_EAST" in game.seen and game.terrain(*EAST_LADDER) != STAIRS
+    game.end_turn()
+    assert game.terrain(*EAST_LADDER) == STAIRS, "the ladder should be up on turn 3"
+    assert sum(u["at"][0] > 25 for u in game.units("red")) == 3, "three enemies should be below it"
+    game.end_turn()
+    assert any(20 < u["at"][0] <= 25 and u["at"][1] < 18 for u in game.units("red")), "nobody climbed"
+
+
+def ladders_idle_loses(game):
+    alive = True
+    while alive and game.turn < 9:
+        alive = game.end_turn()
+    assert not alive and "LADDERS_WON" not in game.seen, game.seen
 
 
 def rooms_hold_something(game):
@@ -296,8 +372,11 @@ def losing_everyone_ends_it(game):
     assert not alive and "ENDING" not in game.seen, "losing everyone should end the game"
 
 
+FROM_EVENING = [ladders_go_up, ladders_idle_loses]
+
+
 def run(test):
-    game = Game(sys.argv[1])
+    game = Game(sys.argv[1], evening=test in FROM_EVENING)
     try:
         test(game)
         return f"pass {test.__name__}"
@@ -319,7 +398,11 @@ def main():
         throne_can_fall,
         lord_may_die,
         losing_everyone_ends_it,
+        chapter_two_remembers,
+        *FROM_EVENING,
     ]
+    if len(sys.argv) > 2:  # only the tests named
+        tests = [test for test in tests if test.__name__ in sys.argv[2:]]
     with ThreadPoolExecutor() as pool:
         failed = False
         for done in as_completed(pool.submit(run, test) for test in tests):

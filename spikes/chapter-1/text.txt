@@ -130,6 +130,42 @@ That saves an hour tonight.[A]
 The infirmary was sacked.
 Nobody heals tonight.[A]
 
+# Chapter 2
+
+## LADDERS_TITLE
+Ladders
+
+## LADDERS_STATUS
+Hold for eight turns
+
+## LADDERS_GOAL
+They are back, on every side.
+Hold the throne for eight turns.[A]
+Wounds, broken walls and empty
+chests are as you left them.[A]
+
+## WARN_LADDER_EAST
+Ladders! One is going up on
+the east wall, by the garden.[A]
+They will be over it next turn.
+A ladder is one tile wide.[A]
+
+## WARN_LADDER_WEST
+And another in the west, on
+the wall you repaired.[A]
+
+## WARN_MYRMIDONS
+Two swordsmen are running for
+the west wall. They will be[A]
+there next turn.[A]
+
+## LADDERS_WON
+They are pulling back again.
+The throne is yours.[A]
+
+## LADDERS_GATE
+The main gate is still standing.[A]
+
 ## END_THANKS
-End of the chapter 1 test.
+End of the test.
 What felt good? What did not?[A]

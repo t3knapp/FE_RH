@@ -80,7 +80,7 @@ void Hook_UnpackMapGraphics(int chapterId)
     if (gChapterDataAssetTable[chapter->map.obj2Id])
         Decompress(gChapterDataAssetTable[chapter->map.obj2Id], (void *) (MAP_PIECES + 0x200 * PIECE_SIZE));
 
-    if (chapterId == 0)
+    if (chapterId <= 1)
         for (i = 0; i < gOurPieceCount; i++)
             CpuFastSet(gOurPieces + i * (PIECE_SIZE / 4),
                 (void *) (MAP_PIECES + gOurPiecePlaces[i] * PIECE_SIZE), PIECE_SIZE / 4);
@@ -88,22 +88,45 @@ void Hook_UnpackMapGraphics(int chapterId)
     CopyToPaletteBuffer(gChapterDataAssetTable[chapter->map.paletteId], 6 * 0x20, 10 * 0x20);
 }
 
-/* Quick start: straight into the chapter. With a suspended game, or with Select held, the
-   game's own menu opens instead: Resume Chapter goes on, Restart Chapter begins again. */
+/* Quick start: straight into chapter 1. With a suspended game or a later chapter saved, or with
+   Select held, the game's own menu opens instead: Resume Chapter goes on, Restart Chapter begins
+   the saved chapter again. Holding L goes to chapter 2 after a typical chapter 1. */
 
 void StartSaveMenu(ProcPtr proc);
+
+static bool HasLaterChapter(void)
+{
+    struct PlaySt saved;
+    int i;
+
+    for (i = 0; i < 3; i++)
+    {
+        if (!IsSaveValid(i))
+            continue;
+
+        ReadGameSavePlaySt(i, &saved);
+
+        if (saved.chapterIndex != 0)
+            return TRUE;
+    }
+
+    return FALSE;
+}
 
 void Hook_StartSaveMenu(ProcPtr proc)
 {
     gBmSt.lock = 0; /* a lost chapter leaves this set, and the next one would never start */
 
-    if ((gKeyStatusPtr->heldKeys & SELECT_BUTTON) || IsValidSuspendSave(SAVE_ID_SUSPEND))
+    if (gKeyStatusPtr->heldKeys & L_BUTTON)
+        Start_FromEvening();
+    else if ((gKeyStatusPtr->heldKeys & SELECT_BUTTON) || IsValidSuspendSave(SAVE_ID_SUSPEND) || HasLaterChapter())
     {
         StartSaveMenu(proc);
         return;
     }
+    else
+        WriteNewGameSave(0, FALSE, 1, 1);
 
-    WriteNewGameSave(0, FALSE, 1, 1);
     Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
 }
 
@@ -142,16 +165,6 @@ int Hook_BattleExp(struct BattleUnit * actor, struct BattleUnit * target)
 }
 
 /* The gate, and Odo's Patch command */
-
-static struct Trap * GetGateHalf(int half)
-{
-    struct Trap * trap = GetTrapAt(GATE_X + half, GATE_Y);
-
-    if (trap == NULL || trap->type != TRAP_OBSTACLE)
-        return NULL;
-
-    return trap;
-}
 
 static bool IsBesideGate(struct Unit * unit)
 {

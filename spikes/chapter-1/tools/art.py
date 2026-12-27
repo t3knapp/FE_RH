@@ -135,9 +135,9 @@ class TileSet:
         kept = sorted({c for row in rows for c in row}, key=lambda c: (-sum(row.count(c) for row in rows), c))[:count]
         return [[min(kept, key=lambda k: distance(k, c)) for c in row] for row in rows], kept
 
-    def picture(self, sprite, floor, set_name, terrain):
-        """One of the pictures in art.txt, on top of a floor. Together a set has 15 colours: 5 are the floor's."""
-        behind, _ = self.simplified(floor, 5)
+    def picture(self, sprite, floor, set_name, terrain, floor_colours=5):
+        """One of the pictures in art.txt, on top of a floor. Together a set has 15 colours."""
+        behind, _ = self.simplified(floor, floor_colours)
         rows = [
             [behind[y][x] if dot == "." else gba(COLOURS[dot]) for x, dot in enumerate(line)]
             for y, line in enumerate(sprite)

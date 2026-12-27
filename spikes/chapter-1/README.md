@@ -1,6 +1,6 @@
-# Chapter 1 prototype (spike)
+# Loop prototype (spike)
 
-A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), built to learn what feels good. Tyler declared it a spike on 2026-12-24. By our rules it is never merged as it is, and it ends with a note in `docs/DESIGN.md` on what we learned.
+A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), followed by [chapter 2](../../docs/chapters/02-ladders.md), built to learn what feels good. [LOOP.md](../../docs/LOOP.md) is the plan for joining them. Tyler declared it a spike on 2026-12-24 and extended it to the loop on 2026-12-27. By our rules it is never merged as it is, and it ends with a note in `docs/DESIGN.md` on what we learned.
 
 ## Change something
 
@@ -10,7 +10,8 @@ A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), built to 
 | Anything the game says | `text.txt` |
 | The map | `map.txt` (the legend is below) |
 | Furniture and other small pictures | `art.txt`, drawn in letters |
-| What happens on which turn | `src/chapter.c` |
+| What happens on which turn | `src/chapter.c`, and `src/ladders.c` for chapter 2 |
+| What one battle leaves for the next | `src/siege.c` |
 | New rules, such as Patch | `src/hooks.c` |
 
 Raise `version` in `tuning.toml` and add a line to the log below for every version Tyler plays.
@@ -36,14 +37,14 @@ gcc -O2 -DM_CORE_GBA -DENABLE_VFS -o build/harness testing/harness.c -lmgba
 python3 testing/test_chapter.py build/the-long-siege.gba
 ```
 
-This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
+This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, losing everyone, what chapter 2 remembers, and its ladders. Name tests after the ROM to run only those. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
 ## Make the patch for Tyler's phone
 
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v4.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v5.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -51,11 +52,11 @@ On the phone: open [UniPatcher](https://f-droid.org/en/packages/org.emunix.unipa
 
 ## Playing it
 
-Press Start at the title and the chapter begins. If a chapter is suspended, the game's own menu opens instead, to resume or restart it. Holding Select until the title fades opens that menu any time.
+Press Start at the title and the chapter begins. If a chapter is suspended, the game's own menu opens instead, to resume or restart it. It also opens once chapter 2 is saved: Restart Chapter begins chapter 2 again. Holding Select until the title fades opens that menu any time. Holding L skips to chapter 2 after a typical chapter 1 (`[skip_to_evening]` in `tuning.toml`), and writes to the third save file.
 
 ## Not in it yet
 
-Lasting damage, the time between chapters, training, skills, trinkets (so the captain drops nothing), gates you can open, new art or music. Portraits are borrowed from the original game.
+The evening between chapters, training, skills, trinkets (so the captain drops nothing), gates you can open, new art or music. Portraits are borrowed from the original game.
 
 ## Map legend
 
@@ -67,6 +68,7 @@ Lasting damage, the time between chapters, training, skills, trinkets (so the ca
 
 ## Version log
 
+- **5** (2026-12-27): chapter 1 leads into chapter 2, "Ladders", in the same castle. Wounds, each half of the gate, opened chests, items, levels and deaths carry over. No evening yet, so nobody heals. Holding L at the title skips to chapter 2.
 - **4** (2026-12-27): fixes from a review on the real game. The captain carries a javelin and hits the gate from behind the brigands, so Odo patching alone still wins but loses the gate and the infirmary. Harrod has a javelin that reaches over the gate. A suspended game now opens the game's menu, with Resume Chapter first, and Restart Chapter no longer plays the original story. The title is a picture and now says "Ch.1: The Vanguard". Gunda and Fenn have faces in the unit window. The camera shows the infirmary when it is sacked.
 - **3** (2026-12-27): doing nothing no longer wins. Each half of the gate has 36 health instead of 45, so it falls on turn 4 if nobody patches it. Once it is down, the captain rides straight for the throne and stops for nobody. Fixed: an enemy who reached the throne as the very last move of turn 6 did not count, and you won.
 - **2** (2026-12-25): Tyler found the castle "boring and way too empty". It now has a throne hall, an infirmary with beds, a storeroom, a smithy, a herb garden and a wrecked barracks, in the game's richer castle tiles plus our own furniture. Gunda gives a hand axe, Fenn a vulnerary, and the storeroom has a javelin. The way into the throne hall is three tiles wide instead of two. The gate tip says when Patch appears.

@@ -10,7 +10,7 @@ import art
 
 # Terrain ids, from the decomp's include/constants/terrains.h
 PLAINS, FOREST, THICKET, FLOOR, WALL_DAMAGED, RUBBLE = 0x01, 0x0C, 0x0D, 0x17, 0x1B, 0x1C
-RIVER, BLOCKED, RUINS_VISIT, BARREL = 0x10, 0x2E, 0x37, 0x39
+RIVER, BLOCKED, RUINS_VISIT, BARREL, STAIRS_GROUND = 0x10, 0x2E, 0x37, 0x39, 0x2D
 
 GATE_LEFT, GATE_RIGHT = 0x1A1, 0x1A2
 CHEST_SHUT, CHEST_OPEN = 0x21, 0x01
@@ -54,6 +54,7 @@ PICTURES = {
     "n": ("FLOWERS", art.GRASS, "grass", BLOCKED),
     "A": ("TENT", 0x2D4, "camp", BLOCKED),
     "v": ("BURNED", art.GRASS, "grass", BLOCKED),
+    "L": ("LADDER", 0x1CA, "camp", STAIRS_GROUND),  # over a wall that runs north to south
 }
 OUTDOORS = {"B": COBBLES, "X": COBBLES}  # these also stand in the courtyard
 ROCKS = ("ROCKS", art.GRASS, "grass", RUBBLE)
@@ -107,8 +108,16 @@ def read_grid(path):
     return rows
 
 
+# How the map changes in chapter 2: the west wall repaired, and a ladder against a wall.
+WALL_SPOT, WALL_GAPS = (5, 10, 3, 5), [(6, 11), (6, 12), (6, 13)]  # left, top, width, height
+LADDER_WEST, LADDER_EAST = (6, 12), (25, 16)
+
+
 def choose_tiles(rows, tiles, pictures):
-    """Tile numbers for every spot of the map. Adds the ones we need to the tile set."""
+    """Tile numbers for every spot of the map, for the repaired west wall, and for a ladder.
+
+    Adds the ones we need to the tile set.
+    """
     rng = random.Random(8)  # fixed, so the map looks the same every build
     height, width = len(rows), len(rows[0])
     throne = next((x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "H")
@@ -209,9 +218,19 @@ def choose_tiles(rows, tiles, pictures):
                 tree = rng.choice(TREES)
                 return once(("thicket", tree), lambda: tiles.clone(tree, THICKET))
             return {"P": PILLAR, "N": 0x28F, "C": CHEST_SHUT}.get(c) or rng.choice(GRASS)
-        return once((name, ground), lambda: tiles.picture(pictures[name], ground, colours, terrain))
+        floor_colours = 4 if c == "L" else 5  # the ladder shares its colours with two other things
+        return once((name, ground), lambda: tiles.picture(pictures[name], ground, colours, terrain, floor_colours))
 
-    return [[tile(x, y) for x in range(width)] for y in range(height)]
+    grid = [[tile(x, y) for x in range(width)] for y in range(height)]
+
+    def with_changes(letter, spots):
+        return ["".join(letter if (x, y) in spots else c for x, c in enumerate(row)) for y, row in enumerate(rows)]
+
+    rows = with_changes("#", WALL_GAPS)
+    left, top, wide, high = WALL_SPOT
+    wall = [tile(x, y) for y in range(top, top + high) for x in range(left, left + wide)]
+    rows = with_changes("L", [LADDER_WEST])
+    return grid, wall, tile(*LADDER_WEST)
 
 
 def map_bytes(tiles):

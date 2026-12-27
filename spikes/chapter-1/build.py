@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the chapter 1 prototype from your own copy of the game.
+"""Build the prototype (chapters 1 and 2) from your own copy of the game.
 
     python3 build.py path/to/game.gba
 
@@ -90,7 +90,20 @@ def everyone(tuning):
             yield group, key, unit
 
 
-def write_generated(tuning, text, rows, out):
+def unit_lines(side, key, u):
+    spots = u["at"] if isinstance(u["at"][0], list) else [u["at"]]
+    ai = {"player": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[side]
+    allegiance = {"player": 0, "resident": 1, "enemy": 2}[side]
+    items = ", ".join(f"ITEM_{u[slot]}" for slot in ("weapon", "spare") if slot in u) or "0"
+    return [
+        f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
+        f" .allegiance = {allegiance}, .level = {u['level']}, .xPosition = {x}, .yPosition = {y},"
+        f" .items = {{ {items} }}, .ai = {{ {ai} }} }},"
+        for x, y in spots
+    ]
+
+
+def write_generated(tuning, text, rows, wall, ladder, out):
     where = {c: [(x, y) for y, row in enumerate(rows) for x, k in enumerate(row) if k == c] for c in "GHNC"}
     stores, bow, salvage = sorted(where["C"], key=lambda p: p[1])
     chapter = tuning["chapter"]
@@ -119,6 +132,16 @@ def write_generated(tuning, text, rows, out):
         "BOW_Y": bow[1],
         "SALVAGE_X": salvage[0],
         "SALVAGE_Y": salvage[1],
+        "LADDERS_HOLD_TURNS": tuning["ladders"]["hold_turns"],
+        "LADDER_TURN": tuning["ladders"]["ladder_turn"],
+        "MYRMIDON_TURN": tuning["ladders"]["myrmidon_turn"],
+        "START_SALVAGE": tuning["siege"]["start_salvage"],
+        "CACHE_SALVAGE": tuning["siege"]["cache_salvage"],
+        **{f"WALL_{k}": v for k, v in zip(("X", "Y", "WIDE", "HIGH"), make_map.WALL_SPOT)},
+        **{f"LADDER_WEST_{k}": v for k, v in zip("XY", make_map.LADDER_WEST)},
+        **{f"LADDER_EAST_{k}": v for k, v in zip("XY", make_map.LADDER_EAST)},
+        "TILES_WALL": ", ".join(str(t * 4) for t in wall),
+        "TILE_LADDER": ladder * 4,
         "BREACH_X": 6,
         "BREACH_Y": 12,
         "GAP_X": 10,
@@ -130,23 +153,27 @@ def write_generated(tuning, text, rows, out):
     lines += [f"#define {k} {v}" for k, v in defines.items()] + ["", "#endif", ""]
     (out / "generated.h").write_text("\n".join(lines))
 
-    groups = {"Units_Player": [], "Units_Resident": [], "Units_Enemy": [], "Units_Late": []}
-    for group, key, u in everyone(tuning):
-        name = "Units_Late" if u.get("late") else f"Units_{group.capitalize()}"
-        spots = u["at"] if isinstance(u["at"][0], list) else [u["at"]]
-        ai = {"player": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[group]
-        side = {"player": 0, "resident": 1, "enemy": 2}[group]
-        items = ", ".join(f"ITEM_{u[slot]}" for slot in ("weapon", "spare") if slot in u) or "0"
-        for x, y in spots:
-            groups[name].append(
-                f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
-                f" .allegiance = {side}, .level = {u['level']}, .xPosition = {x}, .yPosition = {y},"
-                f" .items = {{ {items} }}, .ai = {{ {ai} }} }},"
-            )
-    units = ["/* Written by build.py from tuning.toml. Do not edit. */"]
-    for name, entries in groups.items():
-        units += ["", f"CONST_DATA struct UnitDefinition {name}[] = {{", *entries, "    { 0 },", "};"]
-    (out / "units.inc").write_text("\n".join(units) + "\n")
+    groups = {}
+    for side, key, u in everyone(tuning):
+        for place in [{"group": side.capitalize()} | u] + ([u | u["also"]] if "also" in u else []):
+            groups.setdefault(place["group"], []).extend(unit_lines(side, key, place))
+    for name, chapter_two in (("units.inc", False), ("units2.inc", True)):
+        units = ["/* Written by build.py from tuning.toml. Do not edit. */"]
+        for group, entries in groups.items():
+            if group.endswith("2") == chapter_two:
+                units += ["", f"CONST_DATA struct UnitDefinition Units_{group}[] = {{", *entries, "    { 0 },", "};"]
+        (out / name).write_text("\n".join(units) + "\n")
+
+    skip = dict(tuning["skip_to_evening"])
+    health, (left, right) = skip.pop("health"), skip.pop("gate")
+    siege = {"gate_left": left, "gate_right": right, **skip}
+    start = ["/* Written by build.py from tuning.toml. Do not edit. */"]
+    start += ["extern CONST_DATA struct UnitDefinition Units_Player[];"]
+    start += ["static const u8 sStartHealth[][2] = {"]
+    start += [f"    {{ PID_{key.upper()}, {value} }}," for key, value in health.items()] + ["    { 0, 0 },", "};"]
+    start += ["static const u8 sStartSiege[][2] = {"]
+    start += [f"    {{ SIEGE_{key.upper()}, {value} }}," for key, value in siege.items()] + ["};", ""]
+    (out / "start.inc").write_text("\n".join(start))
 
     table = ["/* Written by build.py from text.txt. Do not edit. */"]
     for name, data in text.items():
@@ -177,7 +204,7 @@ def compile_code(decomp, out, symbols):
     if not agbcc.exists():
         sys.exit(f"No compiler at {agbcc}. See README.md, 'What to install'.")
     objects = []
-    for source in (HERE / "src/chapter.c", HERE / "src/hooks.c", out / "text.c", out / "pictures.c"):
+    for source in (*sorted((HERE / "src").glob("*.c")), out / "text.c", out / "pictures.c"):
         flags = ["-nostdinc", "-undef", "-I", decomp / "tools/agbcc/include", "-iquote", decomp / "include"]
         flags += ["-iquote", decomp, "-iquote", out, "-iquote", HERE / "src"]
         c = run(["arm-none-eabi-cpp", *flags, source])
@@ -325,40 +352,42 @@ def draw_map(rom, symbols, rows):
         rom.read(asset(CASTLE_COLOURS), 320),
         rom.read(asset(WATER_COLOURS), 32),
     )
-    grid = make_map.choose_tiles(rows, tiles, art.read_art(HERE / "art.txt"))
-    used = {tile for row in grid for tile in row} | {make_map.CHEST_OPEN, make_map.RUBBLE_TILES[0]}
-    return make_map.map_bytes(grid), *tiles.finish(used)
+    grid, wall, ladder = make_map.choose_tiles(rows, tiles, art.read_art(HERE / "art.txt"))
+    used = {tile for row in grid for tile in row} | {make_map.CHEST_OPEN, make_map.RUBBLE_TILES[0], *wall, ladder}
+    return make_map.map_bytes(grid), wall, ladder, *tiles.finish(used)
 
 
-def set_chapter(rom, symbols, ours, tuning, drawn, message):
+def set_chapters(rom, symbols, ours, tuning, drawn, message):
     assets, chapter = symbols["gChapterDataAssetTable"][0], symbols["gChapterDataTable"][0]
     layout, config, colours = drawn
 
-    # Slots 3, 4, 6, 7 and 8 belong to the original prologue and chapter 1, which this replaces.
+    # Slots 3, 4, 6, 7, 8 and 10 belong to the original prologue and chapter 1, which these replace.
     rom.write_u32(assets + 3 * 4, rom.append(lz77_store(config)))
     rom.write_u32(assets + 4 * 4, rom.append(lz77_store(layout)))
     rom.write_u32(assets + 6 * 4, ours["Chapter_MapChanges"])
     rom.write_u32(assets + 7 * 4, ours["Chapter_Events"])
-
     rom.write_u32(assets + 8 * 4, rom.append(colours))
+    rom.write_u32(assets + 10 * 4, ours["Ladders_Events"])
 
-    rom.write(chapter + 4, bytes([CASTLE_PIECES, 0, 8, 3, 4, CASTLE_WATER, 0, 6]))
-    rom.write(chapter + 0x10, bytes([8, 4]))  # where the camera starts
-    rom.write(chapter + 0x13, bytes([19]))  # castle battle backgrounds
-    rom.write(chapter + 0x2C, bytes([tuning["gate"]["health"]]))
-    rom.write(chapter + 0x70, struct.pack("<HHB", message["CHAPTER_TITLE"], message["CHAPTER_TITLE"], 7))
-    rom.write(
-        chapter + 0x88,
-        struct.pack(
-            "<HHBBB", message["GOAL_STATUS"], message["GOAL_WINDOW"], 2, tuning["chapter"]["hold_turns"] + 1, 0
-        ),
-    )
+    for events, turns, title, status in (
+        (7, tuning["chapter"]["hold_turns"], "CHAPTER_TITLE", "GOAL_STATUS"),
+        (10, tuning["ladders"]["hold_turns"], "LADDERS_TITLE", "LADDERS_STATUS"),
+    ):
+        rom.write(chapter + 4, bytes([CASTLE_PIECES, 0, 8, 3, 4, CASTLE_WATER, 0, 6]))
+        rom.write(chapter + 0x10, bytes([8, 4]))  # where the camera starts
+        rom.write(chapter + 0x13, bytes([19]))  # castle battle backgrounds
+        rom.write(chapter + 0x2C, bytes([tuning["gate"]["health"]]))
+        rom.write(chapter + 0x70, struct.pack("<HHB", message[title], message[title], events))
+        rom.write(chapter + 0x88, struct.pack("<HHBBB", message[status], message["GOAL_WINDOW"], 2, turns + 1, 0))
+        chapter += CHAPTER_SIZE
 
 
 def set_pictures(rom, symbols, tuning):
     titles, portraits = symbols["chap_title_data"][0], symbols["portrait_data"][0]
-    picture = small_art.title(tuning["chapter"]["title"], rom, titles, lz77_unpack)
-    rom.write_u32(titles, rom.append(lz77_store(picture)))  # the first title is this chapter's
+    words = [tuning[chapter]["title"] for chapter in ("chapter", "ladders")]
+    pictures = [small_art.title(w, rom, titles, lz77_unpack) for w in words]  # made of titles we then replace
+    for i, picture in enumerate(pictures):
+        rom.write_u32(titles + i * small_art.TITLE_SIZE, rom.append(lz77_store(picture)))
     for number in NO_SMALL_FACE:
         picture = small_art.small_face(rom, portraits, number)
         rom.write_u32(portraits + (number - 1) * small_art.PORTRAIT_SIZE + 4, rom.append(lz77_store(picture)))
@@ -443,8 +472,8 @@ def main():
             symbols[name] = (int(address, 16), kind)
 
     rom = Rom(data)
-    layout, config, colours, pieces, places = draw_map(rom, symbols, rows)
-    write_generated(tuning, text, rows, out)
+    layout, wall, ladder, config, colours, pieces, places = draw_map(rom, symbols, rows)
+    write_generated(tuning, text, rows, wall, ladder, out)
     write_pictures(pieces, places, out)
     decomp = Path(args.decomp).resolve()
     code, ours = compile_code(decomp, out, symbols)
@@ -452,7 +481,7 @@ def main():
     assert rom.append(code) == OUR_BASE
     set_characters(rom, symbols, tuning, class_numbers(decomp), message)
     set_terrain(rom, symbols, tuning["rubble"])
-    set_chapter(rom, symbols, ours, tuning, (layout, config, colours), message)
+    set_chapters(rom, symbols, ours, tuning, (layout, config, colours), message)
     set_pictures(rom, symbols, tuning)
     set_hooks(rom, symbols, ours)
 

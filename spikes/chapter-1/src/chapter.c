@@ -19,6 +19,7 @@
 
 #include "generated.h"
 #include "chapter.h"
+#include "events.h"
 
 #include "units.inc"
 
@@ -35,10 +36,12 @@ CONST_DATA struct AiScr AiPlan_Infirmary[] = {
     AI_GOTO_START,
 };
 
-/* What the map looks like after something breaks or opens. */
+/* What the map looks like after something breaks, opens or is built. Both chapters use these. */
 
 CONST_DATA u16 Tiles_Rubble[] = { TILE_RUBBLE };
 CONST_DATA u16 Tiles_ChestOpen[] = { TILE_CHEST_OPEN };
+CONST_DATA u16 Tiles_Ladder[] = { TILE_LADDER };
+CONST_DATA u16 Tiles_Wall[] = { TILES_WALL };
 
 CONST_DATA struct MapChange Chapter_MapChanges[] = {
     { 0, GATE_X,     GATE_Y, 1, 1, Tiles_Rubble },
@@ -46,21 +49,13 @@ CONST_DATA struct MapChange Chapter_MapChanges[] = {
     { CHANGE_SALVAGE, SALVAGE_X, SALVAGE_Y, 1, 1, Tiles_ChestOpen },
     { CHANGE_BOW,     BOW_X,     BOW_Y,     1, 1, Tiles_ChestOpen },
     { CHANGE_STORES,  STORES_X,  STORES_Y,  1, 1, Tiles_ChestOpen },
+    { CHANGE_WALL, WALL_X, WALL_Y, WALL_WIDE, WALL_HIGH, Tiles_Wall },
+    { CHANGE_LADDER_WEST, LADDER_WEST_X, LADDER_WEST_Y, 1, 1, Tiles_Ladder },
+    { CHANGE_LADDER_EAST, LADDER_EAST_X, LADDER_EAST_Y, 1, 1, Tiles_Ladder },
     { -1 },
 };
 
 CONST_DATA u8 Chapter_NoTraps[] = { TRAP_NONE, 0 };
-
-#define TIP(msg) \
-    TUTORIALTEXTBOXSTART \
-    SVAL(EVT_SLOT_B, 0xffffffff) \
-    TEXTSHOW(msg) \
-    TEXTEND \
-    REMA
-
-#define IF_NOT(func, label) \
-    ASMC(func) \
-    BEQ(label, EVT_SLOT_C, EVT_SLOT_0)
 
 CONST_DATA EventListScr Scene_Opening[] = {
     LOAD1(1, Units_Player)
@@ -205,16 +200,11 @@ LABEL(1)
     IF_NOT(Ask_Sacked, 2)
     TIP(MSG_END_SACKED)
 LABEL(2)
-    TIP(MSG_END_THANKS)
+    ASMC(Do_RememberSiege)
     FADI(16)
-    ASMC(Do_ForgetSuspend)
-    MNTS(0)
+    MNC2(1)
     ENDA
 };
-
-/* Runs when a check written in C says yes. */
-#define WHEN(flag, scene, func) \
-    _EvtParams2(EVT_LIST_CMD_E, (flag)), (EventListScr)(scene), (EventListScr)(func),
 
 CONST_DATA EventListScr When_Turn[] = {
     TurnEventPlayer(0, Scene_Turn2, 2)

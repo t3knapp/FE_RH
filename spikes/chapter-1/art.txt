@@ -378,3 +378,21 @@ ooooooooooooo...
 .obkkobkbo......
 .okooooko.......
 ..oooooo........
+
+## LADDER
+..ob........bo..
+..obbbbbbbbbbo..
+..ob........bo..
+..ob........bo..
+..obbbbbbbbbbo..
+..obkkkkkkkkbo..
+..ob........bo..
+..obbbbbbbbbbo..
+..obkkkkkkkkbo..
+..ob........bo..
+..obbbbbbbbbbo..
+..obkkkkkkkkbo..
+..ob........bo..
+..obbbbbbbbbbo..
+..obkkkkkkkkbo..
+..ob........bo..

@@ -1,5 +1,5 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 4
+version = 5
 
 [chapter]
 title = "Ch.1: The Vanguard"  # a picture; tools/small_art.py spells it out
@@ -7,6 +7,31 @@ hold_turns = 6          # you win at the start of the turn after this one
 captain_turn = 4        # the captain stops watching and rides
 reinforcement_turn = 4  # the two late soldiers appear (announced one turn before)
 exp_multiplier = 2
+
+[ladders]                 # chapter 2
+title = "Ch.2: Ladders"
+hold_turns = 8
+ladder_turn = 3         # the ladders go up (shown one turn before)
+myrmidon_turn = 5       # the two late myrmidons appear (announced one turn before)
+
+[siege]
+start_salvage = 2       # what you have after chapter 1
+cache_salvage = 2       # what the west wing cache adds
+
+[skip_to_evening]       # holding L at the title: a typical end of chapter 1
+health = { tamsin = 11, harrod = 13, joss = 8, odo = 15 }
+gate = [20, 0]
+salvage = 4
+cache_salvage = 1       # 1 for opened or happened, 0 for not
+cache_bow = 0
+stores = 0
+gunda_gave = 1
+fenn_gave = 0
+gunda_dead = 0
+fenn_dead = 0
+captain_dead = 0
+sacked = 0
+wall = 0
 
 [gate]
 health = 36             # each half of the gate; the two halves break separately
@@ -30,6 +55,7 @@ level = 2
 at = [14, 12]
 stats = [18, 5, 8, 9, 5, 4, 2]
 weapon = "SWORD_IRON"
+also = { group = "Player2", at = [14, 13] }
 
 [player.harrod]
 id = 0x03
@@ -41,6 +67,7 @@ at = [13, 14]
 stats = [22, 7, 4, 2, 3, 10, 1]
 weapon = "LANCE_IRON"
 spare = "LANCE_JAVELIN"  # reaches over the gate
+also = { group = "Player2", at = [15, 17] }
 
 [player.joss]
 id = 0x11
@@ -52,6 +79,7 @@ at = [10, 6]
 stats = [21, 6, 5, 6, 4, 6, 1]
 weapon = "LANCE_IRON"
 start_health = 6        # before Mirel heals him in the opening scene
+also = { group = "Player2", at = [16, 13] }
 
 [player.odo]
 id = 0x0A
@@ -62,6 +90,7 @@ level = 1
 at = [16, 14]
 stats = [20, 5, 3, 3, 3, 4, 0]
 weapon = "AXE_IRON"
+also = { group = "Player2", at = [16, 17] }
 
 [resident.mirel]
 id = 0x0D               # the enemies' "leave her alone" behaviour looks for this slot
@@ -71,6 +100,7 @@ face = 0x11
 level = 1
 at = [9, 5]
 stats = [16, 1, 2, 2, 3, 0, 6]
+also = { group = "Resident2", at = [9, 5] }
 
 [resident.gunda]
 id = 0x0B
@@ -80,6 +110,7 @@ face = 0x60
 level = 1
 at = [21, 13]
 stats = [20, 3, 2, 2, 2, 3, 0]
+also = { group = "Resident2", at = [21, 13] }
 
 [resident.fenn]
 id = 0x0C
@@ -89,7 +120,9 @@ face = 0x5D
 level = 1
 at = [22, 15]
 stats = [16, 1, 2, 4, 4, 1, 2]
+also = { group = "Resident2", at = [22, 15] }
 
+# "also" is where someone stands in chapter 2. A group is a set of units that appear together.
 # plan: "throne" walks to the throne, "gate" breaks walls then hunts,
 # "infirmary" goes for the beds, "wait" stands still until captain_turn.
 
@@ -132,6 +165,7 @@ at = [[15, 22]]
 stats = [24, 7, 4, 6, 2, 7, 1]
 weapon = "LANCE_JAVELIN"
 plan = "wait"
+also = { group = "Captain2", at = [[15, 24]], plan = "gate" }
 
 [enemy.late_soldiers]
 id = 0x88
@@ -142,4 +176,63 @@ at = [[4, 17], [4, 18]]
 stats = [18, 4, 1, 2, 0, 1, 0]
 weapon = "LANCE_IRON"
 plan = "throne"
-late = true
+group = "Late"
+
+# Chapter 2. The three western soldiers come through the breach at once, or up a ladder if the
+# wall is repaired.
+
+[enemy.ladder_west]
+id = 0x89
+name = "Soldier"
+class = "SOLDIER"
+level = 3
+group = "Breach2"
+at = [[5, 20], [4, 21], [5, 22]]
+stats = [19, 5, 2, 2, 0, 2, 0]
+weapon = "LANCE_IRON"
+plan = "throne"
+also = { group = "West2", at = [[5, 12], [5, 11], [5, 13]] }
+
+[enemy.ladder_east]
+id = 0x8A
+name = "Soldier"
+class = "SOLDIER"
+level = 3
+group = "East2"
+at = [[26, 16]]
+stats = [19, 5, 2, 2, 0, 2, 0]
+weapon = "LANCE_IRON"
+plan = "throne"
+
+[enemy.ladder_raiders]
+id = 0x8B
+name = "Brigand"
+class = "BRIGAND"
+level = 3
+group = "East2"
+at = [[26, 15], [26, 17]]
+stats = [21, 5, 2, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "throne"
+
+[enemy.south_brigands]
+id = 0x8C
+name = "Brigand"
+class = "BRIGAND"
+level = 3
+group = "Enemy2"
+at = [[14, 25], [17, 25]]
+stats = [21, 5, 2, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "gate"
+
+[enemy.myrmidons]
+id = 0x8D
+name = "Myrmidon"
+class = "MYRMIDON"
+level = 3
+group = "Late2"
+at = [[4, 16], [4, 17]]
+stats = [18, 4, 7, 9, 2, 2, 1]
+weapon = "SWORD_IRON"
+plan = "throne"
