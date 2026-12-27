@@ -218,6 +218,16 @@ s8 Check_InfirmaryReached(struct EventInfo * info)
         || IsRedAt(INFIRMARY_X, INFIRMARY_Y - 1);
 }
 
+s8 Check_GateFallen(struct EventInfo * info)
+{
+    return gPlaySt.chapterTurnNumber >= CAPTAIN_TURN && (GetGateHalf(0) == NULL || GetGateHalf(1) == NULL);
+}
+
+void Ask_ThroneTaken(void)
+{
+    gEventSlots[EVT_SLOT_C] = Check_ThroneTaken(NULL);
+}
+
 void Ask_GateStands(void)
 {
     gEventSlots[EVT_SLOT_C] = GetGateHalf(0) != NULL && GetGateHalf(1) != NULL;
@@ -231,4 +241,15 @@ void Ask_CacheOpened(void)
 void Ask_Sacked(void)
 {
     gEventSlots[EVT_SLOT_C] = CheckFlag(FLAG_SACKED);
+}
+
+/* Not a CHAI event: that skips a unit who is in the middle of a move, as he is when the gate falls. */
+void Do_CaptainCharge(void)
+{
+    struct Unit * unit = GetUnitFromCharId(PID_CAPTAIN);
+
+    unit->ai1 = AI_IGNORE;
+    unit->ai_a_pc = 0;
+    unit->ai2 = AI_PLAN_THRONE;
+    unit->ai_b_pc = 0;
 }

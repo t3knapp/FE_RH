@@ -135,7 +135,7 @@ Checks that need the ROM run on Tyler's machine. CI covers what works without it
 
 ## 6. Milestones
 
-Before M0, a chapter 1 prototype, if Tyler declares it a spike: see [PROTOTYPE.md](PROTOTYPE.md). Tyler wants to start by building and tweaking a first chapter, so what it teaches may change the milestones below.
+Before M0, a chapter 1 prototype, if Tyler declares it a spike: see [PROTOTYPE.md](PROTOTYPE.md). Tyler wants to start by building and tweaking a first chapter, so what it teaches may change the milestones below. The proposed next step is [LOOP.md](LOOP.md): one full loop of battle, evening, battle.
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build pipeline** - covers B24, B25. A clean ROM goes in; a ROM with one changed line of text comes out.

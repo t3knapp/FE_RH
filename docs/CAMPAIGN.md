@@ -123,6 +123,8 @@ Chapter 5 sits in the middle on purpose, to break up seven defenses with one att
 ## Chapters in detail
 
 - [Chapter 1: The Vanguard](chapters/01-vanguard.md)
+- [Chapter 2: Ladders](chapters/02-ladders.md)
+- [One full loop](LOOP.md): chapter 1, the evening after it, and chapter 2, as the next prototype
 
 ## Story outline
 

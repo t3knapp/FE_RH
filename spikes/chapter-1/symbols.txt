@@ -11,6 +11,7 @@ GetROMChapterStruct 0x08034618 code
 GetStringFromIndex 0x0800a240 code
 GetStringFromIndexInBuffer 0x0800a280 code
 GetTrapAt 0x0802e1f0 code
+GetUnitFromCharId 0x0801829c code
 GetUnitKillExpBonus 0x0802c450 code
 GetUnitRoundExp 0x0802c368 code
 Proc_Goto 0x08002f24 code
@@ -79,6 +80,7 @@ gDefeatTalkList 0x089ecd4c data
 gEventSlots 0x030004b8 data
 gKeyStatusPtr 0x0858791c data
 gMsgTable 0x0815d48c data
+gPlaySt 0x0202bcf0 data
 gProcScr_GameControl 0x085916d4 data
 gUnitActionMenuDef 0x0859d1f0 data
 gpAi2Table 0x085a91d8 data

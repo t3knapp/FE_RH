@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-27 - Next is one full loop, story after it
+
+- **Why:** Tyler: "let's work out the full loop" and "let's wait on story until full loop done". Chapter 2 uses a placeholder enemy.
+- **Filled in by Claude, open to change:** everything in `LOOP.md`: jobs, prices, the five training subjects, and what is left out.
+- **Alternatives rejected:** polishing chapter 1 alone; settling the story first
+
 ## 2026-12-24 - The prototype is C on the decomp's headers, not Event Assembler
 
 - **Why:** one language for events, units and new rules, with the game's real names checked by the compiler. No .NET needed. One script goes from a clean ROM to a playable one.

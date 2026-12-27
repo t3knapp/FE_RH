@@ -66,6 +66,12 @@ His lance beats Tamsin's sword.[A]
 Send two others, or keep the
 gate standing between you.[A]
 
+## WARN_CHARGE
+The gate is down! The captain
+is riding for the throne.[A]
+He will not stop to fight.
+Block the stairs or kill him.[A]
+
 ## SACKED
 The infirmary is sacked. Mirel
 is safe, but her stores are gone.[A]

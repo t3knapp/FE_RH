@@ -36,14 +36,14 @@ gcc -O2 -DM_CORE_GBA -DENABLE_VFS -o build/harness testing/harness.c -lmgba
 python3 testing/test_chapter.py build/the-long-siege.gba
 ```
 
-This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
+This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, and losing everyone. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
 ## Make the patch for Tyler's phone
 
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v2.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v3.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -67,6 +67,7 @@ Lasting damage, the time between chapters, training, skills, trinkets (so the ca
 
 ## Version log
 
+- **3** (2026-12-27): doing nothing no longer wins. Each half of the gate has 36 health instead of 45, so it falls on turn 4 if nobody patches it. Once it is down, the captain rides straight for the throne and stops for nobody. Fixed: an enemy who reached the throne as the very last move of turn 6 did not count, and you won.
 - **2** (2026-12-25): Tyler found the castle "boring and way too empty". It now has a throne hall, an infirmary with beds, a storeroom, a smithy, a herb garden and a wrecked barracks, in the game's richer castle tiles plus our own furniture. Gunda gives a hand axe, Fenn a vulnerary, and the storeroom has a javelin. The way into the throne hall is three tiles wide instead of two. The gate tip says when Patch appears.
 - **1** (2026-12-24): as designed on paper. The raider starts one step closer, so that he reaches the infirmary on turn 5 as planned.
 

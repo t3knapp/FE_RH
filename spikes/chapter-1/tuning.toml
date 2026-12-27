@@ -1,5 +1,5 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 2
+version = 3
 
 [chapter]
 hold_turns = 6          # you win at the start of the turn after this one
@@ -8,7 +8,7 @@ reinforcement_turn = 4  # the two late soldiers appear (announced one turn befor
 exp_multiplier = 2
 
 [gate]
-health = 45             # each half of the gate; the two halves break separately
+health = 36             # each half of the gate; the two halves break separately
 patch = 10              # what Odo restores to each half
 
 [rubble]

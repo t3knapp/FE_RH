@@ -127,6 +127,18 @@ LABEL(0)
     ENDA
 };
 
+/* Once the gate is down he stops for nobody, so somebody has to stand in his way. */
+CONST_DATA EventListScr Scene_CaptainCharges[] = {
+    CHECK_ALIVE(PID_CAPTAIN)
+    BEQ(0, EVT_SLOT_C, EVT_SLOT_0)
+    ASMC(Do_CaptainCharge)
+    CAMERA_CAHR(PID_CAPTAIN)
+    FlashCursor(PID_CAPTAIN, 40)
+    TIP(MSG_WARN_CHARGE)
+LABEL(0)
+    ENDA
+};
+
 CONST_DATA EventListScr Scene_Sacked[] = {
     SVAL(EVT_SLOT_1, AI_FIGHT + (AI_PLAN_THRONE << 8))
     CHAI(PID_RAIDER)
@@ -176,7 +188,11 @@ CONST_DATA EventListScr Scene_Fenn[] = {
     ENDA
 };
 
+/* The last enemy to move can take the throne without the check above seeing it in time. */
 CONST_DATA EventListScr Scene_Ending[] = {
+    IF_NOT(Ask_ThroneTaken, 3)
+    CALL(Scene_ThroneLost)
+LABEL(3)
     MUSC(SONG_VICTORY)
     TIP(MSG_ENDING)
     IF_NOT(Ask_GateStands, 0)
@@ -229,6 +245,7 @@ CONST_DATA EventListScr When_Talking[] = {
 
 CONST_DATA EventListScr When_Misc[] = {
     WHEN(0, Scene_ThroneLost, Check_ThroneTaken)
+    WHEN(FLAG_CHARGE, Scene_CaptainCharges, Check_GateFallen)
     WHEN(FLAG_SACKED, Scene_Sacked, Check_InfirmaryReached)
     END_MAIN
 };

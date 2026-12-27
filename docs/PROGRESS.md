@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** chapter 1 prototype, version 2: furnished castle, two people to talk to, a storeroom (`spikes/chapter-1/README.md`)
+- **Done:** chapter 1 prototype, version 3: harder, checked on the real game (`spikes/chapter-1/README.md`)
 - **In progress:** design session. `docs/DESIGN.md` is still a draft
-- **Next:** Tyler plays version 2 on their phone (Pizza Boy Pro) and says what to tweak
+- **Next:** Tyler's OK to prototype the full loop in `docs/LOOP.md`. A separate review of version 2 on the real game is under way
 - **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file (`spikes/chapter-1/README.md`)
 
 ## Log
@@ -42,3 +42,5 @@
 2026-12-25 - Tyler wants to play on their Android phone. Added `tools/make_patch.py` and made the version 1 patch. Next: Tyler's first play.
 
 2026-12-25 - Tyler played version 1 on their phone: it works, but the castle is boring and empty, and patching the gate was unclear. Made version 2 for that. Next: their reaction.
+
+2026-12-27 - Tyler chose the full loop as the next goal, story after it. Tyler uploaded the real game, so tests now run on it (never commit it). Version 3 makes idling lose. Wrote `docs/LOOP.md` and chapter 2 on paper. Next: Tyler's OK to build it.

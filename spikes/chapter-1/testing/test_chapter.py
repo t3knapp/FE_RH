@@ -4,7 +4,7 @@
     python3 testing/test_chapter.py build/the-long-siege.gba
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 2; after moving units, expect to update them.
+version 3; after moving units, expect to update them.
 """
 
 import struct
@@ -211,6 +211,13 @@ def rooms_hold_something(game):
     assert "STORES" in game.seen and JAVELIN in game.unit(TAMSIN)["items"], "the storeroom should hold a javelin"
 
 
+def doing_nothing_loses(game):
+    alive = True
+    while alive and game.turn < 7:
+        alive = game.end_turn()
+    assert not alive and "THRONE_LOST" in game.seen and "ENDING" not in game.seen, game.seen
+
+
 def throne_can_fall(game):
     start, count = ARMIES["blue"]
     for i, spot in enumerate([(23, 5), (24, 5), (22, 6), (23, 6)]):  # out of everyone's way
@@ -263,6 +270,7 @@ def main():
         opening_matches_tuning,
         patching_and_loot,
         rooms_hold_something,
+        doing_nothing_loses,
         throne_can_fall,
         lord_may_die,
         losing_everyone_ends_it,
