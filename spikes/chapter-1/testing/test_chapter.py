@@ -4,7 +4,7 @@
     python3 testing/test_chapter.py build/the-long-siege.gba [test names]
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 5; after moving units, expect to update them.
+version 6; after moving units, expect to update them.
 """
 
 import struct
@@ -20,7 +20,7 @@ TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
 JOBS = ["wake", "heal", "gate", "wall", "medicine", "tutor", "done"]
 SUBJECTS = ["sword", "lance", "axe", "armor", "siege"]
 EAST_LADDER, WEST_GAP, STAIRS, RUBBLE = (25, 16), (6, 12), 0x2D, 0x1C
-IRON_LANCE = 7  # its might
+IRON_LANCE, CANNOT_REACH = 7, 0xFF  # its might; an attack from out of reach
 HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
@@ -330,9 +330,7 @@ def rooms_hold_something(game):
 
 
 def suspend_and_switch_off(game):
-    """Suspend on turn 2, switch off and on, and press Start until the menu opens."""
-    game.command(ODO, 16, 17, -1)
-    game.end_turn()
+    """Suspend, switch off and on, and press Start until the menu opens."""
     game.back_out()
     game.point(18, 14)
     game.wait(10)
@@ -352,6 +350,8 @@ def suspend_and_switch_off(game):
 
 
 def suspend_comes_back(game):
+    game.command(ODO, 16, 17, -1)
+    game.end_turn()
     suspend_and_switch_off(game)
     for _ in range(3):
         game.press("A", 200)
@@ -359,6 +359,7 @@ def suspend_comes_back(game):
 
 
 def suspend_can_restart(game):
+    game.end_turn()
     suspend_and_switch_off(game)
     game.seen.clear()
     game.press("D", 20)
@@ -378,11 +379,15 @@ def doing_nothing_loses(game):
     assert not alive and "THRONE_LOST" in game.seen and "ENDING" not in game.seen, game.seen
 
 
-def throne_can_fall(game):
-    start, count = ARMIES["blue"]
-    for i, spot in enumerate([(23, 5), (24, 5), (22, 6), (23, 6)]):  # out of everyone's way
+def place(game, spots):
+    """Put the first four units somewhere, without playing the turns to get there."""
+    for i, spot in enumerate(spots):
         for offset, value in zip((0x10, 0x11), spot):
-            game.send(f"p {start + i * 0x48 + offset:x} {value:x}")
+            game.send(f"p {ARMIES['blue'][0] + i * 0x48 + offset:x} {value:x}")
+
+
+def throne_can_fall(game):
+    place(game, [(23, 5), (24, 5), (22, 6), (23, 6)])  # out of everyone's way
     alive = True
     while alive and game.turn < 7:
         alive = game.end_turn()
@@ -437,14 +442,29 @@ def training_teaches(game):
     assert game.gate() == [TUNING["skip_to_evening"]["gate"][0] + TUNING["gate"]["patch"]], "Tamsin should patch"
 
 
+def suspend_keeps_the_castle(game):
+    """Chapter 2 on turn 3, with the wall mended, half the gate broken, and both ladders up."""
+    game.end_turn()
+    game.end_turn()
+    game.wait(200)
+    spots = [(15, 18), (16, 18), (6, 11), WEST_GAP, EAST_LADDER, (9, 12), (22, 5)]
+    before = [game.terrain(*spot) for spot in spots], [(u["id"], u["health"]) for u in game.units("blue")]
+    suspend_and_switch_off(game)
+    for _ in range(3):
+        game.press("A", 200)
+    assert (game.chapter, game.turn) == (2, 3)
+    assert ([game.terrain(*spot) for spot in spots], [(u["id"], u["health"]) for u in game.units("blue")]) == before
+
+
 def skills_count_when_attacked(game):
-    """Harrod, tutored in lances: 3 more damage and 6 more defense when attacked."""
+    """Harrod, tutored in lances, alone in the breach: 3 more damage and 6 more defense when attacked."""
+    place(game, [(23, 5), (10, 12), (24, 5), (23, 6)])
     while True:
-        assert game.end_turn(), "nobody attacked Harrod last in a turn, so this run shows nothing"
+        assert game.end_turn(), "no turn ended with a fight for Harrod, so this run shows nothing"
         data = game.read(BATTLE_TARGET, 0x64)
-        if struct.unpack_from("<I", data)[0] == CHARACTERS + (HARROD - 1) * 52:
+        attack, defense = struct.unpack_from("<HH", data, 0x5A)
+        if struct.unpack_from("<I", data)[0] == CHARACTERS + (HARROD - 1) * 52 and attack != CANNOT_REACH:
             break
-    attack, defense = struct.unpack_from("<HH", data, 0x5A)
     power, armor = data[0x14], data[0x17]
     triangle = [1, 0, -1][game.read(BATTLE_ACTOR + 0x50, 1)[0]]  # sword, lance, axe
     assert attack == power + IRON_LANCE + triangle + TUNING["training"]["lance_d_attack"], (attack, power)
@@ -467,6 +487,7 @@ FROM_EVENING = {
     training_teaches: dict(tutor="tamsin", train={"tamsin": "siege", "odo": "axe"}),
     skills_count_when_attacked: dict(tutor="harrod", train={"harrod": "lance"}),
     repaired_wall_holds: dict(jobs=["wall"]),
+    suspend_keeps_the_castle: dict(jobs=["wall"]),
 }
 
 

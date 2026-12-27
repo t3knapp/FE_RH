@@ -12,6 +12,8 @@ A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), followed 
 | Furniture and other small pictures | `art.txt`, drawn in letters |
 | What happens on which turn | `src/chapter.c`, and `src/ladders.c` for chapter 2 |
 | What one battle leaves for the next | `src/siege.c` |
+| The evening menus | `src/evening.c` |
+| Training and what skills do in a fight | `src/training.c` |
 | New rules, such as Patch | `src/hooks.c` |
 
 Raise `version` in `tuning.toml` and add a line to the log below for every version Tyler plays.
@@ -37,14 +39,14 @@ gcc -O2 -DM_CORE_GBA -DENABLE_VFS -o build/harness testing/harness.c -lmgba
 python3 testing/test_chapter.py build/the-long-siege.gba
 ```
 
-This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, losing everyone, what chapter 2 remembers, and its ladders. Name tests after the ROM to run only those. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
+This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, losing everyone, what chapter 2 remembers, its ladders, the evening, training and skills. Name tests after the ROM to run only those. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
 ## Make the patch for Tyler's phone
 
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v5.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v6.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -52,11 +54,11 @@ On the phone: open [UniPatcher](https://f-droid.org/en/packages/org.emunix.unipa
 
 ## Playing it
 
-Press Start at the title and the chapter begins. If a chapter is suspended, the game's own menu opens instead, to resume or restart it. It also opens once chapter 2 is saved: Restart Chapter begins chapter 2 again. Holding Select until the title fades opens that menu any time. Holding L skips to chapter 2 after a typical chapter 1 (`[skip_to_evening]` in `tuning.toml`), and writes to the third save file.
+Press Start at the title and the chapter begins. If a chapter is suspended, the game's own menu opens instead, to resume or restart it. It also opens once chapter 2 is saved: Restart Chapter begins chapter 2 again. Holding Select until the title fades opens that menu any time. Holding L skips to the evening after a typical chapter 1 (`[skip_to_evening]` in `tuning.toml`), and writes to the third save file.
 
 ## Not in it yet
 
-The evening between chapters, training, skills, trinkets (so the captain drops nothing), gates you can open, new art or music. Portraits are borrowed from the original game.
+Trinkets (so the captain drops nothing), gates you can open, new art or music. Portraits are borrowed from the original game.
 
 ## Map legend
 
@@ -68,6 +70,7 @@ The evening between chapters, training, skills, trinkets (so the captain drops n
 
 ## Version log
 
+- **6** (2026-12-27): the evening. Spend 4 to 6 hours on waking people, healing, repairs, medicine and tutoring, then everyone trains one subject. Skills count in battle, and units have their first ones from chapter 1 on. Every choice can be undone until the last unit has trained. Chapter 2's western soldiers start closer to the breach, because from further away they walked to a broken gate instead.
 - **5** (2026-12-27): chapter 1 leads into chapter 2, "Ladders", in the same castle. Wounds, each half of the gate, opened chests, items, levels and deaths carry over. No evening yet, so nobody heals. Holding L at the title skips to chapter 2.
 - **4** (2026-12-27): fixes from a review on the real game. The captain carries a javelin and hits the gate from behind the brigands, so Odo patching alone still wins but loses the gate and the infirmary. Harrod has a javelin that reaches over the gate. A suspended game now opens the game's menu, with Resume Chapter first, and Restart Chapter no longer plays the original story. The title is a picture and now says "Ch.1: The Vanguard". Gunda and Fenn have faces in the unit window. The camera shows the infirmary when it is sacked.
 - **3** (2026-12-27): doing nothing no longer wins. Each half of the gate has 36 health instead of 45, so it falls on turn 4 if nobody patches it. Once it is down, the captain rides straight for the throne and stops for nobody. Fixed: an enemy who reached the throne as the very last move of turn 6 did not count, and you won.
@@ -77,6 +80,21 @@ The evening between chapters, training, skills, trinkets (so the captain drops n
 ## What Tyler said
 
 - Version 1 (2026-12-25): "it works and is a good proof of concept". The castle felt boring and empty. It was not clear whether fixing the gate is an action: the tip told them to choose Patch before the command existed.
+
+## Seen in scripted runs of version 6, on the real game
+
+A simple scripted player played chapter 2 from the evening (hold L), who either blocked the throne stairs or roamed. Four runs for each split, six without an evening.
+
+| Evening | Won | Units alive at the end |
+|---|---|---|
+| Nothing | 1 of 6 | |
+| Heal only | 4 of 4 | 1 to 2 |
+| Heal, mend gate and wall, medicine, tutor Harrod | 4 of 4 | 1 to 3 |
+| Heal, mend gate or wall, wake Bram and Kesh, tutor Tamsin | 8 of 8 | 2 to 5 |
+| Heal, mend gate and wall, wake Pell and Bram | 4 of 4 | 1 to 6 |
+| Heal, wake Wren, Bram and Kesh, tutor Tamsin | 4 of 4 | 4 to 7 |
+
+So waking people looks stronger than repairs. A person who uses the choke points may find otherwise.
 
 ## Seen in scripted runs of version 4, on the real game
 

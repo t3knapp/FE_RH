@@ -44,3 +44,5 @@
 2026-12-25 - Tyler played version 1 on their phone: it works, but the castle is boring and empty, and patching the gate was unclear. Made version 2 for that. Next: their reaction.
 
 2026-12-27 - Tyler chose the full loop as the next goal, story after it. Tyler uploaded the real game, so tests now run on it (never commit it). Version 3 makes idling lose. Wrote `docs/LOOP.md` and chapter 2 on paper. Next: Tyler's OK to build it.
+
+2026-12-27 - Tyler approved building the loop as a spike. Version 5 joined chapter 1 to chapter 2; version 6 added the evening, training and skills. Scripted runs: every split wins, no evening usually loses. Next: Tyler plays version 6 and says whether the evening is a hard choice.
