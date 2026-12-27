@@ -373,11 +373,14 @@ def set_hooks(rom, symbols, ours):
     # Without this, "Attack" beside the gate offers to break your own gate.
     rom.write(symbols["TryAddTrapsToTargetList"][0], b"\x70\x47")  # bx lr
 
-    # The title screen's "open the save menu" step becomes our quick start.
-    script, old = symbols["gProcScr_GameControl"][0], symbols["StartSaveMenu"][0] | 1
-    steps = [a for a in range(script, script + 0x400, 8) if rom.u32(a) == 2 and rom.u32(a + 4) == old]
-    assert len(steps) == 1
-    rom.write_u32(steps[0] + 4, ours["Hook_StartSaveMenu"] | 1)
+    # The title screen's "open the save menu" step becomes our quick start,
+    # and its step into the original story is skipped.
+    script = symbols["gProcScr_GameControl"][0]
+    for old, new in (("StartSaveMenu", "Hook_StartSaveMenu"), ("GameCtrlStartIntroMonologue", "Hook_SkipOldStory")):
+        call = symbols[old][0] | 1
+        steps = [a for a in range(script, script + 0x400, 8) if rom.u32(a) == 2 and rom.u32(a + 4) == call]
+        assert len(steps) == 1
+        rom.write_u32(steps[0] + 4, ours[new] | 1)
 
     # Losing goes through one short event script, whatever the reason.
     script, old = symbols["EventScr_GameOver"][0], symbols["EventCallGameOverExt"][0] | 1

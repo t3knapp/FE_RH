@@ -7,6 +7,7 @@ CpuFastSet 0x080d1674 code
 Decompress 0x08012f50 code
 EventCallGameOverExt 0x08085374 code
 EventScr_GameOver 0x08592104 data
+GameCtrlStartIntroMonologue 0x08009e00 code
 GetBattleUnitExpGain 0x0802c534 code
 GetROMChapterStruct 0x08034618 code
 GetStringFromIndex 0x0800a240 code

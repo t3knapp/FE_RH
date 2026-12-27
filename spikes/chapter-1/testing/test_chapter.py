@@ -212,11 +212,10 @@ def rooms_hold_something(game):
     assert "STORES" in game.seen and JAVELIN in game.unit(TAMSIN)["items"], "the storeroom should hold a javelin"
 
 
-def suspend_comes_back(game):
-    """Suspend on turn 2, switch off and on, press Start only: the same turn should be there."""
+def suspend_and_switch_off(game):
+    """Suspend on turn 2, switch off and on, and press Start until the menu opens."""
     game.command(ODO, 16, 17, -1)
     game.end_turn()
-    where = game.unit(ODO)["at"]
     game.back_out()
     game.point(18, 14)
     game.wait(10)
@@ -230,11 +229,29 @@ def suspend_comes_back(game):
     game.wait(400)
     for _ in range(11):
         game.press("S", 9)
-    game.wait(300)
-    game.send(f"s {HERE / 'build/resume_menu.ppm'}")
-    for _ in range(4):
+    game.wait(500)  # by now the opening pictures are running
+    game.press("S", 120)
+    game.press("S", 300)
+
+
+def suspend_comes_back(game):
+    suspend_and_switch_off(game)
+    for _ in range(3):
         game.press("A", 200)
-    assert game.turn == 2 and game.unit(ODO)["at"] == where, f"came back on turn {game.turn}"
+    assert game.turn == 2 and game.unit(ODO)["at"] == (16, 17), f"came back on turn {game.turn}"
+
+
+def suspend_can_restart(game):
+    suspend_and_switch_off(game)
+    game.seen.clear()
+    game.press("D", 20)
+    game.press("A", 300)
+    game.press("A", 60)
+    game.press("L", 20)  # the question starts on Cancel
+    game.press("A", 600)
+    game.take_control()
+    assert game.seen[0] == "SCENE_HEAL", "the chapter should start over without the original story"
+    opening_matches_tuning(game)
 
 
 def doing_nothing_loses(game):
@@ -298,6 +315,7 @@ def main():
         rooms_hold_something,
         doing_nothing_loses,
         suspend_comes_back,
+        suspend_can_restart,
         throne_can_fall,
         lord_may_die,
         losing_everyone_ends_it,

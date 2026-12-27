@@ -107,6 +107,14 @@ void Hook_StartSaveMenu(ProcPtr proc)
     Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
 }
 
+/* New Game and Restart Chapter would play the original story and world map first. */
+
+void Hook_SkipOldStory(ProcPtr proc)
+{
+    gBmSt.lock = 0;
+    Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
+}
+
 /* Experience */
 
 int Hook_BattleExp(struct BattleUnit * actor, struct BattleUnit * target)
