@@ -31,7 +31,8 @@ MSG_FIRST = 0x1000
 CHARACTER_SIZE, CLASS_SIZE, CHAPTER_SIZE, MENU_ITEM_SIZE = 52, 84, 148, 36
 # Places in the game's table of map graphics: tile set 3, and the colours of Renais castle.
 CASTLE_PIECES, CASTLE_TILES, CASTLE_COLOURS, CASTLE_WATER, WATER_COLOURS = 24, 26, 72, 28, 25
-WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2}
+WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2, "BOW": 3, "STAFF": 4}
+SUBJECTS = ("sword", "lance", "axe", "armor", "siege")  # in the order of chapter.h
 NO_SMALL_FACE = (0x60, 0x5D)  # villagers the game shows as a question mark in the unit window
 PLANS = {
     "throne": "AI_FIGHT, AI_PLAN_THRONE",
@@ -85,15 +86,15 @@ def encode_text(name, lines):
 
 
 def everyone(tuning):
-    for group in ("player", "resident", "enemy"):
+    for group in ("player", "asleep", "resident", "enemy"):
         for key, unit in tuning[group].items():
             yield group, key, unit
 
 
 def unit_lines(side, key, u):
     spots = u["at"] if isinstance(u["at"][0], list) else [u["at"]]
-    ai = {"player": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[side]
-    allegiance = {"player": 0, "resident": 1, "enemy": 2}[side]
+    ai = {"player": "0, 0", "asleep": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[side]
+    allegiance = {"player": 0, "asleep": 0, "resident": 1, "enemy": 2}[side]
     items = ", ".join(f"ITEM_{u[slot]}" for slot in ("weapon", "spare") if slot in u) or "0"
     return [
         f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
@@ -135,6 +136,10 @@ def write_generated(tuning, text, rows, wall, ladder, out):
         "LADDERS_HOLD_TURNS": tuning["ladders"]["hold_turns"],
         "LADDER_TURN": tuning["ladders"]["ladder_turn"],
         "MYRMIDON_TURN": tuning["ladders"]["myrmidon_turn"],
+        "MSG_SLEEPER_FIRST": MSG_FIRST + list(text).index(f"SLEEPER_{next(iter(tuning['asleep'])).upper()}"),
+        **{name.upper(): value for name, value in tuning["training"].items()},
+        "EVENING_HOURS": tuning["siege"]["evening_hours"],
+        "REPAIR_SALVAGE": tuning["siege"]["repair_salvage"],
         "START_SALVAGE": tuning["siege"]["start_salvage"],
         "CACHE_SALVAGE": tuning["siege"]["cache_salvage"],
         **{f"WALL_{k}": v for k, v in zip(("X", "Y", "WIDE", "HIGH"), make_map.WALL_SPOT)},
@@ -168,12 +173,24 @@ def write_generated(tuning, text, rows, wall, ladder, out):
     health, (left, right) = skip.pop("health"), skip.pop("gate")
     siege = {"gate_left": left, "gate_right": right, **skip}
     start = ["/* Written by build.py from tuning.toml. Do not edit. */"]
-    start += ["extern CONST_DATA struct UnitDefinition Units_Player[];"]
+    start += ["extern CONST_DATA struct UnitDefinition Units_Player[], Units_Asleep2[];"]
     start += ["static const u8 sStartHealth[][2] = {"]
     start += [f"    {{ PID_{key.upper()}, {value} }}," for key, value in health.items()] + ["    { 0, 0 },", "};"]
     start += ["static const u8 sStartSiege[][2] = {"]
     start += [f"    {{ SIEGE_{key.upper()}, {value} }}," for key, value in siege.items()] + ["};", ""]
     (out / "start.inc").write_text("\n".join(start))
+
+    def bits(names):
+        return " | ".join(f"1 << SUBJECT_{name.upper()}" for name in names) or "0"
+
+    people = ["/* Written by build.py from tuning.toml. Do not edit. */", "static const struct Person sPeople[] = {"]
+    for side, key, u in everyone(tuning):
+        if side in ("player", "asleep"):
+            start = ", ".join(str(u.get("training", {}).get(subject, 0)) for subject in SUBJECTS)
+            people.append(
+                f"    {{ PID_{key.upper()}, {bits(u.get('strong', []))}, {bits(u.get('weak', []))}, {{ {start} }} }},"
+            )
+    (out / "people.inc").write_text("\n".join([*people, "};", ""]))
 
     table = ["/* Written by build.py from text.txt. Do not edit. */"]
     for name, data in text.items():
@@ -398,6 +415,8 @@ def set_hooks(rom, symbols, ours):
     rom.replace_function(symbols["GetStringFromIndexInBuffer"][0], ours["Hook_GetStringInBuffer"])
     rom.replace_function(symbols["UnpackChapterMapGraphics"][0], ours["Hook_UnpackMapGraphics"])
     rom.replace_function(symbols["GetBattleUnitExpGain"][0], ours["Hook_BattleExp"])
+
+    rom.replace_function(symbols["ComputeBattleUnitSupportBonuses"][0], ours["Hook_BattleSkills"])
 
     # Without this, "Attack" beside the gate offers to break your own gate.
     rom.write(symbols["TryAddTrapsToTargetList"][0], b"\x70\x47")  # bx lr

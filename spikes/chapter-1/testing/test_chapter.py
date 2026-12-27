@@ -17,11 +17,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
 TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
-EAST_LADDER, STAIRS = (25, 16), 0x2D
+JOBS = ["wake", "heal", "gate", "wall", "medicine", "tutor", "done"]
+SUBJECTS = ["sword", "lance", "axe", "armor", "siege"]
+EAST_LADDER, WEST_GAP, STAIRS, RUBBLE = (25, 16), (6, 12), 0x2D, 0x1C
+IRON_LANCE = 7  # its might
 HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
 CHARACTERS, TERRAIN_MAP = 0x08803D64, 0x0202E4DC
+BATTLE_ACTOR, BATTLE_TARGET = 0x0203A4EC, 0x0203A56C
 ARMIES = {"blue": (0x0202BE4C, 8), "red": (0x0202CFBC, 12), "green": (0x0202DDCC, 4)}
 ACTED, DEAD = 0x2, 0x4
 
@@ -33,15 +37,16 @@ def message_names():
 
 
 class Game:
-    def __init__(self, rom, evening=False):
-        """Start chapter 1, or with evening=True hold L at the title to skip past it."""
+    def __init__(self, rom, evening=None):
+        """Start chapter 1, or with a plan for the evening, hold L at the title to skip to that."""
         self.names, self.seen, self.log = message_names(), [], []
+        self.plan = evening or {}
         self.at_ending = None
         self.process = subprocess.Popen([HERE / "build/harness", rom], stdin=-1, stdout=-1, text=True)
         self.wait(400)
         for _ in range(11):
             self.press("S", 9)
-        if evening:
+        if evening is not None:
             for _ in range(5):
                 self.send("k l 150")
                 self.send("k lS 3")
@@ -118,6 +123,9 @@ class Game:
         """
         for i in range(tries):
             message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
+            if message and message.startswith(("JOB_", "COST_", "NAME_JOB_", "EVENING_")):
+                self.spend_evening(**self.plan)
+                continue
             if message and not message.startswith("NAME_") and message not in self.seen:
                 self.seen.append(message)
                 if message == "ENDING":
@@ -138,6 +146,39 @@ class Game:
                     return True
             self.press("B" if i % 6 == 5 else "A", 21)  # B closes a menu that a stray A opened
         raise AssertionError("the game stopped answering")
+
+    def choose(self, start, entry):
+        for _ in range(abs(entry - start)):
+            self.press("D" if entry > start else "U", 8)
+        self.press("A", 20)
+
+    def spend_evening(self, wake=(), jobs=(), tutor=None, train=None):
+        """Start on the top entry of the jobs menu and leave when the last unit has trained.
+
+        wake: names, in any order. jobs: from JOBS. tutor: a name. train: a subject by name; others learn swords.
+        """
+        here = 0
+        if wake:
+            self.choose(here, 0)
+            for i, name in enumerate(TUNING["asleep"]):
+                if name in wake:
+                    self.choose(here, i)
+                    here = i
+            self.press("B", 20)
+            here = 0
+        for job in jobs:
+            self.choose(here, JOBS.index(job))
+            here = JOBS.index(job)
+        awake = [n for n, u in TUNING["player"].items() if not self.unit(u["id"])["state"] & DEAD]
+        awake += [n for n in TUNING["asleep"] if n in wake]
+        if tutor:
+            self.choose(here, JOBS.index("tutor"))
+            self.choose(0, awake.index(tutor))
+            here = JOBS.index("tutor")
+        self.choose(here, JOBS.index("done"))
+        for name in awake:
+            self.choose(0, SUBJECTS.index((train or {}).get(name, "sword")))
+        self.wait(60)
 
     def back_out(self):
         """The last A press that closed a message may also have picked a unit up."""
@@ -372,11 +413,65 @@ def losing_everyone_ends_it(game):
     assert not alive and "ENDING" not in game.seen, "losing everyone should end the game"
 
 
-FROM_EVENING = [ladders_go_up, ladders_idle_loses]
+def evening_reaches_the_battle(game):
+    """Five hours: wake two, heal, mend the gate, make medicine. A sixth job must be refused."""
+    people = {u["id"]: u for u in game.units("blue")}
+    full = {key: (u["id"], u["stats"][0]) for group in ("player", "asleep") for key, u in TUNING[group].items()}
+    left = TUNING["skip_to_evening"]["health"]
+    assert set(people) == {full[name][0] for name in [*left, "wren", "kesh"]}, "only Wren and Kesh were woken"
+    # Wounds: Joss 13, Harrod 9, Wren 9, Kesh 8, Tamsin 7, Odo 5.
+    for name, health in {**left, "wren": 18, "kesh": 9, "joss": 21, "harrod": 22}.items():
+        assert people[full[name][0]]["health"] == health, name
+    assert people[full["wren"][0]]["at"] == tuple(TUNING["asleep"]["wren"]["at"])
+    assert game.gate() == [TUNING["gate"]["health"]] * 2, "the gate should be whole"
+    assert game.terrain(*WEST_GAP) == RUBBLE, "there was no hour left for the west wall"
+    assert sum(VULNERARY in u["items"] for u in people.values()) == 2
+
+
+def training_teaches(game):
+    """Tamsin is tutored in siegecraft and may patch; Odo learns axes for 5 more health."""
+    assert game.unit(ODO)["health"] == TUNING["skip_to_evening"]["health"]["odo"] + 5
+    game.command(ODO, 16, 16, -1)
+    game.command(HARROD, 15, 16, -1)
+    game.command(TAMSIN, 15, 17, 0)
+    assert game.gate() == [TUNING["skip_to_evening"]["gate"][0] + TUNING["gate"]["patch"]], "Tamsin should patch"
+
+
+def skills_count_when_attacked(game):
+    """Harrod, tutored in lances: 3 more damage and 6 more defense when attacked."""
+    while True:
+        assert game.end_turn(), "nobody attacked Harrod last in a turn, so this run shows nothing"
+        data = game.read(BATTLE_TARGET, 0x64)
+        if struct.unpack_from("<I", data)[0] == CHARACTERS + (HARROD - 1) * 52:
+            break
+    attack, defense = struct.unpack_from("<HH", data, 0x5A)
+    power, armor = data[0x14], data[0x17]
+    triangle = [1, 0, -1][game.read(BATTLE_ACTOR + 0x50, 1)[0]]  # sword, lance, axe
+    assert attack == power + IRON_LANCE + triangle + TUNING["training"]["lance_d_attack"], (attack, power)
+    assert defense == armor + TUNING["training"]["lance_c_defense"], (defense, armor)
+
+
+def repaired_wall_holds(game):
+    assert all(game.terrain(WEST_GAP[0], y) not in (RUBBLE, STAIRS) for y in (11, 12, 13)), "the breach should be shut"
+    game.end_turn()
+    assert "WARN_LADDER_WEST" in game.seen
+    game.end_turn()
+    game.wait(200)  # the west follows the east
+    assert game.terrain(*WEST_GAP) == STAIRS, f"the west needs a ladder now, not {game.terrain(*WEST_GAP)}"
+
+
+FROM_EVENING = {
+    ladders_go_up: {},
+    ladders_idle_loses: {},
+    evening_reaches_the_battle: dict(wake=["wren", "kesh"], jobs=["heal", "gate", "medicine", "wall"]),
+    training_teaches: dict(tutor="tamsin", train={"tamsin": "siege", "odo": "axe"}),
+    skills_count_when_attacked: dict(tutor="harrod", train={"harrod": "lance"}),
+    repaired_wall_holds: dict(jobs=["wall"]),
+}
 
 
 def run(test):
-    game = Game(sys.argv[1], evening=test in FROM_EVENING)
+    game = Game(sys.argv[1], evening=FROM_EVENING.get(test))
     try:
         test(game)
         return f"pass {test.__name__}"

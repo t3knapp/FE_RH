@@ -12,8 +12,8 @@ Hold the throne
 Hold for six turns
 
 ## PATCH_HELP
-Repair the main gate from
-the tile beside it.
+Mend the main gate from the
+tile beside it.
 
 ## SCENE_HEAL
 [Left][Face:11][Right][Face:18]
@@ -138,11 +138,197 @@ Ladders
 ## LADDERS_STATUS
 Hold for eight turns
 
+## SCOUT
+The scout is back: "Ladders,
+west and east together, and[A]
+the gate. The first go up on
+turn three."[A]
+Spend the evening well. Nothing
+is final until all have trained.[A]
+
+# The evening's menus. No [A] here, and at most 21 characters a line.
+
+## NAME_JOB_WAKE
+Wake someone
+
+## NAME_JOB_HEAL
+Tend wounds
+
+## NAME_JOB_GATE
+Mend main gate
+
+## NAME_JOB_WALL
+Mend west wall
+
+## NAME_JOB_MEDICINE
+Make medicine
+
+## NAME_JOB_TUTOR
+Tutor someone
+
+## NAME_JOB_DONE
+Go to training
+
+## COST_WAKE
+1 hour for each
+
+## COST_HOUR
+Costs 1 hour
+
+## COST_REPAIR
+1 hour, 2 salvage
+
+## COST_DONE
+No cost
+
+## COST_TAKEN
+Chosen. A undoes it.
+
+## JOB_WAKE
+Four fighters lie in
+the infirmary. Each
+one you wake fights
+tomorrow, at half
+health.
+
+## JOB_HEAL
+Mirel fully heals the
+three most hurt:
+
+## JOB_GATE
+Both halves go back
+to full health.
+
+## JOB_WALL
+Closes the gap in the
+west wall. They will
+need a ladder there,
+and only one can
+climb at a time.
+
+## JOB_MEDICINE
+Fenn makes two
+vulneraries. They
+go to:
+
+## JOB_TUTOR
+One unit learns twice
+as much when training
+tonight.
+
+## JOB_DONE
+Everyone awake trains
+one subject for free.
+Hours left over are
+lost. Salvage is kept.
+
+## EVENING_SACKED
+The infirmary was
+sacked. Mirel cannot
+heal or wake anyone
+tonight.
+
+## EVENING_NOBODY_HURT
+Nobody is hurt
+
+## EVENING_GATE_WHOLE
+It is not damaged
+
+## EVENING_NO_FENN
+Fenn is dead
+
+## EVENING_NO_HOURS
+No hours left
+
+## EVENING_NO_SALVAGE
+Not enough salvage
+
+## SLEEPER_WREN
+Archer. The iron bow
+hits from two tiles
+away, but never from
+up close.
+
+## SLEEPER_PELL
+Priest. Heals with a
+staff every turn, but
+cannot fight.
+
+## SLEEPER_BRAM
+Fighter with an iron
+axe. Hits hard, and
+is easy to hit.
+
+## SLEEPER_KESH
+Myrmidon with an iron
+sword. Fast, and hard
+to hit.
+
+## SUBJECT_SWORD
+Sword
+
+## SUBJECT_LANCE
+Lance
+
+## SUBJECT_AXE
+Axe
+
+## SUBJECT_ARMOR
+Armor
+
+## SUBJECT_SIEGE
+Siegecraft
+
+## TUTOR_POINTS
+Points with a tutor:
+
+## TRAIN_LEARNS
+Learns:
+
+## TRAIN_NEXT_D
+Later, at 3 points:
+
+## TRAIN_NEXT_C
+Later, at 8 points:
+
+## TRAIN_NOTHING
+Nothing new to learn.
+
+## SKILL_SWORD_D
+With a sword, 10 more
+avoid when attacked.
+
+## SKILL_SWORD_C
+With a sword, 6 more
+speed when attacked.
+
+## SKILL_LANCE_D
+With a lance, 3 more
+damage when attacked.
+
+## SKILL_LANCE_C
+With a lance, 6 more
+defense when attacked.
+
+## SKILL_AXE_D
+5 more health.
+
+## SKILL_AXE_C
+With an axe, 20 more
+hit and avoid against
+lances.
+
+## SKILL_ARMOR_D
+5 more defense while
+at full health.
+
+## SKILL_SIEGE_D
+Can use Patch beside
+the main gate.
+
 ## LADDERS_GOAL
 They are back, on every side.
 Hold the throne for eight turns.[A]
-Wounds, broken walls and empty
-chests are as you left them.[A]
 
 ## WARN_LADDER_EAST
 Ladders! One is going up on

@@ -22,10 +22,18 @@
 #include "units2.inc"
 
 static CONST_DATA EventListScr Scene_Opening2[] = {
+    EVBIT_MODIFY(1) /* Start would skip the evening's own fades */
+    LOAD1(1, Units_Resident2)
+    ENUN
+    ASMC(Do_RemoveTheDead)
+    CAMERA_CAHR(PID_MIREL)
+    FADU(16)
+    MUSC(SONG_TREASURED_MEMORIES)
+    TIP(MSG_SCOUT)
+    ASMC(Do_Evening)
+    FADI(16)
     ASMC(Do_RestoreCastle)
     LOAD1(1, Units_Player2)
-    ENUN
-    LOAD1(1, Units_Resident2)
     ENUN
     ASMC(Do_RestorePeople)
     LOAD1(1, Units_Enemy2)
@@ -42,6 +50,7 @@ LABEL(1)
 LABEL(2)
     FADU(16)
     CAMERA_CAHR(PID_MIREL)
+    EVBIT_MODIFY(0)
     TIP(MSG_LADDERS_GOAL)
     ENDA
 };

@@ -164,7 +164,7 @@ int Hook_BattleExp(struct BattleUnit * actor, struct BattleUnit * target)
     return result;
 }
 
-/* The gate, and Odo's Patch command */
+/* Patch, for whoever has learned siegecraft */
 
 static bool IsBesideGate(struct Unit * unit)
 {
@@ -179,7 +179,7 @@ u8 Patch_IsAvailable(const struct MenuItemDef * def, int number)
 {
     int i;
 
-    if (UNIT_CHAR_ID(gActiveUnit) != PID_ODO || (gActiveUnit->state & US_HAS_MOVED)
+    if (!Knows(gActiveUnit, SUBJECT_SIEGE, RANK_D) || (gActiveUnit->state & US_HAS_MOVED)
         || !IsBesideGate(gActiveUnit))
         return MENU_NOTSHOWN;
 

@@ -34,7 +34,25 @@ int Siege_Get(int what);
 void Siege_Set(int what, int value);
 
 /* Each unit's own spare save bytes. The game uses them for supports, which nobody has here. */
-enum { UNIT_LEFT_HEALTH = 0 };
+enum { UNIT_LEFT_HEALTH = 0, UNIT_TRAINING = 1 };
+
+enum { SUBJECT_SWORD, SUBJECT_LANCE, SUBJECT_AXE, SUBJECT_ARMOR, SUBJECT_SIEGE, SUBJECT_COUNT };
+enum { RANK_E, RANK_D, RANK_C };
+
+struct Person
+{
+    u8 pid;
+    u8 strong, weak; /* one bit for each subject */
+    u8 start[SUBJECT_COUNT];
+};
+
+struct Unit;
+int Training_Points(struct Unit * unit, int subject);
+int Training_Rank(int points);
+int Training_Gain(struct Unit * unit, int subject, bool tutored);
+void Training_Learn(struct Unit * unit, int subject, int points);
+void Training_Begin(struct Unit * unit);
+bool Knows(struct Unit * unit, int subject, int rank);
 
 struct Trap;
 struct Trap * GetGateHalf(int half);
@@ -54,6 +72,9 @@ void Do_CaptainCharge(void);
 void Do_ForgetSuspend(void);
 void Do_RememberSiege(void);
 void Do_RestoreCastle(void);
+void Do_RemoveTheDead(void);
+void Do_BeginTraining(void);
+void Do_Evening(ProcPtr event);
 void Do_RestorePeople(void);
 void Ask_WallRepaired(void);
 void Ask_CaptainLives(void);

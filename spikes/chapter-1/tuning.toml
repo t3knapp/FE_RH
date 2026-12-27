@@ -15,8 +15,22 @@ ladder_turn = 3         # the ladders go up (shown one turn before)
 myrmidon_turn = 5       # the two late myrmidons appear (announced one turn before)
 
 [siege]
+evening_hours = 4       # one more if the gate stands, one more for a west wing cache
+repair_salvage = 2      # what one repair uses up
 start_salvage = 2       # what you have after chapter 1
 cache_salvage = 2       # what the west wing cache adds
+
+# Training: strong subjects give 3 points, others 2, weak ones 1; a tutor doubles that.
+[training]
+points_for_d = 3
+points_for_c = 8
+sword_d_avoid = 10      # when attacked, with a sword
+sword_c_speed = 6       # when attacked, with a sword
+lance_d_attack = 3      # when attacked, with a lance
+lance_c_defense = 6     # when attacked, with a lance
+axe_d_health = 5
+axe_c_hit = 20          # hit and avoid, axe against lance
+armor_d_defense = 5     # at full health
 
 [skip_to_evening]       # holding L at the title: a typical end of chapter 1
 health = { tamsin = 11, harrod = 13, joss = 8, odo = 15 }
@@ -55,6 +69,9 @@ level = 2
 at = [14, 12]
 stats = [18, 5, 8, 9, 5, 4, 2]
 weapon = "SWORD_IRON"
+strong = ["sword"]
+weak = ["axe"]
+training = { sword = 3 }
 also = { group = "Player2", at = [14, 13] }
 
 [player.harrod]
@@ -67,6 +84,8 @@ at = [13, 14]
 stats = [22, 7, 4, 2, 3, 10, 1]
 weapon = "LANCE_IRON"
 spare = "LANCE_JAVELIN"  # reaches over the gate
+strong = ["lance", "armor"]
+training = { lance = 3, armor = 3 }
 also = { group = "Player2", at = [15, 17] }
 
 [player.joss]
@@ -79,6 +98,9 @@ at = [10, 6]
 stats = [21, 6, 5, 6, 4, 6, 1]
 weapon = "LANCE_IRON"
 start_health = 6        # before Mirel heals him in the opening scene
+strong = ["sword"]
+weak = ["armor"]
+training = { lance = 3 }
 also = { group = "Player2", at = [16, 13] }
 
 [player.odo]
@@ -90,7 +112,63 @@ level = 1
 at = [16, 14]
 stats = [20, 5, 3, 3, 3, 4, 0]
 weapon = "AXE_IRON"
+strong = ["siege", "armor"]
+weak = ["sword"]
+training = { siege = 3, axe = 1 }
 also = { group = "Player2", at = [16, 17] }
+
+# The four in the infirmary. Woken in the evening, they fight at half health.
+
+[asleep.wren]
+id = 0x08
+name = "Wren"
+class = "ARCHER"
+face = 0x0A
+level = 2
+group = "Asleep2"
+at = [8, 5]
+stats = [18, 5, 6, 6, 4, 3, 2]
+weapon = "BOW_IRON"
+strong = ["siege"]
+weak = ["armor"]
+
+[asleep.pell]
+id = 0x05
+name = "Pell"
+class = "PRIEST"
+face = 0x07
+level = 2
+group = "Asleep2"
+at = [10, 5]
+stats = [17, 3, 3, 5, 4, 2, 6]
+weapon = "STAFF_HEAL"
+weak = ["axe"]
+
+[asleep.bram]
+id = 0x1A
+name = "Bram"
+class = "FIGHTER"
+face = 0x23
+level = 2
+group = "Asleep2"
+at = [8, 6]
+stats = [21, 8, 4, 4, 3, 3, 0]
+weapon = "AXE_IRON"
+strong = ["axe"]
+training = { axe = 3 }
+
+[asleep.kesh]
+id = 0x20
+name = "Kesh"
+class = "MYRMIDON"
+face = 0x2A
+level = 2
+group = "Asleep2"
+at = [10, 6]
+stats = [17, 5, 8, 9, 4, 3, 1]
+weapon = "SWORD_IRON"
+strong = ["sword"]
+training = { sword = 5 }
 
 [resident.mirel]
 id = 0x0D               # the enemies' "leave her alone" behaviour looks for this slot

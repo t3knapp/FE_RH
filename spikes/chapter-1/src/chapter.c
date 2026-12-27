@@ -60,6 +60,7 @@ CONST_DATA u8 Chapter_NoTraps[] = { TRAP_NONE, 0 };
 CONST_DATA EventListScr Scene_Opening[] = {
     LOAD1(1, Units_Player)
     ENUN
+    ASMC(Do_BeginTraining)
     LOAD1(1, Units_Resident)
     ENUN
     LOAD1(1, Units_Enemy)
@@ -232,6 +233,14 @@ CONST_DATA EventListScr When_Talking[] = {
     CHAR(FLAG_FENN, Scene_Fenn, PID_HARROD, PID_FENN)
     CHAR(FLAG_FENN, Scene_Fenn, PID_JOSS, PID_FENN)
     CHAR(FLAG_FENN, Scene_Fenn, PID_ODO, PID_FENN)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_WREN, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_PELL, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_BRAM, PID_GUNDA)
+    CHAR(FLAG_GUNDA, Scene_Gunda, PID_KESH, PID_GUNDA)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_WREN, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_PELL, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_BRAM, PID_FENN)
+    CHAR(FLAG_FENN, Scene_Fenn, PID_KESH, PID_FENN)
     END_MAIN
 };
 

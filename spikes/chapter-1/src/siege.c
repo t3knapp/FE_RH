@@ -8,6 +8,7 @@
 #include "bmmap.h"
 #include "bmsave.h"
 #include "bmtrick.h"
+#include "bmudisp.h"
 #include "bmunit.h"
 #include "chapterdata.h"
 #include "event.h"
@@ -172,9 +173,30 @@ static void Remove(int pid)
         ClearUnit(unit);
 }
 
+/* Residents who died in chapter 1. */
+void Do_RemoveTheDead(void)
+{
+    if (Siege_Get(SIEGE_GUNDA_DEAD))
+        Remove(PID_GUNDA);
+
+    if (Siege_Get(SIEGE_FENN_DEAD))
+        Remove(PID_FENN);
+
+    RefreshEntityBmMaps();
+}
+
+/* After the evening: whoever was woken joins, and everyone has the health they have left. */
 void Do_RestorePeople(void)
 {
     int i;
+
+    for (i = 0; Units_Asleep2[i].charIndex != 0; i++)
+    {
+        struct Unit * unit = GetUnitFromCharId(Units_Asleep2[i].charIndex);
+
+        if (unit != NULL)
+            unit->state &= ~(US_HIDDEN | US_NOT_DEPLOYED);
+    }
 
     for (i = 1; i < 0x40; i++)
     {
@@ -184,13 +206,8 @@ void Do_RestorePeople(void)
             SetUnitHp(unit, unit->supports[UNIT_LEFT_HEALTH]);
     }
 
-    if (Siege_Get(SIEGE_GUNDA_DEAD))
-        Remove(PID_GUNDA);
-
-    if (Siege_Get(SIEGE_FENN_DEAD))
-        Remove(PID_FENN);
-
     RefreshEntityBmMaps();
+    RefreshUnitSprites();
 }
 
 void Ask_WallRepaired(void)
@@ -210,6 +227,7 @@ void Start_FromEvening(void)
 
     WriteNewGameSave(2, FALSE, 1, 1);
     LoadUnits(Units_Player);
+    Do_BeginTraining();
     ChapterChangeUnitCleanup();
 
     for (i = 0; sStartHealth[i][0] != 0; i++)
