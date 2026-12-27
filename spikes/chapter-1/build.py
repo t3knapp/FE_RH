@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 import art  # noqa: E402
 import make_map  # noqa: E402
+import small_art  # noqa: E402
 
 CLEAN_SHA1 = "c25b145e37456171ada4b0d440bf88a19f4d509f"
 ROM_BASE = 0x08000000
@@ -31,11 +32,12 @@ CHARACTER_SIZE, CLASS_SIZE, CHAPTER_SIZE, MENU_ITEM_SIZE = 52, 84, 148, 36
 # Places in the game's table of map graphics: tile set 3, and the colours of Renais castle.
 CASTLE_PIECES, CASTLE_TILES, CASTLE_COLOURS, CASTLE_WATER, WATER_COLOURS = 24, 26, 72, 28, 25
 WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2}
+NO_SMALL_FACE = (0x60, 0x5D)  # villagers the game shows as a question mark in the unit window
 PLANS = {
     "throne": "AI_FIGHT, AI_PLAN_THRONE",
     "infirmary": "AI_IGNORE, AI_PLAN_INFIRMARY",
     "gate": "AI_FIGHT, AI_PLAN_GATE",
-    "wait": "AI_FIGHT, AI_PLAN_WAIT",
+    "wait": "AI_STAND, AI_PLAN_WAIT",
 }
 
 
@@ -134,7 +136,7 @@ def write_generated(tuning, text, rows, out):
         spots = u["at"] if isinstance(u["at"][0], list) else [u["at"]]
         ai = {"player": "0, 0", "resident": "6, 3", "enemy": PLANS.get(u.get("plan"))}[group]
         side = {"player": 0, "resident": 1, "enemy": 2}[group]
-        items = f"ITEM_{u['weapon']}" if "weapon" in u else "0"
+        items = ", ".join(f"ITEM_{u[slot]}" for slot in ("weapon", "spare") if slot in u) or "0"
         for x, y in spots:
             groups[name].append(
                 f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
@@ -353,6 +355,15 @@ def set_chapter(rom, symbols, ours, tuning, drawn, message):
     )
 
 
+def set_pictures(rom, symbols, tuning):
+    titles, portraits = symbols["chap_title_data"][0], symbols["portrait_data"][0]
+    picture = small_art.title(tuning["chapter"]["title"], rom, titles, lz77_unpack)
+    rom.write_u32(titles, rom.append(lz77_store(picture)))  # the first title is this chapter's
+    for number in NO_SMALL_FACE:
+        picture = small_art.small_face(rom, portraits, number)
+        rom.write_u32(portraits + (number - 1) * small_art.PORTRAIT_SIZE + 4, rom.append(lz77_store(picture)))
+
+
 def set_hooks(rom, symbols, ours):
     rom.replace_function(symbols["GetStringFromIndex"][0], ours["Hook_GetString"])
     rom.replace_function(symbols["GetStringFromIndexInBuffer"][0], ours["Hook_GetStringInBuffer"])
@@ -367,6 +378,12 @@ def set_hooks(rom, symbols, ours):
     steps = [a for a in range(script, script + 0x400, 8) if rom.u32(a) == 2 and rom.u32(a + 4) == old]
     assert len(steps) == 1
     rom.write_u32(steps[0] + 4, ours["Hook_StartSaveMenu"] | 1)
+
+    # Losing goes through one short event script, whatever the reason.
+    script, old = symbols["EventScr_GameOver"][0], symbols["EventCallGameOverExt"][0] | 1
+    steps = [a for a in range(script, script + 0x20, 4) if rom.u32(a) == old]
+    assert len(steps) == 1
+    rom.write_u32(steps[0], ours["Hook_GameOver"] | 1)
 
     # Nobody has scripted last words, and Tamsin can die without ending the game.
     rom.write(symbols["gDefeatTalkList"][0], b"\xff\xff")
@@ -433,6 +450,7 @@ def main():
     set_characters(rom, symbols, tuning, class_numbers(decomp), message)
     set_terrain(rom, symbols, tuning["rubble"])
     set_chapter(rom, symbols, ours, tuning, (layout, config, colours), message)
+    set_pictures(rom, symbols, tuning)
     set_hooks(rom, symbols, ours)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)

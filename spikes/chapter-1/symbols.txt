@@ -5,6 +5,7 @@ CheckFlag 0x08083da8 code
 CopyToPaletteBuffer 0x08000db8 code
 CpuFastSet 0x080d1674 code
 Decompress 0x08012f50 code
+EventCallGameOverExt 0x08085374 code
 EventScr_GameOver 0x08592104 data
 GetBattleUnitExpGain 0x0802c534 code
 GetROMChapterStruct 0x08034618 code
@@ -14,6 +15,8 @@ GetTrapAt 0x0802e1f0 code
 GetUnitFromCharId 0x0801829c code
 GetUnitKillExpBonus 0x0802c450 code
 GetUnitRoundExp 0x0802c368 code
+InvalidateSuspendSave 0x080a5a20 code
+IsValidSuspendSave 0x080a5da8 code
 Proc_Goto 0x08002f24 code
 SetMsgTerminator 0x0800a1c8 code
 StartSaveMenu 0x080aa4c0 code
@@ -68,6 +71,7 @@ TerrainTable_MovCost_ThiefSnow 0x0880c230 data
 TryAddTrapsToTargetList 0x080250bc code
 UnpackChapterMapGraphics 0x0801990c code
 WriteNewGameSave 0x080a4e70 code
+chap_title_data 0x08a01208 data
 gActionData 0x0203a958 data
 gActiveUnit 0x03004e50 data
 gBmMapUnit 0x0202e4d8 data
@@ -84,5 +88,6 @@ gPlaySt 0x0202bcf0 data
 gProcScr_GameControl 0x085916d4 data
 gUnitActionMenuDef 0x0859d1f0 data
 gpAi2Table 0x085a91d8 data
+portrait_data 0x088acbe0 data
 sActiveMsg 0x0202b6ac data
 sMsgString 0x0202a6ac data

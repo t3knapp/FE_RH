@@ -142,6 +142,7 @@ LABEL(0)
 CONST_DATA EventListScr Scene_Sacked[] = {
     SVAL(EVT_SLOT_1, AI_FIGHT + (AI_PLAN_THRONE << 8))
     CHAI(PID_RAIDER)
+    CAMERA(INFIRMARY_X, INFIRMARY_Y)
     TIP(MSG_SACKED)
     ENDA
 };
@@ -206,6 +207,7 @@ LABEL(1)
 LABEL(2)
     TIP(MSG_END_THANKS)
     FADI(16)
+    ASMC(Do_ForgetSuspend)
     MNTS(0)
     ENDA
 };

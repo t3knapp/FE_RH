@@ -52,8 +52,8 @@ Brigands have come for the
 gate. Once it is damaged,[A]
 stand Odo right behind it and
 choose Patch. It takes his[A]
-whole turn. Point at the gate
-to see its health.[A]
+whole turn. Harrod's javelin
+reaches over the gate.[A]
 
 ## WARN_HORNS
 Horns in the west! Two more
@@ -62,9 +62,9 @@ next turn.[A]
 
 ## WARN_CAPTAIN
 The captain rides for the gate.
-His lance beats Tamsin's sword.[A]
-Send two others, or keep the
-gate standing between you.[A]
+His javelin hits the gate from
+behind the brigands. Patching[A]
+alone will not hold it now.[A]
 
 ## WARN_CHARGE
 The gate is down! The captain

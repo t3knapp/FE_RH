@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** chapter 1 prototype, version 3: harder, checked on the real game (`spikes/chapter-1/README.md`)
+- **Done:** chapter 1 prototype, version 4: harder, reviewed and checked on the real game (`spikes/chapter-1/README.md`)
 - **In progress:** design session. `docs/DESIGN.md` is still a draft
-- **Next:** Tyler's OK to prototype the full loop in `docs/LOOP.md`. A separate review of version 2 on the real game is under way
+- **Next:** Tyler's OK to prototype the full loop in `docs/LOOP.md`. A separate review of versions 2 and 3 on the real game is done and its findings are fixed in version 4
 - **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file (`spikes/chapter-1/README.md`)
 
 ## Log

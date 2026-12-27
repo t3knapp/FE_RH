@@ -9,6 +9,7 @@ enum { CHANGE_SALVAGE = 2, CHANGE_BOW, CHANGE_STORES };
 
 /* AI_PLAN_THRONE and AI_PLAN_INFIRMARY are added to the end of the game's table. */
 enum {
+    AI_STAND = 0x03, /* attacks only what it can reach without moving */
     AI_IGNORE = 0x06,
     AI_FIGHT = 0x07, /* attacks anyone in reach except Mirel */
     AI_PLAN_WAIT = 0x03,
@@ -29,5 +30,6 @@ void Ask_CacheOpened(void);
 void Ask_Sacked(void);
 
 void Do_CaptainCharge(void);
+void Do_ForgetSuspend(void);
 
 #endif

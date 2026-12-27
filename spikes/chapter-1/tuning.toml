@@ -1,7 +1,8 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 3
+version = 4
 
 [chapter]
+title = "Ch.1: The Vanguard"  # a picture; tools/small_art.py spells it out
 hold_turns = 6          # you win at the start of the turn after this one
 captain_turn = 4        # the captain stops watching and rides
 reinforcement_turn = 4  # the two late soldiers appear (announced one turn before)
@@ -39,6 +40,7 @@ level = 3
 at = [13, 14]
 stats = [22, 7, 4, 2, 3, 10, 1]
 weapon = "LANCE_IRON"
+spare = "LANCE_JAVELIN"  # reaches over the gate
 
 [player.joss]
 id = 0x11
@@ -128,7 +130,7 @@ class = "CAVALIER"
 level = 5
 at = [[15, 22]]
 stats = [24, 7, 4, 6, 2, 7, 1]
-weapon = "LANCE_IRON"
+weapon = "LANCE_JAVELIN"
 plan = "wait"
 
 [enemy.late_soldiers]

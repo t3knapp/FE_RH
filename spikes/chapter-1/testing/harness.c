@@ -4,6 +4,7 @@
 
      w N         let N frames pass
      k KEYS N    hold keys for N frames, then let go   (A B L R U D, S start, s select)
+     x           switch off and on again
      p ADDR VAL  write a byte
      r ADDR N    print N bytes
      s FILE      save a screenshot as .ppm */
@@ -92,6 +93,8 @@ int main(int argc, char ** argv)
             wait_frames(n);
             core->setKeys(core, 0);
         }
+        else if (line[0] == 'x') /* off and on again; the save memory stays */
+            core->reset(core);
         else if (sscanf(line, "p %x %x", &address, &value) == 2)
             core->busWrite8(core, address, value);
         else if (sscanf(line, "r %x %d", &address, &n) == 2)

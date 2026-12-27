@@ -4,7 +4,7 @@
     python3 testing/test_chapter.py build/the-long-siege.gba
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 3; after moving units, expect to update them.
+version 4; after moving units, expect to update them.
 """
 
 import struct
@@ -189,7 +189,8 @@ def patching_and_loot(game):
     assert "SACKED" in game.seen, "nobody stopped the raider, so the infirmary should be sacked"
     assert game.unit(0x0D)["health"] == TUNING["resident"]["mirel"]["stats"][0], "nobody should hurt Mirel"
     assert game.end_turn() is False, "the chapter should end after turn 6"
-    assert game.seen[-5:] == ["ENDING", "END_GATE", "END_CACHE", "END_SACKED", "END_THANKS"], game.seen
+    # Since version 4, Odo patching alone wins the chapter but cannot save the gate.
+    assert game.seen[-4:] == ["ENDING", "END_CACHE", "END_SACKED", "END_THANKS"], game.seen
 
 
 def rooms_hold_something(game):
@@ -209,6 +210,31 @@ def rooms_hold_something(game):
     game.command(TAMSIN, 22, 5, 0)
     game.take_control()
     assert "STORES" in game.seen and JAVELIN in game.unit(TAMSIN)["items"], "the storeroom should hold a javelin"
+
+
+def suspend_comes_back(game):
+    """Suspend on turn 2, switch off and on, press Start only: the same turn should be there."""
+    game.command(ODO, 16, 17, -1)
+    game.end_turn()
+    where = game.unit(ODO)["at"]
+    game.back_out()
+    game.point(18, 14)
+    game.wait(10)
+    game.press("A", 40)
+    game.press("U")
+    game.press("U")
+    game.press("A", 60)
+    for _ in range(3):
+        game.press("A", 120)
+    game.send("x")
+    game.wait(400)
+    for _ in range(11):
+        game.press("S", 9)
+    game.wait(300)
+    game.send(f"s {HERE / 'build/resume_menu.ppm'}")
+    for _ in range(4):
+        game.press("A", 200)
+    assert game.turn == 2 and game.unit(ODO)["at"] == where, f"came back on turn {game.turn}"
 
 
 def doing_nothing_loses(game):
@@ -271,6 +297,7 @@ def main():
         patching_and_loot,
         rooms_hold_something,
         doing_nothing_loses,
+        suspend_comes_back,
         throne_can_fall,
         lord_may_die,
         losing_everyone_ends_it,

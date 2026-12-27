@@ -88,7 +88,8 @@ void Hook_UnpackMapGraphics(int chapterId)
     CopyToPaletteBuffer(gChapterDataAssetTable[chapter->map.paletteId], 6 * 0x20, 10 * 0x20);
 }
 
-/* Quick start: straight into the chapter, unless Select is held. */
+/* Quick start: straight into the chapter. With a suspended game, or with Select held, the
+   game's own menu opens instead: Resume Chapter goes on, Restart Chapter begins again. */
 
 void StartSaveMenu(ProcPtr proc);
 
@@ -96,7 +97,7 @@ void Hook_StartSaveMenu(ProcPtr proc)
 {
     gBmSt.lock = 0; /* a lost chapter leaves this set, and the next one would never start */
 
-    if (gKeyStatusPtr->heldKeys & SELECT_BUTTON)
+    if ((gKeyStatusPtr->heldKeys & SELECT_BUTTON) || IsValidSuspendSave(SAVE_ID_SUSPEND))
     {
         StartSaveMenu(proc);
         return;
@@ -252,4 +253,18 @@ void Do_CaptainCharge(void)
     unit->ai_a_pc = 0;
     unit->ai2 = AI_PLAN_THRONE;
     unit->ai_b_pc = 0;
+}
+
+/* A finished chapter is over: Start should begin a new one, not offer the last move again. */
+void Do_ForgetSuspend(void)
+{
+    InvalidateSuspendSave(SAVE_ID_SUSPEND);
+}
+
+void EventCallGameOverExt(ProcPtr proc);
+
+void Hook_GameOver(ProcPtr proc)
+{
+    Do_ForgetSuspend();
+    EventCallGameOverExt(proc);
 }

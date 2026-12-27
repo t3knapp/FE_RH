@@ -43,7 +43,7 @@ This plays the chapter by script in about ten seconds: the opening, patching, th
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v3.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v4.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -51,7 +51,7 @@ On the phone: open [UniPatcher](https://f-droid.org/en/packages/org.emunix.unipa
 
 ## Playing it
 
-Press Start at the title and the chapter begins. Hold Select while you press Start for the original menu, which can resume a suspended chapter.
+Press Start at the title and the chapter begins. If a chapter is suspended, the game's own menu opens instead, to resume or restart it. Holding Select until the title fades opens that menu any time.
 
 ## Not in it yet
 
@@ -67,6 +67,7 @@ Lasting damage, the time between chapters, training, skills, trinkets (so the ca
 
 ## Version log
 
+- **4** (2026-12-27): fixes from a review on the real game. The captain carries a javelin and hits the gate from behind the brigands, so Odo patching alone still wins but loses the gate and the infirmary. Harrod has a javelin that reaches over the gate. A suspended game now opens the game's menu, with Resume Chapter first. The title is a picture and now says "Ch.1: The Vanguard". Gunda and Fenn have faces in the unit window. The camera shows the infirmary when it is sacked.
 - **3** (2026-12-27): doing nothing no longer wins. Each half of the gate has 36 health instead of 45, so it falls on turn 4 if nobody patches it. Once it is down, the captain rides straight for the throne and stops for nobody. Fixed: an enemy who reached the throne as the very last move of turn 6 did not count, and you won.
 - **2** (2026-12-25): Tyler found the castle "boring and way too empty". It now has a throne hall, an infirmary with beds, a storeroom, a smithy, a herb garden and a wrecked barracks, in the game's richer castle tiles plus our own furniture. Gunda gives a hand axe, Fenn a vulnerary, and the storeroom has a javelin. The way into the throne hall is three tiles wide instead of two. The gate tip says when Patch appears.
 - **1** (2026-12-24): as designed on paper. The raider starts one step closer, so that he reaches the infirmary on turn 5 as planned.
@@ -74,6 +75,18 @@ Lasting damage, the time between chapters, training, skills, trinkets (so the ca
 ## What Tyler said
 
 - Version 1 (2026-12-25): "it works and is a good proof of concept". The castle felt boring and empty. It was not clear whether fixing the gate is an action: the tip told them to choose Patch before the command existed.
+
+## Seen in scripted runs of version 4, on the real game
+
+| Plan | Result |
+|---|---|
+| Do nothing | Loses every time |
+| Odo patches, everyone else stands still | Wins, gate lost, infirmary sacked |
+| Three units stand on the throne stairs | Wins, gate lost, infirmary sacked |
+| Gaps held, Odo fetches the hand axe and patches | Wins, half the gate lost |
+| Odo and Harrod together at the gate | Wins, and saved the gate in 1 run of 4 |
+
+The storeroom javelin is too far away to matter in this chapter.
 
 ## Seen in scripted runs of version 1
 
