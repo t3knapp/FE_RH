@@ -11,6 +11,7 @@ python3 encore.py --extra 1          # rivals bring one more
 python3 encore.py 1200 --planner     # your side thinks ahead, about 5 minutes on 4 cores
 python3 encore.py --crits            # the new base crits, and sure crits for 3 roar
 python3 warlord.py 100               # the Warlord house at every team size and stage of a run, about a minute
+python3 tricks.py                    # the Dirty Tricks set, every mix of tricksters and plain fighters, about 90 seconds
 python3 -m unittest                  # the checks
 ```
 
@@ -19,6 +20,7 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`fight.py`**: the board, the rules in `docs/arena/COMBAT.md`, two computer players, and `compare`, which plays every matchup once per rule with the same units, tiles and dice seed.
 - **`encore.py`**: an example of testing a rule.
 - **`warlord.py`**: an example of testing a house. It has the growth numbers, rival teams by circuit, and which of those numbers are guesses (marked `*`). Rivals are made tougher or weaker so an ordinary full team wins, with the Lord alive, about 80% of fights. `--as-written` turns that off, and `--foes` picks a kind of rival team.
+- **`tricks.py`**: the Dirty Tricks set, which has its own rules and so its own small engine. 900 random fights matched its playable copy exactly, whole board, every turn. How well your side plays depends on `--looks`, so compare teams at the same number.
 
 ## Testing a new rule
 
