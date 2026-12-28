@@ -13,7 +13,7 @@
 | How weak fighters become monsters | [arena/GROWTH.md](arena/GROWTH.md) |
 | The noble houses, their teams, and raising monsters | [arena/HOUSES.md](arena/HOUSES.md) |
 | Fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
-| Break time between fights: options, nothing decided | [arena/BREAK.md](arena/BREAK.md) |
+| Break time between fights: the Core leads, details open | [arena/BREAK.md](arena/BREAK.md) |
 | Choosing your path | [arena/PATH.md](arena/PATH.md) |
 | Enemy teams | [arena/TEAMS.md](arena/TEAMS.md) |
 | A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |

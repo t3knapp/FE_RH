@@ -1,6 +1,8 @@
 # Break time: how a team comes together
 
-**Options to react to. Nothing here is decided.** Tyler, 2026-12-28: "the break time needs fleshing out. I feel like decisions on the feel of the team happen there. Like do we start with full team or build up members? Should we be swapping teammates a bunch or growing same units in a run."
+**The Core is the leading option.** Tyler, 2026-12-28: "Yeah I think the core sounds good, well noodle on that idea some more." Its details are all still open, and the other three stay here for comparison.
+
+Where this started. Tyler, 2026-12-28: "the break time needs fleshing out. I feel like decisions on the feel of the team happen there. Like do we start with full team or build up members? Should we be swapping teammates a bunch or growing same units in a run."
 
 A run has nine fights, so **only eight breaks**. Each should change the team in a way you can feel.
 
@@ -25,7 +27,7 @@ You choose the whole team on day one and keep it.
 - **Bad:** the biggest choice of the run is over before the first fight. One early death can sink you.
 - **Conflicts:** the Warlord would only choose a team size once. A run would show four or five fighters, not the eight in [TEAM.md](TEAM.md).
 
-## 2. The Core (my pick)
+## 2. The Core (leading)
 
 You start with the noble and two others. After each win you are shown three things and keep one: usually a recruit, a piece of gear and a training boost.
 
