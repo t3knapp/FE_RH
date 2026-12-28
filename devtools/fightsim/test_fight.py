@@ -3,7 +3,7 @@
 import unittest
 
 from encore import Encore
-from fight import Fight, Mechanic, compare, difference, random_matchup
+from fight import Crits, Fight, Mechanic, compare, difference, random_matchup
 
 
 def fight(*units, mechanic=None):
@@ -80,6 +80,51 @@ class Rules(unittest.TestCase):
     def test_result_reports_the_roar_left(self):
         f = Fight(random_matchup(1), Mechanic(), 1)
         self.assertEqual(f.play()["roar"], f.roar)
+
+
+class CritRules(unittest.TestCase):
+    """COMBAT.md, "Crits": a base chance, +30 on someone off balance, and a sure crit for 3 roar."""
+
+    def pair(self, dice, crits, roar=3):
+        """You (skill 5, sure to land a solid hit) and an off balance rival."""
+        f = fight(("sword", 30, 15, 5, 5, 4, False, 1, 1), ("sword", 90, 15, 5, -5, 4, True, 2, 1))
+        f.crits, f.roar, f.units[1].off = crits, roar, True
+        f.rnd = type("Dice", (), {"random": lambda _, d=iter(dice): next(d)})()
+        return f, *f.units
+
+    def test_chance_is_skill_plus_30_on_someone_off_balance(self):
+        for off, die, hp in ((True, 0.34, 70), (True, 0.36, 80), (False, 0.04, 70), (False, 0.06, 80)):
+            f, you, foe = self.pair((0, die), Crits(sure_cost=None))
+            foe.off = off
+            f.blow(you, foe, False)
+            self.assertEqual((foe.hp, foe.off), (hp, False))
+
+    def test_a_graze_is_never_a_crit(self):
+        f, you, foe = self.pair((0.99, 0), Crits(sure_cost=None))
+        foe.skl = 5
+        f.blow(you, foe, False)
+        self.assertEqual((foe.hp, f.roar), (85, 3))
+
+    def test_sure_crit_costs_three_and_the_crit_earns_one(self):
+        f, you, foe = self.pair((0,), Crits())
+        f.blow(you, foe, False)
+        self.assertEqual((foe.hp, f.roar), (70, 1))
+
+    def test_no_sure_crit_without_the_roar(self):
+        f, you, foe = self.pair((0, 0.9), Crits(), roar=2)
+        f.blow(you, foe, False)
+        self.assertEqual((foe.hp, f.roar), (80, 2))
+
+    def test_rivals_cannot_buy_one(self):
+        f, you, foe = self.pair((0, 0.9), Crits())
+        you.off, foe.skl = True, 30
+        f.blow(foe, you, False)
+        self.assertEqual((you.hp, f.roar), (20, 3))
+
+    def test_hitting_back_can_crit_but_buys_and_earns_nothing(self):
+        f, you, foe = self.pair((0, 0), Crits())
+        f.blow(you, foe, True)
+        self.assertEqual((foe.hp, f.roar), (70, 3))
 
 
 class Matchups(unittest.TestCase):
