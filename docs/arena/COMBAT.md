@@ -41,16 +41,26 @@ Tyler: "Yeah we need base crit and some classes will be built around it. I think
 - **Rivals** have low chances and cannot buy a sure crit. The Killers are the exception, and the road map warns you.
 - Any other source of a sure crit, such as the Huntmaster's mark, needs its own price before it goes in.
 
-3,000 simulated even fights for each option, about 1.8 points of error, with a simple computer on both sides:
+Why 3: in an early test, a price of 2 helped about twice as much and 4 hardly at all. Making the attacker end off balance instead looked like a price but set off chains of sure crits.
 
-| Sure crit on someone off balance | You win | Lost for good per win |
+### Spending roar: encore and sure crits together
+
+**Encore now needs a roar of 4 or more, and still costs 3.** Before, 3 was enough, and fights start at 3, so it was there on turn one every time. Tyler: it "feels too free".
+
+5,000 simulated even fights each, about 1.4 points of error, with the crit rules above:
+
+| You can use | You win | Lost for good a fight |
 |---|---|---|
-| Not offered, only +30 chance | 53% | 1.35 |
-| Costs 2 roar | 59% | 1.48 |
-| **Costs 3 roar** | **56%** | **1.49** |
-| Costs 4 roar | 54% | 1.45 |
+| Neither | 55% | 2.30 |
+| Sure crits | 60% | 2.29 |
+| Encore as stored, on turn one only | 71% | 2.11 |
+| **Encore needing 4** | **60%** | **2.35** |
+| Encore needing 5 | 56% | 2.46 |
+| **Both, encore needing 4** | **63%** | not reported |
 
-At 3 it helps without being the answer every time. Making the attacker end off balance was also tried. It looked like a price but set off chains of sure crits, about four a fight counting both sides.
+At 4 it is worth as much as a sure crit, so choosing between them is a real choice. You can use it on turn one in about a third of fights, and only after earning roar that turn. At 5 it almost disappears, about once in four fights.
+
+The simulator is in `devtools/fightsim`, in [PR 3](https://github.com/t3knapp/FE_RH/pull/3).
 
 **The stored Encore mockup keeps its free sure crit,** because it is saved as Tyler played it.
 
@@ -64,7 +74,7 @@ Checked by hand against the table in [GROWTH.md](GROWTH.md). It counts solid hit
 
 # Encore
 
-As stored. "Under every set" above wins where they differ.
+As stored and as Tyler played it. "Under every set" above wins where they differ: the sure critical is no longer free, and an encore needs roar 4.
 
 ## The idea
 
@@ -155,7 +165,7 @@ For 3 roar the archer could finish the brute too. Roar drops to 4, the critical 
 Hundreds of simulated fights per setup, with a simple computer playing both sides. Good for finding broken rules, no use for telling whether it is fun.
 
 - The mockup's fight, three against four, takes about 3.5 turns and the simple player wins about four in five.
-- **Encore is too free as it stands.** Tyler: it "feels too free, like on the first turn of every fight I would use it I think." The simulator in `devtools/fightsim` agrees. Over 5,000 even matchups, using it on turn one wins 69% against 50% without it, for about 0.3 more fighters lost for good per win. An earlier note here said the win rate hardly moves. That came from one lopsided fight and was wrong. Two fixes bring it to 52%: it costs 5, or it still costs 3 but the crowd must be at 5 or more. The second is the one to try first, since it can then be used on turn one in only 13% of fights.
+- **Encore is too free as it stands.** Tyler: it "feels too free, like on the first turn of every fight I would use it I think." The simulator in `devtools/fightsim` agrees. Over 5,000 even matchups, using it on turn one wins 69% against 50% without it, for about 0.3 more fighters lost for good per win. An earlier note here said the win rate hardly moves. That came from one lopsided fight and was wrong. The fix is under "Spending roar" above.
 - **Moving first is about fair when teams start close.** Equal teams: first mover wins 56% starting close, 41% from opposite walls, where walking up means being hit first.
 - **A worry:** your toughest fighter can go down in one enemy turn if two rivals combine. That is fair in theory and may feel cheap. If it does, make their criticals one and a half times instead of double.
 - Not tested: hazards, shoving, striking twice, healing, growth, or a person playing well.

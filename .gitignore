@@ -20,7 +20,6 @@ Thumbs.db
 node_modules/
 dist/
 build/
-__pycache__/
 *.pyc
 .venv/
 venv/
@@ -29,4 +28,3 @@ venv/
 .mypy_cache/
 coverage/
 .coverage
-__pycache__/
