@@ -1,17 +1,20 @@
 # How a fight works
 
-**Proposal, 2026-12-28. Tyler has not reacted to it yet.** Tyler: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
+**Proposal, 2026-12-28.** Tyler: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
 
-Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Trading blows](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
+**Settled so far:** the first version had sides trade moves one fighter at a time. Tyler leans the other way: "I think all at once would make the fights shorter which I like." So your whole team moves, then theirs. Tyler has not reacted to the rest.
+
+Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Your turn, all at once](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
 
 ## The idea
 
-**Keep how Fire Emblem looks and reads. Change its rhythm.** Normal Fire Emblem is your whole team, then their whole team. With four a side, that means one side can be half gone before it moves. Here the sides trade: you move one fighter, they move one. Every move is a setup, a threat or an answer.
+**Keep the turns. Make each one a combination.** In normal Fire Emblem your fighters mostly hit things separately. Here one sets a rival up, the next finishes them, and the crowd can pay for one move more. Fights should end in about three or four turns.
 
 ## Keep, change, scrap, add
 
 | Keep | Why |
 |---|---|
+| Your whole team moves, then theirs | Short fights, and room for combinations |
 | Grid, movement, ranges | It works, and it suits a phone |
 | The forecast before you strike | You always know the odds |
 | Sword, axe, lance triangle | Everyone knows it, and it gets a bigger job below |
@@ -21,15 +24,14 @@ Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md
 
 | Change | From | To |
 |---|---|---|
-| Turns | All of yours, then all of theirs | One each |
 | Misses | Nothing happens | A graze, for half damage |
 | Criticals | Luck | Earned, by knocking someone off balance |
-| Hitting back | Every time, free | Once a round each |
+| Hitting back | Every time, free | Once a turn each |
 | Wait | Does nothing | Brace: the next hit is halved and can't unbalance you |
 
 | Scrap | Why |
 |---|---|
-| Enemy phase | Sitting still and countering is what the crowd hates |
+| Winning by sitting still | You hit back only once a turn, and it earns no roar |
 | Dodge tanks | Untouchable or dead, with nothing between |
 | Terrain that helps you dodge | Arenas have hazards and pillars instead |
 | Rescue, supports, fog, surprise reinforcements | Clutter on a one-screen fight with four people |
@@ -38,17 +40,14 @@ Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md
 |---|---|
 | **Off balance** | Set someone up, then someone else finishes it |
 | **Encore** | Spend the crowd's love to go twice |
-| **Next** | You see which rival moves next |
+| **Reach** | Tap a rival to see everywhere they can hit |
 
 ## The rules
 
-### Trading turns
+### Turns
 
-- A round is over when everyone has gone once. You choose which of yours goes. Moving and attacking work as usual.
-- If one side has more fighters left, the extras go one after another at the end.
-- The rival who goes next is marked, so you can hit them first, get out of the way, or ignore them. After each rival moves, the next is marked, and one who is off balance is picked first.
-- You open round 1. After that you open at roar 5 or more, and they open otherwise.
-- **Teams start within reach of each other.** See "What a quick test showed".
+- You move everyone in any order, then they do. Everyone's one hit back returns when your turn starts.
+- **Teams start within reach of each other,** so nobody spends turns walking.
 
 ### Off balance
 
@@ -57,44 +56,46 @@ A solid hit, not a graze, knocks someone off balance if either is true:
 - your weapon beats theirs, or
 - they are caught between two of their enemies, on opposite sides. This is how bows, magic and even matchups get in on it.
 
-Someone off balance cannot hit back, and **the next blow is a sure critical** for double damage. It ends when they are hit or when they next move. It works on you too, and a counterattack can do it.
+Someone off balance cannot hit back, and **the next blow is a sure critical** for double damage. It ends when they are hit or when they next move, so finish them this turn or lose it. A counterattack can do it too.
 
-So a move asks a question: finish the one I shook, or save my own?
+**It works on you.** Two rivals can set up and finish one of yours in a single turn. Your answers: stay out of reach, don't get caught between two, or Brace.
 
 ### Encore
 
-Once a round, right after one of your fighters goes, spend **3 roar** to go again before they reply. Anyone can take it, even someone who has gone.
+Once a turn, spend **3 roar** to send in someone who has already gone.
 
 The roar also decides who lives, at 5 or more. So every encore is a bet with your own people's lives.
 
 ### Roar
 
-Changes to the table in CROWD.md: "turn" becomes "round", and a counterattack earns nothing. Criticals still give 1, but now you make them happen.
+Changes to the table in CROWD.md: none to the numbers, and a counterattack earns nothing. Criticals still give 1, but now you make them happen.
 
-## One exchange
+## One turn
 
-Roar is 5. Their spear is marked next, their captain has already gone.
+Roar is 5. Their spear has 20 health.
 
-You could axe the spear: axe beats lance, off balance. But the spear goes next and would shake it off. So you spend 3 roar. Encore: your archer puts a sure critical into the spear before it can move, and it goes down. A critical and a kill bring the roar back to 4.
+Your axe hits it for 11. Axe beats lance, so it is off balance. Your archer lands the sure critical and it goes down: roar 7. Your sword cuts their brute, sword beats axe, off balance. Everyone has gone.
 
-One short. If anyone of yours falls now, they die.
+For 3 roar the archer could finish the brute too. Roar drops to 4, the critical makes it 5, and only a kill makes it 6. Two rivals still have a turn to come, and the crowd saves nobody below 5. Pay, or stay safe?
 
 ## What each team type does with this
 
 | Team | Here |
 |---|---|
-| Long Reach | Hits from where you can't hit back. Cross in one trade of moves, not one phase |
+| Long Reach | Hits from where you can't hit back. Start close, use pillars, and rush |
 | Iron Wall | Grazes barely scratch them. Unbalance, then double damage gets through |
 | The Pack | Always trying to catch someone between two of them |
-| The Killers | **Any** solid hit from them unbalances, so the second one is a critical. You can see it coming and answer it |
-| The Twins, the Giant | Need two moves a round, or two sides trade badly. An open problem |
+| The Killers | **Any** solid hit from them unbalances, so the second one is a critical. Strike first, or Brace |
+| The Twins, the Giant | Two sides of you around one of them is easy, so they shake off the first unbalance each turn |
 
 ## What a quick test showed
 
-Thousands of simulated fights, with a simple computer playing both sides. Good for finding broken rules, no use for telling whether it is fun.
+Hundreds of simulated fights per setup, with a simple computer playing both sides. Good for finding broken rules, no use for telling whether it is fun.
 
-- The mockup's fight, three against four, lasts about 4 rounds and 17 moves, with about 3 criticals. The simple player wins roughly two in three.
-- **Starting distance matters a lot.** With equal teams starting at opposite walls, whoever moved first won only 24%, because walking up means getting hit first. Starting a few tiles closer made it 43%. So arenas should place teams within reach.
+- The mockup's fight, three against four, takes about 3.5 turns and the simple player wins about four in five.
+- **Encore is a real gamble.** Used every time it can be, fights drop from about 4 turns to 3.5, and the win rate hardly moves. But the crowd is then too quiet to save anyone: 1.3 of your fighters die for good per fight, against 0.2 without it.
+- **Moving first is about fair when teams start close.** Equal teams: first mover wins 56% starting close, 41% from opposite walls, where walking up means being hit first.
+- **A worry:** your toughest fighter can go down in one enemy turn if two rivals combine. That is fair in theory and may feel cheap. If it does, make their criticals one and a half times instead of double.
 - Not tested: hazards, shoving, striking twice, healing, growth, or a person playing well.
 
 ## Shoving
@@ -110,27 +111,26 @@ Judged from the siege prototype's code and general knowledge of the game. Not ye
 | Graze, sure criticals, one hit back, Brace | **Easy to medium.** All inside the damage calculation we already changed for skills |
 | Encore | **Easy to medium.** The game's dancers already give someone a second move |
 | Off balance mark over a fighter | **Medium.** Like the icons for poison and sleep |
-| **Trading turns** | **The hard one.** The game runs a side at a time, and saving, the computer's orders and turn events all lean on that. Test it first |
-| Computer that recovers, sets up and finishes | **Medium to hard** |
+| Computer that sets up and finishes | **Medium.** It has to pick its order of moves, not only its targets |
 
-If trading turns proves impossible, everything else still works with normal phases, and "recovers when they move" makes setups last through your whole turn.
+Keeping normal turns removes the riskiest piece of the first version.
 
 ## Set aside, in case this isn't fresh enough
 
+- **Trading moves one fighter at a time.** Tyler prefers whole-team turns.
 - **Picking a strike** (quick, heavy, feint) against a hidden guard. Exciting in a duel, slow when every attack asks for it. Could be kept for duels.
 - **Stamina** spent on moves and attacks. One more number to watch, and the roar already does this job.
 - **Showing every enemy's full plan.** Turns it into a puzzle, and leaves the crowd little to gamble on.
 
 ## If Tyler agrees, this changes
 
-- **CROWD.md:** the roar table, and rounds instead of turns
+- **CROWD.md:** the note on counterattacks
 - **TEAM.md:** the Huntmaster's gift (mark: the first hit unbalances), the Peerless (+15 critical), the Ghost (+20 avoid), the Reaper (counts counterattacks)
 - **BUILDS.md:** showpieces unbalance more easily instead of raising a critical chance, and Red Ribbon already gives up hitting back
-- **ARENAS.md:** starting tiles closer together, hazards counted in rounds
-- **DESIGN.md:** behaviors B7 and B16, new ones for the rules above, and milestone 2
+- **ARENAS.md:** starting tiles closer together
+- **DESIGN.md:** new behaviors for the rules above, and milestone 2
 
 ## Questions for Tyler
 
-1. Trading turns, or keep whole-team turns?
-2. Is spending roar on an encore a good bet, or should the roar only protect people?
-3. Is no missing at all right, or do you want some luck back?
+1. Is spending roar on an encore a good bet, or should the roar only protect people?
+2. Is no missing at all right, or do you want some luck back?
