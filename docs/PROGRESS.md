@@ -4,10 +4,10 @@
 
 ## Current state
 
-- **Done:** prototype version 7.1: chapters 1 and 2 with the evening between them (`spikes/chapter-1/README.md`)
-- **In progress:** design session. `docs/DESIGN.md` is still a draft
-- **Next:** Tyler plays version 7.1. Then version 8 from `docs/NEXT.md`, which needs Tyler's OK first
-- **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file
+- **Done:** The Long Siege is shelved at prototype version 7.1, finished and tested (`spikes/chapter-1/README.md`)
+- **In progress:** nothing here. The arena idea is designed separately
+- **Next:** to pick this up again, start from "Picking it up again" in the prototype's README
+- **Blocked:** nothing
 
 ## Log
 
@@ -52,3 +52,5 @@
 2026-12-27 - Tyler approved version 7. Built: the crowd in chapter 2, toppling ladders, separate hours, battered weapons, smithing, barricades. Scripted runs: busy evenings with healing usually win, idle ones lose. Next: Tyler plays it. Then version 8: chapter 3, class changes, stakes and the archer tower.
 
 2026-12-28 - A separate review played version 7 on the real game. Fixed in 7.1: dropped weapons came with full uses, toppling removed climbers for good, medicine ignored wounds, Fenn blocked the garden door. Open design points are in the prototype's README. Next: Tyler plays 7.1.
+
+2026-12-28 - Tyler shelved The Long Siege to work on an arena idea and keeps it as a back-pocket idea. Nothing deleted.

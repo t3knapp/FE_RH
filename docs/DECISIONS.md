@@ -70,3 +70,8 @@
 
 - **Why:** Tyler picked it from four options. Clear hook, one map to build, and the player's losses reshape it.
 - **Alternatives rejected:** Grave Company (decaying undead army), Five Days (time loop), short roguelite. See `RESEARCH.md`.
+
+## 2026-12-28 - Shelve The Long Siege
+
+- **Why:** Tyler wants something more innovative, and chose an arena story with roguelike progression instead. This one stays in the back pocket.
+- **Alternatives rejected:** going on to version 8 (`NEXT.md`)

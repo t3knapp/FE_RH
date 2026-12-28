@@ -1,5 +1,7 @@
 # Loop prototype (spike)
 
+**Shelved on 2026-12-28.** Tyler moved on to an arena idea and keeps this one in the back pocket. Version 7.1 is the last build, and nothing is half done. See "Picking it up again" at the end.
+
 A playable version of [chapter 1](../../docs/chapters/01-vanguard.md), followed by [chapter 2](../../docs/chapters/02-ladders.md), built to learn what feels good. [LOOP.md](../../docs/LOOP.md) is the plan for joining them. Tyler declared it a spike on 2026-12-24 and extended it to the loop on 2026-12-27. By our rules it is never merged as it is, and it ends with a note in `docs/DESIGN.md` on what we learned.
 
 ## Change something
@@ -145,3 +147,13 @@ The storeroom javelin is too far away to matter in this chapter.
 - Doing nothing at all for six turns also wins, because enemies stop to fight whoever is near. That may be too easy.
 - Without patching, the gate falls on turn 5, as planned. With Odo patching every turn it ends near 25 of 45 on each half.
 - Battle animations could not be tested without the real game file.
+
+## Picking it up again
+
+1. Follow "Build it" and "Check it" above. All 22 checks passed on version 7.1.
+2. Tyler had played up to version 6. Versions 7 and 7.1 are unplayed, and "Still open from the review" lists what to weigh first.
+3. Next in the plan was version 8 in [NEXT.md](../../docs/NEXT.md): chapter 3, the first class changes, stakes and the archer tower. It was never approved.
+
+`tools/check_patch.py` applies a patch and compares it with the build. `testing/play_chapter_two.py` is the scripted player behind the tables above.
+
+**Useful for another hack on Sacred Stones:** `build.py` (adds code, maps, text and units to the game), `tools/make_patch.py` and `tools/check_patch.py`, `testing/harness.c` with the `Game` class in `testing/test_chapter.py`, `tools/art.py` and `tools/make_map.py` (pictures and maps from letters), `src/evening.c` (menus between battles), `src/training.c` (training and skills), and `src/siege.c` (carrying things from one battle to the next).
