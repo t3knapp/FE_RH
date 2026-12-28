@@ -10,23 +10,26 @@
 
 ## What comes next
 
-One step at a time, from the top.
+**Tyler agreed to this order on 2026-12-28.** Ideas that come up early get parked under their step.
 
 | Step | Where it stands | Waiting on |
 |---|---|---|
 | **1. Trust the simulator** | Under way | Code check and better tests, in the Dev tools thread |
-| **2. Break time between fights** | Leaning: the Core | Tyler, to think through the details |
-| **3. Fight rules** | Basics decided, the rest open | Tyler, to pick Encore, Dirty Tricks or a mix, and settle shoving |
+| **2. Break time between fights** | Under way. Leaning: the Core | Tyler, [one decision at a time](arena/BREAK.md) |
+| **3. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **4. Past Lives** | The idea is decided, the bonuses are open | Step 3, then Tyler |
-| **5. Approve the design, then build one real fight** | Not started | Steps 2 to 4, and Tyler's approval |
-| **6. The other three houses, one at a time** | Parked | Step 5 |
+| **5. The other three houses, one at a time** | Parked | Steps 3 and 4 |
+| **6. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 
-**Why this order**
+**What can overlap**
 
-- Balance numbers come from the simulator, so it goes first. If it has mistakes, the numbers below change.
-- Most Past Lives bonuses build on criticals, dropped weapons and roar, so the fight rules come before them.
-- Step 2 settles the shape of a break. Which gear and training you're offered gets filled in after steps 3 and 4.
-- **I'd build one real fight before designing more houses.** The first fight only needs an ordinary Lord or the Warlord, and if it isn't fun, three more houses won't save it. Approving the design at step 5 would mean the houses still say "later".
+- **1 and 2 can run together.** Break time is about choices, not balance numbers.
+- **3 waits for 1.** Picking a set of fight rules leans on the simulator, so its mistakes would become ours.
+- **4 waits for 3.** Most Past Lives bonuses build on criticals, dropped weapons and roar.
+- **5 waits for 3 and 4.** A house is only as good as the teams it can build. The crowd house needs the crowd's prices settled too.
+- **One piece of 2 also waits:** which gear and training you're offered depends on 3 and 4.
+
+**To raise when we reach step 5:** building the real fight before the houses. That fight only needs an ordinary Lord or the Warlord, and it would show whether fights are fun before we design three more houses.
 
 **Doesn't hold anything up:** story, tone, enemy teams, arenas, money, unlocks between runs. Drafts exist for all but the story.
 
@@ -84,7 +87,7 @@ One step at a time, from the top.
 
 # Reference for building
 
-Everything from here down is for step 5. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
+Everything from here down is for step 6. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
 
 ## 1. Goal
 
@@ -255,7 +258,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
-- **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 5 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
+- **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 6 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
 - **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
@@ -266,10 +269,10 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the details of the Core. Is one training mark a day enough planning, or do you want more to chew on?
+- **Step 2:** the five decisions in [BREAK.md](arena/BREAK.md).
 - **Step 3:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 4:** the reworked pasts, and the name.
-- **Step 6:** the Banner, the Beastmaster, and which crowd house ideas you like.
+- **Step 5:** the Banner, the Beastmaster, and which crowd house ideas you like.
 - **Any time:** tone (grim, or a bit of swagger), who the empire is and why your house fell, and whether someone you left behind always returns as the final opponent.
 
 **Risks**

@@ -36,3 +36,5 @@
 2026-12-28 - Tyler leans toward the Core for break time and wants to think about it more. Details stay open. Tyler is reviewing the simulator code first.
 
 2026-12-28 - Reworked `docs/DESIGN.md` into one page for the whole game with an order of steps, and brought in the fight rules (`docs/arena/COMBAT.md`, `docs/arena/DIRTY_TRICKS.md`) from their branch. Next: step 2, break time.
+
+2026-12-28 - Tyler agreed to the order of steps: simulator, break time, fight rules, Past Lives, the other houses, then approve and build one real fight. Break time can run beside the simulator. Its five decisions are listed in `docs/arena/BREAK.md`, and the first is with Tyler.

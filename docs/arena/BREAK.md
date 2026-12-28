@@ -8,6 +8,52 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 **The same in every version:** the noble always stays, everyone alive trains one mark and heals a third for free, and you choose your road.
 
+## Decisions to make about the Core
+
+In this order, because each one leans on those before it. Nothing here is decided yet.
+
+### 1. How do you get your three offers?
+
+| Option | Good | Bad |
+|---|---|---|
+| **The road shows the kind,** then you pick one of three (my pick) | You choose twice: the kind before the fight, the exact one after. The road map gets a real job | You rarely weigh a recruit against a sword |
+| **Every win mixes a recruit, gear and training** | Every break has a tough trade | The road matters less, and a bad mix can't be planned around |
+
+Either way, a recruit has to be reachable by fight 3, or the fourth place stays empty.
+
+### 2. How does training work?
+
+| Option | Good | Bad |
+|---|---|---|
+| **One free mark a day each, and training as an offer adds one more** (my pick) | Everyone grows on time, and an offer speeds up your star | Needs a limit: one extra mark per fighter per circuit |
+| **Marks only come from offers** | Every mark is a choice | Too slow. Someone who starts with one mark and gets all eight offers ends on nine, short of the ten a legend needs |
+
+### 3. What does someone leave behind when you let them go?
+
+| Option | Good | Bad |
+|---|---|---|
+| **One mark, for someone who stays** (my pick) | Swapping people feeds your star | Counts toward the limit in decision 2, so a second goodbye in a circuit must teach someone else |
+| **Coins** | Simple | Selling people, and it says nothing about who they were |
+| **One of their pasts** | Could build wild teams | Pasts are fixed on purpose. Has to wait for step 4 |
+
+### 4. What happens when someone in your core dies?
+
+| Option | Good | Bad |
+|---|---|---|
+| **You keep their gear, and your next offers are recruits** (my pick) | It hurts, but the run isn't over | A great fighter is still gone |
+| **They leave a mark too, like a goodbye** | Softer | Getting people killed would be as good as letting them go |
+| **Nothing** | Harshest | With three or four people, one death can end the run in all but name |
+
+### 5. Where do shops and coins fit?
+
+| Option | Good | Bad |
+|---|---|---|
+| **One shop before each circuit's big fight, and you can turn down all three offers for a few coins** (my pick) | A way to fix bad luck, and a Warlord who wants nobody still gets something | Coins need a careful budget, since they also buy freedom |
+| **A shop at every break** | Most control | Takes the sting out of the offers, and more menus |
+| **No shops. Coins only buy freedom** | Simplest | Bad luck stays bad luck |
+
+**After these:** which gear and training turn up. That waits for the fight rules and Past Lives.
+
 ## The versions at a glance
 
 | | You start with | People come and go | Weakish to monster | Every run different | The run feels like |
