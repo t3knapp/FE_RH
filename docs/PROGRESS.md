@@ -4,10 +4,10 @@
 
 ## Current state
 
-- **Done:** chapter 1 prototype, version 4: harder, reviewed and checked on the real game (`spikes/chapter-1/README.md`)
+- **Done:** prototype version 7.1: chapters 1 and 2 with the evening between them (`spikes/chapter-1/README.md`)
 - **In progress:** design session. `docs/DESIGN.md` is still a draft
-- **Next:** Tyler's OK to prototype the full loop in `docs/LOOP.md`. A separate review of versions 2 and 3 on the real game is done and its findings are fixed in version 4
-- **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file (`spikes/chapter-1/README.md`)
+- **Next:** Tyler plays version 7.1. Then version 8 from `docs/NEXT.md`, which needs Tyler's OK first
+- **Blocked:** nothing. Each version goes out as a UPS patch, made without the game file
 
 ## Log
 
@@ -50,3 +50,5 @@
 2026-12-27 - Tyler played version 6 and likes it so far. Notes: classes come too late, loot and the smith need design, separate time per worker, makeshift defenses, and chapter 2 has too few enemies and feels like chapter 1. Wrote the proposal in `docs/NEXT.md`. Next: Tyler's OK to build version 7 from it.
 
 2026-12-27 - Tyler approved version 7. Built: the crowd in chapter 2, toppling ladders, separate hours, battered weapons, smithing, barricades. Scripted runs: busy evenings with healing usually win, idle ones lose. Next: Tyler plays it. Then version 8: chapter 3, class changes, stakes and the archer tower.
+
+2026-12-28 - A separate review played version 7 on the real game. Fixed in 7.1: dropped weapons came with full uses, toppling removed climbers for good, medicine ignored wounds, Fenn blocked the garden door. Open design points are in the prototype's README. Next: Tyler plays 7.1.

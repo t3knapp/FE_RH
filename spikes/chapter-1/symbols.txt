@@ -41,11 +41,13 @@ GetUnitItemCount 0x080179d8 code
 GetUnitKillExpBonus 0x0802c450 code
 GetUnitMaxHp 0x08019190 code
 GetUnitRoundExp 0x0802c368 code
+HandleNewItemGetFromDrop 0x0801e098 code
 InitText 0x08003d5c code
 InvalidateSuspendSave 0x080a5a20 code
 IsMapChangeEnabled 0x0802e638 code
 IsSaveValid 0x080a5218 code
 IsValidSuspendSave 0x080a5da8 code
+ItemGot_GotLeItem 0x08011538 code
 LoadUiFrameGraphics 0x0804eb68 code
 LoadUnits 0x08017a34 code
 MakeNewItem 0x08016540 code

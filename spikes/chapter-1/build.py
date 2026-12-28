@@ -424,6 +424,7 @@ def set_hooks(rom, symbols, ours):
     rom.replace_function(symbols["GetStringFromIndex"][0], ours["Hook_GetString"])
     rom.replace_function(symbols["GetStringFromIndexInBuffer"][0], ours["Hook_GetStringInBuffer"])
     rom.replace_function(symbols["UnpackChapterMapGraphics"][0], ours["Hook_UnpackMapGraphics"])
+    rom.replace_function(symbols["ItemGot_GotLeItem"][0], ours["Hook_GotItem"])
     rom.replace_function(symbols["GetBattleUnitExpGain"][0], ours["Hook_BattleExp"])
 
     rom.replace_function(symbols["ComputeBattleUnitSupportBonuses"][0], ours["Hook_BattleSkills"])

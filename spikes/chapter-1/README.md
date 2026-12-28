@@ -46,7 +46,7 @@ This plays the chapter by script in about ten seconds: the opening, patching, th
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v7.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v7.1.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -70,6 +70,7 @@ Class changes, stakes, archer towers, trinkets, gates you can open, new art or m
 
 ## Version log
 
+- **7.1** (2026-12-28): fixes from a review on the real game. A dropped weapon keeps its 5 uses; the game used to make it new. Whoever could not climb while a ladder was down comes once it is up, instead of never. Medicine goes to the most hurt who have none, after Mirel's healing. Fenn stands inside the garden in chapter 2, not in its only doorway. The tip about Topple comes at the start of chapter 2. Suspended battles from version 7 do not fit: the ladders would send everyone again.
 - **7** (2026-12-27): chapter 2 is a crowd. Up to 20 enemies, one up each side every turn from turn 3, and Topple pushes a ladder down for two turns. Mirel, Gunda and Fenn have their own hours and share the salvage; the tutor is free. Fenn scavenges, and Gunda mends, fits and forges weapons and builds barricades. Three enemies carry a steel weapon with 5 uses left and drop it. Training rank now decides which weapons somebody can use.
 - **6** (2026-12-27): the evening. Spend 4 to 6 hours on waking people, healing, repairs, medicine and tutoring, then everyone trains one subject. Skills count in battle, and units have their first ones from chapter 1 on. Every choice can be undone until the last unit has trained. Chapter 2's western soldiers start closer to the breach, because from further away they walked to a broken gate instead.
 - **5** (2026-12-27): chapter 1 leads into chapter 2, "Ladders", in the same castle. Wounds, each half of the gate, opened chests, items, levels and deaths carry over. No evening yet, so nobody heals. Holding L at the title skips to chapter 2.
@@ -81,6 +82,18 @@ Class changes, stakes, archer towers, trinkets, gates you can open, new art or m
 ## What Tyler said
 
 - Version 1 (2026-12-25): "it works and is a good proof of concept". The castle felt boring and empty. It was not clear whether fixing the gate is an action: the tip told them to choose Patch before the command existed.
+
+## Seen in scripted runs of version 7.1, on the real game
+
+The player of the next table, blocking the throne stairs, three runs each: nothing 0 of 3, heal only 0 of 3, gate and wall 3 of 3, a mended lance and a forged sword 3 of 3, both barricades 3 of 3. With the infirmary sacked, so that Mirel has no hours: gate and wall 3 of 3, wall and stairs barricade 2 of 3, whether blocking or spread out.
+
+Still open from the review:
+
+- Topple is strong and a little dull: one unit a side can hold a ladder with no fighting.
+- Six or seven enemies wait outside the gate, so much of the crowd is seen and not fought.
+- A mage at the foot of a ladder hits whoever stands at its top and cannot be reached.
+- The captain's javelin reaches the tile behind the gate, and nothing says so.
+- Brigands cannot hurt Harrod once he has trained lances and armor.
 
 ## Seen in scripted runs of version 7, on the real game
 

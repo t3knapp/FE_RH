@@ -197,16 +197,45 @@ static int GetMostHurt(struct EveningProc * proc, struct Unit ** list)
     return count;
 }
 
-/* Two units with room to carry a vulnerary, first those who have none. */
+/* What is left of somebody's wounds once Mirel has done her work. */
+static int GetWoundAfter(struct EveningProc * proc, struct Unit * unit)
+{
+    struct Unit * list[HEALED];
+    int i, count = proc->jobs >> JOB_HEAL & 1 ? GetMostHurt(proc, list) : 0;
+
+    for (i = 0; i < count; i++)
+        if (list[i] == unit)
+            return 0;
+
+    return GetWound(unit);
+}
+
+/* Two units with room to carry a vulnerary: the most hurt first, but those who have none before others. */
 static int GetCarriers(struct EveningProc * proc, struct Unit ** list)
 {
-    int count = 0, has, i;
+    int count = 0, i;
     struct Unit * unit;
 
-    for (has = 0; has < 2; has++)
-        for (i = 0; (unit = GetAwake(proc, i)) != NULL && count < 2; i++)
-            if (UnitHasItem(unit, ITEM_VULNERARY) == has && GetUnitItemCount(unit) < 5)
-                list[count++] = unit;
+    while (count < 2)
+    {
+        struct Unit * best = NULL;
+
+        for (i = 0; (unit = GetAwake(proc, i)) != NULL; i++)
+        {
+            if (GetUnitItemCount(unit) == 5 || (count == 1 && unit == list[0]))
+                continue;
+
+            if (best == NULL || UnitHasItem(unit, ITEM_VULNERARY) < UnitHasItem(best, ITEM_VULNERARY)
+                || (UnitHasItem(unit, ITEM_VULNERARY) == UnitHasItem(best, ITEM_VULNERARY)
+                    && GetWoundAfter(proc, unit) > GetWoundAfter(proc, best)))
+                best = unit;
+        }
+
+        if (best == NULL)
+            break;
+
+        list[count++] = best;
+    }
 
     return count;
 }
@@ -1117,6 +1146,14 @@ static void Evening_Finish(struct EveningProc * proc)
     struct Unit * unit;
     int i, count;
 
+    if (IsTaken(proc, JOB_MEDICINE))
+    {
+        count = GetCarriers(proc, list);
+
+        for (i = 0; i < count; i++)
+            UnitAddItem(list[i], MakeNewItem(ITEM_VULNERARY));
+    }
+
     if (IsTaken(proc, JOB_STRENGTHEN)) /* a chapter 3 will have to take this back */
     {
         unit = GetUnitFromCharId(proc->target[JOB_STRENGTHEN]);
@@ -1130,14 +1167,6 @@ static void Evening_Finish(struct EveningProc * proc)
 
         for (i = 0; i < count; i++)
             list[i]->supports[UNIT_LEFT_HEALTH] = GetUnitMaxHp(list[i]);
-    }
-
-    if (IsTaken(proc, JOB_MEDICINE))
-    {
-        count = GetCarriers(proc, list);
-
-        for (i = 0; i < count; i++)
-            UnitAddItem(list[i], MakeNewItem(ITEM_VULNERARY));
     }
 
     if (IsTaken(proc, JOB_MEND))

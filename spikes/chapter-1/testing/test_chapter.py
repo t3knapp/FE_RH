@@ -16,7 +16,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
-TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
+TAMSIN, HARROD, ODO, JOSS, RAIDER, CAPTAIN = 0x01, 0x03, 0x0A, 0x11, 0x85, 0x87
 WORKERS = {
     "mirel": ["wren", "pell", "bram", "kesh", "heal", "strengthen"],
     "gunda": ["gate", "wall", "barricade west", "barricade stairs", "mend", "fit", "forge"],
@@ -30,7 +30,7 @@ EAST_LADDER, WEST_GAP, STAIRS, RUBBLE = (25, 16), (6, 12), 0x2D, 0x1C
 FIT = TUNING["evening"]["fit_damage"]
 IRON_LANCE, CANNOT_REACH = 7, 0xFF  # its might; an attack from out of reach
 BARRICADES, BLOCKED = {"west": [(6, 11), (6, 13)], "stairs": [(15, 8), (17, 8)]}, 0x1B
-IRON_SWORD, STEEL_LANCE, STEEL_AXE = 0x01, 0x16, 0x20
+IRON_SWORD, IRON_LANCE_ID, STEEL_LANCE, STEEL_AXE = 0x01, 0x14, 0x16, 0x20
 HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
@@ -147,7 +147,7 @@ class Game:
             if message and message.startswith(EVENING_TEXTS):
                 self.spend_evening(**self.plan)
                 continue
-            first = {"TIP_ROOMS", "LADDERS_GOAL"} & set(self.seen)
+            first = {"TIP_ROOMS", "LADDERS_GOAL", "TIP_TOPPLE"} & set(self.seen)
             if first and self.seen[-1] not in first and self.restarted():
                 return False
             opening = self.turn == 0 and self.seen and self.seen[-1] == "TIP_ROOMS"
@@ -509,7 +509,10 @@ def toppling_stops_climbers(game):
     assert game.terrain(*EAST_LADDER) != STAIRS, "the ladder should stay down for two turns"
     assert not any(u["at"] == BELOW_EAST_LADDER for u in game.units("red")), "nobody should wait below it"
     game.end_turn()
-    assert game.terrain(*EAST_LADDER) == STAIRS and any(u["at"] == BELOW_EAST_LADDER for u in game.units("red"))
+    assert game.terrain(*EAST_LADDER) == STAIRS
+    waiting = sorted(u["id"] for u in game.units("red") if u["at"][0] == 26)
+    late = [TUNING["enemy"][who]["id"] for who in ("east_brigands", "east_mage")]
+    assert waiting == late, "whoever could not come on turn 4 should come with the next"
 
 
 def workers_build_on_each_other(game):
@@ -517,9 +520,26 @@ def workers_build_on_each_other(game):
     odo, joss = game.unit(ODO), game.unit(JOSS)
     assert (STEEL_AXE, 30) in zip(odo["items"], odo["uses"]), "the steel axe should be mended"
     assert IRON_SWORD in joss["items"]
-    captain = game.unit(0x87)
+    captain = game.unit(CAPTAIN)
     assert (captain["items"][1], captain["uses"][1]) == (STEEL_LANCE, TUNING["evening"]["battered_uses"])
     assert captain["state"] & DROPS, "the captain should drop the steel lance"
+
+
+def loot_arrives_nearly_broken(game):
+    """The captain, one hit from death, attacks and is killed by whoever strikes back."""
+    slot = next(i for i, u in enumerate(game.units("red")) if u["id"] == CAPTAIN)
+    while not any(STEEL_LANCE in u["items"] for u in game.units("blue")):
+        assert game.turn < 6, "nobody killed the captain, so this run shows nothing"
+        for offset, value in ((0x10, 14), (0x11, 14), (0x13, 1), (0x1E, IRON_LANCE_ID)):  # up close, no javelin
+            game.send(f"p {ARMIES['red'][0] + slot * 0x48 + offset:x} {value:x}")
+        assert game.end_turn()
+    found = [n for u in game.units("blue") for item, n in zip(u["items"], u["uses"]) if item == STEEL_LANCE]
+    assert found == [TUNING["evening"]["battered_uses"]], f"the steel lance came with {found} uses"
+
+
+def medicine_goes_to_the_hurt(game):
+    """Mirel heals Joss and Harrod, so Tamsin and Odo have the worst wounds left."""
+    assert {u["id"] for u in game.units("blue") if VULNERARY in u["items"]} == {TAMSIN, ODO}
 
 
 def barricade_stands_until_broken(game):
@@ -559,6 +579,8 @@ FROM_EVENING = {
     workers_build_on_each_other: dict(
         fenn=["rubble", ("battlefield", "axe", "odo")], gunda=[("mend", "odo"), ("forge", "sword", "joss")]
     ),
+    loot_arrives_nearly_broken: dict(mirel=["heal"]),
+    medicine_goes_to_the_hurt: dict(mirel=["heal"], fenn=["medicine"]),
     barricade_stands_until_broken: dict(gunda=["barricade west"]),
 }
 

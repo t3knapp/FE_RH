@@ -5,6 +5,7 @@
 #include "proc.h"
 #include "bm.h"
 #include "bmbattle.h"
+#include "bmitem.h"
 #include "bmlib.h"
 #include "bmmap.h"
 #include "bmmind.h"
@@ -16,6 +17,7 @@
 #include "eventinfo.h"
 #include "gamecontrol.h"
 #include "hardware.h"
+#include "popup.h"
 #include "soundwrapper.h"
 #include "uimenu.h"
 #include "constants/terrains.h"
@@ -136,6 +138,16 @@ void Hook_SkipOldStory(ProcPtr proc)
 {
     gBmSt.lock = 0;
     Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
+}
+
+/* What an enemy drops keeps the uses it had. Things from events come without any, as new. */
+
+void ItemGot_GotLeItem(struct GotItemPopupProc * proc);
+void HandleNewItemGetFromDrop(struct Unit * unit, int item, ProcPtr parent);
+
+void Hook_GotItem(struct GotItemPopupProc * proc)
+{
+    HandleNewItemGetFromDrop(proc->unit, GetItemUses(proc->item) != 0 ? proc->item : MakeNewItem(proc->item), proc);
 }
 
 /* Experience */

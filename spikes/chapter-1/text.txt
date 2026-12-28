@@ -477,19 +477,19 @@ Carries too much
 Can use it now
 
 ## EVENING_CANNOT_USE
-Cannot use it yet
+Cannot use it now
 
 ## TOPPLE_HELP
 Push the ladder down. It
 stays down for two turns.
 
 ## TIP_TOPPLE
-One of them comes each turn, on
-each side, from turn three on.[A]
-Stand beside the top of a ladder
-and choose Topple. It takes the[A]
-whole turn, and nobody can climb
-there until it is back up.[A]
+From turn three, one climbs in
+the west and one in the east,[A]
+every turn. Beside the top of a
+ladder, choose Topple. Nobody[A]
+climbs for two turns, but those
+who missed theirs come after.[A]
 
 ## WARN_BREACH
 More will come through the

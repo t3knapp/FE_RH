@@ -3,7 +3,8 @@
 
 /* Flags up to 40 are cleared when a chapter starts. */
 enum { FLAG_SALVAGE = 20, FLAG_BOW, FLAG_SACKED, FLAG_STORES, FLAG_GUNDA, FLAG_FENN, FLAG_CHARGE,
-    FLAG_LADDER_WEST, FLAG_LADDER_EAST = FLAG_LADDER_WEST + 2 }; /* two bits each: turns a toppled ladder stays down */
+    FLAG_LADDER_WEST, FLAG_LADDER_EAST = FLAG_LADDER_WEST + 2, /* two bits each: turns a toppled ladder stays down */
+    FLAG_SENT_WEST = FLAG_LADDER_EAST + 2, FLAG_SENT_EAST = FLAG_SENT_WEST + 3 /* three bits each: how many came */ };
 
 /* Changes 0 and 1 belong to the two halves of the gate. */
 enum {

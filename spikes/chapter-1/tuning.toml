@@ -1,5 +1,5 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 7
+version = "7.1"
 
 [chapter]
 title = "Ch.1: The Vanguard"  # a picture; tools/small_art.py spells it out
@@ -212,7 +212,7 @@ face = 0x5D
 level = 1
 at = [22, 15]
 stats = [16, 1, 2, 4, 4, 1, 2]
-also = { group = "Resident2", at = [22, 15] }
+also = { group = "Resident2", at = [23, 17] }  # out of the doorway of the garden
 
 # "also" is where someone stands in chapter 2. A group is a set of units that appear together.
 # plan: "throne" walks to the throne, "gate" breaks walls then hunts,

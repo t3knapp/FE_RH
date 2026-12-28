@@ -58,38 +58,48 @@ LABEL(2)
     CAMERA_CAHR(PID_MIREL)
     EVBIT_MODIFY(0)
     TIP(MSG_LADDERS_GOAL)
+    TIP(MSG_TIP_TOPPLE)
     ENDA
 };
 
-/* The ladders. Two flags hold how many more turns a toppled one stays down. */
+/* The ladders. Flags hold how many more turns a toppled one stays down, and how many enemies came. */
 
 static const struct Ladder
 {
     u8 x, y, outside;
-    u8 change, flag;
+    u8 change, flag, sentFlag;
     const struct UnitDefinition * climbers; /* one for each turn from LADDER_TURN on */
 } sLadders[] = {
-    { LADDER_WEST_X, LADDER_WEST_Y, LADDER_WEST_X - 1, CHANGE_LADDER_WEST, FLAG_LADDER_WEST, Units_West2 },
-    { LADDER_EAST_X, LADDER_EAST_Y, LADDER_EAST_X + 1, CHANGE_LADDER_EAST, FLAG_LADDER_EAST, Units_East2 },
+    { LADDER_WEST_X, LADDER_WEST_Y, LADDER_WEST_X - 1, CHANGE_LADDER_WEST, FLAG_LADDER_WEST, FLAG_SENT_WEST, Units_West2 },
+    { LADDER_EAST_X, LADDER_EAST_Y, LADDER_EAST_X + 1, CHANGE_LADDER_EAST, FLAG_LADDER_EAST, FLAG_SENT_EAST, Units_East2 },
 };
 
 enum { WEST, EAST };
 
-static int GetTurnsDown(const struct Ladder * ladder)
+enum { DOWN_BITS = 2, SENT_BITS = 3 };
+
+static int ReadFlags(int first, int bits)
 {
-    return CheckFlag(ladder->flag) + CheckFlag(ladder->flag + 1) * 2;
+    int i, value = 0;
+
+    for (i = 0; i < bits; i++)
+        if (CheckFlag(first + i))
+            value |= 1 << i;
+
+    return value;
 }
 
-static void SetTurnsDown(const struct Ladder * ladder, int turns)
+static void WriteFlags(int first, int bits, int value)
 {
-    ClearFlag(ladder->flag);
-    ClearFlag(ladder->flag + 1);
+    int i;
 
-    if (turns & 1)
-        SetFlag(ladder->flag);
-
-    if (turns & 2)
-        SetFlag(ladder->flag + 1);
+    for (i = 0; i < bits; i++)
+    {
+        if (value >> i & 1)
+            SetFlag(first + i);
+        else
+            ClearFlag(first + i);
+    }
 }
 
 static void ShowMap(void)
@@ -101,16 +111,16 @@ static void ShowMap(void)
 
 static void CountDown(const struct Ladder * ladder)
 {
-    int turns = GetTurnsDown(ladder);
+    int turns = ReadFlags(ladder->flag, DOWN_BITS);
 
     if (turns > 0)
-        SetTurnsDown(ladder, turns - 1);
+        WriteFlags(ladder->flag, DOWN_BITS, turns - 1);
 
     gEventSlots[EVT_SLOT_C] = turns <= 1;
 }
 
-/* The next enemy appears at the foot of the ladder, beside anyone still waiting there. */
-static void SendClimber(const struct Ladder * ladder)
+/* One enemy appears at the foot of the ladder, beside anyone still waiting there. */
+static bool SendClimber(const struct Ladder * ladder, const struct UnitDefinition * climber)
 {
     static const s8 sBeside[] = { 0, -1, 1, -2, 2 };
     enum { SIZE = sizeof(struct UnitDefinition) / 4 };
@@ -120,7 +130,7 @@ static void SendClimber(const struct Ladder * ladder)
     /* A list of one. The compiler would copy these with functions the game does not have. */
     for (i = 0; i < SIZE; i++)
     {
-        ((u32 *) &next[0])[i] = ((const u32 *) &ladder->climbers[gPlaySt.chapterTurnNumber - LADDER_TURN])[i];
+        ((u32 *) &next[0])[i] = ((const u32 *) climber)[i];
         ((u32 *) &next[1])[i] = 0;
     }
 
@@ -133,11 +143,24 @@ static void SendClimber(const struct Ladder * ladder)
         next[0].yPosition = ladder->y + sBeside[i];
         LoadUnits(next);
         Do_WearLoot();
-        break;
+        RefreshEntityBmMaps();
+        RefreshUnitSprites();
+        return TRUE;
     }
 
-    RefreshEntityBmMaps();
-    RefreshUnitSprites();
+    return FALSE;
+}
+
+/* One is due each turn. Whoever could not come while the ladder was down comes now too. */
+static void SendClimbers(const struct Ladder * ladder)
+{
+    int sent = ReadFlags(ladder->sentFlag, SENT_BITS);
+
+    while (sent <= gPlaySt.chapterTurnNumber - LADDER_TURN && ladder->climbers[sent].charIndex != 0
+        && SendClimber(ladder, &ladder->climbers[sent]))
+        sent++;
+
+    WriteFlags(ladder->sentFlag, SENT_BITS, sent);
 }
 
 static void RaiseLadder(const struct Ladder * ladder)
@@ -165,13 +188,13 @@ static void Do_WestComes(void)
     if (Siege_Get(SIEGE_WALL)) /* without a wall they walk in */
         RaiseLadder(&sLadders[WEST]);
 
-    SendClimber(&sLadders[WEST]);
+    SendClimbers(&sLadders[WEST]);
 }
 
 static void Do_EastComes(void)
 {
     RaiseLadder(&sLadders[EAST]);
-    SendClimber(&sLadders[EAST]);
+    SendClimbers(&sLadders[EAST]);
 }
 
 /* A ladder that is up, with nobody on it, beside the unit. */
@@ -211,7 +234,7 @@ u8 Topple_OnSelect(struct MenuProc * menu, struct MenuItemProc * item)
         ApplyMapChangesById(CHANGE_WALL);
 
     ShowMap();
-    SetTurnsDown(ladder, LADDER_DOWN_TURNS);
+    WriteFlags(ladder->flag, DOWN_BITS, LADDER_DOWN_TURNS);
 
     gActionData.unitActionType = UNIT_ACTION_WAIT;
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
@@ -239,7 +262,6 @@ static CONST_DATA EventListScr Scene_LaddersSeen[] = {
 LABEL(0)
     TIP(MSG_WARN_BREACH)
 LABEL(1)
-    TIP(MSG_TIP_TOPPLE)
     ENDA
 };
 
@@ -291,7 +313,7 @@ LABEL(0)
 
 static CONST_DATA EventListScr When_Turn2[] = {
     TurnEventPlayer(0, Scene_LaddersSeen, LADDER_TURN - 1)
-    TurnEventPlayer_(0, Scene_TheyClimb, LADDER_TURN, LADDERS_HOLD_TURNS - LADDER_TURN)
+    TurnEventPlayer_(0, Scene_TheyClimb, LADDER_TURN, LADDERS_HOLD_TURNS - LADDER_TURN + 1)
     TurnEventPlayer(0, Scene_SouthSeen, SOUTH_TURN - 1)
     TurnEventPlayer(0, Scene_South, SOUTH_TURN)
     TurnEventPlayer(EVFLAG_WIN, Scene_Ending2, LADDERS_HOLD_TURNS + 1)
