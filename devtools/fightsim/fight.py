@@ -9,6 +9,8 @@ MAX_TURNS = 20
 LOOKS = 3  # how many times the planner rolls the dice for each choice
 W, H = 8, 7
 PILLARS = {(3, 1), (4, 5), (0, 0), (7, 0), (0, 6), (7, 6)}
+RANGE = {"bow": (2,), "magic": (1, 2)}  # everything else reaches one tile
+TWICE = 4  # this much faster strikes twice
 BEATS = {"sword": "axe", "axe": "lance", "lance": "sword"}
 #         weapon   health power defense skill move
 KINDS = [("axe", 26, 15, 5, 4, 4), ("sword", 21, 13, 4, 8, 5), ("lance", 22, 13, 5, 6, 4),
@@ -16,9 +18,10 @@ KINDS = [("axe", 26, 15, 5, 4, 4), ("sword", 21, 13, 4, 8, 5), ("lance", 22, 13,
 
 
 class Unit:
-    __slots__ = "k hp pow df skl mv foe x y gone ans off br max".split()
+    __slots__ = "k hp pow df skl mv foe x y spd res gone ans off br max".split()
 
-    def __init__(s, k, hp, pw, df, skl, mv, foe, x, y):
+    def __init__(s, k, hp, pw, df, skl, mv, foe, x, y, spd=0, res=0):
+        s.spd, s.res = spd, res  # res stops magic, the way df stops the rest
         s.k, s.hp, s.pow, s.df, s.skl, s.mv, s.foe, s.x, s.y = k, hp, pw, df, skl, mv, foe, x, y
         s.gone, s.ans, s.off, s.br, s.max = False, True, False, False, hp
 
@@ -50,6 +53,9 @@ class Fight:
         s.cheered = False  # has your team earned roar this turn?
         s.notes = {}  # anything a mechanic wants to count
         s.crits = None  # see Crits
+        s.min_damage = 1
+        s.precious = 0  # what the planner thinks that fighter's life is worth, over anyone else's
+        s.first_lost = False  # did the first fighter on your side die for good?
         mechanic.start(s)
 
     def live(s, foe):
@@ -74,6 +80,13 @@ class Fight:
         near = {(u.x, u.y) for u in s.units if u.hp > 0 and u.foe != b.foe and u is not a} | {(x, y)}
         return ((b.x + 1, b.y) in near and (b.x - 1, b.y) in near) or ((b.x, b.y + 1) in near and (b.x, b.y - 1) in near)
 
+    def in_range(s, k, gap):
+        return gap in RANGE.get(k, (1,))
+
+    def full(s, a, b):
+        """Damage of a plain solid hit."""
+        return max(s.min_damage, a.pow - (b.res if a.k == "magic" else b.df))
+
     def sure(s, a, b, reply=False):
         """Would a's blow on b be a sure crit?"""
         if s.crits is None or not b.off:
@@ -91,7 +104,7 @@ class Fight:
         The damage counts a sure crit, but not a lucky one.
         """
         sure = s.sure(a, b, reply)
-        full = max(1, a.pow - b.df)
+        full = s.full(a, b)
         pct = 100 if sure else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
         dmg, graze = full * 2 if sure else full, (full + 1) // 2
         if b.br:
@@ -106,7 +119,7 @@ class Fight:
         if crit and s.crits:
             s.roar -= s.crits.sure_cost
         elif solid and not crit and luck and s.rnd.random() * 100 < luck:
-            full = max(1, a.pow - b.df)
+            full = s.full(a, b)
             crit, dmg = True, full if b.br else full * 2
         b.hp -= dmg if solid else graze
         b.br = False
@@ -122,6 +135,7 @@ class Fight:
                 s.saved += 1
             else:
                 s.dead += 1
+                s.first_lost |= b is s.units[0]
 
     def options(s, u):
         """The best-looking way to hit each rival in reach, and to brace: {rival or None: move}.
@@ -132,22 +146,22 @@ class Fight:
         top = {}
         for x, y in s.reach(u):
             d = [abs(f.x - x) + abs(f.y - y) for f in foes]
-            danger = sum(g <= f.mv + (2 if f.k == "bow" else 1) for g, f in zip(d, foes))
+            danger = sum(g <= f.mv + RANGE.get(f.k, (1,))[-1] for g, f in zip(d, foes))
             v = -min(d) - danger * .3
             if None not in top or v > top[None][0]:
                 top[None] = (v, x, y, None)
-            want = 2 if u.k == "bow" else 1
             for g, b in zip(d, foes):
-                if g != want:
+                if not s.in_range(u.k, g):
                     continue
                 dmg, graze, pct, trips = s.forecast(u, x, y, b)
                 sure, luck = s.sure(u, b), s.luck(u, b) / 100
-                v = 20 + (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
-                v += (15 * pct / 100 if dmg >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if sure else 0)
+                blows = 2 if u.spd - b.spd >= TWICE else 1
+                v = 20 + blows * (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
+                v += (15 * pct / 100 if dmg * blows >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if sure else 0)
                 if luck and not sure:
                     v += pct * luck * (dmg + (15 if dmg < b.hp <= dmg * 2 else 0)) / 100
-                if graze < b.hp and b.ans and not b.off and g == (2 if b.k == "bow" else 1) and not (trips and pct > 60):
-                    back = max(1, b.pow - u.df)
+                if graze < b.hp and b.ans and not b.off and s.in_range(b.k, g) and not (trips and pct > 60):
+                    back = s.full(b, u)
                     v -= back * .6 + (12 if back >= u.hp else 0)
                 if b not in top or v > top[b][0]:
                     top[b] = (v, x, y, b)
@@ -166,9 +180,11 @@ class Fight:
         if not u.foe:
             s.attacked = True
         s.blow(u, b, False)
-        if b.hp > 0 and b.ans and not b.off and abs(b.x - u.x) + abs(b.y - u.y) == (2 if b.k == "bow" else 1):
+        if b.hp > 0 and b.ans and not b.off and s.in_range(b.k, abs(b.x - u.x) + abs(b.y - u.y)):
             b.ans = False
             s.blow(b, u, True)
+        if u.spd - b.spd >= TWICE and u.hp > 0 and b.hp > 0:
+            s.blow(u, b, False)
 
     def side(s, foe):
         while s.live(not foe):
@@ -190,7 +206,7 @@ class Fight:
     def worth(s):
         """How good things look for your side. Someone lost for good counts double."""
         side = lambda foe: sum(10 + 10 * u.hp / u.max for u in s.live(foe))
-        return side(False) - side(True) - 10 * s.dead + 30 * ((not s.live(True)) - (not s.live(False)))
+        return side(False) - side(True) - 10 * s.dead - s.precious * s.first_lost + 30 * ((not s.live(True)) - (not s.live(False)))
 
     def choose(s, ready):
         """Play every option of every ready fighter through the rivals' reply. Returns (unit, move)."""
@@ -234,7 +250,7 @@ class Fight:
 
     def result(s):
         won = bool(s.live(False)) and not s.live(True)
-        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, **s.notes}
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "first lost": int(s.first_lost), **s.notes}
 
 
 class Mechanic:

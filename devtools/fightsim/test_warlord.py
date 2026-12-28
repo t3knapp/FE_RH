@@ -62,6 +62,10 @@ class House(unittest.TestCase):
             gained = [lord[i] - plain[i] for i in (1, 2, 9, 3)]
             self.assertEqual(gained, [3 * empty, 2 * empty, empty, empty])
 
+    def test_proposed_bonus_doubles_at_champion_and_halves_the_last_place(self):
+        self.assertEqual(warlord.PROPOSED[3], ((3, 2, 1, 1), (6, 4, 2, 2), (7, 5, 2, 2)))
+        self.assertEqual(warlord.PROPOSED[6], ((6, 4, 2, 2), (12, 8, 4, 4), (15, 10, 5, 5)))
+
     def test_every_size_meets_the_same_rivals_with_the_same_lord(self):
         teams = [warlord.matchup(5, 3, size, warlord.NO_BONUS) for size in (1, 2, 3, 4)]
         for size, units in zip((1, 2, 3, 4), teams):
@@ -75,12 +79,30 @@ class House(unittest.TestCase):
             self.assertIn(len(foes), (4, 5))
             self.assertLess(sum(u[0] in ("bow", "magic") for u in foes), 3)
 
+    def test_toughness_scales_rivals_only(self):
+        plain, hard = (warlord.matchup(5, 3, 4, warlord.NO_BONUS, tough=t) for t in (1, 1.5))
+        self.assertEqual([u for u in plain if not u[6]], [u for u in hard if not u[6]])
+        self.assertTrue(all(b[1] > a[1] and b[2] > a[2] for a, b in zip(plain, hard) if a[6]))
+
+    def test_rival_team_types_only_field_their_own(self):
+        for name, kinds in warlord.TYPES.items():
+            weapons = {warlord.KINDS[k][0] for k in kinds}
+            foes = [u for u in warlord.matchup(7, 6, 1, warlord.WRITTEN, foes=name) if u[6]]
+            self.assertLessEqual({u[0] for u in foes}, weapons)
+
     def test_run_is_over_only_if_the_lord_dies_for_good(self):
         for roar, over in ((4, 1), (5, 0)):
             f = fight(("sword", 1, 5, 0, 5, 4, False, 1, 1), ("sword", 20, 15, 0, 5, 4, True, 2, 1))
             f.roar = roar
             f.blow(f.units[1], f.units[0], False)
             self.assertEqual(f.result()["first lost"], over)
+
+    def test_a_precious_lord_counts_when_judging_a_position(self):
+        f = fight(("sword", 1, 5, 0, 5, 4, False, 1, 1), ("sword", 20, 15, 0, 5, 4, True, 2, 1))
+        f.first_lost = True
+        before = f.worth()
+        f.precious = 40
+        self.assertEqual(f.worth(), before - 40)
 
 
 if __name__ == "__main__":
