@@ -18,3 +18,5 @@
 2026-12-28 - Tyler wants shorter runs, teams of 3 or 4, small arenas and custom items. Second draft: nine bouts, four people, `docs/arena/BUILDS.md`. Money and pacing rechecked. Next: Tyler on the crowd, then deeper into builds.
 
 2026-12-28 - Tyler likes the crowd and is unsure about shoving. Added the road map, enemy team types and a playable shoving mockup (project files, `arena/shoving/`). Combat rules moved to their own thread. Next: Tyler on shoving and the road map.
+
+2026-12-28 - Rebuilt growth around "weak to monster" (`docs/arena/GROWTH.md`), with a worked stat curve. Fight rules continue on their own branch, `claude/project-thread-jh81vo`.

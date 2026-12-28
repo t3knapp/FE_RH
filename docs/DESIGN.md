@@ -10,6 +10,7 @@
 |---|---|
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
 | Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
+| How weak fighters become monsters | [arena/GROWTH.md](arena/GROWTH.md) |
 | Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
 | Choosing your path | [arena/PATH.md](arena/PATH.md) |
 | Enemy teams | [arena/TEAMS.md](arena/TEAMS.md) |
@@ -27,7 +28,7 @@ Working title: **The Roar**.
 
 1. **The crowd is the third player.** Careful play is poor and deadly, so you attack.
 2. **The arena is a weapon.** One screen, with hazards that move. Shoving people into them is an idea Tyler hasn't decided on.
-3. **You build people by plan and by deed.** Classes are visible recipes. Epithets are earned by what a fighter does on the sand.
+3. **Weak people become monsters, and you made them.** Classes are visible recipes. Epithets are earned by what a fighter does on the sand.
 4. **Freedom has a price.** The coins that would free someone are the coins that would arm them. Heroes from a winning run can return to face you.
 
 **What makes it different:** Sacred Stones already has roguelites, such as [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754). They play normal Fire Emblem on random maps. Two searches found no gladiator one, which is not proof there is none. From gladiator games: a [Mortal Glory review](https://medium.com/p/233498db71dc) praises agonizing over small winnings and complains that walking toward the enemy is boring, which is why our arenas are one screen.
@@ -86,7 +87,7 @@ Working title: **The Roar**.
 **The day between**
 
 - **B20:** Each day every living fighter, wounded or not, gains one mark of the player's choice, or two on the day after bouts 3 and 6.
-- **B21:** The next level-up raises the stat for the last mark trained, unless it is at its cap, and at least two stats in all.
+- **B21:** The next level-up raises the stat for the last mark trained, unless it is at its cap, and three stats in all.
 - **B22:** A fighter with a recipe's three marks can take that first class if it is unlocked.
 - **B23:** A fighter with seven marks matching a champion recipe, and an epithet, can take that class if it is unlocked.
 - **B24:** All recipes and deeds can be read at any time, with progress.
@@ -127,6 +128,10 @@ Working title: **The Roar**.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
+- **B57:** A champion with ten marks and two epithets can become a legend, if unlocked, and gains the power listed for that class.
+- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit.
+- **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
+- **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
 - **B51:** Each keyword (Push, Pull, Swap, Pin, Burn, Showy) does the same thing on every item that has it.
 - **B52:** Tempering replaces a plain weapon with its tempered kind and keeps its uses.
 
@@ -174,8 +179,8 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54. Three bouts, the road map, the day screen, the market
-- **M4: Builds** - B20 to B27, B49, B51, B52. Marks, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47, B55, B56. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
+- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
+- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 

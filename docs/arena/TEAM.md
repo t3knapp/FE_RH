@@ -103,7 +103,7 @@ Six of the seven marks must match the recipe, and the seventh can be anything. *
 
 Any first class can become any champion if the marks fit. A horse costs 15 coins at the market, when there is one.
 
-**Pace, worked out:** one mark to start, one a day, two on the festival day after bouts 3 and 6. First class from bout 3, champion from bout 6. A paid lesson adds a mark, once a circuit, and can bring those forward to bout 2 and bout 5. So you get at least four bouts with a finished champion.
+**Pace, worked out:** one mark to start, one a day, two on the festival day after bouts 3 and 6. First class from bout 3, champion from bout 6, legend from bout 8. A lesson at a Yard adds a mark, at most once a circuit, and can bring those forward to bouts 2, 5 and 7.
 
 ### Epithets: what they become by doing
 
@@ -126,9 +126,13 @@ Marks are what you plan. **Epithets are what the crowd names you for.** Do the d
 
 So a plan reads: *"Sen wants Assassin. Three Wind, three Eye, and I need the Ghost, so I'll send Sen into the Shifting Walls, where they can hit and vanish."* The bout you pick, the arena and the class goal all pull on each other.
 
+### Legend: 10 marks and a second epithet
+
+A champion with ten marks and two epithets becomes a legend and gains one power that breaks a rule. How weak fighters start, how strong they end, and all twelve powers are in [GROWTH.md](GROWTH.md).
+
 ### Levels
 
-Everyone starts at level 1 to 3 and gains about one level a bout, so a run ends near level 10. No empty level-ups: at least two stats rise, one of them from the last mark.
+Everyone starts at level 1 to 3, clearly weak, and gains about one level a bout. No empty level-ups: three stats rise, one of them from the last mark. The big jumps come from changing class.
 
 ## Weapons
 
