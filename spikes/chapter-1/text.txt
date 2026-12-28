@@ -1,0 +1,503 @@
+# Everything the chapter says. "## NAME" starts an entry; blank lines are ignored.
+# [A] waits for a button. [Left]/[Right] pick a speaker's side, [Face:11] loads a portrait.
+# Keep lines under about 28 characters: two lines fit in a box.
+
+## CHAPTER_TITLE
+The Vanguard
+
+## GOAL_WINDOW
+Hold the throne
+
+## GOAL_STATUS
+Hold for six turns
+
+## PATCH_HELP
+Mend the main gate from the
+tile beside it.
+
+## SCENE_HEAL
+[Left][Face:11][Right][Face:18]
+[Left]There. That is the last
+of the good thread.[A]
+[Right]I can ride.[A]
+[Left]You can sit on a horse.
+Listen to me.[A]
+After today I get one night
+between fights, and there are[A]
+four more in these beds.[A]
+Do not make me choose
+you again.[A]
+
+## TIP_GOAL
+Hold the throne for six turns.
+If an enemy reaches it, you lose.[A]
+
+## TIP_ROOMS
+Gunda the smith and Fenn, in
+the herb garden, can help.[A]
+Stand beside them and choose
+Talk. The storeroom next to[A]
+the throne hall has a chest.[A]
+
+## TIP_GAPS
+The west wall is already down.
+Two gaps lead out of the ruins,[A]
+each one tile wide. One fighter
+in a gap is as good as a wall.[A]
+Rubble is slow to cross, but
+it shelters whoever stands in it.[A]
+
+## TIP_GATE
+Brigands have come for the
+gate. Once it is damaged,[A]
+stand Odo right behind it and
+choose Patch. It takes his[A]
+whole turn. Harrod's javelin
+reaches over the gate.[A]
+
+## WARN_HORNS
+Horns in the west! Two more
+soldiers will reach the breach[A]
+next turn.[A]
+
+## WARN_CAPTAIN
+The captain rides for the gate.
+His javelin hits the gate from
+behind the brigands. Patching[A]
+alone will not hold it now.[A]
+
+## WARN_CHARGE
+The gate is down! The captain
+is riding for the throne.[A]
+He will not stop to fight.
+Block the stairs or kill him.[A]
+
+## SACKED
+The infirmary is sacked. Mirel
+is safe, but her stores are gone.[A]
+She cannot heal anyone
+tonight.[A]
+
+## THRONE_LOST
+The throne is taken.
+The castle falls.[A]
+
+## CACHE_SALVAGE
+Two loads of good timber
+and iron. Salvage for repairs.[A]
+
+## CACHE_BOW
+An iron bow, still strung.
+Someone will want this.[A]
+
+## STORES
+A javelin, behind the flour.
+It reaches over a gate.[A]
+
+## SCENE_GUNDA
+[Left][Face:60]I am not leaving the forge.
+If they want it, they can[A]
+carry me out with it.[A]
+Here. It throws true, and it
+comes back if you kill him.[A]
+Odo knows how to use it.[A]
+
+## SCENE_FENN
+[Left][Face:5D]Oh good, a customer! I am
+out of nearly everything.[A]
+Nearly. Take this. Please do
+not bleed on the seedlings.[A]
+
+## ENDING
+They are pulling back. A rider
+leaves a letter at the gate.[A]
+"To the keeper of the castle:
+You held well today.[A]
+My engineers send their regards
+to your west wall.[A]
+I hope your wounded sleep.
+Marshal Roake"[A]
+
+## END_GATE
+The main gate is still standing.
+Gunda gets an extra hour tonight.[A]
+
+## END_CACHE
+You searched the west wing.
+Fenn gets an extra hour tonight.[A]
+
+## END_SACKED
+The infirmary was sacked.
+Nobody heals tonight.[A]
+
+# Chapter 2
+
+## LADDERS_TITLE
+Ladders
+
+## LADDERS_STATUS
+Hold for eight turns
+
+## SCOUT
+The scout is back: "Far more
+of them. Ladders, west and[A]
+east together, and the gate.
+The first go up on turn three."[A]
+Mirel, Gunda and Fenn each have
+their own hours tonight.[A]
+They share the salvage. Nothing
+is final until all have trained.[A]
+
+# The evening's menus. No [A] here, and at most 21 characters a line.
+
+## COST_DONE
+No cost
+
+## COST_TAKEN
+Chosen. A undoes it.
+
+## JOB_HEAL
+Mirel fully heals the
+three most hurt:
+
+## JOB_GATE
+Both halves go back
+to full health.
+
+## JOB_MEDICINE
+Fenn makes two
+vulneraries. They
+go to:
+
+## JOB_TUTOR
+One unit learns twice
+as much when training
+tonight.
+
+## JOB_DONE
+Everyone awake trains
+one subject for free.
+Hours left over are
+lost. Salvage is kept.
+
+## EVENING_SACKED
+The infirmary was
+sacked. Mirel cannot
+heal or wake anyone
+tonight.
+
+## EVENING_NOBODY_HURT
+Nobody is hurt
+
+## EVENING_GATE_WHOLE
+It is not damaged
+
+## EVENING_NO_FENN
+Fenn is dead
+
+## EVENING_NO_HOURS
+No hours left
+
+## EVENING_NO_SALVAGE
+Not enough salvage
+
+## SLEEPER_WREN
+Archer. The iron bow
+hits from two tiles
+away, but never from
+up close.
+
+## SLEEPER_PELL
+Priest. Heals with a
+staff every turn, but
+cannot fight.
+
+## SLEEPER_BRAM
+Fighter with an iron
+axe. Hits hard, and
+is easy to hit.
+
+## SLEEPER_KESH
+Myrmidon with an iron
+sword. Fast, and hard
+to hit.
+
+## SUBJECT_SWORD
+Sword
+
+## SUBJECT_LANCE
+Lance
+
+## SUBJECT_AXE
+Axe
+
+## SUBJECT_ARMOR
+Armor
+
+## SUBJECT_SIEGE
+Siegecraft
+
+## TUTOR_POINTS
+Points with a tutor:
+
+## TRAIN_LEARNS
+Learns:
+
+## TRAIN_NEXT_D
+Later, at 3 points:
+
+## TRAIN_NEXT_C
+Later, at 8 points:
+
+## TRAIN_NOTHING
+Nothing new to learn.
+
+## SKILL_SWORD_D
+With a sword, 10 more
+avoid when attacked.
+
+## SKILL_SWORD_C
+With a sword, 6 more
+speed when attacked.
+
+## SKILL_LANCE_D
+With a lance, 3 more
+damage when attacked.
+
+## SKILL_LANCE_C
+With a lance, 6 more
+defense when attacked.
+
+## SKILL_AXE_D
+5 more health.
+
+## SKILL_AXE_C
+With an axe, 20 more
+hit and avoid against
+lances.
+
+## SKILL_ARMOR_D
+5 more defense while
+at full health.
+
+## SKILL_SIEGE_D
+Can use Patch beside
+the main gate.
+
+## LADDERS_GOAL
+They are back, many more than
+before. Hold for eight turns.[A]
+Some carry good weapons, shown
+in green in their inventory.[A]
+They drop those, nearly broken.[A]
+
+## WARN_LADDER_EAST
+Ladders! One is going up on
+the east wall, by the garden.[A]
+They will be over it next turn.
+A ladder is one tile wide.[A]
+
+## WARN_LADDER_WEST
+And another in the west, on
+the wall you repaired.[A]
+
+## LADDERS_WON
+They are pulling back again.
+The throne is yours.[A]
+
+## LADDERS_GATE
+The main gate is still standing.[A]
+
+## END_THANKS
+End of the test.
+What felt good? What did not?[A]
+
+## END_ALIVE
+Everyone is still breathing.
+Mirel gets an extra hour tonight.[A]
+
+## NAME_MENU_TUTOR
+Tutor someone
+
+## NAME_MENU_TRAIN
+Go to training
+
+## NAME_JOB_HEAL
+Tend wounds
+
+## NAME_JOB_STRENGTHEN
+Strengthen one
+
+## NAME_JOB_GATE
+Mend main gate
+
+## NAME_JOB_WALL
+Mend west wall
+
+## NAME_JOB_BARRICADE_WEST
+Barricade west
+
+## NAME_JOB_BARRICADE_STAIRS
+Barricade stairs
+
+## NAME_JOB_MEND
+Mend a weapon
+
+## NAME_JOB_FIT
+Fit a weapon
+
+## NAME_JOB_FORGE
+Forge a weapon
+
+## NAME_JOB_RUBBLE
+Search the rubble
+
+## NAME_JOB_BATTLEFIELD
+Search the field
+
+## NAME_JOB_MEDICINE
+Make medicine
+
+## NAME_JOB_VILLAGE
+Go to the village
+
+## NAME_JOB_CAMP
+Go to the old camp
+
+## MENU_MIREL
+The nurse. She wakes
+and heals people.
+
+## MENU_GUNDA
+The smith. She mends
+walls and weapons.
+Most jobs use up
+salvage.
+
+## MENU_FENN
+The herbalist. He
+makes medicine and
+searches outside for
+salvage and weapons.
+
+## MENU_TUTOR
+One unit learns twice
+as much tonight. This
+is free.
+
+## MENU_TRAIN
+Everyone awake trains
+one subject. Hours
+left over are lost.
+Salvage is kept.
+
+## JOB_STRENGTHEN
+Good food and a good
+night. One unit has 5
+more health tomorrow.
+
+## JOB_WALL
+Closes the west gap.
+They need a ladder
+there, and three
+fewer will come.
+
+## JOB_BARRICADE_WEST
+Leaves a gap one tile
+wide in the west
+breach. Brigands can
+break it.
+
+## JOB_BARRICADE_STAIRS
+Leaves a gap one tile
+wide on the stairs to
+the throne. Brigands
+can break it.
+
+## JOB_MEND
+One worn weapon is as
+good as new.
+
+## JOB_FIT
+One weapon hits for 2
+more, for good, but
+only in the hands of
+its owner.
+
+## JOB_FORGE
+A new iron weapon of
+any kind.
+
+## JOB_RUBBLE
+Fenn brings back 2
+salvage. Gunda can
+use it tonight.
+
+## JOB_BATTLEFIELD
+A steel weapon the
+enemy left behind,
+with 5 uses left.
+Gunda could mend it.
+
+## JOB_VILLAGE
+An angelic robe is
+hidden there. It
+gives 7 more health
+for good.
+
+## JOB_CAMP
+A killing edge, with
+5 uses left. A sword
+for someone trained
+to rank C.
+
+## EVENING_NO_GUNDA
+Gunda is dead. Others
+can still mend walls.
+
+## EVENING_SALVAGE_USED
+Gunda is using it
+
+## EVENING_WALL_DONE
+The wall is mended
+
+## EVENING_BARRICADED
+It has a barricade
+
+## EVENING_NOT_WORN
+Nothing worn to mend
+
+## EVENING_NO_WEAPON
+Carries no weapon
+
+## EVENING_FULL
+Carries too much
+
+## EVENING_CAN_USE
+Can use it now
+
+## EVENING_CANNOT_USE
+Cannot use it now
+
+## TOPPLE_HELP
+Push the ladder down. It
+stays down for two turns.
+
+## TIP_TOPPLE
+From turn three, one climbs in
+the west and one in the east,[A]
+every turn. Beside the top of a
+ladder, choose Topple. Nobody[A]
+climbs for two turns, but those
+who missed theirs come after.[A]
+
+## WARN_BREACH
+More will come through the
+breach in the west.[A]
+
+## WARN_SOUTH
+More brigands are on the road
+to the gate. They will be here[A]
+next turn. Their leader carries
+a steel axe. Kill him for it.[A]
+
