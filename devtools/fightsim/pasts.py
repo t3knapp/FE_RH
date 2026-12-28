@@ -210,6 +210,13 @@ def arms(names):
     return needs[0] if needs else None
 
 
+def weapons(names, same):
+    """Options for matchup. The Lord holds the first past's weapon. The two who share a pair always hold theirs,
+    since their effect is what is being measured; for a single past, same decides."""
+    weapon = arms(names)
+    return {"lord_kind": HOLDS[names[0]], "mates": (weapon, weapon) if weapon and (same or len(names) == 2) else ()}
+
+
 def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, **options):
     print(f"\n{title}")
     print(f"{'bout':>5}{'team':>5}" + "".join(f"{'+'.join(f'{k} {v if isinstance(v, int) else len(v)}' for k, v in c.items()) or 'nobody shares':>28}" for c in cases))
@@ -232,7 +239,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Play each past against the same fights without it.")
     cli.add_argument("past", help="one past, or two joined by + to see whether they add up to more than their sum")
     cli.add_argument("fights", nargs="?", type=fights, default=150)
-    cli.add_argument("--same", action="store_true", help="the first two teammates hold the past's weapon too")
+    cli.add_argument("--same", action="store_true", help="the first two teammates hold the past's weapon too. Always so for a pair")
     cli.add_argument("--first", action="store_true", help="Duelist, Thief and Priest as first written")
     cli.add_argument("--behind", action="store_true", help="whoever shares a past brings a first teammate one class step behind")
     cli.add_argument("--save", action="store_true", help="your side never spends roar on encores and sure crits")
@@ -240,13 +247,12 @@ if __name__ == "__main__":
     cli.add_argument("--sizes", type=int, nargs="+", default=[2, 3, 4])
     args = cli.parse_args()
     names = args.past.split("+")
-    if len(names) > 2 or not set(names) <= set(HOLDS):
-        cli.error(f"give one or two of these, joined by +: {', '.join(HOLDS)}")
+    if len(names) > 2 or len(set(names)) < len(names) or not set(names) <= set(HOLDS):
+        cli.error(f"give one or two different ones of these, joined by +: {', '.join(HOLDS)}")
     try:
-        weapon = arms(names)
+        options = weapons(names, args.same)
     except ValueError as clash:
         cli.error(clash)
-    options = {"lord_kind": HOLDS[names[0]], "mates": (weapon, weapon) if args.same and weapon else ()}
     if len(names) == 1:
         cases = [{}, {names[0]: 2}, {names[0]: 3}]
     else:
@@ -256,5 +262,8 @@ if __name__ == "__main__":
         pair = PAIRS.get(frozenset(names))
         if pair:
             cases.append({**cases[-1], pair: mates})
+        if HOLDS[big] and HOLDS[small]:
+            print(f"The two who share both hold a {HOLDS[big]}, so without the pair's effect {small} does nothing.")
+            print("Its gain over the two apart then includes switching that past on.")
     with Pool() as pool:
         print_cases(pool, f"{args.past}, {args.fights} fights a row", cases, args.fights, args.sizes, not args.first, args.harder, args.behind, args.save, **options)

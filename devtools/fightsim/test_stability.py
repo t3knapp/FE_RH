@@ -3,7 +3,6 @@
 A new rule gets these checks by joining RULES.
 """
 
-import copy
 import pathlib
 import subprocess
 import sys
@@ -79,11 +78,16 @@ class Planning(unittest.TestCase):
         for name, rule in RULES.items():
             with self.subTest(name):
                 f = Fight(fight.random_matchup(4), rule, 1, True)
-                shown = lambda: copy.deepcopy((vars(rule), {k: v for k, v in vars(f).items() if k not in ("units", "mechanic", "plan_rnd", "rnd")},
-                                               f.rnd.getstate(), [[getattr(u, a) for a in u.__slots__] for u in f.units]))
-                before = str(shown())
+                apart = ("units", "mechanic", "plan_rnd", "rnd")
+
+                def shown():
+                    kept = [vars(rule), {k: v for k, v in vars(f).items() if k not in apart}]
+                    kept = [{k: str(vars(v) if isinstance(v, fight.Crits) else v) for k, v in d.items()} for d in kept]
+                    return kept, f.rnd.getstate(), [[getattr(u, a) for a in fight.Unit.__slots__] for u in f.units]
+
+                before = shown()
                 f.choose(f.live(False))
-                self.assertEqual(str(shown()), before)
+                self.assertEqual(shown(), before)
 
 
 class Repeatable(unittest.TestCase):
@@ -121,7 +125,7 @@ class ClearErrors(unittest.TestCase):
 
     def test_too_few_fights_or_an_unknown_past(self):
         for args in (["encore.py", "1"], ["encore.py", "0"], ["warlord.py", "1"], ["tricks.py", "1"], ["pasts.py", "Soldier", "1"],
-                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["pasts.py", "Soldier+Thief+Priest"]):
+                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["pasts.py", "Soldier+Soldier"], ["pasts.py", "Soldier+Thief+Priest"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual(out.returncode, 2)
@@ -140,6 +144,17 @@ class Pairs(unittest.TestCase):
     def test_the_two_who_share_both_hold_the_weapon_either_needs(self):
         self.assertEqual([pasts.arms(p.split("+")) for p in ("Duelist+Thief", "Thief+Duelist", "Brawler+Priest", "Soldier+Sailor")],
                          ["sword", "sword", None, "lance"])
+
+    def test_they_hold_it_in_the_fights_too(self):
+        for pair, weapon in (("Duelist+Thief", "sword"), ("Thief+Duelist", "sword"), ("Soldier+Sailor", "lance")):
+            options = pasts.weapons(pair.split("+"), same=False)
+            for seed in range(20):
+                units = warlord.matchup(seed, 3, 4, warlord.PROPOSED, **options)
+                self.assertEqual([u[0] for u in units[1:3]], [weapon] * 2)
+
+    def test_a_past_that_does_nothing_alone_says_so(self):
+        out = run("pasts.py", "Soldier+Sailor", "2", "--sizes", "3")
+        self.assertIn("Sailor does nothing", out.stdout)
 
 
 class CommandLines(unittest.TestCase):

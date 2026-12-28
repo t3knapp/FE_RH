@@ -12,7 +12,7 @@ python3 encore.py 1200 --planner     # your side thinks ahead, about 5 minutes o
 python3 encore.py --crits            # the new base crits, and sure crits for 3 roar
 python3 warlord.py 100               # the Warlord house at every team size and stage of a run, about a minute
 python3 pasts.py Soldier 100 --same  # one of the Past Lives, with and without it, about a minute and a half
-python3 pasts.py Duelist+Thief       # two at once, to see whether they and their pair effect beat the two apart
+python3 pasts.py Duelist+Thief       # two at once, held by two armed teammates, to see whether they and their pair effect beat the two apart
 python3 tricks.py                    # the Dirty Tricks set, every mix of tricksters and plain fighters, about 90 seconds
 python3 -m unittest                  # the checks
 ```

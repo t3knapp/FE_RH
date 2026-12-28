@@ -21,8 +21,12 @@ SAVED = pathlib.Path(__file__).parent / "numbers.json"
 
 
 def total(results):
-    keys = ("win", "lost", "saved", "turns", "roar", "unfinished")
-    return {k: sum(q[k] for q in results if k in q) for k in keys}
+    """Every counter a fight reports, summed, and the figure the Warlord and Past Lives tables print."""
+    keys = sorted({k for q in results for k, v in q.items() if isinstance(v, int)})
+    out = {k: sum(q.get(k, 0) for q in results) for k in keys}
+    if "first lost" in out:
+        out["won, first alive"] = sum(warlord.survived(results))
+    return out
 
 
 def measure():
@@ -41,8 +45,8 @@ def measure():
         out[f"pasts, {name}"] = total([
             pasts.PastFight(
                 warlord.matchup(i, bout, 4, warlord.PROPOSED, weapon, mates=(weapon, weapon) if weapon else ()),
-                warlord.Rules(), i, i == 0, shared,
-            ).play() for bout in warlord.LORD for i in range(8)
+                pasts.Saving() if "Priest" in shared else warlord.Rules(), i, i == 0, shared,
+            ).play() for bout in warlord.LORD for i in range(20)
         ])
     for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
         out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
