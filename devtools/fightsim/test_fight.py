@@ -3,7 +3,7 @@
 import unittest
 
 from encore import Encore
-from fight import Fight, Mechanic, random_matchup
+from fight import Fight, Mechanic, compare, difference, random_matchup
 
 
 def fight(*units, mechanic=None):
@@ -73,6 +73,49 @@ class Rules(unittest.TestCase):
         f.mechanic.after_side(f, False)
         self.assertEqual((f.roar, f.notes["encores"]), (0, 1))
         self.assertLess(f.units[1].hp, before)
+
+    def test_starting_roar_can_change(self):
+        self.assertEqual(Fight(random_matchup(1), Encore(roar=0), 1).roar, 0)
+
+    def test_result_reports_the_roar_left(self):
+        f = Fight(random_matchup(1), Mechanic(), 1)
+        self.assertEqual(f.play()["roar"], f.roar)
+
+
+class Matchups(unittest.TestCase):
+    def test_teams_can_differ(self):
+        units = random_matchup(8, same=False)
+        yours, theirs = ([u[:6] for u in units if u[6] == foe] for foe in (False, True))
+        self.assertNotEqual(yours, theirs)
+
+
+class Planner(unittest.TestCase):
+    def test_same_seed_same_fight(self):
+        runs = [Fight(random_matchup(3), Encore(), 5, planner=True).play() for _ in range(2)]
+        self.assertEqual(*runs)
+
+    def test_trying_plans_leaves_the_fight_alone(self):
+        f = Fight(random_matchup(3), Encore(), 5, planner=True)
+        look = lambda: ([[getattr(u, k) for k in u.__slots__] for u in f.units], f.roar, f.dead, dict(f.notes), f.rnd.getstate())
+        before = look()
+        f.plan()
+        self.assertEqual(look(), before)
+
+    def test_beats_the_simple_player(self):
+        wins = {p: sum(Fight(random_matchup(i), Mechanic(), i, planner=p).play()["win"] for i in range(80)) for p in (True, False)}
+        self.assertGreater(wins[True], wins[False] + 5)
+
+
+class Difference(unittest.TestCase):
+    def test_paired_difference_and_margin(self):
+        results = {"a": [{"win": True}, {"win": True}], "b": [{"win": True}, {"win": False}]}
+        gap, margin = difference(results, "a", "b", "win")
+        self.assertEqual(gap, 0.5)
+        self.assertAlmostEqual(margin, 0.98)
+
+    def test_identical_rules_do_not_differ(self):
+        results = compare({"a": Mechanic(), "b": Mechanic()}, 10)
+        self.assertEqual(difference(results, "a", "b", "win"), (0, 0))
 
 
 if __name__ == "__main__":
