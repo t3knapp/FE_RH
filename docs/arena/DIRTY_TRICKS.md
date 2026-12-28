@@ -13,7 +13,7 @@ Play it: [Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo).
 | Role | Tricks | What makes it fun |
 |---|---|---|
 | **Trapper** | A snare (3 damage, stops them dead, held) or spikes (9 damage), hidden within 3 tiles. Three out at most | You see the road every rival means to take. They never see the trap |
-| **Enchanter** | Fire, frost or spark, on a friend's weapon for 2 hits or **on a trap**, where it hits everyone beside it too | A frost snare in a doorway |
+| **Enchanter** | Fire, frost or spark, on a friend's weapon for 2 hits (+2 damage each, not in the mockup yet) or **on a trap**, where it hits everyone beside it too | A frost snare in a doorway |
 | **Hexer** | Crack (takes 5 more from everything), blind (hits for half), lure (must chase the hexer) | Luring a brute over the spikes |
 | **Bruiser** | Hits for 10 | Collects on everyone's work |
 
@@ -32,18 +32,24 @@ Held, burning (5 health a turn), frozen (cannot move), shocked (5 damage jumps t
 
 They walk the shortest road to the nearest of you, and you can see it. Roads change as your team moves, so bait first, traps last.
 
-## What a quick test showed
+## Is each trickster worth a spot?
 
-About 45 simulated fights each, a small sample, with a computer that tries 110 random plans a turn and keeps the best.
+Tyler suspected the buffer (the enchanter) is weak. The simulator, in [PR 3](https://github.com/t3knapp/FE_RH/pull/3) as `tricks.py`, plays exactly like the mockup in 900 of 900 fights. This replaces an earlier, smaller test here.
 
-| Team | Won | Turns | Lost for good a fight |
-|---|---|---|---|
-| Bruiser and three tricksters | 98% | 4.5 | under 0.1 |
-| Bruiser and three plain fighters | 89% | 6.0 | 1.4 |
+Rivals at 1.4 times health and power, a computer that plans well, 150 fights each, up to 8 points of error:
 
-- **Tricksters pull their weight.** Their glory is 20 to 29 each, the bruiser's 27.
-- They may be too strong, mostly because the roar stays near 8, so almost nobody dies for good.
-- A person has not played it, and the computer was not playing cleverly.
+| The bruiser with | You win | Lost for good a fight |
+|---|---|---|
+| Three plain fighters | 12% | 3.5 |
+| Enchanter, two plain | 40% | 2.8 |
+| Hexer, two plain | 48% | 2.5 |
+| Trapper, two plain | 57% | 1.2 |
+| Any two tricksters, one plain | 78 to 79% | not reported |
+| All three | 94% | 0.03 |
+
+- **Tyler is half right about the enchanter.** It is the weakest single pick, and with careless play it barely helps (50% to 55%, against 64% for the hexer and 68% for the trapper, with rivals at 1.15 times). In the full team it adds as much as the hexer.
+- **Working fix, waiting for Tyler: an enchanted weapon also hits 2 harder.** One enchanter then wins 56% planned and 67% careless. The full team moves only from 85% to 89% in careless play. Three enchanted hits instead of two barely helped.
+- **The bigger problem is fighters.** Any trickster beats a plain fighter by a lot, and swapping the bruiser for a second trapper went from 81% to 96% (only 60 fights, rivals at 1.55 times). So the triangle, speed and crits go in before any trickster is weakened, since those should help fighters most.
 
 ## Not in the mockup yet
 
