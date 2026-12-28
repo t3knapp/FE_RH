@@ -9,6 +9,7 @@
 | Read this for | |
 |---|---|
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
+| How a fight works: keep, scrap, add (proposal) | [arena/COMBAT.md](arena/COMBAT.md) |
 | Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
 | Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
 | Choosing your path | [arena/PATH.md](arena/PATH.md) |
