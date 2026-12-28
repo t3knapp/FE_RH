@@ -11,7 +11,8 @@
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
 | Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
 | How weak fighters become monsters | [arena/GROWTH.md](arena/GROWTH.md) |
-| Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
+| The noble houses, their teams, and raising monsters | [arena/HOUSES.md](arena/HOUSES.md) |
+| Fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
 | Choosing your path | [arena/PATH.md](arena/PATH.md) |
 | Enemy teams | [arena/TEAMS.md](arena/TEAMS.md) |
 | A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |
@@ -58,7 +59,7 @@ Working title: **The Roar**.
 
 **Starting**
 
-- **B1:** A new run offers four noble houses, each with its own gift and burden, then five fighters, of whom you take two.
+- **B1:** A new run offers four noble houses, each with its own power and burden, then five fighters or beasts, of whom you take two. Every house with a human team draws from the same fighters.
 - **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
 - **B3:** The map shows arena, team type, danger and prize for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
 - **B4:** No arena appears twice in one circuit.
@@ -135,6 +136,14 @@ Working title: **The Roar**.
 - **B51:** Each keyword (Push, Pull, Swap, Pin, Burn, Showy) does the same thing on every item that has it.
 - **B52:** Tempering replaces a plain weapon with its tempered kind and keeps its uses.
 
+**Houses**
+
+- **B61:** The Warlord starts with three marks and a first class, never has more than three on the team, and gains Stand Alone's bonus for each empty place.
+- **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give their mark to a fighter. No fighter gains more than one extra mark a circuit from any source.
+- **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
+- **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
+- **B65:** A beast is fed one meal a day and changes at 3 meals, at 7 with an epithet, and at 10 with two, as HOUSES.md says. Its meals decide its temper.
+
 **Build**
 
 - **B41:** One command turns a clean US ROM and the repo into the hacked ROM, and refuses a wrong ROM.
@@ -180,7 +189,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
+- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B65. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
@@ -190,7 +199,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 1. Shoving: for everyone, for some, or nobody? There is a playable mockup. Combat rules as a whole are being worked out separately.
 2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
-3. Are these the right four houses: Duelist, Castellan, Scholar, Huntmaster?
+3. Do the powers, burdens and example teams in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately.
 4. Should the person you left behind be certain to return as the final opponent?
 5. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
 6. Story: who is the empire, and why did your house fall? Rough outlines are plenty.

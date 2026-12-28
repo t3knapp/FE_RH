@@ -20,3 +20,5 @@
 2026-12-28 - Tyler likes the crowd and is unsure about shoving. Added the road map, enemy team types and a playable shoving mockup (project files, `arena/shoving/`). Combat rules moved to their own thread. Next: Tyler on shoving and the road map.
 
 2026-12-28 - Rebuilt growth around "weak to monster" (`docs/arena/GROWTH.md`), with a worked stat curve. Fight rules continue on their own branch, `claude/project-thread-jh81vo`.
+
+2026-12-28 - Designed three of the four houses (`docs/arena/HOUSES.md`) with four example teams each. The crowd house has its own brainstorm, and `docs/arena/CROWD_HOUSE_SKETCH.md` is only one candidate for it. Next: Tyler on the houses, then a simulator run of teams against enemy types.

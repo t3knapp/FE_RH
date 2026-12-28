@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house
+
+- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams.
+- **Filled in by Claude, open to change:** every name, power, burden, example team and number
+- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house
+
 ## 2026-12-28 - Growth goes from weak to monster
 
 - **Why:** Tyler: "What will make this fun is that growing into a monster feeling from weakish units."
