@@ -23,12 +23,40 @@ Tyler, 2026-12-28, on what to keep from Fire Emblem. This wins over anything bel
 
 - **The core weapon triangles stay.** Every new weapon is one of the existing types. "Good bones."
 - **Speed matters.** Striking twice when much faster stays.
-- **Criticals matter.** Whether they stay a chance or are always set up is being asked.
+- **Everyone has a base chance to crit,** and some classes are built around it.
+- **A sure crit always costs something.** See Crits below.
 - **Special situational weapons stay,** like an armorslayer.
 - **Rescue becomes a swap:** trade places with a teammate.
 - **Support bonds: "meh".** Left out. Support *roles* are wanted, and are what Dirty Tricks is about.
 
+### Crits
+
+Tyler: "Yeah we need base crit and some classes will be built around it. I think situations that do certain crit we will need to be careful about it costing something for sure." The numbers and the price are Claude's proposal.
+
+- **Base chance:** a fighter's skill, in percent, so about 3 to 9 at first. Class, weapon and training add to it. The forecast shows it.
+- **It grows.** A weakish unit crits now and then, and a finished crit class does it often. That is part of the "growing into a monster" feeling Tyler wants.
+- **Damage:** double. Perhaps triple as the reward of a finished crit class.
+- **Off balance** adds 30 to the chance of whoever hits next. It no longer makes the crit sure for free.
+- **A sure crit costs 3 roar,** on someone off balance. It comes out of the same crowd that keeps your fallen alive and pays for an encore, so you can rarely afford both.
+- **Rivals** have low chances and cannot buy a sure crit. The Killers are the exception, and the road map warns you.
+- Any other source of a sure crit, such as the Huntmaster's mark, needs its own price before it goes in.
+
+3,000 simulated even fights for each option, about 1.8 points of error, with a simple computer on both sides:
+
+| Sure crit on someone off balance | You win | Lost for good per win |
+|---|---|---|
+| Not offered, only +30 chance | 53% | 1.35 |
+| Costs 2 roar | 59% | 1.48 |
+| **Costs 3 roar** | **56%** | **1.49** |
+| Costs 4 roar | 54% | 1.45 |
+
+At 3 it helps without being the answer every time. Making the attacker end off balance was also tried. It looked like a price but set off chains of sure crits, about four a fight counting both sides.
+
+**The stored Encore mockup keeps its free sure crit,** because it is saved as Tyler played it.
+
 # Encore
+
+As stored. "Under every set" above wins where they differ.
 
 ## The idea
 
