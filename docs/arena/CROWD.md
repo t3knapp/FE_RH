@@ -63,7 +63,9 @@ Each rival **captain** you down kneels, and the crowd looks to you.
 
 A captain who owes you will not hurt the first of your fighters they bring down: that one lives whatever the roar.
 
-## Shove
+## Shove (undecided)
+
+Tyler is not sure about this one. If it goes, or is kept for certain classes and weapons only, the hazards stay, and Burn, Pin and enemies walking into danger carry them.
 
 Every fighter can **shove** someone next to them, friend or enemy, one tile straight away instead of attacking.
 

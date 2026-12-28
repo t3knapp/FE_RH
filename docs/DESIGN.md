@@ -11,6 +11,8 @@
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
 | Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
 | Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
+| Choosing your path | [arena/PATH.md](arena/PATH.md) |
+| Enemy teams | [arena/TEAMS.md](arena/TEAMS.md) |
 | A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |
 | What carries over between runs | [arena/PROGRESSION.md](arena/PROGRESSION.md) |
 | The ten arenas, drawn | [arena/ARENAS.md](arena/ARENAS.md) |
@@ -24,7 +26,7 @@ Working title: **The Roar**.
 **Four ideas carry it**
 
 1. **The crowd is the third player.** Careful play is poor and deadly, so you attack.
-2. **Position is a weapon.** One-screen arenas with moving hazards, and everyone can shove.
+2. **The arena is a weapon.** One screen, with hazards that move. Shoving people into them is an idea Tyler hasn't decided on.
 3. **You build people by plan and by deed.** Classes are visible recipes. Epithets are earned by what a fighter does on the sand.
 4. **Freedom has a price.** The coins that would free someone are the coins that would arm them. Heroes from a winning run can return to face you.
 
@@ -34,8 +36,8 @@ Working title: **The Roar**.
 
 | Pillar | Here |
 |---|---|
-| Variety | Four houses, about 24 fighters of whom you see eight, ten arenas, eight bout types |
-| Choosing your path | Two offers before each bout, plus a patron's deal |
+| Variety | Four houses, about 24 fighters of whom you see eight, ten arenas, eight bout types, ten enemy team types and random teams |
+| Choosing your path | A road map each circuit: six routes, each a mix of stops, fights and prizes |
 | Builds that click | Marks, epithets and charms |
 | Scarcity | One currency, worn weapons, wounded fighters |
 | Consequences | The verdict, and who you leave behind |
@@ -56,10 +58,10 @@ Working title: **The Roar**.
 **Starting**
 
 - **B1:** A new run offers four noble houses, each with its own gift and burden, then five fighters, of whom you take two.
-- **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. Before each other bout the player picks one of two offers.
-- **B3:** An offer shows arena, bout type, rival school, demand and prize, and the bout matches it.
+- **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
+- **B3:** The map shows arena, team type, danger and prize for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
 - **B4:** No arena appears twice in one circuit.
-- **B5:** The same run seed gives the same offers, fighters and market.
+- **B5:** The same run seed gives the same roads, teams, fighters and markets.
 
 **The crowd**
 
@@ -113,14 +115,18 @@ Working title: **The Roar**.
 
 **Champions and patrons**
 
-- **B43:** At most once a run, an offer can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
-- **B44:** A returning champion shows the laurel on the offer and on their name card, and nobody else does.
+- **B43:** At most once a run, a blood bout can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
+- **B44:** A returning champion shows the laurel on the map and on their name card, and nobody else does.
 - **B45:** A returning champion is scaled to the circuit, and is stronger than their team by the amounts in PROGRESSION.md.
 - **B46:** A patron's deal is shown in full (goal, prize, cost) before the bout, and declining it changes nothing.
 - **B47:** An accepted deal applies its extra difficulty in that bout. Its prize or penalty is applied at the end, never both.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
+- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A market and a surgeon come before bouts 3, 6 and 9.
+- **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
+- **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
+- **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
 - **B51:** Each keyword (Push, Pull, Swap, Pin, Burn, Showy) does the same thing on every item that has it.
 - **B52:** Tempering replaces a plain weapon with its tempered kind and keeps its uses.
 
@@ -133,7 +139,7 @@ Working title: **The Roar**.
 
 ```
           +--------------------- one run -----------------------+
-new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or death
+new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or death
           |    ^                                       |        |         |
           |    +------------ the day between <---------+        |         v
           +-----------------------------------------------------+   permanent record
@@ -167,9 +173,9 @@ new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
-- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50. Three bouts, the day screen, the market
+- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52. Marks, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47. Nine bouts, eight arenas, patrons, all four houses, two ways out
+- **M5: A whole run** - B31 to B33, B46, B47, B55, B56. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
@@ -177,7 +183,7 @@ new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **For Tyler, in the order they matter**
 
-1. Should the crowd really be able to kill your people? This draft says yes.
+1. Shoving: for everyone, for some, or nobody? There is a playable mockup. Combat rules as a whole are being worked out separately.
 2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
 3. Are these the right four houses: Duelist, Castellan, Scholar, Huntmaster?
 4. Should the person you left behind be certain to return as the final opponent?

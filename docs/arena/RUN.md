@@ -12,34 +12,23 @@ Every number is a starting guess.
 | 2 | The city | 4 to 6 | The Festival |
 | 3 | The capital | 7 to 9 | The Emperor's Games, in the Grand Colosseum |
 
-Before each ordinary bout you **choose one of two offers**. Each shows the arena, the bout type, the other team, the crowd's demand and the prize. The last bout of each circuit is fixed and announced from its first day, so you can build toward it.
+You pick your road through each circuit on a map that shows every fight in it: see [PATH.md](PATH.md). The last bout of each circuit is fixed and announced from its first day, so you can build toward it.
 
-## The other teams
+## Who you fight
 
-Four of them, and a run uses three. They have a style, a color and captains who come back.
-
-| School | Style |
-|---|---|
-| **The Varr school** | Heavies who shove first |
-| **The Oline school** | Nets, bows, distance |
-| **The Sable school** | Hexers and poison. Unpopular: the crowd is easier on you |
-| **The Imperial School** | Well fed, well armed, always in the third circuit |
+Ten team types, random scratch teams, and four rival schools who own the big fights. See [TEAMS.md](TEAMS.md).
 
 ## The day between
 
-Everything happens on one screen, in any order.
-
-1. **Train:** pick a mark for each fighter. The day after a big bout is a festival, and everyone gets two. It remembers your last choice, or follows a class goal you set.
-2. **Market:** two fighters, four weapons, some items. New stock daily.
-3. **Smith:** mend weapons.
-4. **Surgeon:** everyone recovers a third of their health for free. Pay to heal fully, or to clear a wound.
-5. **Lesson:** once a circuit, one extra mark for one fighter, 10 coins.
-6. **The ledger:** the price of each person's freedom, yours on top.
-7. **Choose the next bout**, who fights, and whether to take a patron's deal.
+1. **Train,** free: pick a mark for each fighter. The day after a big bout is a festival, and everyone gets two. It remembers your last choice, or follows a class goal you set.
+2. **Recover,** free: everyone gets back a third of their health.
+3. **The ledger:** the price of each person's freedom, yours on top.
+4. **Choose your road:** a stop, such as the market or the surgeon, and the fight after it.
+5. **Use the stop,** then place your team.
 
 ## Patrons
 
-A rich spectator makes you an offer before a bout: a side goal, a prize, and a price if you fail. **Always optional.** One at a time, and about half the bouts have one.
+A rich spectator makes you an offer: a side goal, a prize, and a price if you fail. **Always optional.** One at a time. You always find one at a tavern, and now and then one finds you.
 
 They are not the crowd's demand. A demand costs nothing to ignore. A patron's deal either makes the bout harder right away or hurts if you fail.
 

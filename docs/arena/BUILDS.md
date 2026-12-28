@@ -71,6 +71,8 @@ The fun is finding a combination that feels unfair. Marks, epithets, charms, wea
 | **The Last One** | Berserker, the Undying | At their best on 1 health |
 | **The Liberator** | Anyone, Broken Chain | Free people early and send in one monster |
 
+**If shoving is dropped:** the Bull goes, and the Fisher becomes a pin-and-burn build. Push and Pull could stay on a few weapons. The Salamander, Scrapper, Darling, Last One and Liberator don't need it.
+
 **Three rules for keeping it good**
 
 1. Every piece is useful alone. A combination is a bonus, not a requirement.

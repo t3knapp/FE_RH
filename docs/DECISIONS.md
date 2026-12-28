@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - The crowd is in, shoving is undecided, paths and team types are in
+
+- **Why:** Tyler: "Crowd mechanic is sick, not sure about shoving but maybe can be convinced if you show me." Tyler also wants to choose a path between fights, and enemy team types (long range, big armor, mobility, all crit) mixed with random teams.
+- **Filled in by Claude, open to change:** the road map, stops, all team types beyond those four
+- **Alternatives rejected:** two offers with every shop open each day
+
 ## 2026-12-28 - Shorter runs, teams of 3 or 4, small arenas, custom items
 
 - **Why:** Tyler: "Let's keep it on the shorter side. One way is to keep teams to like 3 or 4 characters I think and the maps not too large but with interesting features." And that builds need custom items and new mechanics.

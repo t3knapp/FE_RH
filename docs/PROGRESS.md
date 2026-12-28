@@ -16,3 +16,5 @@
 2026-12-28 - Tyler shelved The Long Siege and pitched a gladiator arena roguelike. Drafted the whole design on paper. Checked arena layouts, class pacing and the coin budget with throwaway scripts. Next: Tyler's reactions.
 
 2026-12-28 - Tyler wants shorter runs, teams of 3 or 4, small arenas and custom items. Second draft: nine bouts, four people, `docs/arena/BUILDS.md`. Money and pacing rechecked. Next: Tyler on the crowd, then deeper into builds.
+
+2026-12-28 - Tyler likes the crowd and is unsure about shoving. Added the road map, enemy team types and a playable shoving mockup (project files, `arena/shoving/`). Combat rules moved to their own thread. Next: Tyler on shoving and the road map.

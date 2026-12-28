@@ -59,11 +59,11 @@ Four, all open from the first run. See [TEAM.md](TEAM.md). Two more can arrive l
 
 When you win, **the fighters on your team** go into the hall. Not the noble. Later, now and then, one of them comes back **as a rival captain leading their own team.**
 
-- **You'll know them.** A laurel on their name card, both on the offer and when you select them. Their name, face, class and epithets are the ones you gave them.
+- **You'll know them.** A laurel on their name card, both on the road map and when you select them. Their name, face, class and epithets are the ones you gave them.
 - **A cut above their team.** Two levels higher, +2 to their two best stats, and one weapon a grade better. Small on purpose: the scare is that they play the build you made.
 - **Scaled to where you meet them.** They keep the build but not the level, so an old hero can turn up in circuit 1 without ending your run.
 - **Rare.** At most one a run, in about one run in three.
-- **Your choice.** They come as one of the two offers, at a better purse, so you can decline.
+- **Your choice.** They are a blood bout on one road, so you can go around them.
 - **What you win:** a charm. Spare them and you can hire them, at triple price.
 
 **One suggestion.** If you bought only your own freedom and left the team behind, the strongest of them is *certain* to be in your next run, as the final opponent. They remember who left.
@@ -91,8 +91,8 @@ Small upgrades to where your team sleeps, opened by winning main events. **You c
 - **Extra bunk:** a fifth person on the team. Still only four fight
 - **Whetstone:** the first mend each day is free
 - **Infirmary cot:** wounded fighters fight at full health
-- **Practice posts:** one extra lesson per run
-- **A friend at the gate:** see patrons' offers a day early
+- **Practice posts:** one free lesson per run, anywhere
+- **A friend at the gate:** once a run, take a road that isn't connected
 
 ## 7. Testimony
 
