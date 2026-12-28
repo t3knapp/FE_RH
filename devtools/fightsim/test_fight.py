@@ -88,17 +88,21 @@ class Matchups(unittest.TestCase):
         yours, theirs = ([u[:6] for u in units if u[6] == foe] for foe in (False, True))
         self.assertNotEqual(yours, theirs)
 
+    def test_rivals_can_outnumber_you(self):
+        units = random_matchup(8, extra=1)
+        self.assertEqual(sum(u[6] for u in units), sum(not u[6] for u in units) + 1)
+
 
 class Planner(unittest.TestCase):
     def test_same_seed_same_fight(self):
         runs = [Fight(random_matchup(3), Encore(), 5, planner=True).play() for _ in range(2)]
         self.assertEqual(*runs)
 
-    def test_trying_plans_leaves_the_fight_alone(self):
+    def test_weighing_choices_leaves_the_fight_alone(self):
         f = Fight(random_matchup(3), Encore(), 5, planner=True)
         look = lambda: ([[getattr(u, k) for k in u.__slots__] for u in f.units], f.roar, f.dead, dict(f.notes), f.rnd.getstate())
         before = look()
-        f.plan()
+        f.choose(f.live(False))
         self.assertEqual(look(), before)
 
     def test_beats_the_simple_player(self):

@@ -1,9 +1,12 @@
 """A small arena fight simulator for comparing rules. See README.md in this folder."""
 
+import copy
 import random
 from multiprocessing import Pool
+from statistics import mean, stdev
 
 MAX_TURNS = 20
+LOOKS = 3  # how many times the planner rolls the dice for each choice
 W, H = 8, 7
 PILLARS = {(3, 1), (4, 5), (0, 0), (7, 0), (0, 6), (7, 6)}
 BEATS = {"sword": "axe", "axe": "lance", "lance": "sword"}
@@ -13,19 +16,23 @@ KINDS = [("axe", 26, 15, 5, 4, 4), ("sword", 21, 13, 4, 8, 5), ("lance", 22, 13,
 
 
 class Unit:
-    __slots__ = "k hp pow df skl mv foe x y gone ans off br".split()
+    __slots__ = "k hp pow df skl mv foe x y gone ans off br max".split()
 
     def __init__(s, k, hp, pw, df, skl, mv, foe, x, y):
         s.k, s.hp, s.pow, s.df, s.skl, s.mv, s.foe, s.x, s.y = k, hp, pw, df, skl, mv, foe, x, y
-        s.gone, s.ans, s.off, s.br = False, True, False, False
+        s.gone, s.ans, s.off, s.br, s.max = False, True, False, False, hp
 
 
 class Fight:
-    """One fight. Every extra rule lives in the mechanic, which the fight calls at set moments."""
+    """One fight. Every extra rule lives in the mechanic, which the fight calls at set moments.
 
-    def __init__(s, units, mechanic, seed):
+    planner: your side plays out each choice through the rivals' reply, instead of taking the best-looking hit.
+    """
+
+    def __init__(s, units, mechanic, seed, planner=False):
         s.units = [Unit(*u) for u in units]
-        s.mechanic, s.rnd = mechanic, random.Random(seed)
+        s.mechanic, s.rnd, s.planner = mechanic, random.Random(seed), planner
+        s.plan_rnd = random.Random(seed + 1)  # apart, so planning never changes the real dice
         s.roar, s.turn, s.dead, s.saved = 3, 1, 0, 0
         s.attacked = False  # has your team attacked this turn?
         s.cheered = False  # has your team earned roar this turn?
@@ -84,16 +91,19 @@ class Fight:
             else:
                 s.dead += 1
 
-    def best(s, u):
-        """The best-looking move for u: score, tile, and whom to hit (None: brace there)."""
+    def options(s, u):
+        """The best-looking way to hit each rival in reach, and to brace: {rival or None: move}.
+
+        A move is a score, a tile, and whom to hit (None: brace there).
+        """
         foes = s.live(not u.foe)
-        top = (-1e9, u.x, u.y, None)
+        top = {}
         for x, y in s.reach(u):
             d = [abs(f.x - x) + abs(f.y - y) for f in foes]
             danger = sum(g <= f.mv + (2 if f.k == "bow" else 1) for g, f in zip(d, foes))
             v = -min(d) - danger * .3
-            if v > top[0]:
-                top = (v, x, y, None)
+            if None not in top or v > top[None][0]:
+                top[None] = (v, x, y, None)
             want = 2 if u.k == "bow" else 1
             for g, b in zip(d, foes):
                 if g != want:
@@ -104,9 +114,12 @@ class Fight:
                 if graze < b.hp and b.ans and not b.off and g == (2 if b.k == "bow" else 1) and not (trips and pct > 60):
                     back = max(1, b.pow - u.df)
                     v -= back * .6 + (12 if back >= u.hp else 0)
-                if v > top[0]:
-                    top = (v, x, y, b)
+                if b not in top or v > top[b][0]:
+                    top[b] = (v, x, y, b)
         return top
+
+    def best(s, u):
+        return max(s.options(u).values(), key=lambda move: move[0])
 
     def act(s, u, move):
         _, u.x, u.y, b = move
@@ -124,11 +137,46 @@ class Fight:
 
     def side(s, foe):
         while s.live(not foe):
-            c = [(s.best(u), i, u) for i, u in enumerate(s.live(foe)) if not u.gone]
-            if not c:
+            ready = [u for u in s.live(foe) if not u.gone]
+            if not ready:
                 return
+            if s.planner and not foe:
+                s.act(*s.choose(ready))
+                continue
+            c = [(s.best(u), i, u) for i, u in enumerate(ready)]
             m, _, u = max(c, key=lambda t: (t[0][0], -t[1]))
             s.act(u, m)
+
+    def copy(s):
+        f = copy.copy(s)
+        f.units, f.notes = [copy.copy(u) for u in s.units], dict(s.notes)
+        return f
+
+    def worth(s):
+        """How good things look for your side. Someone lost for good counts double."""
+        side = lambda foe: sum(10 + 10 * u.hp / u.max for u in s.live(foe))
+        return side(False) - side(True) - 10 * s.dead + 30 * ((not s.live(True)) - (not s.live(False)))
+
+    def choose(s, ready):
+        """Play every option of every ready fighter through the rivals' reply. Returns (unit, move)."""
+        seeds = [s.plan_rnd.random() for _ in range(LOOKS)]
+
+        def score(choice):
+            unit, (_, x, y, target) = choice
+            total = 0
+            for seed in seeds:
+                f = s.copy()
+                f.planner, f.rnd = False, random.Random(seed)
+                f.act(f.units[s.units.index(unit)], (0, x, y, target and f.units[s.units.index(target)]))
+                for foe in (False, True):
+                    if not f.over():
+                        f.side(foe)
+                    if not f.over():
+                        f.mechanic.after_side(f, foe)
+                total += f.worth()
+            return total
+
+        return max(((u, move) for u in ready for move in s.options(u).values()), key=score)
 
     def over(s):
         return not s.live(True) or not s.live(False)
@@ -151,11 +199,15 @@ class Fight:
 
     def result(s):
         won = bool(s.live(False)) and not s.live(True)
-        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, **s.notes}
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, **s.notes}
 
 
 class Mechanic:
-    """The base rules with nothing added. Subclass it and override what you need."""
+    """The base rules with nothing added. Subclass it and override what you need.
+
+    Keep plain values (numbers, unit positions in fight.units) on the fight or in fight.notes, never a
+    unit itself: the planner plays on copies.
+    """
 
     def start(self, fight):
         pass
@@ -164,34 +216,49 @@ class Mechanic:
         """Called when a side has moved everyone and both sides still stand."""
 
 
-def random_matchup(seed):
-    """3 or 4 random fighters. Both sides get the same ones, on random tiles within reach."""
-    r = random.Random(seed)
-    team = [
+def random_team(r, size):
+    return [
         (k, hp + r.randint(-2, 2), p + r.randint(-1, 1), d + r.randint(-1, 1), s + r.randint(-1, 1), m)
-        for k, hp, p, d, s, m in (r.choice(KINDS) for _ in range(r.choice((3, 4))))
+        for k, hp, p, d, s, m in (r.choice(KINDS) for _ in range(size))
     ]
+
+
+def random_matchup(seed, same=True, extra=0):
+    """3 or 4 random fighters a side, on random tiles within reach.
+
+    same: both sides get the same ones. extra: how many more random fighters the rivals bring.
+    """
+    r = random.Random(seed)
+    yours = random_team(r, r.choice((3, 4)))
+    theirs = (yours if same else random_team(r, len(yours))) + random_team(r, extra)
     units = []
-    for foe, cols in ((False, (1, 2)), (True, (5, 6))):
+    for foe, cols, team in ((False, (1, 2), yours), (True, (5, 6), theirs)):
         spots = [(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS]
         units += [(*t, foe, x, y) for t, (x, y) in zip(team, r.sample(spots, len(team)))]
     return units
 
 
 def _play_all(job):
-    seed, mechanics = job
-    units = random_matchup(seed)
-    return [Fight(units, m, seed * 7 + 1).play() for m in mechanics]
+    seed, mechanics, same, extra, planner = job
+    units = random_matchup(seed, same, extra)
+    return [Fight(units, m, seed * 7 + 1, planner).play() for m in mechanics]
 
 
-def compare(mechanics, n):
+def compare(mechanics, n, same=True, extra=0, planner=False):
     """Play n matchups once per mechanic, with the same units, tiles and dice seed.
 
     mechanics: {name: Mechanic}. Returns {name: [result, ...]}, in the same matchup order for each.
     """
     with Pool() as pool:
-        rows = pool.map(_play_all, [(i, list(mechanics.values())) for i in range(n)], chunksize=20)
+        jobs = [(i, list(mechanics.values()), same, extra, planner) for i in range(n)]
+        rows = pool.map(_play_all, jobs, chunksize=20)
     return {name: [row[i] for row in rows] for i, name in enumerate(mechanics)}
+
+
+def difference(results, a, b, key):
+    """Average of a minus b over the same matchups, and its 95% margin."""
+    d = [x[key] - y[key] for x, y in zip(results[a], results[b])]
+    return mean(d), 1.96 * stdev(d) / len(d) ** 0.5
 
 
 def print_table(results, extra=()):
@@ -199,12 +266,12 @@ def print_table(results, extra=()):
     n = len(next(iter(results.values())))
     width = max(map(len, results)) + 2
     print(f"{n} matchups. Margin of error on a win rate: about {98 / n ** 0.5:.1f} points\n")
-    print(f"{'':{width}}{'win':>7}{'lost per win':>14}{'turns':>7}" + "".join(f"{e:>16}" for e in extra))
+    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}" + "".join(f"{e:>16}" for e in extra))
     for name, v in results.items():
         wins = [q for q in v if q["win"]]
         lost = sum(q["lost"] for q in wins) / max(1, len(wins))
         print(
-            f"{name:{width}}{len(wins) / n:7.1%}{lost:14.2f}{sum(q['turns'] for q in v) / n:7.2f}"
+            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}"
             + "".join(f"{sum(q.get(e, 0) for q in v) / n:16.2f}" for e in extra)
         )
 
