@@ -10,7 +10,7 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 
 ## Your team
 
-- You start with the noble and **two fighters picked from five**.
+- You start with the noble and **two fighters picked from five**. The Warlord may take fewer.
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
 - Losing someone leaves a hole you must buy your way out of. The market always has a fighter you can afford at the cheapest price.
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.

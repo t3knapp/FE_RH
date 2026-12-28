@@ -4,9 +4,9 @@
 
 ## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house
 
-- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams.
+- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams, which players find for themselves. The strong Lord gains strength for each empty place on the team and is an ordinary Lord with a full one. Players choose the noble's weapon each run.
 - **Filled in by Claude, open to change:** every name, power, burden, example team and number
-- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house
+- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house; teammates who lend the strong Lord their strength; weapons fixed by house
 
 ## 2026-12-28 - Growth goes from weak to monster
 

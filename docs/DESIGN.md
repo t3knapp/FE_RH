@@ -59,7 +59,7 @@ Working title: **The Roar**.
 
 **Starting**
 
-- **B1:** A new run offers four noble houses, each with its own power and burden, then five fighters or beasts, of whom you take two. Every house with a human team draws from the same fighters.
+- **B1:** A new run offers four noble houses, each with its own power and burden, then five fighters or beasts, of whom you take two (up to two for the Warlord). Every house with a human team draws from the same fighters.
 - **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
 - **B3:** The map shows arena, team type, danger and prize for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
 - **B4:** No arena appears twice in one circuit.
@@ -138,7 +138,8 @@ Working title: **The Roar**.
 
 **Houses**
 
-- **B61:** The Warlord starts with three marks and a first class. Each teammate within two tiles who did not attack this turn lends the bonus in HOUSES.md for their most trained mark, and only the strongest of each kind counts. Nobody else on the team can become a legend.
+- **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. They may start with two, one or no fighters.
+- **B66:** The player picks the noble's weapon at the start of a run, in every house.
 - **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give their mark to a fighter. No fighter gains more than one extra mark a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
 - **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
@@ -189,7 +190,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B65. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
+- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
@@ -199,7 +200,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 1. Shoving: for everyone, for some, or nobody? There is a playable mockup. Combat rules as a whole are being worked out separately.
 2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
-3. Do the powers, burdens and example teams in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately. Is a noble's weapon chosen by the player, as I suggest, or fixed by the house?
+3. Do the powers, burdens and example teams in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately.
 4. Should the person you left behind be certain to return as the final opponent?
 5. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
 6. Story: who is the empire, and why did your house fall? Rough outlines are plenty.
