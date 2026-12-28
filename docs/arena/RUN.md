@@ -62,9 +62,9 @@ A loss with your noble alive pays nothing, and the run goes on. The final bout p
 **The price of freedom**
 
 - Your noble: **100**
-- A fighter: **20**, plus 10 for each epithet and 20 for a champion class. The better you make them, the more they cost to free.
+- A fighter: **20**, plus 10 for each epithet, 20 for a champion class and 20 more for a legend. The better you make them, the more they cost to free.
 
-A quiet run cannot pay for its own needs. A good run leaves about 76, so you must go without something to buy your noble out. A great run leaves about 136: yourself and one friend.
+A quiet run cannot pay for its own needs. A good run leaves about 76, so you must go without something to buy your noble out. A great run leaves about 136: yourself and one friend, but not if that friend became a legend.
 
 **Every coin is a weapon now or a person later.** Money you spend on winning is money you don't spend on leaving.
 

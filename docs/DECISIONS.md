@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Growth goes from weak to monster
+
+- **Why:** Tyler: "What will make this fun is that growing into a monster feeling from weakish units."
+- **Filled in by Claude, open to change:** three big jumps, a legend step, old enemies coming back, every number
+- **Alternatives rejected:** the earlier even slope of two stats a level
+
 ## 2026-12-28 - The crowd is in, shoving is undecided, paths and team types are in
 
 - **Why:** Tyler: "Crowd mechanic is sick, not sure about shoving but maybe can be convinced if you show me." Tyler also wants to choose a path between fights, and enemy team types (long range, big armor, mobility, all crit) mixed with random teams.
