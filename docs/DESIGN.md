@@ -4,36 +4,190 @@
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
+> New concept, 2026-12-28. It replaces The Long Siege, which is shelved, not deleted: see [BACKLOG.md](BACKLOG.md). Tyler wants this fleshed out well before any code. Numbers are starting guesses, and names are placeholders.
+
+| Read this for | |
+|---|---|
+| The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
+| Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
+| A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |
+| What carries over between runs | [arena/PROGRESSION.md](arena/PROGRESSION.md) |
+| The ten arenas, drawn | [arena/ARENAS.md](arena/ARENAS.md) |
+
 ## 1. Goal
 
-<!-- What this is and who it is for, in two or three sentences. -->
+A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of gladiators and fights for freedom, theirs or just yours. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
+
+Working title: **The Roar**.
+
+**Four ideas carry it**
+
+1. **The crowd is the third player.** Careful play is poor and deadly, so you attack.
+2. **Position is a weapon.** One-screen arenas with moving hazards, and everyone can shove.
+3. **You build people by plan and by deed.** Classes are visible recipes. Epithets are earned by what a fighter does on the sand.
+4. **Freedom has a price.** The coins that would free someone are the coins that would arm them. Heroes from a winning run can return to face you.
+
+**What makes it different:** Sacred Stones already has roguelites, such as [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754). They play normal Fire Emblem on random maps. Two searches found no gladiator one, which is not proof there is none. From gladiator games: a [Mortal Glory review](https://medium.com/p/233498db71dc) praises agonizing over small winnings and complains that walking toward the enemy is boring, which is why our arenas are one screen.
+
+**The pillars of a roguelike, and where each one lives**
+
+| Pillar | Here |
+|---|---|
+| Variety | Four houses, about 24 fighters of whom you see ten, ten arenas, eight bout types |
+| Choosing your path | Two offers before each bout, plus a patron's deal |
+| Builds that click | Marks, epithets and charms |
+| Scarcity | One currency, worn weapons, wounded fighters |
+| Consequences | The verdict, and who you leave behind |
+| Rising stakes | A big fixed bout ends each circuit |
+| One more go | One-screen fights, unlocks that work at once, champions who return |
 
 ## 2. Non-goals
 
-<!-- What we are deliberately not building. -->
+- A long scripted campaign, towns or a world map
+- Randomly generated maps. Arenas are hand-made, and the mix is random
+- Permanent stat upgrades between runs
+- Supports, a convoy, or more than one currency
+- New battle animations. We use what the game has
+- A public release
 
 ## 3. Behaviors
 
-<!-- Observable things the system does, each specific enough to test. -->
+**Starting**
 
-- **B1:**
-- **B2:**
+- **B1:** A new run offers four noble houses, each with its own gift and burden, then five fighters, of whom you take two.
+- **B2:** A run has 12 bouts in circuits of 4. Bouts 4, 8 and 12 are fixed. Before each other bout the player picks one of two offers.
+- **B3:** An offer shows arena, bout type, rival school, demand and prize, and the bout matches it.
+- **B4:** No arena appears twice in one circuit.
+- **B5:** The same run seed gives the same offers, fighters and market.
+
+**The crowd**
+
+- **B6:** The roar starts at 3, or 4 with the noble fighting, stays between 0 and 10, and is always visible with the current verdict.
+- **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
+- **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
+- **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
+- **B10:** A fighter who fell and lived cannot be used in the next bout.
+- **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
+- **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
+
+**On the sand**
+
+- **B13:** A fighter can shove a neighbor of equal or lower build one tile straight away. If that tile is blocked, the command is not offered.
+- **B14:** Shoved into spikes or fire, a unit takes that hazard's damage. Into a pit or deep water, it is out of the bout.
+- **B15:** A captain at half health or more cannot be shoved into a pit or deep water.
+- **B16:** Every arena change is shown at least one turn before it happens.
+- **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
+- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
+- **B19:** Each bout type ends when its own win condition is met.
+
+**The day between**
+
+- **B20:** Each day every living fighter, wounded or not, gains one mark of the player's choice.
+- **B21:** The next level-up raises the stat for the last mark trained, unless it is at its cap, and at least two stats in all.
+- **B22:** A fighter with a recipe's three marks can take that first class if it is unlocked.
+- **B23:** A fighter with seven marks matching a champion recipe, and an epithet, can take that class if it is unlocked.
+- **B24:** All recipes and deeds can be read at any time, with progress.
+- **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
+- **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
+- **B27:** Upkeep is taken each day. If it cannot be paid, everyone starts the next bout at two thirds health.
+- **B28:** Each fighter carries at most two weapons, one item and one charm, and a training weapon is always available.
+- **B29:** After a won bout, coins equal purse plus roar times the circuit's rate. A lost bout pays nothing.
+- **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
+
+**Freedom**
+
+- **B31:** The ledger shows everyone's current price. Paying a fighter's price frees them and removes them from the team.
+- **B32:** In the third circuit, paying the noble's price ends the run in freedom, or lets them stay.
+- **B33:** Winning the last bout frees one person of the player's choice, or everyone standing if the roar is 8 or more.
+- **B34:** With five spared captains and freedom won once before, the uprising is offered in place of the last bout.
+- **B35:** If the noble bought only their own freedom, the strongest fighter left behind is the final opponent of the next run.
+
+**Between runs**
+
+- **B36:** Unlocks survive losing, starting a new run and turning the game off.
+- **B37:** An unlock can be used in the run where it was earned.
+- **B38:** Locked classes, arenas and vows are listed with what opens them.
+- **B39:** The fighters on a winning team, but not the noble, enter the hall. It keeps twelve, and the thirteenth replaces the oldest.
+- **B40:** A run can be suspended at any point and resumed exactly.
+
+**Champions and patrons**
+
+- **B43:** At most once a run, an offer can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
+- **B44:** A returning champion shows the laurel on the offer and on their name card, and nobody else does.
+- **B45:** A returning champion is scaled to the circuit, and is stronger than their team by the amounts in PROGRESSION.md.
+- **B46:** A patron's deal is shown in full (goal, prize, cost) before the bout, and declining it changes nothing.
+- **B47:** An accepted deal applies its extra difficulty in that bout. Its prize or penalty is applied at the end, never both.
+- **B48:** One quarters upgrade can be chosen per run, from those unlocked.
+- **B49:** A charm has its effect only while a fighter carries it.
+
+**Build**
+
+- **B41:** One command turns a clean US ROM and the repo into the hacked ROM, and refuses a wrong ROM.
+- **B42:** A new version of the hack keeps the unlocks of an older one.
 
 ## 4. Architecture
 
-<!-- Components, data flow, key interfaces. -->
+```
+          +--------------------- one run -----------------------+
+new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or death
+          |    ^                                       |        |         |
+          |    +------------ the day between <---------+        |         v
+          +-----------------------------------------------------+   permanent record
+                                   ^                                      |
+                                   +------------- unlocks, hall ----------+
+```
+
+| Part | Job | How sure we are |
+|---|---|---|
+| **Tables** (text files in the repo) | Fighters, classes, arenas, bouts, schools, prices | Sure. The siege prototype works this way |
+| **Bout builder** | Fills an arena from the tables and the run's seed | New. The game builds units from short records we can write at run time |
+| **Arena machinery** | Fire, crumbling, bridges, flooding, gates | Likely. The game has timed fire, arrow and gas traps and tile changes. The prototype changed tiles mid-battle |
+| **Shove** | A command, and enemies who use it | The command is likely: the prototype added Patch and Topple. **Enemies who shove well is the hard part** |
+| **Roar and verdict** | Meter on screen, a stop when someone falls | New. The choke point is the game's one function that kills a unit (`UnitKill`) |
+| **The day screen** | Training, market, smith, surgeon, ledger | Likely. The prototype's evening menu is the same kind of screen |
+| **Marks and epithets** | Seven bytes per fighter | Sure. The game's support counters are saved with each unit, and the prototype already stores training there |
+| **Permanent record** | 644 bytes | Likely. Room checked in the source, see PROGRESSION.md |
+
+**Limits read from the source:** 51 player units and 50 enemies saved, 64 traps on a map, stats up to 31 and health up to 63.
 
 ## 5. Stack and why
 
-<!-- Language, framework, key dependencies, and the reason for each. -->
+- **Base:** Sacred Stones (US). Tyler's file is known to be clean, and patches already work on the phone.
+- **C on the fireemblem8u decomp's headers, built by one Python script.** Proven by the siege prototype, with scripted tests that play the real game in mGBA. We would reuse the method and copy pieces over deliberately, not merge the prototype.
+- **Delivery:** a UPS patch in the project files, as before.
+- **Not using the C-SkillSys add-on for now.** Our skills are few and odd. Its setup is heavy.
+- **Art:** the game's own portraits, animations and tiles, plus small tiles of ours for spikes, pits and vents.
 
 ## 6. Milestones
 
-<!-- Small, ordered, each shippable. Milestone 0 is always the setup checklist in CLAUDE.md. -->
-
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
-- **M1:** <name> - covers B1, ...
+- **M1: Build and one empty arena** - B41
+- **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
+- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40. Four bouts, the day screen, the market
+- **M4: Builds** - B20 to B27, B49. Marks, classes, epithets, charms
+- **M5: A whole run** - B31 to B33, B46, B47. Twelve bouts, eight arenas, patrons, all four houses, two ways out
+- **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
+- **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks
 
--
+**For Tyler, in the order they matter**
+
+1. How long should a run be? This draft assumes about two hours.
+2. Should the crowd really be able to kill your people? This draft says yes.
+3. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
+4. Are these the right four houses: Duelist, Castellan, Scholar, Huntmaster?
+5. Should the person you left behind be certain to return as the final opponent?
+6. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
+7. Story: who is the empire, and why did your house fall? Rough outlines are plenty.
+
+**Risks**
+
+- **Enemies must handle hazards.** If they stroll into pits, shoving is a joke. If they never risk it, it is dead. Test this in M2.
+- **The roar could be a chore.** It must follow from playing boldly, not from ticking boxes. Few rules, all visible.
+- **Snowballing.** Good runs earn double. Rising freedom prices and the wounded sitting out push back. It may not be enough.
+- **Too much for one screen.** Roar, verdict, demand and next hazard have to fit on 240 by 160 pixels beside a full map.
+- **Repetition.** Ten arenas and twelve bouts a run. Types, schools, flips and twists must carry the variety.
+- **Scope.** Big for a hobby hack. M2, M3 and M5 are each a playable place to stop.
+- **Interesting is not the same as balanced.** Builds that click can break the game. In a private roguelike that is mostly fine, as long as no one build wins every run.
+- **A symbol on the name card** needs a spare corner in a crowded window. Mock it up before M6.

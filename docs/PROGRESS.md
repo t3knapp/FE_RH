@@ -4,11 +4,13 @@
 
 ## Current state
 
-- **Done:** nothing yet
-- **In progress:** design session
-- **Next:** approve `docs/DESIGN.md`, then Milestone 0
+- **Done:** first full draft of the arena roguelike (`docs/DESIGN.md` and `docs/arena/`)
+- **In progress:** design session, waiting on Tyler's reactions. No code until `docs/DESIGN.md` is approved
+- **Next:** work through the questions in section 7 of the design, then revise
 - **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
+
+2026-12-28 - Tyler shelved The Long Siege and pitched a gladiator arena roguelike. Drafted the whole design on paper. Checked arena layouts, class pacing and the coin budget with throwaway scripts. Next: Tyler's reactions.

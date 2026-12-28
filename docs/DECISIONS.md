@@ -2,6 +2,29 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Four houses, champions as rare rivals, patrons as risky side goals
+
+- **Why:** Tyler: "all sound awesome", on houses, a hall of champions, patrons, small upgrades, new arenas and vows. Then, more exactly: four houses to start; members of a winning team, not nobles, return as rare rivals leading a team, with a symbol on the name card and a small stat and item boost; patrons are optional, with added difficulty or a cost for failing.
+- **Filled in by Claude, open to change:** which four houses, the numbers, the patrons themselves, one upgrade per run
+- **Alternatives rejected:** freed fighters returning as helpers; no upgrades at all
+
+## 2026-12-28 - Classes and champion tiers unlock across runs
+
+- **Why:** Tyler: "I think we lock some classes and evolving to higher tier classes behind progression."
+- **Filled in by Claude, open to change:** which are locked, what opens them, and everything else in `arena/PROGRESSION.md`
+- **Alternatives rejected:** starting every run from nothing
+
+## 2026-12-28 - Design in depth before any code
+
+- **Why:** Tyler: "We should design way more fleshed out first before any code now that we have a way to edit the rom and test."
+- **Alternatives rejected:** starting with a prototype, as with The Long Siege
+
+## 2026-12-28 - New concept: a gladiator arena roguelike
+
+- **Why:** Tyler wants something more innovative. Tyler's outline: a lesser noble, class chosen at the start, enslaved by an empire; a team of gladiators; freedom as the goal; roguelike progression; several custom arenas; steering growth and classes; scarce weapons and items.
+- **Filled in by Claude, open to change:** the crowd, shoving, one-screen arenas, epithets, the three ways out
+- **Alternatives rejected:** continuing The Long Siege, which is shelved and kept
+
 <!--
 ## YYYY-MM-DD - <decision>
 
