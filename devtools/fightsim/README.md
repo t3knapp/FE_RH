@@ -25,6 +25,13 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`tricks.py`**: the Dirty Tricks set, which has its own rules and so its own small engine. 900 random fights matched its playable copy exactly, whole board, every turn. How well your side plays depends on `--looks`, so compare teams at the same number.
 - **`pasts.py`**: an example of testing bonuses that a team shares. `--same` gives the teammates the past's weapon, `--behind` makes whoever shares a past pay for it with a weaker teammate, `--save` never spends roar, and `--first` plays Duelist, Thief and Priest as first written.
 
+## Tests
+
+`python3 -m unittest` runs in about 40 seconds, and on every pull request. Besides the rules themselves:
+
+- **`test_stability.py`**: legal boards after every move, planning that changes nothing, the same results in every process, and clear errors. Add a new rule to `RULES` there and it gets all of that.
+- **`test_numbers.py`**: small fixed runs of every tool against `numbers.json`. It fails when a change moves the balance numbers, on purpose or not. Its first lines say what to do then.
+
 ## Testing a new rule
 
 1. Write a `Mechanic` with `start` and `after_side`, as `Encore` does. If the rule changes what a blow does or what a fighter may do, it belongs in `Fight` itself.
@@ -36,6 +43,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **lost per fight**: your fighters who die for good because the roar was below 5, over all fights.
 - **lost per win**: the same, counting only fights you won.
 - **end roar**: what is left at the end, which is also your pay.
+- **unfinished**: fights that ran out of turns. They count as not won.
+- **37% (-36 ±9)**: 37%, which is 36 points below the comparison in the same fights, give or take 9. If the margin is bigger than the gap, it means nothing.
 
 ## The two players
 

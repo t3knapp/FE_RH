@@ -9,7 +9,7 @@ from multiprocessing import Pool
 from statistics import mean
 
 from encore import Encore
-from fight import H, PILLARS, Crits, Fight
+from fight import H, PILLARS, Crits, Fight, fights, versus
 
 #           health attack speed defense skill. Health to defense for your side are GROWTH.md's table;
 #           skill and everything marked * are guesses, because no document says.
@@ -29,8 +29,9 @@ KINDS = {
     "mage": ("magic", (-4, -1, 0, -2, 0, 3), 4),
 }
 # How much tougher rivals must be for an ordinary Lord with a full team to win, and survive, about 80% of
-# fights when played well. From --even-out.
-EVEN = {1: 0.66, 3: 1.05, 6: 1.2, 8: 1.04}
+# fights when played well. From --even-out. Over 500 to 800 fights each, these win 82%, 80%, 80% and 78%.
+# Stats are whole numbers, so 0.01 more can cost 10 points, and nothing lands on 80% exactly.
+EVEN = {1: 0.65, 3: 1.08, 6: 1.2, 8: 1.07}
 SHOOTERS = ("bow", "mage")
 TYPES = {
     "mixed": tuple(KINDS),
@@ -123,40 +124,48 @@ def play(pool, bout, bonus, n, sizes=(1, 2, 3, 4), simple=False, **options):
     return list(zip(*rows))
 
 
+def survived(results):
+    """Whether each fight was won with the Lord alive. Anything else loses the bout or ends the run."""
+    return [q["win"] and not q["first lost"] for q in results]
+
+
 def goes_on(results):
-    """How often you win with the Lord alive. Anything else loses the bout or ends the run."""
-    return mean(q["win"] and not q["first lost"] for q in results)
+    return mean(survived(results))
 
 
-def even_out(pool, bout, n=120, target=0.8):
+def even_out(pool, bout, n=120, target=0.8, sure=400):
+    """A rough search, then a longer look at the numbers around where it ends. Returns the closest to the target."""
     low, high = 0.5, 1.6
     for _ in range(5):
         middle = (low + high) / 2
         good = goes_on(play(pool, bout, NO_BONUS, n, sizes=(4,), tough=middle)[0]) > target
         low, high = (middle, high) if good else (low, middle)
-    return round((low + high) / 2, 2)
+    middle = round((low + high) / 2, 2)
+    near = [round(middle + step / 100, 2) for step in range(-2, 3)]
+    rates = {t: goes_on(play(pool, bout, NO_BONUS, sure, sizes=(4,), tough=t)[0]) for t in near}
+    return min(near, key=lambda t: abs(rates[t] - target))
 
 
 BONUSES = {"no-bonus": NO_BONUS, "written": WRITTEN, "proposed": PROPOSED}
 
 
 def print_house(pool, name, bonus, n, tough, **options):
-    print(f"\n{name}: won with the Lord alive / won at all")
-    print(f"{'bout':>6}" + "".join(f"{t:>16}" for t in ("alone", "with one", "with two", "with three")))
+    print(f"\n{name}: won with the Lord alive (against a full team, in the same fights) / won at all")
+    print(f"{'bout':>6}" + "".join(f"{t:>21}" for t in ("alone", "with one", "with two", "with three")))
     for bout in LORD:
         results = play(pool, bout, bonus, n, tough=tough[bout], **options)
-        cells = [f"{goes_on(v):.0%} /{mean(q['win'] for q in v):4.0%}" for v in results]
-        print(f"{bout:>6}" + "".join(f"{c:>16}" for c in cells), flush=True)
+        cells = [f"{versus(survived(v), survived(results[-1]))} /{mean(q['win'] for q in v):4.0%}" for v in results]
+        print(f"{bout:>6}" + "".join(f"{c:>21}" for c in cells), flush=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Play the Warlord at every team size, early to late in a run.")
-    cli.add_argument("fights", nargs="?", type=int, default=200)
+    cli.add_argument("fights", nargs="?", type=fights, default=200)
     cli.add_argument("--only", choices=BONUSES, help="just one bonus")
     cli.add_argument("--foes", choices=TYPES, default="mixed", help="the kind of rival team")
     cli.add_argument("--as-written", action="store_true", help="rivals as the documents have them, not evened out")
     cli.add_argument("--simple", action="store_true", help="your side takes the best-looking hit and never thinks ahead")
-    cli.add_argument("--even-out", action="store_true", help="work out EVEN again, about 90 seconds")
+    cli.add_argument("--even-out", action="store_true", help="work out EVEN again, about 5 minutes on 4 cores")
     args = cli.parse_args()
     with Pool() as pool:
         if args.even_out:

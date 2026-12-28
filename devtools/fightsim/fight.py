@@ -1,5 +1,6 @@
 """A small arena fight simulator for comparing rules. See README.md in this folder."""
 
+import argparse
 import copy
 import random
 from multiprocessing import Pool
@@ -265,7 +266,7 @@ class Fight:
 
     def result(s):
         won = bool(s.live(False)) and not s.live(True)
-        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "first lost": int(s.first_lost), **s.notes}
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "unfinished": int(not s.over()), "first lost": int(s.first_lost), **s.notes}
 
 
 class Mechanic:
@@ -327,17 +328,30 @@ def difference(results, a, b, key):
     return mean(d), 1.96 * stdev(d) / len(d) ** 0.5
 
 
+def versus(a, b):
+    """The average of a, and how far that is from b over the same fights, with its 95% margin, in percent."""
+    d = [x - y for x, y in zip(a, b)]
+    return f"{mean(a):.0%} ({mean(d) * 100:+.0f} ±{196 * stdev(d) / len(d) ** 0.5:.0f})"
+
+
+def fights(text):
+    """For argparse: a margin of error needs at least two fights."""
+    if not text.isdecimal() or int(text) < 2:
+        raise argparse.ArgumentTypeError("give a whole number of fights, 2 or more")
+    return int(text)
+
+
 def print_table(results, extra=()):
     """extra: names of counters from fight.notes to average in columns of their own."""
     n = len(next(iter(results.values())))
     width = max(map(len, results)) + 2
     print(f"{n} matchups. Margin of error on a win rate: about {98 / n ** 0.5:.1f} points\n")
-    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}" + "".join(f"{e:>16}" for e in extra))
+    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}{'unfinished':>12}" + "".join(f"{e:>16}" for e in extra))
     for name, v in results.items():
         wins = [q for q in v if q["win"]]
         lost = sum(q["lost"] for q in wins) / max(1, len(wins))
         print(
-            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}"
+            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}{mean(q['unfinished'] for q in v):12.1%}"
             + "".join(f"{sum(q.get(e, 0) for q in v) / n:16.2f}" for e in extra)
         )
 

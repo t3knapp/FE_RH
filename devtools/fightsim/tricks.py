@@ -1,6 +1,6 @@
 """Dirty Tricks: is each trickster worth a place on the team? Run: python3 tricks.py --help
 
-A port of the playable copy: no luck, no misses and no hitting back, so it doesn't use fight.py. Your side
+A port of the playable copy: no luck, no misses and no hitting back, so it has its own engine. Your side
 searches for a good turn by playing it out through the rivals' reply. Rivals walk the shortest road, as there.
 """
 
@@ -9,6 +9,8 @@ import random
 from itertools import product
 from multiprocessing import Pool
 from statistics import mean
+
+from fight import fights, versus
 
 W, H = 8, 7
 MAX_TURNS = 15
@@ -371,6 +373,7 @@ def play(units, rules, seed, looks=200, later=1):
     mine = [u for u in s.units if not u.foe]
     return {
         "win": not s.live(True), "lost": s.lost, "turns": s.turn, "roar": s.roar,
+        "unfinished": int(not s.over()),
         "left": sum(u.hp for u in mine) - sum(u.hp for u in s.units if u.foe),
         "used": s.used,
         "glory": {u.role: u.glory for u in mine},
@@ -382,18 +385,21 @@ def _play(job):
     return play(matchup(seed, team, tough), rules, seed, looks)
 
 
-def show_team(pool, team, rules, n, tough, looks):
+def show_team(pool, team, rules, n, tough, looks, base=None):
+    """Prints a row and returns who won. base: who won with another team, in the same fights, to compare with."""
     results = pool.map(_play, [(i, team, rules, tough, looks) for i in range(n)], chunksize=1)
     glory = ", ".join(f"{role} {mean(q['glory'][role] for q in results):.0f}" for role in results[0]["glory"])
+    wins = [q["win"] for q in results]
     print(
-        f"{' + '.join(team):44}{mean(q['win'] for q in results):6.0%}{mean(q['lost'] for q in results):10.2f}"
-        f"{mean(q['turns'] for q in results):8.1f}   {glory}", flush=True,
+        f"{' + '.join(team):44}{versus(wins, base or wins):>16}{mean(q['lost'] for q in results):10.2f}"
+        f"{mean(q['turns'] for q in results):8.1f}{mean(q['unfinished'] for q in results):12.0%}   {glory}", flush=True,
     )
+    return wins
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Swap each trickster for a plain fighter, in every combination.")
-    cli.add_argument("fights", nargs="?", type=int, default=40)
+    cli.add_argument("fights", nargs="?", type=fights, default=40)
     cli.add_argument("--tough", type=float, default=1.4, help="rivals' health and power are multiplied by this")
     cli.add_argument("--looks", type=int, default=500, help="turns your side tries before picking one. 60 plays carelessly")
     cli.add_argument("--edge", type=int, default=0, help="extra damage from an enchanted weapon")
@@ -401,8 +407,11 @@ if __name__ == "__main__":
     cli.add_argument("--share", action="store_true", help="enchantments also land on friends beside the one picked")
     args = cli.parse_args()
     rules = Rules(edge=args.edge, hits=args.hits, share=args.share)
-    print(f"{'':44}{'won':>6}{'lost':>10}{'turns':>8}   glory")
+    print("won: in brackets, against three plain fighters in the same fights\n")
+    print(f"{'':44}{'won':>16}{'lost':>10}{'turns':>8}{'unfinished':>12}   glory")
+    base = None
     with Pool() as pool:
         for chosen in product((False, True), repeat=3):
             team = ("bruiser",) + tuple(t if on else "plain" for on, t in zip(chosen, KIT))
-            show_team(pool, team, rules, args.fights, args.tough, args.looks)
+            wins = show_team(pool, team, rules, args.fights, args.tough, args.looks, base)
+            base = base or wins

@@ -1,0 +1,63 @@
+"""Small fixed runs of every tool, against results saved in numbers.json.
+
+A failure means a code change moved the balance numbers. If that was meant, save the new ones with
+    python3 test_numbers.py --update
+and say which results already reported need another run. If a rule or stat of the Warlord changed, also run
+python3 warlord.py --even-out, because its rivals are tuned to the rules.
+"""
+
+import json
+import pathlib
+import sys
+import unittest
+
+import encore
+import fight
+import pasts
+import tricks
+import warlord
+
+SAVED = pathlib.Path(__file__).parent / "numbers.json"
+
+
+def total(results):
+    keys = ("win", "lost", "saved", "turns", "roar", "unfinished")
+    return {k: sum(q[k] for q in results if k in q) for k in keys}
+
+
+def measure():
+    rules = {**encore.VARIANTS, **{f"crits: {k}": v for k, v in encore.CRIT_VARIANTS.items()}}
+    out = {f"encore, {name}": total([fight.Fight(fight.random_matchup(i), rule, i).play() for i in range(40)]) for name, rule in rules.items()}
+    out["encore, planner"] = total([fight.Fight(fight.random_matchup(i), encore.Encore(), i, True).play() for i in range(10)])
+    for name, bonus in warlord.BONUSES.items():
+        for size in (1, 2, 3, 4):
+            out[f"warlord, {name}, {size}"] = total([
+                fight.Fight(warlord.matchup(i, bout, size, bonus, tough=warlord.EVEN[bout]), warlord.Rules(), i, i == 0).play()
+                for bout in warlord.LORD for i in range(8)
+            ])
+    pairs = {name: {a: 3, b: (1, 2), name: (1, 2)} for (a, b), name in ((sorted(p), name) for p, name in pasts.PAIRS.items())}
+    for name, shared in {**{p: {p: 3} for p in pasts.HOLDS}, **pairs}.items():
+        weapon = pasts.HOLDS[next(iter(shared))]
+        out[f"pasts, {name}"] = total([
+            pasts.PastFight(
+                warlord.matchup(i, bout, 4, warlord.PROPOSED, weapon, mates=(weapon, weapon) if weapon else ()),
+                warlord.Rules(), i, i == 0, shared,
+            ).play() for bout in warlord.LORD for i in range(8)
+        ])
+    for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
+        out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
+    return out
+
+
+class Numbers(unittest.TestCase):
+    maxDiff = None
+
+    def test_nothing_moved_the_balance_numbers(self):
+        self.assertEqual(measure(), json.loads(SAVED.read_text()), "see the top of test_numbers.py")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--update"]:
+        SAVED.write_text(json.dumps(measure(), indent=1) + "\n")
+    else:
+        unittest.main()

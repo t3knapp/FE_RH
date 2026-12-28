@@ -1,0 +1,370 @@
+{
+ "encore, never": {
+  "win": 23,
+  "lost": 87,
+  "saved": 15,
+  "turns": 169,
+  "roar": 128,
+  "unfinished": 0
+ },
+ "encore, turn 1, then never": {
+  "win": 28,
+  "lost": 83,
+  "saved": 1,
+  "turns": 160,
+  "roar": 69,
+  "unfinished": 0
+ },
+ "encore, not turn 1, then every chance": {
+  "win": 22,
+  "lost": 96,
+  "saved": 4,
+  "turns": 163,
+  "roar": 54,
+  "unfinished": 0
+ },
+ "encore, every chance": {
+  "win": 29,
+  "lost": 86,
+  "saved": 0,
+  "turns": 158,
+  "roar": 48,
+  "unfinished": 0
+ },
+ "encore, fix: start with no roar": {
+  "win": 23,
+  "lost": 102,
+  "saved": 0,
+  "turns": 167,
+  "roar": 32,
+  "unfinished": 0
+ },
+ "encore, fix: costs 5": {
+  "win": 23,
+  "lost": 97,
+  "saved": 1,
+  "turns": 163,
+  "roar": 84,
+  "unfinished": 0
+ },
+ "encore, fix: needs roar 4, costs 3": {
+  "win": 21,
+  "lost": 98,
+  "saved": 1,
+  "turns": 157,
+  "roar": 65,
+  "unfinished": 0
+ },
+ "encore, fix: needs roar 5, costs 3": {
+  "win": 23,
+  "lost": 97,
+  "saved": 1,
+  "turns": 162,
+  "roar": 95,
+  "unfinished": 0
+ },
+ "encore, fix: only after a critical or kill": {
+  "win": 20,
+  "lost": 100,
+  "saved": 1,
+  "turns": 159,
+  "roar": 46,
+  "unfinished": 0
+ },
+ "encore, fix: ends off balance": {
+  "win": 21,
+  "lost": 95,
+  "saved": 0,
+  "turns": 138,
+  "roar": 43,
+  "unfinished": 0
+ },
+ "encore, fix: rivals get one back": {
+  "win": 19,
+  "lost": 99,
+  "saved": 0,
+  "turns": 153,
+  "roar": 41,
+  "unfinished": 0
+ },
+ "encore, fix: after a critical, rivals get one back": {
+  "win": 21,
+  "lost": 97,
+  "saved": 1,
+  "turns": 155,
+  "roar": 52,
+  "unfinished": 0
+ },
+ "encore, crits: neither": {
+  "win": 19,
+  "lost": 102,
+  "saved": 5,
+  "turns": 174,
+  "roar": 104,
+  "unfinished": 0
+ },
+ "encore, crits: sure crits": {
+  "win": 21,
+  "lost": 99,
+  "saved": 1,
+  "turns": 171,
+  "roar": 80,
+  "unfinished": 0
+ },
+ "encore, crits: encore turn 1, then never": {
+  "win": 25,
+  "lost": 90,
+  "saved": 0,
+  "turns": 164,
+  "roar": 41,
+  "unfinished": 0
+ },
+ "encore, crits: encore not turn 1, then every chance": {
+  "win": 26,
+  "lost": 94,
+  "saved": 2,
+  "turns": 165,
+  "roar": 42,
+  "unfinished": 0
+ },
+ "encore, crits: encore every chance": {
+  "win": 25,
+  "lost": 89,
+  "saved": 0,
+  "turns": 162,
+  "roar": 35,
+  "unfinished": 0
+ },
+ "encore, crits: encore needs roar 4": {
+  "win": 19,
+  "lost": 105,
+  "saved": 0,
+  "turns": 171,
+  "roar": 61,
+  "unfinished": 0
+ },
+ "encore, crits: encore needs roar 5": {
+  "win": 19,
+  "lost": 102,
+  "saved": 1,
+  "turns": 169,
+  "roar": 92,
+  "unfinished": 0
+ },
+ "encore, crits: both, encore needs 3": {
+  "win": 27,
+  "lost": 84,
+  "saved": 0,
+  "turns": 159,
+  "roar": 37,
+  "unfinished": 0
+ },
+ "encore, crits: both, encore needs 4": {
+  "win": 20,
+  "lost": 102,
+  "saved": 0,
+  "turns": 167,
+  "roar": 51,
+  "unfinished": 0
+ },
+ "encore, crits: both, encore needs 5": {
+  "win": 21,
+  "lost": 99,
+  "saved": 0,
+  "turns": 168,
+  "roar": 78,
+  "unfinished": 0
+ },
+ "encore, planner": {
+  "win": 7,
+  "lost": 21,
+  "saved": 0,
+  "turns": 47,
+  "roar": 11,
+  "unfinished": 0
+ },
+ "warlord, no-bonus, 1": {
+  "win": 0,
+  "lost": 32,
+  "saved": 0,
+  "turns": 55,
+  "roar": 68,
+  "unfinished": 0
+ },
+ "warlord, no-bonus, 2": {
+  "win": 10,
+  "lost": 53,
+  "saved": 0,
+  "turns": 95,
+  "roar": 56,
+  "unfinished": 0
+ },
+ "warlord, no-bonus, 3": {
+  "win": 20,
+  "lost": 59,
+  "saved": 0,
+  "turns": 125,
+  "roar": 55,
+  "unfinished": 0
+ },
+ "warlord, no-bonus, 4": {
+  "win": 32,
+  "lost": 24,
+  "saved": 0,
+  "turns": 106,
+  "roar": 71,
+  "unfinished": 0
+ },
+ "warlord, written, 1": {
+  "win": 14,
+  "lost": 18,
+  "saved": 0,
+  "turns": 103,
+  "roar": 58,
+  "unfinished": 0
+ },
+ "warlord, written, 2": {
+  "win": 23,
+  "lost": 32,
+  "saved": 0,
+  "turns": 118,
+  "roar": 51,
+  "unfinished": 0
+ },
+ "warlord, written, 3": {
+  "win": 28,
+  "lost": 34,
+  "saved": 0,
+  "turns": 106,
+  "roar": 69,
+  "unfinished": 0
+ },
+ "warlord, written, 4": {
+  "win": 32,
+  "lost": 24,
+  "saved": 0,
+  "turns": 106,
+  "roar": 71,
+  "unfinished": 0
+ },
+ "warlord, proposed, 1": {
+  "win": 20,
+  "lost": 12,
+  "saved": 0,
+  "turns": 115,
+  "roar": 61,
+  "unfinished": 0
+ },
+ "warlord, proposed, 2": {
+  "win": 25,
+  "lost": 28,
+  "saved": 0,
+  "turns": 113,
+  "roar": 51,
+  "unfinished": 0
+ },
+ "warlord, proposed, 3": {
+  "win": 30,
+  "lost": 26,
+  "saved": 0,
+  "turns": 103,
+  "roar": 64,
+  "unfinished": 0
+ },
+ "warlord, proposed, 4": {
+  "win": 32,
+  "lost": 24,
+  "saved": 0,
+  "turns": 106,
+  "roar": 71,
+  "unfinished": 0
+ },
+ "pasts, Soldier": {
+  "win": 24,
+  "lost": 36,
+  "saved": 0,
+  "turns": 76,
+  "roar": 84,
+  "unfinished": 0
+ },
+ "pasts, Sailor": {
+  "win": 25,
+  "lost": 32,
+  "saved": 0,
+  "turns": 81,
+  "roar": 84,
+  "unfinished": 0
+ },
+ "pasts, Duelist": {
+  "win": 24,
+  "lost": 33,
+  "saved": 3,
+  "turns": 71,
+  "roar": 114,
+  "unfinished": 0
+ },
+ "pasts, Thief": {
+  "win": 24,
+  "lost": 34,
+  "saved": 0,
+  "turns": 78,
+  "roar": 88,
+  "unfinished": 0
+ },
+ "pasts, Brawler": {
+  "win": 24,
+  "lost": 36,
+  "saved": 0,
+  "turns": 80,
+  "roar": 88,
+  "unfinished": 0
+ },
+ "pasts, Priest": {
+  "win": 24,
+  "lost": 35,
+  "saved": 0,
+  "turns": 79,
+  "roar": 85,
+  "unfinished": 0
+ },
+ "pasts, Cutpurse": {
+  "win": 25,
+  "lost": 32,
+  "saved": 1,
+  "turns": 72,
+  "roar": 125,
+  "unfinished": 0
+ },
+ "pasts, Martyr": {
+  "win": 24,
+  "lost": 36,
+  "saved": 0,
+  "turns": 80,
+  "roar": 88,
+  "unfinished": 0
+ },
+ "pasts, Marine": {
+  "win": 25,
+  "lost": 33,
+  "saved": 0,
+  "turns": 82,
+  "roar": 83,
+  "unfinished": 0
+ },
+ "tricks, bruiser plain plain plain": {
+  "win": 0,
+  "lost": 48,
+  "saved": 0,
+  "turns": 65,
+  "roar": 2,
+  "unfinished": 0
+ },
+ "tricks, bruiser trapper enchanter hexer": {
+  "win": 0,
+  "lost": 25,
+  "saved": 0,
+  "turns": 80,
+  "roar": 52,
+  "unfinished": 0
+ }
+}

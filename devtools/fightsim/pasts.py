@@ -11,7 +11,7 @@ import argparse
 from multiprocessing import Pool
 from statistics import mean, stdev
 
-from fight import Crits, Fight, Unit
+from fight import Crits, Fight, Unit, fights, versus
 from warlord import EVEN, LORD, PROPOSED, Rules, matchup
 
 BARE = 4  # * attack a rival loses with their weapon
@@ -202,9 +202,12 @@ def play(pool, bout, size, cases, n, new=True, harder=1.0, behind=False, save=Fa
     return list(zip(*pool.map(_play, [(i, bout, size, cases, options, new, harder, behind, save) for i in range(n)], chunksize=2)))
 
 
-def versus(a, b):
-    d = [x - y for x, y in zip(a, b)]
-    return f"{mean(a):4.0%} ({mean(d) * 100:+3.0f} ±{196 * stdev(d) / len(d) ** 0.5:.0f})"
+def arms(names):
+    """The weapon for teammates who share all of these pasts. An error if no single one lets them all work."""
+    needs = list(dict.fromkeys(HOLDS[n] for n in names if HOLDS[n]))
+    if len(needs) > 1 and frozenset(names) not in PAIRS:
+        raise ValueError(f"nobody can hold a {' and a '.join(needs)}, so one of these pasts would do nothing")
+    return needs[0] if needs else None
 
 
 def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, **options):
@@ -228,7 +231,7 @@ def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, **optio
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Play each past against the same fights without it.")
     cli.add_argument("past", help="one past, or two joined by + to see whether they add up to more than their sum")
-    cli.add_argument("fights", nargs="?", type=int, default=150)
+    cli.add_argument("fights", nargs="?", type=fights, default=150)
     cli.add_argument("--same", action="store_true", help="the first two teammates hold the past's weapon too")
     cli.add_argument("--first", action="store_true", help="Duelist, Thief and Priest as first written")
     cli.add_argument("--behind", action="store_true", help="whoever shares a past brings a first teammate one class step behind")
@@ -237,8 +240,13 @@ if __name__ == "__main__":
     cli.add_argument("--sizes", type=int, nargs="+", default=[2, 3, 4])
     args = cli.parse_args()
     names = args.past.split("+")
-    weapon = HOLDS[names[0]]
-    options = {"lord_kind": weapon, "mates": (weapon, weapon) if args.same and weapon else ()}
+    if len(names) > 2 or not set(names) <= set(HOLDS):
+        cli.error(f"give one or two of these, joined by +: {', '.join(HOLDS)}")
+    try:
+        weapon = arms(names)
+    except ValueError as clash:
+        cli.error(clash)
+    options = {"lord_kind": HOLDS[names[0]], "mates": (weapon, weapon) if args.same and weapon else ()}
     if len(names) == 1:
         cases = [{}, {names[0]: 2}, {names[0]: 3}]
     else:
