@@ -127,6 +127,25 @@ class Pasts(unittest.TestCase):
         f.roar = 4
         self.assertEqual([f.spared(u) for u in f.units[:3]], [True, True, False])
 
+    def test_a_cutpurse_takes_the_weapon_and_strikes_again_once(self):
+        team = you("sword", 1, 2), you("bow", 1, 5), foe("sword", 2, 2)
+        f = fight({"Duelist": 2, "Thief": 2, "Cutpurse": 2}, *team, crits=Crits(), new=True)
+        hit(f, 0, 2)
+        self.assertEqual((f.units[2].hp, f.units[2].pow, f.sand), (90 - 20 - 30, 11, ()))
+
+    def test_a_martyr_strikes_back_on_getting_up(self):
+        f = fight({"Priest": 2, "Martyr": 2}, you("sword", 1, 2, hp=8), you("bow", 1, 5), foe("axe", 2, 2), new=True)
+        f.roar = 5
+        f.blow(f.units[2], f.units[0], False)
+        self.assertEqual((f.units[0].hp, f.units[2].hp), (2, 80))
+
+    def test_a_marine_lance_carries_leftover_damage(self):
+        for name, left in (("Marine", 84), (None, 90)):
+            shared = {"Sailor": 2, **({name: 2} if name else {})}
+            f = fight(shared, you("lance", 1, 2), you("bow", 1, 5), foe("axe", 2, 2, hp=4), foe("axe", 3, 2))
+            hit(f, 0, 2)
+            self.assertEqual(f.units[3].hp, left)
+
 
 if __name__ == "__main__":
     unittest.main()

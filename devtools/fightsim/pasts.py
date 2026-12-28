@@ -19,6 +19,9 @@ BARE = 4  # * attack a rival loses with their weapon
 #        the Lord's weapon, then two teammates to match (none: anyone will do)
 HOLDS = {"Soldier": "lance", "Sailor": "axe", "Duelist": "sword", "Thief": None, "Brawler": None, "Priest": None}
 
+# Two pasts in one fighter, while both are shared: a third effect of their own
+PAIRS = {frozenset(("Duelist", "Thief")): "Cutpurse", frozenset(("Brawler", "Priest")): "Martyr", frozenset(("Soldier", "Sailor")): "Marine"}
+
 
 def gap(a, b):
     return abs(a.x - b.x) + abs(a.y - b.y)
@@ -27,16 +30,18 @@ def gap(a, b):
 class Person(Unit):
     """small: pasts this fighter shares with somebody. big: pasts that three share, which help the whole team."""
 
-    __slots__ = "small big hit_by lent bare grabbed".split()
+    __slots__ = "small big hit_by lent bare grabbed again snatch".split()
 
     def __init__(s, *a):
         super().__init__(*a)
         s.small = s.big = s.hit_by = frozenset()
         s.lent = s.bare = s.grabbed = False
+        s.again = s.snatch = False  # a Cutpurse has struck again this turn, or is about to
 
 
 class PastFight(Fight):
-    """shared: {past: who shares it}, as a count from the Lord down, or as places in the team. The big bonus comes on top of the small one."""
+    """shared: {past: who shares it}, as a count from the Lord down, or as places in the team. The big bonus comes on top of the small one.
+    A name from PAIRS works the same way."""
 
     unit = Person
     new = True  # Duelist, Thief and Priest as proposed after the first runs, not as first written
@@ -57,10 +62,17 @@ class PastFight(Fight):
     def hurting(s, a):
         return a.hp * 2 < a.max
 
+    def count(s, pair):
+        s.notes[pair] = s.notes.get(pair, 0) + 1
+
+    def holds(s, a, weapon):
+        """Does a's weapon count as this one? A Marine's lance and axe each count as both."""
+        return a.k == weapon or "Marine" in a.small and {a.k, weapon} == {"lance", "axe"}
+
     def full(s, a, b):
         more = 3 * ("Brawler" in a.small and s.hurting(a))
         more += 5 * (s.new and a.grabbed)
-        more += 2 * ("Soldier" in a.small and a.k == "lance" and bool(b.hit_by - {s.units.index(a)}))
+        more += 2 * ("Soldier" in a.small and s.holds(a, "lance") and bool(b.hit_by - {s.units.index(a)}))
         return max(s.min_damage, a.pow + more - (b.res if a.k == "magic" else b.df))
 
     def luck(s, a, b):
@@ -91,14 +103,21 @@ class PastFight(Fight):
         hurt, crit = super().blow(a, b, reply)
         if s.new and s.saved > saved and "Priest" in b.small | b.big and not s.rose:
             b.hp, s.rose = max(1, b.max // 4), True
+            if "Martyr" in b.small and s.in_range(b.k, 1):
+                s.count("Martyr")
+                for f in [f for f in s.live(True) if gap(f, b) == 1]:
+                    s.blow(b, f, True)
         a.grabbed = False
         if b.hp <= 0:
             s.drop(b)
         if not a.foe:
             b.hit_by |= {s.units.index(a)}
-            if a.k == "axe" and not reply:
+            if s.holds(a, "axe") and not reply:
                 s.splash(b, (hurt // 2 if "Sailor" in a.big else 0) + (max(0, hurt - before) if "Sailor" in a.small else 0))
-            if crit and a.k == "sword" and "Duelist" in a.big and b.hp > 0 and not b.bare:
+            cut = "Cutpurse" in a.small
+            if crit and a.k == "sword" and cut and not reply and not a.again:
+                a.snatch = not b.bare
+            if crit and a.k == "sword" and ("Duelist" in a.big or cut) and b.hp > 0 and not b.bare:
                 s.drop(b)
                 b.bare, b.pow = True, max(0, b.pow - BARE)
         return hurt, crit
@@ -122,9 +141,17 @@ class PastFight(Fight):
                 s.sand = tuple(w for w in s.sand if w is not loose[0])
                 u.grabbed = True
         super().act(u, move)
+        if u.snatch:
+            u.snatch, u.again = False, True
+            near = [f for f in s.live(True) if gap(f, u) == 1]
+            if u.hp > 0 and near:
+                s.sand = s.sand[:-1]  # the weapon that just came loose
+                u.grabbed = True
+                s.count("Cutpurse")
+                s.blow(u, b if b in near else min(near, key=lambda f: f.hp), False)
         if b is not None and not u.foe:
             for a in s.live(False):
-                if a is not u and a.k == "lance" and "Soldier" in a.big and not a.lent and b.hp > 0 and gap(a, b) == 1:
+                if a is not u and s.holds(a, "lance") and "Soldier" in a.big and not a.lent and b.hp > 0 and gap(a, b) == 1:
                     a.lent = True
                     s.blow(a, b, False)
 
@@ -132,7 +159,8 @@ class PastFight(Fight):
         if not foe:
             if not any(u.gone for u in s.units if not u.foe):  # a new turn, not the planner finishing this one
                 for u in s.units:
-                    u.lent, u.hit_by = False, frozenset()
+                    u.lent = u.again = False
+                    u.hit_by = frozenset()
         super().side(foe)
 
 
@@ -191,6 +219,10 @@ def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, **optio
             print(f"{bout:>5}{size:>5}{mean(rows[0]):>28.0%}" + "".join(f"{versus(r, rows[0]):>28}" for r in rows[1:]), flush=True)
         rows = [sum(col, ()) for col in zip(*total[size])]
         print(f"{'all':>5}{size:>5}{mean(rows[0]):>28.0%}" + "".join(f"{versus(r, rows[0]):>28}" for r in rows[1:]), flush=True)
+        if len(cases) > 4 and len(rows) == len(cases):
+            for name, last in (("both", 3), ("with the pair's own effect", 4)):
+                d = [r[last] - r[1] - r[2] + r[0] for r in zip(*rows)]
+                print(f"{name}, beyond the two apart: {mean(d) * 100:+.1f} ±{196 * stdev(d) / len(d) ** 0.5:.1f}")
 
 
 if __name__ == "__main__":
@@ -213,5 +245,8 @@ if __name__ == "__main__":
         big, small = names
         mates = (1, 2)  # the Lord has only one past, so the two who share both are the teammates
         cases = [{}, {big: 3}, {small: mates}, {big: 3, small: mates}]
+        pair = PAIRS.get(frozenset(names))
+        if pair:
+            cases.append({**cases[-1], pair: mates})
     with Pool() as pool:
         print_cases(pool, f"{args.past}, {args.fights} fights a row", cases, args.fights, args.sizes, not args.first, args.harder, args.behind, args.save, **options)
