@@ -40,3 +40,5 @@
 2026-12-28 - Tyler agreed to the order of steps: simulator, break time, fight rules, Past Lives, the other houses, then approve and build one real fight. Break time can run beside the simulator. Its five decisions are listed in `docs/arena/BREAK.md`, and the first is with Tyler.
 
 2026-12-28 - The simulator's rivals were retuned (PR 6). Replaced the Warlord and break time numbers with new runs. The locked Warlord bonus is unchanged, and so is the suggestion to start with two others.
+
+2026-12-28 - First break time decision made: rewards are chosen before the fight, by kind, on the road map. Next: training, with Tyler now.

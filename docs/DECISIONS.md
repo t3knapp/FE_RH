@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - You choose your reward before the fight
+
+- **Decided by Tyler:** the road shows what kind of reward each fight pays. After a win you keep one of three offers of that kind.
+- **Why:** it ties rewards to the path choice Tyler asked for, and all three offers are something you were after
+- **Alternatives rejected:** every win offering a mix of a recruit, gear and training
+
 ## 2026-12-28 - A roguelike first, and a second big mechanic
 
 - **Decided by Tyler:** "this should be a good rougelike first, that borrows FE animations and mechanics." Beside the crowd there is a crew system built on what fighters have in common. Brawler is one of its groups.

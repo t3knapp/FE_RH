@@ -48,8 +48,9 @@
 - **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 
 ### Break time ([four versions](arena/BREAK.md))
-- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. After a win you keep one of three offers. Whoever leaves teaches something to someone who stays.
-- **Open:** what the offers are, how often people change, what coins are for.
+- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
+- **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
+- **Open:** training, what a leaver or a death leaves behind, and shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
@@ -169,6 +170,8 @@ Working title: **The Roar**.
 - **B29:** After a won bout, coins equal purse plus roar times the circuit's rate. A lost bout pays nothing.
 - **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
 
+- **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. Every route reaches a recruit reward by bout 3.
+
 **Freedom**
 
 - **B31:** The ledger shows everyone's current price. Paying a fighter's price frees them and removes them from the team.
@@ -259,7 +262,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 6 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
-- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67. Three bouts, the road map, the day screen, the market
+- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67, B68. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
 - **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
@@ -269,7 +272,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the five decisions in [BREAK.md](arena/BREAK.md).
+- **Step 2:** the four decisions left in [BREAK.md](arena/BREAK.md).
 - **Step 3:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 4:** the reworked pasts, and the name.
 - **Step 5:** the Banner, the Beastmaster, and which crowd house ideas you like.

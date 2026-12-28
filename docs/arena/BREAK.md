@@ -10,16 +10,17 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. Nothing here is decided yet.
+In this order, because each one leans on those before it. **The first is decided, the rest are open.**
 
-### 1. How do you get your three offers?
+### 1. When do you choose your reward? Decided
 
-| Option | Good | Bad |
-|---|---|---|
-| **The road shows the kind,** then you pick one of three (my pick) | You choose twice: the kind before the fight, the exact one after. The road map gets a real job | You rarely weigh a recruit against a sword |
-| **Every win mixes a recruit, gear and training** | Every break has a tough trade | The road matters less, and a bad mix can't be planned around |
+**Before the fight.** Tyler, 2026-12-28: "Yeah let's do before a fight for reward."
 
-Either way, a recruit has to be reachable by fight 3, or the fourth place stays empty.
+The road shows what kind of reward each fight pays: a recruit, gear or training. You choose the road, and after a win you keep one of three offers of that kind. So a tough team can be guarding exactly what you need.
+
+It follows that every route must reach a recruit by fight 3, or the fourth place stays empty.
+
+*Turned down: every win offering a mix of all three. More surprising, but some offers would be useless and the road would matter less.*
 
 ### 2. How does training work?
 
@@ -75,17 +76,17 @@ You choose the whole team on day one and keep it.
 
 ## 2. The Core (leading)
 
-You start with the noble and two others. After each win you are shown three things and keep one: usually a recruit, a piece of gear and a training boost.
+You start with the noble and two others. After each win you keep one of three offers, all of the kind the road promised.
 
 **The fourth place fills by fight 3 or 4.** After that, taking a recruit means someone leaves, **and whoever leaves teaches one of their marks to someone who stays.** So swapping people feeds the ones you keep. Changing the team and growing a monster stop being opposites.
 
-**One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You are offered:
+**One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You took the road that paid a recruit, and skipped the one that paid gear. You are offered:
 
 - **Vey,** a Blade with two pasts, one of which Orsa shares
-- **A net**
-- **A lesson,** which would bring Cael a mark closer to Bishop
+- **A Netter,** who could pin the next captain
+- **A Hexer** nobody shares a past with
 
-Take Vey and someone goes. Sen leaves, and teaches Orsa a Wind mark on the way out. That puts Orsa a step nearer Berserker, and starts a shared past with Vey. But you walk away from the net, and the next fight is a captain you wanted to pin.
+Take Vey and someone goes. Sen leaves, and teaches Orsa a Wind mark on the way out. That puts Orsa a step nearer Berserker, and starts a shared past with Vey. But you walk away from the Netter, and the next fight is a captain you wanted to pin.
 
 - **Good:** each pick touches growth, pasts and gear at once. Eight breaks might be three recruits and five other picks.
 - **Bad:** the most to explain. Letting someone go must be quick, or it becomes a chore.
@@ -141,7 +142,7 @@ Only the last column has the Warlord's bonus.
 | TEAM.md | Two fighters picked from five | Same, two at the start |
 | TEAM.md | Buy fighters at the market | Recruits mostly come from the pick. The market is the backup, and always fills a gap |
 | CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
-| PATH.md | Each fight has one fixed prize | The road shows what kind of pick it leads to, such as better recruits or better gear |
+| PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
 | RUN.md | 40 coins a run go on new fighters | Smaller purses, or more left for freedom |
 | HOUSES.md | One extra mark per fighter per circuit | Must hold for picks and goodbyes too. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
