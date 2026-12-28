@@ -4,21 +4,87 @@
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
-> New concept, 2026-12-28. It replaces The Long Siege, which is shelved, not deleted: see [BACKLOG.md](BACKLOG.md). Tyler wants this fleshed out well before any code. Numbers are starting guesses, and names are placeholders.
+**In one breath:** you are a lesser noble enslaved by an empire. Build a small team of gladiators, win a run of short fights in front of a crowd that decides who lives, and buy or fight your way free. Lose, and start again with more unlocked.
 
-| Read this for | |
-|---|---|
-| The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
-| Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
-| How weak fighters become monsters | [arena/GROWTH.md](arena/GROWTH.md) |
-| The noble houses, their teams, and raising monsters | [arena/HOUSES.md](arena/HOUSES.md) |
-| Fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
-| Break time between fights: the Core leads, details open | [arena/BREAK.md](arena/BREAK.md) |
-| Choosing your path | [arena/PATH.md](arena/PATH.md) |
-| Enemy teams | [arena/TEAMS.md](arena/TEAMS.md) |
-| A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |
-| What carries over between runs | [arena/PROGRESSION.md](arena/PROGRESSION.md) |
-| The ten arenas, drawn | [arena/ARENAS.md](arena/ARENAS.md) |
+**The tiebreaker** (Tyler, 2026-12-28): "this should be a good rougelike first, that borrows FE animations and mechanics."
+
+## What comes next
+
+One step at a time, from the top.
+
+| Step | Where it stands | Waiting on |
+|---|---|---|
+| **1. Trust the simulator** | Under way | Code check and better tests, in the Dev tools thread |
+| **2. Break time between fights** | Leaning: the Core | Tyler, to think through the details |
+| **3. Fight rules** | Basics decided, the rest open | Tyler, to pick Encore, Dirty Tricks or a mix, and settle shoving |
+| **4. Past Lives** | The idea is decided, the bonuses are open | Step 3, then Tyler |
+| **5. Approve the design, then build one real fight** | Not started | Steps 2 to 4, and Tyler's approval |
+| **6. The other three houses, one at a time** | Parked | Step 5 |
+
+**Why this order**
+
+- Balance numbers come from the simulator, so it goes first. If it has mistakes, the numbers below change.
+- Most Past Lives bonuses build on criticals, dropped weapons and roar, so the fight rules come before them.
+- Step 2 settles the shape of a break. Which gear and training you're offered gets filled in after steps 3 and 4.
+- **I'd build one real fight before designing more houses.** The first fight only needs an ordinary Lord or the Warlord, and if it isn't fun, three more houses won't save it. Approving the design at step 5 would mean the houses still say "later".
+
+**Doesn't hold anything up:** story, tone, enemy teams, arenas, money, unlocks between runs. Drafts exist for all but the story.
+
+## The systems
+
+**Decided** means Tyler said so. **Proposed** is Claude's idea, open to change, and that includes nearly every number and name.
+
+### The crowd ([details](arena/CROWD.md))
+- **Decided:** a crowd meter is at the heart of the game ("Crowd mechanic is sick").
+- **Proposed:** the roar runs from 0 to 10. Bold play raises it, waiting drains it. It pays you, throws gifts, and saves your fallen at 5 or more.
+
+### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
+- **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
+- **Two sets to choose from:** [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM) ("seems kinda fun", but too free) and [Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo) ("seems alright", the buffer may be weak).
+- **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
+- **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
+
+### Break time ([four versions](arena/BREAK.md))
+- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. After a win you keep one of three offers. Whoever leaves teaches something to someone who stays.
+- **Open:** what the offers are, how often people change, what coins are for.
+
+### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
+- **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
+- **Proposed:** one training mark a day, classes as recipes of marks, nicknames earned by deeds, a last legend step, charms and trick weapons.
+
+### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
+- **Decided:** a second big mechanic built on what fighters have in common. Some tie into the crowd, some into weapons. Brawler is one of them.
+- **Proposed:** the name, eight pasts, two for each fighter, and a bonus when two or three share one.
+- **The gap:** Tyler wants mechanics that are "bigger than the sum of their parts". In simulated fights the pasts only add up so far.
+
+### Houses ([details](arena/HOUSES.md))
+- **Decided:** four houses, all using the same recruits, each with several good ways to build. Players pick the Lord's weapon each run.
+- **The Warlord: finished.** Stronger for each empty place on the team, doubled once the Lord is a champion. An ordinary Lord with a full team.
+- **The support Lord:** decided as a house. The Banner is a proposal.
+- **The beastmaster:** decided as a house with only monsters. How they grow is a proposal.
+- **The crowd house:** decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
+
+### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
+- **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
+- **Proposed:** nine fights in three circuits, about an hour, six routes in each. One currency, and three ways to win freedom.
+
+### Rivals and arenas ([enemy teams](arena/TEAMS.md), [arenas](arena/ARENAS.md))
+- **Decided:** team types such as long range, big armor, mobility and all crit, mixed with random teams. Several small arenas with interesting features.
+- **Proposed:** ten team types, four rival schools, ten arenas. Fight 1 rivals are a third weaker, as a working number.
+
+### Between runs ([details](arena/PROGRESSION.md))
+- **Decided:** some classes and higher tiers unlock over time. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
+- **Proposed:** what unlocks each thing, and by how much.
+
+### Tools
+- **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3), and [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives. It can't tell us what is fun.
+- **Everything decided, with dates:** [DECISIONS.md](DECISIONS.md). **The shelved siege idea:** [BACKLOG.md](BACKLOG.md).
+
+---
+
+# Reference for building
+
+Everything from here down is for step 5. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
 
 ## 1. Goal
 
@@ -52,7 +118,7 @@ Working title: **The Roar**.
 - A long scripted campaign, towns or a world map
 - Randomly generated maps. Arenas are hand-made, and the mix is random
 - Permanent stat upgrades between runs
-- Supports, a convoy, or more than one currency
+- Support bonds, a convoy, or more than one currency
 - New battle animations. We use what the game has
 - A public release
 
@@ -189,23 +255,22 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
-- **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
+- **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 5 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67. Three bouts, the road map, the day screen, the market
 - **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, all four houses, two ways out
+- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks
 
-**For Tyler, in the order they matter**
+**Waiting for Tyler, by step**
 
-1. Shoving: for everyone, for some, or nobody? There is a playable mockup. Combat rules as a whole are being worked out separately.
-2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
-3. The Warlord is settled. Do the Banner and the Beastmaster in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately.
-4. Should the person you left behind be certain to return as the final opponent?
-5. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
-6. Story: who is the empire, and why did your house fall? Rough outlines are plenty.
+- **Step 2:** the details of the Core. Is one training mark a day enough planning, or do you want more to chew on?
+- **Step 3:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
+- **Step 4:** the reworked pasts, and the name.
+- **Step 6:** the Banner, the Beastmaster, and which crowd house ideas you like.
+- **Any time:** tone (grim, or a bit of swagger), who the empire is and why your house fell, and whether someone you left behind always returns as the final opponent.
 
 **Risks**
 

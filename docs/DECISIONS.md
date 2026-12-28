@@ -2,6 +2,20 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - A roguelike first, and a second big mechanic
+
+- **Decided by Tyler:** "this should be a good rougelike first, that borrows FE animations and mechanics." Beside the crowd there is a crew system built on what fighters have in common. Brawler is one of its groups.
+- **Why:** Tyler wants "the feeling of choice and ability for mechanics to mesh together and be bigger than the sum of their parts", with Slay the Spire as the example.
+- **Leaning, not decided:** the Core for break time. "I think the core sounds good, well noodle on that idea some more."
+- **Alternatives rejected:** team moves, stolen arts and scars as the second mechanic
+
+## 2026-12-28 - What fights keep from Fire Emblem
+
+- **Decided by Tyler:** whole-team turns and short fights. The weapon triangle, speed and special weapons stay. Everyone has a base chance to crit, some classes are built around it, and a certain crit must cost something
+- **Why:** Tyler wants fights "somewhat fresh, not just FE combat", on "good bones"
+- **Still open:** Encore, Dirty Tricks or a mix, shoving, and every price and number
+- **Alternatives rejected:** trading moves one fighter at a time, support bonds, secret stances, stamina, an arena that does the killing
+
 ## 2026-12-28 - The Warlord is settled
 
 - **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."

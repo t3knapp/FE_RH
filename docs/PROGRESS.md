@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** first full draft of the arena roguelike (`docs/DESIGN.md` and `docs/arena/`)
-- **In progress:** design session, waiting on Tyler's reactions. No code until `docs/DESIGN.md` is approved
-- **Next:** work through the questions in section 7 of the design, then revise
+- **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
+- **In progress:** design session. Step 1, checking the simulator, is in the Dev tools thread. No code until `docs/DESIGN.md` is approved
+- **Next:** step 2, the details of break time (`docs/arena/BREAK.md`)
 - **Blocked:** -
 
 ## Log
@@ -34,3 +34,5 @@
 2026-12-28 - Four versions of break time to react to (`docs/arena/BREAK.md`). Nothing else changes until Tyler picks one.
 
 2026-12-28 - Tyler leans toward the Core for break time and wants to think about it more. Details stay open. Tyler is reviewing the simulator code first.
+
+2026-12-28 - Reworked `docs/DESIGN.md` into one page for the whole game with an order of steps, and brought in the fight rules (`docs/arena/COMBAT.md`, `docs/arena/DIRTY_TRICKS.md`) from their branch. Next: step 2, break time.
