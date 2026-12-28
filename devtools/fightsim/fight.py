@@ -44,8 +44,10 @@ class Fight:
     planner: your side plays out each choice through the rivals' reply, instead of taking the best-looking hit.
     """
 
+    unit = Unit
+
     def __init__(s, units, mechanic, seed, planner=False):
-        s.units = [Unit(*u) for u in units]
+        s.units = [s.unit(*u) for u in units]
         s.mechanic, s.rnd, s.planner = mechanic, random.Random(seed), planner
         s.plan_rnd = random.Random(seed + 1)  # apart, so planning never changes the real dice
         s.roar, s.turn, s.dead, s.saved = 3, 1, 0, 0
@@ -112,7 +114,12 @@ class Fight:
         trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
         return dmg, graze, pct, trips
 
+    def spared(s, b):
+        """Would the crowd save this fighter of yours?"""
+        return s.roar >= 5
+
     def blow(s, a, b, reply):
+        """a strikes b. Returns the damage and whether it was a crit."""
         crit, luck = s.sure(a, b, reply), s.luck(a, b)
         dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b, reply)
         solid = s.rnd.random() * 100 < pct
@@ -121,7 +128,8 @@ class Fight:
         elif solid and not crit and luck and s.rnd.random() * 100 < luck:
             full = s.full(a, b)
             crit, dmg = True, full if b.br else full * 2
-        b.hp -= dmg if solid else graze
+        hurt = dmg if solid else graze
+        b.hp -= hurt
         b.br = False
         b.off = False
         if b.hp > 0 and solid and trips:
@@ -131,11 +139,16 @@ class Fight:
             s.roar = min(10, s.roar + gain)
             s.cheered |= gain > 0
         if b.hp <= 0 and not b.foe:
-            if s.roar >= 5:
+            if s.spared(b):
                 s.saved += 1
             else:
                 s.dead += 1
                 s.first_lost |= b is s.units[0]
+        return hurt, crit and solid
+
+    def pull(s, u, x, y):
+        """Anything that makes this tile better to stand on, for rules that need it."""
+        return 0
 
     def options(s, u):
         """The best-looking way to hit each rival in reach, and to brace: {rival or None: move}.
@@ -147,7 +160,8 @@ class Fight:
         for x, y in s.reach(u):
             d = [abs(f.x - x) + abs(f.y - y) for f in foes]
             danger = sum(g <= f.mv + RANGE.get(f.k, (1,))[-1] for g, f in zip(d, foes))
-            v = -min(d) - danger * .3
+            pull = s.pull(u, x, y)
+            v = -min(d) - danger * .3 + pull
             if None not in top or v > top[None][0]:
                 top[None] = (v, x, y, None)
             for g, b in zip(d, foes):
@@ -156,7 +170,7 @@ class Fight:
                 dmg, graze, pct, trips = s.forecast(u, x, y, b)
                 sure, luck = s.sure(u, b), s.luck(u, b) / 100
                 blows = 2 if u.spd - b.spd >= TWICE else 1
-                v = 20 + blows * (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
+                v = 20 + pull + blows * (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
                 v += (15 * pct / 100 if dmg * blows >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if sure else 0)
                 if luck and not sure:
                     v += pct * luck * (dmg + (15 if dmg < b.hp <= dmg * 2 else 0)) / 100

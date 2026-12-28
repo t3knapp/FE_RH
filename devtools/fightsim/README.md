@@ -11,6 +11,8 @@ python3 encore.py --extra 1          # rivals bring one more
 python3 encore.py 1200 --planner     # your side thinks ahead, about 5 minutes on 4 cores
 python3 encore.py --crits            # the new base crits, and sure crits for 3 roar
 python3 warlord.py 100               # the Warlord house at every team size and stage of a run, about a minute
+python3 pasts.py Soldier 100 --same  # one of the Past Lives, with and without it, about a minute and a half
+python3 pasts.py Duelist+Thief       # two at once, to see whether they add up to more than their sum
 python3 -m unittest                  # the checks
 ```
 
@@ -19,6 +21,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`fight.py`**: the board, the rules in `docs/arena/COMBAT.md`, two computer players, and `compare`, which plays every matchup once per rule with the same units, tiles and dice seed.
 - **`encore.py`**: an example of testing a rule.
 - **`warlord.py`**: an example of testing a house. It has the growth numbers, rival teams by circuit, and which of those numbers are guesses (marked `*`). Rivals are made tougher or weaker so an ordinary full team wins, with the Lord alive, about 80% of fights. `--as-written` turns that off, and `--foes` picks a kind of rival team.
+
+- **`pasts.py`**: an example of testing bonuses that a team shares. `--same` gives the teammates the past's weapon, `--behind` makes whoever shares a past pay for it with a weaker teammate, `--save` never spends roar, and `--first` plays Duelist, Thief and Priest as first written.
 
 ## Testing a new rule
 
@@ -38,4 +42,4 @@ The simple one takes the best-looking hit, one fighter at a time, and always pla
 
 **Checked:** with no encore and with encore at every chance, 600 fights each ended exactly as in the playable mockup, given the same dice.
 
-**Not simulated:** hazards, shoving, nets, healing, charms, epithets, legend powers, wounds and money carried between bouts, the crowd's demands. Striking twice and magic exist, but only `warlord.py` uses them. You always move first. Trust differences between rules, not the exact numbers.
+**Not simulated:** hazards, shoving, nets, healing, charms, epithets, legend powers, wounds and money carried between bouts, the crowd's demands. Striking twice and magic exist, but only `warlord.py` and `pasts.py` use them. You always move first. Trust differences between rules, not the exact numbers.

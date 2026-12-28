@@ -70,16 +70,18 @@ def pick(r, size):
             return kinds
 
 
-def matchup(seed, bout, size, bonus, lord_kind=None, foes="mixed", tough=1):
+def matchup(seed, bout, size, bonus, lord_kind=None, foes="mixed", tough=1, mates=()):
     """The Lord is always the first unit. Rivals are a captain and three or four ordinary gladiators.
 
     foes: one of TYPES. tough: every stat of the rivals is multiplied by this.
+    mates: the kinds of the first teammates, instead of random ones.
     """
     r = random.Random(seed)
     spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
     kind = r.choice(LORD_KINDS)
     lord = list(fighter(r, LORD[bout], lord_kind or kind))
-    team = [lord] + [fighter(r, MATE[bout], k) for k in pick(r, 3)]
+    kinds = pick(r, 3)
+    team = [lord] + [fighter(r, MATE[bout], k) for k in (*mates, *kinds[len(mates):])]
     count = r.choice((4, 5))
     kinds = pick(r, count) if foes == "mixed" else [r.choice(TYPES[foes]) for _ in range(count)]
     rivals = [
