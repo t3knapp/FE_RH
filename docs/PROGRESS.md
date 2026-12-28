@@ -22,3 +22,5 @@
 2026-12-28 - Rebuilt growth around "weak to monster" (`docs/arena/GROWTH.md`), with a worked stat curve. Fight rules continue on their own branch, `claude/project-thread-jh81vo`.
 
 2026-12-28 - Designed three of the four houses (`docs/arena/HOUSES.md`) with four example teams each. The crowd house has its own brainstorm, and `docs/arena/CROWD_HOUSE_SKETCH.md` is only one candidate for it. Next: Tyler on the houses, then a simulator run of teams against enemy types.
+
+2026-12-28 - Reworked the Warlord after Tyler pictured supports and tanks feeding the Lord: teammates who hold back lend strength. No house power depends on a weapon now. Next: Tyler on whether nobles choose their weapon.

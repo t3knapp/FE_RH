@@ -138,7 +138,7 @@ Working title: **The Roar**.
 
 **Houses**
 
-- **B61:** The Warlord starts with three marks and a first class, never has more than three on the team, and gains Stand Alone's bonus for each empty place.
+- **B61:** The Warlord starts with three marks and a first class. Each teammate within two tiles who did not attack this turn lends the bonus in HOUSES.md for their most trained mark, and only the strongest of each kind counts. Nobody else on the team can become a legend.
 - **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give their mark to a fighter. No fighter gains more than one extra mark a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
 - **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
@@ -199,7 +199,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 1. Shoving: for everyone, for some, or nobody? There is a playable mockup. Combat rules as a whole are being worked out separately.
 2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
-3. Do the powers, burdens and example teams in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately.
+3. Do the powers, burdens and example teams in HOUSES.md make you want to build differently? The crowd house is being brainstormed separately. Is a noble's weapon chosen by the player, as I suggest, or fixed by the house?
 4. Should the person you left behind be certain to return as the final opponent?
 5. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
 6. Story: who is the empire, and why did your house fall? Rough outlines are plenty.

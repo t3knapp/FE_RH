@@ -6,9 +6,9 @@
 
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
-| **The Warlord** | A one-person army | You and two others at most | Stronger for every empty place beside you | Everything rides on one person |
+| **The Warlord** | A one-person army | Three others who feed your strength | Teammates who hold back lend you theirs | Everything rides on one person |
 | **The Banner** | Barely fights | Four humans, one of them your star | Orders, and giving your own training away | Fragile, and always the target |
-| **The Beastmaster** | Hunts in front with a bow | You and three monsters | Beasts rush whoever you hit | Beasts eat, and can't use gear |
+| **The Beastmaster** | Leads the hunt from the front | You and three monsters | Beasts rush whoever you hit | Beasts eat, and can't use gear |
 | **The crowd house** | Open | Open | Plays with the roar | Being brainstormed on its own |
 
 ## The same fighters, wanted for different reasons
@@ -17,48 +17,71 @@ The Warlord and the Banner see the same 24 fighters, classes, weapons and charms
 
 | You find | The Warlord thinks | The Banner thinks |
 |---|---|---|
-| A surgeon | The one helper worth a place | One of four, handy |
+| A surgeon | Makes me nearly impossible to wear down | One of four, handy |
 | A netter | Holds the captain still for me | Stops them reaching my noble |
-| A glass cannon | Costs me an empty place and needs guarding | My next monster |
-| A shield | I am the shield | The noble's bodyguard |
+| A glass cannon | Wasted: they lend only while they hold back | My next monster |
+| A shield | My armor, on legs | The noble's bodyguard |
 | A steel sword | Mine | Whoever I'm raising |
 
 I read Tyler's "only monsters" as still true for the Beastmaster, who picks from the beasts below instead.
 
+## The noble's weapon
+
+Undecided: Tyler isn't sure whether a Lord's weapon is locked to the house or chosen. **I'd let the player choose** at the start of a run, from the open first classes. It multiplies the teams for free, and a sword Warlord and a mage Warlord want different helpers. So no power below depends on a weapon.
+
 ## 1. The Warlord
 
-*The best fighter of a house that lost anyway.*
+*The best fighter of a house that lost anyway. Everyone else is here to make them unstoppable.*
 
-**Starts ahead.** Three marks and any open first class you like on day one, while everyone else is untrained. On the usual one mark a day that means champion from bout 4 and legend from bout 7. A normal fighter gets there at bouts 6 and 8.
+Tyler: this house "would want to build support or tanks so the lord can be OP."
 
-**Stand Alone.** For each empty place on the team: +2 health, +1 attack, +1 defense. There is always one, because of the burden, and three if you fight alone.
+**Starts ahead.** Three marks and a first class on day one, while everyone else is untrained. On the usual one mark a day that means champion from bout 4 and legend from bout 7. A normal fighter gets there at bouts 6 and 8.
 
-**Challenge.** Once a bout, name a rival. They must come at you next turn. Your kill on your own turn is what pays, so you call them in, take the hit, and answer.
+**Retinue.** A teammate within two tiles **who did not attack this turn** lends the noble strength until your next turn. What they lend depends on the mark they have trained most:
 
-**Burden:** never more than three on the team. If the noble dies the run ends, so your strongest piece is also the one you can't lose.
+| Trained most | Lends | Untrained | First class | Champion |
+|---|---|---|---|---|
+| **Iron** | Defense | +1 | +2 | +3 |
+| **Lore** | Health back each turn | 3 | 5 | 8 |
+| **Might** | Attack | +3 | +5 | +8 |
+| **Wind** | Speed | +2 | +3 | +5 |
+| **Eye** | Critical chance | +10 | +15 | +25 |
 
-**How it plays:** do you buy a helper, or keep the empty place and the strength? Can you win it all alone?
+- **Two of a kind don't add up.** The stronger one counts, so three helpers means three different gifts.
+- **Healing, netting, shoving and blocking are not attacks,** and neither is striking back when hit. So supports and tanks lend all day, and a striker has to choose between their own blow and yours.
+- **Raising your helpers raises your noble.** They are part of the build, not baggage.
 
-**Does it hold up?** The noble against four ordinary gladiators of the circuit, all attacking at once. Plain arithmetic, no misses or criticals:
+**Challenge.** Once a bout, name a rival. They must come at you next turn. Kills pay on your own turn, so you call them in, take the hit, and answer.
 
-| Alone against four | Health | Result |
-|---|---|---|
-| Bout 1, first class | 29 | Wins with 9 left |
-| Bout 4, champion | 36 | Wins with 18 left |
-| Bout 7, legend | 45 | Wins with 21 left |
+**Burden:** nobody else on the team can become a legend, and if the noble dies the run ends. Your strongest piece is also the one you can't lose. Rivals who can't hurt the noble will go for the helpers, and each one lost makes the noble smaller.
 
-With two helpers on the team (one empty place) but nobody helping, the noble falls to the same four in bout 1. So going alone is possible and tight at first, before captains, hazards or team types. **Risk:** it may get too safe later, so this is a case for the simulator.
+**How it plays:** you walk a small formation across the sand with a monster in the middle. Everything the other team does is about pulling it apart.
 
-**What it gives up:** the noble skips the "weakish" part of the story. The two helpers still live it.
+**Does it hold up?** The noble alone against the ordinary gladiators of each circuit, all attacking at once. Plain arithmetic, no misses or criticals. A captain here is my own guess at one.
+
+| Bout | Lent | Against four | Against a captain |
+|---|---|---|---|
+| 1 | Nothing | Falls | Wins, 15 of 23 health left |
+| 1 | Iron and Lore | Wins with 2 of 23 left | Wins, 19 left |
+| 4 | Nothing | Falls | Wins, 10 of 30 left |
+| 4 | Iron and Lore | Wins with 15 of 30 left | Wins, 19 left |
+| 4 | Might, or Wind | Falls | Wins, 20 left |
+| 7 | Nothing | Wins with 4 of 39 left | Wins, 28 left |
+| 7 | Iron and Lore | Wins with 27 of 39 left | Wins, unhurt at the end |
+| 7 | Might, or Wind | Wins with 4 left | Wins in one round, not two |
+
+So the helpers really are what makes the noble a monster. **Iron and Lore beat crowds, Might and Wind beat captains.** That is a real choice, and you know from the road map which one is coming. A first version lent the same number for every mark, and Iron was better than everything else, which is why it lends least.
+
+**What it gives up:** the noble skips the "weakish" part of the story. The helpers still live it.
 
 **Four teams to build**
 
-| Team | Who | How it wins | What beats it |
+| Team | Helpers | How it wins | What beats it |
 |---|---|---|---|
-| **One Against All** | Noble alone, General. The Wall and the Undying | +6 health, +3 attack, +3 defense. One upkeep, one set of gear, so freedom can really be bought | Casters and the Coven, who ignore armor |
-| **The Keeper** | Warrior noble, one Surgeon | Two empty places and healing every turn. Outlasts anyone, best in endurance bouts | The Pack, who go around you to the surgeon |
-| **The Bait** | General noble, two Mages or Archers | Challenge drags the captain out of their line, and the other two shoot them | Long Reach, who never come close |
-| **The Headliner** | Swordmaster noble, a Netter, a showpiece | The netter pins, the noble finishes, the roar stays high and gifts rain | The Killers, in a straight race |
+| **The Throne** | Shield, Surgeon, Netter | The noble walks into the middle and nothing makes them leave. Wins slowly and safely | Casters, who ignore armor, and the crowd's patience |
+| **The Bodyguard** | Two Shields, one trained toward Might, and a Surgeon | The noble is a fragile mage or archer. The tanks block the way and lend at the same time | Long Reach, who shoot over the tanks |
+| **The Executioner** | Rider, Hexer, Netter | Speed and crits on a pinned captain. High roar, short bouts | The Pack: too many bodies, no armor |
+| **The Second Blade** | Shield, Surgeon, and one real striker | The striker lends Might on big targets and attacks on small ones. Two threats, never both at full strength | The Killers, who only need one of them |
 
 ## 2. The Banner
 
@@ -97,7 +120,7 @@ No fighter can get more than one extra mark a circuit, counting both this and a 
 
 *The empire keeps monsters for the show. You are the only one they listen to.*
 
-**A hunter, not a helper.** The noble carries a bow and shoots first. That is the difference from the Banner, who stands behind and gives orders.
+**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. That is the difference from the Banner, who stands behind and gives orders. The weapon is open: a bow marks from safety, while a sword or lance hits harder and puts the noble in the middle of the pack.
 
 **Sic 'em.** The last rival your noble hit is the prey. Beasts going for the prey move 2 tiles further and get +10 critical chance. Hit the right one first and the pack arrives all at once.
 
@@ -142,8 +165,8 @@ Eight kinds and three tempers make 24 monsters to raise. **Epithets work as they
 
 | Pack | Beasts | How it wins | What beats it |
 |---|---|---|---|
-| **The Hunt** | Two Hounds and a Winged, all Stalkers | Your arrow picks one rival, three beasts land on them and get out again | Iron Wall. Fangs bounce off armor |
-| **The Nest** | Spider and Dead one as Shells, an Eye | A wall of bodies you and the Eye shoot over | Long Reach and the Coven |
+| **The Hunt** | Two Hounds and a Winged, all Stalkers | Your hit picks one rival, three beasts land on them and get out again | Iron Wall. Fangs bounce off armor |
+| **The Nest** | Spider and Dead one as Shells, an Eye | A wall of bodies you and the Eye fight from behind. Wants a bow, magic or a long lance | Long Reach and the Coven |
 | **The Storm** | Two Winged and an Eye | Fights from over the pits, where nobody can follow | Archers, badly |
 | **The Hatchery** | The egg, a Spider Shell, a Horned Brute | Two fight as three until the egg hatches at bout 3. Then you have a Gorgon far earlier than anything like it | Anyone, for the first two bouts |
 
@@ -168,10 +191,12 @@ Rules to hold every house to. The teams above are first guesses at passing them,
 
 **How we'd check:** play every team against every enemy type in the fight simulator. No team should win most against all ten, and no house should have one team far ahead of its others.
 
-**Where I expect trouble:** One Against All and The Chosen One both put everything in one fighter, which this game's growth rewards. If they come out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power.
+**Where I expect trouble:** The Warlord and the Banner's Chosen One both put everything in one fighter, which this game's growth rewards. If they come out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power.
+
+**Keeping those two apart:** the Warlord's star is always the noble, is strong from day one, and is fed by people standing near. The Banner's star is someone you found, starts as nobody, and is fed by marks and orders.
 
 ## Things I'd test first
 
-1. **The Warlord alone:** fun, or safe and dull?
+1. **The Warlord's formation:** fun to walk around, or fiddly on a small map? And do the helpers' turns feel worth taking?
 2. **Rivals going for the Banner first:** tense, or a chore?
 3. **A pack of three rushing one rival on turn 1.** Teams start close together, so Sic 'em may be too much.
