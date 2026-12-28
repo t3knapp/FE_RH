@@ -63,3 +63,4 @@ A returning champion from your own past leads a team built around their class: a
 - No team type twice in one circuit, on any road.
 - The first fight of a run is never danger 3, the Killers, or the Giant.
 - Every type must be beatable by any four people without a special item. Test this by playing each with a bland team.
+- Captains keep a low critical chance, except in the Killers. One critical from a captain takes about half a legend's health.

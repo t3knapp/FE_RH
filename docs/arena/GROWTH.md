@@ -19,7 +19,7 @@ A lesson brings each step forward by one bout. The champion you play best for ge
 
 One axe fighter against an **ordinary gladiator from circuit 1**, in starting numbers:
 
-| | Health | Attack | Speed | Defense | Hits to down them | Hits you can take |
+| | Health | Attack | Speed | Defense | Hits to down them | Hits it takes to down you |
 |---|---|---|---|---|---|---|
 | Bout 1, untrained | 17 | 9 | 4 | 2 | **4** | **3** |
 | Bout 3, first class | 23 | 14 | 7 | 5 | 2 | 5 |
@@ -28,7 +28,7 @@ One axe fighter against an **ordinary gladiator from circuit 1**, in starting nu
 
 And against what you actually meet at the end:
 
-| Bout 8, legend against | Hits to down them | Hits you can take |
+| Bout 8, legend against | Hits to down them | Hits it takes to down you |
 |---|---|---|
 | An ordinary circuit 3 gladiator | 2, in one round | 6 |
 | A circuit 3 captain | 3, over two rounds | 4 |
