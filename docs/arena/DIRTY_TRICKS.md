@@ -1,6 +1,6 @@
 # Dirty Tricks
 
-**A gameplay set, first version, 2026-12-28. Tyler has not played it yet.** Tyler: "What about more supporting roles, trappers, enchanters, debuffers".
+**A gameplay set, first version, 2026-12-28.** Tyler: "Dirty tricks seems alright", and "seems like buffer may be weak but idk". Tyler: "What about more supporting roles, trappers, enchanters, debuffers".
 
 Play it: [Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo).
 

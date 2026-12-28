@@ -13,7 +13,7 @@ Tyler wants several ways to fight, stored by name, to compare by playing.
 | Set | In one line | Where it stands |
 |---|---|---|
 | **[Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM)** | One fighter sets up, the next finishes, the crowd pays for one move more | "Seems kinda fun. Let's keep this as a possible gameplay set." The encore itself "feels too free". The rest of this file |
-| **[Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo)** | A trapper, an enchanter and a hexer pile troubles on rivals until they come undone | New, waiting for Tyler. [DIRTY_TRICKS.md](DIRTY_TRICKS.md) |
+| **[Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo)** | A trapper, an enchanter and a hexer pile troubles on rivals until they come undone | "Seems alright." The enchanter may be weak, being fixed. [DIRTY_TRICKS.md](DIRTY_TRICKS.md) |
 
 Tyler said "meh" to secret stances, stamina, and an arena that does the killing.
 
