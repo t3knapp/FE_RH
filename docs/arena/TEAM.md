@@ -11,14 +11,14 @@ You pick one of **four houses** at the start of a run. Each plays differently, a
 | **The Duelist** | Sword, quick | **Challenge:** once a bout, one enemy must come at you next turn | The crowd expects you: lose 2 roar if your noble has not attacked by the end of turn 2 |
 | **The Castellan** | Lance, armored | **Stand firm:** you and allies beside you cannot be shoved | Slow, and your armor costs 1 coin a day to mend |
 | **The Scholar** | Magic | **Study:** see everything about every fight in the circuit from its first day | Fragile. Can shove almost nobody |
-| **The Huntmaster** | Bow | **Mark:** once a bout, mark an enemy. The first ally to attack them is sure to crit | Nobody trusts you: fighters cost 5 more to buy |
+| **The Huntmaster** | Bow | **Mark:** once a bout, mark an enemy. The first ally to attack them gets +30 critical chance | Nobody trusts you: fighters cost 5 more to buy |
 
 **What each one pushes you toward**
 
 - **Duelist:** a small, fast team that lives on roar. Challenge pulls a captain onto your spikes.
 - **Castellan:** heavies who own the middle of the arena while everyone else gets thrown around.
 - **Scholar:** planning. You know every enemy from the first day, so you train and shop for exactly them.
-- **Huntmaster:** setups. A sure crit is a point of roar and often a kill, so anyone can be the star.
+- **Huntmaster:** setups. A likely crit is a point of roar and often a kill, so anyone can be the star.
 
 Your noble trains and changes class like anyone else.
 
