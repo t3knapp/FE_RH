@@ -46,3 +46,5 @@
 2026-12-27 - Tyler chose the full loop as the next goal, story after it. Tyler uploaded the real game, so tests now run on it (never commit it). Version 3 makes idling lose. Wrote `docs/LOOP.md` and chapter 2 on paper. Next: Tyler's OK to build it.
 
 2026-12-27 - Tyler approved building the loop as a spike. Version 5 joined chapter 1 to chapter 2; version 6 added the evening, training and skills. Scripted runs: every split wins, no evening usually loses. Next: Tyler plays version 6 and says whether the evening is a hard choice.
+
+2026-12-27 - Tyler played version 6 and likes it so far. Notes: classes come too late, loot and the smith need design, separate time per worker, makeshift defenses, and chapter 2 has too few enemies and feels like chapter 1. Wrote the proposal in `docs/NEXT.md`. Next: Tyler's OK to build version 7 from it.

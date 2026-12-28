@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-27 - First cool class by chapter 3 or 4; separate time for each worker
+
+- **Why:** Tyler, after playing version 6, worried that classes would come too late, and wanted the smith, healer and scavenger to work at the same time. Tyler also wants makeshift defenses. Claude suggested chapter 3 or 4 for the first class and fixed spots for defenses; Tyler: "Yeah, that sounds pretty good."
+- **Still a proposal:** every number, ten chapters, and the new chapter 2 in `NEXT.md`.
+- **Alternatives rejected:** one shared pool of hours; classes from level 8
+
 ## 2026-12-27 - Next is one full loop, story after it
 
 - **Why:** Tyler: "let's work out the full loop" and "let's wait on story until full loop done". Chapter 2 uses a placeholder enemy.
