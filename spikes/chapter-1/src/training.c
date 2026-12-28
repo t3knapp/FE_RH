@@ -52,19 +52,25 @@ void Training_Learn(struct Unit * unit, int subject, int points)
 
     unit->supports[UNIT_TRAINING + subject] += points;
 
-    if (before >= RANK_D || after < RANK_D)
+    if (after == before)
         return;
 
-    if (subject == SUBJECT_AXE)
+    if (subject == SUBJECT_AXE && before == RANK_E)
     {
         unit->maxHP += AXE_D_HEALTH;
         unit->curHP += AXE_D_HEALTH;
         unit->supports[UNIT_LEFT_HEALTH] += AXE_D_HEALTH;
     }
 
-    /* The first three subjects are numbered like the game's weapon types. */
-    if (subject <= SUBJECT_AXE && unit->ranks[subject] == 0 && unit->pClassData->baseRanks[subject] != 0)
-        unit->ranks[subject] = 1;
+    /* The first three subjects are numbered like the game's weapon types.
+       Weapon ranks follow training, so better weapons need it. */
+    if (subject <= SUBJECT_AXE && unit->pClassData->baseRanks[subject] != 0)
+    {
+        int needed = after == RANK_C ? WPN_EXP_C : WPN_EXP_D;
+
+        if (unit->ranks[subject] < needed)
+            unit->ranks[subject] = needed;
+    }
 }
 
 /* What somebody already knew before the siege. */
@@ -111,6 +117,9 @@ void Hook_BattleSkills(struct BattleUnit * self, struct BattleUnit * foe)
 
     if (self->weaponBefore == 0)
         return;
+
+    if (ITEM_INDEX(self->weaponBefore) == unit->supports[UNIT_FITTED])
+        self->battleAttack += FIT_DAMAGE;
 
     if (self->weaponType == ITYPE_SWORD && attacked)
     {

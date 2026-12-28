@@ -48,3 +48,5 @@
 2026-12-27 - Tyler approved building the loop as a spike. Version 5 joined chapter 1 to chapter 2; version 6 added the evening, training and skills. Scripted runs: every split wins, no evening usually loses. Next: Tyler plays version 6 and says whether the evening is a hard choice.
 
 2026-12-27 - Tyler played version 6 and likes it so far. Notes: classes come too late, loot and the smith need design, separate time per worker, makeshift defenses, and chapter 2 has too few enemies and feels like chapter 1. Wrote the proposal in `docs/NEXT.md`. Next: Tyler's OK to build version 7 from it.
+
+2026-12-27 - Tyler approved version 7. Built: the crowd in chapter 2, toppling ladders, separate hours, battered weapons, smithing, barricades. Scripted runs: busy evenings with healing usually win, idle ones lose. Next: Tyler plays it. Then version 8: chapter 3, class changes, stakes and the archer tower.

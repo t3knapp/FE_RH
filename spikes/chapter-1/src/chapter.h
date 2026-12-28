@@ -2,10 +2,15 @@
 #define CHAPTER_H
 
 /* Flags up to 40 are cleared when a chapter starts. */
-enum { FLAG_SALVAGE = 20, FLAG_BOW, FLAG_SACKED, FLAG_STORES, FLAG_GUNDA, FLAG_FENN, FLAG_CHARGE };
+enum { FLAG_SALVAGE = 20, FLAG_BOW, FLAG_SACKED, FLAG_STORES, FLAG_GUNDA, FLAG_FENN, FLAG_CHARGE,
+    FLAG_LADDER_WEST, FLAG_LADDER_EAST = FLAG_LADDER_WEST + 2 }; /* two bits each: turns a toppled ladder stays down */
 
 /* Changes 0 and 1 belong to the two halves of the gate. */
-enum { CHANGE_SALVAGE = 2, CHANGE_BOW, CHANGE_STORES, CHANGE_WALL, CHANGE_LADDER_WEST, CHANGE_LADDER_EAST };
+enum {
+    CHANGE_SALVAGE = 2, CHANGE_BOW, CHANGE_STORES, CHANGE_WALL, CHANGE_LADDER_WEST, CHANGE_LADDER_EAST,
+    CHANGE_BARRICADE,                         /* four: two in the west breach, two on the stairs */
+    CHANGE_BROKEN = CHANGE_BARRICADE + 4,     /* the same four after breaking */
+};
 
 /* AI_PLAN_THRONE and AI_PLAN_INFIRMARY are added to the end of the game's table. */
 enum {
@@ -27,6 +32,7 @@ enum {
     SIEGE_GUNDA_DEAD, SIEGE_FENN_DEAD, SIEGE_CAPTAIN_DEAD,
     SIEGE_SACKED,
     SIEGE_WALL, /* the west wall is repaired */
+    SIEGE_BARRICADE_WEST, SIEGE_BARRICADE_STAIRS,
     SIEGE_COUNT,
 };
 
@@ -34,7 +40,7 @@ int Siege_Get(int what);
 void Siege_Set(int what, int value);
 
 /* Each unit's own spare save bytes. The game uses them for supports, which nobody has here. */
-enum { UNIT_LEFT_HEALTH = 0, UNIT_TRAINING = 1 };
+enum { UNIT_LEFT_HEALTH = 0, UNIT_TRAINING = 1, UNIT_FITTED = 6 /* the weapon Gunda fitted to them */ };
 
 enum { SUBJECT_SWORD, SUBJECT_LANCE, SUBJECT_AXE, SUBJECT_ARMOR, SUBJECT_SIEGE, SUBJECT_COUNT };
 enum { RANK_E, RANK_D, RANK_C };
@@ -54,6 +60,9 @@ void Training_Learn(struct Unit * unit, int subject, int points);
 void Training_Begin(struct Unit * unit);
 bool Knows(struct Unit * unit, int subject, int rank);
 
+/* A weapon with only a few uses left. */
+#define BATTERED(item) (ITEM_INDEX(item) | BATTERED_USES << 8)
+
 struct Trap;
 struct Trap * GetGateHalf(int half);
 
@@ -68,6 +77,8 @@ void Ask_GateStands(void);
 void Ask_CacheOpened(void);
 void Ask_Sacked(void);
 
+void Ask_NobodyDied(void);
+
 void Do_CaptainCharge(void);
 void Do_ForgetSuspend(void);
 void Do_RememberSiege(void);
@@ -76,6 +87,7 @@ void Do_RemoveTheDead(void);
 void Do_BeginTraining(void);
 void Do_Evening(ProcPtr event);
 void Do_RestorePeople(void);
+void Do_WearLoot(void);
 void Ask_WallRepaired(void);
 void Ask_CaptainLives(void);
 void Start_FromEvening(void);

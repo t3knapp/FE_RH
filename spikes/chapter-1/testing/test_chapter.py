@@ -4,7 +4,7 @@
     python3 testing/test_chapter.py build/the-long-siege.gba [test names]
 
 Battle animations are switched off. Moves are written for the positions in tuning.toml
-version 6; after moving units, expect to update them.
+version 7; after moving units, expect to update them.
 """
 
 import struct
@@ -17,17 +17,28 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent.parent
 TUNING = tomllib.loads((HERE / "tuning.toml").read_text())
 TAMSIN, HARROD, ODO, JOSS, RAIDER = 0x01, 0x03, 0x0A, 0x11, 0x85
-JOBS = ["wake", "heal", "gate", "wall", "medicine", "tutor", "done"]
+WORKERS = {
+    "mirel": ["wren", "pell", "bram", "kesh", "heal", "strengthen"],
+    "gunda": ["gate", "wall", "barricade west", "barricade stairs", "mend", "fit", "forge"],
+    "fenn": ["rubble", "battlefield", "medicine", "village", "camp"],
+}
+HOME = [*WORKERS, "tutor", "train"]
+KINDS = {"forge": ["sword", "lance", "axe", "bow"], "battlefield": ["lance", "axe"]}
 SUBJECTS = ["sword", "lance", "axe", "armor", "siege"]
+BELOW_EAST_LADDER = (26, 16)
 EAST_LADDER, WEST_GAP, STAIRS, RUBBLE = (25, 16), (6, 12), 0x2D, 0x1C
+FIT = TUNING["evening"]["fit_damage"]
 IRON_LANCE, CANNOT_REACH = 7, 0xFF  # its might; an attack from out of reach
+BARRICADES, BLOCKED = {"west": [(6, 11), (6, 13)], "stairs": [(15, 8), (17, 8)]}, 0x1B
+IRON_SWORD, STEEL_LANCE, STEEL_AXE = 0x01, 0x16, 0x20
 HAND_AXE, JAVELIN, VULNERARY = 0x28, 0x1C, 0x6C
 
 PLAY_STATE, BATTLE_STATE, TRAPS, ACTIVE_MESSAGE = 0x0202BCF0, 0x0202BCB0, 0x0203A614, 0x0202B6AC
 CHARACTERS, TERRAIN_MAP = 0x08803D64, 0x0202E4DC
 BATTLE_ACTOR, BATTLE_TARGET = 0x0203A4EC, 0x0203A56C
-ARMIES = {"blue": (0x0202BE4C, 8), "red": (0x0202CFBC, 12), "green": (0x0202DDCC, 4)}
-ACTED, DEAD = 0x2, 0x4
+ARMIES = {"blue": (0x0202BE4C, 8), "red": (0x0202CFBC, 40), "green": (0x0202DDCC, 4)}
+EVENING_TEXTS = ("JOB_", "COST_", "NAME_JOB_", "EVENING_", "MENU_", "NAME_MENU_")
+ACTED, DEAD, DROPS = 0x2, 0x4, 0x1000
 
 
 def message_names():
@@ -97,6 +108,7 @@ class Game:
                     at=(u[16], u[17]),
                     health=u[19],
                     items=u[30:40:2],
+                    uses=u[31:41:2],
                 )
 
     def unit(self, number):
@@ -116,20 +128,25 @@ class Game:
     def restarted(self):
         return self.turn == 0 and any(self.units("blue"))
 
+    def note_message(self):
+        """What the game is saying now. Remembers everything said outside the evening's menus."""
+        message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
+        if message and not message.startswith(("NAME_", *EVENING_TEXTS)) and message not in self.seen:
+            self.seen.append(message)
+            if message == "ENDING":
+                self.at_ending = {u["id"]: u for u in self.units("blue")}, self.gate(), self.chests()
+        return message
+
     def take_control(self, tries=250):
         """Press A through scenes and enemy turns until the cursor answers.
 
         False if a chapter began instead: the next one, or this one again after losing.
         """
         for i in range(tries):
-            message = self.names.get(struct.unpack("<I", self.read(ACTIVE_MESSAGE, 4))[0])
-            if message and message.startswith(("JOB_", "COST_", "NAME_JOB_", "EVENING_")):
+            message = self.note_message()
+            if message and message.startswith(EVENING_TEXTS):
                 self.spend_evening(**self.plan)
                 continue
-            if message and not message.startswith("NAME_") and message not in self.seen:
-                self.seen.append(message)
-                if message == "ENDING":
-                    self.at_ending = {u["id"]: u for u in self.units("blue")}, self.gate(), self.chests()
             first = {"TIP_ROOMS", "LADDERS_GOAL"} & set(self.seen)
             if first and self.seen[-1] not in first and self.restarted():
                 return False
@@ -144,7 +161,10 @@ class Game:
                 if self.cursor() != before:
                     self.press("D", 8)
                     return True
-            self.press("B" if i % 6 == 5 else "A", 21)  # B closes a menu that a stray A opened
+            # B closes a menu that a stray A opened. After losing, the save menu needs several A in a row.
+            self.press("B" if i % 6 == 5 and i < 100 else "A", 9)
+            self.note_message()
+            self.wait(12)
         raise AssertionError("the game stopped answering")
 
     def choose(self, start, entry):
@@ -152,30 +172,35 @@ class Game:
             self.press("D" if entry > start else "U", 8)
         self.press("A", 20)
 
-    def spend_evening(self, wake=(), jobs=(), tutor=None, train=None):
-        """Start on the top entry of the jobs menu and leave when the last unit has trained.
+    def spend_evening(self, tutor=None, train=None, **jobs):
+        """Start on the evening's first page and leave when the last unit has trained.
 
-        wake: names, in any order. jobs: from JOBS. tutor: a name. train: a subject by name; others learn swords.
+        mirel, gunda, fenn: lists of jobs from WORKERS. A job for somebody is a tuple: the job, the kind
+        of weapon if it has kinds, and the name. tutor: a name. train: a subject by name; others learn swords.
         """
         here = 0
-        if wake:
-            self.choose(here, 0)
-            for i, name in enumerate(TUNING["asleep"]):
-                if name in wake:
-                    self.choose(here, i)
-                    here = i
-            self.press("B", 20)
-            here = 0
-        for job in jobs:
-            self.choose(here, JOBS.index(job))
-            here = JOBS.index(job)
         awake = [n for n, u in TUNING["player"].items() if not self.unit(u["id"])["state"] & DEAD]
-        awake += [n for n in TUNING["asleep"] if n in wake]
+        woken = jobs.get("mirel", [])
+        awake += [n for n in TUNING["asleep"] if n in woken]
+        for worker, orders in jobs.items():
+            names = WORKERS[worker]
+            self.choose(here, HOME.index(worker))
+            here = HOME.index(worker)
+            line = 0
+            for order in orders:
+                job, *details = (order,) if isinstance(order, str) else order
+                self.choose(line, names.index(job))
+                line = names.index(job)
+                if job in KINDS:
+                    self.choose(0, KINDS[job].index(details.pop(0)))
+                if details:
+                    self.choose(0, awake.index(details[0]))
+            self.press("B", 20)
         if tutor:
-            self.choose(here, JOBS.index("tutor"))
+            self.choose(here, HOME.index("tutor"))
             self.choose(0, awake.index(tutor))
-            here = JOBS.index("tutor")
-        self.choose(here, JOBS.index("done"))
+            here = HOME.index("tutor")
+        self.choose(here, HOME.index("train"))
         for name in awake:
             self.choose(0, SUBJECTS.index((train or {}).get(name, "sword")))
         self.wait(60)
@@ -298,7 +323,7 @@ def ladders_go_up(game):
     assert "WARN_LADDER_EAST" in game.seen and game.terrain(*EAST_LADDER) != STAIRS
     game.end_turn()
     assert game.terrain(*EAST_LADDER) == STAIRS, "the ladder should be up on turn 3"
-    assert sum(u["at"][0] > 25 for u in game.units("red")) == 3, "three enemies should be below it"
+    assert sum(u["at"][0] > 25 for u in game.units("red")) == 1, "one enemy should be below it"
     game.end_turn()
     assert any(20 < u["at"][0] <= 25 and u["at"][1] < 18 for u in game.units("red")), "nobody climbed"
 
@@ -419,7 +444,7 @@ def losing_everyone_ends_it(game):
 
 
 def evening_reaches_the_battle(game):
-    """Five hours: wake two, heal, mend the gate, make medicine. A sixth job must be refused."""
+    """All of Mirel's and Gunda's hours. One job more for each must be refused."""
     people = {u["id"]: u for u in game.units("blue")}
     full = {key: (u["id"], u["stats"][0]) for group in ("player", "asleep") for key, u in TUNING[group].items()}
     left = TUNING["skip_to_evening"]["health"]
@@ -428,8 +453,8 @@ def evening_reaches_the_battle(game):
     for name, health in {**left, "wren": 18, "kesh": 9, "joss": 21, "harrod": 22}.items():
         assert people[full[name][0]]["health"] == health, name
     assert people[full["wren"][0]]["at"] == tuple(TUNING["asleep"]["wren"]["at"])
-    assert game.gate() == [TUNING["gate"]["health"]] * 2, "the gate should be whole"
-    assert game.terrain(*WEST_GAP) == RUBBLE, "there was no hour left for the west wall"
+    assert game.gate() == [TUNING["gate"]["health"]] * 2 + [TUNING["barricade"]["health"]] * 2, "gate, then stairs"
+    assert game.terrain(*WEST_GAP) == RUBBLE, "Gunda had no hour left for the west wall"
     assert sum(VULNERARY in u["items"] for u in people.values()) == 2
 
 
@@ -447,7 +472,7 @@ def suspend_keeps_the_castle(game):
     game.end_turn()
     game.end_turn()
     game.wait(200)
-    spots = [(15, 18), (16, 18), (6, 11), WEST_GAP, EAST_LADDER, (9, 12), (22, 5)]
+    spots = [(15, 18), (16, 18), (6, 11), WEST_GAP, EAST_LADDER, (9, 12), (22, 5), *BARRICADES["stairs"]]
     before = [game.terrain(*spot) for spot in spots], [(u["id"], u["health"]) for u in game.units("blue")]
     suspend_and_switch_off(game)
     for _ in range(3):
@@ -457,7 +482,8 @@ def suspend_keeps_the_castle(game):
 
 
 def skills_count_when_attacked(game):
-    """Harrod, tutored in lances, alone in the breach: 3 more damage and 6 more defense when attacked."""
+    """Harrod, tutored in lances, alone in the breach: 3 more damage and 6 more defense when attacked.
+    Gunda fitted his lance to him, for 2 more damage."""
     place(game, [(23, 5), (10, 12), (24, 5), (23, 6)])
     while True:
         assert game.end_turn(), "no turn ended with a fight for Harrod, so this run shows nothing"
@@ -467,8 +493,47 @@ def skills_count_when_attacked(game):
             break
     power, armor = data[0x14], data[0x17]
     triangle = [1, 0, -1][game.read(BATTLE_ACTOR + 0x50, 1)[0]]  # sword, lance, axe
-    assert attack == power + IRON_LANCE + triangle + TUNING["training"]["lance_d_attack"], (attack, power)
+    assert attack == power + IRON_LANCE + triangle + TUNING["training"]["lance_d_attack"] + FIT, (attack, power)
     assert defense == armor + TUNING["training"]["lance_c_defense"], (defense, armor)
+
+
+def toppling_stops_climbers(game):
+    """The ladder goes up on turn 3 and is pushed down at once, so nobody comes until turn 5."""
+    place(game, [(24, 16), (15, 7), (23, 5), (24, 5)])
+    game.end_turn()
+    game.end_turn()
+    place(game, [(24, 16)])  # wherever the fighting has left her
+    game.command(TAMSIN, 24, 16, 0)
+    assert game.terrain(*EAST_LADDER) != STAIRS and game.unit(TAMSIN)["state"] & ACTED, "Topple should use her turn"
+    game.end_turn()
+    assert game.terrain(*EAST_LADDER) != STAIRS, "the ladder should stay down for two turns"
+    assert not any(u["at"] == BELOW_EAST_LADDER for u in game.units("red")), "nobody should wait below it"
+    game.end_turn()
+    assert game.terrain(*EAST_LADDER) == STAIRS and any(u["at"] == BELOW_EAST_LADDER for u in game.units("red"))
+
+
+def workers_build_on_each_other(game):
+    """Fenn finds a steel axe for Odo, Gunda mends it, and she forges a sword for Joss from the salvage."""
+    odo, joss = game.unit(ODO), game.unit(JOSS)
+    assert (STEEL_AXE, 30) in zip(odo["items"], odo["uses"]), "the steel axe should be mended"
+    assert IRON_SWORD in joss["items"]
+    captain = game.unit(0x87)
+    assert (captain["items"][1], captain["uses"][1]) == (STEEL_LANCE, TUNING["evening"]["battered_uses"])
+    assert captain["state"] & DROPS, "the captain should drop the steel lance"
+
+
+def barricade_stands_until_broken(game):
+    assert [game.terrain(*spot) for spot in BARRICADES["west"]] == [BLOCKED] * 2
+    assert game.terrain(*WEST_GAP) == RUBBLE, "it should leave a gap"
+    traps = [i for i in range(8) if tuple(game.read(TRAPS + 8 * i, 2)) == BARRICADES["west"][0]]
+    traps = [i for i in traps if game.read(TRAPS + 8 * i + 2, 1)[0] == 2]
+    game.send(f"p {TRAPS + 8 * traps[0] + 3:x} 1")
+    for i, u in enumerate(game.units("red")):
+        if u["id"] == TUNING["enemy"]["south_brigands"]["id"]:
+            game.send(f"p {ARMIES['red'][0] + i * 0x48 + 0x10:x} 5")
+            game.send(f"p {ARMIES['red'][0] + i * 0x48 + 0x11:x} {11 if i % 2 else 10:x}")
+    game.end_turn()
+    assert [game.terrain(*spot) for spot in BARRICADES["west"]] == [RUBBLE, BLOCKED], "one hit should break one block"
 
 
 def repaired_wall_holds(game):
@@ -483,11 +548,18 @@ def repaired_wall_holds(game):
 FROM_EVENING = {
     ladders_go_up: {},
     ladders_idle_loses: {},
-    evening_reaches_the_battle: dict(wake=["wren", "kesh"], jobs=["heal", "gate", "medicine", "wall"]),
+    evening_reaches_the_battle: dict(
+        mirel=["wren", "kesh", "heal", "strengthen"], gunda=["gate", "barricade stairs", "wall"], fenn=["medicine"]
+    ),
     training_teaches: dict(tutor="tamsin", train={"tamsin": "siege", "odo": "axe"}),
-    skills_count_when_attacked: dict(tutor="harrod", train={"harrod": "lance"}),
-    repaired_wall_holds: dict(jobs=["wall"]),
-    suspend_keeps_the_castle: dict(jobs=["wall"]),
+    skills_count_when_attacked: dict(gunda=[("fit", "harrod")], tutor="harrod", train={"harrod": "lance"}),
+    repaired_wall_holds: dict(gunda=["wall"]),
+    suspend_keeps_the_castle: dict(gunda=["wall", "barricade stairs"]),
+    toppling_stops_climbers: {},
+    workers_build_on_each_other: dict(
+        fenn=["rubble", ("battlefield", "axe", "odo")], gunda=[("mend", "odo"), ("forge", "sword", "joss")]
+    ),
+    barricade_stands_until_broken: dict(gunda=["barricade west"]),
 }
 
 

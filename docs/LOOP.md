@@ -1,5 +1,7 @@
 # One full loop
 
+> This describes version 6. Since version 7 the evening works as in part 4 of [NEXT.md](NEXT.md).
+
 How one battle, one evening and the next battle play in the prototype. Agreed direction (Tyler, 2026-12-27): "let's work out the full loop", with story left until it works. Numbers are starting guesses. Building it needs Tyler's OK, because the first spike covered chapter 1 only.
 
 ## The question it answers

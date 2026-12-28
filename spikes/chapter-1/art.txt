@@ -396,3 +396,21 @@ ooooooooooooo...
 ..obbbbbbbbbbo..
 ..obkkkkkkkkbo..
 ..ob........bo..
+
+## BARRICADE
+.oo..........oo.
+otto..oooo..otto
+obttoottttoottbo
+.obttbbbbbbttbo.
+..obttookkttbo..
+...obttottbbo...
+ooooobtttbooooo.
+ottttttttttttttb
+obbbbbtttbbbbbbk
+ooooobttttoooook
+..oobttoottboo..
+.oobttookottboo.
+oobttttttttttboo
+otbobbbbbbbbobto
+obo.oooooooo.obo
+.o............o.

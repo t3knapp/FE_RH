@@ -31,7 +31,7 @@ MSG_FIRST = 0x1000
 CHARACTER_SIZE, CLASS_SIZE, CHAPTER_SIZE, MENU_ITEM_SIZE = 52, 84, 148, 36
 # Places in the game's table of map graphics: tile set 3, and the colours of Renais castle.
 CASTLE_PIECES, CASTLE_TILES, CASTLE_COLOURS, CASTLE_WATER, WATER_COLOURS = 24, 26, 72, 28, 25
-WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2, "BOW": 3, "STAFF": 4}
+WEAPON_RANK_SLOT = {"SWORD": 0, "LANCE": 1, "AXE": 2, "BOW": 3, "STAFF": 4, "ANIMA": 5}
 SUBJECTS = ("sword", "lance", "axe", "armor", "siege")  # in the order of chapter.h
 NO_SMALL_FACE = (0x60, 0x5D)  # villagers the game shows as a question mark in the unit window
 PLANS = {
@@ -99,13 +99,13 @@ def unit_lines(side, key, u):
     return [
         f"    {{ .charIndex = PID_{key.upper()}, .classIndex = CLASS_{u['class']},"
         f" .allegiance = {allegiance}, .level = {u['level']}, .xPosition = {x}, .yPosition = {y},"
-        f" .items = {{ {items} }}, .ai = {{ {ai} }} }},"
+        f" .itemDrop = {int(u.get('drops', False))}, .items = {{ {items} }}, .ai = {{ {ai} }} }},"
         for x, y in spots
     ]
 
 
-def write_generated(tuning, text, rows, wall, ladder, out):
-    where = {c: [(x, y) for y, row in enumerate(rows) for x, k in enumerate(row) if k == c] for c in "GHNC"}
+def write_generated(tuning, text, rows, wall, ladder, barricade, out):
+    where = {c: [(x, y) for y, row in enumerate(rows) for x, k in enumerate(row) if k == c] for c in "GHNCs"}
     stores, bow, salvage = sorted(where["C"], key=lambda p: p[1])
     chapter = tuning["chapter"]
     joss = tuning["player"]["joss"]
@@ -135,11 +135,17 @@ def write_generated(tuning, text, rows, wall, ladder, out):
         "SALVAGE_Y": salvage[1],
         "LADDERS_HOLD_TURNS": tuning["ladders"]["hold_turns"],
         "LADDER_TURN": tuning["ladders"]["ladder_turn"],
-        "MYRMIDON_TURN": tuning["ladders"]["myrmidon_turn"],
+        "LADDER_DOWN_TURNS": tuning["ladders"]["down_turns"],
+        "SOUTH_TURN": tuning["ladders"]["south_turn"],
+        "STAIRS_X": where["s"][0][0],
+        "STAIRS_Y": where["s"][0][1],
+        "TILE_STAIRS_LEFT": make_map.STAIRS["left"] * 4,
+        "TILE_STAIRS_RIGHT": make_map.STAIRS["right"] * 4,
+        "TILE_BARRICADE": barricade * 4,
+        "BARRICADE_HEALTH": tuning["barricade"]["health"],
         "MSG_SLEEPER_FIRST": MSG_FIRST + list(text).index(f"SLEEPER_{next(iter(tuning['asleep'])).upper()}"),
         **{name.upper(): value for name, value in tuning["training"].items()},
-        "EVENING_HOURS": tuning["siege"]["evening_hours"],
-        "REPAIR_SALVAGE": tuning["siege"]["repair_salvage"],
+        **{name.upper(): value for name, value in tuning["evening"].items()},
         "START_SALVAGE": tuning["siege"]["start_salvage"],
         "CACHE_SALVAGE": tuning["siege"]["cache_salvage"],
         **{f"WALL_{k}": v for k, v in zip(("X", "Y", "WIDE", "HIGH"), make_map.WALL_SPOT)},
@@ -161,12 +167,15 @@ def write_generated(tuning, text, rows, wall, ladder, out):
     groups = {}
     for side, key, u in everyone(tuning):
         for place in [{"group": side.capitalize()} | u] + ([u | u["also"]] if "also" in u else []):
-            groups.setdefault(place["group"], []).extend(unit_lines(side, key, place))
+            found = unit_lines(side, key, place)
+            # Climbers come one a turn, so their group is in order of turns.
+            groups.setdefault(place["group"], []).extend(zip(place.get("turns", [0] * len(found)), found))
     for name, chapter_two in (("units.inc", False), ("units2.inc", True)):
         units = ["/* Written by build.py from tuning.toml. Do not edit. */"]
         for group, entries in groups.items():
             if group.endswith("2") == chapter_two:
-                units += ["", f"CONST_DATA struct UnitDefinition Units_{group}[] = {{", *entries, "    { 0 },", "};"]
+                units += ["", f"CONST_DATA struct UnitDefinition Units_{group}[] = {{"]
+                units += [*(line for _, line in sorted(entries, key=lambda e: e[0])), "    { 0 },", "};"]
         (out / name).write_text("\n".join(units) + "\n")
 
     skip = dict(tuning["skip_to_evening"])
@@ -369,9 +378,10 @@ def draw_map(rom, symbols, rows):
         rom.read(asset(CASTLE_COLOURS), 320),
         rom.read(asset(WATER_COLOURS), 32),
     )
-    grid, wall, ladder = make_map.choose_tiles(rows, tiles, art.read_art(HERE / "art.txt"))
-    used = {tile for row in grid for tile in row} | {make_map.CHEST_OPEN, make_map.RUBBLE_TILES[0], *wall, ladder}
-    return make_map.map_bytes(grid), wall, ladder, *tiles.finish(used)
+    grid, wall, ladder, barricade = make_map.choose_tiles(rows, tiles, art.read_art(HERE / "art.txt"))
+    used = {tile for row in grid for tile in row} | {make_map.CHEST_OPEN, make_map.RUBBLE_TILES[0]}
+    used |= {*wall, ladder, barricade}
+    return make_map.map_bytes(grid), wall, ladder, barricade, *tiles.finish(used)
 
 
 def set_chapters(rom, symbols, ours, tuning, drawn, message):
@@ -447,13 +457,13 @@ def set_hooks(rom, symbols, ours):
     for i in range(3):
         rom.write_u32(plans + i * 4, address)
 
-    # Patch goes right below Seize and the two kinds of Attack.
+    # Patch and Topple go right below Seize and the two kinds of Attack.
     menu = symbols["gUnitActionMenuDef"][0] + 8
     items, start = [], rom.u32(menu)
     while rom.read(start, MENU_ITEM_SIZE) != bytes(MENU_ITEM_SIZE):
         items.append(rom.read(start, MENU_ITEM_SIZE))
         start += MENU_ITEM_SIZE
-    items.insert(3, rom.read(ours["Patch_MenuItem"], MENU_ITEM_SIZE))
+    items[3:3] = [rom.read(ours[name], MENU_ITEM_SIZE) for name in ("Patch_MenuItem", "Topple_MenuItem")]
     rom.write_u32(menu, rom.append(b"".join(items) + bytes(MENU_ITEM_SIZE)))
 
 
@@ -491,8 +501,8 @@ def main():
             symbols[name] = (int(address, 16), kind)
 
     rom = Rom(data)
-    layout, wall, ladder, config, colours, pieces, places = draw_map(rom, symbols, rows)
-    write_generated(tuning, text, rows, wall, ladder, out)
+    layout, wall, ladder, barricade, config, colours, pieces, places = draw_map(rom, symbols, rows)
+    write_generated(tuning, text, rows, wall, ladder, barricade, out)
     write_pictures(pieces, places, out)
     decomp = Path(args.decomp).resolve()
     code, ours = compile_code(decomp, out, symbols)

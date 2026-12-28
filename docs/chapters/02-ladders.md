@@ -1,5 +1,7 @@
 # Chapter 2: Ladders
 
+> Since version 7 the enemies and ladders here are out of date. See part 3 of [NEXT.md](../NEXT.md), and `tuning.toml` in the prototype for who comes when.
+
 Paper design for the loop prototype, 2026-12-27. Nothing here has been played. The enemy is a placeholder until the loop works. How chapter 1 and the evening feed into it is in [LOOP.md](../LOOP.md).
 
 ## In one paragraph

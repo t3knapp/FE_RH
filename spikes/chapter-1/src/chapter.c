@@ -42,6 +42,9 @@ CONST_DATA u16 Tiles_Rubble[] = { TILE_RUBBLE };
 CONST_DATA u16 Tiles_ChestOpen[] = { TILE_CHEST_OPEN };
 CONST_DATA u16 Tiles_Ladder[] = { TILE_LADDER };
 CONST_DATA u16 Tiles_Wall[] = { TILES_WALL };
+CONST_DATA u16 Tiles_Barricade[] = { TILE_BARRICADE };
+CONST_DATA u16 Tiles_StairsLeft[] = { TILE_STAIRS_LEFT };
+CONST_DATA u16 Tiles_StairsRight[] = { TILE_STAIRS_RIGHT };
 
 CONST_DATA struct MapChange Chapter_MapChanges[] = {
     { 0, GATE_X,     GATE_Y, 1, 1, Tiles_Rubble },
@@ -52,6 +55,15 @@ CONST_DATA struct MapChange Chapter_MapChanges[] = {
     { CHANGE_WALL, WALL_X, WALL_Y, WALL_WIDE, WALL_HIGH, Tiles_Wall },
     { CHANGE_LADDER_WEST, LADDER_WEST_X, LADDER_WEST_Y, 1, 1, Tiles_Ladder },
     { CHANGE_LADDER_EAST, LADDER_EAST_X, LADDER_EAST_Y, 1, 1, Tiles_Ladder },
+    { CHANGE_BARRICADE + 0, BREACH_X, BREACH_Y - 1, 1, 1, Tiles_Barricade },
+    { CHANGE_BARRICADE + 1, BREACH_X, BREACH_Y + 1, 1, 1, Tiles_Barricade },
+    { CHANGE_BARRICADE + 2, STAIRS_X,     STAIRS_Y, 1, 1, Tiles_Barricade },
+    { CHANGE_BARRICADE + 3, STAIRS_X + 2, STAIRS_Y, 1, 1, Tiles_Barricade },
+    /* Last, because the game breaks a wall with the last change that covers it. */
+    { CHANGE_BROKEN + 0, BREACH_X, BREACH_Y - 1, 1, 1, Tiles_Rubble },
+    { CHANGE_BROKEN + 1, BREACH_X, BREACH_Y + 1, 1, 1, Tiles_Rubble },
+    { CHANGE_BROKEN + 2, STAIRS_X,     STAIRS_Y, 1, 1, Tiles_StairsLeft },
+    { CHANGE_BROKEN + 3, STAIRS_X + 2, STAIRS_Y, 1, 1, Tiles_StairsRight },
     { -1 },
 };
 
@@ -65,6 +77,7 @@ CONST_DATA EventListScr Scene_Opening[] = {
     ENUN
     LOAD1(1, Units_Enemy)
     ENUN
+    ASMC(Do_WearLoot)
     SVAL(EVT_SLOT_1, JOSS_START_HEALTH)
     SET_HP(PID_JOSS)
     FADU(16)
@@ -200,7 +213,11 @@ LABEL(0)
 LABEL(1)
     IF_NOT(Ask_Sacked, 2)
     TIP(MSG_END_SACKED)
+    GOTO(4)
 LABEL(2)
+    IF_NOT(Ask_NobodyDied, 4)
+    TIP(MSG_END_ALIVE)
+LABEL(4)
     ASMC(Do_RememberSiege)
     FADI(16)
     MNC2(1)

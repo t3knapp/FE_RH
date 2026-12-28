@@ -1,5 +1,5 @@
 # Every number worth changing lives here. Edit, then run build.py.
-version = 6
+version = 7
 
 [chapter]
 title = "Ch.1: The Vanguard"  # a picture; tools/small_art.py spells it out
@@ -11,14 +11,28 @@ exp_multiplier = 2
 [ladders]                 # chapter 2
 title = "Ch.2: Ladders"
 hold_turns = 8
-ladder_turn = 3         # the ladders go up (shown one turn before)
-myrmidon_turn = 5       # the two late myrmidons appear (announced one turn before)
+ladder_turn = 3         # the ladders go up (shown one turn before), and one enemy climbs each every turn
+down_turns = 2          # how long a toppled ladder stays down
+south_turn = 5          # the second group at the gate appears (announced one turn before)
 
 [siege]
-evening_hours = 4       # one more if the gate stands, one more for a west wing cache
-repair_salvage = 2      # what one repair uses up
 start_salvage = 2       # what you have after chapter 1
 cache_salvage = 2       # what the west wing cache adds
+
+[evening]                 # each of the three has their own hours; salvage is shared
+hours_each = 2          # one more for: nobody died (Mirel), the gate stands (Gunda), a cache opened (Fenn)
+repair_salvage = 2
+barricade_salvage = 1
+mend_salvage = 1
+forge_salvage = 2
+fit_salvage = 2
+rubble_salvage = 2      # what Fenn finds in the rubble
+battered_uses = 5       # what is left on a weapon you find
+fit_damage = 2          # for its owner, with a weapon Gunda has fitted to them
+strengthen_health = 5
+
+[barricade]
+health = 18
 
 # Training: strong subjects give 3 points, others 2, weak ones 1; a tutor doubles that.
 [training]
@@ -242,6 +256,8 @@ level = 5
 at = [[15, 22]]
 stats = [24, 7, 4, 6, 2, 7, 1]
 weapon = "LANCE_JAVELIN"
+spare = "LANCE_STEEL"
+drops = true
 plan = "wait"
 also = { group = "Captain2", at = [[15, 24]], plan = "gate" }
 
@@ -256,61 +272,128 @@ weapon = "LANCE_IRON"
 plan = "throne"
 group = "Late"
 
-# Chapter 2. The three western soldiers come through the breach at once, or up a ladder if the
-# wall is repaired.
+# Chapter 2: a crowd. Whoever has "turns" comes one at a time, on those turns, up a ladder, or
+# through the breach if the west wall is still down. "drops" means the spare is loot, nearly broken.
 
-[enemy.ladder_west]
+[enemy.breach_soldiers]   # these three only come if the west wall is down
 id = 0x89
 name = "Soldier"
 class = "SOLDIER"
-level = 3
+level = 2
 group = "Breach2"
 at = [[5, 18], [4, 18], [5, 19]]
-stats = [19, 5, 2, 2, 0, 2, 0]
+stats = [18, 5, 2, 2, 0, 1, 0]
 weapon = "LANCE_IRON"
 plan = "throne"
-also = { group = "West2", at = [[5, 12], [5, 11], [5, 13]] }
 
-[enemy.ladder_east]
+[enemy.west_climbers]
 id = 0x8A
 name = "Soldier"
 class = "SOLDIER"
-level = 3
-group = "East2"
-at = [[26, 16]]
-stats = [19, 5, 2, 2, 0, 2, 0]
+level = 2
+group = "West2"
+turns = [3, 6]
+at = [[5, 12], [5, 12]]
+stats = [18, 5, 2, 2, 0, 1, 0]
 weapon = "LANCE_IRON"
 plan = "throne"
 
-[enemy.ladder_raiders]
-id = 0x8B
-name = "Brigand"
-class = "BRIGAND"
-level = 3
-group = "East2"
-at = [[26, 15], [26, 17]]
-stats = [21, 5, 2, 5, 0, 2, 0]
-weapon = "AXE_IRON"
-plan = "throne"
-
-[enemy.south_brigands]
-id = 0x8C
-name = "Brigand"
-class = "BRIGAND"
-level = 3
-group = "Enemy2"
-at = [[14, 25], [17, 25]]
-stats = [21, 5, 2, 5, 0, 2, 0]
-weapon = "AXE_IRON"
-plan = "gate"
-
-[enemy.myrmidons]
+[enemy.west_swordsmen]
 id = 0x8D
 name = "Myrmidon"
 class = "MYRMIDON"
 level = 3
-group = "Late2"
-at = [[4, 16], [4, 17]]
-stats = [18, 4, 7, 9, 2, 2, 1]
+group = "West2"
+turns = [4, 7]
+at = [[5, 12], [5, 12]]
+stats = [18, 5, 7, 9, 2, 2, 1]
 weapon = "SWORD_IRON"
 plan = "throne"
+
+[enemy.east_soldiers]
+id = 0x8B
+name = "Soldier"
+class = "SOLDIER"
+level = 2
+group = "East2"
+turns = [3]
+at = [[26, 16]]
+stats = [18, 5, 2, 2, 0, 1, 0]
+weapon = "LANCE_IRON"
+plan = "throne"
+
+[enemy.east_brigands]
+id = 0x8E
+name = "Brigand"
+class = "BRIGAND"
+level = 2
+group = "East2"
+turns = [4, 7]
+at = [[26, 16], [26, 16]]
+stats = [20, 5, 2, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "throne"
+
+# Magic goes straight through armor, so nobody can sit in a doorway for eight turns.
+[enemy.west_mage]
+id = 0x92
+name = "Mage"
+class = "MAGE"
+level = 3
+group = "West2"
+turns = [5]
+at = [[5, 12]]
+stats = [16, 4, 4, 4, 1, 1, 4]
+weapon = "ANIMA_FIRE"
+plan = "throne"
+
+[enemy.east_mage]
+id = 0x93
+name = "Mage"
+class = "MAGE"
+level = 3
+group = "East2"
+turns = [5]
+at = [[26, 16]]
+stats = [16, 4, 4, 4, 1, 1, 4]
+weapon = "ANIMA_FIRE"
+plan = "throne"
+
+[enemy.sergeant]
+id = 0x8F
+name = "Sergeant"
+class = "MYRMIDON"
+level = 5
+group = "East2"
+turns = [6]
+at = [[26, 16]]
+stats = [23, 6, 8, 9, 3, 4, 2]
+weapon = "SWORD_IRON"
+spare = "SWORD_STEEL"
+drops = true
+plan = "throne"
+
+[enemy.south_brigands]
+id = 0x90
+name = "Brigand"
+class = "BRIGAND"
+level = 2
+group = "Enemy2"
+at = [[14, 25], [17, 25]]
+stats = [20, 5, 2, 5, 0, 2, 0]
+weapon = "AXE_IRON"
+plan = "gate"
+also = { group = "South2", at = [[14, 23], [17, 23]] }
+
+[enemy.south_leader]
+id = 0x91
+name = "Brigand"
+class = "BRIGAND"
+level = 4
+group = "South2"
+at = [[15, 23]]
+stats = [24, 6, 3, 5, 0, 3, 0]
+weapon = "AXE_IRON"
+spare = "AXE_STEEL"
+drops = true
+plan = "gate"

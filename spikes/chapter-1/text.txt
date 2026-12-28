@@ -120,11 +120,11 @@ Marshal Roake"[A]
 
 ## END_GATE
 The main gate is still standing.
-That saves an hour tonight.[A]
+Gunda gets an extra hour tonight.[A]
 
 ## END_CACHE
 You searched the west wing.
-That saves an hour tonight.[A]
+Fenn gets an extra hour tonight.[A]
 
 ## END_SACKED
 The infirmary was sacked.
@@ -139,57 +139,22 @@ Ladders
 Hold for eight turns
 
 ## SCOUT
-The scout is back: "Ladders,
-west and east together, and[A]
-the gate. The first go up on
-turn three."[A]
-Spend the evening well. Nothing
+The scout is back: "Far more
+of them. Ladders, west and[A]
+east together, and the gate.
+The first go up on turn three."[A]
+Mirel, Gunda and Fenn each have
+their own hours tonight.[A]
+They share the salvage. Nothing
 is final until all have trained.[A]
 
 # The evening's menus. No [A] here, and at most 21 characters a line.
-
-## NAME_JOB_WAKE
-Wake someone
-
-## NAME_JOB_HEAL
-Tend wounds
-
-## NAME_JOB_GATE
-Mend main gate
-
-## NAME_JOB_WALL
-Mend west wall
-
-## NAME_JOB_MEDICINE
-Make medicine
-
-## NAME_JOB_TUTOR
-Tutor someone
-
-## NAME_JOB_DONE
-Go to training
-
-## COST_WAKE
-1 hour for each
-
-## COST_HOUR
-Costs 1 hour
-
-## COST_REPAIR
-1 hour, 2 salvage
 
 ## COST_DONE
 No cost
 
 ## COST_TAKEN
 Chosen. A undoes it.
-
-## JOB_WAKE
-Four fighters lie in
-the infirmary. Each
-one you wake fights
-tomorrow, at half
-health.
 
 ## JOB_HEAL
 Mirel fully heals the
@@ -198,13 +163,6 @@ three most hurt:
 ## JOB_GATE
 Both halves go back
 to full health.
-
-## JOB_WALL
-Closes the gap in the
-west wall. They will
-need a ladder there,
-and only one can
-climb at a time.
 
 ## JOB_MEDICINE
 Fenn makes two
@@ -327,8 +285,11 @@ Can use Patch beside
 the main gate.
 
 ## LADDERS_GOAL
-They are back, on every side.
-Hold the throne for eight turns.[A]
+They are back, many more than
+before. Hold for eight turns.[A]
+Some carry good weapons, shown
+in green in their inventory.[A]
+They drop those, nearly broken.[A]
 
 ## WARN_LADDER_EAST
 Ladders! One is going up on
@@ -340,11 +301,6 @@ A ladder is one tile wide.[A]
 And another in the west, on
 the wall you repaired.[A]
 
-## WARN_MYRMIDONS
-Two swordsmen are running for
-the west wall. They will be[A]
-there next turn.[A]
-
 ## LADDERS_WON
 They are pulling back again.
 The throne is yours.[A]
@@ -355,3 +311,193 @@ The main gate is still standing.[A]
 ## END_THANKS
 End of the test.
 What felt good? What did not?[A]
+
+## END_ALIVE
+Everyone is still breathing.
+Mirel gets an extra hour tonight.[A]
+
+## NAME_MENU_TUTOR
+Tutor someone
+
+## NAME_MENU_TRAIN
+Go to training
+
+## NAME_JOB_HEAL
+Tend wounds
+
+## NAME_JOB_STRENGTHEN
+Strengthen one
+
+## NAME_JOB_GATE
+Mend main gate
+
+## NAME_JOB_WALL
+Mend west wall
+
+## NAME_JOB_BARRICADE_WEST
+Barricade west
+
+## NAME_JOB_BARRICADE_STAIRS
+Barricade stairs
+
+## NAME_JOB_MEND
+Mend a weapon
+
+## NAME_JOB_FIT
+Fit a weapon
+
+## NAME_JOB_FORGE
+Forge a weapon
+
+## NAME_JOB_RUBBLE
+Search the rubble
+
+## NAME_JOB_BATTLEFIELD
+Search the field
+
+## NAME_JOB_MEDICINE
+Make medicine
+
+## NAME_JOB_VILLAGE
+Go to the village
+
+## NAME_JOB_CAMP
+Go to the old camp
+
+## MENU_MIREL
+The nurse. She wakes
+and heals people.
+
+## MENU_GUNDA
+The smith. She mends
+walls and weapons.
+Most jobs use up
+salvage.
+
+## MENU_FENN
+The herbalist. He
+makes medicine and
+searches outside for
+salvage and weapons.
+
+## MENU_TUTOR
+One unit learns twice
+as much tonight. This
+is free.
+
+## MENU_TRAIN
+Everyone awake trains
+one subject. Hours
+left over are lost.
+Salvage is kept.
+
+## JOB_STRENGTHEN
+Good food and a good
+night. One unit has 5
+more health tomorrow.
+
+## JOB_WALL
+Closes the west gap.
+They need a ladder
+there, and three
+fewer will come.
+
+## JOB_BARRICADE_WEST
+Leaves a gap one tile
+wide in the west
+breach. Brigands can
+break it.
+
+## JOB_BARRICADE_STAIRS
+Leaves a gap one tile
+wide on the stairs to
+the throne. Brigands
+can break it.
+
+## JOB_MEND
+One worn weapon is as
+good as new.
+
+## JOB_FIT
+One weapon hits for 2
+more, for good, but
+only in the hands of
+its owner.
+
+## JOB_FORGE
+A new iron weapon of
+any kind.
+
+## JOB_RUBBLE
+Fenn brings back 2
+salvage. Gunda can
+use it tonight.
+
+## JOB_BATTLEFIELD
+A steel weapon the
+enemy left behind,
+with 5 uses left.
+Gunda could mend it.
+
+## JOB_VILLAGE
+An angelic robe is
+hidden there. It
+gives 7 more health
+for good.
+
+## JOB_CAMP
+A killing edge, with
+5 uses left. A sword
+for someone trained
+to rank C.
+
+## EVENING_NO_GUNDA
+Gunda is dead. Others
+can still mend walls.
+
+## EVENING_SALVAGE_USED
+Gunda is using it
+
+## EVENING_WALL_DONE
+The wall is mended
+
+## EVENING_BARRICADED
+It has a barricade
+
+## EVENING_NOT_WORN
+Nothing worn to mend
+
+## EVENING_NO_WEAPON
+Carries no weapon
+
+## EVENING_FULL
+Carries too much
+
+## EVENING_CAN_USE
+Can use it now
+
+## EVENING_CANNOT_USE
+Cannot use it yet
+
+## TOPPLE_HELP
+Push the ladder down. It
+stays down for two turns.
+
+## TIP_TOPPLE
+One of them comes each turn, on
+each side, from turn three on.[A]
+Stand beside the top of a ladder
+and choose Topple. It takes the[A]
+whole turn, and nobody can climb
+there until it is back up.[A]
+
+## WARN_BREACH
+More will come through the
+breach in the west.[A]
+
+## WARN_SOUTH
+More brigands are on the road
+to the gate. They will be here[A]
+next turn. Their leader carries
+a steel axe. Kill him for it.[A]
+

@@ -114,7 +114,8 @@ LADDER_WEST, LADDER_EAST = (6, 12), (25, 16)
 
 
 def choose_tiles(rows, tiles, pictures):
-    """Tile numbers for every spot of the map, for the repaired west wall, and for a ladder.
+    """Tile numbers for every spot of the map, for the repaired west wall, and for a ladder
+    and a barricade.
 
     Adds the ones we need to the tile set.
     """
@@ -230,7 +231,9 @@ def choose_tiles(rows, tiles, pictures):
     left, top, wide, high = WALL_SPOT
     wall = [tile(x, y) for y in range(top, top + high) for x in range(left, left + wide)]
     rows = with_changes("L", [LADDER_WEST])
-    return grid, wall, tile(*LADDER_WEST)
+    ladder = tile(*LADDER_WEST)
+    barricade = tiles.picture(pictures["BARRICADE"], COBBLES, "yard", WALL_DAMAGED)
+    return grid, wall, ladder, barricade
 
 
 def map_bytes(tiles):

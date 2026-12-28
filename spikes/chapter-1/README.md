@@ -39,14 +39,14 @@ gcc -O2 -DM_CORE_GBA -DENABLE_VFS -o build/harness testing/harness.c -lmgba
 python3 testing/test_chapter.py build/the-long-siege.gba
 ```
 
-This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, losing everyone, what chapter 2 remembers, its ladders, the evening, training and skills. Name tests after the ROM to run only those. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
+This plays the chapter by script in about ten seconds: the opening, patching, the caches, the talks, the raider, winning, losing by doing nothing, losing the throne, losing Tamsin, losing everyone, what chapter 2 remembers, its ladders and toppling them, the evening, finding, mending and forging, the barricade, training and skills. Name tests after the ROM to run only those. Without the real game, `testing/make_stand_in.py` makes a substitute with blank menus; build from it with `--stand-in`. It is for tests only and must not be shared.
 
 ## Make the patch for Tyler's phone
 
 Tyler plays on an Android phone, in Pizza Boy Pro, so each version goes out as a small patch that they apply to their own US copy. It can be made without the game:
 
 1. Build the decomp twice (`make fireemblem8.gba -k`), in two copies of its folder: one with a `baserom.gba` of 16 MB of `0x00`, one with 16 MB of `0xFF`.
-2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v6.ups`
+2. `python3 tools/make_patch.py path/to/first path/to/second build/the-long-siege-v7.ups`
 
 The script compares the two results and stops if the version relies on any byte the decomp does not know. The patch carries the checksums of the clean game and of the result.
 
@@ -58,7 +58,7 @@ Press Start at the title and the chapter begins. If a chapter is suspended, the 
 
 ## Not in it yet
 
-Trinkets (so the captain drops nothing), gates you can open, new art or music. Portraits are borrowed from the original game.
+Class changes, stakes, archer towers, trinkets, gates you can open, new art or music. Portraits are borrowed from the original game.
 
 ## Map legend
 
@@ -70,6 +70,7 @@ Trinkets (so the captain drops nothing), gates you can open, new art or music. P
 
 ## Version log
 
+- **7** (2026-12-27): chapter 2 is a crowd. Up to 20 enemies, one up each side every turn from turn 3, and Topple pushes a ladder down for two turns. Mirel, Gunda and Fenn have their own hours and share the salvage; the tutor is free. Fenn scavenges, and Gunda mends, fits and forges weapons and builds barricades. Three enemies carry a steel weapon with 5 uses left and drop it. Training rank now decides which weapons somebody can use.
 - **6** (2026-12-27): the evening. Spend 4 to 6 hours on waking people, healing, repairs, medicine and tutoring, then everyone trains one subject. Skills count in battle, and units have their first ones from chapter 1 on. Every choice can be undone until the last unit has trained. Chapter 2's western soldiers start closer to the breach, because from further away they walked to a broken gate instead.
 - **5** (2026-12-27): chapter 1 leads into chapter 2, "Ladders", in the same castle. Wounds, each half of the gate, opened chests, items, levels and deaths carry over. No evening yet, so nobody heals. Holding L at the title skips to chapter 2.
 - **4** (2026-12-27): fixes from a review on the real game. The captain carries a javelin and hits the gate from behind the brigands, so Odo patching alone still wins but loses the gate and the infirmary. Harrod has a javelin that reaches over the gate. A suspended game now opens the game's menu, with Resume Chapter first, and Restart Chapter no longer plays the original story. The title is a picture and now says "Ch.1: The Vanguard". Gunda and Fenn have faces in the unit window. The camera shows the infirmary when it is sacked.
@@ -80,6 +81,23 @@ Trinkets (so the captain drops nothing), gates you can open, new art or music. P
 ## What Tyler said
 
 - Version 1 (2026-12-25): "it works and is a good proof of concept". The castle felt boring and empty. It was not clear whether fixing the gate is an action: the tip told them to choose Patch before the command existed.
+
+## Seen in scripted runs of version 7, on the real game
+
+The same simple player, chapter 2 from the evening. Three runs each way. It never topples a ladder.
+
+| Evening | Won on the stairs | Won spread out |
+|---|---|---|
+| Nothing | 0 of 3 | not run |
+| Heal only | 1 of 3 | 0 of 3 |
+| Mirel only: wake Bram and Kesh, heal | 2 of 3 | not run |
+| Everyone busy, but nobody healed | 0 of 3 | 0 of 3 |
+| Everyone busy: mend gate and wall | 3 of 3 | 3 of 3 |
+| Everyone busy: mend a steel lance, forge a sword | 2 of 3 | 3 of 3 |
+| Everyone busy: both barricades | 3 of 3 | 3 of 3 |
+| Everyone busy: killing edge for Kesh, mend gate | 3 of 3 | 3 of 3 |
+
+Before the two mages were added, standing on the stairs won even after an evening of doing nothing. An enemy below a toppled ladder does not wait there: he walks round to the main gate.
 
 ## Seen in scripted runs of version 6, on the real game
 

@@ -5,6 +5,7 @@
 #include "global.h"
 #include "bmbattle.h"
 #include "bmio.h"
+#include "bmitem.h"
 #include "bmmap.h"
 #include "bmsave.h"
 #include "bmtrick.h"
@@ -30,6 +31,7 @@ static const u8 sSize[SIEGE_COUNT] = {
     [SIEGE_GUNDA_DEAD] = 1, [SIEGE_FENN_DEAD] = 1, [SIEGE_CAPTAIN_DEAD] = 1,
     [SIEGE_SACKED] = 1,
     [SIEGE_WALL] = 1,
+    [SIEGE_BARRICADE_WEST] = 1, [SIEGE_BARRICADE_STAIRS] = 1,
 };
 
 static int FirstFlag(int what)
@@ -128,6 +130,22 @@ static void ChangeMap(int change)
     EnableMapChange(change);
 }
 
+/* Two blocks with a gap between them. */
+static void RaiseBarricade(int first)
+{
+    static const u8 sPlaces[][2] = {
+        { BREACH_X, BREACH_Y - 1 }, { BREACH_X, BREACH_Y + 1 },
+        { STAIRS_X, STAIRS_Y }, { STAIRS_X + 2, STAIRS_Y },
+    };
+    int i;
+
+    for (i = first; i < first + 2; i++)
+    {
+        ChangeMap(CHANGE_BARRICADE + i);
+        AddTrap(sPlaces[i][0], sPlaces[i][1], TRAP_OBSTACLE, BARRICADE_HEALTH);
+    }
+}
+
 /* At the start of chapter 2, while the screen is still black. */
 void Do_RestoreCastle(void)
 {
@@ -159,6 +177,12 @@ void Do_RestoreCastle(void)
 
     if (Siege_Get(SIEGE_WALL))
         ChangeMap(CHANGE_WALL);
+
+    if (Siege_Get(SIEGE_BARRICADE_WEST))
+        RaiseBarricade(0);
+
+    if (Siege_Get(SIEGE_BARRICADE_STAIRS))
+        RaiseBarricade(2);
 
     RefreshTerrainBmMap();
     UpdateRoofedUnits();
@@ -208,6 +232,35 @@ void Do_RestorePeople(void)
 
     RefreshEntityBmMaps();
     RefreshUnitSprites();
+}
+
+/* What an enemy will drop is nearly broken. It is always the last thing they carry. */
+void Do_WearLoot(void)
+{
+    int i;
+
+    for (i = FACTION_RED + 1; i < FACTION_RED + 50; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (UNIT_IS_VALID(unit) && (unit->state & US_DROP_ITEM))
+            unit->items[GetUnitItemCount(unit) - 1] = BATTERED(unit->items[GetUnitItemCount(unit) - 1]);
+    }
+}
+
+void Ask_NobodyDied(void)
+{
+    int i;
+
+    gEventSlots[EVT_SLOT_C] = TRUE;
+
+    for (i = 1; i < 0x40; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (UNIT_IS_VALID(unit) && (unit->state & US_DEAD))
+            gEventSlots[EVT_SLOT_C] = FALSE;
+    }
 }
 
 void Ask_WallRepaired(void)

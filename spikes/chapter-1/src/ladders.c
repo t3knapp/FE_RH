@@ -2,12 +2,17 @@
    docs/chapters/02-ladders.md is the design. */
 
 #include "global.h"
+#include "bm.h"
+#include "bmmap.h"
+#include "bmmind.h"
+#include "bmudisp.h"
 #include "bmunit.h"
 #include "bmtrick.h"
 #include "chapterdata.h"
 #include "event.h"
 #include "eventinfo.h"
 #include "eventcall.h"
+#include "uimenu.h"
 #include "EAstdlib.h"
 #include "constants/characters.h"
 #include "constants/classes.h"
@@ -48,11 +53,173 @@ LABEL(1)
     LOAD1(1, Units_Breach2)
     ENUN
 LABEL(2)
+    ASMC(Do_WearLoot)
     FADU(16)
     CAMERA_CAHR(PID_MIREL)
     EVBIT_MODIFY(0)
     TIP(MSG_LADDERS_GOAL)
     ENDA
+};
+
+/* The ladders. Two flags hold how many more turns a toppled one stays down. */
+
+static const struct Ladder
+{
+    u8 x, y, outside;
+    u8 change, flag;
+    const struct UnitDefinition * climbers; /* one for each turn from LADDER_TURN on */
+} sLadders[] = {
+    { LADDER_WEST_X, LADDER_WEST_Y, LADDER_WEST_X - 1, CHANGE_LADDER_WEST, FLAG_LADDER_WEST, Units_West2 },
+    { LADDER_EAST_X, LADDER_EAST_Y, LADDER_EAST_X + 1, CHANGE_LADDER_EAST, FLAG_LADDER_EAST, Units_East2 },
+};
+
+enum { WEST, EAST };
+
+static int GetTurnsDown(const struct Ladder * ladder)
+{
+    return CheckFlag(ladder->flag) + CheckFlag(ladder->flag + 1) * 2;
+}
+
+static void SetTurnsDown(const struct Ladder * ladder, int turns)
+{
+    ClearFlag(ladder->flag);
+    ClearFlag(ladder->flag + 1);
+
+    if (turns & 1)
+        SetFlag(ladder->flag);
+
+    if (turns & 2)
+        SetFlag(ladder->flag + 1);
+}
+
+static void ShowMap(void)
+{
+    RefreshTerrainBmMap();
+    UpdateRoofedUnits();
+    RenderBmMap();
+}
+
+static void CountDown(const struct Ladder * ladder)
+{
+    int turns = GetTurnsDown(ladder);
+
+    if (turns > 0)
+        SetTurnsDown(ladder, turns - 1);
+
+    gEventSlots[EVT_SLOT_C] = turns <= 1;
+}
+
+/* The next enemy appears at the foot of the ladder, beside anyone still waiting there. */
+static void SendClimber(const struct Ladder * ladder)
+{
+    static const s8 sBeside[] = { 0, -1, 1, -2, 2 };
+    enum { SIZE = sizeof(struct UnitDefinition) / 4 };
+    struct UnitDefinition next[2];
+    int i;
+
+    /* A list of one. The compiler would copy these with functions the game does not have. */
+    for (i = 0; i < SIZE; i++)
+    {
+        ((u32 *) &next[0])[i] = ((const u32 *) &ladder->climbers[gPlaySt.chapterTurnNumber - LADDER_TURN])[i];
+        ((u32 *) &next[1])[i] = 0;
+    }
+
+    for (i = 0; i < ARRAY_COUNT(sBeside); i++)
+    {
+        if (gBmMapUnit[ladder->y + sBeside[i]][ladder->outside] != 0)
+            continue;
+
+        next[0].xPosition = ladder->outside;
+        next[0].yPosition = ladder->y + sBeside[i];
+        LoadUnits(next);
+        Do_WearLoot();
+        break;
+    }
+
+    RefreshEntityBmMaps();
+    RefreshUnitSprites();
+}
+
+static void RaiseLadder(const struct Ladder * ladder)
+{
+    if (IsMapChangeEnabled(ladder->change))
+        return;
+
+    ApplyMapChangesById(ladder->change);
+    EnableMapChange(ladder->change);
+    ShowMap();
+}
+
+static void Ask_WestComes(void)
+{
+    CountDown(&sLadders[WEST]);
+}
+
+static void Ask_EastComes(void)
+{
+    CountDown(&sLadders[EAST]);
+}
+
+static void Do_WestComes(void)
+{
+    if (Siege_Get(SIEGE_WALL)) /* without a wall they walk in */
+        RaiseLadder(&sLadders[WEST]);
+
+    SendClimber(&sLadders[WEST]);
+}
+
+static void Do_EastComes(void)
+{
+    RaiseLadder(&sLadders[EAST]);
+    SendClimber(&sLadders[EAST]);
+}
+
+/* A ladder that is up, with nobody on it, beside the unit. */
+static const struct Ladder * GetLadderBeside(struct Unit * unit)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_COUNT(sLadders); i++)
+    {
+        const struct Ladder * ladder = &sLadders[i];
+
+        if (ABS(unit->xPos - ladder->x) + ABS(unit->yPos - ladder->y) == 1
+            && IsMapChangeEnabled(ladder->change) && gBmMapUnit[ladder->y][ladder->x] == 0)
+            return ladder;
+    }
+
+    return NULL;
+}
+
+u8 Topple_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    if (gPlaySt.chapterIndex != 1 || (gActiveUnit->state & US_HAS_MOVED) || GetLadderBeside(gActiveUnit) == NULL)
+        return MENU_NOTSHOWN;
+
+    return MENU_ENABLED;
+}
+
+u8 Topple_OnSelect(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    const struct Ladder * ladder = GetLadderBeside(gActiveUnit);
+
+    RevertMapChange(ladder->change);
+    DisableMapChange(ladder->change);
+
+    /* That brought back the map as it was drawn, with the breach. */
+    if (ladder == &sLadders[WEST])
+        ApplyMapChangesById(CHANGE_WALL);
+
+    ShowMap();
+    SetTurnsDown(ladder, LADDER_DOWN_TURNS);
+
+    gActionData.unitActionType = UNIT_ACTION_WAIT;
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+/* build.py puts this right after Patch. */
+CONST_DATA struct MenuItemDef Topple_MenuItem = {
+    " Topple", 0, MSG_TOPPLE_HELP, 0, 0x6B, Topple_IsAvailable, 0, Topple_OnSelect, 0, 0, 0,
 };
 
 /* On turn 2 the player sees where the ladders will go up. */
@@ -62,45 +229,46 @@ static CONST_DATA EventListScr Scene_LaddersSeen[] = {
     STAL(40)
     CURE
     TIP(MSG_WARN_LADDER_EAST)
-    IF_NOT(Ask_WallRepaired, 0)
     CAMERA(LADDER_WEST_X, LADDER_WEST_Y)
     CUMO_AT(LADDER_WEST_X, LADDER_WEST_Y)
     STAL(40)
     CURE
-    TIP(MSG_WARN_LADDER_WEST)
-LABEL(0)
-    ENDA
-};
-
-static CONST_DATA EventListScr Scene_LaddersUp[] = {
-    CAMERA(LADDER_EAST_X, LADDER_EAST_Y)
-    TILECHANGE(CHANGE_LADDER_EAST)
-    LOAD1(1, Units_East2)
-    ENUN
-    STAL(30)
     IF_NOT(Ask_WallRepaired, 0)
-    CAMERA(LADDER_WEST_X, LADDER_WEST_Y)
-    TILECHANGE(CHANGE_LADDER_WEST)
-    LOAD1(1, Units_West2)
-    ENUN
+    TIP(MSG_WARN_LADDER_WEST)
+    GOTO(1)
+LABEL(0)
+    TIP(MSG_WARN_BREACH)
+LABEL(1)
+    TIP(MSG_TIP_TOPPLE)
+    ENDA
+};
+
+/* Every turn from LADDER_TURN on. */
+static CONST_DATA EventListScr Scene_TheyClimb[] = {
+    IF_NOT(Ask_EastComes, 0)
+    CAMERA(LADDER_EAST_X, LADDER_EAST_Y)
+    ASMC(Do_EastComes)
     STAL(30)
 LABEL(0)
+    IF_NOT(Ask_WestComes, 1)
+    CAMERA(LADDER_WEST_X, LADDER_WEST_Y)
+    ASMC(Do_WestComes)
+    STAL(30)
+LABEL(1)
     ENDA
 };
 
-static CONST_DATA EventListScr Scene_Horns2[] = {
-    CAMERA(BREACH_X, BREACH_Y)
-    CUMO_AT(BREACH_X, BREACH_Y)
-    STAL(40)
-    CURE
-    TIP(MSG_WARN_MYRMIDONS)
+static CONST_DATA EventListScr Scene_SouthSeen[] = {
+    CAMERA(GATE_X, GATE_Y + 4)
+    TIP(MSG_WARN_SOUTH)
     ENDA
 };
 
-static CONST_DATA EventListScr Scene_Myrmidons[] = {
-    CAMERA(BREACH_X, BREACH_Y)
-    LOAD1(1, Units_Late2)
+static CONST_DATA EventListScr Scene_South[] = {
+    CAMERA(GATE_X, GATE_Y + 4)
+    LOAD1(1, Units_South2)
     ENUN
+    ASMC(Do_WearLoot)
     STAL(30)
     ENDA
 };
@@ -123,9 +291,9 @@ LABEL(0)
 
 static CONST_DATA EventListScr When_Turn2[] = {
     TurnEventPlayer(0, Scene_LaddersSeen, LADDER_TURN - 1)
-    TurnEventPlayer(0, Scene_LaddersUp, LADDER_TURN)
-    TurnEventPlayer(0, Scene_Horns2, MYRMIDON_TURN - 1)
-    TurnEventPlayer(0, Scene_Myrmidons, MYRMIDON_TURN)
+    TurnEventPlayer_(0, Scene_TheyClimb, LADDER_TURN, LADDERS_HOLD_TURNS - LADDER_TURN)
+    TurnEventPlayer(0, Scene_SouthSeen, SOUTH_TURN - 1)
+    TurnEventPlayer(0, Scene_South, SOUTH_TURN)
     TurnEventPlayer(EVFLAG_WIN, Scene_Ending2, LADDERS_HOLD_TURNS + 1)
     END_MAIN
 };

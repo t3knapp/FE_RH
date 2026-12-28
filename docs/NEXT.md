@@ -1,6 +1,14 @@
 # After version 6: classes, loot and defenses
 
-**Proposal, 2026-12-27.** Written from Tyler's notes after playing version 6. Nothing here is built. Once Tyler has reacted, the agreed parts move into `CAMPAIGN.md`, `TRAINING.md` and `LOOP.md`.
+**Proposal, 2026-12-27.** Written from Tyler's notes after playing version 6. Tyler tapped "Yes, build version 7" the same day, so part 3, part 4, most of part 5 and the barricade are in the prototype.
+
+**Where version 7 differs:**
+
+- "Improve a weapon" became **fit a weapon**: 2 more damage, but only for its owner. The game has no room to store a bonus on the weapon itself.
+- Barricades leave a one-tile gap on the stairs too, or your own people could not pass.
+- Fenn's battlefield search is always chapter 1's weapons, a steel lance or axe. The village has an angelic robe, the old camp a killing edge.
+- Two of the climbers are mages, because sitting on the stairs won every time.
+- A point for fighting (part 1) waits for version 8, with the classes.
 
 **Agreed so far:** the first cool class arrives around chapter 3 or 4, each worker has their own time with more good jobs than hours, and defenses go at fixed spots. The numbers are Claude's.
 
