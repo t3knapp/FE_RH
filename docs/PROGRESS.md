@@ -28,3 +28,5 @@
 2026-12-28 - Tyler brought back the Warlord who grows with each empty place, with no team cap and no bonus at four, and settled that players choose the noble's weapon. The lending version is gone. Next: Tyler on the Banner and the Beastmaster.
 
 2026-12-28 - The simulator tested the Warlord. The flat bonus fails late, so a bonus that doubles at champion is suggested and waits for Tyler. Tyler wants to finish the Warlord before the other houses.
+
+2026-12-28 - The Warlord is settled (`docs/arena/HOUSES.md`), with weaker fight 1 rivals as a working number. The Banner, the Beastmaster and the crowd house are parked. Next: whichever Tyler picks.

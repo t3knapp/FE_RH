@@ -4,7 +4,7 @@
 
 Tyler also chose the Warlord's power (stronger for each empty place, an ordinary Lord with a full team) and that players pick the noble's weapon. **Powers should be simple, and builds are what players drift to, never rules.**
 
-**Everything else here is a proposal:** names, the other powers, burdens, builds and numbers.
+The Warlord is settled. **Everything else here is a proposal:** names, the other powers, burdens, builds and numbers.
 
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
@@ -35,14 +35,16 @@ I read Tyler's "only monsters" as still true for the Beastmaster, who picks from
 
 *The best fighter of a house that lost anyway.*
 
-**Alone at the Top.** The noble gets stronger for each empty place on the team. That is the whole power.
+**Settled by Tyler, 2026-12-28** ("Yeah lock it in"): the power and its bonus, below. The name and the builds are still suggestions.
 
-| Team, noble included | Bonus |
-|---|---|
-| Four | None. An ordinary Lord |
-| Three | +3 health, +2 attack, +1 speed, +1 defense |
-| Two | +6 health, +4 attack, +2 speed, +2 defense |
-| Alone | +9 health, +6 attack, +3 speed, +3 defense |
+**Alone at the Top.** The noble gets stronger for each empty place on the team. That is the whole power. The first two places each give the full bonus, the last about half, and everything doubles from the day the noble becomes a champion.
+
+| Team, noble included | Before champion | Champion and legend |
+|---|---|---|
+| Four | None. An ordinary Lord | None |
+| Three | +3 health, +2 attack, +1 speed, +1 defense | +6, +4, +2, +2 |
+| Two | +6 health, +4 attack, +2 speed, +2 defense | +12, +8, +4, +4 |
+| Alone | +7 health, +5 attack, +2 speed, +2 defense | +15, +10, +5, +5 |
 
 - **You can start with two, one or no fighters,** and hire or let people go as the run changes.
 - **Places are counted when a bout begins.** Losing someone mid-fight doesn't make the noble stronger until the next one. A wounded fighter who rests still fills their place.
@@ -52,22 +54,20 @@ Otherwise the noble trains, changes class and becomes a legend like anyone else,
 
 **How it plays:** every recruit is a real question. Is this person worth more than what the noble loses?
 
-**Does it hold up? Not with these numbers.** The [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) played each team size against rivals set so that an ordinary full team wins about 80%. Each figure is how often the team wins with the noble alive, give or take 5 or 6 points.
+**Does it hold up?** Tyler's aim: going alone is an expert challenge, and one or two helpers is the sweet spot. The [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) played each team size against rivals set so that an ordinary full team wins about 80%. This is how often each wins with the noble alive, give or take about 5 points:
 
-| Bout | Alone, bonus above | Alone, suggested bonus | One helper, suggested | Two helpers, suggested | Full team |
-|---|---|---|---|---|---|
-| 1 | 76% | 37% | 66% | 62% | 73% |
-| 3 | 65% | 34% | 72% | 82% | 83% |
-| 6 | 14% | 58% | 80% | 78% | 82% |
-| 8 | 43% | 79% | 91% | 91% | 90% |
+| Bout | Alone | One helper | Two helpers | Full team |
+|---|---|---|---|---|
+| 1 | 37% | 66% | 62% | 73% |
+| 3 | 34% | 72% | 82% | 83% |
+| 6 | 58% | 80% | 78% | 82% |
+| 8 | 79% | 91% | 91% | 90% |
 
-With the bonus above, going alone is best in bout 1 and falls apart by bout 6, because the bonus stays the same while everyone else grows.
-
-**Suggested bonus, waiting for Tyler:** the same +3, +2, +1, +1 for each of the first two empty places, about half that for the last, and all of it doubled once the noble is a champion. Alone that makes +7 health, +5 attack, +2 speed and +2 defense, then +15, +10, +5 and +5. One or two helpers then about match a full team from bout 3, and going fully alone is the hard way.
+So one or two helpers about match a full team from bout 3, and going alone stays the hard way. An earlier flat bonus let the noble go alone too easily in bout 1 and left them helpless by bout 6.
 
 **Casters are the natural enemy.** Alone, the noble wins only 11% to 23% against a team of them, because the bonus doesn't raise resistance. That is worth keeping: it is a reason to bring someone, and the road map shows casters coming.
 
-Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. An earlier table here used plain arithmetic and made going alone look far too strong. It is gone.
+Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. Healing should help a noble with one helper, and nets should hurt one alone, so test again once those exist.
 
 **Builds players might drift to.** None of this is a rule.
 
@@ -192,6 +192,6 @@ Rules to hold every house to. The teams above are first guesses at passing them,
 
 ## Things I'd test first
 
-1. **The Warlord alone:** thrilling, or safe and dull? And is a second or third person ever worth the place?
+1. **The Warlord alone:** does it feel like an expert challenge, or just unfair?
 2. **Rivals going for the Banner first:** tense, or a chore?
 3. **A pack of three rushing one rival on turn 1.** Teams start close together, so Sic 'em may be too much.
