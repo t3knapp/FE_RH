@@ -30,3 +30,5 @@
 2026-12-28 - The simulator tested the Warlord. The flat bonus fails late, so a bonus that doubles at champion is suggested and waits for Tyler. Tyler wants to finish the Warlord before the other houses.
 
 2026-12-28 - The Warlord is settled (`docs/arena/HOUSES.md`), with weaker fight 1 rivals as a working number. The Banner, the Beastmaster and the crowd house are parked. Next: whichever Tyler picks.
+
+2026-12-28 - Four versions of break time to react to (`docs/arena/BREAK.md`). Nothing else changes until Tyler picks one.
