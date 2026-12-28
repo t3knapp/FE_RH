@@ -2,6 +2,19 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - The Warlord is settled
+
+- **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."
+- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, one or two helpers match a full team and going alone is hard but possible.
+- **Working number, easy to change:** fight 1 rivals have 0.66 times the ordinary strength
+- **Alternatives rejected:** the same bonus for every empty place all run, which was too good in bout 1 and useless by bout 6
+
+## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house
+
+- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams, which players find for themselves. The strong Lord gains strength for each empty place on the team and is an ordinary Lord with a full one. Players choose the noble's weapon each run.
+- **Filled in by Claude, open to change:** every name, power, burden, example team and number
+- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house; teammates who lend the strong Lord their strength; weapons fixed by house
+
 ## 2026-12-28 - Growth goes from weak to monster
 
 - **Why:** Tyler: "What will make this fun is that growing into a monster feeling from weakish units."

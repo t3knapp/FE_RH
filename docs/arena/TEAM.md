@@ -4,29 +4,13 @@ Names, prices and numbers are placeholders to react to.
 
 ## Your noble and their house
 
-You pick one of **four houses** at the start of a run. Each plays differently, and each has a drawback. All four are open from the first run.
+You pick one of **four houses** at the start of a run: the Warlord, the Banner, the Beastmaster, or a crowd house still being brainstormed. Each has a power and a burden that make you want a different team from the same recruits. All four are open from the first run. See [HOUSES.md](HOUSES.md).
 
-| House of | Your noble fights as | Gift | Burden |
-|---|---|---|---|
-| **The Duelist** | Sword, quick | **Challenge:** once a bout, one enemy must come at you next turn | The crowd expects you: lose 2 roar if your noble has not attacked by the end of turn 2 |
-| **The Castellan** | Lance, armored | **Stand firm:** you and allies beside you cannot be shoved | Slow, and your armor costs 1 coin a day to mend |
-| **The Scholar** | Magic | **Study:** see everything about every fight in the circuit from its first day | Fragile. Can shove almost nobody |
-| **The Huntmaster** | Bow | **Mark:** once a bout, mark an enemy. The first ally to attack them gets +30 critical chance | Nobody trusts you: fighters cost 5 more to buy |
-
-**What each one pushes you toward**
-
-- **Duelist:** a small, fast team that lives on roar. Challenge pulls a captain onto your spikes.
-- **Castellan:** heavies who own the middle of the arena while everyone else gets thrown around.
-- **Scholar:** planning. You know every enemy from the first day, so you train and shop for exactly them.
-- **Huntmaster:** setups. A likely crit is a point of roar and often a kill, so anyone can be the star.
-
-Your noble trains and changes class like anyone else.
-
-**Two more for later, as unlocks:** the Horse Lord (shoves after a charge, pays for feed) and the Temple Heir (once a circuit, overrules the crowd and saves someone).
+A human team trains, dresses and buys as described below. The Beastmaster's monsters are fed instead, and use no gear.
 
 ## Your team
 
-- You start with the noble and **two fighters picked from five**.
+- You start with the noble and **two fighters picked from five**. The Warlord may take fewer.
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
 - Losing someone leaves a hole you must buy your way out of. The market always has a fighter you can afford at the cheapest price.
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.

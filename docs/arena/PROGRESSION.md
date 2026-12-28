@@ -55,7 +55,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 
 ## 2. Noble houses
 
-Four, all open from the first run. See [TEAM.md](TEAM.md). Two more can arrive later as unlocks.
+Four, all open from the first run. See [HOUSES.md](HOUSES.md). The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
 
 ## 3. The hall of champions
 

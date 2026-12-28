@@ -16,7 +16,7 @@ Each one asks a different question, and has an answer you could work out before 
 | **The Killers** | All critical hits, thin health | Do you dare let them attack? | Strike first, from range |
 | **The Coven** | Hexers who drain and weaken | Can you finish quickly? | High resistance, rush the healer |
 | **Netters** | Pin one of yours, then all pile on | Can everyone stand alone? | Stay close, free the pinned |
-| **The Beastmaster** | One handler, three beasts | Whom do you go for? | Down the handler and the beasts turn on everyone |
+| **The Menagerie** | One handler, three beasts | Whom do you go for? | Down the handler and the beasts turn on everyone |
 | **The Twins** | Two strong captains, nobody else | Can you focus? | Down one and the other goes wild: hits harder, guards less |
 | **The Giant** | One huge fighter with several health bars | Can you last? | Hazards, pinning, taking turns |
 | **The Mirror** | The same classes as your team, one level up | What is *your* weakness? | You tell me |

@@ -45,8 +45,6 @@ You don't get to do everything any more. You get the stop on the road you took. 
 - **For the next round only:** the actual fighters, their weapons, and the crowd's demand.
 - **The big fight:** which school, from day one. The rest you learn at the tavern or on the day.
 
-The Scholar's gift becomes: see everything about every fight in the circuit from the start.
-
 ## Danger and prizes
 
 | Danger | The fight | The prize |

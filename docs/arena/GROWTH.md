@@ -8,7 +8,7 @@ This is now the test for everything about growth. The earlier draft failed it: o
 
 | | When | What you feel |
 |---|---|---|
-| **Nobody** | Bouts 1 and 2 | One on one, you lose to an ordinary gladiator. You win by ganging up and using the arena |
+| **Nobody** | Bouts 1 and 2 | One on one, you lose to an ordinary gladiator. You win by ganging up and using the arena. Fight 1 is against beginners, who are weaker than that |
 | **Somebody** | Bout 3, first class | You trade evenly, then better. A role, a new look |
 | **Champion** | Bout 6 | The corner. Fighters who scared you in bout 1 go down in a single exchange |
 | **Legend** | Bout 8 | You break a rule of the game. Other teams build their plan around you |
@@ -34,6 +34,10 @@ And against what you actually meet at the end:
 | A circuit 3 captain | 3, over two rounds | 4 |
 
 So you tower over the crowd, and captains can still kill you. That gap is the point. The gladiator here has 20 health, 10 attack, 4 speed and 3 defense. This is plain arithmetic with attack minus defense, no criticals, and nobody has played it.
+
+**Fight 1 rivals are weaker: a working number.** In the fight simulator, a team of these gladiators beat every bout 1 team almost every time. So fight 1 rivals and their captain have **0.66 times** the ordinary circuit 1 numbers: about 13 health, 7 attack, 3 speed and 2 defense. You can beat one of them one on one, but they come four or five at a time. It is one setting, meant to be changed after playing. Ordinary gladiators are back by bout 3. Bout 2 has not been tested.
+
+**Circuit 2 rivals**, whose numbers are not in this file, may need to be about a fifth stronger than first guessed by bout 6. That is not decided.
 
 ## Where the power comes from
 

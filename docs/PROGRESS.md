@@ -20,3 +20,15 @@
 2026-12-28 - Tyler likes the crowd and is unsure about shoving. Added the road map, enemy team types and a playable shoving mockup (project files, `arena/shoving/`). Combat rules moved to their own thread. Next: Tyler on shoving and the road map.
 
 2026-12-28 - Rebuilt growth around "weak to monster" (`docs/arena/GROWTH.md`), with a worked stat curve. Fight rules continue on their own branch, `claude/project-thread-jh81vo`.
+
+2026-12-28 - Designed three of the four houses (`docs/arena/HOUSES.md`) with four example teams each. The crowd house has its own brainstorm, and `docs/arena/CROWD_HOUSE_SKETCH.md` is only one candidate for it. Next: Tyler on the houses, then a simulator run of teams against enemy types.
+
+2026-12-28 - Reworked the Warlord after Tyler pictured supports and tanks feeding the Lord: teammates who hold back lend strength. No house power depends on a weapon now. Next: Tyler on whether nobles choose their weapon.
+
+2026-12-28 - Tyler brought back the Warlord who grows with each empty place, with no team cap and no bonus at four, and settled that players choose the noble's weapon. The lending version is gone. Next: Tyler on the Banner and the Beastmaster.
+
+2026-12-28 - The simulator tested the Warlord. The flat bonus fails late, so a bonus that doubles at champion is suggested and waits for Tyler. Tyler wants to finish the Warlord before the other houses.
+
+2026-12-28 - The Warlord is settled (`docs/arena/HOUSES.md`), with weaker fight 1 rivals as a working number. The Banner, the Beastmaster and the crowd house are parked. Next: whichever Tyler picks.
+
+2026-12-28 - Four versions of break time to react to (`docs/arena/BREAK.md`). Nothing else changes until Tyler picks one.
