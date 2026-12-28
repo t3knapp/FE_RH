@@ -10,6 +10,7 @@
 |---|---|
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
 | How a fight works: keep, scrap, add (proposal) | [arena/COMBAT.md](arena/COMBAT.md) |
+| A second way to fight: trapper, enchanter, hexer | [arena/DIRTY_TRICKS.md](arena/DIRTY_TRICKS.md) |
 | Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
 | Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
 | Choosing your path | [arena/PATH.md](arena/PATH.md) |

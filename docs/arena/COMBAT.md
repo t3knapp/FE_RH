@@ -2,9 +2,33 @@
 
 **Proposal, 2026-12-28.** Tyler: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
 
-**Settled so far:** the first version had sides trade moves one fighter at a time. Tyler leans the other way: "I think all at once would make the fights shorter which I like." So your whole team moves, then theirs. Tyler has not reacted to the rest.
+**Settled so far:** the first version had sides trade moves one fighter at a time. Tyler leans the other way: "I think all at once would make the fights shorter which I like." So your whole team moves, then theirs.
 
-Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Your turn, all at once](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
+Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
+
+## Gameplay sets
+
+Tyler wants several ways to fight, stored by name, to compare by playing.
+
+| Set | In one line | Where it stands |
+|---|---|---|
+| **[Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM)** | One fighter sets up, the next finishes, the crowd pays for one move more | "Seems kinda fun. Let's keep this as a possible gameplay set." The encore itself "feels too free". The rest of this file |
+| **[Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo)** | A trapper, an enchanter and a hexer pile troubles on rivals until they come undone | New, waiting for Tyler. [DIRTY_TRICKS.md](DIRTY_TRICKS.md) |
+
+Tyler said "meh" to secret stances, stamina, and an arena that does the killing.
+
+## Under every set
+
+Tyler, 2026-12-28, on what to keep from Fire Emblem. This wins over anything below that disagrees.
+
+- **The core weapon triangles stay.** Every new weapon is one of the existing types. "Good bones."
+- **Speed matters.** Striking twice when much faster stays.
+- **Criticals matter.** Whether they stay a chance or are always set up is being asked.
+- **Special situational weapons stay,** like an armorslayer.
+- **Rescue becomes a swap:** trade places with a teammate.
+- **Support bonds: "meh".** Left out. Support *roles* are wanted, and are what Dirty Tricks is about.
+
+# Encore
 
 ## The idea
 
@@ -18,6 +42,7 @@ Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md
 | Grid, movement, ranges | It works, and it suits a phone |
 | The forecast before you strike | You always know the odds |
 | Sword, axe, lance triangle | Everyone knows it, and it gets a bigger job below |
+| Special weapons, like an armorslayer | The right tool at the right moment |
 | Classes, stats, weapon wear | Your growth plans live here |
 | Striking twice when much faster | It is the payoff for training Wind. Watch it: with no misses it gets stronger |
 | Battle animations | Half the charm |
@@ -34,12 +59,13 @@ Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md
 | Winning by sitting still | You hit back only once a turn, and it earns no roar |
 | Dodge tanks | Untouchable or dead, with nothing between |
 | Terrain that helps you dodge | Arenas have hazards and pillars instead |
-| Rescue, supports, fog, surprise reinforcements | Clutter on a one-screen fight with four people |
+| Support bonds, fog, surprise reinforcements | Clutter on a one-screen fight with four people |
 
 | Add | In one line |
 |---|---|
 | **Off balance** | Set someone up, then someone else finishes it |
 | **Encore** | Spend the crowd's love to go twice |
+| **Swap** | Trade places with a teammate next to you, instead of Rescue |
 | **Reach** | Tap a rival to see everywhere they can hit |
 
 ## The rules
@@ -93,7 +119,7 @@ For 3 roar the archer could finish the brute too. Roar drops to 4, the critical 
 Hundreds of simulated fights per setup, with a simple computer playing both sides. Good for finding broken rules, no use for telling whether it is fun.
 
 - The mockup's fight, three against four, takes about 3.5 turns and the simple player wins about four in five.
-- **Encore is too free as it stands.** Tyler: it "feels too free, like on the first turn of every fight I would use it I think." The simulator in `devtools/fightsim` agrees. Over 5,000 even matchups, using it on turn one wins 69% against 50% without it, for about 0.3 more fighters lost for good per win. An earlier note here said the win rate hardly moves. That came from one lopsided fight and was wrong. The fix is open.
+- **Encore is too free as it stands.** Tyler: it "feels too free, like on the first turn of every fight I would use it I think." The simulator in `devtools/fightsim` agrees. Over 5,000 even matchups, using it on turn one wins 69% against 50% without it, for about 0.3 more fighters lost for good per win. An earlier note here said the win rate hardly moves. That came from one lopsided fight and was wrong. Two fixes bring it to 52%: it costs 5, or it still costs 3 but the crowd must be at 5 or more. The second is the one to try first, since it can then be used on turn one in only 13% of fights.
 - **Moving first is about fair when teams start close.** Equal teams: first mover wins 56% starting close, 41% from opposite walls, where walking up means being hit first.
 - **A worry:** your toughest fighter can go down in one enemy turn if two rivals combine. That is fair in theory and may feel cheap. If it does, make their criticals one and a half times instead of double.
 - Not tested: hazards, shoving, striking twice, healing, growth, or a person playing well.
