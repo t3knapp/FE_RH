@@ -23,6 +23,18 @@ class Unit:
         s.gone, s.ans, s.off, s.br, s.max = False, True, False, False, hp
 
 
+class Crits:
+    """The crit rules in COMBAT.md. A fight without them plays like the stored Encore mockup, where the
+    next blow on someone off balance is a sure crit for free and nobody crits by luck.
+
+    luck: whether everyone has a chance equal to their skill, in percent. off: added on someone off balance.
+    sure_cost: roar your side pays for a sure crit on them, whenever it can (None: never does).
+    """
+
+    def __init__(self, luck=True, off=30, sure_cost=3):
+        self.luck, self.off, self.sure_cost = luck, off, sure_cost
+
+
 class Fight:
     """One fight. Every extra rule lives in the mechanic, which the fight calls at set moments.
 
@@ -37,6 +49,7 @@ class Fight:
         s.attacked = False  # has your team attacked this turn?
         s.cheered = False  # has your team earned roar this turn?
         s.notes = {}  # anything a mechanic wants to count
+        s.crits = None  # see Crits
         mechanic.start(s)
 
     def live(s, foe):
@@ -61,28 +74,47 @@ class Fight:
         near = {(u.x, u.y) for u in s.units if u.hp > 0 and u.foe != b.foe and u is not a} | {(x, y)}
         return ((b.x + 1, b.y) in near and (b.x - 1, b.y) in near) or ((b.x, b.y + 1) in near and (b.x, b.y - 1) in near)
 
-    def forecast(s, a, x, y, b):
-        """Solid damage, graze damage, chance of a solid hit, and whether it knocks b off balance."""
+    def sure(s, a, b, reply=False):
+        """Would a's blow on b be a sure crit?"""
+        if s.crits is None or not b.off:
+            return b.off
+        cost = s.crits.sure_cost
+        return not a.foe and not reply and cost is not None and s.roar >= cost
+
+    def luck(s, a, b):
+        """Chance in percent that a solid hit crits, when it isn't sure to."""
+        return a.skl * s.crits.luck + s.crits.off * b.off if s.crits else 0
+
+    def forecast(s, a, x, y, b, reply=False):
+        """Solid damage, graze damage, chance of a solid hit, and whether it knocks b off balance.
+
+        The damage counts a sure crit, but not a lucky one.
+        """
+        sure = s.sure(a, b, reply)
         full = max(1, a.pow - b.df)
-        pct = 100 if b.off else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
-        dmg, graze = full * 2 if b.off else full, (full + 1) // 2
+        pct = 100 if sure else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
+        dmg, graze = full * 2 if sure else full, (full + 1) // 2
         if b.br:
             dmg, graze = (dmg + 1) // 2, (graze + 1) // 2
         trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
         return dmg, graze, pct, trips
 
     def blow(s, a, b, reply):
-        crit = b.off
-        dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b)
+        crit, luck = s.sure(a, b, reply), s.luck(a, b)
+        dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b, reply)
         solid = s.rnd.random() * 100 < pct
+        if crit and s.crits:
+            s.roar -= s.crits.sure_cost
+        elif solid and not crit and luck and s.rnd.random() * 100 < luck:
+            full = max(1, a.pow - b.df)
+            crit, dmg = True, full if b.br else full * 2
         b.hp -= dmg if solid else graze
         b.br = False
-        if crit:
-            b.off = False
+        b.off = False
         if b.hp > 0 and solid and trips:
             b.off = True
         if not a.foe:
-            gain = int(crit) + int(b.hp <= 0 and not reply)
+            gain = 0 if reply else int(crit) + int(b.hp <= 0)
             s.roar = min(10, s.roar + gain)
             s.cheered |= gain > 0
         if b.hp <= 0 and not b.foe:
@@ -109,8 +141,11 @@ class Fight:
                 if g != want:
                     continue
                 dmg, graze, pct, trips = s.forecast(u, x, y, b)
+                sure, luck = s.sure(u, b), s.luck(u, b) / 100
                 v = 20 + (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
-                v += (15 * pct / 100 if dmg >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if b.off else 0)
+                v += (15 * pct / 100 if dmg >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if sure else 0)
+                if luck and not sure:
+                    v += pct * luck * (dmg + (15 if dmg < b.hp <= dmg * 2 else 0)) / 100
                 if graze < b.hp and b.ans and not b.off and g == (2 if b.k == "bow" else 1) and not (trips and pct > 60):
                     back = max(1, b.pow - u.df)
                     v -= back * .6 + (12 if back >= u.hp else 0)

@@ -9,6 +9,7 @@ python3 encore.py                    # 5,000 even fights, both sides with the sa
 python3 encore.py --unlike           # different random fighters on each side
 python3 encore.py --extra 1          # rivals bring one more
 python3 encore.py 1200 --planner     # your side thinks ahead, about 5 minutes on 4 cores
+python3 encore.py --crits            # the new base crits, and sure crits for 3 roar
 python3 -m unittest                  # the checks
 ```
 
