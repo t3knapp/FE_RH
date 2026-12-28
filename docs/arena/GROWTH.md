@@ -35,6 +35,8 @@ And against what you actually meet at the end:
 
 So you tower over the crowd, and captains can still kill you. That gap is the point. The gladiator here has 20 health, 10 attack, 4 speed and 3 defense. This is plain arithmetic with attack minus defense, no criticals, and nobody has played it.
 
+**Rivals need retuning.** In the fight simulator, gladiators this strong beat every bout 1 team almost every time. They need to be about a third weaker in bout 1. Circuit 2 rivals, whose numbers are not in this file, need to be about a fifth stronger than first guessed by bout 6.
+
 ## Where the power comes from
 
 **Three big jumps, not a slope.** More than half of all growth arrives on three days, so you feel it happen.

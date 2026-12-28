@@ -52,22 +52,28 @@ Otherwise the noble trains, changes class and becomes a legend like anyone else,
 
 **How it plays:** every recruit is a real question. Is this person worth more than what the noble loses?
 
-**Does it hold up?** How many ordinary gladiators of that circuit the noble can beat when all attack at once, with no help. Plain arithmetic, no misses, criticals or hazards. The captain is my own guess at one.
+**Does it hold up? Not with these numbers.** The [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) played each team size against rivals set so that an ordinary full team wins about 80%. Each figure is how often the team wins with the noble alive, give or take 5 or 6 points.
 
-| Bout | Team of four | Three | Two | Alone | Alone against a captain |
+| Bout | Alone, bonus above | Alone, suggested bonus | One helper, suggested | Two helpers, suggested | Full team |
 |---|---|---|---|---|---|
-| 1 | 1 | 1 | 2 | 3 | Wins, 18 of 26 health left |
-| 3 | 3 | 4 | 6 | 8 or more | Wins unhurt |
-| 6 | 4 | 5 | 7 | 8 or more | Wins unhurt |
-| 8 | 4 | 5 | 6 | 7 | Wins, 41 of 49 left |
+| 1 | 76% | 37% | 66% | 62% | 73% |
+| 3 | 65% | 34% | 72% | 82% | 83% |
+| 6 | 14% | 58% | 80% | 78% | 82% |
+| 8 | 43% | 79% | 91% | 91% | 90% |
 
-The first bouts are a scramble alone, since a fight has four or five rivals. **From bout 3 on, going alone looks too strong on paper.** Real fights add reach, magic, nets, criticals and hazards, and the noble's death ends the run, so I'd test before cutting the numbers.
+With the bonus above, going alone is best in bout 1 and falls apart by bout 6, because the bonus stays the same while everyone else grows.
+
+**Suggested bonus, waiting for Tyler:** the same +3, +2, +1, +1 for each of the first two empty places, about half that for the last, and all of it doubled once the noble is a champion. Alone that makes +7 health, +5 attack, +2 speed and +2 defense, then +15, +10, +5 and +5. One or two helpers then about match a full team from bout 3, and going fully alone is the hard way.
+
+**Casters are the natural enemy.** Alone, the noble wins only 11% to 23% against a team of them, because the bonus doesn't raise resistance. That is worth keeping: it is a reason to bring someone, and the road map shows casters coming.
+
+Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. An earlier table here used plain arithmetic and made going alone look far too strong. It is gone.
 
 **Builds players might drift to.** None of this is a rule.
 
 | Build | Who | Why it's tempting | What beats it |
 |---|---|---|---|
-| **The Lone Wolf** | Nobody | The full bonus, one upkeep, one set of gear. Freedom gets affordable | Netters. Pinned with nobody to help |
+| **The Lone Wolf** | Nobody | The full bonus, one upkeep, one set of gear. Freedom gets affordable | Casters. Probably Netters too: pinned with nobody to help |
 | **The Shadow** | A Surgeon, or a Shield | Most of the bonus, and one person who fixes your worst weakness | The Pack, who go for the helper |
 | **The Throne** | A Shield and a Surgeon | Tanks and healers don't need to be strong themselves, so the noble keeps the kills and the glory | Casters, who ignore armor |
 | **The Late Court** | Alone early, a full team by circuit 3 | Save coins while the noble carries, then hire strong late recruits and become an ordinary Lord with money | The blood bouts in between |
