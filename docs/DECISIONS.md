@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Shorter runs, teams of 3 or 4, small arenas, custom items
+
+- **Why:** Tyler: "Let's keep it on the shorter side. One way is to keep teams to like 3 or 4 characters I think and the maps not too large but with interesting features." And that builds need custom items and new mechanics.
+- **Filled in by Claude, open to change:** nine bouts, about an hour, no bench, six keywords, the items themselves
+- **Alternatives rejected:** twelve bouts with a team of eight; a run of five hours
+
 ## 2026-12-28 - Four houses, champions as rare rivals, patrons as risky side goals
 
 - **Why:** Tyler: "all sound awesome", on houses, a hall of champions, patrons, small upgrades, new arenas and vows. Then, more exactly: four houses to start; members of a winning team, not nobles, return as rare rivals leading a team, with a symbol on the name card and a small stat and item boost; patrons are optional, with added difficulty or a cost for failing.

@@ -8,7 +8,7 @@ You pick one of **four houses** at the start of a run. Each plays differently, a
 
 | House of | Your noble fights as | Gift | Burden |
 |---|---|---|---|
-| **The Duelist** | Sword, quick | **Challenge:** once a bout, one enemy must come at you next turn | The crowd expects you: start at roar 2 when you sit out |
+| **The Duelist** | Sword, quick | **Challenge:** once a bout, one enemy must come at you next turn | The crowd expects you: lose 2 roar if your noble has not attacked by the end of turn 2 |
 | **The Castellan** | Lance, armored | **Stand firm:** you and allies beside you cannot be shoved | Slow, and your armor costs 1 coin a day to mend |
 | **The Scholar** | Magic | **Study:** see the next two bouts in full, not just the next | Fragile. Can shove almost nobody |
 | **The Huntmaster** | Bow | **Mark:** once a bout, mark an enemy. The first ally to attack them is sure to crit | Nobody trusts you: fighters cost 5 more to buy |
@@ -27,8 +27,9 @@ Your noble trains and changes class like anyone else.
 ## Your team
 
 - You start with the noble and **two fighters picked from five**.
-- At most **eight** on the team. A bout uses one to six, and the wounded sit out, so you need depth.
-- About 24 fighters exist, and a run shows you roughly ten. So each run is a different team, but you come to know them all.
+- **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
+- Losing someone leaves a hole you must buy your way out of. The market always has a fighter you can afford at the cheapest price.
+- About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.
 - **Each one has:** a name, an origin, one mark they start with, one quirk, and a price for their freedom.
 
 **Three ways to get people:** buy at the market, hire a captain you spared for half price, or accept someone as part of a bout's prize.
@@ -102,7 +103,7 @@ Six of the seven marks must match the recipe, and the seventh can be anything. *
 
 Any first class can become any champion if the marks fit. A horse costs 15 coins at the market, when there is one.
 
-**Pace, worked out:** one mark to start, one a day. First class from bout 3, champion from bout 7. A paid lesson adds a mark, once a circuit, and brings those forward to bout 2 and bout 6. A starting fighter ends a full run with 12 to 14 marks, enough for a champion class and some extra stats, not two champion classes.
+**Pace, worked out:** one mark to start, one a day, two on the festival day after bouts 3 and 6. First class from bout 3, champion from bout 6. A paid lesson adds a mark, once a circuit, and can bring those forward to bout 2 and bout 5. So you get at least four bouts with a finished champion.
 
 ### Epithets: what they become by doing
 
@@ -112,7 +113,7 @@ Marks are what you plan. **Epithets are what the crowd names you for.** Do the d
 |---|---|---|
 | Down someone while under a third health | the Undying | Once a bout, survive a killing blow with 1 health |
 | Shove two enemies into hazards | the Ox | Shoves go two tiles |
-| Down someone three levels higher | Giantslayer | +4 damage to anyone with more health |
+| Down someone two levels higher | Giantslayer | +4 damage to anyone with more health |
 | Win a duel | the Peerless | +15 critical with no ally within two tiles |
 | Attack three times and never be hit | the Ghost | +20 avoid |
 | Take five hits and stay up | the Wall | -3 damage from each hit after the first in a turn |
@@ -127,11 +128,11 @@ So a plan reads: *"Sen wants Assassin. Three Wind, three Eye, and I need the Gho
 
 ### Levels
 
-Everyone starts at level 1 to 3 and gains about one level a bout. No empty level-ups: at least two stats rise, one of them from the last mark. The bench gains half, so benched fighters don't become useless.
+Everyone starts at level 1 to 3 and gains about one level a bout, so a run ends near level 10. No empty level-ups: at least two stats rise, one of them from the last mark.
 
 ## Weapons
 
-- Each fighter carries **two weapons, one item and one charm**, nothing else. There is no bottomless wagon. The rack holds eight.
+- Each fighter carries **two weapons, one item and one charm**, nothing else. There is no bottomless wagon. The rack holds four spares.
 - Weapons wear out. A good one lasts about three bouts.
 - Class decides what you can use, as in the base game.
 
@@ -140,42 +141,9 @@ Everyone starts at level 1 to 3 and gains about one level a bout. No empty level
 | Training | Endless | Free | Weak. You are never unarmed |
 | Iron | 20 | 5 | Fine |
 | Steel | 15 | 10 | Strong, heavy |
-| Oddities | 10 | 12 | Reversers, horse-slayers, armor-breakers, a throwing axe |
+| Oddities | 10 | 12 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
 | Showpiece | 8 | 20 | A killer weapon: criticals, and so roar |
 
 Mending costs half the price. Everything you own came from the market, the crowd, or a hand that no longer needed it.
 
-## Charms
-
-One per fighter, never for sale. They come from patrons, returning champions and the big bouts. Each changes how someone plays instead of adding a number. A run shows you about five.
-
-| Charm | Effect |
-|---|---|
-| Lead Sandals | Counts as four heavier for shoving and being shoved |
-| Butcher's Hook | Can **pull** an enemy two tiles away one tile closer |
-| Ember Ring | Fire heals you instead |
-| Cracked Mirror | The first hit you take each bout also hurts the attacker |
-| Beggar's Bowl | Weapons on their last three uses hit for +5 |
-| Long Tether | Trade places with an ally within three tiles instead of moving |
-| Red Ribbon | Your criticals give +2 roar, not +1. You cannot counterattack |
-| Broken Chain | +1 to every stat for each person you have freed this run |
-
-## Builds that click
-
-The fun is finding a combination that feels unfair. Marks, epithets, charms, weapons and arenas should keep producing them. Some I'm aiming for:
-
-| Build | Pieces | What it does |
-|---|---|---|
-| **The Bull** | Crusher, the Ox, Lead Sandals | Shoves nearly anyone two tiles. In the Well, that is a win a turn |
-| **The Fisher** | Netter, Butcher's Hook | Pulls people off their platform and pins them in the fire lane |
-| **The Salamander** | Shield, Ember Ring, the Wall | Stands in the fire and dares them |
-| **The Scrapper** | Sellsword, the Scavenger, Beggar's Bowl | Buys nothing all run. Fights with whatever just fell |
-| **The Darling** | Swordmaster, Red Ribbon, a showpiece | A roar engine that keeps everyone else alive, and dies if looked at |
-| **The Last One** | Berserker, the Undying | At their best on 1 health |
-| **The Liberator** | Anyone, Broken Chain | Free people early and send in one monster |
-
-**Three rules for keeping it good**
-
-1. Every piece is useful alone. A combination is a bonus, not a requirement.
-2. You see half the pieces of any build in a run, so you follow what you find instead of a guide.
-3. Every build has an arena or a school that is bad for it. The Bull is useless against the Castellan-style lines of the Imperial School.
+Charms, trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).

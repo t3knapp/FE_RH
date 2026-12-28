@@ -37,14 +37,14 @@ Each bout shows one demand up front. You may ignore it. Examples:
 - "Let the smallest one finish it" (your lowest-level fighter downs the captain)
 - "No arrows"
 - "Someone in the pit!"
-- "Win with fewer than they brought"
+- "Everyone draws blood"
 - "Your noble must strike the last blow"
 
 ## The verdict
 
 When **your** fighter falls, everything stops and the crowd votes. There is no dice roll. The meter shows a raised or lowered thumb at all times, so you know the answer before you take the risk.
 
-- **Roar 5 or more:** they live. They are wounded and sit out the next bout.
+- **Roar 5 or more:** they live, but wounded. A wounded fighter can rest for the next bout, or fight it at half health. If they fall again while wounded, they die whatever the roar.
 - **Below 5:** they die, for good.
 
 If your noble dies, the run ends. If your noble falls and lives, the bout goes on.
@@ -69,7 +69,7 @@ Every fighter can **shove** someone next to them, friend or enemy, one tile stra
 
 - You can shove anyone whose build (Constitution, already in the game) is no higher than yours. Heavy fighters shove nearly anyone. Mages shove mages.
 - **Into spikes:** 8 damage. **Into fire:** whatever the fire does. **Into a wall or another fighter:** nothing moves.
-- **Into a pit or deep water:** out of the bout. For them, it counts as a win, but their weapon goes down too. For yours, no verdict: they climb out wounded and sit out the next bout.
+- **Into a pit or deep water:** out of the bout. For them, it counts as a win, but their weapon goes down too. For yours, no verdict: they climb out wounded.
 - Captains cannot be shoved into a pit until they are under half health.
 - Shoving a friend is how you save someone from fire, or give them a tile of extra reach.
 
@@ -83,7 +83,7 @@ When anyone falls, their weapon stays on that tile with the uses it had left. Wa
 
 | Bout | You win by | Feels like |
 |---|---|---|
-| **Melee** | Downing the other team | The basic fight, 4 to 6 a side |
+| **Melee** | Downing the other team | The basic fight, your three or four against four or five |
 | **Captain's bout** | Downing one captain | A rush or a slow pull-apart |
 | **Duel** | One against one, two hazards | Your star's moment |
 | **Beast hunt** | Surviving or clearing the beasts | No weapons drop, no captains to spare |

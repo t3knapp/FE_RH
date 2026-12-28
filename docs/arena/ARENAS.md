@@ -1,6 +1,6 @@
 # Arenas
 
-Ten arenas. Nine are exactly one phone screen (15 by 10 tiles), so you always see the whole fight and nobody spends three turns walking. The last is bigger. Each one has a single trick you can learn, and every trick is shown a turn before it happens.
+Ten arenas, each exactly one phone screen (15 by 10 tiles), so you always see the whole fight and nobody spends three turns walking. Each one has a single trick you can learn, and every trick is shown a turn before it happens.
 
 ![All ten arenas](arenas.png)
 
@@ -8,7 +8,7 @@ Sketches only: the layouts below pass a check for size, room for both teams, and
 
 ## Reading the sketches
 
-`#` wall, `.` sand, `P` pillar, `A` where your team can start, `E` where the other team starts, `^` spikes, `O` pit, `~` deep water, `G` beast gate. Other letters are the moving parts, explained beside each arena.
+`#` wall, `.` sand, `P` pillar, `A` tiles where you can place your three or four, `E` where the other team starts, `^` spikes, `O` pit, `~` deep water, `G` beast gate. Other letters are the moving parts, explained beside each arena.
 
 **Shoving someone** into spikes costs them 8 health. Into a pit or deep water, they are out of the bout. See [CROWD.md](CROWD.md).
 
@@ -173,24 +173,19 @@ The arena is flooded for two ships joined by two planks (`-`). At the start of t
 
 ### 10. The Grand Colosseum
 
-20 by 15, for the last bout only. It uses the tricks you have already met, one after another: spikes from the start, fire (`1`) from turn 3, a crumbling center (`o`) on turn 5, and beast gates on turn 7.
+For the last bout only. It uses the tricks you have already met, one after another: spikes from the start, fire (`1`) from turn 3, a crumbling center (`o`) on turn 5, and beast gates on turn 7.
 
 ```
-####################
-####....G..G....####
-##................##
-#A....^......^....E#
-#A................E#
-#A...P..1..1..P...E#
-#.......1oo1.......#
-#.......oOOo.......#
-#.......1oo1.......#
-#A...P..1..1..P...E#
-#A................E#
-#A....^......^....E#
-##................##
-####....G..G....####
-####################
+####G#####G####
+#A..^.....^..E#
+#A....1.1....E#
+#.....1.1.....#
+#..P.ooooo.P..#
+#..P.ooOoo.P..#
+#.....1.1.....#
+#A....1.1....E#
+#A..^.....^..E#
+####G#####G####
 ```
 
 ## Getting variety from ten maps
@@ -198,4 +193,4 @@ The arena is flooded for two ships joined by two planks (`-`). At the start of t
 - **Bout type** changes the goal on the same map: a duel in the Fire Lanes is nothing like holding out there.
 - **Flips:** a map can appear mirrored left to right.
 - **Twists,** unlocked over several runs, change one rule: a night bout, a floor that burns twice, a gate nobody announced.
-- A run has 12 bouts. No arena appears twice within one circuit, and later circuits can bring back earlier arenas with tougher schools.
+- A run has 9 bouts. No arena appears twice within one circuit, and later circuits can bring back earlier arenas with tougher schools.

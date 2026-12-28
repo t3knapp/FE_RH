@@ -9,6 +9,7 @@
 | Read this for | |
 |---|---|
 | The core idea, one bout | [arena/CROWD.md](arena/CROWD.md) |
+| Trick weapons, charms, builds, what the game can take | [arena/BUILDS.md](arena/BUILDS.md) |
 | Nobles, fighters, classes, weapons | [arena/TEAM.md](arena/TEAM.md) |
 | A whole run, money, endings | [arena/RUN.md](arena/RUN.md) |
 | What carries over between runs | [arena/PROGRESSION.md](arena/PROGRESSION.md) |
@@ -16,7 +17,7 @@
 
 ## 1. Goal
 
-A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of gladiators and fights for freedom, theirs or just yours. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
+A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of three or four gladiators and fights for freedom, theirs or just yours. A run takes about an hour. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
 
 Working title: **The Roar**.
 
@@ -33,7 +34,7 @@ Working title: **The Roar**.
 
 | Pillar | Here |
 |---|---|
-| Variety | Four houses, about 24 fighters of whom you see ten, ten arenas, eight bout types |
+| Variety | Four houses, about 24 fighters of whom you see eight, ten arenas, eight bout types |
 | Choosing your path | Two offers before each bout, plus a patron's deal |
 | Builds that click | Marks, epithets and charms |
 | Scarcity | One currency, worn weapons, wounded fighters |
@@ -55,7 +56,7 @@ Working title: **The Roar**.
 **Starting**
 
 - **B1:** A new run offers four noble houses, each with its own gift and burden, then five fighters, of whom you take two.
-- **B2:** A run has 12 bouts in circuits of 4. Bouts 4, 8 and 12 are fixed. Before each other bout the player picks one of two offers.
+- **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. Before each other bout the player picks one of two offers.
 - **B3:** An offer shows arena, bout type, rival school, demand and prize, and the bout matches it.
 - **B4:** No arena appears twice in one circuit.
 - **B5:** The same run seed gives the same offers, fighters and market.
@@ -66,7 +67,7 @@ Working title: **The Roar**.
 - **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
-- **B10:** A fighter who fell and lived cannot be used in the next bout.
+- **B10:** A fighter who fell and lived is wounded for the next bout: they rest, or fight at half health. A wounded fighter who falls dies whatever the roar.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
 
@@ -82,7 +83,7 @@ Working title: **The Roar**.
 
 **The day between**
 
-- **B20:** Each day every living fighter, wounded or not, gains one mark of the player's choice.
+- **B20:** Each day every living fighter, wounded or not, gains one mark of the player's choice, or two on the day after bouts 3 and 6.
 - **B21:** The next level-up raises the stat for the last mark trained, unless it is at its cap, and at least two stats in all.
 - **B22:** A fighter with a recipe's three marks can take that first class if it is unlocked.
 - **B23:** A fighter with seven marks matching a champion recipe, and an epithet, can take that class if it is unlocked.
@@ -99,7 +100,7 @@ Working title: **The Roar**.
 - **B31:** The ledger shows everyone's current price. Paying a fighter's price frees them and removes them from the team.
 - **B32:** In the third circuit, paying the noble's price ends the run in freedom, or lets them stay.
 - **B33:** Winning the last bout frees one person of the player's choice, or everyone standing if the roar is 8 or more.
-- **B34:** With five spared captains and freedom won once before, the uprising is offered in place of the last bout.
+- **B34:** With four spared captains and freedom won once before, the uprising is offered in place of the last bout.
 - **B35:** If the noble bought only their own freedom, the strongest fighter left behind is the final opponent of the next run.
 
 **Between runs**
@@ -119,6 +120,9 @@ Working title: **The Roar**.
 - **B47:** An accepted deal applies its extra difficulty in that bout. Its prize or penalty is applied at the end, never both.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
+- **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
+- **B51:** Each keyword (Push, Pull, Swap, Pin, Burn, Showy) does the same thing on every item that has it.
+- **B52:** Tempering replaces a plain weapon with its tempered kind and keeps its uses.
 
 **Build**
 
@@ -163,9 +167,9 @@ new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. Best done first as a spike, if Tyler declares one.
-- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40. Four bouts, the day screen, the market
-- **M4: Builds** - B20 to B27, B49. Marks, classes, epithets, charms
-- **M5: A whole run** - B31 to B33, B46, B47. Twelve bouts, eight arenas, patrons, all four houses, two ways out
+- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50. Three bouts, the day screen, the market
+- **M4: Builds** - B20 to B27, B49, B51, B52. Marks, classes, epithets, charms, trick weapons, tempering
+- **M5: A whole run** - B31 to B33, B46, B47. Nine bouts, eight arenas, patrons, all four houses, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
 
@@ -173,21 +177,20 @@ new run ->| offers -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **For Tyler, in the order they matter**
 
-1. How long should a run be? This draft assumes about two hours.
-2. Should the crowd really be able to kill your people? This draft says yes.
-3. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
-4. Are these the right four houses: Duelist, Castellan, Scholar, Huntmaster?
-5. Should the person you left behind be certain to return as the final opponent?
-6. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
-7. Story: who is the empire, and why did your house fall? Rough outlines are plenty.
+1. Should the crowd really be able to kill your people? This draft says yes.
+2. Is training one mark a day enough planning, or do you want more to chew on, closer to Three Houses?
+3. Are these the right four houses: Duelist, Castellan, Scholar, Huntmaster?
+4. Should the person you left behind be certain to return as the final opponent?
+5. Tone: grim, or a bit of swagger? The epithets lean toward swagger.
+6. Story: who is the empire, and why did your house fall? Rough outlines are plenty.
 
 **Risks**
 
 - **Enemies must handle hazards.** If they stroll into pits, shoving is a joke. If they never risk it, it is dead. Test this in M2.
 - **The roar could be a chore.** It must follow from playing boldly, not from ticking boxes. Few rules, all visible.
-- **Snowballing.** Good runs earn double. Rising freedom prices and the wounded sitting out push back. It may not be enough.
+- **Snowballing, and its opposite.** Good runs earn double, and with four people one death is a quarter of the team. Rising freedom prices push back on the first, a cheap fighter always on the market on the second. It may not be enough.
 - **Too much for one screen.** Roar, verdict, demand and next hazard have to fit on 240 by 160 pixels beside a full map.
-- **Repetition.** Ten arenas and twelve bouts a run. Types, schools, flips and twists must carry the variety.
+- **Repetition.** Ten arenas and nine bouts a run. Types, schools, flips and twists must carry the variety.
 - **Scope.** Big for a hobby hack. M2, M3 and M5 are each a playable place to stop.
 - **Interesting is not the same as balanced.** Builds that click can break the game. In a private roguelike that is mostly fine, as long as no one build wins every run.
 - **A symbol on the name card** needs a spare corner in a crowded window. Mock it up before M6.

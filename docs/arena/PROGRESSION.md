@@ -18,7 +18,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 
 1. **New options, not bigger numbers.** Run 10 should be more interesting than run 1, not easier. No permanent +2 strength for your side.
 2. **You can aim for it.** Every lock shows what opens it, so a losing run still has a goal.
-3. **It opens on the spot.** Unlock Warrior in bout 4 and you can use it in bout 7 of the same run.
+3. **It opens on the spot.** Unlock Warrior in bout 3 and you can use it later in the same run.
 4. **Every run gives something.** Even a bad one.
 
 ## 1. Classes
@@ -34,7 +34,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 | Hexer | A hexer from the Sable school |
 | Rider | A mounted captain from the Imperial School |
 
-**The champion tier** opens for good the first time you win the Governor's Games (bout 4), with Warrior as the first. Each other champion has a feat:
+**The champion tier** opens for good the first time you win the Governor's Games (bout 3), with Warrior as the first. Each other champion has a feat:
 
 | Champion | Feat |
 |---|---|
@@ -46,7 +46,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 | Berserker | Win with the fighter who ends it under a third health |
 | Sniper | One archer downs three without being attacked |
 | Ranger | Win the Crossing without anyone using a bridge |
-| Great Knight | Win a bout with a Rider and a Shield as your only two |
+| Great Knight | Win a bout with a Rider and a Shield both down to a third health or less |
 | Sage | Down a captain with magic in a single turn |
 | Bishop | Win a bout at roar 8 with no captain finished |
 | Druid | Drain 30 health in one bout |
@@ -81,16 +81,16 @@ Chosen at the start of a run, after your first freedom. Harder rules for a bigge
 - **Vow of Silence:** no demands are shown
 - **Vow of Mercy:** you may never finish a captain
 - **Vow of Iron:** no steel, no showpieces
-- **Vow of the Few:** never more than four on the team
+- **Vow of the Few:** never more than three on the team
 - **Vow of the Unloved:** thumbs up needs 7, not 5
 
 ## 6. Quarters
 
 Small upgrades to where your team sleeps, opened by winning main events. **You choose one per run**, so they add a choice instead of stacking into easy wins.
 
-- **Extra bunk:** pick your first two fighters from seven, not five
+- **Extra bunk:** a fifth person on the team. Still only four fight
 - **Whetstone:** the first mend each day is free
-- **Infirmary cot:** one wounded fighter can fight anyway, at half health
+- **Infirmary cot:** wounded fighters fight at full health
 - **Practice posts:** one extra lesson per run
 - **A friend at the gate:** see patrons' offers a day early
 
