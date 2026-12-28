@@ -1,0 +1,216 @@
+"""A small arena fight simulator for comparing rules. See README.md in this folder."""
+
+import random
+from multiprocessing import Pool
+
+MAX_TURNS = 20
+W, H = 8, 7
+PILLARS = {(3, 1), (4, 5), (0, 0), (7, 0), (0, 6), (7, 6)}
+BEATS = {"sword": "axe", "axe": "lance", "lance": "sword"}
+#         weapon   health power defense skill move
+KINDS = [("axe", 26, 15, 5, 4, 4), ("sword", 21, 13, 4, 8, 5), ("lance", 22, 13, 5, 6, 4),
+         ("bow", 17, 12, 3, 7, 4), ("lance", 28, 13, 7, 3, 3), ("sword", 18, 12, 3, 9, 6)]
+
+
+class Unit:
+    __slots__ = "k hp pow df skl mv foe x y gone ans off br".split()
+
+    def __init__(s, k, hp, pw, df, skl, mv, foe, x, y):
+        s.k, s.hp, s.pow, s.df, s.skl, s.mv, s.foe, s.x, s.y = k, hp, pw, df, skl, mv, foe, x, y
+        s.gone, s.ans, s.off, s.br = False, True, False, False
+
+
+class Fight:
+    """One fight. Every extra rule lives in the mechanic, which the fight calls at set moments."""
+
+    def __init__(s, units, mechanic, seed):
+        s.units = [Unit(*u) for u in units]
+        s.mechanic, s.rnd = mechanic, random.Random(seed)
+        s.roar, s.turn, s.dead, s.saved = 3, 1, 0, 0
+        s.attacked = False  # has your team attacked this turn?
+        s.cheered = False  # has your team earned roar this turn?
+        s.notes = {}  # anything a mechanic wants to count
+        mechanic.start(s)
+
+    def live(s, foe):
+        return [u for u in s.units if u.hp > 0 and u.foe == foe]
+
+    def reach(s, u):
+        occ = {(o.x, o.y): o.foe for o in s.units if o.hp > 0 and o is not u}
+        seen, edge = {(u.x, u.y): True}, [(u.x, u.y)]  # a dict, so ties always break the same way
+        for _ in range(u.mv):
+            nxt = []
+            for x, y in edge:
+                for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if p in seen or p in PILLARS or not (0 <= p[0] < W and 0 <= p[1] < H) or occ.get(p, u.foe) != u.foe:
+                        continue
+                    seen[p] = True
+                    nxt.append(p)
+            edge = nxt
+        return [p for p in seen if p not in occ]
+
+    def caught(s, a, x, y, b):
+        """Is b between two of its enemies, with a standing on x, y?"""
+        near = {(u.x, u.y) for u in s.units if u.hp > 0 and u.foe != b.foe and u is not a} | {(x, y)}
+        return ((b.x + 1, b.y) in near and (b.x - 1, b.y) in near) or ((b.x, b.y + 1) in near and (b.x, b.y - 1) in near)
+
+    def forecast(s, a, x, y, b):
+        """Solid damage, graze damage, chance of a solid hit, and whether it knocks b off balance."""
+        full = max(1, a.pow - b.df)
+        pct = 100 if b.off else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
+        dmg, graze = full * 2 if b.off else full, (full + 1) // 2
+        if b.br:
+            dmg, graze = (dmg + 1) // 2, (graze + 1) // 2
+        trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
+        return dmg, graze, pct, trips
+
+    def blow(s, a, b, reply):
+        crit = b.off
+        dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b)
+        solid = s.rnd.random() * 100 < pct
+        b.hp -= dmg if solid else graze
+        b.br = False
+        if crit:
+            b.off = False
+        if b.hp > 0 and solid and trips:
+            b.off = True
+        if not a.foe:
+            gain = int(crit) + int(b.hp <= 0 and not reply)
+            s.roar = min(10, s.roar + gain)
+            s.cheered |= gain > 0
+        if b.hp <= 0 and not b.foe:
+            if s.roar >= 5:
+                s.saved += 1
+            else:
+                s.dead += 1
+
+    def best(s, u):
+        """The best-looking move for u: score, tile, and whom to hit (None: brace there)."""
+        foes = s.live(not u.foe)
+        top = (-1e9, u.x, u.y, None)
+        for x, y in s.reach(u):
+            d = [abs(f.x - x) + abs(f.y - y) for f in foes]
+            danger = sum(g <= f.mv + (2 if f.k == "bow" else 1) for g, f in zip(d, foes))
+            v = -min(d) - danger * .3
+            if v > top[0]:
+                top = (v, x, y, None)
+            want = 2 if u.k == "bow" else 1
+            for g, b in zip(d, foes):
+                if g != want:
+                    continue
+                dmg, graze, pct, trips = s.forecast(u, x, y, b)
+                v = 20 + (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
+                v += (15 * pct / 100 if dmg >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if b.off else 0)
+                if graze < b.hp and b.ans and not b.off and g == (2 if b.k == "bow" else 1) and not (trips and pct > 60):
+                    back = max(1, b.pow - u.df)
+                    v -= back * .6 + (12 if back >= u.hp else 0)
+                if v > top[0]:
+                    top = (v, x, y, b)
+        return top
+
+    def act(s, u, move):
+        _, u.x, u.y, b = move
+        u.off = u.br = False
+        u.gone = True
+        if b is None:
+            u.br = True
+            return
+        if not u.foe:
+            s.attacked = True
+        s.blow(u, b, False)
+        if b.hp > 0 and b.ans and not b.off and abs(b.x - u.x) + abs(b.y - u.y) == (2 if b.k == "bow" else 1):
+            b.ans = False
+            s.blow(b, u, True)
+
+    def side(s, foe):
+        while s.live(not foe):
+            c = [(s.best(u), i, u) for i, u in enumerate(s.live(foe)) if not u.gone]
+            if not c:
+                return
+            m, _, u = max(c, key=lambda t: (t[0][0], -t[1]))
+            s.act(u, m)
+
+    def over(s):
+        return not s.live(True) or not s.live(False)
+
+    def play(s):
+        while True:
+            for foe in (False, True):
+                s.side(foe)
+                if not s.over():
+                    s.mechanic.after_side(s, foe)
+                if s.over():
+                    return s.result()
+            if s.turn >= MAX_TURNS:
+                return s.result()
+            s.turn += 1
+            s.roar = max(0, s.roar - 1 - (not s.attacked))
+            s.attacked = s.cheered = False
+            for u in s.units:
+                u.gone, u.ans = False, True
+
+    def result(s):
+        won = bool(s.live(False)) and not s.live(True)
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, **s.notes}
+
+
+class Mechanic:
+    """The base rules with nothing added. Subclass it and override what you need."""
+
+    def start(self, fight):
+        pass
+
+    def after_side(self, fight, foe):
+        """Called when a side has moved everyone and both sides still stand."""
+
+
+def random_matchup(seed):
+    """3 or 4 random fighters. Both sides get the same ones, on random tiles within reach."""
+    r = random.Random(seed)
+    team = [
+        (k, hp + r.randint(-2, 2), p + r.randint(-1, 1), d + r.randint(-1, 1), s + r.randint(-1, 1), m)
+        for k, hp, p, d, s, m in (r.choice(KINDS) for _ in range(r.choice((3, 4))))
+    ]
+    units = []
+    for foe, cols in ((False, (1, 2)), (True, (5, 6))):
+        spots = [(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS]
+        units += [(*t, foe, x, y) for t, (x, y) in zip(team, r.sample(spots, len(team)))]
+    return units
+
+
+def _play_all(job):
+    seed, mechanics = job
+    units = random_matchup(seed)
+    return [Fight(units, m, seed * 7 + 1).play() for m in mechanics]
+
+
+def compare(mechanics, n):
+    """Play n matchups once per mechanic, with the same units, tiles and dice seed.
+
+    mechanics: {name: Mechanic}. Returns {name: [result, ...]}, in the same matchup order for each.
+    """
+    with Pool() as pool:
+        rows = pool.map(_play_all, [(i, list(mechanics.values())) for i in range(n)], chunksize=20)
+    return {name: [row[i] for row in rows] for i, name in enumerate(mechanics)}
+
+
+def print_table(results, extra=()):
+    """extra: names of counters from fight.notes to average in columns of their own."""
+    n = len(next(iter(results.values())))
+    width = max(map(len, results)) + 2
+    print(f"{n} matchups. Margin of error on a win rate: about {98 / n ** 0.5:.1f} points\n")
+    print(f"{'':{width}}{'win':>7}{'lost per win':>14}{'turns':>7}" + "".join(f"{e:>16}" for e in extra))
+    for name, v in results.items():
+        wins = [q for q in v if q["win"]]
+        lost = sum(q["lost"] for q in wins) / max(1, len(wins))
+        print(
+            f"{name:{width}}{len(wins) / n:7.1%}{lost:14.2f}{sum(q['turns'] for q in v) / n:7.2f}"
+            + "".join(f"{sum(q.get(e, 0) for q in v) / n:16.2f}" for e in extra)
+        )
+
+
+def print_flips(results, a, b):
+    """How often a and b ended the same matchup differently."""
+    pairs = [(x["win"], y["win"]) for x, y in zip(results[a], results[b])]
+    up, down = (sum(p == q for p in pairs) / len(pairs) for q in ((True, False), (False, True)))
+    print(f"{a} / {b}: loss into win {up:.1%}, win into loss {down:.1%}, same {1 - up - down:.1%}")
