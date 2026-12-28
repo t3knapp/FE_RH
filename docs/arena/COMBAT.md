@@ -93,7 +93,7 @@ For 3 roar the archer could finish the brute too. Roar drops to 4, the critical 
 Hundreds of simulated fights per setup, with a simple computer playing both sides. Good for finding broken rules, no use for telling whether it is fun.
 
 - The mockup's fight, three against four, takes about 3.5 turns and the simple player wins about four in five.
-- **Encore is a real gamble.** Used every time it can be, fights drop from about 4 turns to 3.5, and the win rate hardly moves. But the crowd is then too quiet to save anyone: 1.3 of your fighters die for good per fight, against 0.2 without it.
+- **Encore is too free as it stands.** Tyler: it "feels too free, like on the first turn of every fight I would use it I think." The simulator in `devtools/fightsim` agrees. Over 5,000 even matchups, using it on turn one wins 69% against 50% without it, for about 0.3 more fighters lost for good per win. An earlier note here said the win rate hardly moves. That came from one lopsided fight and was wrong. The fix is open.
 - **Moving first is about fair when teams start close.** Equal teams: first mover wins 56% starting close, 41% from opposite walls, where walking up means being hit first.
 - **A worry:** your toughest fighter can go down in one enemy turn if two rivals combine. That is fair in theory and may feel cheap. If it does, make their criticals one and a half times instead of double.
 - Not tested: hazards, shoving, striking twice, healing, growth, or a person playing well.
