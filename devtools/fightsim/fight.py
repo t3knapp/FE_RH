@@ -163,6 +163,7 @@ class Fight:
                 if graze < b.hp and b.ans and not b.off and s.in_range(b.k, g) and not (trips and pct > 60):
                     back = s.full(b, u)
                     v -= back * .6 + (12 if back >= u.hp else 0)
+                v = round(v, 6)  # so equal moves tie, whatever order the sums were done in
                 if b not in top or v > top[b][0]:
                     top[b] = (v, x, y, b)
         return top

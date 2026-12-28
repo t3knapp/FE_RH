@@ -300,7 +300,7 @@ def _choice(s, i, r, roads):
     return tile, trick, to, r.choice(hit) if hit else None
 
 
-def _do(s, i, choice, r):
+def _do(s, i, choice):
     """Carry out a choice, leaving out whatever other fighters' moves have made impossible."""
     u, (tile, k, to, target) = s.units[i], choice
     if tile != u.pos and tile in stops(s, u):
@@ -341,7 +341,7 @@ def think(s, r, looks, later):
         for i in order:
             if not c.live(True):
                 break
-            _do(c, i, plan[i], r)
+            _do(c, i, plan[i])
         if not c.over():
             rivals(c)
         score = worth(c, later)

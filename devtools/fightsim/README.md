@@ -38,6 +38,6 @@ The first three encore runs take about 20 seconds each on 4 cores.
 
 The simple one takes the best-looking hit, one fighter at a time, and always plays the rivals. The planner plays out each choice through the rivals' reply. If a result holds for both, it probably isn't the computer playing badly.
 
-**Checked:** with no encore and with encore at every chance, 600 fights each ended exactly as in the playable mockup, given the same dice.
+**Checked:** `test_mockups.py` plays the same fights in the playable mockups' own code, kept in `mockups/`, and compares how they end. It needs node, and is skipped without it. It covers the rules the mockups have. Crits, striking twice, magic and the Warlord are newer than the mockups, so only the other tests check those.
 
 **Not simulated:** hazards, shoving, nets, healing, charms, epithets, legend powers, wounds and money carried between bouts, the crowd's demands. Striking twice and magic exist, but only `warlord.py` uses them. You always move first. Trust differences between rules, not the exact numbers.
