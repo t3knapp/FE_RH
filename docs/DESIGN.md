@@ -80,7 +80,7 @@
 - **Proposed:** what unlocks each thing, and by how much.
 
 ### Tools
-- **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3), and [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives. It can't tell us what is fun.
+- **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3), [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives, and [PR 6](https://github.com/t3knapp/FE_RH/pull/6) with the fixes. It can't tell us what is fun.
 - **Everything decided, with dates:** [DECISIONS.md](DECISIONS.md). **The shelved siege idea:** [BACKLOG.md](BACKLOG.md).
 
 ---
@@ -210,7 +210,7 @@ Working title: **The Roar**.
 
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
-- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.66 of an ordinary circuit 1 gladiator or captain.
+- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
 - **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give their mark to a fighter. No fighter gains more than one extra mark a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
 - **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.

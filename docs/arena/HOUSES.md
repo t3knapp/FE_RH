@@ -54,18 +54,18 @@ Otherwise the noble trains, changes class and becomes a legend like anyone else,
 
 **How it plays:** every recruit is a real question. Is this person worth more than what the noble loses?
 
-**Does it hold up?** Tyler's aim: going alone is an expert challenge, and one or two helpers is the sweet spot. The [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) played each team size against rivals set so that an ordinary full team wins about 80%. This is how often each wins with the noble alive, give or take about 5 points:
+**Does it hold up?** Tyler's aim: going alone is an expert challenge, and one or two helpers is the sweet spot. The [fight simulator](https://github.com/t3knapp/FE_RH/pull/6) played each team size against rivals set so that an ordinary full team wins about 80%. This is how often each wins with the noble alive, give or take about 5 points:
 
 | Bout | Alone | One helper | Two helpers | Full team |
 |---|---|---|---|---|
-| 1 | 37% | 66% | 62% | 73% |
-| 3 | 34% | 72% | 82% | 83% |
+| 1 | 54% | 82% | 82% | 84% |
+| 3 | 21% | 61% | 76% | 80% |
 | 6 | 58% | 80% | 78% | 82% |
-| 8 | 79% | 91% | 91% | 90% |
+| 8 | 69% | 79% | 80% | 76% |
 
-So one or two helpers about match a full team from bout 3, and going alone stays the hard way. An earlier flat bonus let the noble go alone too easily in bout 1 and left them helpless by bout 6.
+Two helpers match a full team at every bout. One helper does too, except at bout 3, where they are about 18 points behind. Going alone is the hard way for most of the run, though only about 7 points behind by bout 8, so watch that one. (These replace earlier numbers, which came from badly tuned rivals.) An earlier flat bonus let the noble go alone too easily in bout 1 and left them helpless by bout 6.
 
-**Casters are the natural enemy.** Alone, the noble wins only 11% to 23% against a team of them, because the bonus doesn't raise resistance. That is worth keeping: it is a reason to bring someone, and the road map shows casters coming.
+**Casters are the natural enemy.** Alone, the noble wins only 6% to 32% against a team of them, depending on the bout, because the bonus doesn't raise resistance. That is worth keeping: it is a reason to bring someone, and the road map shows casters coming.
 
 Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. Healing should help a noble with one helper, and nets should hurt one alone, so test again once those exist.
 

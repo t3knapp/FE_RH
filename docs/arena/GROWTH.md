@@ -35,7 +35,7 @@ And against what you actually meet at the end:
 
 So you tower over the crowd, and captains can still kill you. That gap is the point. The gladiator here has 20 health, 10 attack, 4 speed and 3 defense. This is plain arithmetic with attack minus defense, no criticals, and nobody has played it.
 
-**Fight 1 rivals are weaker: a working number.** In the fight simulator, a team of these gladiators beat every bout 1 team almost every time. So fight 1 rivals and their captain have **0.66 times** the ordinary circuit 1 numbers: about 13 health, 7 attack, 3 speed and 2 defense. You can beat one of them one on one, but they come four or five at a time. It is one setting, meant to be changed after playing. Ordinary gladiators are back by bout 3. Bout 2 has not been tested.
+**Fight 1 rivals are weaker: a working number.** In the fight simulator, a team of these gladiators beat every bout 1 team almost every time. So fight 1 rivals and their captain have **0.65 times** the ordinary circuit 1 numbers: about 13 health, 6 attack, 3 speed and 2 defense. You can beat one of them one on one, but they come four or five at a time. It is one setting, meant to be changed after playing. Ordinary gladiators are back by bout 3. Bout 2 has not been tested.
 
 **Circuit 2 rivals**, whose numbers are not in this file, may need to be about a fifth stronger than first guessed by bout 6. That is not decided.
 

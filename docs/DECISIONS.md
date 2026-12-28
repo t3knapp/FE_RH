@@ -19,8 +19,8 @@
 ## 2026-12-28 - The Warlord is settled
 
 - **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."
-- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, one or two helpers match a full team and going alone is hard but possible.
-- **Working number, easy to change:** fight 1 rivals have 0.66 times the ordinary strength
+- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, two helpers match a full team, one helper mostly does, and going alone is hard but possible.
+- **Working number, easy to change:** fight 1 rivals have 0.65 times the ordinary strength (0.66 until the simulator was retuned the same day)
 - **Alternatives rejected:** the same bonus for every empty place all run, which was too good in bout 1 and useless by bout 6
 
 ## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house

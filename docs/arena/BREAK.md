@@ -120,17 +120,19 @@ You own up to six and choose who fights each time. The others rest, heal and tra
 
 ## Two others or one at the start?
 
-I ran the [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) for fight 1, with 400 fights each, and rivals at the weaker fight 1 strength. Each figure is how often the team wins with the noble alive, give or take 5 points.
+I ran the [fight simulator](https://github.com/t3knapp/FE_RH/pull/6) for fight 1, with 400 fights each, and rivals at the weaker fight 1 strength (0.65). Each figure is how often the team wins with the noble alive, give or take 5 points.
 
 | Rivals in fight 1 | Noble and one other | Noble and two others | Warlord alone |
 |---|---|---|---|
-| Two | 58% | 84% | 90% |
-| Three | 30% | 72% | 70% |
-| Four or five, as written now | 5% | 34% | 37% |
+| Two | 66% | 91% | 94% |
+| Three | 44% | 83% | 84% |
+| Four or five, as written now | 10% | 50% | 54% |
 
 Only the last column has the Warlord's bonus.
 
-**Any start below four needs a smaller fight 1.** With one other, it has to be two rivals, and those need to be weaker still. A Warlord then walks through it alone, which spoils "expert challenge". **So I'd start with two others against three rivals,** and go back to four by fight 3. There, three people win 65% and a full team 89%, so filling the fourth place matters.
+**Any start below four needs a smaller fight 1.** With one other, it has to be two rivals, and even then a third of runs would end or stumble at the first fight, while a Warlord walks through it alone. **So I'd still start with two others against three rivals,** and go back to four by fight 3. There, three people win 57% and a full team 83%, so filling the fourth place matters.
+
+**Fight 1 will need fine tuning.** The numbers are so small that a nudge matters: with three rivals at 0.7 instead of 0.65, both the noble with two others and the Warlord alone drop to 60%. At 0.65 the Warlord finds a three-rival fight 1 easy alone, which isn't the expert challenge we want.
 
 ## What would have to change for the Core
 
