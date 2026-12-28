@@ -5,8 +5,8 @@
 ## Current state
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
-- **In progress:** design session. Step 1, checking the simulator, is in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** step 2, the details of break time (`docs/arena/BREAK.md`)
+- **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
+- **Next:** a first class list, then the other three houses one at a time. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
@@ -42,3 +42,5 @@
 2026-12-28 - The simulator's rivals were retuned (PR 6). Replaced the Warlord and break time numbers with new runs. The locked Warlord bonus is unchanged, and so is the suggestion to start with two others.
 
 2026-12-28 - First break time decision made: rewards are chosen before the fight, by kind, on the road map. Next: training, with Tyler now.
+
+2026-12-28 - Tyler replaced training marks with levels from every fight, and a pick of two or three classes at each promotion. Drafted rewards and item packs, then paused items: Tyler wants classes, houses and Past Lives first. New order in `docs/DESIGN.md`. Next: the class list, in its own thread.

@@ -10,26 +10,30 @@
 
 ## What comes next
 
-**Tyler agreed to this order on 2026-12-28.** Ideas that come up early get parked under their step.
+**Tyler set this direction on 2026-12-28:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". So items come after all three. Ideas that come up early get parked under their step.
 
 | Step | Where it stands | Waiting on |
 |---|---|---|
-| **1. Trust the simulator** | Under way | Code check and better tests, in the Dev tools thread |
-| **2. Break time between fights** | Under way. Leaning: the Core | Tyler, [one decision at a time](arena/BREAK.md) |
-| **3. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
-| **4. Past Lives** | The idea is decided, the bonuses are open | Step 3, then Tyler |
-| **5. The other three houses, one at a time** | Parked | Steps 3 and 4 |
-| **6. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
+| **1. Trust the simulator** | The simulator is merged. Fixes and better tests are under way | The Dev tools thread |
+| **2. Break time between fights** | The frame is set: the Core, rewards chosen before a fight, levels from every fight | Tyler, [a few small decisions](arena/BREAK.md) |
+| **3. Classes:** what to keep, what to drop, new ones | **Now,** in its own thread | A first list, then Tyler |
+| **4. Houses, one at a time** | The Warlord is finished, three to go | A first shape for step 3 |
+| **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
+| **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
+| **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
+| **8. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
+| **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
+| **Later: the UI** | "Much later but very important" (Tyler) | The same |
+
+Tyler named classes, houses, Past Lives and items. Where the fight rules sit among them is Claude's guess.
 
 **What can overlap**
 
-- **1 and 2 can run together.** Break time is about choices, not balance numbers.
-- **3 waits for 1.** Picking a set of fight rules leans on the simulator, so its mistakes would become ours.
-- **4 waits for 3.** Most Past Lives bonuses build on criticals, dropped weapons and roar.
-- **5 waits for 3 and 4.** A house is only as good as the teams it can build. The crowd house needs the crowd's prices settled too.
-- **One piece of 2 also waits:** which gear and training you're offered depends on 3 and 4.
+- **The fight rules can be settled any time after step 1,** and the sooner the better. Classes and houses lean on them.
+- **Until then, classes and houses use only what is decided:** the weapon triangle, speed, crits that cost something, and the crowd. Anything that needs Encore, Dirty Tricks or shoving gets marked as waiting.
+- **Past Lives needs the fight rules first.** Most of its bonuses build on criticals, dropped weapons and roar.
 
-**To raise when we reach step 5:** building the real fight before the houses. That fight only needs an ordinary Lord or the Warlord, and it would show whether fights are fun before we design three more houses.
+**To raise when we reach step 4:** building the real fight before the last three houses. That fight only needs an ordinary Lord or the Warlord, and it would show whether fights are fun before we design more houses.
 
 **Doesn't hold anything up:** story, tone, enemy teams, arenas, money, unlocks between runs. Drafts exist for all but the story.
 
@@ -50,11 +54,14 @@
 ### Break time ([four versions](arena/BREAK.md))
 - **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
-- **Open:** training, what a leaver or a death leaves behind, and shops and coins.
+- **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
+- **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
+- **Open:** what a leaver or a death leaves behind, and shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
-- **Proposed:** one training mark a day, classes as recipes of marks, nicknames earned by deeds, a last legend step, charms and trick weapons.
+- **Being replaced:** training marks and class recipes. Levels and a pick at each promotion take their place, and the class step works out the classes.
+- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step, charms and trick weapons.
 
 ### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
 - **Decided:** a second big mechanic built on what fighters have in common. Some tie into the crowd, some into weapons. Brawler is one of them.
@@ -81,14 +88,14 @@
 - **Proposed:** what unlocks each thing, and by how much.
 
 ### Tools
-- **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3), [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives, and [PR 6](https://github.com/t3knapp/FE_RH/pull/6) with the fixes. It can't tell us what is fun.
+- **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3) (merged), [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives, and [PR 6](https://github.com/t3knapp/FE_RH/pull/6) with the fixes. It can't tell us what is fun.
 - **Everything decided, with dates:** [DECISIONS.md](DECISIONS.md). **The shelved siege idea:** [BACKLOG.md](BACKLOG.md).
 
 ---
 
 # Reference for building
 
-Everything from here down is for step 6. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
+Everything from here down is for step 8. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
 
 ## 1. Goal
 
@@ -100,7 +107,7 @@ Working title: **The Roar**.
 
 1. **The crowd is the third player.** Careful play is poor and deadly, so you attack.
 2. **The arena is a weapon.** One screen, with hazards that move. Shoving people into them is an idea Tyler hasn't decided on.
-3. **Weak people become monsters, and you made them.** Classes are visible recipes. Epithets are earned by what a fighter does on the sand.
+3. **Weak people become monsters, and you made them.** You pick their class at each promotion. Epithets are earned by what a fighter does on the sand.
 4. **Freedom has a price.** The coins that would free someone are the coins that would arm them. Heroes from a winning run can return to face you.
 
 **What makes it different:** Sacred Stones already has roguelites, such as [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754). They play normal Fire Emblem on random maps. Two searches found no gladiator one, which is not proof there is none. From gladiator games: a [Mortal Glory review](https://medium.com/p/233498db71dc) praises agonizing over small winnings and complains that walking toward the enemy is boring, which is why our arenas are one screen.
@@ -111,7 +118,7 @@ Working title: **The Roar**.
 |---|---|
 | Variety | Four houses, about 24 fighters of whom you see eight, ten arenas, eight bout types, ten enemy team types and random teams |
 | Choosing your path | A road map each circuit: six routes, each a mix of stops, fights and prizes |
-| Builds that click | Marks, epithets and charms |
+| Builds that click | Classes, epithets and charms |
 | Scarcity | One currency, worn weapons, wounded fighters |
 | Consequences | The verdict, and who you leave behind |
 | Rising stakes | A big fixed bout ends each circuit |
@@ -158,11 +165,13 @@ Working title: **The Roar**.
 
 **The day between**
 
-- **B20:** Each day every living fighter, wounded or not, gains one mark of the player's choice, or two on the day after bouts 3 and 6.
-- **B21:** The next level-up raises the stat for the last mark trained, unless it is at its cap, and three stats in all.
-- **B22:** A fighter with a recipe's three marks can take that first class if it is unlocked.
-- **B23:** A fighter with seven marks matching a champion recipe, and an epithet, can take that class if it is unlocked.
-- **B24:** All recipes and deeds can be read at any time, with progress.
+*B20 to B24, B57, B62 and B65 follow the levels draft in [REWARDS.md](arena/REWARDS.md). The class step may change them.*
+
+- **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
+- **B21:** Each level-up raises health and three stats, skipping any at its cap.
+- **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
+- **B23:** A first class fighter who reaches the champion level promotes the same way.
+- **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
 - **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
 - **B27:** Upkeep is taken each day. If it cannot be paid, everyone starts the next bout at two thirds health.
@@ -170,7 +179,7 @@ Working title: **The Roar**.
 - **B29:** After a won bout, coins equal purse plus roar times the circuit's rate. A lost bout pays nothing.
 - **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
 
-- **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. Every route reaches a recruit reward by bout 3.
+- **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. At least four of a circuit's six routes reach a recruit before its big bout, and the player names the reward kind for a big bout before it starts.
 
 **Freedom**
 
@@ -202,7 +211,7 @@ Working title: **The Roar**.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion with ten marks and two epithets can become a legend, if unlocked, and gains the power listed for that class.
+- **B57:** A champion who reaches the legend level, with two epithets, becomes a legend, if unlocked, and gains the power listed for that class.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
@@ -214,7 +223,7 @@ Working title: **The Roar**.
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
 - **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
-- **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give their mark to a fighter. No fighter gains more than one extra mark a circuit from any source.
+- **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give a lesson to a fighter. No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
 - **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
 - **B65:** A beast is fed one meal a day and changes at 3 meals, at 7 with an epithet, and at 10 with two, as HOUSES.md says. Its meals decide its temper.
@@ -243,8 +252,8 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 | **Arena machinery** | Fire, crumbling, bridges, flooding, gates | Likely. The game has timed fire, arrow and gas traps and tile changes. The prototype changed tiles mid-battle |
 | **Shove** | A command, and enemies who use it | The command is likely: the prototype added Patch and Topple. **Enemies who shove well is the hard part** |
 | **Roar and verdict** | Meter on screen, a stop when someone falls | New. The choke point is the game's one function that kills a unit (`UnitKill`) |
-| **The day screen** | Training, market, smith, surgeon, ledger | Likely. The prototype's evening menu is the same kind of screen |
-| **Marks and epithets** | Seven bytes per fighter | Sure. The game's support counters are saved with each unit, and the prototype already stores training there |
+| **The day screen** | Rewards, market, smith, surgeon, ledger | Likely. The prototype's evening menu is the same kind of screen |
+| **Epithets and lessons** | A few bytes per fighter. Levels and exp use the game's own | Sure. The game's support counters are saved with each unit, and the prototype already stores training there |
 | **Permanent record** | 644 bytes | Likely. Room checked in the source, see PROGRESSION.md |
 
 **Limits read from the source:** 51 player units and 50 enemies saved, 64 traps on a map, stats up to 31 and health up to 63.
@@ -263,7 +272,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 6 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67, B68. Three bouts, the road map, the day screen, the market
-- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Marks, classes, epithets, charms, trick weapons, tempering
+- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Levels, classes, epithets, charms, trick weapons, tempering
 - **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
@@ -272,10 +281,12 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the four decisions left in [BREAK.md](arena/BREAK.md).
-- **Step 3:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
-- **Step 4:** the reworked pasts, and the name.
-- **Step 5:** the Banner, the Beastmaster, and which crowd house ideas you like.
+- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md), and whether a legend needs more than levels.
+- **Step 3:** the class list.
+- **Step 4:** the Banner, the Beastmaster, and which crowd house ideas you like.
+- **Step 5:** the reworked pasts, and the name.
+- **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
+- **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
 - **Any time:** tone (grim, or a bit of swagger), who the empire is and why your house fell, and whether someone you left behind always returns as the final opponent.
 
 **Risks**

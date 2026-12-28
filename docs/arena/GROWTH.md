@@ -1,5 +1,7 @@
 # From nobody to monster
 
+> **Being reworked.** Training marks are giving way to levels, and you pick a class at each promotion (Tyler, 2026-12-28). See [REWARDS.md](REWARDS.md). The stat jumps below still stand, but read marks as the older draft.
+
 Tyler, 2026-12-28: "What will make this fun is that growing into a monster feeling from weakish units."
 
 This is now the test for everything about growth. The earlier draft failed it: one level a bout and two stats a level is a gentle slope. Over nine bouts you would end up *better*, not frightening. Here is the steeper version.

@@ -1,5 +1,7 @@
 # Nobles, fighters and classes
 
+> **Being reworked.** Training marks are giving way to levels, and you pick a class at each promotion (Tyler, 2026-12-28). See [REWARDS.md](REWARDS.md). The marks and recipes below are the older draft, and the class step replaces them.
+
 Names, prices and numbers are placeholders to react to.
 
 ## Your noble and their house

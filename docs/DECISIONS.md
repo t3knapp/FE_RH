@@ -2,6 +2,19 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Classes and houses before items
+
+- **Decided by Tyler:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Item packs are paused with a draft saved. Artwork and the UI are their own work, later
+- **Why:** items are where the other systems should meet
+- **Alternatives rejected:** designing item packs now, as part of break time
+
+## 2026-12-28 - Levels from every fight, and you pick the class
+
+- **Decided by Tyler:** every fight gives exp, like gold in Slay the Spire, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme
+- **Leaning, not decided:** promoting automatically at a set level ("Maybe we auto promote at a certain level?")
+- **Why:** growth is steady for everyone, and extra exp means becoming a monster sooner
+- **Alternatives rejected:** training marks and class recipes, which this replaces
+
 ## 2026-12-28 - You choose your reward before the fight
 
 - **Decided by Tyler:** the road shows what kind of reward each fight pays. After a win you keep one of three offers of that kind.

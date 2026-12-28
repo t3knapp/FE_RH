@@ -47,7 +47,7 @@ You don't get to do everything any more. You get the stop on the road you took. 
 
 ## Danger and prizes
 
-**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays (a recruit, gear or training), and after a win you keep one of three offers of that kind. See [BREAK.md](BREAK.md). The prizes below are the older draft, and get reworked once the other break time decisions are made.
+**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays (a recruit, gear or training), and after a win you keep one of three offers of that kind. See [BREAK.md](BREAK.md). The prizes below, and the marks at the Yard and the old gladiator, are the older draft. [REWARDS.md](REWARDS.md) has the newer one.
 
 | Danger | The fight | The prize |
 |---|---|---|
