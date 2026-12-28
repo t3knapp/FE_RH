@@ -4,11 +4,33 @@
 
 ## Current state
 
-- **Done:** nothing yet
-- **In progress:** design session
-- **Next:** approve `docs/DESIGN.md`, then Milestone 0
+- **Done:** first full draft of the arena roguelike (`docs/DESIGN.md` and `docs/arena/`)
+- **In progress:** design session, waiting on Tyler's reactions. No code until `docs/DESIGN.md` is approved
+- **Next:** work through the questions in section 7 of the design, then revise
 - **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
+
+2026-12-28 - Tyler shelved The Long Siege and pitched a gladiator arena roguelike. Drafted the whole design on paper. Checked arena layouts, class pacing and the coin budget with throwaway scripts. Next: Tyler's reactions.
+
+2026-12-28 - Tyler wants shorter runs, teams of 3 or 4, small arenas and custom items. Second draft: nine bouts, four people, `docs/arena/BUILDS.md`. Money and pacing rechecked. Next: Tyler on the crowd, then deeper into builds.
+
+2026-12-28 - Tyler likes the crowd and is unsure about shoving. Added the road map, enemy team types and a playable shoving mockup (project files, `arena/shoving/`). Combat rules moved to their own thread. Next: Tyler on shoving and the road map.
+
+2026-12-28 - Rebuilt growth around "weak to monster" (`docs/arena/GROWTH.md`), with a worked stat curve. Fight rules continue on their own branch, `claude/project-thread-jh81vo`.
+
+2026-12-28 - Designed three of the four houses (`docs/arena/HOUSES.md`) with four example teams each. The crowd house has its own brainstorm, and `docs/arena/CROWD_HOUSE_SKETCH.md` is only one candidate for it. Next: Tyler on the houses, then a simulator run of teams against enemy types.
+
+2026-12-28 - Reworked the Warlord after Tyler pictured supports and tanks feeding the Lord: teammates who hold back lend strength. No house power depends on a weapon now. Next: Tyler on whether nobles choose their weapon.
+
+2026-12-28 - Tyler brought back the Warlord who grows with each empty place, with no team cap and no bonus at four, and settled that players choose the noble's weapon. The lending version is gone. Next: Tyler on the Banner and the Beastmaster.
+
+2026-12-28 - The simulator tested the Warlord. The flat bonus fails late, so a bonus that doubles at champion is suggested and waits for Tyler. Tyler wants to finish the Warlord before the other houses.
+
+2026-12-28 - The Warlord is settled (`docs/arena/HOUSES.md`), with weaker fight 1 rivals as a working number. The Banner, the Beastmaster and the crowd house are parked. Next: whichever Tyler picks.
+
+2026-12-28 - Four versions of break time to react to (`docs/arena/BREAK.md`). Nothing else changes until Tyler picks one.
+
+2026-12-28 - Tyler leans toward the Core for break time and wants to think about it more. Details stay open. Tyler is reviewing the simulator code first.

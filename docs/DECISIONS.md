@@ -2,6 +2,60 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - The Warlord is settled
+
+- **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."
+- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, one or two helpers match a full team and going alone is hard but possible.
+- **Working number, easy to change:** fight 1 rivals have 0.66 times the ordinary strength
+- **Alternatives rejected:** the same bonus for every empty place all run, which was too good in bout 1 and useless by bout 6
+
+## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house
+
+- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams, which players find for themselves. The strong Lord gains strength for each empty place on the team and is an ordinary Lord with a full one. Players choose the noble's weapon each run.
+- **Filled in by Claude, open to change:** every name, power, burden, example team and number
+- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house; teammates who lend the strong Lord their strength; weapons fixed by house
+
+## 2026-12-28 - Growth goes from weak to monster
+
+- **Why:** Tyler: "What will make this fun is that growing into a monster feeling from weakish units."
+- **Filled in by Claude, open to change:** three big jumps, a legend step, old enemies coming back, every number
+- **Alternatives rejected:** the earlier even slope of two stats a level
+
+## 2026-12-28 - The crowd is in, shoving is undecided, paths and team types are in
+
+- **Why:** Tyler: "Crowd mechanic is sick, not sure about shoving but maybe can be convinced if you show me." Tyler also wants to choose a path between fights, and enemy team types (long range, big armor, mobility, all crit) mixed with random teams.
+- **Filled in by Claude, open to change:** the road map, stops, all team types beyond those four
+- **Alternatives rejected:** two offers with every shop open each day
+
+## 2026-12-28 - Shorter runs, teams of 3 or 4, small arenas, custom items
+
+- **Why:** Tyler: "Let's keep it on the shorter side. One way is to keep teams to like 3 or 4 characters I think and the maps not too large but with interesting features." And that builds need custom items and new mechanics.
+- **Filled in by Claude, open to change:** nine bouts, about an hour, no bench, six keywords, the items themselves
+- **Alternatives rejected:** twelve bouts with a team of eight; a run of five hours
+
+## 2026-12-28 - Four houses, champions as rare rivals, patrons as risky side goals
+
+- **Why:** Tyler: "all sound awesome", on houses, a hall of champions, patrons, small upgrades, new arenas and vows. Then, more exactly: four houses to start; members of a winning team, not nobles, return as rare rivals leading a team, with a symbol on the name card and a small stat and item boost; patrons are optional, with added difficulty or a cost for failing.
+- **Filled in by Claude, open to change:** which four houses, the numbers, the patrons themselves, one upgrade per run
+- **Alternatives rejected:** freed fighters returning as helpers; no upgrades at all
+
+## 2026-12-28 - Classes and champion tiers unlock across runs
+
+- **Why:** Tyler: "I think we lock some classes and evolving to higher tier classes behind progression."
+- **Filled in by Claude, open to change:** which are locked, what opens them, and everything else in `arena/PROGRESSION.md`
+- **Alternatives rejected:** starting every run from nothing
+
+## 2026-12-28 - Design in depth before any code
+
+- **Why:** Tyler: "We should design way more fleshed out first before any code now that we have a way to edit the rom and test."
+- **Alternatives rejected:** starting with a prototype, as with The Long Siege
+
+## 2026-12-28 - New concept: a gladiator arena roguelike
+
+- **Why:** Tyler wants something more innovative. Tyler's outline: a lesser noble, class chosen at the start, enslaved by an empire; a team of gladiators; freedom as the goal; roguelike progression; several custom arenas; steering growth and classes; scarce weapons and items.
+- **Filled in by Claude, open to change:** the crowd, shoving, one-screen arenas, epithets, the three ways out
+- **Alternatives rejected:** continuing The Long Siege, which is shelved and kept
+
 <!--
 ## YYYY-MM-DD - <decision>
 
