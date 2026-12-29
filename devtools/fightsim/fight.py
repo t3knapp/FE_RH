@@ -86,6 +86,10 @@ class Fight:
     def in_range(s, k, gap):
         return gap in RANGE.get(k, (1,))
 
+    def beats(s, a, b):
+        """Does a win the weapon triangle against b?"""
+        return BEATS.get(a.k) == b.k
+
     def full(s, a, b):
         """Damage of a plain solid hit."""
         return max(s.min_damage, a.pow - (b.res if a.k == "magic" else b.df))
@@ -101,6 +105,10 @@ class Fight:
         """Chance in percent that a solid hit crits, when it isn't sure to."""
         return a.skl * s.crits.luck + s.crits.off * b.off if s.crits else 0
 
+    def times(s, a):
+        """How many times its normal damage a's crit deals."""
+        return 2
+
     def forecast(s, a, x, y, b, reply=False):
         """Solid damage, graze damage, chance of a solid hit, and whether it knocks b off balance.
 
@@ -109,10 +117,10 @@ class Fight:
         sure = s.sure(a, b, reply)
         full = s.full(a, b)
         pct = 100 if sure else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
-        dmg, graze = full * 2 if sure else full, (full + 1) // 2
+        dmg, graze = full * s.times(a) if sure else full, (full + 1) // 2
         if b.br:
             dmg, graze = (dmg + 1) // 2, (graze + 1) // 2
-        trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
+        trips = not b.off and not b.br and (s.beats(a, b) or s.caught(a, x, y, b))
         return dmg, graze, pct, trips
 
     def spared(s, b):
@@ -128,7 +136,7 @@ class Fight:
             s.roar -= s.crits.sure_cost
         elif solid and not crit and luck and s.rnd.random() * 100 < luck:
             full = s.full(a, b)
-            crit, dmg = True, full if b.br else full * 2
+            crit, dmg = True, full * s.times(a) // (2 if b.br else 1)
         hurt = dmg if solid else graze
         b.hp -= hurt
         b.br = False
@@ -227,23 +235,23 @@ class Fight:
     def choose(s, ready):
         """Play every option of every ready fighter through the rivals' reply. Returns (unit, move)."""
         seeds = [s.plan_rnd.random() for _ in range(LOOKS)]
+        return max(((u, move) for u in ready for move in s.options(u).values()), key=lambda choice: s.outlook(seeds, *choice))
 
-        def score(choice):
-            unit, (_, x, y, target) = choice
-            total = 0
-            for seed in seeds:
-                f = s.copy()
-                f.planner, f.rnd = False, random.Random(seed)
-                f.act(f.units[s.units.index(unit)], (0, x, y, target and f.units[s.units.index(target)]))
-                for foe in (False, True):
-                    if not f.over():
-                        f.side(foe)
-                    if not f.over():
-                        f.mechanic.after_side(f, foe)
-                total += f.worth()
-            return total
-
-        return max(((u, move) for u in ready for move in s.options(u).values()), key=score)
+    def outlook(s, seeds, unit, move, *more):
+        """How good things look, over these dice, after this move and the rivals' reply. more: anything else act takes."""
+        _, x, y, target = move
+        total = 0
+        for seed in seeds:
+            f = s.copy()
+            f.planner, f.rnd = False, random.Random(seed)
+            f.act(f.units[s.units.index(unit)], (0, x, y, target and f.units[s.units.index(target)]), *more)
+            for foe in (False, True):
+                if not f.over():
+                    f.side(foe)
+                if not f.over():
+                    f.mechanic.after_side(f, foe)
+            total += f.worth()
+        return total
 
     def over(s):
         return not s.live(True) or not s.live(False)
