@@ -24,7 +24,8 @@ class Record:
     moves: Counter = field(default_factory=Counter)
     fell: list = field(default_factory=list)
     blows: Counter = field(default_factory=Counter)  # damage already given to someone since the last look, by target
-    killer: dict = field(default_factory=dict)  # who last hit someone since the last look
+    killer: dict = field(default_factory=dict)  # who downed whom since the last look
+    struck: set = field(default_factory=set)  # everyone who has hit someone in the move being made, not back
 
     @classmethod
     def of(cls, units):
@@ -33,12 +34,14 @@ class Record:
     def used(self, move):
         self.moves[move] += 1
 
-    def blow(self, a, b, dealt):
-        """The fighter in place a hit the one in place b. dealt: health it took, not counting what was already gone."""
+    def blow(self, a, b, before, hurt):
+        """The fighter in place a hit the one in place b for hurt, who had this much health before."""
+        dealt = min(before, hurt)
         if self.foes[b] and not self.foes[a]:
             self.damage[a] += dealt
             self.blows[b] += dealt
-            self.killer[b] = a
+            if hurt >= before:
+                self.killer[b] = a
 
     def look(self, fight, by=None):
         """Settle whatever changed since the last look. by: whose move it was, for damage no blow explains."""
@@ -50,7 +53,7 @@ class Record:
                 if rest > 0:
                     self.damage[by] += rest
                 if self.last[i] and not now:
-                    self.downs[by if rest > 0 else self.killer.get(i, by)] += 1
+                    self.downs[self.killer.get(i, by)] += 1
             elif not self.foes[i] and self.last[i] and not now:
                 self.fell.append({"place": i, "weapon": self.weapons[i], "turn": fight.turn})
             self.last[i] = now

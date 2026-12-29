@@ -13,7 +13,7 @@ from multiprocessing import Pool
 from statistics import mean
 from typing import NamedTuple
 
-from classes import BUILDS, MOVE, PATHS, WARD, WEAPON, ClassFight, person
+from classes import BUILDS, DATA, MOVE, PATHS, WARD, WEAPON, ClassFight, person
 from fight import H, PILLARS, Crits, fights, versus
 from record import print_details
 from warlord import CAPTAIN, RIVAL, Rules, fighter, pick, survived
@@ -42,8 +42,11 @@ STAGES = tuple(Stage(*row, {kind: steps[i] for kind, steps in GEAR.items()}) for
     ("7  the capital, fights 7 and 8", 7, 7, 4),
     ("8  the last fight, legends", 9, 9, 4),
 )))
+# * Rivals between two bouts of warlord.py are on a straight line between them, and the last fight uses bout 8.
 # How much tougher the rivals are at each stage, so that the typical team wins about 80%. From --even-out
 EVEN = (.65, .88, 1.16, 1.38, 1.47, 1.5, 1.42, 1.53)
+
+GROWTH = {c["name"]: c["growth"] for c in DATA["classes"]}
 
 
 class Case(NamedTuple):
@@ -77,10 +80,18 @@ def between(table, x):
 
 
 def stats(build, level):
-    """A build's stats at any level. The library has 1, 3, 6 and 9."""
-    names = BUILDS[build]["level1"]
-    table = {at: [BUILDS[build][f"level{at}"][name] for name in names] for at in (1, 3, 6, 9)}
-    return dict(zip(names, between(table, level)))
+    """A build's average stats at any level. The library has 1, 3, 6 and 9, each with the gains of its promotion.
+
+    A level after that gives 1 health and three points, shared out by the growths of the class they are now.
+    """
+    at = max(k for k in (1, 3, 6, 9) if k <= level)
+    out, up = dict(BUILDS[build][f"level{at}"]), level - at
+    out["hp"] += up
+    share = {k: v * up / 100 for k, v in GROWTH[build[0 if at == 1 else 1 if at == 3 else 2]].items() if k != "hp"}
+    points = {k: int(v) for k, v in share.items()}
+    for k in sorted(share, key=lambda k: points[k] - share[k])[: 3 * up - sum(points.values())]:
+        points[k] += 1  # whole points, and the closest to one more come first
+    return {k: v + points.get(k, 0) for k, v in out.items()}
 
 
 def powers(who, level, step=0):

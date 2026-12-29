@@ -144,7 +144,9 @@ class Fight:
         hurt = dmg if solid else graze
         b.hp -= hurt
         if s.record:
-            s.record.blow(s.units.index(a), s.units.index(b), min(before, hurt))
+            s.record.blow(s.units.index(a), s.units.index(b), before, hurt)
+            if not reply:
+                s.record.struck.add(s.units.index(a))
             if not a.foe:
                 for used, name in ((sure and s.crits, "sure crit"), (reply, "hit back")):
                     if used:
@@ -224,11 +226,13 @@ class Fight:
         """act, written down. name: what to call it, instead of brace, attack or help."""
         if s.record:
             s.record.look(s)
-            if not u.foe:
-                b = move[3]
-                s.record.used(name or ("brace" if b is None else "attack" if b.foe and b.hp > 0 else "help"))
+            s.record.struck.clear()
+        b, mine = move[3], not u.foe
+        helps = b is not None and (not b.foe or b.hp <= 0)
         s.act(u, move, *more)
         if s.record:
+            if mine:  # a trick can take the place of the attack, or down its target first
+                s.record.used(name or ("help" if helps else "attack" if s.units.index(u) in s.record.struck else "brace"))
             s.record.look(s, s.units.index(u))
 
     def side(s, foe):

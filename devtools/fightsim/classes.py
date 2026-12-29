@@ -224,6 +224,8 @@ class ClassFight(Fight):
             return
         if by:
             s.drain(by, min(d, b.hp))
+            if s.record:
+                s.record.blow(s.units.index(by), s.units.index(b), b.hp, d)
         b.hp -= d
         if b.hp <= 0:
             s.cheer(1 + (by is not None and s.has(by, "Hero")))

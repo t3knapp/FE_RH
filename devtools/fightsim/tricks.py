@@ -54,18 +54,18 @@ class Rules:
 
 
 class Unit:
-    __slots__ = "role hp power move pos foe max ench left by guard tr glory downs".split()
+    __slots__ = "role hp power move pos foe max ench left by guard tr glory downs dealt".split()
 
     def __init__(u, role, hp, power, move, pos, foe):
         u.role, u.hp, u.power, u.move, u.pos, u.foe, u.max = role, hp, power, move, pos, foe, hp
         u.ench, u.left, u.by, u.guard, u.tr, u.glory = None, 0, None, False, {}, 0
-        u.downs = 0
+        u.downs = u.dealt = 0  # glory also counts damage prevented
 
     def copy(u):
         c = Unit.__new__(Unit)
         c.role, c.hp, c.power, c.move, c.pos, c.foe, c.max = u.role, u.hp, u.power, u.move, u.pos, u.foe, u.max
         c.ench, c.left, c.by, c.guard, c.glory = u.ench, u.left, u.by, u.guard, u.glory
-        c.tr, c.downs = u.tr.copy(), u.downs
+        c.tr, c.downs, c.dealt = u.tr.copy(), u.downs, u.dealt
         return c
 
 
@@ -130,10 +130,13 @@ def harm(s, by, b, d):
     if "cracked" in b.tr:
         extra = s.rules.crack
         s.units[b.tr["cracked"][0]].glory += min(extra, b.hp)
+        s.units[b.tr["cracked"][0]].dealt += min(extra, b.hp)
         d += extra
         s.units[by].glory += max(0, min(d, b.hp) - extra)
+        s.units[by].dealt += max(0, min(d, b.hp) - extra)
     else:
         s.units[by].glory += min(d, b.hp)
+        s.units[by].dealt += min(d, b.hp)
     b.hp = max(0, b.hp - d)
     if b.hp < 1:
         b.tr = {}
@@ -150,8 +153,9 @@ def trouble(s, by, b, k):
         b.tr = {}
         d = min(s.rules.undo, b.hp)
         b.hp -= d
-        for i in team:
+        for n, i in enumerate(sorted(team)):
             s.units[i].glory += int(d / len(team) + 0.5)
+            s.units[i].dealt += d // len(team) + (n < d % len(team))
         s.cheer(2)
         if b.hp < 1:
             s.cheer(1)
@@ -383,7 +387,7 @@ def play(units, rules, seed, looks=200, later=1):
         "unfinished": int(not s.over()),
         "left": sum(u.hp for u in mine) - sum(u.hp for u in s.units if u.foe),
         "clean": int(not s.live(True) and not s.lost), "health": health(mine), "fell": s.fell, "other damage": 0,
-        "team": [{"weapon": u.role, "damage": u.glory, "downs": u.downs} for u in mine], "moves": dict(Counter(s.used)),
+        "team": [{"weapon": u.role, "damage": u.dealt, "downs": u.downs} for u in mine], "moves": dict(Counter(s.used)),
         "used": s.used,
         "glory": {u.role: u.glory for u in mine},
     }
