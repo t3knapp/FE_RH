@@ -43,7 +43,7 @@ Good Fire Emblem play is often slow: stand in a doorway and let them come. In an
 | **They throw a gift.** Once a fight a weapon or a healing item lands on the sand, on a tile marked the turn before. The rivals can take it too | At 8 or more |
 | **It pays you.** Each point left is one coin, on top of the purse ([RUN.md](RUN.md)). A lost fight pays nothing | After a win |
 
-Roar doesn't carry over to the next fight.
+Roar doesn't carry over to the next fight. Things you can buy to change these rules are in [ROAR_MODIFIERS.md](ROAR_MODIFIERS.md).
 
 **Why 3 for everyone at the start:** an earlier draft gave 4 when your noble fights. An encore needs 4, so it would be there on turn one every time, which Tyler found "too free". Anything that raises the start has the same problem, such as the Beloved epithet in [TEAM.md](TEAM.md). That one needs another gift or its own limit.
 
