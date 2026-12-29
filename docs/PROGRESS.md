@@ -6,12 +6,18 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** simulate the Beastmaster (`docs/arena/HOUSES.md`), then settle the fight rules. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** Tyler on what someone you let go leaves behind, then shops and coins. Then settle the fight rules. Beast claws at level 6 wait for the item packs. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
+
+2026-12-29 - Legends are rare (Tyler). Working rule: level 9 and two epithets. Next: check in play or the simulator that this gives one or two a run.
+
+2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Tyler: "Demo is fine." Next: whether off balance matters, and a Lord on the player's side in the next demo.
+
+2026-12-29 - Brought `docs/arena/TEAM.md` and `GROWTH.md` in line with the new classes: levels and class picks, no marks. Still on the older draft: the unlock list in `PROGRESSION.md`, builds in `BUILDS.md` that use the Netter and Sellsword, and the training step in `RUN.md` and `PATH.md`.
 
 2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
 
@@ -64,3 +70,5 @@
 2026-12-29 - The simulator played the support Lord. Sharing both powers after level 6 is fine, General and Sniper gain most, and the Valkyrie needs a new power. Results are on the houses page.
 
 2026-12-29 - Tyler decided beasts can eat weapons off the ground mid-fight. Claws are one step weaker than the real weapon. The exact rules went to the simulator thread.
+
+2026-12-29 - Tyler settled that the crowd decides who lives in a won fight, with roar unchanged. Drafted what hurt means, and Tyler's rest choice: one of three actions, where replacing the dead costs one. The simulator found beasts far too weak, so claws went up to 7, 10 and 13. Then Tyler settled recruits: one roll of three fills every gap, at about the team's level with middling gear. Next: what someone you let go leaves behind, then shops and coins.

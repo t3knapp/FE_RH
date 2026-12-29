@@ -15,12 +15,12 @@ Everything below is Claude's proposal for making that work, unless it says Tyler
 ## Levels
 
 - **Every fight gives everyone alive one level,** win style and kills don't matter. In the game's own terms that is 100 exp.
-- **You promote at levels 3, 6 and 9:** first class, champion, legend. You start at level 1, so with no extra exp each promotion lands on a circuit's big fight.
+- **You promote at levels 3, 6 and 9:** first class, champion, legend. Legend also takes two epithets, so it stays rare. You start at level 1, so with no extra exp each promotion lands on a circuit's big fight.
 - **Each promotion offers two or three classes with different themes** (Tyler).
 - **A training reward** is also a pick of three: 100 exp for one fighter, 60 each for two, or 40 for everyone.
-- **One extra lesson per fighter per circuit,** whether from training or from someone who leaves.
+- **One extra lesson per fighter per circuit,** wherever it comes from.
 
-| Extra lessons | First class | Champion | Legend |
+| Extra lessons | First class | Champion | Legend, at the earliest |
 |---|---|---|---|
 | None | Fight 3 | Fight 6 | Fight 9 |
 | One each circuit, as early as possible | Fight 2 | Fight 5 | Fight 7 |
@@ -30,8 +30,7 @@ The limit is what stops the snowball. With it, the Warlord's doubled bonus arriv
 
 **Still open**
 
-- **Should everyone who stays become a legend?** On levels alone they would, at the last fight. The older rule was "you can't make four". One fix: legend still needs two epithets, so deeds decide who gets there.
-- **Does champion still need an epithet?** Probably not. A promotion that is due and doesn't happen feels like a bug.
+- **How often does someone earn two epithets by level 9?** The aim is one or two legends a run. The deeds may need to be easier or harder.
 - **How do you steer someone between promotions?** Marks used to do that. Now the class pick does nearly all of it.
 
 ## What leaned on training marks
@@ -40,9 +39,9 @@ Levels replace marks, so these need rework in their own step:
 
 | Where | What it said | What happens to it |
 |---|---|---|
-| TEAM.md, classes | Recipes of 3 and 7 marks | Goes. You pick from two or three classes. The class thread has this |
-| TEAM.md, GROWTH.md, legend | Ten marks and two epithets | Level 9, and maybe the epithets |
-| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Arrive one level behind the fight number |
+| TEAM.md, classes | Recipes of 3 and 7 marks | Done. You pick from three classes, then add one you turned down |
+| TEAM.md, GROWTH.md, legend | Ten marks and two epithets | Done. Level 9 and two epithets |
+| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Done. They arrive at about the team's level, set per stage ([table](BREAK.md)) |
 | RUN.md, festival | Two marks after fights 3 and 6 | Not needed. Everyone promotes around then anyway |
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
 | HOUSES.md, the Banner | Gives a mark to a fighter | Dropped. The Banner shares a class power instead |

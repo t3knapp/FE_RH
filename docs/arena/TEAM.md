@@ -1,7 +1,5 @@
 # Nobles, fighters and classes
 
-> **Being reworked.** Training marks are giving way to levels, and you pick a class at each promotion (Tyler, 2026-12-28). See [REWARDS.md](REWARDS.md). The marks and recipes below are the older draft, and the class step replaces them.
-
 Names, prices and numbers are placeholders to react to.
 
 ## Your noble and their house
@@ -16,84 +14,56 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
 - Losing someone leaves a hole you must buy your way out of. The market always has a fighter you can afford at the cheapest price.
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.
-- **Each one has:** a name, an origin, one mark they start with, one quirk, and a price for their freedom.
+- **Each one has:** a name, an origin, a starting class, one quirk, and a price for their freedom. Past Lives, still being designed, would add two pasts.
 
 **Three ways to get people:** buy at the market, hire a captain you spared for half price, or accept someone as part of a bout's prize.
 
 Six examples:
 
-| Fighter | Origin | Mark | Quirk |
+| Fighter | Origin | Starts as | Quirk |
 |---|---|---|---|
-| Orsa | Dockworker, sold for debt | Might | Shoves as if two builds heavier |
-| Teval | Deserter from the legion | Iron | Fights better beside nobody |
-| Little Sen | Street acrobat | Wind | Can walk through enemies |
-| Ystra | Poacher | Eye | Picks up weapons without stopping |
-| Brother Cael | Defrocked priest | Lore | Healing also raises roar the first time |
-| Dunmar | Won their freedom once, came back | Any one | Costs double to free |
+| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier |
+| Teval | Deserter from the legion | Shield | Fights better beside nobody |
+| Little Sen | Street acrobat | Trapper | Can walk through enemies |
+| Ystra | Poacher | Archer | Picks up weapons without stopping |
+| Brother Cael | Defrocked priest | Surgeon | Healing also raises roar the first time |
+| Dunmar | Won their freedom once, came back | Your choice | Costs double to free |
 
 ## Growing a fighter
 
-You liked planning growth in Three Houses. This keeps that and cuts it down to something you can do with a thumb in a few seconds.
+Everyone alive gains a level after each fight, so nobody falls behind for hitting less. Training rewards add more ([REWARDS.md](REWARDS.md)). At three levels you choose who they become.
 
-### Marks: the plan
-
-Between bouts every fighter trains one thing, free. That adds a **mark** and steers their next level-up.
-
-| Mark | Next level-up surely raises | Also about |
+| Level | Without extra training | What you choose |
 |---|---|---|
-| **Iron** | Defense and health | Taking hits |
-| **Might** | Strength | Hitting hard, shoving |
-| **Wind** | Speed | Striking twice, moving |
-| **Eye** | Skill | Bows, criticals |
-| **Lore** | Magic and resistance | Spells and healing |
+| 1 | Fight 1 | Whom you recruit. Each starting class has a weapon and one trick |
+| 3 | Fight 3 | One of three classes, each with its own power |
+| 6 | Fight 6, **champion** | One of the two you turned down. Its power is added to the first |
+| 9, with two epithets | Fight 9, **legend** | Which of the two powers loses its limit |
 
-The game keeps strength and magic in one number, so a fighter's class decides which of the two it is.
+**Decided by Tyler:** you pick from two or three classes with different themes, the second class is one you turned down, and a fighter visibly changes at every class pick. The levels 3, 6 and 9 and all the classes below are proposals.
 
-**A class is a recipe of marks.** You can see every recipe from day one, so you always know what you're building. Nothing is hidden and nothing is random.
+You can see every path from day one, so you always know what you're building:
 
-### First classes: 3 marks
+| Starting class | Trick | Becomes one of |
+|---|---|---|
+| **Blade** | +10 critical chance | Swordmaster, Assassin, Hero |
+| **Crusher** | +3 damage to a rival nobody has hit yet this turn | Berserker, Warrior, Hero |
+| **Shield** | Teammates beside them take 2 less damage | General, Great Knight, Paladin |
+| **Spear** | +3 damage when a teammate stands on the target's other side | Paladin, Great Knight, Wyvern Lord |
+| **Archer** | +10 critical chance against anyone already hurt | Sniper, Ranger, Warrior |
+| **Mage** | Hits also burn for 2 at the start of the next turn | Sage, Druid, Mage Knight |
+| **Surgeon** | Heals a teammate beside them | Bishop, Valkyrie, Necromancer |
+| **Trapper** | Hides a snare or spikes nearby, and can still attack | Rogue, Assassin, Ranger |
+| **Enchanter** | Puts fire, frost or spark on a teammate's weapon, instead of attacking | Mage Knight, Sage, Valkyrie |
+| **Hexer** | Curses a rival: cracked, blinded or lured, instead of attacking | Druid, Sage, Necromancer |
 
-Everyone starts untrained with one mark, so most reach their first class after two days. Bold ones are open from the first run.
+The powers, legends, stats and exact rules are in [the class library](classes/classes.md), and [looks.md](classes/looks.md) says how fighters change. A fighter keeps their weapon through every step.
 
-| Class | Recipe | Sacred Stones body | In the arena |
-|---|---|---|---|
-| **Blade** | Wind 2, Eye 1 | Myrmidon | Fast sword, criticals |
-| **Shield** | Iron 2, Might 1 | Knight | Holds ground, shoves nearly anyone |
-| **Crusher** | Might 2, Iron 1 | Fighter | Axe, big hits, big shoves |
-| **Archer** | Eye 2, Might 1 | Archer | Reaches over pits and fire |
-| **Mage** | Lore 2, Eye 1 | Mage | Ignores armor |
-| **Surgeon** | Lore 2, Iron 1 | Priest | Heals in the bout and the wounded between |
-| Sellsword | Iron 1, Might 1, Wind 1 | Mercenary | Good at everything |
-| Netter | Might 1, Wind 1, Eye 1 | Soldier | Throws a net: target cannot move next turn |
-| Rider | Wind 2, Iron 1, a horse | Cavalier | Moves again after fighting |
-| Hexer | Lore 2, Might 1 | Shaman | Dark magic, drains health |
-
-### Champion classes: 7 marks and an epithet
-
-Six of the seven marks must match the recipe, and the seventh can be anything. **All twelve are locked at first**, and each has its own feat to unlock it. See [PROGRESSION.md](PROGRESSION.md).
-
-| Champion | Recipe |
-|---|---|
-| Swordmaster | Wind 4, Might 2 |
-| Assassin | Wind 3, Eye 3 |
-| General | Iron 4, Might 2 |
-| Hero | Iron 2, Might 2, Wind 2 |
-| Warrior | Might 4, Eye 2 |
-| Berserker | Might 4, Wind 2 |
-| Sniper | Eye 4, Might 2 |
-| Ranger | Eye 3, Wind 2, Iron 1, a horse |
-| Great Knight | Iron 3, Might 2, Wind 1, a horse |
-| Sage | Lore 4, Eye 2 |
-| Bishop | Lore 4, Iron 2 |
-| Druid | Lore 4, Might 2 |
-
-Any first class can become any champion if the marks fit. A horse costs 15 coins at the market, when there is one.
-
-**Pace, worked out:** one mark to start, one a day, two on the festival day after bouts 3 and 6. First class from bout 3, champion from bout 6, legend from bout 8. A lesson at a Yard adds a mark, at most once a circuit, and can bring those forward to bouts 2, 5 and 7.
+**What replaces the older draft:** training marks and class recipes are gone. So are the Sellsword, Netter and Rider. The Hero covers the first, a net is a weapon now, and horses come with a promotion.
 
 ### Epithets: what they become by doing
 
-Marks are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two, and the first one is also the key to a champion class.
+Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
 
 | Deed in one bout | Epithet | Skill |
 |---|---|---|
@@ -110,15 +80,11 @@ Marks are what you plan. **Epithets are what the crowd names you for.** Do the d
 | Strike the last blow in three bouts running | the Closer | +1 roar when you end a bout |
 | Be saved by the crowd's verdict | the Beloved | Bouts you fight in start at +1 roar |
 
-So a plan reads: *"Sen wants Assassin. Three Wind, three Eye, and I need the Ghost, so I'll send Sen into the Shifting Walls, where they can hit and vanish."* The bout you pick, the arena and the class goal all pull on each other.
-
-### Legend: 10 marks and a second epithet
-
-A champion with ten marks and two epithets becomes a legend and gains one power that breaks a rule. How weak fighters start, how strong they end, and all twelve powers are in [GROWTH.md](GROWTH.md).
+So a plan reads: *"Sen is a Trapper who will go Assassin, then add Rogue. The Ghost would suit that, so I'll send Sen into the Shifting Walls, where they can hit and vanish."* The bout you pick, the arena and the class goal all pull on each other.
 
 ### Levels
 
-Everyone starts at level 1 to 3, clearly weak, and gains about one level a bout. No empty level-ups: three stats rise, one of them from the last mark. The big jumps come from changing class.
+Everyone starts at level 1, clearly weak. No level is empty: health and three other stats rise, and the class decides which are likely. The big jumps come at 3, 6 and 9. How weak fighters start and how strong they end is in [GROWTH.md](GROWTH.md).
 
 ## Weapons
 

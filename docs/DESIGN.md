@@ -48,21 +48,24 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
 - **Two sets to choose from:** [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM) ("seems kinda fun", but too free) and [Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo) ("seems alright", the buffer may be weak).
+- **Now: [Low Blows](arena/LOW_BLOWS.md),** both sets combined ([play it](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)). Tyler wants the Dirty Tricks part, and is keeping off balance "for now, we will try it out".
+- **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md).
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
 - **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 
 ### Break time ([four versions](arena/BREAK.md))
-- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
+- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
 - **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
-- **Open:** what a leaver or a death leaves behind, and shops and coins.
+- **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
+- **Open:** what a leaver leaves behind, and shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
-- **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
-- **Being replaced:** training marks and class recipes. Levels and a pick at each promotion take their place, and the class step works out the classes.
-- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step, charms and trick weapons.
+- **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
+- **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
+- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step at level 9 with two nicknames, charms and trick weapons.
 
 ### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
 - **Decided:** a second big mechanic built on what fighters have in common. Some tie into the crowd, some into weapons. Brawler is one of them.
@@ -150,7 +153,7 @@ Working title: **The Roar**.
 - **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
-- **B10:** A fighter who fell and lived is wounded for the next bout: they rest, or fight at half health. A wounded fighter who falls dies whatever the roar.
+- **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
 
@@ -171,7 +174,7 @@ Working title: **The Roar**.
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
 - **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
-- **B23:** A first class fighter who reaches the champion level promotes the same way.
+- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
 - **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
@@ -181,6 +184,8 @@ Working title: **The Roar**.
 - **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
 
 - **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. At least four of a circuit's six routes reach a recruit before its big bout, and the player names the reward kind for a big bout before it starts.
+
+- **B70:** After each won bout the player takes one rest action on top of the reward: recruit, train (one lesson for one fighter) or patch up (everyone at full health, no wounds). Recruit offers one roll of three random fighters, and the player takes up to as many as there are empty places. A recruit's level and gear come from a fixed table by stage.
 
 **Freedom**
 
@@ -212,7 +217,7 @@ Working title: **The Roar**.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion who reaches the legend level, with two epithets, becomes a legend, if unlocked, and gains the power listed for that class.
+- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
@@ -227,7 +232,7 @@ Working title: **The Roar**.
 - **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
-- **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, one step weaker than the real one.
+- **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, by the table in HOUSES.md.
 - **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
 
 **Build**
@@ -283,7 +288,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md), and whether a legend needs more than levels.
+- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md).
 - **Step 3:** the class list.
 - **Step 4:** the Beastmaster's details, and which crowd house ideas you like.
 - **Step 5:** the reworked pasts, and the name.
