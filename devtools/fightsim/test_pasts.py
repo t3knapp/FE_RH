@@ -78,6 +78,18 @@ class Pasts(unittest.TestCase):
         hit(f, 0, 3)
         self.assertEqual((f.units[3].pow, f.sand), (11, ((2, 2, "sword"),)))
 
+    def test_a_disarmed_rival_only_has_their_fists(self):
+        """One tile of reach, stopped by defense even if they cast, and no part in the weapon triangle."""
+        for weapon in ("bow", "magic", "axe"):
+            f = fight({"Duelist": 3}, you("sword", 1, 2), you("lance", 3, 2), you("bow", 1, 6), foe(weapon, 2, 2), crits=Crits())
+            hit(f, 0, 3)
+            rival = f.units[3]
+            self.assertEqual([f.in_range(rival.k, d) for d in (1, 2)], [True, False], weapon)
+            self.assertEqual(f.full(rival, f.units[0]), 11 - 5, weapon)
+            rival.off = False
+            self.assertFalse(f.forecast(f.units[0], 2, 1, rival)[3], "a sword no longer beats their axe")
+            self.assertFalse(f.forecast(rival, 3, 3, f.units[1])[3], "nor does their axe beat a lance")
+
     def test_thieves_crit_more_on_the_first_hit_with_a_loose_weapon(self):
         f = fight({"Thief": 2}, you("sword", 1, 2), you("bow", 1, 5), foe("sword", 2, 2), crits=Crits())
         f.sand = ((1, 2, "sword"),)

@@ -6,12 +6,16 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** a first class list, then the other three houses one at a time. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** settle the shared class powers for the support Lord (`docs/arena/HOUSES.md`), then the Beastmaster. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
+
+2026-12-29 - Retuned Bishop, Valkyrie, Sage and Ranger so no class is a useless pick on the support Lord, who shares their class power with the square around them. Next: simulate them, Necromancer first.
+
+2026-12-29 - Tyler settled the level 6 pick (a class turned down at level 3) and wants a visible change at every pick. Listed the art that takes in `docs/arena/classes/looks.md`. Nothing drawn. Next: Tyler on how far the champion look goes, and the simulation results.
 
 2026-12-29 - Drafted 28 arena classes with stats, powers and promotion paths (`docs/arena/classes/`). The simulator thread is testing them. Next: Tyler on the level 6 pick, then tweak the paths.
 
@@ -48,3 +52,7 @@
 2026-12-28 - Tyler replaced training marks with levels from every fight, and a pick of two or three classes at each promotion. Drafted rewards and item packs, then paused items: Tyler wants classes, houses and Past Lives first. New order in `docs/DESIGN.md`. Next: the class list, in its own thread.
 
 2026-12-28 - Added a lookup library of what already exists in Sacred Stones (`docs/library/`): classes, stats and fight rules, items, enemies. Facts only, read from the game file. Next: the class system thread builds on it.
+
+2026-12-29 - Class structure settled. Reworked the support Lord to one rule: teammates beside the noble have the noble's class power too. Giving levels away is dropped. Next: Tyler's reaction.
+
+2026-12-29 - Tyler likes the support Lord's rule. Sharing now reaches the full square, and every class power was checked for whether it is worth sharing. Next: agree the changed powers with the class thread.

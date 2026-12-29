@@ -442,13 +442,13 @@
   "won, first alive": 59
  },
  "pasts, Duelist": {
-  "encores": 70,
+  "encores": 69,
   "first lost": 20,
   "lost": 88,
-  "on turn 1": 58,
-  "roar": 274,
-  "saved": 4,
-  "turns": 173,
+  "on turn 1": 59,
+  "roar": 279,
+  "saved": 2,
+  "turns": 174,
   "unfinished": 0,
   "win": 60,
   "won, first alive": 60
@@ -490,14 +490,14 @@
   "won, first alive": 59
  },
  "pasts, Cutpurse": {
-  "Cutpurse": 35,
-  "encores": 73,
+  "Cutpurse": 38,
+  "encores": 74,
   "first lost": 19,
   "lost": 83,
-  "on turn 1": 61,
+  "on turn 1": 62,
   "roar": 293,
   "saved": 4,
-  "turns": 178,
+  "turns": 176,
   "unfinished": 0,
   "win": 62,
   "won, first alive": 61
