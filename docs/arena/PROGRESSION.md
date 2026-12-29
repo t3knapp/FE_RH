@@ -23,6 +23,8 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 
 ## 1. Classes
 
+> **Being reworked.** This list is from the older draft. Sellsword, Netter and Rider are gone, and the classes under "champion" are now picked at level 3, so locking them would leave nothing to choose from. The new proposal is in [the class library](classes/classes.md): seven starting classes are open from the first run, and Spear, Enchanter, Hexer and the legend step unlock later.
+
 **Open from the start:** Blade, Shield, Crusher, Archer, Mage, Surgeon.
 
 **First classes to unlock:** spare a captain who fights that way, and they teach it.
