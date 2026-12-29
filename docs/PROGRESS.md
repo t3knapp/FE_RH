@@ -34,3 +34,5 @@
 2026-12-28 - Four versions of break time to react to (`docs/arena/BREAK.md`). Nothing else changes until Tyler picks one.
 
 2026-12-28 - Tyler leans toward the Core for break time and wants to think about it more. Details stay open. Tyler is reviewing the simulator code first.
+
+2026-12-28 - Added a lookup library of what already exists in Sacred Stones (`docs/library/`): classes, stats and fight rules, items, enemies. Facts only, read from the game file. Next: the class system thread builds on it.
