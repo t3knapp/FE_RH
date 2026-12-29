@@ -1,6 +1,6 @@
 # Low Blows
 
-**The combined fight rules, 2026-12-29. A proposal, not yet played by Tyler.** Play it: [Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP). Pick four of six fighters.
+**The combined fight rules, 2026-12-29. A proposal.** Tyler: "Demo is fine." Play it: [Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP). Pick four of six fighters.
 
 It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](COMBAT.md), [Dirty Tricks](DIRTY_TRICKS.md) and Bad Blood stay stored as they were played.
 
@@ -47,6 +47,7 @@ All 15 possible teams, 40 fights each, up to 15 points of error:
 
 ## Not known yet
 
+- How it plays with a Lord on your side. Tyler wants one in new demos whenever the rivals have a captain. This one has a captain and no Lord.
 - Whether it is fun, and whether off balance is noticed now that poison doesn't drown it out.
 - Rivals who use tricks. They don't yet.
 - The fixed damage of traps, fire and undoing still has to grow with the fighter.

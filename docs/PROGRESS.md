@@ -13,7 +13,7 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
-2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Next: Tyler plays it.
+2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Tyler: "Demo is fine." Next: whether off balance matters, and a Lord on the player's side in the next demo.
 
 2026-12-29 - Brought `docs/arena/TEAM.md` and `GROWTH.md` in line with the new classes: levels and class picks, no marks. Still on the older draft: the unlock list in `PROGRESSION.md`, builds in `BUILDS.md` that use the Netter and Sellsword, and the training step in `RUN.md` and `PATH.md`. Next: Tyler on whether everyone who stays becomes a legend.
 
