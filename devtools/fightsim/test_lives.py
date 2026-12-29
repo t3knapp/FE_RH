@@ -146,6 +146,17 @@ class Each(unittest.TestCase):
             f.blow(f.units[-1], f.units[0], False)
             self.assertEqual(max(0, f.units[0].hp), hp, (count, roar))
 
+    def test_the_retuned_numbers(self):
+        f = fight("Duelist", 3, TEAM, ((3, 2),), luck=True, old="retuned")
+        self.assertEqual([f.luck(u, f.units[-1]) for u in f.units[:4]], [20, 20, 20, 10])
+        f = fight("Brawler", 3, TEAM, ((3, 2),), luck=True, hp=44, old="retuned")
+        self.assertEqual([f.full(u, f.units[-1]) for u in f.units[:4]], [25, 25, 25, 20])
+        self.assertEqual(f.luck(f.units[3], f.units[-1]), 20)
+        f = fight("Priest", 2, TEAM, ((3, 2),), roar=5, hp=50, old="retuned")
+        f.units[-1].off = True
+        f.blow(f.units[3], f.units[-1], False)
+        self.assertEqual([u.hp - 50 for u in f.units[:4]], [12, 12, 0, 0])
+
     def test_performer_pays_once_each_a_fight_on_your_turn(self):
         f = fight("Performer", 2, TEAM, ((3, 2), (2, 3)), roar=0, luck=True, hp=200)
         a, b, c, d, foe, other = f.units
