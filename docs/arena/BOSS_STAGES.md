@@ -2,7 +2,7 @@
 
 Tyler, 2026-12-29: "Dude those levels are sick. I want more., specifically for each boss a stage that is thematic to them."
 
-**A proposal: [play all five](https://claude.ai/artifact/DYSc5Vr9VDEC2AaV5ieJzW).** The boss rules are from [BOSSES.md](BOSSES.md). Each stage gives you a way to fight the boss's own rule. None need shoving.
+**Tyler on all five, same day: "Those are all awesome."** The numbers are still first guesses. **[Play them](https://claude.ai/artifact/DYSc5Vr9VDEC2AaV5ieJzW).** The boss rules are from [BOSSES.md](BOSSES.md). Each stage gives you a way to fight the boss's own rule. None need shoving.
 
 | Boss | Stage | What the stage does |
 |---|---|---|
