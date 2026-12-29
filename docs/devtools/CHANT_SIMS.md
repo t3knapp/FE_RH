@@ -38,9 +38,10 @@ What each Chant from [CHANTS.md](../arena/CHANTS.md) is worth. From `python3 cha
 | **Season Tickets** | anyone | -5 ±2 | -0.02 | +0.8 | - | a cost, paid back in coins, see below |
 | **Arm Me** | | | | | | not modelled: its items don't exist yet |
 
+- **How close the rivals came to the target:** without a Chant, random teams won 65%, and the built teams 62% to 77%.
 - **Nothing is too strong.** The worry about Headliner didn't come true: 2 points for a Warlord with one helper.
 - **Earning roar beats cheaper things to buy.** Underdogs, Scars and Trap Gallery work without you doing anything, and the extra roar saves people.
-- **Rarely bought isn't proof of weak.** The computer values roar highly and buys Boo, Stagehands and Showstopper once in five to ten fights. A person might use them better.
+- **Rarely bought isn't proof of weak.** The computer values roar highly and buys Boo, Stagehands and Showstopper once in five to twelve fights. A person might use them better.
 - **Switch isn't graded.** It is only tried after everyone has gone, never in the middle of a turn, where a person would use it.
 
 ## Results, whole runs
@@ -58,4 +59,4 @@ What each Chant from [CHANTS.md](../arena/CHANTS.md) is worth. From `python3 cha
 
 - **Shields Up is the only one that clearly helps finish runs.** The other changes are no bigger than their margins.
 - **Loyal Crowd, Underdogs, Scars and Trap Gallery save people.** Fewer teammates die, but the noble's survival decides a run.
-- **Season Tickets can't be judged yet.** With the stand-in shop it finishes 54% against 62% (-8 ±7) and ends with 65 coins against 31. That shop stops at four sets of gear, so most of the extra coins buy nothing. It needs the real shop.
+- **Season Tickets can't be judged yet.** With the stand-in shop it finishes 54% against 62% (-8 ±7) and ends with 65 coins against 31. That shop stops at four sets of gear, so most of the extra coins probably buy nothing. It needs the real shop.

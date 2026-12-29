@@ -29,10 +29,12 @@ What each past is worth on its own, on today's classes and roar rules. From `pyt
 The middle past gives +12 at three, so 7 to 17 is the fair range.
 
 - **Duelist is the strongest, by about 7 points over the middle.** Limiting the disarm to once a turn changes nothing: +19 either way. The crits do the work.
-- **Swordmasters aren't the cause.** Sword teams without one gained about as much, +25 ±6 at fight 3. Their later fights were set too easy, then too hard, to give a fair number.
+- **No sign that Swordmasters are the cause.** At fight 3, sword teams without one gained about as much, +25 ±6. Their later fights were set too easy, then too hard, to give a fair number.
 - **It depends on the team.** In a random team, where few hold swords, Duelist gives only +4.
 - **The new Priest is weaker than the old one, except for someone who spends freely.** At two and three: +7 ±4 and +5 ±4 for the free spender, +3 and +3 for the thinker, and nothing at all for someone who never spends. The old Priest gave the thinker +11 and the saver +12 at three, but the free spender only +3.
 - **Matching a third fighter is worth a lot for Soldier,** and nothing for the new Priest.
+
+**How close the rivals came to the target:** without a past, random teams won 65%, but the built teams won 71% to 76%, and sword teams 84% at fight 9. That leaves less room to improve, so gaps between pasts are a little smaller here than they could be.
 
 The size of the margin matters here: Duelist and Soldier are 5 points apart, give or take 4.
 
@@ -54,7 +56,7 @@ The size of the margin matters here: Duelist and Soldier are 5 points apart, giv
 | Warlord with two helpers, no past / three Scholars | 38% / 54% | +16 ±7 | 2.1 / 1.6 |
 
 - **Scholar isn't weak.** Mild and middle already do as well as or better than the three pasts played beside them.
-- **Strong is far too strong.** Its first level comes after fight 1, so everyone reaches their first class early.
+- **Strong is far too strong.** Its first level comes after fight 1, so whoever gains it reaches their first class early.
 - **It is the extra levels that help, not who gets them.** Giving them to anyone does the same.
 - **Strong differs from middle by one more level and by when it comes.** This can't say which matters more.
 - **A Warlord gains about as much as anyone.** Scholars don't break that house, but both small teams finish less often than a full one.
@@ -63,7 +65,7 @@ The size of the margin matters here: Duelist and Soldier are 5 points apart, giv
 
 ## Retuned, second round
 
-Same fights, teams and yardstick, with the 7 to 17 range kept from the first round. Claude's guesses, not approved rules.
+Same fights, teams and yardstick, with the 7 to 17 range kept from the first round. Claude's guesses, not approved rules. Single fights only: the whole runs above use the first numbers.
 
 | Past | What changed | Own team, two / three | Random team, two / three | Verdict |
 |---|---|---|---|---|
