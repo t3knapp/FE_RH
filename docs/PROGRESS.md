@@ -76,3 +76,5 @@
 2026-12-29 - Tyler: someone you let go leaves nothing behind. Next: shops and coins. Rests now cover hiring and healing, so the coin budget in `docs/arena/RUN.md` needs new numbers.
 
 2026-12-29 - Tyler set the target: about 1 decent run in 3 succeeds, for now. The Dev tools thread tunes the rivals to it. Next: Tyler on coins and freedom.
+
+2026-12-29 - The simulator now records clean wins, health left, who fell and when, damage and downs per fighter, and moves used. It also plays a typical team at eight stages of a run, with better and worse gear and powers (`docs/devtools/STAGE_SIMS.md`). A typical run loses about five teammates over nine wins. Gear is a stand-in until item packs are designed.

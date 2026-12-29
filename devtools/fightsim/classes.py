@@ -224,6 +224,8 @@ class ClassFight(Fight):
             return
         if by:
             s.drain(by, min(d, b.hp))
+            if s.record:
+                s.record.blow(s.units.index(by), s.units.index(b), b.hp, d)
         b.hp -= d
         if b.hp <= 0:
             s.cheer(1 + (by is not None and s.has(by, "Hero")))
@@ -376,6 +378,8 @@ class ClassFight(Fight):
 
     def do_trick(s, u, trick):
         kind, to = trick
+        if s.record:
+            s.record.used(kind)
         if kind in ("snare", "spikes"):
             s.traps += ((*to, kind, s.units.index(u)),)
             return
@@ -543,6 +547,8 @@ class ClassFight(Fight):
             others = [m for t, m in s.options(u).items() if t is not None and t is not b and t.foe and t.hp > 0]
             if others:
                 _, x, y, t = max(others, key=lambda m: m[0])
+                if s.record:
+                    s.record.used("ride on")
                 s.strike(u, x, y, t)
                 u.mv = speed
                 return

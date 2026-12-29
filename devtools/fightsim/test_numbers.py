@@ -15,6 +15,7 @@ import classes
 import encore
 import fight
 import pasts
+import stages
 import tricks
 import warlord
 
@@ -54,6 +55,8 @@ def measure():
         out[f"classes, level {level}"] = total([
             classes.fight_of(i, (whos[i * 7 % len(whos)], None, None, None), classes.EVEN[level], planner=i == 0).play() for i in range(40)
         ])
+    for name in stages.CASES:
+        out[f"stages, {name}"] = total([stages.play_one((i, place, name, None, i == 0)) for place in range(8) for i in range(6)])
     for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
         out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
     return out

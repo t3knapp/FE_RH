@@ -6,11 +6,13 @@ searches for a good turn by playing it out through the rivals' reply. Rivals wal
 
 import argparse
 import random
+from collections import Counter
 from itertools import product
 from multiprocessing import Pool
 from statistics import mean
 
 from fight import fights, versus
+from record import health, print_details
 
 W, H = 8, 7
 MAX_TURNS = 15
@@ -52,17 +54,18 @@ class Rules:
 
 
 class Unit:
-    __slots__ = "role hp power move pos foe max ench left by guard tr glory".split()
+    __slots__ = "role hp power move pos foe max ench left by guard tr glory downs dealt".split()
 
     def __init__(u, role, hp, power, move, pos, foe):
         u.role, u.hp, u.power, u.move, u.pos, u.foe, u.max = role, hp, power, move, pos, foe, hp
         u.ench, u.left, u.by, u.guard, u.tr, u.glory = None, 0, None, False, {}, 0
+        u.downs = u.dealt = 0  # glory also counts damage prevented
 
     def copy(u):
         c = Unit.__new__(Unit)
         c.role, c.hp, c.power, c.move, c.pos, c.foe, c.max = u.role, u.hp, u.power, u.move, u.pos, u.foe, u.max
         c.ench, c.left, c.by, c.guard, c.glory = u.ench, u.left, u.by, u.guard, u.glory
-        c.tr = u.tr.copy()
+        c.tr, c.downs, c.dealt = u.tr.copy(), u.downs, u.dealt
         return c
 
 
@@ -73,12 +76,13 @@ class State:
         s.units, s.rules = units, rules
         s.roar, s.turn, s.lost, s.traps = 3, 1, 0, []
         s.used = []  # every trick your side has done, by name
+        s.fell = []  # as in record.py
 
     def copy(s):
         c = State.__new__(State)
         c.units, c.rules = [u.copy() for u in s.units], s.rules
         c.roar, c.turn, c.lost, c.traps = s.roar, s.turn, s.lost, s.traps[:]
-        c.used = s.used[:]
+        c.used, c.fell = s.used[:], s.fell[:]
         return c
 
     def live(s, foe):
@@ -126,14 +130,18 @@ def harm(s, by, b, d):
     if "cracked" in b.tr:
         extra = s.rules.crack
         s.units[b.tr["cracked"][0]].glory += min(extra, b.hp)
+        s.units[b.tr["cracked"][0]].dealt += min(extra, b.hp)
         d += extra
         s.units[by].glory += max(0, min(d, b.hp) - extra)
+        s.units[by].dealt += max(0, min(d, b.hp) - extra)
     else:
         s.units[by].glory += min(d, b.hp)
+        s.units[by].dealt += min(d, b.hp)
     b.hp = max(0, b.hp - d)
     if b.hp < 1:
         b.tr = {}
         s.cheer(1)
+        s.units[by].downs += 1
 
 
 def trouble(s, by, b, k):
@@ -145,11 +153,13 @@ def trouble(s, by, b, k):
         b.tr = {}
         d = min(s.rules.undo, b.hp)
         b.hp -= d
-        for i in team:
+        for n, i in enumerate(sorted(team)):
             s.units[i].glory += int(d / len(team) + 0.5)
+            s.units[i].dealt += d // len(team) + (n < d % len(team))
         s.cheer(2)
         if b.hp < 1:
             s.cheer(1)
+            s.units[by].downs += 1
 
 
 def element(s, by, b, k):
@@ -257,8 +267,9 @@ def rivals(s):
             if target.guard:
                 d = (d + 1) // 2
             target.hp = max(0, target.hp - d)
-            if target.hp < 1 and s.roar < 5:
-                s.lost += 1
+            if target.hp < 1:
+                s.fell.append({"place": s.units.index(target), "weapon": target.role, "turn": s.turn})
+                s.lost += s.roar < 5
     if s.over():
         return
     for r in s.live(True):
@@ -375,6 +386,8 @@ def play(units, rules, seed, looks=200, later=1):
         "win": not s.live(True), "lost": s.lost, "turns": s.turn, "roar": s.roar,
         "unfinished": int(not s.over()),
         "left": sum(u.hp for u in mine) - sum(u.hp for u in s.units if u.foe),
+        "clean": int(not s.live(True) and not s.lost), "health": health(mine), "fell": s.fell, "other damage": 0,
+        "team": [{"weapon": u.role, "damage": u.dealt, "downs": u.downs} for u in mine], "moves": dict(Counter(s.used)),
         "used": s.used,
         "glory": {u.role: u.glory for u in mine},
     }
@@ -385,15 +398,17 @@ def _play(job):
     return play(matchup(seed, team, tough), rules, seed, looks)
 
 
-def show_team(pool, team, rules, n, tough, looks, base=None):
+def show_team(pool, team, rules, n, tough, looks, base=None, details=False):
     """Prints a row and returns who won. base: who won with another team, in the same fights, to compare with."""
     results = pool.map(_play, [(i, team, rules, tough, looks) for i in range(n)], chunksize=1)
     glory = ", ".join(f"{role} {mean(q['glory'][role] for q in results):.0f}" for role in results[0]["glory"])
     wins = [q["win"] for q in results]
     print(
         f"{' + '.join(team):44}{versus(wins, base or wins):>16}{mean(q['lost'] for q in results):10.2f}"
-        f"{mean(q['turns'] for q in results):8.1f}{mean(q['unfinished'] for q in results):12.0%}   {glory}", flush=True,
+        f"{mean(q['turns'] for q in results):8.1f}{mean(q['unfinished'] for q in results):12.0%}{mean(q['clean'] for q in results):11.0%}{mean(q['health'] for q in results):12.0f}%   {glory}", flush=True,
     )
+    if details:
+        print_details(" + ".join(team), results)
     return wins
 
 
@@ -405,13 +420,14 @@ if __name__ == "__main__":
     cli.add_argument("--edge", type=int, default=0, help="extra damage from an enchanted weapon")
     cli.add_argument("--hits", type=int, default=2, help="how many hits an enchantment lasts")
     cli.add_argument("--share", action="store_true", help="enchantments also land on friends beside the one picked")
+    cli.add_argument("--details", action="store_true", help="also who fell and when, damage and downs per fighter, and moves used")
     args = cli.parse_args()
     rules = Rules(edge=args.edge, hits=args.hits, share=args.share)
     print("won: in brackets, against three plain fighters in the same fights\n")
-    print(f"{'':44}{'won':>16}{'lost':>10}{'turns':>8}{'unfinished':>12}   glory")
+    print(f"{'':44}{'won':>16}{'lost':>10}{'turns':>8}{'unfinished':>12}{'clean win':>11}{'health left':>13}   glory")
     base = None
     with Pool() as pool:
         for chosen in product((False, True), repeat=3):
             team = ("bruiser",) + tuple(t if on else "plain" for on, t in zip(chosen, KIT))
-            wins = show_team(pool, team, rules, args.fights, args.tough, args.looks, base)
+            wins = show_team(pool, team, rules, args.fights, args.tough, args.looks, base, args.details)
             base = base or wins
