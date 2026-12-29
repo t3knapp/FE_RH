@@ -2,8 +2,20 @@ name: CI
 
 on:
   pull_request:
+    # Documents don't need the tests, except the class stats, which the simulator reads. Later lines win.
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "!docs/**"
+      - "docs/arena/classes/data/**"
   push:
     branches: [main]
+    # Same list as above.
+    paths:
+      - "**"
+      - "!**/*.md"
+      - "!docs/**"
+      - "docs/arena/classes/data/**"
 
 permissions:
   contents: read

@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - No tests for document changes
+
+- **Decided by Tyler:** "Yeah definitely no tests for markdown and doc changes"
+- **Why:** GitHub gives private repositories a limited number of free test minutes, and about 60% of ours went on changes to documents alone
+- **Exception:** the tests still run when `docs/arena/classes/data/` changes, because the fight simulator reads the class stats from there
+- **Not decided:** testing on one version of Python instead of two
+
 ## 2026-12-29 - Steel is the floor, no poison, and a shop for basics
 
 - **Decided by Tyler:** "Relics are in a good spot." "Take poison weapons out." Packs shouldn't be useless: "Once in a while is okay but not consistently." The shop has vulneraries and basic weapons, "so that you don't go to a fight bare handed". "In shop offer steel as 5 and no iron. Make steel the floor." "We don't need to ensure an upgrade, I think we ramp rarity weighting as the rounds get further along."
