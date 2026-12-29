@@ -1,6 +1,6 @@
 # Rewards: levels, item packs and consumables
 
-**Item packs are paused, and this is a saved draft.** Tyler, 2026-12-28: "I think before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Come back to the themes and contents once classes, houses and Past Lives have a shape. Levels don't wait for that.
+The packs are in [PACKS.md](PACKS.md), version 1. The [relics](RELICS.md) and [consumables](CONSUMABLES.md) are drafts. This page holds the levels, the tiers and how rewards roll.
 
 ## What Tyler said
 
@@ -68,46 +68,25 @@ What sits in each tier, and the prices, are proposals:
 
 | Tier | Color | Weapons | Shop price | Where it comes from |
 |---|---|---|---|---|
-| **Common** | White | Iron, javelins, poisoned weapons | 5 | Everywhere |
-| **Uncommon** | Green | Steel, reavers, trick weapons | 10 | Everywhere |
-| **Rare** | Blue | Silver, killer weapons | 20 | From fight 3 |
-| **Legendary** | Yellow | Brave weapons, Wind Sword, Nosferatu, Fimbulvetr, Aura, Fenrir | 35 | From fight 5 |
-| **Relic** | Red | The Sacred Twins, such as Garm and Audhulma | Never sold | Only from elites |
+| **Common** | White | Iron, plain tomes, javelins, armor breakers | 5 | Everywhere |
+| **Uncommon** | Green | Steel, reavers, trick weapons, Nosferatu | 10 | Everywhere |
+| **Rare** | Blue | Silver, killer weapons, Fimbulvetr, Fenrir, charms | 20 | From fight 3 |
+| **Legendary** | Yellow | Brave weapons, Wind Sword, Aura, Fortify | 35 | From fight 5 |
+| **Relic** | Red | The famous ones, such as Garm and Siegmund, each bending a rule ([RELICS.md](RELICS.md)) | Never sold | Only from elites |
 
 - **Consumables** use the same tiers, at half the price, rounded up. None is legendary or a relic yet.
-- **Charms** get a tier when we design items.
+- **Charms** in packs are rare, and never sold.
 - **Red text needs a new color.** Sacred Stones' menus already have white, green, blue and gold text, but no red.
 
-## Item packs (paused draft)
+## Item packs
 
-After the win you see three packs with different themes and keep one. Each pack holds two or three items: a headline weapon that fits the theme, and one or two partners. **Someone on your team can use at least one weapon in every pack.**
+The thirteen packs, and the rules for what is in one, are in [PACKS.md](PACKS.md).
 
-Each item rolls its own tier. A theme with nothing in that tier gives the next one down.
+**The relic pack** holds one relic that someone on your team can use. The eleven are in [RELICS.md](RELICS.md). It can replace one of an elite's three packs: 5% of the time in circuit 1, 15% in circuit 2, 30% in circuit 3. Beat all three elites and you see one in about 43% of runs.
 
-| Theme | Good for | Common | Uncommon | Rare | Legendary |
-|---|---|---|---|---|---|
-| **Armor Buster** | Iron Wall, Varr | Armorslayer, Hammer, Heavy Spear | | Rapier | |
-| **Rider Down** | The Pack | Horseslayer, Halberd, Zanbato | | | |
-| **Blood Show** (crit) | Filling the roar | Slim Sword, Slim Lance, Thunder | Shamshir, Short Bow | Killer weapons | |
-| **Long Arm** | Crossing open sand | Javelin, Hand Axe | Short Spear, Longbow, Light Brand | Spear, Tomahawk | Wind Sword |
-| **Turncoat** | Flipping the weapon triangle | | Lancereaver, Axereaver, Swordreaver | Swordslayer | |
-| **Venom** | Slow kills | Poison weapons | | | |
-| **Fine Steel** | Anyone | Iron | Steel | Silver | Brave |
-| **Spellbook** | Casters and healers | Fire, Lightning, Flux, Heal | Elfire, Shine, Luna, Mend | Divine, Aircalibur, Physic | Nosferatu, Fimbulvetr, Aura, Fenrir |
+## Consumables
 
-**The relic pack** holds one relic weapon that someone on your team can use, such as Garm or Audhulma. It can replace one of an elite's three packs: 5% of the time in circuit 1, 15% in circuit 2, 30% in circuit 3. Beat all three elites and you see one in about 43% of runs.
-
-## Consumables (paused draft)
-
-Three kits, keep one. **A vulnerary is always in it** (Tyler), plus one or two of these:
-
-| Kit | Common | Uncommon | Rare |
-|---|---|---|---|
-| **Medicine** | Antitoxin | A second Vulnerary | Elixir |
-| **Fire and traps** | Mine | Firebomb | A big firebomb |
-| **Protection** | Pure Water | Light Rune, which blocks a tile | Hoplon Shield: no criticals against you |
-
-**A snag:** each fighter carries one item, and the rack holds four spares. A small Warlord team can hardly hold a kit.
+The four kits are in [CONSUMABLES.md](CONSUMABLES.md).
 
 ## Tiers over a run (draft)
 
@@ -122,24 +101,16 @@ The same odds are used for packs, consumables and the shop. Relics are not on th
 
 ## Does it fit in the game?
 
-**Yes.** The game knows 206 kinds of item and has room for 255, so 49 are free. The packs and kits above reuse 79 kinds that already exist, and rarity costs nothing because an iron, a steel and a silver sword are already different kinds.
+**Yes.** The game knows 206 kinds of item and has room for 49 more. Rarity costs nothing, because an iron, a steel and a silver sword are already different kinds.
 
 | New kinds we would add | |
 |---|---|
-| Trick weapons | 12 |
-| Charms | 8 |
+| Weapons and tomes in the packs | 16 |
+| Charms in the packs | 6 |
+| Consumables | 8 |
 | Training weapons | about 7 |
-| Firebombs | 2 |
-| **Total** | **29** |
-| Tempered weapons, if we keep them | 16 more, 45 in all |
+| **Total** | **37** |
 
-It fits either way, but tempering takes most of the slack. **My suggestion is to drop it,** since it existed to rescue bad luck, and choosing packs does that now. We can also reuse kinds we don't need, such as gems and door keys.
+Relics take none, because the game already has them. Charms outside the packs still have to fit in the 12 that are left. **So tempering should go.** Its 16 kinds no longer fit, and it existed to rescue bad luck, which choosing packs does now.
 
 **Work the packs don't show:** the firebombs don't exist in the game and need building. The Rapier, Sieglinde and Siegmund are locked to certain characters, and that has to come off.
-
-## When we come back to items
-
-Ask of every theme: which class wants it, which house wants it, and which past reacts to it? A theme with no answer goes. Two gaps we already know:
-
-- **Beasts eat weapons** and become what they ate, so every weapon needs to belong to one theme. See [what the Beastmaster needs](HOUSES.md).
-- **Trick weapons** have no theme yet. They wait for the fight rules.

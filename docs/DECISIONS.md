@@ -2,6 +2,14 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Gear packs version 1, and what relics are
+
+- **Decided by Tyler:** the pack themes ("Those look fine for v1"), and putting tomes in most packs ("Spread magic")
+- **Why:** with one magic pack, a Mage had one thing to hope for where a sword fighter had eleven
+- **Also decided, on relics:** "They should be strong but not trivialize the run. Strong is augmenting house mechanics or backgrounds for some. Maybe include a fat stat stick in there for one."
+- **Alternatives rejected:** keeping magic in a pack of its own
+- **Proposed by Claude:** the eleven relics in `arena/RELICS.md`, every item, number and tier in `arena/PACKS.md`, poisoned weapons leaving the loot, and killer weapons at +20 critical
+
 ## 2026-12-29 - A simple first run, and more unlocks later
 
 - **Decided by Tyler:** the first run shows the crowd and other core features, with maybe a few pasts and how to buy things. Some Chants, loot, houses and characters unlock later. The full progression design comes after weapons and items
