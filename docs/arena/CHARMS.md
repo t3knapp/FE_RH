@@ -1,6 +1,6 @@
 # Charms
 
-**A proposal.** Eight charms that aren't in any pack, on top of the six that are. Tyler hasn't seen them, and nobody has played or simulated any of it.
+**Version 1.** Eight charms that aren't in any pack, on top of the six that are. Asked on 2026-12-29 whether to cut or change any, Tyler said "Kk sounds good", which we read as keeping all eight. Where they come from, the first run list and the small print are still proposals. Nobody has played or simulated any of it.
 
 **A charm changes how one fighter plays.** You carry one at a time, it never breaks, and it only works while you carry it.
 

@@ -20,7 +20,7 @@
 | **4. Houses, one at a time** | The Warlord is finished. Tyler likes the support Lord. **Now: the Beastmaster** | Tyler, on [the details](arena/HOUSES.md) |
 | **5. Past Lives** | The idea is decided. [Eight pasts](arena/PAST_LIVES.md) are proposed for version 1 | Tyler, on the eight and the name |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
-| **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are accepted for version 1. The other [charms](arena/CHARMS.md) are drafted | Tyler, on the charms and killer weapons |
+| **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are accepted for version 1. So are the other [charms](arena/CHARMS.md) | Tyler, on killer weapons |
 | **8. Progression:** what is there in the first run, and what unlocks | [Tyler's direction is set](arena/PROGRESSION.md). The unlock list isn't designed yet | Step 7: "Once we finish designing weapons and items" (Tyler) |
 | **9. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
@@ -310,7 +310,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **Step 4:** the Beastmaster's details, and which ideas you like for the Crowdpleaser.
 - **Step 5:** the eight pasts proposed for version 1, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
-- **Step 7:** Tyler's word on the charms that aren't in packs, and the prices and limits of the consumables.
+- **Step 7:** where charms come from, and the prices and limits of the consumables.
 - **Step 8:** what the first run holds, and what unlocks after it.
 - **Any time:** tone (grim, or a bit of swagger) and who the empire is and why your house fell.
 
