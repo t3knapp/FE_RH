@@ -49,7 +49,7 @@ def gap(a, b):
 class Gladiator(Unit):
     """can: the starter whose trick, and the classes whose powers, this fighter has. free: those with no limit left."""
 
-    __slots__ = "can free tr ember rode ench left boost bare raised lost used again mercy downs hit held_one".split()
+    __slots__ = "can free tr ember rode ench left boost bare raised lost used robbed again mercy downs hit held_one stormed".split()
 
     def __init__(s, *a, can=(), free=()):
         super().__init__(*a)
@@ -58,7 +58,7 @@ class Gladiator(Unit):
         s.ench, s.left = None, 0
         s.ember = s.rode = s.boost = s.downs = 0
         s.hit = frozenset()  # the places of those who hit this fighter this turn
-        s.bare = s.raised = s.lost = s.used = s.again = s.mercy = s.held_one = False
+        s.bare = s.raised = s.lost = s.used = s.robbed = s.again = s.mercy = s.stormed = s.held_one = False
 
     @property
     def still(s):
@@ -74,21 +74,53 @@ class ClassFight(Fight):
     def __init__(s, units, mechanic, seed, planner=False):
         s.traps = ()  # (x, y, snare or spikes, whose)
         s.theirs = False  # is it the rivals' turn?
+        s.team_went = False  # has the shared extra go been taken this turn?
         super().__init__(units, mechanic, seed, planner)
 
     @staticmethod
     def unit(*u):
         return Gladiator(*u[:11], can=u[11] if len(u) > 11 else (), free=u[12] if len(u) > 12 else ())
 
+    shared = frozenset()  # what a support Lord, always the first fighter, shares with the square around them
+    # Fixes being tried. None is in the class library yet
+    swarm = 2  # damage a Warrior adds for each rival beside them
+    sturdy = 0  # how much less a General is hurt
+    long_ride = False  # a Paladin rides on with their full movement, not what is left of it
+    one_storm = False  # a legendary Mage Knight's three elements come only with the first hit each turn
+    either = False  # Hexers and Enchanters do a trick or attack, not both
+
+    def near_lord(s, u, x=None, y=None):
+        lord = s.units[0]
+        x, y = (u.x, u.y) if x is None else (x, y)
+        return bool(s.shared) and not u.foe and lord.hp > 0 and u is not lord and max(abs(x - lord.x), abs(y - lord.y)) <= 1
+
+    def has(s, u, power):
+        """Is this trick or power u's, or lent to them where they stand?"""
+        return power in u.can or power in s.shared and s.near_lord(u)
+
+    def powers(s, u, x, y):
+        """All that u would have, standing there."""
+        return u.can | s.shared if s.near_lord(u, x, y) else u.can
+
     # Who can stand and strike where
 
+    around = False  # look only at tiles around the Lord
+
     def reach(s, u):
+        tiles = s.tiles(u)
+        return [p for p in tiles if s.near_lord(u, *p)] if s.around else tiles
+
+    def tiles(s, u):
         if u.still:
             return [(u.x, u.y)]
         if "Wyvern Lord" in u.can:
             taken = {(o.x, o.y) for o in s.live(True) + s.live(False) if o is not u}
             return [(x, y) for x in range(W) for y in range(H) if abs(x - u.x) + abs(y - u.y) <= u.mv and (x, y) not in taken | PILLARS]
-        return super().reach(u)
+        tiles = super().reach(u)
+        if "Wyvern Lord" in s.shared and not u.foe:  # over anything, if they land around the Lord
+            taken = {(o.x, o.y) for o in s.units if o.hp > 0} | PILLARS | set(tiles)
+            tiles += [(x, y) for x in range(W) for y in range(H) if abs(x - u.x) + abs(y - u.y) <= u.mv and (x, y) not in taken and s.near_lord(u, x, y)]
+        return tiles
 
     def path(s, u, to):
         """The tiles u walks through to get there, without its own."""
@@ -117,7 +149,8 @@ class ClassFight(Fight):
         beside = [u for u in s.live(False) if u is not b and gap(u, b) == 1]
         if any("General" in u.free for u in beside):
             return None
-        return max((3 if "General" in u.can else 2 if "Shield" in u.can else 0 for u in beside), default=0)
+        own = s.sturdy * s.has(b, "General")
+        return own + max((3 if s.has(u, "General") else 2 if s.has(u, "Shield") else 0 for u in beside), default=0)
 
     def full(s, a, b):
         cover = s.cover(b)
@@ -125,21 +158,21 @@ class ClassFight(Fight):
         if cover is None or arrow and "Wyvern Lord" in b.free:
             return 0
         more = a.boost + EDGE * (a.left > 0)
-        if a.can:
-            more += 3 * ("Crusher" in a.can and not b.hit and not s.theirs)
-            if "Spear" in a.can and gap(a, b) == 1:
+        if not a.foe:
+            more += 3 * (s.has(a, "Crusher") and not b.hit and not s.theirs)
+            if s.has(a, "Spear") and gap(a, b) == 1:
                 more += 3 * any((u.x, u.y) == (2 * b.x - a.x, 2 * b.y - a.y) for u in s.live(a.foe) if u is not a)
-            if "Berserker" in a.can:
+            if s.has(a, "Berserker"):
                 more += max(0, a.max - a.hp) // 4
-            if "Warrior" in a.can:
-                more += 2 * sum(gap(a, f) == 1 for f in s.live(not a.foe))
-            if "Great Knight" in a.can:
+            if s.has(a, "Warrior"):
+                more += s.swarm * sum(gap(a, f) == 1 for f in s.live(not a.foe))
+            if s.has(a, "Great Knight"):
                 more += a.rode
-            if "Ranger" in a.can:
+            if s.has(a, "Ranger"):
                 more += 4 * (b.still or "lured" in b.tr or bool(b.hit - {s.units.index(a)}))
             if "Hero" in a.free:
                 more += max(0, s.roar - 5)
-        more += CRACK * ("cracked" in b.tr) + 5 * (arrow and "Wyvern Lord" in b.can) - cover
+        more += CRACK * ("cracked" in b.tr) + 5 * (arrow and s.has(b, "Wyvern Lord")) - cover
         d = max(s.min_damage, a.pow + more - (b.res if a.k == "magic" else b.df))
         return (d + 1) // 2 if "blinded" in a.tr else d
 
@@ -147,13 +180,13 @@ class ClassFight(Fight):
         more = 0
         if not a.foe:
             helpless = not b.ans or b.off or not s.in_range(b.k, gap(a, b))
-            more = KEEN * ("Blade" in a.can) + 15 * ("Swordmaster" in a.can) + 10 * ("Archer" in a.can and b.hp < b.max)
-            more += 10 * ("Sniper" in a.can and helpless) + s.extra_luck
+            more = KEEN * (s.has(a, "Blade")) + 15 * (s.has(a, "Swordmaster")) + 10 * (s.has(a, "Archer") and b.hp < b.max)
+            more += 10 * (s.has(a, "Sniper") and helpless) + s.extra_luck
         luck = super().luck(a, b) + more
         return luck if s.ceiling is None else min(luck, s.ceiling)
 
     def times(s, a):
-        return 3 if "Swordmaster" in a.can else 2
+        return 3 if s.has(a, "Swordmaster") else 2
 
     def forecast(s, a, x, y, b, reply=False):
         was = a.x, a.y, a.rode
@@ -177,14 +210,14 @@ class ClassFight(Fight):
             s.drain(by, min(d, b.hp))
         b.hp -= d
         if b.hp <= 0:
-            s.cheer(1 + (by is not None and "Hero" in by.can))
+            s.cheer(1 + (by is not None and s.has(by, "Hero")))
             if by:
                 by.downs += 1
                 s.bless(by)
 
     def bless(s, a):
         """A Bishop downed someone."""
-        if "Bishop" in a.can:
+        if s.has(a, "Bishop"):
             for f in s.live(False):
                 if gap(f, a) <= 2:
                     f.hp = max(f.hp, min(f.max, f.hp + 5))
@@ -192,7 +225,7 @@ class ClassFight(Fight):
     def drain(s, a, dealt):
         if "Druid" in a.free:
             a.hp = max(a.hp, min(MOST_HEALTH, a.hp + dealt))
-        elif "Druid" in a.can:
+        elif s.has(a, "Druid"):
             a.hp = max(a.hp, min(a.max, a.hp + dealt // 2))
 
     def trouble(s, b, kind, turns=2):
@@ -215,16 +248,17 @@ class ClassFight(Fight):
         s.trouble(b, ELEMENTS[kind], 1 + s.theirs if kind == "frost" else 2)
 
     def disarm(s, by, b):
-        if "Rogue" in by.can and not b.bare and b.hp > 0 and ("Rogue" in by.free or not by.used):
-            b.bare, by.used = True, True
+        if s.has(by, "Rogue") and not b.bare and b.hp > 0 and ("Rogue" in by.free or not by.robbed):
+            b.bare, by.robbed = True, True
             b.k, b.pow = "fists", max(0, b.pow - BARE)  # Tyler: a disarmed archer can't keep shooting
 
     def touch(s, a, b):
         """Everything a's hit leaves on b besides damage."""
-        if b.hp > 0 and "Mage" in a.can:
+        if b.hp > 0 and s.has(a, "Mage"):
             b.ember = 2
-        if "Mage Knight" in a.can:
-            if "Mage Knight" in a.free:
+        if s.has(a, "Mage Knight"):
+            if "Mage Knight" in a.free and not (s.one_storm and a.stormed):
+                a.stormed = True
                 for kind in ELEMENTS:
                     s.element(b, kind)
             else:  # * spark if it can jump, frost for whoever can't already reach somebody, else fire
@@ -248,7 +282,7 @@ class ClassFight(Fight):
         if not reply and "Great Knight" in a.free and gap(a, b) == 1:  # * the rival they hit, and two tiles more behind
             dx, dy = b.x - a.x, b.y - a.y
             out.update({f: s.full(a, f) for f in others if (f.x, f.y) in ((b.x + dx, b.y + dy), (b.x + 2 * dx, b.y + 2 * dy))})
-        if "Sage" in a.can and beside:  # * a legend's patch also takes half
+        if s.has(a, "Sage") and beside:  # * a legend's patch also takes half
             for f in beside if "Sage" in a.free else [min(beside, key=lambda f: f.hp)]:
                 out[f] = max(out.get(f, 0), hurt // 2)
         return out
@@ -270,7 +304,7 @@ class ClassFight(Fight):
         a.downs += down
         if down:
             s.bless(a)
-        if "Hero" in a.can and not reply:
+        if s.has(a, "Hero") and not reply:
             s.cheer(int(crit) + int(down))
         s.drain(a, min(before, hurt))
         out = s.spread(a, b, hurt, crit, reply)
@@ -282,7 +316,7 @@ class ClassFight(Fight):
         for f, d in out.items():
             s.harm(f, d, a)
             f.hit |= {s.units.index(a)}
-            if "Sage" in a.can:
+            if s.has(a, "Sage"):
                 s.touch(a, f)
                 if kind:
                     s.element(f, kind)
@@ -304,16 +338,17 @@ class ClassFight(Fight):
 
     def tricks(s, u, x, y, b):
         """What u could do on the side from there, the usual choice first: (kind, a unit's place or a tile)."""
+        can = s.powers(u, x, y)
         near = lambda f: abs(f.x - x) + abs(f.y - y) <= TRICK_RANGE
         out = []
-        if "Trapper" in u.can and sum(t[3] == s.units.index(u) for t in s.traps) < TRAPS:
+        if "Trapper" in can and sum(t[3] == s.units.index(u) for t in s.traps) < TRAPS:
             taken = {(f.x, f.y) for f in s.units if f.hp > 0 and f is not u} | {t[:2] for t in s.traps} | {(x, y)}
             tiles = [p for p in s.roads() if abs(p[0] - x) + abs(p[1] - y) <= TRICK_RANGE and p not in taken]
             out += [(kind, p) for p in tiles[:3] for kind in ("spikes", "snare")]
-        if "Hexer" in u.can:
+        if "Hexer" in can:
             foes = sorted((f for f in s.live(True) if near(f)), key=lambda f: (f is not b, -f.pow))[:3]
             out += [(kind, s.units.index(f)) for f in foes for kind in HEXES if kind not in f.tr]
-        if "Enchanter" in u.can:
+        if "Enchanter" in can:
             far = "Valkyrie" in u.free
             friends = sorted((f for f in s.live(False) if f is not u and (far or near(f)) and not f.left), key=lambda f: (f.gone, -f.pow))[:3]
             out += [(kind, s.units.index(f)) for f in friends for kind in ELEMENTS]
@@ -329,7 +364,7 @@ class ClassFight(Fight):
             return
         everyone = [f]
         beside = [o for o in s.live(f.foe) if o is not f and o is not u and gap(o, f) == 1]
-        if "Sage" in u.can and beside:
+        if s.has(u, "Sage") and beside:
             everyone += beside if "Sage" in u.free else [max(beside, key=lambda o: o.pow)]
         for f in everyone:
             if kind in HEXES:
@@ -343,14 +378,14 @@ class ClassFight(Fight):
         if u.foe:
             return 0
         beside = [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) == 1]
-        wall = lambda f: bool(f.can & {"Shield", "General"})
-        return s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * ("Valkyrie" in u.can and any(not f.gone for f in beside))
+        wall = lambda f: bool((f.can | (s.shared if s.near_lord(f) else set())) & {"Shield", "General"})
+        return 2 * s.near_lord(u, x, y) + s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * (s.has(u, "Valkyrie") and any(not f.gone for f in beside))
 
     # Instead of attacking: healing, and getting people up
 
     def helped(s, u, x, y, friend):
         """Whom u's healing from there reaches, aimed at this friend."""
-        if "Bishop" in u.can:
+        if s.has(u, "Bishop"):
             return [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) <= 2]
         return [friend]
 
@@ -358,7 +393,7 @@ class ClassFight(Fight):
         if u.foe:
             top = super().options(u)
             if "lured" in u.tr:  # * chases the nearest Hexer
-                bait = [f for f in s.live(False) if "Hexer" in f.can]
+                bait = [f for f in s.live(False) if s.has(f, "Hexer")]
                 if bait:
                     b = min(bait, key=lambda f: gap(f, u))
                     x, y = min(s.reach(u), key=lambda p: abs(p[0] - b.x) + abs(p[1] - b.y))
@@ -370,37 +405,47 @@ class ClassFight(Fight):
         top = super().options(u)
         for f in safe:
             f.ans = True
-        if not u.can & {"Surgeon", "Necromancer", "Bishop"}:
+        lent = s.shared - u.can if u is not s.units[0] else frozenset()
+        if "Sniper" in lent:  # one tile more with any weapon, from around the Lord
+            plain = s.in_range
+            s.in_range = lambda k, gap: plain(k, gap) or gap > 1 and plain(k, gap - 1)
+            s.around = True
+            more = super().options(u) if s.reach(u) else {}
+            del s.in_range
+            s.around = False
+            top.update({b: m for b, m in more.items() if b is not None and (b not in top or m[0] > top[b][0])})
+        if not (u.can | lent) & {"Surgeon", "Necromancer", "Bishop"}:
             return top
         tiles = {}
         foes = s.live(True)
         for x, y in s.reach(u):
             tiles[x, y] = -.6 * sum(abs(f.x - x) + abs(f.y - y) <= f.mv + (2 if f.k in ("bow", "magic") else 1) for f in foes)
 
-        def offer(b, worth, far):
-            fit = [(v + worth, x, y, b) for (x, y), v in tiles.items() if abs(b.x - x) + abs(b.y - y) <= far and (x, y) != (b.x, b.y)]
+        def offer(b, worth, far, power):
+            fit = [(v + worth, x, y, b) for (x, y), v in tiles.items() if power in s.powers(u, x, y) and abs(b.x - x) + abs(b.y - y) <= far and (x, y) != (b.x, b.y)]
             if fit:
                 top[b] = max(fit, key=lambda move: move[0])
 
-        if "Surgeon" in u.can:
-            far = 99 if "Valkyrie" in u.free else 2 if "Bishop" in u.can else 1
+        if "Surgeon" in u.can | lent:
+            far = 99 if "Valkyrie" in u.free else 2 if s.has(u, "Bishop") else 1
             for f in s.live(False):
                 if f is not u and f.hp < f.max:
-                    offer(f, 20 + .8 * min(u.pow, f.max - f.hp), far)
+                    offer(f, 20 + .8 * min(u.pow if "Surgeon" in u.can else 5, f.max - f.hp), far, "Surgeon")
         free = lambda f: all((o.x, o.y) != (f.x, f.y) for o in s.units if o.hp > 0)
         down = [f for f in s.units if f.hp <= 0 and free(f)]
         dead = [f for f in down if f.foe or f.raised]
-        if "Necromancer" in u.can and dead and (not any(f.raised and f.hp > 0 for f in s.units) if "Necromancer" in u.free else not u.used):
-            offer(max(dead, key=lambda f: f.pow + f.max / 2), 35, 3)
+        busy = any(f.raised and f.hp > 0 for f in s.units)
+        if "Necromancer" in u.can | lent and dead and not (busy if "Necromancer" in u.free else u.used or busy and "Necromancer" in s.shared):
+            offer(max(dead, key=lambda f: f.pow + f.max / 2), 35, 3, "Necromancer")
         fallen = [f for f in down if not f.foe and not f.raised]
         if "Bishop" in u.free and fallen and not u.mercy:
-            offer(max(fallen, key=lambda f: f.pow + f.max / 2), 40, 2)
+            offer(max(fallen, key=lambda f: f.pow + f.max / 2), 40, 2, "Bishop")
         return top
 
     def help(s, u, b):
         if b.hp > 0:
             for f in s.helped(u, u.x, u.y, b):
-                f.hp = max(f.hp, min(f.max, f.hp + u.pow))  # 5 + Pow, which is what the weapon makes it
+                f.hp = max(f.hp, min(f.max, f.hp + (u.pow if "Surgeon" in u.can else 5)))  # 5 + Pow, which is what the weapon makes it
             return
         b.hp, b.off, b.br, b.tr, b.ember = max(1, b.max // 2), False, False, {}, 0
         if b.foe or b.raised:
@@ -420,14 +465,22 @@ class ClassFight(Fight):
         _, x, y, b = move
         if u.foe:
             return s.march(u, move)
+        if s.either and b is not None and trick != "stay" and s.powers(u, x, y) & {"Hexer", "Enchanter"}:
+            if trick is None:
+                trick = "stay"
+            else:
+                b = None
+            did = "attacks" if trick == "stay" else "tricks"
+            s.notes[did] = s.notes.get(did, 0) + 1
         kind = b is not None and (not b.foe or b.hp <= 0)  # healing a friend, or getting someone up
         u.rode, u.downs = abs(x - u.x) + abs(y - u.y), 0
-        rest = u.mv - u.rode
+        rest = u.mv if s.long_ride else u.mv - u.rode
         u.x, u.y = x, y
         if trick is None:
             trick = next(iter(s.tricks(u, x, y, b)), None)
         if trick and trick != "stay":
             s.do_trick(u, trick)
+        goes = s.has(u, "Assassin")
         if kind:
             u.off, u.br, u.gone = False, False, True
             s.help(u, b)
@@ -435,15 +488,25 @@ class ClassFight(Fight):
             u.off, u.br, u.gone = False, True, True
         else:
             s.strike(u, x, y, b)
-            if b is not None and u.hp > 0 and "Paladin" in u.can and trick != "stay" and s.live(True):
+            if b is not None and u.hp > 0 and s.has(u, "Paladin") and trick != "stay" and s.live(True):
                 s.ride_on(u, b, rest)
         u.rode = 0
-        if "Valkyrie" in u.can and u.hp > 0:  # * whoever hits hardest of those yet to act
+        if s.has(u, "Valkyrie") and u.hp > 0:  # * whoever hits hardest of those yet to act
             near = [f for f in s.live(False) if f is not u and not f.gone and ("Valkyrie" in u.free or gap(f, u) == 1)]
             if near:
                 max(near, key=lambda f: f.pow).boost = 3
-        if u.downs and u.hp > 0 and "Assassin" in u.can and ("Assassin" in u.free or not u.again):
-            u.gone, u.again = False, True
+        if u.downs and u.hp > 0 and goes and s.goes_again(u):
+            u.gone = False
+
+    def goes_again(s, u):
+        """An Assassin's extra go. Shared, it is one a turn for whoever earns it first, the Lord among them."""
+        if "Assassin" in u.free:
+            return True
+        if "Assassin" in u.can and not ("Assassin" in s.shared and u is s.units[0]):
+            fresh, u.again = not u.again, True
+        else:
+            fresh, s.team_went = not s.team_went, True
+        return fresh
 
     def strike(s, u, x, y, b):
         safe = b is not None and "Wyvern Lord" in u.free and b.ans
@@ -515,16 +578,19 @@ class ClassFight(Fight):
             s.harm(f, f.ember)
             f.ember = 0
         super().side(foe)
-        s.theirs = False
+        s.theirs = s.team_went = False
         for u in s.units:
             u.tr = {k: t - 1 for k, t in u.tr.items() if t > 1}
-            u.hit, u.held_one, u.again = frozenset(), False, False
+            u.hit, u.held_one, u.stormed, u.again = frozenset(), False, False, False
 
     def choose(s, ready):
         """The best move, then the best trick to go with it."""
         unit, move = super().choose(ready)
         more = s.tricks(unit, *move[1:])
-        if "Paladin" in unit.can and move[3] is not None and move[3].foe:
+        can = s.powers(unit, *move[1:3])
+        if s.either and can & {"Hexer", "Enchanter"} and move[3] is not None and more:
+            more = ["stay"] + more
+        if "Paladin" in can and move[3] is not None and move[3].foe:
             more = [None, "stay"]
         if len(more) < 2:
             return unit, move
@@ -606,8 +672,11 @@ class ClassRules(Rules):
         fight.precious = 0
 
 
-def fight_of(seed, team, tough, changes=None, planner=True, bout=None, **options):
+def fight_of(seed, team, tough, changes=None, planner=True, bout=None, shared=None, **options):
+    """shared: what the first fighter, as a support Lord, shares. () for a Lord who shares nothing."""
     f = ClassFight(matchup(seed, team, bout or BOUT[team[0][0]], tough, **options), ClassRules(), seed * 7 + 1, planner)
+    if shared is not None:
+        f.shared, f.precious = frozenset(shared), 40  # the run ends with the Lord
     for name, value in (changes or {}).items():
         setattr(f, name, value)
     return f

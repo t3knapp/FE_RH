@@ -463,6 +463,109 @@ class Edges(unittest.TestCase):
         self.assertEqual({sum(u[6] for u in classes.matchup(i, (legend, None, None, None), 8, 1)) for i in range(20)}, {4, 5})
 
 
+class Fixes(unittest.TestCase):
+    """Changes being tried, off unless asked for."""
+
+    def test_warrior_and_general(self):
+        f = fight(you(1, 3, ("Warrior", "General")), foe(2, 3), foe(1, 2), you(1, 4, ("Shield",)))
+        self.assertEqual((f.full(f.units[0], f.units[1]), f.full(f.units[1], f.units[0])), (12, 8))
+        f.swarm, f.sturdy = 3, 2
+        self.assertEqual((f.full(f.units[0], f.units[1]), f.full(f.units[1], f.units[0])), (14, 6))
+
+    def test_paladin_rides_all_the_way_again(self):
+        for long in (False, True):
+            f = fight(you(1, 3, ("Paladin",)), foe(5, 3, hp=60, mv=3))
+            f.long_ride = long
+            f.act(f.units[0], (0, 4, 3, f.units[1]))
+            u = f.units[0]
+            self.assertEqual(abs(u.x - 5) + abs(u.y - 3) > 4, long, "out of the rival's reach")
+
+    def test_one_storm_a_turn(self):
+        f = fight(you(1, 3, ("Mage Knight",), ("Mage Knight",), k="magic"), foe(3, 3, hp=99), foe(2, 5, hp=99))
+        f.one_storm, f.undo = True, 0
+        hit(f, 0, 1)
+        f.units[1].tr = f.units[2].tr = {}
+        hit(f, 0, 1)
+        self.assertEqual(len(f.units[1].tr), 1)
+        f.side(True)
+        self.assertFalse(f.units[0].stormed)
+
+
+class SupportLord(unittest.TestCase):
+    """The Lord stands at 3, 3 and is always the first unit. HOUSES.md, the Banner."""
+
+    def led(self, power, *others, **lord):
+        f = fight(you(3, 3, (power,), hp=99, **lord), *others)
+        f.shared = frozenset((power,))
+        return f
+
+    def test_the_square_has_corners_and_moves_with_the_blow(self):
+        for x, y, more in ((4, 4, 2), (3, 4, 2), (5, 3, 0), (4, 5, 0)):
+            f = self.led("Warrior", you(x, y), foe(x + 1, y))
+            self.assertEqual(f.full(f.units[1], f.units[2]), 8 + more, (x, y))
+        f = self.led("Warrior", you(1, 5), foe(5, 4))
+        self.assertEqual(f.forecast(f.units[1], 4, 4, f.units[2])[0], 10, "counted from where they will stand")
+        f.units[0].hp = 0
+        self.assertEqual(f.forecast(f.units[1], 4, 4, f.units[2])[0], 8, "gone with the Lord")
+
+    def test_the_general_is_covered_back(self):
+        f = self.led("General", you(3, 4), foe(4, 3))
+        self.assertEqual([f.full(f.units[2], u) for u in f.units[:2]], [7, 7])
+
+    def test_one_extra_go_a_turn_for_the_whole_team(self):
+        f = self.led("Assassin", you(3, 4), foe(4, 3, hp=1), foe(4, 4, hp=1), foe(7, 5))
+        hit(f, 1, 3)
+        self.assertFalse(f.units[1].gone)
+        hit(f, 0, 2)
+        self.assertTrue(f.units[0].gone)
+        f.side(True)
+        self.assertFalse(f.team_went)
+
+    def test_each_teammate_raises_one_but_one_stands_at_a_time(self):
+        f = self.led("Necromancer", you(2, 3, mv=0), you(3, 2, mv=0), foe(4, 4), foe(4, 5), foe(7, 5), mv=0)
+        dead = f.units[3:5]
+        for u in dead:
+            u.hp = 0
+        raising = lambda u: any(b is not None and b.hp <= 0 for b in f.options(u))
+        self.assertEqual([raising(u) for u in f.units[:3]], [True] * 3)
+        f.act(f.units[1], (0, 2, 3, dead[0]))
+        self.assertEqual([raising(u) for u in f.units[:3]], [False] * 3)
+        dead[0].hp = 0
+        self.assertEqual([raising(u) for u in f.units[:3]], [True, False, True])
+        f.units[2].y = 1
+        self.assertFalse(raising(f.units[2]), "too far from the Lord")
+
+    def test_rogue_sniper_wyvern_and_surgeon_as_lent(self):
+        f = self.led("Rogue", you(3, 4), foe(4, 3), foe(4, 4))
+        hit(f, 0, 2)
+        hit(f, 1, 3)
+        self.assertEqual([u.k for u in f.units[2:]], ["fists"] * 2)
+        f = self.led("Sniper", you(4, 3, mv=0), foe(6, 3), foe(7, 5), k="bow")
+        self.assertIn(f.units[2], f.options(f.units[1]))
+        self.assertNotIn(f.units[3], f.options(f.units[1]))
+        f.units[0].x = 1
+        self.assertNotIn(f.units[2], f.options(f.units[1]))
+        wall = [foe(2, y) for y in range(7)]
+        f = self.led("Wyvern Lord", you(1, 3), *wall)
+        reach = f.reach(f.units[1])
+        self.assertIn((3, 4), reach)
+        self.assertNotIn((5, 3), reach)
+        f = self.led("Surgeon", you(3, 4, mv=0), you(3, 5), foe(7, 5))
+        f.units[2].hp = 10
+        self.assertIn(f.units[2], f.options(f.units[1]))
+        f.act(f.units[1], (0, 3, 4, f.units[2]))
+        self.assertEqual(f.units[2].hp, 15)
+
+    def test_a_shared_trick_and_trick_or_attack(self):
+        f = self.led("Hexer", you(4, 3), foe(5, 3), foe(7, 5))
+        self.assertTrue(f.tricks(f.units[1], 4, 3, f.units[2]))
+        self.assertFalse(f.tricks(f.units[1], 5, 5, f.units[2]))
+        f.either = True
+        self.assertEqual(hit(f, 1, 2, ("cracked", 2)), 0)
+        self.assertIn("cracked", f.units[2].tr)
+        self.assertEqual(hit(f, 1, 2, None), 13)
+
+
 class Steps(unittest.TestCase):
     def test_what_a_step_added_can_be_left_out(self):
         import random
