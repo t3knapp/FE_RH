@@ -46,6 +46,15 @@ class Everyone(unittest.TestCase):
                 q = f.play()
                 self.assertFalse(q["unfinished"] and q["win"])
 
+    def test_who_stands_beside_the_boss(self):
+        for seed in range(20):
+            twins = bosses.battle([Fighter(1)], 6, "Twins", 1, seed).live(True)
+            self.assertEqual(len({u.k for u in twins}), 2, "weapons that cover each other")
+            self.assertLess(abs(twins[0].max - twins[1].max), 6, "both captains")
+            self.assertGreater(min(u.max for u in twins), 32)
+            team = bosses.battle([Fighter(1)], 6, "Collector", 1, seed).live(True)
+            self.assertEqual(len({u.k for u in team}), len(team))
+
     def test_a_tougher_boss_has_better_stats(self):
         for name in ("Collector", "Beast Pit", "Twins", "Favorite"):
             weak, strong = (bosses.battle([Fighter(1)], 6, name, tough, 5).live(True)[0] for tough in (.8, 1.4))
@@ -56,6 +65,12 @@ class Everyone(unittest.TestCase):
         f.side(False)
         self.assertTrue(all(u.hp == u.max for u in f.live(True)))
         self.assertFalse(f.attacked)
+        for bar in (None, 8):
+            f = bosses.battle([Fighter(i) for i in range(3)], 6, "Favorite", 1, 5, hide=2, bar=bar)
+            f.roar = 10
+            f.side(False)
+            f.mechanic.after_side(f, False)
+            self.assertFalse(f.attacked, "nor an extra turn")
 
 
 class Collector(unittest.TestCase):
@@ -132,6 +147,16 @@ class BeastPit(unittest.TestCase):
             seen.append(len(f.live(True)))
         self.assertEqual(seen, [2, 2, 4, 4, 6, 6, 6])
 
+    def test_the_last_pair_is_a_winged_and_a_horned_one(self):
+        for seed in range(5):
+            f = bosses.battle([Fighter(1)], 3, "Beast Pit", 1, seed)
+            fliers = []
+            for f.turn in (3, 5):
+                f.dawn()
+                fliers.append(["Wyvern Lord" in u.can for u in f.units[-2:]])
+            last = f.units[-1]
+            self.assertEqual((fliers, last.k, last.mv), ([[False, False], [True, False]], "axe", 5))
+
     def test_it_is_not_won_before_the_last_pair_is_down(self):
         f = bosses.battle([Fighter(1)], 3, "Beast Pit", 1, 5)
         for u in f.live(True):
@@ -167,6 +192,24 @@ class Twins(unittest.TestCase):
         one.hp = 1
         f.blow(f.units[0], one, False)
         self.assertEqual(f.roar, 4, "only the first down pays")
+
+    def test_a_first_down_by_hitting_back_was_the_first(self):
+        f = fight("Twins", ((1, 3),), ((2, 3), (6, 3)))
+        you, one = f.units[:2]
+        for reply, f.turn in ((True, 1), (False, 2)):
+            f.dawn()
+            one.hp = 1
+            f.blow(you, one, reply)
+            self.assertEqual(f.roar, 3, "hitting back never pays, and the next down is not the first")
+
+    def test_a_hero_earns_as_much_for_the_first_down_as_from_anyone(self):
+        seen = []
+        for name in ("Favorite", "Twins"):
+            f = fight(name, ((1, 3),), ((2, 3), (6, 3)))
+            f.units[0].can, f.units[1].hp = frozenset({"Hero"}), 1
+            f.blow(f.units[0], f.units[1], False)
+            seen.append(f.roar)
+        self.assertEqual(seen, [5, 5])
 
     def test_both_down_before_that_wins(self):
         f = fight("Twins", ((2, 2),), ((2, 3), (3, 2)))
@@ -220,6 +263,14 @@ class Favorite(unittest.TestCase):
             twice.append(f.notes.get("double turns", 0) - before)
         self.assertEqual(twice, [0, 1, 0, 0, 1])
 
+    def test_the_second_go_is_part_of_the_same_turn(self):
+        f = fight("Favorite", ((0, 3),), ((7, 3), (7, 5)), hp=200)
+        boss, mate = f.units[1:]
+        f.meter, boss.tr, mate.tr = 4, {"held": 1}, {"burning": 2}
+        f.side(True)
+        self.assertEqual(((boss.x, boss.y), boss.tr, mate.hp, mate.tr), ((7, 3), {}, 195, {"burning": 1}))
+        self.assertEqual(f.notes["double turns"], 1)
+
     def test_what_moves_their_meter(self):
         f = fight("Favorite", ((1, 3), (1, 4)), ((2, 3), (2, 4)))
         you, other, boss, mate = f.units
@@ -233,6 +284,10 @@ class Favorite(unittest.TestCase):
         you.off, f.crits, boss.skl = True, Crits(), 100
         f.blow(boss, you, False)
         self.assertEqual(f.meter, 4, "a critical")
+        mate.hp = mate.skl = 100
+        f.units[0].hp = 60
+        f.blow(mate, f.units[0], False)
+        self.assertEqual(f.meter, 5, "a teammate's critical counts too")
 
     def test_going_twice_costs_three_and_only_the_favorite_does(self):
         f = fight("Favorite", ((3, 3),), ((4, 3), (3, 4)), hp=200)
@@ -288,6 +343,12 @@ class Crowdpleaser(unittest.TestCase):
         f = self.make(bar=2)
         self.hit(f)
         self.assertEqual((f.roar, f.over(), f.result()["win"], f.result()["first lost"]), (0, True, False, 1))
+
+    def test_running_dry_between_turns_ends_it_too(self):
+        f = self.make()
+        f.roar, f.turn = 0, 2
+        f.side(False)
+        self.assertTrue(f.over())
 
     def test_a_shield_beside_them_takes_one_off(self):
         f = self.make()
