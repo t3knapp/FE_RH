@@ -42,3 +42,20 @@ What each Chant from [CHANTS.md](../arena/CHANTS.md) is worth. From `python3 cha
 - **Earning roar beats cheaper things to buy.** Underdogs, Scars and Trap Gallery work without you doing anything, and the extra roar saves people.
 - **Rarely bought isn't proof of weak.** The computer values roar highly and buys Boo, Stagehands and Showstopper once in five to ten fights. A person might use them better.
 - **Switch isn't graded.** It is only tried after everyone has gone, never in the middle of a turn, where a person would use it.
+
+## Results, whole runs
+
+200 runs a row, owning the Chant from fight 3 on, for free. Control: the same seeds, starting teams and rivals without it.
+
+| Chant | Finishes | Change | Teammates lost a run |
+|---|---|---|---|
+| None | 51% | | 2.1 |
+| **Shields Up** | 60% | +8 ±6 | -0.1 ±0.2 |
+| **Trap Gallery** | 55% | +4 ±4 | -0.2 ±0.1 |
+| **Loyal Crowd** | 54% | +2 ±7 | -0.7 ±0.2 |
+| **Underdogs** | 54% | +2 ±7 | -0.4 ±0.2 |
+| **Scars** | 47% | -4 ±7 | -0.3 ±0.2 |
+
+- **Shields Up is the only one that clearly helps finish runs.** The other changes are no bigger than their margins.
+- **Loyal Crowd, Underdogs, Scars and Trap Gallery save people.** Fewer teammates die, but the noble's survival decides a run.
+- **Season Tickets can't be judged yet.** With the stand-in shop it finishes 54% against 62% (-8 ±7) and ends with 65 coins against 31. That shop stops at four sets of gear, so most of the extra coins buy nothing. It needs the real shop.

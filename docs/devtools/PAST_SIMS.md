@@ -60,3 +60,16 @@ The size of the margin matters here: Duelist and Soldier are 5 points apart, giv
 - **A Warlord gains about as much as anyone.** Scholars don't break that house, but both small teams finish less often than a full one.
 
 **How it was tested:** the control is the same run without a past: same seeds, starting team, rivals and computer player. A past only changes what follows from it. Rivals are those of the typical run, not retuned. Two or three share the past from the start, and a recruit fills in for one who died if the roll of three shows a match (one person in four has any one past). Recruits come without the extra levels, and the dead take theirs with them. Only the noble becomes a legend, at fight 9, in every row. A set break counts even after a lost fight. Left out: the old Scholar, coins, items, a second past.
+
+## Retuned, second round
+
+Same fights, teams and yardstick, with the 7 to 17 range kept from the first round. Claude's guesses, not approved rules.
+
+| Past | What changed | Own team, two / three | Random team, two / three | Verdict |
+|---|---|---|---|---|
+| **Duelist** | +10 crit for each Duelist, not +20 | +6 ±3 / **+16 ±3** | +1 ±2 / +2 ±3 | in range, near the top |
+| **Brawler** | +5 attack under half health, not +3 | +4 ±2 / **+5 ±3** | +5 ±3 / +8 ±3 | still weak on its own team |
+| **Priest** | heals 4 for each roar paid, not 2 | +4 ±2 / **+4 ±2** | +3 ±2 / +6 ±2 | still weak for a careful player |
+
+- **The Priest depends on how you play.** Someone who spends freely gets +7 ±4 and +8 ±4 on its own team (600 fights). Someone who never spends gets nothing.
+- **A third Brawler or Priest adds almost nothing on its own team,** so there is little reason to look for one. The bonus at three is what needs work, not the one at two.
