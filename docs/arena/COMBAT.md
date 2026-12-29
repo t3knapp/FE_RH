@@ -16,6 +16,7 @@ Tyler wants several ways to fight, stored by name, to compare by playing.
 | **[Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo)** | A trapper, an enchanter and a hexer pile troubles on rivals until they come undone | "Seems alright." The enchanter may be weak, being fixed. [DIRTY_TRICKS.md](DIRTY_TRICKS.md) |
 | **[Bad Blood](https://claude.ai/artifact/M6qP8bkp3oEjvdRF897vfV)** | Both of the above together, plus poison that builds up and bursts | "Hmm poison seems strong." Poison is shelved. [BAD_BLOOD.md](BAD_BLOOD.md) |
 | **[Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)** | Encore and Dirty Tricks together, without poison | "Demo is fine." [LOW_BLOWS.md](LOW_BLOWS.md) |
+| **[Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2)** | Low Blows with a Lord on your side, the version 1 roar rules, and three Chants to pick | New, waiting for Tyler to play it. [CHANTS.md](CHANTS.md) |
 
 Tyler said "meh" to secret stances, stamina, and an arena that does the killing.
 

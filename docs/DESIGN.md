@@ -46,7 +46,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Decided:** a crowd meter is at the heart of the game ("Crowd mechanic is sick").
 - **Accepted for version 1** ("Yeah those seem fine for v1"): one pot from 0 to 10, starting at 3. Bold play raises it, waiting drains it. Spend 3 on an encore or a sure crit, or keep it at 5 so your fallen live. What is left after a win is coins.
 - **Chants** ([list](arena/CHANTS.md)): Tyler's idea. You buy things that change what roar does. Decided: three slots to start, and extra turns stay at one a turn. Twelve to start from ("all sound okay for a start"), to be graded in the simulator and put in five tiers: common, uncommon, rare, legendary, relic.
-- **Being looked at:** whether saving is simply better than spending, and more ways to spend. Tyler: "We may need better ways to use it in a battle to balance if conserving is just plain better though."
+- **Checked:** saving roar beats careless spending, but a thoughtful spender finishes at least as many simulated runs ([numbers](arena/CHANTS.md)). Chants are meant to make spending more tempting.
 
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
