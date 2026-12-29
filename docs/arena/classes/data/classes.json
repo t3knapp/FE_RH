@@ -1376,9 +1376,9 @@
     "def": 3,
     "res": 0
    },
-   "power": "Their own attacks always carry fire, frost or spark",
-   "legend": "Two at once with their first hit each turn",
-   "rule": "They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage.",
+   "power": "Their first hit each turn carries fire, frost or spark",
+   "legend": "That hit carries two of them",
+   "rule": "They choose which each turn, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage.",
    "promotes_to": [],
    "promotes_from": [
     "Mage",
@@ -1389,11 +1389,11 @@
    "slot": 41,
    "unlock": "",
    "needs": "traps and troubles in the final fight rules",
-   "watch": "All three elements at once won about 91% in the simulator, so the legend carries two. That wins 78%, level with their other legends",
+   "watch": "Still a little ahead as an Enchanter's pick in the simulator: 78%, against about 69% for Sage and 64% for Valkyrie",
    "champion_outfit": "Short cape and a crest on the horse",
    "lends_color": "red",
    "battle_frames": 168,
-   "fix_to_test": "Only their first hit each turn carries fire, frost or spark. The legend stays at two elements on that hit. The current power puts an Enchanter who picks it far ahead of the other choices in the simulator",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {

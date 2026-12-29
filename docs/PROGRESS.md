@@ -13,7 +13,7 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
-2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. Next: simulate a smaller Mage Knight power, then Tyler.
+2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
 
 2026-12-29 - Retuned Bishop, Valkyrie, Sage and Ranger so no class is a useless pick on the support Lord, who shares their class power with the square around them. Next: simulate them, Necromancer first.
 
