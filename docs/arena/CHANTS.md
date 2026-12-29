@@ -85,6 +85,16 @@ Still, both things you can buy cost 3, so keeping 5 for your fallen means having
 
 An earlier test on the Low Blows mockup, 100 fights a row, also had Shields Up ahead of Boo and Switch.
 
+## Play it
+
+[Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2) is a playable fight, not yet played by Tyler. Your Lord and three fighters of your choice meet a captain and four others. You pick three of ten Chants. If the Lord dies, you lose. It follows [CROWD.md](CROWD.md), with one of three demands each fight.
+
+**Left out:** gifts at 8 roar, sparing or finishing the captain, Arm Me, Season Tickets, and rivals who use tricks.
+
+**Is it a fair fight?** A computer that thinks one turn ahead won 60 to 87% without Chants with most of the teams tried, and 33 to 37% with the two tried that have neither the axe nor the fast sword. With five sets of three Chants, two teams went from 80 to 82% up to 78 to 92%.
+
+*Method: 60 fights a row from the same 60 random seeds, only the team or the Chants differ. Margin up to 12 points, so the effect of the Chants on wins can't be told from luck here. Fair means the computer wins clearly more than half, but not nearly always. This tests that the demo is playable, not that Chants are balanced. For that, see the tiers above.*
+
 ## Keeping them from breaking
 
 - **An encore still needs 4 roar,** whatever it costs. Otherwise it is there on turn one.
