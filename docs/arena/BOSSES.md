@@ -93,7 +93,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **Their team:** just the two of them, both captains, with weapons that cover each other. **Arena:** the Shifting Walls, which keep trying to split them up, and you too.
 
-**A change to talk about:** the first idea was "in the same turn". Counting their turn too is a bit kinder. Without it, a Warlord alone with no roar has one attack a turn and could never win.
+**A change to talk about:** the first idea was "in the same turn". Counting their turn too is a bit kinder. Without it, a Warlord alone with no roar has one attack a turn and could hardly ever win.
 
 **A name to change:** the road team called the Twins becomes **the Two Captains.**
 
@@ -110,13 +110,13 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 | They or a teammate down one of yours | +1 |
 | They or a teammate land a critical | +1 |
 | **You down one of theirs** | **-1** |
-| At 4 or more | The Favorite goes twice next turn, once a turn at most. It costs them 3 |
+| At 4 or more | The Favorite goes twice on their next turn, never more. It costs them 3 |
 
-- Their meter sits next to yours. **At 4 their name lights up, so you know the double turn is coming.**
+- Their meter sits next to yours. **At 4 their name lights up, so you have a whole turn to answer the double turn.**
 - Only the Favorite gets extra turns, not the teammates.
 - **Your own roar works as always,** and your fallen still live at 5.
 
-**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down a teammate on turn 1 and the first one never comes on time. Or brace, block, and get out of reach when the name lights up.
+**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down one of their teammates while the name is lit and the meter falls to 3, which cancels it. Or brace, block, and get out of reach.
 
 **Their team:** three ordinary fighters. They are your way of taking the crowd back. **Arena:** the Podium in the second big fight, the Grand Colosseum in the last.
 
