@@ -104,9 +104,9 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 
 | Kind | Tier | Uses | Price | Notes |
 |---|---|---|---|---|
-| Training | None | Endless | Free | Weak. You are never unarmed |
-| Iron | Common | 20 | 5 | Fine |
-| Steel | Uncommon | 15 | 10 | Strong, heavy |
+| Training | None | Endless | Free | 3 weaker than steel. Only for when you have nothing else |
+| Steel | Common | 15 | 5 | The floor. Everyone starts with it |
+| Fine | Uncommon | 15 | 10 | 2 stronger than steel |
 | Oddities | Uncommon | 10 | 10 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
 | Showpiece | Rare | 8 | 20 | A killer weapon: criticals, and so roar |
 

@@ -68,12 +68,13 @@ What sits in each tier, and the prices, are proposals:
 
 | Tier | Color | Weapons | Shop price | Where it comes from |
 |---|---|---|---|---|
-| **Common** | White | Iron, plain tomes, javelins, armor breakers | 5 | Everywhere |
-| **Uncommon** | Green | Steel, reavers, trick weapons, Nosferatu | 10 | Everywhere |
+| **Common** | White | Steel, plain tomes, javelins, armor breakers | 5 | Everywhere |
+| **Uncommon** | Green | Fine weapons (2 stronger than steel), reavers, trick weapons, Nosferatu | 10 | Everywhere |
 | **Rare** | Blue | Silver, killer weapons, Fimbulvetr, Fenrir, charms | 20 | From fight 3 |
 | **Legendary** | Yellow | Brave weapons, Wind Sword, Aura, Fortify | 35 | From fight 5 |
 | **Relic** | Red | The famous ones, such as Garm and Siegmund, each bending a rule ([RELICS.md](RELICS.md)) | Never sold | Only from elites |
 
+- **Steel is the floor.** Tyler, 2026-12-29: "Make steel the floor." Everyone starts with it, and there is no iron. Plain tomes hit as hard as steel.
 - **Consumables** use the same tiers, at half the price, rounded up. None is legendary or a relic yet.
 - **Charms** in packs are rare, and never sold.
 - **Red text needs a new color.** Sacred Stones' menus already have white, green, blue and gold text, but no red.
@@ -92,16 +93,18 @@ The four kits are in [CONSUMABLES.md](CONSUMABLES.md).
 
 The same odds are used for packs, consumables and the shop. Relics are not on this table, because only elites pay them.
 
+**These climb faster than the first draft.** Tyler, 2026-12-29: "I think we ramp rarity weighting as the rounds get further along." The numbers are a proposal.
+
 | Reward from fight | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
-| Common | 75% | 65% | 55% | 45% | 35% | 25% | 15% | 5% |
-| Uncommon | 25% | 35% | 40% | 45% | 49% | 53% | 52% | 50% |
-| Rare | 0% | 0% | 5% | 10% | 15% | 20% | 28% | 37% |
-| Legendary | 0% | 0% | 0% | 0% | 1% | 2% | 5% | 8% |
+| Common | 70% | 55% | 40% | 28% | 18% | 10% | 5% | 0% |
+| Uncommon | 30% | 42% | 52% | 57% | 57% | 54% | 48% | 42% |
+| Rare | 0% | 3% | 8% | 15% | 23% | 32% | 40% | 48% |
+| Legendary | 0% | 0% | 0% | 0% | 2% | 4% | 7% | 10% |
 
 ## Does it fit in the game?
 
-**Yes.** The game knows 206 kinds of item and has room for 49 more. Rarity costs nothing, because an iron, a steel and a silver sword are already different kinds.
+**Yes.** The game knows 206 kinds of item and has room for 49 more. Rarity costs nothing, because each step is its own kind of sword already. Nobody uses iron any more, so its four kinds become the Fine weapons.
 
 | New kinds we would add | |
 |---|---|

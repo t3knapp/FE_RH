@@ -7,7 +7,7 @@
 ## How a pack works
 
 - After a win you see three packs and keep one. Each holds two items, sometimes three.
-- **Someone on your team can use every item in it, and at least one is really useful to them.** One of the three packs always holds something stronger than what somebody carries ([the rule](#is-a-pack-ever-useless)).
+- **Someone on your team can use every item in it.** Nothing promises an upgrade. Better odds in later rounds do that work ([how often it fails](#is-a-pack-ever-useless)).
 - Each item rolls its own tier: common (white), uncommon (green), rare (blue), legendary (yellow). Relics (red) come alone, from elites.
 - If a pack has nothing as low as the roll, you get its next tier up, **already half worn out.** That jumps one tier at most. If it has nothing as high, you get the next one down.
 - **Six packs can hold a charm.** Someone who never swings a weapon can want a pack too.
@@ -29,8 +29,8 @@
 
 | Tier | Items |
 |---|---|
-| Common | Iron. Fire, Lightning, Flux |
-| Uncommon | Steel. Elfire |
+| Common | Steel. Fire, Lightning, Flux |
+| Uncommon | Fine Sword, Lance, Axe and Bow (2 stronger than steel). Elfire |
 | Rare | Silver. Fimbulvetr, Fenrir |
 | Legendary | Brave weapons, which strike twice |
 
@@ -162,7 +162,7 @@ A tome's trouble takes the place of a Mage's own burn. Otherwise one hit would g
 
 | Tier | Items |
 |---|---|
-| Uncommon | Guard Sword, Lance and Axe (a little weaker than steel, +2 defense while held). Barrier (staff), against magic |
+| Uncommon | Guard Sword, Lance and Axe (as strong as steel, +2 defense while held). Barrier (staff), against magic |
 | Rare | Long Tether (charm): swap places with a teammate up to three tiles away instead of moving |
 
 - **House:** the Standard Bearer, who has to be in the thick of it and can't die.
@@ -214,26 +214,22 @@ A Devil weapon never takes your last point of health.
 
 **Tyler, 2026-12-29:** "I don't want gear packs to be useless where no items fit. Once in a while is okay but not consistently."
 
-A pack is **useful** if one of its items is stronger than what somebody who can use it carries, or gives them a weapon rule they don't have, on a weapon at least as good as theirs. Being able to hold it isn't enough. A charm counts if nobody has it.
+**And on fixing it:** "We don't need to ensure an upgrade, I think we ramp rarity weighting as the rounds get further along."
 
-**The rule (a proposal):**
+So the only promise is that someone can use every item, and the [tier odds](REWARDS.md) climb faster than before.
 
-1. **Every pack holds at least one useful item.** If a theme has none, you see another theme.
-2. **One of the three always holds something stronger.** The other two may be a new trick instead.
-3. **If nothing passes,** which is rare, the old rule applies: someone can at least use it.
+I call a pack **useless** if nothing in it is stronger than what somebody who can use it carries, or a new weapon rule on a weapon at least as good as theirs. Everyone is assumed to hold at least steel, since it costs 5.
 
-How often a pack is useless, over a run:
+| Team | A pack is useless, old odds | New odds | All three useless, new odds |
+|---|---|---|---|
+| Four people, first run | 4 to 11% | 3 to 9% | About 0.1% |
+| Four people, everything unlocked | 3 to 11% | 2 to 8% | About 0.1% |
+| The Warlord with one helper | 14 to 17% | 12 to 14% | Under 1% |
+| The Warlord alone | 19 to 34% | 17 to 33% | 2 to 6% |
 
-| Team | Only "someone can use it" | With the new rule |
-|---|---|---|
-| Four people, first run | 10 to 17% | 1% or less |
-| Four people, everything unlocked | 7 to 13% | Under 1% |
-| The Warlord with one helper | 17 to 23% | Under 1% |
-| The Warlord alone | 26 to 36% | About 2% |
+**The Warlord alone is the exception,** because only one person has to like it. A third of their packs miss late in a run. That fits a house where going alone is the hard way, but watch it.
 
-The Warlord alone was the real problem: all three packs were useless up to 7% of the time. That drops under half a percent.
-
-**How this was counted:** 4,000 random runs a row, with eight offers each. The team keeps what it wins and buys, weapons break after three fights, and somebody new turns up after 30% of fights. The ranges cover early and late fights, and three to five packs won a run for the teams of four. The Warlord rows assume five. **Balanced isn't the question here:** it counts whether a pack helps, not how many fights it wins. It leaves out Beastmasters, relics, weapons from the sand and the shop before big fights. The script is `arena/packs/upgrades.py` in the project files.
+**How this was counted:** 4,000 random runs a row, with eight offers each. The team keeps what it wins, better weapons break after three fights, and somebody new turns up after 30% of fights. The ranges cover early and late fights, and three to five packs won a run for the teams of four. The Warlord rows assume five. It counts whether a pack helps, not how many fights it wins, so it says nothing about balance. It leaves out Beastmasters, relics, weapons from the sand and the bigger shop. The script is `arena/packs/upgrades.py` in the project files.
 
 ## Does every caster have something to hope for?
 
@@ -247,7 +243,7 @@ The Warlord alone was the real problem: all three packs were useless up to 7% of
 
 An Archer has six and the other starters 11 or 12.
 
-How often one of your three packs holds a weapon this fighter can use, with everything unlocked:
+How often one of your three packs holds a weapon this fighter can use, with everything unlocked (counted with the older tier odds):
 
 | | After fight 2, before | After fight 2, now | After fight 5, before | After fight 5, now |
 |---|---|---|---|---|
@@ -309,7 +305,7 @@ They were also a food for the Beastmaster. Trick weapons take over there too (a 
 - **Beasts are the exception to "every item fits".** Only the Lord has hands, so one item fits the Lord and the other can be anything, for eating.
 - **Spreading magic made food less even.** After fight 5, a Beastmaster's three packs now include something plain 72% of the time, up from 49%, and a crit weapon 26%, down from 46%. Trick weapons, armor breakers and tomes got easier to find. Feeding Time is harder to set up, so crit food is the first thing to raise if beasts feel samey.
 - **Junk feeds as the tier you rolled,** or a broken silver sword would be the best meal in the game.
-- **Claws look too weak by fight 6.** With these packs a team carries about steel or a bit better by then. In earlier simulated fights beasts were 13 points behind people with steel, even with rare claws. Worth testing: claws that also grow by 1 with every meal.
+- **Claws line up with the new tiers.** They hit for 7, 10 and 13 after common, uncommon and rare food. Steel, Fine and silver weapons do 8, 10 and 13. Beasts were behind in earlier simulated fights, so test them again.
 
 ## Numbers that changed, and why
 

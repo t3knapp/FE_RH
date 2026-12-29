@@ -73,18 +73,16 @@ The rest of this section is a proposal.
 
 A loss with your noble alive pays nothing, and the run goes on. The last fight pays in freedom. A harder fight on the road pays with a better reward, not with more coins.
 
-**The basics are for sale at every rest.** Tyler, 2026-12-29: the shop "should have vulnery, some basic weapons (steel) so that you don't go to a fight bare handed." Reading that as every rest, not only before big fights, is ours, and Tyler hasn't confirmed it. The list and prices are a proposal:
+**The basics are for sale at every rest.** Tyler, 2026-12-29: the shop "should have vulnery, some basic weapons (steel) so that you don't go to a fight bare handed," and "In shop offer steel as 5 and no iron. Make steel the floor." Reading that as every rest, not only before big fights, is ours, and so are the Vulnerary's price and the tomes:
 
 | Always there | Coins |
 |---|---|
+| Steel sword, lance, axe or bow | 5 |
+| Fire, Lightning or Flux, as strong as steel. A Heal staff | 5 |
 | Vulnerary | 3 |
-| Steel sword, lance, axe or bow. Elfire | 10 |
-| Iron, if you can't afford steel. Fire, Lightning, Flux and a Heal staff | 5 |
 
-- **It never runs out and costs no rest action.**
-- **With no coins at all** you still have a free training weapon, which is weak and never breaks.
-- **Light and dark magic have no steel** in Sacred Stones, so those two only get the plain tome.
-- A quiet win early on pays 5 coins, so that is one iron weapon a fight, or steel every other fight.
+- **It never runs out and costs no rest action.** Even a quiet win early on pays 5 coins, which is one steel weapon.
+- **With no coins at all** there is still a free training weapon. It hits 3 softer than steel and never breaks. It is only a safety net: nobody starts with one, and it is never a reward.
 
 **The bigger shop comes before each circuit's big fight.** On top of the basics it sells three weapons, one consumable and two Chants, and mends what you have. It doesn't sell people, healing or lessons, because rests cover those. Charms are never for sale.
 

@@ -2,11 +2,11 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
-## 2026-12-29 - Useful packs, no poison, and a shop for basics
+## 2026-12-29 - Steel is the floor, no poison, and a shop for basics
 
-- **Decided by Tyler:** "Relics are in a good spot." "Take poison weapons out." Packs shouldn't be useless: "Once in a while is okay but not consistently." The shop has vulneraries and basic weapons such as steel, "so that you don't go to a fight bare handed"
-- **Proposed by Claude:** every pack holds something useful and one of three holds something stronger ([PACKS.md](arena/PACKS.md)), basics at every rest with their prices ([RUN.md](arena/RUN.md)), and trick weapons replacing poison as a beast food
-- **Alternatives rejected:** promising something stronger in all three packs, which leaves less room for trick weapons and, in a first run, too few themes to fill three packs up to 9% of the time
+- **Decided by Tyler:** "Relics are in a good spot." "Take poison weapons out." Packs shouldn't be useless: "Once in a while is okay but not consistently." The shop has vulneraries and basic weapons, "so that you don't go to a fight bare handed". "In shop offer steel as 5 and no iron. Make steel the floor." "We don't need to ensure an upgrade, I think we ramp rarity weighting as the rounds get further along."
+- **Proposed by Claude:** the new odds and Fine weapons between steel and silver ([REWARDS.md](arena/REWARDS.md)), a weak training weapon only as a safety net, basics at every rest with their prices ([RUN.md](arena/RUN.md)), and trick weapons replacing poison as a beast food
+- **Alternatives rejected:** a rule that packs must hold an upgrade (Tyler), and iron as the common tier (Tyler)
 
 ## 2026-12-29 - Gear packs version 1, and what relics are
 

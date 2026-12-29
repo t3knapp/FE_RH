@@ -20,7 +20,7 @@
 | **4. Houses, one at a time** | The Warlord is finished. Tyler likes the support Lord. **Now: the Beastmaster** | Tyler, on [the details](arena/HOUSES.md) |
 | **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
-| **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are drafted. The other charms are next | Tyler, on useful packs, the shop, the consumables and killer weapons |
+| **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are drafted. The other charms are next | Tyler, on the consumables and killer weapons |
 | **8. Progression:** what is there in the first run, and what unlocks | [Tyler's direction is set](arena/PROGRESSION.md). The unlock list isn't designed yet | Step 7: "Once we finish designing weapons and items" (Tyler) |
 | **9. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
