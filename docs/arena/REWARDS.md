@@ -1,6 +1,6 @@
 # Rewards: levels, item packs and consumables
 
-The packs are in [PACKS.md](PACKS.md), version 1. So are the [consumables](CONSUMABLES.md), and the [relics](RELICS.md) are "in a good spot". This page holds the levels, the tiers and how rewards roll.
+The packs are in [PACKS.md](PACKS.md), version 1. So are the [consumables](CONSUMABLES.md), and the [relics](RELICS.md) are "in a good spot". The [charms](CHARMS.md) outside the packs are a proposal. This page holds the levels, the tiers and how rewards roll.
 
 ## What Tyler said
 
@@ -54,7 +54,7 @@ Four kinds instead of three: **recruit, training, item pack, consumables.**
 
 Each circuit's map has six road fights. This spread works: two recruits, one training, one item pack, one elite item pack, one consumables. Four of the six routes meet exactly one recruit, no route meets more than one training, and four routes avoid the elite.
 
-For the big fight, you name the kind yourself before it starts. So a team that passed up both recruits can still fill its fourth place by fight 4.
+For the big fight, you name the kind yourself before it starts. After fights 3 and 6 that can also be a [charm](CHARMS.md) (a proposal). So a team that passed up both recruits can still fill its fourth place by fight 4.
 
 **A promise we can't keep:** the design said every route reaches a recruit by fight 3. On this map shape that forces a whole round to pay nothing but recruits. The version above replaces it.
 
@@ -76,7 +76,7 @@ What sits in each tier, and the prices, are proposals:
 
 - **Steel is the floor.** Tyler, 2026-12-29: "Make steel the floor." Everyone starts with it, and there is no iron. Plain tomes hit as hard as steel.
 - **Consumables** use the same tiers, at half the price, rounded up. None is legendary or a relic yet.
-- **Charms** in packs are rare, and never sold.
+- **Charms** are all rare, and never sold.
 - **Red text needs a new color.** Sacred Stones' menus already have white, green, blue and gold text, but no red.
 
 ## Item packs
@@ -110,10 +110,11 @@ The same odds are used for packs, consumables and the shop. Relics are not on th
 |---|---|
 | Weapons and tomes in the packs | 16 |
 | Charms in the packs | 6 |
+| [Charms](CHARMS.md) outside the packs | 8 |
 | Consumables | 8 |
 | Training weapons | about 7 |
-| **Total** | **37** |
+| **Total** | **45** |
 
-Relics take none, because the game already has them. Charms outside the packs still have to fit in the 12 that are left. **So tempering should go.** Its 16 kinds no longer fit, and it existed to rescue bad luck, which choosing packs does now.
+Relics take none, because the game already has them. That leaves 4. **So tempering should go.** Its 16 kinds no longer fit, and it existed to rescue bad luck, which choosing packs does now.
 
 **Work the packs don't show:** the firebombs don't exist in the game and need building. The Rapier, Sieglinde and Siegmund are locked to certain characters, and that has to come off.

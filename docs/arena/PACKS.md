@@ -10,7 +10,7 @@
 - **Someone on your team can use every item in it.** Nothing promises an upgrade. Better odds in later rounds do that work ([how often it fails](#is-a-pack-ever-useless)).
 - Each item rolls its own tier: common (white), uncommon (green), rare (blue), legendary (yellow). Relics (red) come alone, from elites.
 - If a pack has nothing as low as the roll, you get its next tier up, **already half worn out.** That jumps one tier at most. If it has nothing as high, you get the next one down.
-- **Six packs can hold a charm.** Someone who never swings a weapon can want a pack too.
+- **Six packs can hold a charm.** The other eight are in [CHARMS.md](CHARMS.md). Someone who never swings a weapon can want a pack too.
 
 ## Best combinations
 
