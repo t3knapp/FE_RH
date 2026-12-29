@@ -160,9 +160,10 @@ class Roar(unittest.TestCase):
 
     def test_thinking_ahead_pays_only_for_what_helps(self):
         """It pays to win or to stay alive, and keeps 5 when that is what saves somebody."""
-        f = self.fight("thinks ahead", 4, (2, 1, 10), off=False)
-        f.mechanic.after_side(f, False)
-        self.assertEqual((f.notes["encores"], f.over()), (1, True), "an encore that ends the fight")
+        for hp, buys in ((5, 1), (90, 0)):  # the rival would down the noble, or walk into a hit back that ends the fight for free
+            f = self.fight("thinks ahead", 4, (2, 1, 10), hp=hp, off=False)
+            f.mechanic.after_side(f, False)
+            self.assertEqual((f.notes["encores"], f.over()), (buys, bool(buys)))
         f = self.fight("thinks ahead", 5, (2, 1, 90), hp=5, off=False)
         f.units[0].mv = 0
         f.mechanic.after_side(f, False)

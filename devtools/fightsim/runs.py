@@ -19,7 +19,7 @@ from stages import STAGES, Case, StageRules
 BIG = (3, 6, 9)  # the fights that end a circuit
 FULL = 4
 CASES = {name: case for name, case in stages.CASES.items() if not case.short}
-CASES |= {"careful": Case(keeps=5), "careful or safe": Case(keeps=5, safe=True), "thinks ahead": Case(ahead=1)}
+CASES |= {"careful": Case(keeps=5), "careful or safe": Case(keeps=5, safe=True), "thinks ahead": Case(ahead=8)}
 PURSE = (3, 5, 7)  # coins for a win in each circuit, plus one for each roar left
 PRICE = {3: 10, 6: 10, 9: 20}  # * the shop before these fights sells one step up: steel, steel, a showpiece (TEAM.md)
 # How tough the rivals of each fight are. From --tune
