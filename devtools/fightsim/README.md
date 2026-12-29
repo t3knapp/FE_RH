@@ -21,7 +21,10 @@ python3 beasts.py 3 200               # the Beastmaster: a Lord with three beast
 python3 beasts.py 3 200 --compare forms --claws 10   # or food, kinds, packs
 python3 stages.py 120                # eight stages of a run, with poor or good gear, weaker or stronger powers, or one fighter short, about 10 minutes
 python3 stages.py 100 --stage 8 --case typical "good gear" --details   # part of that, with who fell, when, and who did the damage
-python3 runs.py 200                  # whole runs of nine fights, and how many finish, for eight builds, about 15 to 20 minutes
+python3 runs.py 200                  # whole runs of nine fights, and how many finish, for every build and way to pay roar, about 4 minutes each
+python3 runs.py 200 --shop --case "saves roar" "thinks ahead"   # part of that, with a shop that sells good gear
+python3 chants.py 100 --only Boo Scars   # Chants, with and without each one, for random teams and teams that want it
+python3 lives.py 100 --only Duelist  # Past Lives on today's classes, with two and three sharing. --runs plays whole runs, for Scholar
 python3 -m unittest                  # the checks
 ```
 
@@ -36,6 +39,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`beasts.py`**: the Beastmaster's beasts, food and forms, from `docs/arena/HOUSES.md`, on top of `classes.py`. The Lord, the rivals, the tiles and the dice are the same as for a team of people.
 - **`stages.py`** ([results](../../docs/devtools/STAGE_SIMS.md)): a typical team at eight stages of a run, built from `classes.py`. Gear is a stand-in until item packs are designed: more attack, fixed for each stage in `GEAR`. Rivals are evened out so the typical team wins about 80% with the noble alive, so read the gaps between cases before the totals.
 - **`runs.py`** ([results](../../docs/devtools/RUN_SIMS.md)): whole runs, with wounds, deaths, recruits, lessons and the rest action carried over, as `docs/arena/BREAK.md` and `RUN.md` have them. `TOUGH` is how strong the rivals of each fight are. `--tune .95 .8` works it out again, for the typical teams that really reach each fight, in about 20 minutes. `stages.py` keeps its own rivals, because it compares cases at full health.
+- **`chants.py`** ([results](../../docs/devtools/CHANT_SIMS.md)): what roar can buy with each Chant. `offers` lists it and `pay` does it, so a new purchase goes there. Your side buys only what looks better after the rivals' reply.
+- **`lives.py`** ([results](../../docs/devtools/PAST_SIMS.md)): Past Lives on the class rules and today's roar rules. `pasts.py` keeps the earlier version with plain fighters.
 - **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
 
 `encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.
