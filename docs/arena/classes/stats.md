@@ -24,7 +24,7 @@ There is no luck. In Sacred Stones it mostly guards against being hit and agains
 | 1 | Fight 1 | A starter with one trick |
 | 3 | Fight 3 | Pick one of three classes. You add its power and its gains |
 | 6 | Fight 6 | Champion. Add the power of one you turned down (decided by Tyler) |
-| 9 | Fight 9 | Legend. One of the two powers loses its limit |
+| 9 | Fight 9 | Legend, but only with two epithets. One of the two powers loses its limit |
 
 - **Decided by Tyler:** promotion comes by itself at a set level, and you pick from two or three classes that vary in theme.
 - **Each level** gives 1 health and raises three of the other five stats. Grow is each stat's chance to be one of the three.

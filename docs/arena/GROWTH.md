@@ -11,7 +11,7 @@ This is now the test for everything about growth. The earlier draft failed it: o
 | **Nobody** | Level 1, fight 1 | One on one, an ordinary gladiator is a coin flip. Two would finish you. You win by ganging up and using the arena |
 | **Somebody** | Level 3, fight 3 | You pick a class. You trade evenly, then better. A power, a new look |
 | **Champion** | Level 6, fight 6 | You add a second class. Fighters who scared you in fight 1 go down in a single exchange |
-| **Legend** | Level 9, fight 9 | One of your powers loses its limit. Other teams build their plan around you |
+| **Legend** | Level 9 and two epithets, fight 9 | Rare. One of your powers loses its limit. Other teams build their plan around you |
 
 Those are the fights without extra training. With one extra lesson each circuit, the same steps come at fights 2, 5 and 7, so the fighter you train is a monster for longest. See [REWARDS.md](REWARDS.md).
 
@@ -55,7 +55,7 @@ So you tower over the crowd, and captains can still kill you. That gap is the po
 |---|---|---|---|---|
 | First class, level 3 | +4 | +3 | +2 | +2 |
 | Champion, level 6 | +6 | +4 | +4 | +3 |
-| Legend, level 9 | +5 | +3 | +2 | +2 |
+| Legend, level 9 and two epithets | +5 | +3 | +2 | +2 |
 | Each level | +1 | +1 to three of the other five stats | | |
 
 Amounts shift by class: a General gets the defense, a Swordmaster the skill and speed. Exact numbers are in [the class library](classes/classes.md).
@@ -64,7 +64,11 @@ Amounts shift by class: a General gets the defense, a Swordmaster the skill and 
 
 ## Legends
 
-At level 9 a fighter keeps both classes, and you choose **which of their two powers loses its limit.** The Assassin acts again after every rival they down, not once a turn. The General's neighbors can't be hurt at all. All eighteen are in [the class library](classes/classes.md).
+**Decided by Tyler:** legends are rare.
+
+**The working rule, not Tyler's yet:** a fighter becomes a legend at level 9 if they also hold two [epithets](TEAM.md). The aim is one in a normal run and two in a great one, which nobody has tested. Someone who reaches level 9 without them stays a champion and becomes a legend at the first break after the second epithet. Their card shows from the start of the run what is still missing.
+
+A legend keeps both classes, and you choose **which of their two powers loses its limit.** The Assassin acts again after every rival they down, not once a turn. The General's neighbors can't be hurt at all. All eighteen are in [the class library](classes/classes.md).
 
 Powers that make criticals certain are left out on purpose. Tyler wants those to cost something, and the fight design owns them.
 
@@ -78,7 +82,7 @@ Powers that make criticals certain are left out on purpose. Tyler wants those to
 ## Keeping it earned
 
 - **Extra training is limited** to one lesson per fighter per circuit, so one or two people pull ahead and the others carry them.
-- **Still open: should everyone who stays become a legend?** On levels alone they all do, at the last fight. The older draft wanted one legend in a normal run and two in a great one. Asking for two epithets as well would bring that back.
+- **Levels alone don't make a legend.** Everyone who stays reaches level 9 by the last fight, so the two epithets decide who gets there.
 - **Monsters are expensive to free:** +20 coins for champion, +20 more for legend. The one you most want to take with you is the one you can least afford.
-- **Losing them hurts, but doesn't end you.** New fighters arrive at about the team's level, with middling gear and no epithets ([table](BREAK.md)).
+- **Losing them hurts, but doesn't end you.** New fighters arrive at about the team's level, with middling gear and no epithets ([table](BREAK.md)), so a late one has little time to become a legend.
 - **The first run still gets there.** Legend is locked until you win the Festival (bout 6), and opens on the spot, in time for the last circuit.

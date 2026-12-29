@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Legends are rare
+
+- **Why:** Tyler: "Yeah I feel like it should be rare." On levels alone, everyone who survives to the last fight would become one.
+- **Filled in by Claude, open to change:** it takes level 9 and two epithets, aiming for one or two legends a run
+- **Alternatives rejected:** level 9 alone
+
 ## 2026-12-29 - A death costs a rest action
 
 - **Decided by Tyler:** at a rest you pick one of three actions, and replacing the dead uses it. The recruits are random, so "you may lose your cool synergy if you don't roll well"

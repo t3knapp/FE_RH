@@ -63,9 +63,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Open:** what a leaver leaves behind, and shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
-- **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
+- **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
 - **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
-- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step, charms and trick weapons.
+- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step at level 9 with two nicknames, charms and trick weapons.
 
 ### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
 - **Decided:** a second big mechanic built on what fighters have in common. Some tie into the crowd, some into weapons. Brawler is one of them.
@@ -217,7 +217,7 @@ Working title: **The Roar**.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion who reaches the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Whether it also takes two epithets is open.
+- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
@@ -288,7 +288,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md), and whether a legend needs more than levels.
+- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md).
 - **Step 3:** the class list.
 - **Step 4:** the Beastmaster's details, and which crowd house ideas you like.
 - **Step 5:** the reworked pasts, and the name.
