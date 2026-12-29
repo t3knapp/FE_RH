@@ -44,7 +44,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 ### The crowd ([details](arena/CROWD.md))
 - **Decided:** a crowd meter is at the heart of the game ("Crowd mechanic is sick").
 - **Accepted for version 1** ("Yeah those seem fine for v1"): one pot from 0 to 10, starting at 3. Bold play raises it, waiting drains it. Spend 3 on an encore or a sure crit, or keep it at 5 so your fallen live. What is left after a win is coins.
-- **Roar modifiers** ([list](arena/ROAR_MODIFIERS.md)): Tyler's idea. You buy things that change what roar does. Decided: three slots to start, and extra turns stay at one a turn. Twelve to start from ("all sound okay for a start"), to be graded in the simulator and put in five tiers: common, uncommon, rare, legendary, relic.
+- **Chants** ([list](arena/CHANTS.md)): Tyler's idea. You buy things that change what roar does. Decided: three slots to start, and extra turns stay at one a turn. Twelve to start from ("all sound okay for a start"), to be graded in the simulator and put in five tiers: common, uncommon, rare, legendary, relic.
 - **Being looked at:** whether saving is simply better than spending, and more ways to spend. Tyler: "We may need better ways to use it in a battle to balance if conserving is just plain better though."
 
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
