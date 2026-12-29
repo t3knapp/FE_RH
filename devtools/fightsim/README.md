@@ -25,6 +25,8 @@ python3 runs.py 200                  # whole runs of nine fights, and how many f
 python3 runs.py 200 --shop --case "saves roar" "thinks ahead"   # part of that, with a shop that sells good gear
 python3 chants.py 100 --only Boo Scars   # Chants, with and without each one, for random teams and teams that want it
 python3 lives.py 100 --only Duelist  # Past Lives on today's classes, with two and three sharing. --runs plays whole runs, for Scholar
+python3 mastery.py 400               # weapon mastery over whole runs, with steel as the floor. --perks weighs the four perks, --harder makes the rivals tougher
+python3 bosses.py 150 --kind typical --fight 3   # the bosses against teams that really reach them. --hide 2 only keeps away for two turns
 python3 -m unittest                  # the checks
 ```
 
@@ -41,6 +43,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`runs.py`** ([results](../../docs/devtools/RUN_SIMS.md)): whole runs, with wounds, deaths, recruits, lessons and the rest action carried over, as `docs/arena/BREAK.md` and `RUN.md` have them. `TOUGH` is how strong the rivals of each fight are. `--tune .95 .8` works it out again, for the typical teams that really reach each fight, in about 20 minutes. `stages.py` keeps its own rivals, because it compares cases at full health.
 - **`chants.py`** ([results](../../docs/devtools/CHANT_SIMS.md)): what roar can buy with each Chant. `offers` lists it and `pay` does it, so a new purchase goes there. Your side buys only what looks better after the rivals' reply.
 - **`lives.py`** ([results](../../docs/devtools/PAST_SIMS.md)): Past Lives on the class rules and today's roar rules. `pasts.py` keeps the earlier version with plain fighters.
+- **`mastery.py`** ([results](../../docs/devtools/MASTERY_SIMS.md)): weapon mastery, and runs where steel is the floor and weapons come from packs. Its `TOUGH` belongs to those runs only.
+- **`bosses.py`** ([results](../../docs/devtools/BOSS_SIMS.md)): the five bosses of `docs/arena/BOSSES.md`. Each is a kind of fight with one bent rule. `--even-out` works out how strong each must be, in about 40 minutes.
 - **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
 
 `encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.

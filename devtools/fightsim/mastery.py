@@ -297,7 +297,7 @@ def print_runs(pool, names, n, harder, first=0):
 
 chants.TEAMS |= {"bows": (("Archer", "Sniper", "Ranger", "Sniper"), ("Archer", "Ranger", "Sniper", "Ranger"), ("Archer", "Warrior", "Sniper", "Warrior"), None)}
 TEAMS = {"sword": "swords", "lance": "lances", "axe": "axes", "bow": "bows"}  # three who hold the weapon, and one of any kind
-chants.TOUGH["bows"] = chants.TOUGH["axes"]
+chants.TOUGH["bows"] = (1.21, 1.65, 1.52)  # from chants.even_out
 PLACES = (5, 7)  # fights 6 and 9. The stand-in gear there is about steel already
 
 

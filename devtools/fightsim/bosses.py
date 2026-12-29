@@ -3,8 +3,8 @@
 The rules are docs/arena/BOSSES.md. Teams are those that really reach the fight in a run, with their wounds, with steel as the floor and
 no weapon mastery. The yardstick is the ordinary big fight, by the same teams. Guesses and readings are marked *.
 
-Left out: the arenas with their moving parts, gifts at 8 roar, finishing or sparing a captain, beast powers other than flying, the Crowdpleaser and
-the Beastmaster, and the Old Champion's class powers, because the engine gives those to your side only. Their stats and weapon are real,
+Left out: the arenas with their moving parts, gifts at 8 roar, finishing or sparing a captain, beast powers other than flying, the
+Beastmaster, and the Old Champion's class powers, because the engine gives those to your side only. Their stats and weapon are real,
 but their team is any four or five. Between two pairs of beasts your side can't move or heal, and roar drains by 2 a turn.
 """
 
@@ -31,8 +31,17 @@ GRIP, MOST = {3: 1, 6: 2}, 5  # damage each weapon gives the Collector, and how 
 GATES = {0: ((6, 2), (6, 4)), 1: ((7, 2), (7, 4)), 2: ((3, 0), (3, 6))}  # * where each pair of beasts comes from, on this small board
 CLAWS = 8  # * as strong as steel
 DROP = 4  # * what your side thinks a weapon in the Collector's hands is worth to deny, where a healthy fighter is worth 20
-# How tough each boss must be to be as hard as the ordinary big fight for typical teams. From --even-out
-TOUGH = {(name, at): mastery.TOUGH[at - 1] for at, names in WHERE.items() for name in names}
+# How tough each boss must be to be as hard as the ordinary big fight for typical teams. From --even-out,
+# with 150 teams. The Old Champion isn't tuned
+TOUGH = {
+    ("Beast Pit", 3): 1.17,
+    ("Collector", 3): 1.48,
+    ("Collector", 6): 1.77,
+    ("Twins", 6): 1.55,
+    ("Favorite", 6): 1.71,
+    ("Twins", 9): 1.46,
+    ("Favorite", 9): 1.6,
+}
 
 
 def beside(s, x, y):
