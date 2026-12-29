@@ -18,7 +18,7 @@
 | **2. Break time between fights** | The frame is set: the Core, rewards chosen before a fight, levels from every fight | Tyler, [a few small decisions](arena/BREAK.md) |
 | **3. Classes:** what to keep, what to drop, new ones | The structure is decided, in [the class library](arena/classes/classes.md). Numbers are being tested | The class thread |
 | **4. Houses, one at a time** | The Warlord is finished. Tyler likes the support Lord. **Now: the Beastmaster** | Tyler, on [the details](arena/HOUSES.md) |
-| **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
+| **5. Past Lives** | The idea is decided. [Eight pasts](arena/PAST_LIVES.md) are proposed for version 1 | Tyler, on the eight and the name |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
 | **8. Progression:** what is there in the first run, and what unlocks | [Tyler's direction is set](arena/PROGRESSION.md). The unlock list isn't designed yet | Step 7: "Once we finish designing weapons and items" (Tyler) |
@@ -72,9 +72,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
 - **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step at level 9 with two nicknames, charms and trick weapons.
 
-### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
+### Past Lives ([the eight](arena/PAST_LIVES.md))
 - **Decided:** a second big mechanic built on what fighters have in common. Some tie into the crowd, some into weapons. Brawler is one of them.
-- **Proposed:** the name, eight pasts, two for each fighter, and a bonus when two or three share one.
+- **Proposed for version 1:** the name, two pasts for each fighter, a bonus when two or three share one, and these eight: Soldier, Sailor, Duelist, Thief, Brawler, Priest, Performer and Scholar. Seven have been simulated with three sharing. Performer hasn't.
 - **The gap:** Tyler wants mechanics that are "bigger than the sum of their parts". In simulated fights the pasts only add up so far.
 
 ### Houses ([details](arena/HOUSES.md))
@@ -298,7 +298,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **Step 2:** the shop's details in [RUN.md](arena/RUN.md).
 - **Step 3:** the class list.
 - **Step 4:** the Beastmaster's details, and which ideas you like for the Crowdpleaser.
-- **Step 5:** the reworked pasts, and the name.
+- **Step 5:** the eight pasts proposed for version 1, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
 - **Step 8:** what the first run holds, and what unlocks after it.
