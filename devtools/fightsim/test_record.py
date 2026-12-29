@@ -32,13 +32,16 @@ class Results(unittest.TestCase):
         q = solid(Fight([you(hp=40), rival(hp=20, move=0)], Mechanic(), 1)).play()  # hit back for 10, then attacked for 10
         self.assertEqual((q["win"], q["clean"], q["health"]), (True, 1, 50))
 
-    def test_losing_someone_is_not_clean_and_says_who_and_when(self):
+    def test_a_win_that_loses_someone_is_not_clean_and_says_who_and_when(self):
         team = [you(hp=90, x=1), you("bow", x=2, y=2, hp=5, move=0), rival("axe", x=2, y=1, hp=30, move=0)]
-        f = solid(Fight(team, Mechanic(), 1))
-        f.units[0].pow = 6  # one damage a hit, so the axe gets a turn
-        q = f.play()
-        self.assertEqual(q["fell"][0], {"place": 1, "weapon": "bow", "turn": 1})
-        self.assertEqual((q["clean"], q["lost"]), (0, len(q["fell"])))
+        q = solid(Fight(team, Mechanic(), 1)).play()
+        self.assertEqual(q["fell"], [{"place": 1, "weapon": "bow", "turn": 1}])
+        self.assertEqual((q["win"], q["clean"], q["lost"]), (True, 0, 1))
+
+    def test_health_above_full_counts_as_full(self):
+        f = Fight([you(), you(x=1, y=3), rival()], Mechanic(), 1)
+        f.units[0].hp, f.units[1].hp = 45, 15  # a legend can drain past full health
+        self.assertEqual(f.record.results(f)["health"], 75)
 
     def test_a_lost_fight_is_never_clean(self):
         q = Fight([you(move=0), rival(x=6, y=5)], Mechanic(), 1).play()

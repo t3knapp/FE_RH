@@ -72,7 +72,8 @@ class Record:
 
 
 def health(units):
-    return round(100 * sum(max(0, u.hp) for u in units) / sum(u.max for u in units))
+    """Percent of full health. Health drained past full counts as full, so it can't hide someone else's wounds."""
+    return round(100 * sum(min(max(0, u.hp), u.max) for u in units) / sum(u.max for u in units))
 
 
 def print_details(name, results, names=None):
