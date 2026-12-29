@@ -63,7 +63,7 @@ The fun is finding a combination that feels unfair. Classes, epithets, charms, w
 
 | Build | Pieces | What it does |
 |---|---|---|
-| **The Bull** | Crusher, the Ox, Lead Sandals | Shoves nearly anyone two tiles. In the Well, that is a win a turn |
+| **The Bull** (only if shoving comes in) | Crusher, the old Ox, Lead Sandals | Shoves nearly anyone two tiles. In the Well, that is a win a turn |
 | **The Fisher** | Netter, Butcher's Hook | Pulls people off their platform and pins them in the fire lane |
 | **The Salamander** | Shield, Ember Ring, the Wall | Stands in the fire and dares them |
 | **The Scrapper** | Sellsword, the Scavenger, Beggar's Bowl | Buys nothing all run. Fights with whatever just fell |
