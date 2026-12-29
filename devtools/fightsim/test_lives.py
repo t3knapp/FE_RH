@@ -80,6 +80,34 @@ class Each(unittest.TestCase):
             f.act(f.units[0], (0, 1, 1, f.units[-1]))
             self.assertEqual((90 - f.units[-1].hp, f.sand == ()), (25 if more else 20, more))
 
+    def test_every_way_to_lose_a_weapon_leaves_it_on_the_sand(self):
+        f = fight("Thief", 2, TEAM, ((3, 2),))
+        f.units[3].can = frozenset(["Rogue"])
+        f.blow(f.units[3], f.units[-1], False)
+        self.assertEqual((f.units[-1].bare, f.sand), (True, ((3, 2, "sword"),)))
+        f.units[-1].hp = 1
+        f.blow(f.units[0], f.units[-1], False)
+        self.assertEqual(len(f.sand), 1, "bare hands drop nothing")
+        f = fight("Thief", 2, TEAM, ((3, 2),), hp=5)
+        f.harm(f.units[-1], 9)  # a splash, a trap, fire or an undoing
+        self.assertEqual(f.sand, ((3, 2, "sword"),))
+
+    def test_soldiers_strike_along_only_with_an_attack(self):
+        f = fight("Soldier", 3, ((1, 1), (1, 2), (3, 3), (2, 2)), ((3, 2),), k="lance", hp=200)
+        f.units[3].can = frozenset(["Hexer"])
+        f.act(f.units[3], (0, 2, 2, f.units[-1]), ("cracked", 4))
+        self.assertEqual((f.attacked, f.units[-1].hp), (False, 200))
+
+    def test_a_performers_splash_can_be_the_first_down_and_a_trick_the_first_undoing(self):
+        f = fight("Performer", 2, TEAM, ((3, 2), (4, 2)), k="magic", hp=60)
+        f.units[0].can, f.units[5].hp = frozenset(["Mage", "Sage"]), 1
+        f.blow(f.units[0], f.units[4], False)
+        self.assertEqual((f.units[5].hp <= 0, f.roar), (True, 3 + 2))
+        f = fight("Performer", 2, ((2, 2), (1, 1)), ((3, 2),), hp=60)
+        f.units[0].can, f.units[-1].tr = frozenset(["Hexer"]), {"burning": 2, "blinded": 2}
+        f.act(f.units[0], (0, 2, 2, None), ("cracked", 2))
+        self.assertEqual(f.roar, 3 + 3)
+
     def test_brawler(self):
         f = fight("Brawler", 2, TEAM, ((3, 2),), luck=True)
         foe = f.units[-1]
@@ -167,7 +195,13 @@ class Scholar(unittest.TestCase):
         self.assertAlmostEqual(sum(g == 2 for g in got) / 400, 1 - .75 ** 3, delta=.08)
 
     def test_a_run_without_the_past_is_the_usual_run(self):
-        self.assertEqual(runs.play_run(3, "typical", runs.TOUGH, False), runs.play_run(3, "typical", runs.TOUGH, False, life=lives.Life(None, 0)))
+        easy = (.5,) * 9
+        for seed in (1, 2, 3):
+            one, other = (runs.play_run(seed, "typical", easy, False, life=life) for life in (None, lives.Life(None, 0)))
+            for out in (one, other):
+                out["team"] = out["team"] and [runs.replace(f, shares=None) for f in out["team"]]
+            self.assertEqual(one, other)
+            self.assertGreater(one["reached"], 3)
 
 
 if __name__ == "__main__":

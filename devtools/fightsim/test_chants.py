@@ -167,6 +167,9 @@ class Planning(unittest.TestCase):
 class Fair(unittest.TestCase):
     """With and without must differ in the Chant alone, and the team that wants it must hold what it wants."""
 
+    def test_the_stages_are_the_big_fight_of_each_circuit(self):
+        self.assertEqual([chants.STAGES[p].fight for p in chants.PLACES], [3, 6, 9])
+
     def test_the_same_seed_is_the_same_fight_and_the_team_that_wants_it_has_the_class(self):
         for name, kind in chants.WANTS.items():
             for place in chants.PLACES:
