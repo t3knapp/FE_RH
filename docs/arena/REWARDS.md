@@ -18,7 +18,7 @@ Everything below is Claude's proposal for making that work, unless it says Tyler
 - **You promote at levels 3, 6 and 9:** first class, champion, legend. Legend also takes two epithets, so it stays rare. You start at level 1, so with no extra exp each promotion lands on a circuit's big fight.
 - **Each promotion offers two or three classes with different themes** (Tyler).
 - **A training reward** is also a pick of three: 100 exp for one fighter, 60 each for two, or 40 for everyone.
-- **One extra lesson per fighter per circuit,** whether from training or from someone who leaves.
+- **One extra lesson per fighter per circuit,** wherever it comes from.
 
 | Extra lessons | First class | Champion | Legend, at the earliest |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Levels replace marks, so these need rework in their own step:
 |---|---|---|
 | TEAM.md, classes | Recipes of 3 and 7 marks | Done. You pick from three classes, then add one you turned down |
 | TEAM.md, GROWTH.md, legend | Ten marks and two epithets | Done. Level 9 and two epithets |
-| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Done. They arrive one level behind the fight number |
+| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Done. They arrive at about the team's level, set per stage ([table](BREAK.md)) |
 | RUN.md, festival | Two marks after fights 3 and 6 | Not needed. Everyone promotes around then anyway |
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
 | HOUSES.md, the Banner | Gives a mark to a fighter | Dropped. The Banner shares a class power instead |
