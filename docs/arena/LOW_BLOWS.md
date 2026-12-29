@@ -9,7 +9,7 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 | Triangle, speed, special weapons, base criticals | Decided by Tyler. Special weapons aren't in the mockup |
 | Traps, enchanted weapons, curses, three troubles | "Yeah dirty tricks sounds good" |
 | Off balance | "Keep off balance for now, we will try it out" |
-| Encore and sure criticals for roar | Proposed, no answer yet |
+| Encore and sure criticals for roar | Accepted for version 1: "Yeah those seem fine for v1" |
 | Shoving | Left out of this set. Tyler hasn't decided |
 | Poison | Shelved: "idk if we keep it. Shelve the idea" |
 
@@ -24,7 +24,7 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 7. **Troubles:** held, burning, frozen, shocked, cracked, blinded, lured. The third different one undoes them for 14 damage, then they start clean. Burning is as it was in Dirty Tricks: 5 a turn for two turns, never adding up.
 8. **Encore:** once a turn, needs 4 roar and costs 3.
 
-**Roar:** +1 for a critical, a sprung trap or downing someone, +2 for undoing someone. Each turn -1, and -1 more if nobody attacked. A rival who burns to death on a turn when nobody attacked earns nothing.
+**Roar:** as in [CROWD.md](CROWD.md), without the demand, gifts, coins and kneeling captains. One difference: here a sprung trap always pays. In the agreed rules it pays only if someone of yours attacked that turn.
 
 ## Is it fair without poison?
 
