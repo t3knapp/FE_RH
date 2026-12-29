@@ -269,7 +269,11 @@ def member(f, fight, case, noble):
 def battle(team, fight, case, tough, seed, planner=True, kind=RunFight, yours=None):
     """yours: the team as the engine wants it, if not by member."""
     yours = yours or [member(f, fight, case, i == 0) for i, f in enumerate(team)]
-    f = kind(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner)
+    return ready(kind(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner), team, case)
+
+
+def ready(f, team, case):
+    """The fight, with the wounds the team brings and how it pays roar."""
     f.mine, f.keeps, f.safe, f.ahead = len(team), case.keeps, case.safe, case.ahead
     for u, who in zip(f.units, team):
         u.hp = max(1, round(u.max * who.health))

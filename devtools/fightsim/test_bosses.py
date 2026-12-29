@@ -209,8 +209,7 @@ class Twins(unittest.TestCase):
 
 class Favorite(unittest.TestCase):
     def test_left_alone_they_go_twice_on_turns_2_and_5(self):
-        f = fight("Favorite", ((0, 0),), ((7, 6),))
-        f.units[0].hp = f.units[0].max = 10**6
+        f = fight("Favorite", ((0, 0),), ((7, 6),), hp=10**6)
         twice = []
         for f.turn in range(1, 6):
             f.dawn()
@@ -237,7 +236,7 @@ class Favorite(unittest.TestCase):
 
     def test_going_twice_costs_three_and_only_the_favorite_does(self):
         f = fight("Favorite", ((3, 3),), ((4, 3), (3, 4)), hp=200)
-        f.meter = 4
+        f.meter, f.crits = 4, Crits(luck=False, off=0)  # a lucky crit would pay them
         f.units[0].ans = False
         f.side(True)
         self.assertEqual((f.units[0].hp, f.meter), (200 - 60, 1))
@@ -255,6 +254,53 @@ class OldChampion(unittest.TestCase):
             boss = bosses.battle([Fighter(1)], 9, "Old Champion", tough, 5, champion=who).live(True)[0]
             made = mastery.unit(who, 9, runs.CASES["typical"], False)
             self.assertEqual((boss.k, boss.max, boss.pow, boss.df, boss.spd), (made[0], made[1], made[2], made[3], made[6]))
+
+
+class Crowdpleaser(unittest.TestCase):
+    """Roar as the team's life, with the working numbers: a solid hit costs 2, a critical 3, a graze or a scratch nothing."""
+
+    def make(self, name="Favorite", bar=8, at=6, **more):
+        f = bosses.battle([Fighter(1), Fighter(2)], at, name, 1, 3, bar=bar)
+        for u in f.units:
+            u.k, u.pow, u.df, u.res, u.hp, u.max, u.spd, u.skl, u.can, u.free = "sword", 20, 0, 0, 60, 60, 0, 0, frozenset(), frozenset()
+        f.rnd, f.crits = Still(0), Crits(luck=False, off=0, sure_cost=2)
+        for k, v in more.items():
+            setattr(f, k, v)
+        return f
+
+    def hit(self, f, **foe):
+        you, a = f.units[0], f.units[2]
+        for k, v in foe.items():
+            setattr(a, k, v)
+        f.blow(a, you, False)
+        return f.roar
+
+    def test_what_a_hit_costs(self):
+        self.assertEqual(self.hit(self.make()), 6)
+        self.assertEqual(self.hit(self.make(rnd=Still(.99))), 8, "a graze")
+        self.assertEqual(self.hit(self.make(), pow=11), 8, "under a fifth of their health")
+        self.assertEqual(self.hit(self.make(crits=Crits()), skl=100), 5, "a critical")
+        f = self.make()
+        self.hit(f)
+        self.assertEqual(f.units[0].hp, 60, "nobody has health of their own")
+
+    def test_an_empty_bar_ends_it(self):
+        f = self.make(bar=2)
+        self.hit(f)
+        self.assertEqual((f.roar, f.over(), f.result()["win"], f.result()["first lost"]), (0, True, False, 1))
+
+    def test_a_shield_beside_them_takes_one_off(self):
+        f = self.make()
+        f.units[1].can = frozenset({"Shield"})
+        (f.units[0].x, f.units[0].y), (f.units[1].x, f.units[1].y) = (1, 2), (1, 3)
+        self.assertEqual(self.hit(f), 7)
+
+    def test_from_three_weapons_on_the_collector_costs_one_more(self):
+        self.assertEqual([self.hit(self.make("Collector", held=("axe",) * n)) for n in (2, 3)], [6, 5])
+
+    def test_an_extra_turn_costs_two(self):
+        f = self.make()
+        self.assertEqual(f.encore_cost(f.units[0], None), 2)
 
 
 class Teams(unittest.TestCase):

@@ -15,7 +15,7 @@ from multiprocessing import Pool
 from statistics import mean, variance
 
 import chants
-import lives  # noqa: F401, for its teams that hold one weapon
+import lives
 import runs
 import stages
 from chants import change
@@ -35,7 +35,7 @@ PACK = .5  # * how often a win pays a pack of two weapons, one of three to pick 
 MAGIC = ("anima", "light", "dark")
 BRINGS = {c["name"]: tuple(w.lower() for w in c["weapons"] if w != "Staff") for c in DATA["classes"]}
 # How tough the rivals of each fight are now that everyone has steel. From --tune
-TOUGH = runs.TOUGH
+TOUGH = (.62, .76, 1.42, 1.17, 1.48, 1.67, 1.4, 1.29, 1.58)
 
 
 def step(fights):
@@ -113,13 +113,12 @@ class Drill:
     """Practice and weapons over a run, with the methods play_run asks a past for. One for each run.
 
     steps: how many count, 0 for no mastery. switch: may anyone leave their first weapon? practiced: recruits come with the first step
-    from fight 4 on. classes: "new" for a first class that brings another weapon wherever there is one, "same" for one that doesn't.
+    from fight 4 on. packs: are weapons won at all? size: the most fighters. warlord: the noble has the bonus for empty places. classes: "new" for a first class that brings another weapon wherever there is one, "same" for one that doesn't.
     """
 
-    size = runs.FULL
-
-    def __init__(self, steps=2, switch=True, practiced=False, classes=None):
+    def __init__(self, steps=2, switch=True, practiced=False, classes=None, packs=True, size=runs.FULL, warlord=False):
         self.steps, self.switch, self.practiced, self.classes = steps, switch, practiced, classes
+        self.packs, self.size, self.warlord = packs, size, warlord
         self.fight, self.luck = 0, None
         self.log = []  # for each fight: (fighter, their weapon, its step, is it their first kind?, attack over steel), and their health
 
@@ -158,6 +157,8 @@ class Drill:
 
     def battle(self, team, fight, case, tough, seed, planner):
         f = battle(team, fight, case, tough, seed, planner, drill=self)
+        if self.warlord:
+            lives.crown(f, len(team), fight)
         row = []
         for who, (kind, at) in zip(team, f.trained):
             tier = max((t for k, t, _ in who.arms if k == kind), default=0)
@@ -182,7 +183,7 @@ class Drill:
     def mark(self, team, r):
         """After a win: recruits get their weapons, and there may be a pack. * The rolls hang on the run and the fight alone, so every version of a run is offered alike."""
         r, at = random.Random(f"{self.luck} {self.fight}"), self.fight + 1
-        pack, rolls = r.random() < PACK, [[(r.random(), r.random()) for _ in range(2)] for _ in range(3)]
+        pack, rolls = r.random() < PACK and self.packs, [[(r.random(), r.random()) for _ in range(2)] for _ in range(3)]
         out = []
         for f in team:
             if f.recruit and not f.practice and not f.arms and not f.who:
@@ -194,7 +195,7 @@ class Drill:
 
     def arrive(self, f, at):
         """* One fine weapon of a kind they use from fight 4 on, as "mid gear", and with practiced the first step in their first weapon."""
-        if at < 4:
+        if at < 4 or not self.packs:
             return f
         kind = random.Random(f.seed + 2).choice(self.usable(f, at))
         return replace(f, arms=((kind, 1, LASTS),), practice=((BRINGS[someone(f)[0]][0], STEPS[0]),) * self.practiced)
