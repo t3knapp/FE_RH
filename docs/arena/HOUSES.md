@@ -147,7 +147,7 @@ Nothing here has been simulated, because the class numbers are still being teste
 
 *The empire keeps monsters for the show. You are the only one they listen to.*
 
-**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. The Banner's noble shares by standing beside people, this one by attacking.
+**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. The Banner's noble shares by standing beside people, this one by attacking. The weapon is open: a bow marks from safety, while a sword or lance hits harder and puts the noble in the middle of the pack.
 
 **Sic 'em.** The last rival your noble hit is the prey. Beasts going for the prey move 2 tiles further and get +10 critical chance. Hit the right one first and the pack arrives all at once.
 
