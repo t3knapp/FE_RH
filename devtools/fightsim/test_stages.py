@@ -1,0 +1,74 @@
+"""The eight stages of a run: who stands where, and that only loot or powers differ between the cases compared."""
+
+import unittest
+
+import classes
+import stages
+
+
+def sides(units):
+    return [u for u in units if not u[6]], [u for u in units if u[6]]
+
+
+class Stages(unittest.TestCase):
+    def test_eight_that_grow(self):
+        self.assertEqual(len(stages.STAGES), 8)
+        self.assertEqual([s.level for s in stages.STAGES], [1, 2, 3, 4, 5, 6, 7, 9])
+        self.assertEqual([s.team for s in stages.STAGES], [3, 3, 3, 4, 4, 4, 4, 4])
+
+    def test_stats_match_the_library_where_it_has_them_and_climb_between(self):
+        for key, build in classes.BUILDS.items():
+            for level in (1, 3, 6, 9):
+                self.assertEqual(stages.stats(key, level), build[f"level{level}"])
+            for stat in ("hp", "pow", "spd"):
+                climb = [stages.stats(key, level)[stat] for level in range(1, 10)]
+                self.assertEqual(climb, sorted(climb))
+
+    def test_powers_a_step_behind_and_ahead(self):
+        who = ("Blade", "Swordmaster", "Assassin", "Assassin")
+        at = lambda level, step: stages.powers(who, level, step)
+        self.assertEqual([at(1, s) for s in (-1, 0, 1)], [((), ()), (("Blade",), ()), (("Blade", "Swordmaster"), ())])
+        self.assertEqual([at(5, s)[0] for s in (-1, 0, 1)], [("Blade",), ("Blade", "Swordmaster"), ("Blade", "Swordmaster", "Assassin")])
+        self.assertEqual([at(7, s)[1] for s in (-1, 0, 1)], [(), (), ("Assassin",)])
+        self.assertEqual([sorted(at(9, s)[1]) for s in (-1, 0, 1)], [[], ["Assassin"], ["Assassin", "Swordmaster"]])
+
+
+class Cases(unittest.TestCase):
+    def units(self, seed, stage, case):
+        return stages.matchup(seed, stage, *stages.CASES[case][:2], tough=1.2)
+
+    def test_only_loot_or_powers_differ(self):
+        for i, stage in enumerate(stages.STAGES):
+            for seed in range(8):
+                mine, theirs = sides(self.units(seed, stage, "typical"))
+                self.assertEqual(len(mine), stage.team)
+                self.assertIn(len(theirs), (4, 5))
+                for case in stages.CASES:
+                    other, foes = sides(self.units(seed, stage, case))
+                    self.assertEqual(foes, theirs)
+                    for a, b in zip(mine, other):
+                        self.assertEqual((a[1], a[3:11]), (b[1], b[3:11]), "health and stats but attack, and tiles")
+                        if "loot" not in case and case not in ("both low", "both high"):
+                            self.assertEqual(a[2], b[2])
+                        if case.endswith("loot"):
+                            self.assertEqual(a[11:], b[11:])
+
+    def test_better_loot_is_never_worse(self):
+        for stage in stages.STAGES:
+            totals = []
+            for case in ("poor loot", "typical", "good loot"):
+                teams = [sides(self.units(seed, stage, case))[0] for seed in range(40)]
+                totals.append([u[2] for team in teams for u in team])
+            self.assertTrue(all(a <= b <= c for a, b, c in zip(*totals)))
+            if stage is stages.STAGES[0]:
+                self.assertEqual(totals[0], totals[2], "nothing won yet")
+            else:
+                self.assertLess(sum(totals[0]), sum(totals[2]))
+
+    def test_saving_roar_buys_nothing(self):
+        q = stages.play_one((3, 4, "saves roar", 1.2, False))
+        self.assertFalse({"encore", "sure crit"} & set(q["moves"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

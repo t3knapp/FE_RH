@@ -358,6 +358,8 @@ class ClassFight(Fight):
 
     def do_trick(s, u, trick):
         kind, to = trick
+        if s.record:
+            s.record.used(kind)
         if kind in ("snare", "spikes"):
             s.traps += ((*to, kind, s.units.index(u)),)
             return

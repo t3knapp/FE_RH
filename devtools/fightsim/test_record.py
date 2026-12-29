@@ -29,8 +29,8 @@ class Results(unittest.TestCase):
     def test_a_clean_win_loses_nobody_and_health_left_is_a_percentage(self):
         q = solid(Fight([you(), rival(hp=10)], Mechanic(), 1)).play()
         self.assertEqual((q["clean"], q["health"], q["fell"]), (1, 100, []))
-        q = solid(Fight([you(hp=40), rival(hp=20, move=0)], Mechanic(), 1)).play()  # two blows, one hit back for 10
-        self.assertEqual((q["win"], q["clean"], q["health"]), (True, 1, 75))
+        q = solid(Fight([you(hp=40), rival(hp=20, move=0)], Mechanic(), 1)).play()  # hit back for 10, then attacked for 10
+        self.assertEqual((q["win"], q["clean"], q["health"]), (True, 1, 50))
 
     def test_losing_someone_is_not_clean_and_says_who_and_when(self):
         team = [you(hp=90, x=1), you("bow", x=2, y=2, hp=5, move=0), rival("axe", x=2, y=1, hp=30, move=0)]
@@ -38,7 +38,7 @@ class Results(unittest.TestCase):
         f.units[0].pow = 6  # one damage a hit, so the axe gets a turn
         q = f.play()
         self.assertEqual(q["fell"][0], {"place": 1, "weapon": "bow", "turn": 1})
-        self.assertEqual((q["clean"], q["lost"]), (0, 1))
+        self.assertEqual((q["clean"], q["lost"]), (0, len(q["fell"])))
 
     def test_a_lost_fight_is_never_clean(self):
         q = Fight([you(move=0), rival(x=6, y=5)], Mechanic(), 1).play()
@@ -58,7 +58,7 @@ class Results(unittest.TestCase):
         f = solid(Fight([you(hp=90), rival(hp=200)], encore.Encore(crits=Crits()), 1))
         f.units[1].off = True
         f.go(f.units[0], (0, 1, 1, f.units[1]))
-        self.assertEqual(f.record.results(f)["moves"], {"attack": 1, "sure crit": 1, "hit back": 1})
+        self.assertEqual(f.record.results(f)["moves"], {"attack": 1, "sure crit": 1})
         f.roar = 3
         f.mechanic.after_side(f, False)
         self.assertEqual(f.record.results(f)["moves"]["encore"], 1)

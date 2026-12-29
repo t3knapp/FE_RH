@@ -3,6 +3,7 @@
 import argparse
 
 from fight import Crits, Mechanic, compare, difference, fights, print_flips, print_table
+from record import print_details
 
 
 class Encore(Mechanic):
@@ -31,7 +32,7 @@ class Encore(Mechanic):
         move, unit = max(moves, key=lambda m: m[0][0])
         if move[3] is None:
             return None
-        fight.act(unit, move)
+        fight.go(unit, move, name="encore")
         return unit
 
     def after_side(self, fight, foe):
@@ -93,6 +94,7 @@ if __name__ == "__main__":
     cli.add_argument("--extra", type=int, default=0, help="how many more fighters the rivals bring")
     cli.add_argument("--planner", action="store_true", help="your side thinks ahead (about 40 times slower)")
     cli.add_argument("--crits", action="store_true", help="the new crit rules, with and without paying for sure ones")
+    cli.add_argument("--details", action="store_true", help="also who fell and when, damage and downs per fighter, and moves used")
     args = cli.parse_args()
     variants = CRIT_VARIANTS if args.crits else VARIANTS
     pairs = [("turn 1, then never", "never"), ("every chance", "not turn 1, then every chance")]
@@ -106,3 +108,6 @@ if __name__ == "__main__":
             gap, margin = difference(results, a, b, key)
             print(f"{a} minus {b}, {key}: {gap:+.3f} (margin {margin:.3f})")
         print_flips(results, a, b)
+    if args.details:
+        for name, rows in results.items():
+            print_details(name, rows)
