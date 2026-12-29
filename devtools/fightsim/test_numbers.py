@@ -11,9 +11,11 @@ import pathlib
 import sys
 import unittest
 
+import chants
 import classes
 import encore
 import fight
+import lives
 import pasts
 import runs
 import stages
@@ -61,6 +63,12 @@ def measure():
     for name in ("typical", "saves roar"):
         rows = [runs.play_run(i, name, runs.TOUGH, i == 0) for i in range(12)]
         out[f"runs, {name}"] = {k: sum(q[k] for q in rows) for k in ("finished", "won", "reached", "lost", "saved")}
+    for name in chants.NAMES:
+        out[f"chants, {name}"] = total([chants._play((i, 5, chants.WANTS.get(name, "anyone"), (name,), None)) for i in range(3)])
+    for past in lives.PASTS:
+        out[f"lives, {past}"] = total([lives._play((i, 5, lives.WANTS[past], past, 3, False, "typical")) for i in range(3)])
+    rows = [runs.play_run(i, "typical", runs.TOUGH, False, life=lives.Life("Scholar", 3)) for i in range(12)]
+    out["lives, Scholar"] = {k: sum(q[k] for q in rows) for k in ("finished", "won", "reached", "lost", "saved")}
     for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
         out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
     return out
