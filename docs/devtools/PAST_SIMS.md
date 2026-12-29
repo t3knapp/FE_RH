@@ -35,3 +35,28 @@ The middle past gives +12 at three, so 7 to 17 is the fair range.
 - **Matching a third fighter is worth a lot for Soldier,** and nothing for the new Priest.
 
 The size of the margin matters here: Duelist and Soldier are 5 points apart, give or take 4.
+
+## Results, whole runs
+
+200 runs a row, in points of runs finished against the same seeds without a past. Random teams.
+
+| Setup | Finishes | Change | Teammates lost |
+|---|---|---|---|
+| No past | 51% | | 2.1 |
+| **Scholar mild** (after fights 4 and 8), two / three | 60% / 62% | +8 ±6 / +12 ±6 | 1.7 / 1.4 |
+| **Scholar middle** (3 and 6), two / three | 62% / 65% | +10 ±6 / +14 ±7 | 1.7 / 1.4 |
+| **Scholar strong** (1, 4 and 7), two / three | 76% / 85% | +26 ±8 / +34 ±8 | 1.2 / 0.8 |
+| Control: middle, the levels of two go to anyone | 60% | +9 ±7 | 1.5 |
+| Duelist, three | 56% | +5 ±7 | 2.0 |
+| Priest, three | 56% | +6 ±8 | 2.1 |
+| Brawler, three | 52% | +1 ±8 | 2.2 |
+| Warlord with one helper, no past / two Scholars | 18% / 26% | +8 ±5 | 1.4 / 1.2 |
+| Warlord with two helpers, no past / three Scholars | 38% / 54% | +16 ±7 | 2.1 / 1.6 |
+
+- **Scholar isn't weak.** Mild and middle already do as well as or better than the three pasts played beside them.
+- **Strong is far too strong.** Its first level comes after fight 1, so everyone reaches their first class early.
+- **It is the extra levels that help, not who gets them.** Giving them to anyone does the same.
+- **Strong differs from middle by one more level and by when it comes.** This can't say which matters more.
+- **A Warlord gains about as much as anyone.** Scholars don't break that house, but both small teams finish less often than a full one.
+
+**How it was tested:** the control is the same run without a past: same seeds, starting team, rivals and computer player. A past only changes what follows from it. Rivals are those of the typical run, not retuned. Two or three share the past from the start, and a recruit fills in for one who died if the roll of three shows a match (one person in four has any one past). Recruits come without the extra levels, and the dead take theirs with them. Only the noble becomes a legend, at fight 9, in every row. A set break counts even after a lost fight. Left out: the old Scholar, coins, items, a second past.
