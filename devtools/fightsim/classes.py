@@ -1,0 +1,611 @@
+"""The arena classes: does any starter, promotion or pair of powers win too much or fall flat? Run: python3 classes.py --help
+
+Stats and rules come from classes.json, a copy of the class library's own file. One fighter changes class while
+the teammates, rivals, tiles and dice stay the same. Everything marked * is a reading of a rule or a guess.
+
+Left out: weapons a promotion adds, staves other than healing, pits and fire, gear, pasts, houses, more than
+one fight in a row.
+"""
+
+import argparse
+import json
+import pathlib
+import random
+from multiprocessing import Pool
+from statistics import mean
+
+from fight import H, PILLARS, RANGE, W, Crits, Fight, Unit, fights, versus
+from warlord import CAPTAIN, KINDS, RIVAL, Rules, fighter, pick
+
+DATA = json.loads((pathlib.Path(__file__).parent / "classes.json").read_text())
+PATHS = DATA["paths"]
+BUILDS = {(b["starter"], b["first"], b["second"]): b for b in DATA["builds"]}
+MOVE = {c["name"]: c["base"]["mov"] - 1 for c in DATA["classes"]}  # * a tile less, for a board this small
+WEAPON = {"Blade": "sword", "Trapper": "sword", "Crusher": "axe", "Shield": "lance", "Spear": "lance", "Archer": "bow"}  # the rest use magic
+PLAIN = 5  # damage of a plain weapon
+LEVELS = (1, 3, 6, 9)
+BOUT = {1: 1, 3: 3, 6: 6, 9: 8}  # whose rivals a level meets, in warlord.py's tables
+# How much tougher rivals are, so that a team of random classes wins about 60%. From --even-out
+EVEN = {1: 0.87, 3: 1.5, 6: 1.69, 9: 1.65}
+
+CEILING = 75  # crit chance nobody passes without paying roar
+CRACK, FIRE, SPARK, UNDO = 5, 5, 5, 14  # from the Dirty Tricks set
+SNARE, SPIKES, TRAPS, TRICK_RANGE = 3, 9, 3, 3
+ELEMENTS = {"fire": "burning", "frost": "frozen", "spark": "shocked"}
+HEXES = ("cracked", "blinded", "lured")
+MOST_HEALTH = 63
+RANGE.update(longbow=(2, 3), farbow=tuple(range(2, W + H)))  # a Sniper's, and * a legend sees the whole arena
+
+
+def gap(a, b):
+    return abs(a.x - b.x) + abs(a.y - b.y)
+
+
+class Gladiator(Unit):
+    """can: the starter whose trick, and the classes whose powers, this fighter has. free: those with no limit left."""
+
+    __slots__ = "can free tr ember rode ench left boost bare raised lost used again mercy downs hit held_one".split()
+
+    def __init__(s, *a, can=(), free=()):
+        super().__init__(*a)
+        s.can, s.free = frozenset(can), frozenset(free)
+        s.tr = {}  # {trouble: rivals' turns left}. Replaced, never changed, because planning copies fighters
+        s.ench, s.left = None, 0
+        s.ember = s.rode = s.boost = s.downs = 0
+        s.bare = s.raised = s.lost = s.used = s.again = s.mercy = s.hit = s.held_one = False
+
+    @property
+    def still(s):
+        return "held" in s.tr or "frozen" in s.tr
+
+
+class ClassFight(Fight):
+    """units: as for Fight, but your side's have can and free after them."""
+
+    ceiling, undo = CEILING, UNDO
+    extra_luck = 0  # crit chance your whole team gets from somewhere else, such as a past
+
+    def __init__(s, units, mechanic, seed, planner=False):
+        s.traps = ()  # (x, y, snare or spikes, whose)
+        s.theirs = False  # is it the rivals' turn?
+        super().__init__(units, mechanic, seed, planner)
+
+    @staticmethod
+    def unit(*u):
+        return Gladiator(*u[:11], can=u[11] if len(u) > 11 else (), free=u[12] if len(u) > 12 else ())
+
+    # Who can stand and strike where
+
+    def reach(s, u):
+        if u.still:
+            return [(u.x, u.y)]
+        if "Wyvern Lord" in u.can:
+            taken = {(o.x, o.y) for o in s.live(True) + s.live(False) if o is not u}
+            return [(x, y) for x in range(W) for y in range(H) if abs(x - u.x) + abs(y - u.y) <= u.mv and (x, y) not in taken | PILLARS]
+        return super().reach(u)
+
+    def path(s, u, to):
+        """The tiles u walks through to get there, without its own."""
+        taken = {(o.x, o.y): o.foe for o in s.units if o.hp > 0 and o is not u}
+        before, edge = {(u.x, u.y): None}, [(u.x, u.y)]
+        while edge and to not in before:
+            after = []
+            for x, y in edge:
+                for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if p not in before and p not in PILLARS and 0 <= p[0] < W and 0 <= p[1] < H and taken.get(p, u.foe) == u.foe:
+                        before[p] = (x, y)
+                        after.append(p)
+            edge = after
+        steps = []
+        while to is not None and to != (u.x, u.y):
+            steps.append(to)
+            to = before.get(to)
+        return steps[::-1]
+
+    # Damage and luck
+
+    def cover(s, b):
+        """How much less b is hurt because of who stands beside them. None: not at all hurt."""
+        if b.foe:
+            return 0
+        beside = [u for u in s.live(False) if u is not b and gap(u, b) == 1]
+        if any("General" in u.free for u in beside):
+            return None
+        return max((3 if "General" in u.can else 2 if "Shield" in u.can else 0 for u in beside), default=0)
+
+    def full(s, a, b):
+        cover = s.cover(b)
+        arrow = a.k.endswith("bow")
+        if cover is None or arrow and "Wyvern Lord" in b.free:
+            return 0
+        more = a.boost + 2 * (a.left > 0)
+        if a.can:
+            more += 3 * ("Crusher" in a.can and not b.hit and not s.theirs)
+            if "Spear" in a.can and gap(a, b) == 1:
+                more += 3 * any((u.x, u.y) == (2 * b.x - a.x, 2 * b.y - a.y) for u in s.live(a.foe) if u is not a)
+            if "Berserker" in a.can:
+                more += max(0, a.max - a.hp) // 4
+            if "Warrior" in a.can:
+                more += 2 * sum(gap(a, f) == 1 for f in s.live(not a.foe))
+            if "Great Knight" in a.can:
+                more += a.rode
+            if "Ranger" in a.can:
+                more += 4 * (b.still or "lured" in b.tr)
+            if "Hero" in a.free:
+                more += max(0, s.roar - 5)
+        more += CRACK * ("cracked" in b.tr) + 5 * (arrow and "Wyvern Lord" in b.can) - cover
+        d = max(s.min_damage, a.pow + more - (b.res if a.k == "magic" else b.df))
+        return (d + 1) // 2 if "blinded" in a.tr else d
+
+    def luck(s, a, b):
+        more = 0
+        if not a.foe:
+            helpless = not b.ans or b.off or not s.in_range(b.k, gap(a, b))
+            more = 10 * ("Blade" in a.can) + 15 * ("Swordmaster" in a.can) + 10 * ("Archer" in a.can and b.hp < b.max)
+            more += 10 * ("Sniper" in a.can and helpless) + s.extra_luck
+        luck = super().luck(a, b) + more
+        return luck if s.ceiling is None else min(luck, s.ceiling)
+
+    def times(s, a):
+        return 3 if "Swordmaster" in a.can else 2
+
+    def forecast(s, a, x, y, b, reply=False):
+        was = a.x, a.y, a.rode
+        if (x, y) != (a.x, a.y):
+            a.x, a.y, a.rode = x, y, abs(x - a.x) + abs(y - a.y)
+        seen = super().forecast(a, x, y, b, reply)
+        a.x, a.y, a.rode = was
+        return seen
+
+    # What a hit sets off
+
+    def cheer(s, n):
+        s.roar = min(10, s.roar + n)
+        s.cheered |= n > 0
+
+    def harm(s, b, d, by=None):
+        """Damage to a rival that isn't a blow. by: whoever dealt it with a hit, and so downs them."""
+        if b.hp <= 0 or d <= 0:
+            return
+        if by:
+            s.drain(by, min(d, b.hp))
+        b.hp -= d
+        if b.hp <= 0:
+            s.cheer(1 + (by is not None and "Hero" in by.can))
+            if by:
+                by.downs += 1
+
+    def drain(s, a, dealt):
+        if "Druid" in a.free:
+            a.hp = max(a.hp, min(MOST_HEALTH, a.hp + dealt))
+        elif "Druid" in a.can:
+            a.hp = max(a.hp, min(a.max, a.hp + dealt // 2))
+
+    def trouble(s, b, kind, turns=2):
+        """Put a trouble on a rival. The third different one undoes them, as in Dirty Tricks."""
+        if b.hp <= 0:
+            return
+        b.tr = {**b.tr, kind: turns}
+        if s.undo and len(b.tr) > 2:
+            b.tr = {}
+            s.cheer(2)
+            s.harm(b, s.undo)
+
+    def element(s, b, kind):
+        if kind == "spark":
+            near = [f for f in s.live(True) if f is not b and gap(f, b) < 3]
+            if near:
+                f = min(near, key=lambda f: (gap(f, b), f.hp))
+                s.harm(f, SPARK)
+                s.trouble(f, "shocked")
+        s.trouble(b, ELEMENTS[kind], 1 + s.theirs if kind == "frost" else 2)
+
+    def disarm(s, by, b):
+        if "Rogue" in by.can and not b.bare and b.hp > 0 and ("Rogue" in by.free or not by.used):
+            b.bare, by.used = True, True
+            b.pow = max(0, b.pow - 4)
+
+    def touch(s, a, b):
+        """Everything a's hit leaves on b besides damage."""
+        if b.hp > 0 and "Mage" in a.can:
+            b.ember = 2
+        if "Mage Knight" in a.can:
+            if "Mage Knight" in a.free:
+                for kind in ELEMENTS:
+                    s.element(b, kind)
+            else:  # * spark if it can jump, frost for whoever can't already reach somebody, else fire
+                close = any(s.in_range(b.k, gap(u, b)) for u in s.live(False))
+                jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
+                s.element(b, "spark" if jump else "fire" if close else "frost")
+        s.disarm(a, b)
+        if "Ranger" in a.free and not a.held_one:
+            a.held_one = True
+            s.trouble(b, "held", 1 + s.theirs)
+
+    def spread(s, a, b, hurt, crit, reply):
+        """Whom else a's hit on b strikes, and for how much."""
+        others = [f for f in s.live(True) if f is not b]
+        beside = [f for f in others if gap(f, b) == 1]
+        out = {}
+        if crit and "Swordmaster" in a.free:
+            out.update({f: s.full(a, f) for f in beside})
+        if not reply and "Warrior" in a.free:
+            out.update({f: s.full(a, f) for f in others if gap(f, a) == 1})
+        if not reply and "Great Knight" in a.free and gap(a, b) == 1:  # * the rival they hit, and two tiles more behind
+            dx, dy = b.x - a.x, b.y - a.y
+            out.update({f: s.full(a, f) for f in others if (f.x, f.y) in ((b.x + dx, b.y + dy), (b.x + 2 * dx, b.y + 2 * dy))})
+        if "Sage" in a.can and a.k == "magic" and beside:  # * a legend's patch also takes half
+            for f in beside if "Sage" in a.free else [min(beside, key=lambda f: f.hp)]:
+                out[f] = max(out.get(f, 0), hurt // 2)
+        return out
+
+    def blow(s, a, b, reply):
+        before, dead, saved, lost = b.hp, s.dead, s.saved, s.first_lost
+        hurt, crit = super().blow(a, b, reply)
+        if a.foe:
+            if b.hp <= 0:
+                b.lost = s.dead > dead
+                stands = "Berserker" in b.free and s.roar >= 8
+                if stands or b.raised:
+                    s.dead, s.saved, s.first_lost, b.lost = dead, saved, lost, False
+                if stands:
+                    b.hp = 1
+            return hurt, crit
+        b.hit = True
+        down = b.hp <= 0
+        a.downs += down
+        if "Hero" in a.can and not reply:
+            s.cheer(int(crit) + int(down))
+        s.drain(a, min(before, hurt))
+        out = s.spread(a, b, hurt, crit, reply)
+        s.touch(a, b)
+        kind = a.ench
+        if a.left:
+            a.left -= 1
+            s.element(b, kind)
+        for f, d in out.items():
+            s.harm(f, d, a)
+            f.hit = True
+            if "Sage" in a.can:
+                s.touch(a, f)
+                if kind and a.k == "magic":
+                    s.element(f, kind)
+        if not a.left:
+            a.ench = None
+        return hurt, crit
+
+    # Tricks done on the side: traps, enchantments and curses
+
+    def roads(s):
+        """Tiles the rivals mean to cross, most crossed first, as things stand."""
+        count = {}
+        for r in s.live(True):
+            if not r.still:
+                _, x, y, _ = s.best(r)
+                for p in s.path(r, (x, y)):
+                    count[p] = count.get(p, 0) + 1
+        return sorted(count, key=lambda p: (-count[p], p))
+
+    def tricks(s, u, x, y, b):
+        """What u could do on the side from there, the usual choice first: (kind, a unit's place or a tile)."""
+        near = lambda f: abs(f.x - x) + abs(f.y - y) <= TRICK_RANGE
+        out = []
+        if "Trapper" in u.can and sum(t[3] == s.units.index(u) for t in s.traps) < TRAPS:
+            taken = {(f.x, f.y) for f in s.units if f.hp > 0 and f is not u} | {t[:2] for t in s.traps} | {(x, y)}
+            tiles = [p for p in s.roads() if abs(p[0] - x) + abs(p[1] - y) <= TRICK_RANGE and p not in taken]
+            out += [(kind, p) for p in tiles[:3] for kind in ("spikes", "snare")]
+        if "Hexer" in u.can:
+            foes = sorted((f for f in s.live(True) if near(f)), key=lambda f: (f is not b, -f.pow))[:3]
+            out += [(kind, s.units.index(f)) for f in foes for kind in HEXES if kind not in f.tr]
+        if "Enchanter" in u.can:
+            far = "Valkyrie" in u.free
+            friends = sorted((f for f in s.live(False) if f is not u and (far or near(f)) and not f.left), key=lambda f: (f.gone, -f.pow))[:3]
+            out += [(kind, s.units.index(f)) for f in friends for kind in ELEMENTS]
+        return out
+
+    def do_trick(s, u, trick):
+        kind, to = trick
+        if kind in ("snare", "spikes"):
+            s.traps += ((*to, kind, s.units.index(u)),)
+            return
+        f = s.units[to]
+        if f.hp <= 0:
+            return
+        everyone = [f]
+        beside = [o for o in s.live(f.foe) if o is not f and o is not u and gap(o, f) == 1]
+        if "Sage" in u.can and beside:
+            everyone += beside if "Sage" in u.free else [max(beside, key=lambda o: o.pow)]
+        for f in everyone:
+            if kind in HEXES:
+                s.trouble(f, kind)
+            else:
+                f.ench, f.left = kind, 2
+                f.boost = 3 * ("Valkyrie" in u.can)
+
+    # Instead of attacking: healing, and getting people up
+
+    def helped(s, u, x, y, friend):
+        """Whom u's healing from there reaches, aimed at this friend."""
+        if "Bishop" in u.can:
+            return [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) <= 2]
+        return [friend]
+
+    def options(s, u):
+        if u.foe:
+            top = super().options(u)
+            if "lured" in u.tr:  # * chases the nearest Hexer
+                bait = [f for f in s.live(False) if "Hexer" in f.can]
+                if bait:
+                    b = min(bait, key=lambda f: gap(f, u))
+                    x, y = min(s.reach(u), key=lambda p: abs(p[0] - b.x) + abs(p[1] - b.y))
+                    return {b: top[b]} if b in top else {None: (0, x, y, None)}
+            return top
+        safe = [f for f in s.live(True) if f.ans] if "Wyvern Lord" in u.free else []
+        for f in safe:
+            f.ans = False
+        top = super().options(u)
+        for f in safe:
+            f.ans = True
+        if not u.can & {"Surgeon", "Necromancer", "Bishop"}:
+            return top
+        tiles = {}
+        foes = s.live(True)
+        for x, y in s.reach(u):
+            tiles[x, y] = -.6 * sum(abs(f.x - x) + abs(f.y - y) <= f.mv + (2 if f.k in ("bow", "magic") else 1) for f in foes)
+
+        def offer(b, worth, far):
+            fit = [(v + worth, x, y, b) for (x, y), v in tiles.items() if abs(b.x - x) + abs(b.y - y) <= far and (x, y) != (b.x, b.y)]
+            if fit:
+                top[b] = max(fit, key=lambda move: move[0])
+
+        if "Surgeon" in u.can:
+            far = 99 if "Valkyrie" in u.free else 2 if "Bishop" in u.can else 1
+            for f in s.live(False):
+                if f is not u and (f.hp < f.max or "Valkyrie" in u.can and not f.gone):
+                    offer(f, 20 + .8 * min(u.pow, f.max - f.hp) + 2 * ("Valkyrie" in u.can and not f.gone), far)
+        free = lambda f: all((o.x, o.y) != (f.x, f.y) for o in s.units if o.hp > 0)
+        down = [f for f in s.units if f.hp <= 0 and free(f)]
+        dead = [f for f in down if f.foe or f.raised]
+        if "Necromancer" in u.can and dead and (not any(f.raised and f.hp > 0 for f in s.units) if "Necromancer" in u.free else not u.used):
+            offer(max(dead, key=lambda f: f.pow + f.max / 2), 35, 3)
+        fallen = [f for f in down if not f.foe and not f.raised]
+        if "Bishop" in u.free and fallen and not u.mercy:
+            offer(max(fallen, key=lambda f: f.pow + f.max / 2), 40, 2)
+        return top
+
+    def help(s, u, b):
+        if b.hp > 0:
+            for f in s.helped(u, u.x, u.y, b):
+                f.hp = max(f.hp, min(f.max, f.hp + u.pow))  # 5 + Pow, which is what the weapon makes it
+                if "Valkyrie" in u.can:
+                    f.boost = 3
+            return
+        b.hp, b.off, b.br, b.tr, b.ember = max(1, b.max // 2), False, False, {}, 0
+        if b.foe or b.raised:
+            b.foe, b.raised, b.gone, u.used = False, True, True, True
+        else:
+            u.mercy = True
+            s.dead -= b.lost
+            s.saved -= not b.lost
+            if b is s.units[0] and b.lost:
+                s.first_lost = False
+            b.lost = False
+
+    # A turn
+
+    def act(s, u, move, trick=None):
+        """trick: what to do on the side. None: the usual choice. A Paladin's can be "stay", to not ride on."""
+        _, x, y, b = move
+        if u.foe:
+            return s.march(u, move)
+        kind = b is not None and (not b.foe or b.hp <= 0)  # healing a friend, or getting someone up
+        u.rode, u.downs = abs(x - u.x) + abs(y - u.y), 0
+        rest = u.mv - u.rode
+        u.x, u.y = x, y
+        if trick is None:
+            trick = next(iter(s.tricks(u, x, y, b)), None)
+        if trick and trick != "stay":
+            s.do_trick(u, trick)
+        if kind:
+            u.off, u.br, u.gone = False, False, True
+            s.help(u, b)
+        elif b is not None and b.hp <= 0:  # the trick already downed them
+            u.off, u.br, u.gone = False, True, True
+        else:
+            s.strike(u, x, y, b)
+            if b is not None and u.hp > 0 and "Paladin" in u.can and trick != "stay" and s.live(True):
+                s.ride_on(u, b, rest)
+        u.rode = 0
+        if u.downs and u.hp > 0 and "Assassin" in u.can and ("Assassin" in u.free or not u.again):
+            u.gone, u.again = False, True
+
+    def strike(s, u, x, y, b):
+        safe = b is not None and "Wyvern Lord" in u.free and b.ans
+        if safe:
+            b.ans = False
+        super().act(u, (0, x, y, b))
+        if safe:
+            b.ans = True
+
+    def ride_on(s, u, b, rest):
+        """Move with what is left. A legend first looks for someone else to hit on the way."""
+        speed, u.mv, u.rode = u.mv, max(0, rest), 0
+        if "Paladin" in u.free:
+            others = [m for t, m in s.options(u).items() if t is not None and t is not b and t.foe and t.hp > 0]
+            if others:
+                _, x, y, t = max(others, key=lambda m: m[0])
+                s.strike(u, x, y, t)
+                u.mv = speed
+                return
+        foes, friends = s.live(True), [f for f in s.live(False) if f is not u]
+
+        def risk(p):
+            near = [abs(f.x - p[0]) + abs(f.y - p[1]) for f in foes]
+            return (sum(d <= f.mv + (2 if f.k in ("bow", "magic") else 1) for d, f in zip(near, foes)),
+                    sum(abs(f.x - p[0]) + abs(f.y - p[1]) for f in friends), p != (u.x, u.y))
+
+        u.x, u.y = min(s.reach(u), key=risk)
+        u.mv = speed
+
+    def march(s, u, move):
+        """A rival's move, over whatever is hidden on the road."""
+        _, x, y, b = move
+        traps = {t[:2]: t for t in s.traps}
+        if traps and (x, y) != (u.x, u.y):
+            for p in s.path(u, (x, y)):
+                if p not in traps:
+                    continue
+                _, _, kind, whose = traps[p]
+                s.traps = tuple(t for t in s.traps if t[:2] != p)
+                s.cheer(1)
+                s.harm(u, SNARE if kind == "snare" else SPIKES)
+                s.disarm(s.units[whose], u)
+                if kind == "snare":
+                    s.trouble(u, "held")
+                if u.hp <= 0:
+                    u.x, u.y, u.gone = *p, True
+                    return
+                if kind == "snare":
+                    u.x, u.y = p
+                    b = s.near_enough(u)
+                    x, y = p
+                    break
+        super().act(u, (0, x, y, b))
+
+    def near_enough(s, u):
+        """Whom a rival stopped short can still hit from where it stands, if anyone."""
+        fit = [f for f in s.live(False) if s.in_range(u.k, gap(f, u))]
+        return min(fit, key=lambda f: f.hp - s.full(u, f), default=None)
+
+    def side(s, foe):
+        if not foe:
+            return super().side(foe)
+        s.theirs = True
+        for u in s.units:
+            u.boost = 0
+        for f in s.live(True):
+            if "burning" in f.tr:
+                s.harm(f, FIRE)
+            s.harm(f, f.ember)
+            f.ember = 0
+        super().side(foe)
+        s.theirs = False
+        for u in s.units:
+            u.tr = {k: t - 1 for k, t in u.tr.items() if t > 1}
+            u.hit = u.held_one = u.again = False
+
+    def choose(s, ready):
+        """The best move, then the best trick to go with it."""
+        unit, move = super().choose(ready)
+        more = s.tricks(unit, *move[1:])
+        if "Paladin" in unit.can and move[3] is not None and move[3].foe:
+            more = [None, "stay"]
+        if len(more) < 2:
+            return unit, move
+        seeds = [s.plan_rnd.random() for _ in range(3)]
+        return unit, move, max(more, key=lambda trick: s.outlook(seeds, unit, move, trick))
+
+
+# The fights
+
+def person(r, stats, weapon, move, can=(), free=(), powers=True):
+    """One of yours, in the order Gladiator wants, with the board left out."""
+    if "Sniper" in can and powers:
+        weapon = "farbow" if "Sniper" in free else "longbow"
+    return (weapon, stats["hp"] + r.randint(-1, 1), stats["pow"] + PLAIN + r.randint(-1, 1), stats["def"], stats["skl"], move,
+            stats["spd"], stats["res"], can if powers else (), free if powers else ())
+
+
+def build(starter, first=None, second=None, legend=None):
+    """A fighter as (level, starter, first, second, legend), whose level is as high as the choices made."""
+    return (9 if legend else 6 if second else 3 if first else 1, starter, first, second, legend)
+
+
+def everyone(level):
+    """Every different fighter there is at a level."""
+    if level == 1:
+        return [build(s) for s in PATHS]
+    if level == 3:
+        return [build(s, a) for s, three in PATHS.items() for a in three]
+    pairs = [(s, a, b) for s, three in PATHS.items() for a in three for b in three if a != b]
+    return [build(*p) for p in pairs] if level == 6 else [build(*p, free) for p in pairs for free in p[1:]]
+
+
+def recruit(r, who, powers=True):
+    """powers: whether tricks and class powers work, or a number of powers to keep, the starter's trick first."""
+    level, starter, first, second, legend = who
+    first = first or PATHS[starter][0]
+    stats = BUILDS[starter, first, second or next(c for c in PATHS[starter] if c != first)][f"level{level}"]
+    can = tuple(c for c in who[1:4] if c)
+    move = MOVE[(first if level > 1 else starter)]
+    return person(r, stats, WEAPON.get(starter, "magic"), move, can, (legend,) if legend else (), powers)
+
+
+def matchup(seed, team, bout, tough, powers=(), rivals=None):
+    """team: who fights on your side, None for a random fighter of the same level as the first. rivals: how many, or 4 to 5.
+
+    powers: places in the team whose tricks and powers are switched off, leaving only their stats.
+    """
+    r = random.Random(seed)
+    spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
+    level = team[0][0] if team[0] else 1
+    fill = [r.choice(everyone(level)) for _ in team]
+    dice = [random.Random(seed * 31 + i) for i in range(len(team))]  # so a class never changes the luck of the others
+    yours = [recruit(d, who or other, i not in powers) for i, (d, who, other) in enumerate(zip(dice, team, fill))]
+    count = r.choice((4, 5))
+    kinds = pick(r, count)
+    theirs = [fighter(r, [round(v * tough) for v in (RIVAL if i else CAPTAIN)[bout]], k) for i, k in enumerate(kinds)]
+    tiles = r.sample(spots[0], 4), r.sample(spots[1], count)
+    if rivals:
+        theirs, tiles = theirs[1 : rivals + 1], (tiles[0], tiles[1][1:])
+    return [(*f[:6], False, x, y, *f[6:]) for f, (x, y) in zip(yours, tiles[0])] + [
+        (*f[:6], True, x, y, *f[6:]) for f, (x, y) in zip(theirs, tiles[1])]
+
+
+class ClassRules(Rules):
+    """COMBAT.md's rules, with nobody more precious than the rest."""
+
+    def start(self, fight):
+        super().start(fight)
+        fight.precious = 0
+
+
+def fight_of(seed, team, tough, changes=None, planner=True, **options):
+    f = ClassFight(matchup(seed, team, BOUT[team[0][0]], tough, **options), ClassRules(), seed * 7 + 1, planner)
+    for name, value in (changes or {}).items():
+        setattr(f, name, value)
+    return f
+
+
+# The comparisons
+
+def _play(job):
+    seed, team, tough, changes, planner, options = job
+    return fight_of(seed, team, tough, changes, planner, **options).play()
+
+
+def play(pool, teams, n, tough=None, changes=None, planner=True, first=0, **options):
+    """The results of each team over the same n fights: [[result, ...], ...]."""
+    jobs = [(first + i, team, tough or EVEN[team[0][0]], changes, planner, options) for team in teams for i in range(n)]
+    flat = pool.map(_play, jobs, chunksize=4)
+    return [flat[i : i + n] for i in range(0, len(flat), n)]
+
+
+def won(results):
+    return [q["win"] for q in results]
+
+
+def even_out(pool, level, n=240, target=0.6):
+    """How tough rivals must be for a team of random fighters to win about 60%."""
+    r = random.Random(level)
+    whos = [r.choice(everyone(level)) for _ in range(n)]
+
+    def rate(tough):
+        jobs = [(i, (who, None, None, None), tough, None, True, {}) for i, who in enumerate(whos)]
+        return mean(won(pool.map(_play, jobs, chunksize=4)))
+
+    low, high = 0.5, 3
+    for _ in range(6):
+        middle = (low + high) / 2
+        low, high = (middle, high) if rate(middle) > target else (low, middle)
+    return round((low + high) / 2, 2)
