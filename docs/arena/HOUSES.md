@@ -123,7 +123,7 @@ The same recruit changes jobs. A Crusher rides with the Raiders, gambles with th
 
 ### What each class gives the team
 
-Every class has to be worth picking on this Lord, and still be good in the other houses. **Bold is a change** to make that true. The class thread owns the powers, and none of this is simulated.
+Every class has to be worth picking on this Lord, and still be good in the other houses. **Bold is a change** to make that true. The class thread owns the powers and keeps tuning them, so [its library](classes/classes.md) has the last word on numbers.
 
 | The Lord picks | Everyone around them | Worth it? |
 |---|---|---|
@@ -144,11 +144,29 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Mage Knight** | Their attacks carry fire, frost or spark | Strong. Waits for the fight rules |
 | **Bishop** | Healing reaches every teammate within 2 tiles, **and downing a rival heals them for 5** | Was useless without a staff |
 | **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
-| **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Probably too strong. Simulate it first |
+| **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Good, and not too strong in the simulator |
 
 **Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
 
 The class thread agreed to all of these on 2026-12-29.
+
+### What the simulator says
+
+Each fight was played by a computer and counts as won only if the Lord lives. The gain is over the same Lord sharing nothing. The [full tables](https://github.com/t3knapp/FE_RH/pull/14) are in PR 14, "Second round".
+
+| Shared at level 3 | Gain in wins, in points |
+|---|---|
+| General | +27, give or take 11 |
+| Sniper | +19, give or take 11 |
+| Hero, Mage Knight, Great Knight | +10 to +12, give or take 5 to 8 |
+| Sage, Necromancer, Bishop, Rogue, Berserker, Warrior, Paladin | +6 to +9, give or take 5 to 11 |
+| Wyvern Lord, Ranger, Swordmaster, Druid, Assassin | +3 to +4, give or take 5 to 7. Not proven useful yet |
+| **Valkyrie** | **+1, give or take 5. The clear miss** |
+
+- **A Mage Knight Lord wins most often,** 86%. The Necromancer and Assassin, our two worries, are not too strong when shared.
+- **The Valkyrie gets another try.** The class thread suggests something simpler, not tested yet: teammates beside them always hit 3 harder.
+- **Before level 3,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two fights, so I'd leave it.
+- **Leaves out** pits, gear, Past Lives and more than one fight in a row. The Wyvern Lord can't shine without pits to fly over, and a person may place the team better than the computer does.
 
 ### Does the square make it too easy?
 
@@ -170,7 +188,7 @@ Eight tiles sounds like a lot, but there are only ever three teammates to fill t
 
 **Both, is my pick.** The second pick should be the moment the whole team turns into monsters, the way the Warlord's bonus doubles at the same point. Sharing one at a time would need a menu every turn, and level 6 would only add a choice.
 
-It could be too much. Check these pairs first: Swordmaster with Assassin, Sage with Mage Knight, and anything with Necromancer. **If the simulator says so, fall back to one at a time,** chosen at the start of your turn.
+**The simulator agrees it isn't too much.** Over all 60 builds at level 6, sharing one power gains 6 points and sharing both gains 9, each give or take 2. If single pairs turn out too strong in play, the fallback is one at a time, chosen at the start of your turn.
 
 ### What about giving their levels away?
 
@@ -187,11 +205,11 @@ The old orders go too: that was three rules, and "press" is what the Valkyrie do
 ### Where it could go wrong
 
 - **Archers have it easier.** With an archer around them the noble can stay up to four tiles from the target. Up close it is three at most.
-- **Too strong, to check first:** Assassin, Mage Knight and Sage. Too much at once is likelier here than in any other house.
+- **Too strong, to watch:** the Mage Knight, which already wins most.
 - **Standing still.** The Living Wall must not become the best way to play. The crowd's drain for waiting has to bite.
 - **Some powers wait for the fight rules:** Trapper, Enchanter, Hexer, Ranger and Mage Knight.
 
-Nothing here has been simulated, because the class numbers are still being tested. When they settle: the noble with three teammates of other classes, with the power on and off.
+The class numbers behind the simulation are working numbers, and nobody has played any of this.
 
 **Earlier versions:** orders and giving training away, above. Before that, lending strength to the Lord, which Tyler turned down for the Warlord.
 

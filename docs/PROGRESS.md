@@ -58,3 +58,5 @@
 2026-12-29 - Tyler likes the support Lord's rule. Sharing now reaches the full square, and every class power was checked for whether it is worth sharing. Next: agree the changed powers with the class thread.
 
 2026-12-29 - Rebuilt the Beastmaster around beasts eating the gear you win. Nine foods, seven beasts, three example packs. Next: Tyler's reaction.
+
+2026-12-29 - The simulator played the support Lord. Sharing both powers after level 6 is fine, General and Sniper gain most, and the Valkyrie needs a new power. Results are on the houses page.
