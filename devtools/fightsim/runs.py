@@ -71,12 +71,12 @@ def rest(team, fight, r):
     return train(team, fight), "train"
 
 
-def road(team, fight, r):
-    """What the road paid. * A recruit after one ordinary fight in three and a lesson after one in six, as REWARDS.md's map has it.
-    You name the reward of a big fight. Items are already in the gear of the next stage."""
+def road(team, fight, r, had):
+    """What the road paid. had: how many went into the fight. * A recruit after one ordinary fight in three and a lesson after one in six, as REWARDS.md's map has it.
+    You name the reward of a big fight before it, so only a team that went in short asks for a recruit. Items are already in the gear of the next stage."""
     kind = r.random()
     if fight in BIG:
-        kind = 0 if len(team) < FULL else .4
+        kind = 0 if had < FULL else .4
     return recruit(team, r) if kind < 1 / 3 else train(team, fight) if kind < 1 / 2 else team
 
 
@@ -88,10 +88,12 @@ class RunFight(ClassFight):
     kept = frozenset()  # replaced, never changed, because planning copies fights
 
     def blow(s, a, b, reply):
-        saved = s.saved
+        saved, dead = s.saved, s.dead
         out = super().blow(a, b, reply)
         if s.saved > saved:
             s.kept |= {s.units.index(b)}
+        elif s.dead > dead:  # someone can be saved, raised and killed in one fight
+            s.kept -= {s.units.index(b)}
         return out
 
     def standing(s):
@@ -100,7 +102,10 @@ class RunFight(ClassFight):
 
 
 def member(f, fight, case, noble):
-    """As the engine wants them. A recruit brings middling gear, or takes over what the dead left if that is better."""
+    """As the engine wants them. A recruit brings middling gear, or takes over what the dead left if that is better.
+
+    * Only the noble becomes a legend, and only for the last fight: it takes two epithets, and recruits never bring one.
+    """
     gear = next(s for s in reversed(STAGES) if s.fight <= fight).gear
     attack = max(gear["mid"], gear[case.gear]) if f.recruit else gear[case.gear]
     return stages.member(random.Random(f.seed), fight + f.lessons, case.powers, attack, noble and fight == 9)
@@ -115,8 +120,9 @@ def battle(team, fight, case, tough, seed, planner=True):
     return f
 
 
-def play_run(seed, name, tough, planner=True, battle=battle):
+def play_run(seed, name, tough, planner=True, battle=None):
     """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there."""
+    play = battle or globals()["battle"]
     r = random.Random(seed)
     team = [Fighter(r.randrange(10**9)) for _ in range(3)]
     out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter(), "team": None}
@@ -124,7 +130,7 @@ def play_run(seed, name, tough, planner=True, battle=battle):
         out["reached"] = fight
         out["sizes"].append(len(team))
         out["health"].append(mean(f.health for f in team))
-        f = battle(team, fight, CASES[name], tough[fight - 1], r.randrange(10**9), planner)
+        f = play(team, fight, CASES[name], tough[fight - 1], r.randrange(10**9), planner)
         won, left = f.play()["win"], f.standing()
         out["lost"] += left[1:].count(None)
         out["saved"] += sum(h == 0 for h in left)
@@ -138,7 +144,7 @@ def play_run(seed, name, tough, planner=True, battle=battle):
             out["finished"] = bool(won)
             out["ended"] = "free" if won else "lost the last fight"
         elif won:
-            team = road(team, fight, r)
+            team = road(team, fight, r, out["sizes"][-1])
             team, did = rest(team, fight, r)
             out["rests"][did] += 1
     out["team"] = team
@@ -180,7 +186,7 @@ def tune(pool, fight, target, tough, n=240):
         middle = round((low + high) / 2, 2)
         seen[middle] = mean(pool.map(_wins, [(team, fight, middle, 60_000 + i) for i, team in enumerate(teams)], chunksize=2))
         low, high = (middle, high) if seen[middle] > target else (low, middle)
-    best = min(seen, key=lambda t: abs(seen[t] - target))
+    best = min(reversed(seen), key=lambda t: abs(seen[t] - target))  # the last tried is the closest, if several do as well
     return best, seen[best], len(teams)
 
 
