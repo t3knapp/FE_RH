@@ -14,6 +14,7 @@ Tyler wants several ways to fight, stored by name, to compare by playing.
 |---|---|---|
 | **[Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM)** | One fighter sets up, the next finishes, the crowd pays for one move more | "Seems kinda fun. Let's keep this as a possible gameplay set." The encore itself "feels too free". The rest of this file |
 | **[Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo)** | A trapper, an enchanter and a hexer pile troubles on rivals until they come undone | "Seems alright." The enchanter may be weak, being fixed. [DIRTY_TRICKS.md](DIRTY_TRICKS.md) |
+| **[Bad Blood](https://claude.ai/artifact/M6qP8bkp3oEjvdRF897vfV)** | Both of the above together, plus poison that builds up and bursts | New, waiting for Tyler to play it. [BAD_BLOOD.md](BAD_BLOOD.md) |
 
 Tyler said "meh" to secret stances, stamina, and an arena that does the killing.
 
