@@ -51,6 +51,7 @@ class Each(unittest.TestCase):
             self.assertEqual([one.bare, two.bare], bare, "once a turn for the whole team, unless played as before")
             self.assertEqual((one.k, one.pow), ("fists", 16))
             f.side(True)
+            two.hp = 90  # they walked into hits back
             f.blow(you, two, False)
             self.assertTrue(two.bare, "again the next turn")
 
@@ -68,7 +69,6 @@ class Each(unittest.TestCase):
     def test_sailor(self):
         for count, left in ((0, 90), (2, 70), (3, 60)):
             f = fight("Sailor", count, TEAM, ((2, 1), (3, 1)), k="axe")
-            f.units[4].hp = 0 + 1 if count == 0 else 0 + 20 - 20 + 1
             f.units[4].hp, f.units[0].pow = 20, 40
             f.blow(f.units[0], f.units[4], False)
             self.assertEqual(f.units[5].hp, left - (10 if count == 3 else 0), count)
@@ -76,7 +76,7 @@ class Each(unittest.TestCase):
     def test_thief(self):
         for count, sand, more in ((2, (1, 1), True), (2, (1, 0), False), (3, (1, 0), True)):
             f = fight("Thief", count, TEAM, ((2, 1),))
-            f.sand = ((*sand, "axe"),)
+            f.sand, f.rnd = ((*sand, "axe"),), Still(.5)  # solid, and no crit
             f.act(f.units[0], (0, 1, 1, f.units[-1]))
             self.assertEqual((90 - f.units[-1].hp, f.sand == ()), (25 if more else 20, more))
 

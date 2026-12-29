@@ -35,6 +35,7 @@ class Fighter:
     taught: int = 0  # the circuit of their last extra lesson
     recruit: bool = False
     bought: bool = False  # holds good gear from the shop
+    shares: bool | None = None  # has the past being tested, see lives.py. None: not settled yet
 
 
 # Between fights
@@ -47,9 +48,9 @@ def settle(team, standing):
     ]
 
 
-def recruit(team, r):
+def recruit(team, r, full=FULL):
     """One roll of three fills whatever is empty. * Who fits best isn't considered."""
-    return team + [Fighter(r.randrange(10**9), recruit=True) for _ in range(min(3, FULL - len(team)))]
+    return team + [Fighter(r.randrange(10**9), recruit=True) for _ in range(min(3, full - len(team)))]
 
 
 def patch_up(team):
@@ -65,23 +66,23 @@ def train(team, fight):
     return team
 
 
-def rest(team, fight, r):
+def rest(team, fight, r, full=FULL):
     """The one rest action after a win, and what it was. * Healing is worth it from half a fighter's health missing,
     because BREAK.md measured someone at half health costing about as much as a lesson gives."""
-    if len(team) < FULL:
-        return recruit(team, r), "recruit"
+    if len(team) < full:
+        return recruit(team, r, full), "recruit"
     if sum(1 - f.health for f in team) >= .5:
         return patch_up(team), "patch up"
     return train(team, fight), "train"
 
 
-def road(team, fight, r, had):
+def road(team, fight, r, had, full=FULL):
     """What the road paid. had: how many went into the fight. * A recruit after one ordinary fight in three and a lesson after one in six, as REWARDS.md's map has it.
     You name the reward of a big fight before it, so only a team that went in short asks for a recruit. Items are already in the gear of the next stage."""
     kind = r.random()
     if fight in BIG:
-        kind = 0 if had < FULL else .4
-    return recruit(team, r) if kind < 1 / 3 else train(team, fight) if kind < 1 / 2 else team
+        kind = 0 if had < full else .4
+    return recruit(team, r, full) if kind < 1 / 3 else train(team, fight) if kind < 1 / 2 else team
 
 
 # Fights
@@ -270,14 +271,19 @@ def battle(team, fight, case, tough, seed, planner=True, kind=RunFight):
     return f
 
 
-def play_run(seed, name, tough, planner=True, battle=None, shop=False):
+def play_run(seed, name, tough, planner=True, battle=None, shop=False, life=None):
     """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there.
 
     shop: coins buy good gear, a set at a time. The noble gets the first, and what the dead held goes to the next in line.
+    life: a past the team shares, see lives.Life.
     """
-    play = battle or globals()["battle"]
+    play = battle or (life.battle if life else globals()["battle"])
+    full = {"full": life.size} if life else {}
+    luck = random.Random(seed + 1)  # apart, so a past never changes who else turns up
     r = random.Random(seed)
-    team = [Fighter(r.randrange(10**9)) for _ in range(3)]
+    team = [Fighter(r.randrange(10**9)) for _ in range(3)][: life and life.size]
+    if life:
+        team = life.begin(team)
     out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter(), "team": None,
            "roar": [], "peak": [], "coins": 0}
     sets = 0
@@ -304,13 +310,17 @@ def play_run(seed, name, tough, planner=True, battle=None, shop=False):
             out["roar"].append(q.get("roar", 0))
             out["coins"] += (PURSE[(fight - 1) // 3] + q.get("roar", 0)) * (fight < 9)  # the last one pays in freedom
         team = settle(team, left)
+        if life:
+            team = life.study(team, fight, luck)
         if fight == 9:
             out["finished"] = bool(won)
             out["ended"] = "free" if won else "lost the last fight"
         elif won:
-            team = road(team, fight, r, out["sizes"][-1])
-            team, did = rest(team, fight, r)
+            team = road(team, fight, r, out["sizes"][-1], **full)
+            team, did = rest(team, fight, r, **full)
             out["rests"][did] += 1
+            if life:
+                team = life.mark(team, luck)
     out["team"] = team
     return out
 

@@ -187,14 +187,19 @@ def play(pool, place, kind, owned, n, tough=None, first=0):
     return pool.map(_play, [(first + i, place, kind, owned, tough) for i in range(n)], chunksize=1)
 
 
-def even_out(pool, kind, place, target=.65, n=64):
+def even_out(pool, kind, place, target=.65, n=48):
     """How tough the rivals must be for this team to win this often without a Chant, so there is room to do better and worse."""
     low, high, seen = .4, 2.4, {}
-    for _ in range(6):
+    for _ in range(5):
         middle = round((low + high) / 2, 2)
         seen[middle] = mean(survived(play(pool, place, kind, (), n, middle, first=10_000)))
         low, high = (middle, high) if seen[middle] > target else (low, middle)
     return min(reversed(seen), key=lambda t: abs(seen[t] - target))
+
+
+def print_tough(pool, kinds):
+    for kind in kinds:
+        print(f'    "{kind}": {tuple(even_out(pool, kind, place) for place in PLACES)},', flush=True)
 
 
 def change(a, b):
@@ -240,7 +245,6 @@ if __name__ == "__main__":
     args = cli.parse_args()
     with Pool() as pool:
         if args.even_out:
-            for kind in TEAMS:
-                print(f'    "{kind}": {tuple(even_out(pool, kind, place) for place in PLACES)},', flush=True)
+            print_tough(pool, TEAMS)
         else:
             print_chants(pool, args.only, args.teams, args.fights)
