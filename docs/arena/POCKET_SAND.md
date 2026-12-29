@@ -1,6 +1,6 @@
 # Pocket Sand
 
-A gameplay set, not yet played by Tyler: [play it](https://claude.ai/artifact/FWP7XoHRzRHYgmh26bSYmw). It is [Full Voice](CHANTS.md) with one-use items. Tyler, 2026-12-29, on the twelve items: "Yeah let's try those out, they seem fine."
+Tyler, 2026-12-29: "Pocket sand is alright, maps will need to be a bit cooler as we go on, that is super open." A gameplay set: [play it](https://claude.ai/artifact/FWP7XoHRzRHYgmh26bSYmw). It is [Full Voice](CHANTS.md) with one-use items. Tyler, 2026-12-29, on the twelve items: "Yeah let's try those out, they seem fine."
 
 You pick three fighters, three items and three Chants. A Vulnerary always comes along. The rules are in [CONSUMABLES.md](CONSUMABLES.md).
 
