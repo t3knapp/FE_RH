@@ -79,7 +79,7 @@ Questions the simulator raised. Tyler answered the first two on 2026-12-29.
 Checked by hand against the table in [GROWTH.md](GROWTH.md). It counts solid hits. Three things follow:
 
 - **Damage can be 0.** Armor that beats an attack stops it completely, criticals included, so a legend really cannot be hurt by an ordinary gladiator. The simulator and the mockups still deal at least 1.
-- **Grazes don't spoil the monster moments.** A legend's two strikes down an ordinary circuit 1 gladiator even if both graze (12 and 12 against 20 health). A champion's do if one of them is solid (18 and 9). In bout 1, grazes make fights a little longer than the table says.
+- **Grazes don't spoil the monster moments.** Two strikes down an ordinary circuit 1 gladiator (20 health) even if both graze, for a legend (14 and 14) and for a champion (11 and 11). In bout 1, grazes make fights a little longer than the table says.
 - **Dirty Tricks deals fixed damage,** such as 14 for coming undone. That is most of a beginner's health and little to a legend. If Tyler picks that set, those numbers must grow with the trickster.
 
 # Encore
