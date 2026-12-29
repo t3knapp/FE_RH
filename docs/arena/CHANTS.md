@@ -11,7 +11,7 @@ You buy them during a run and they change what the crowd does for you, a bit lik
 - **The twelve below are the starting list.** "All sound okay for a start, grade them in the sim and tier them accordingly."
 - **Five tiers, the same as for loot:** common (white), uncommon (green), rare (blue), legendary (yellow), relic (red).
 
-**Still open:** which tier each one is in, until they are graded. Prices belong with the shop in [RUN.md](RUN.md) and aren't set.
+**Still open:** the tiers below are a proposal. Prices belong with the shop in [RUN.md](RUN.md) and aren't set.
 
 ## Why the game needs them
 
@@ -57,28 +57,33 @@ Still, both things you can buy cost 3, so keeping 5 for your fallen means having
 | Scars | Each fighter's first attack while under half health pays 1, once a fight | Berserkers |
 | Season Tickets | Each point left after a win is 2 coins, but no encores | Savers |
 
-## What was tested
+## Tiers
 
-Three of the twelve, in an early test. The other nine are untested.
+**A proposal from the simulator's grades,** 2026-12-29. Tyler asked for the grades and picked the five tiers. Full tables: [CHANT_SIMS.md](../devtools/CHANT_SIMS.md).
+
+| Tier | Chants | Why |
+|---|---|---|
+| **Legendary**, yellow | Shields Up | The only one that clearly helps finish runs: 60% against 51% (+8, give or take 6) |
+| **Rare**, blue | Underdogs, Loyal Crowd | Each saves about 0.4 teammates a fight, for any team. Underdogs also wins 5 points more fights |
+| **Uncommon**, green | Scars, Trap Gallery | About 4 points more fights won and 0.2 fewer dead for the team that wants them. Trap Gallery does little for anyone else |
+| **Common**, white | Headliner, Boo, Stagehands, Showstopper | 0 to 2 points, even for the team that wants them |
+| **Not graded, placed by feel** | Switch (common), Arm Me and Season Tickets (uncommon) | See below |
+| **Relic**, red | None yet | None of these changes the game enough. A relic should bend a rule |
+
+- **Boo, Stagehands and Showstopper may be better than this.** The computer bought them once in five to twelve fights, so they are rarely used, not proven weak. A person should try them.
+- **Switch:** the computer only tried it at the end of a turn, and a person would use it in the middle.
+- **Arm Me:** its items don't exist yet.
+- **Season Tickets:** it costs 5 points of wins and pays in coins, so it needs the real shop.
+- **None is too strong,** Headliner included.
 
 **How it was tested**
 
-- **Controls:** the same 100 starting fights for every row, same rivals, same two teams, same computer player. Only what roar can buy changes.
-- **Margin:** up to 10 points on a win rate. So Shields Up probably helps, and most of the smaller gaps could be luck.
-- **Left out:** a Lord, coins, wounds carried between fights, classes that grow, and a person's cleverness. These fights also still paid roar for paid crits, which has since changed.
-- **What balanced means here:** a Chant should make spending a real choice, so the spender wins more and the saver keeps more people alive. If one row is best at both, saving or spending is simply right. This shows which Chants help more than others. It can't show that the whole game is balanced. Whole runs are needed for that.
+- **Controls:** each Chant alone, in the same fights with and without it: same team, rivals, tiles, starting dice and computer player. 900 fights a Chant, at fights 3, 6 and 9, with random teams and with a team that wants it. Then 200 whole runs for the five that did best.
+- **Margin:** 1 to 3 points on fights and 4 to 7 on runs. Only bigger gaps count, so the order inside a tier means nothing.
+- **What balanced means:** the yardstick was set before the results. For the team that wants it, under 3 points more wins and no lives saved is weak, 3 to 10 is healthy, over 15 is too strong.
+- **Left out:** two Chants together, prices, items, and a clever person.
 
-| | Team 1 wins | Lost for good a fight | Team 2 wins | Lost for good a fight |
-|---|---|---|---|---|
-| Never spends | 81% | 0.7 | 63% | 1.5 |
-| Encores and sure crits | 86% | 1.6 | 72% | 2.2 |
-| Those and Shields Up | 94% | 1.1 | 85% | 1.4 |
-| Those and Boo | 89% | 1.4 | 77% | 1.9 |
-| Those and Switch | 91% | 1.5 | 74% | 2.1 |
-
-- Shields Up comes closest to a real choice: the spender wins more, the saver loses fewer people or about as many.
-- Switch looks weak, but the computer doesn't plan clever swaps. It needs a person.
-- Boo and Switch could be used more than once a turn in this test. For Shields Up the row above is the once a turn version.
+An earlier test on the Low Blows mockup, 100 fights a row, also had Shields Up ahead of Boo and Switch.
 
 ## Keeping them from breaking
 
@@ -87,7 +92,6 @@ Three of the twelve, in an early test. The other nine are untested.
 - **Discounts don't add up.** The biggest one counts.
 - **A hit is halved only once,** so Shields Up and Boo can't cut it to a quarter.
 - **No cheaper sure crit.** Tyler wants a sure crit to cost something, and one that downs someone already pays 1 back.
-- **Headliner is the first to test.** A lucky crit that downs someone still pays its whole price back. It works once a turn.
 
 **A crit you paid for earns nothing for being a crit.** Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure." It still earns 1 for a down. Before that, a Hero got 4 roar back for 3.
 
