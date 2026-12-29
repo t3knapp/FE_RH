@@ -44,7 +44,7 @@ STAGES = tuple(Stage(*row, {kind: steps[i] for kind, steps in GEAR.items()}) for
 )))
 # * Rivals between two bouts of warlord.py are on a straight line between them, and the last fight uses bout 8.
 # How much tougher the rivals are at each stage, so that the typical team wins about 80%. From --even-out
-EVEN = (.65, .88, 1.16, 1.38, 1.47, 1.5, 1.42, 1.53)
+EVEN = (.65, .75, 1.16, 1.25, 1.19, 1.5, 1.38, 1.53)
 
 GROWTH = {c["name"]: c["growth"] for c in DATA["classes"]}
 

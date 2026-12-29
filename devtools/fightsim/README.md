@@ -19,7 +19,7 @@ python3 classes.py 6 80 --of Blade --without second   # what a second power adds
 python3 classes.py 1 60 --alone       # how many first-circuit gladiators one fighter beats alone, level by level
 python3 beasts.py 3 200               # the Beastmaster: a Lord with three beasts against a Lord with three people, about 2 minutes. Levels 1, 3, 6
 python3 beasts.py 3 200 --compare forms --claws 10   # or food, kinds, packs
-python3 stages.py 120                # eight stages of a run, with poor or good gear, weaker or stronger powers, or one fighter short, about 25 minutes
+python3 stages.py 120                # eight stages of a run, with poor or good gear, weaker or stronger powers, or one fighter short, about 10 minutes
 python3 stages.py 100 --stage 8 --case typical "good gear" --details   # part of that, with who fell, when, and who did the damage
 python3 -m unittest                  # the checks
 ```
