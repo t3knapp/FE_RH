@@ -2,6 +2,8 @@
 
 Ten arenas, each exactly one phone screen (15 by 10 tiles), so you always see the whole fight and nobody spends three turns walking. Each one has a single trick you can learn, and every trick is shown a turn before it happens.
 
+**Newer: [five arenas you can play](BAD_FOOTING.md),** none of which need shoving. The sketches here lean on shoving, which is undecided.
+
 ![All ten arenas](arenas.png)
 
 Sketches only: the layouts below pass a check for size, room for both teams, and a walkable path in every phase, but nobody has played them.
