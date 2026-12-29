@@ -10,3 +10,35 @@ What each Chant from [CHANTS.md](../arena/CHANTS.md) is worth. From `python3 cha
 - **The computer** thinks one turn ahead, and pays roar only if that looks better after the rivals' reply.
 - **What balanced means:** a Chant should be worth owning without deciding fights alone. Over all three stages, for a team that wants it: under 3 points more wins and no fewer deaths is weak, 3 to 10 points is healthy, and over 15 is too strong. A change smaller than its margin counts as no change.
 - **What it can't show:** whether a Chant is fun, how good a clever person would be with it, and what two Chants do together.
+
+## Results, single fights
+
+2026-12-29. 300 fights at each of three stages, with and without, so 900 pairs a row. Lost for good is teammates per fight. Used is how often a fight the Chant was bought or paid. "Pair" and "alone" are a Warlord with one helper or none.
+
+| Chant | Team | Wins | Lost for good | Roar left | Used | Verdict |
+|---|---|---|---|---|---|---|
+| **Underdogs** | anyone | +5 ±3 | -0.39 | +0.8 | 1.1 | healthy |
+| | pair | +5 ±2 | -0.23 | +1.1 | 1.7 | |
+| **Shields Up** | anyone | +4 ±2 | -0.05 | 0 | 0.5 | healthy |
+| **Scars** | anyone | +4 ±2 | -0.27 | +1.0 | 1.4 | healthy |
+| | berserkers | +4 ±2 | -0.19 | +1.0 | 1.2 | |
+| **Trap Gallery** | anyone | +1 ±2 | -0.07 | +0.2 | 0.5 | only for trappers |
+| | trappers | +4 ±2 | -0.22 | +1.2 | 1.9 | healthy |
+| **Loyal Crowd** | anyone | +2 ±3 | -0.40 | +0.1 | 0.5 | healthy, for the lives it saves |
+| **Headliner** | anyone | -1 ±2 | 0 | +0.1 | 0.5 | only for a Warlord |
+| | pair | +2 ±2 | -0.03 | +0.2 | 0.9 | weak |
+| **Boo** | anyone | 0 ±1 | -0.01 | -0.2 | 0.2 | rarely bought |
+| | alone | +2 ±1 | -0.01 | -0.2 | 0.1 | rarely bought |
+| **Stagehands** | anyone | 0 ±1 | -0.01 | 0 | 0.1 | rarely bought |
+| | tricksters | +1 ±1 | -0.02 | +0.2 | 0.2 | rarely bought |
+| **Showstopper** | anyone | +1 ±1 | 0 | -0.1 | 0.1 | rarely bought |
+| | heavy hitters | +1 ±1 | -0.01 | -0.1 | 0.2 | rarely bought |
+| **Switch** | anyone | +1 ±1 | 0 | 0 | 0.1 | not graded |
+| | tanks with archers | +1 ±1 | -0.02 | 0 | 0.1 | not graded |
+| **Season Tickets** | anyone | -5 ±2 | -0.02 | +0.8 | - | a cost, paid back in coins, see below |
+| **Arm Me** | | | | | | not modelled: its items don't exist yet |
+
+- **Nothing is too strong.** The worry about Headliner didn't come true: 2 points for a Warlord with one helper.
+- **Earning roar beats cheaper things to buy.** Underdogs, Scars and Trap Gallery work without you doing anything, and the extra roar saves people.
+- **Rarely bought isn't proof of weak.** The computer values roar highly and buys Boo, Stagehands and Showstopper once in five to ten fights. A person might use them better.
+- **Switch isn't graded.** It is only tried after everyone has gone, never in the middle of a turn, where a person would use it.
