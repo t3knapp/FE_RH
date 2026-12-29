@@ -69,7 +69,7 @@ class LifeFight(runs.RunFight):
     # What a blow sets off
 
     def blow(s, a, b, reply):
-        before, saved, roar, armed = b.hp, s.saved, s.roar, b.k
+        before, saved, armed, sand = b.hp, s.saved, b.k, len(s.sand)
         hurt, crit = super().blow(a, b, reply)
         s.grabbed -= {s.units.index(a)}
         if a.foe:
@@ -79,7 +79,7 @@ class LifeFight(runs.RunFight):
             return hurt, crit
         if s.paid and not reply:
             s.tithe(s.crits.sure_cost)
-        if b.hp <= 0 < before and not b.bare:
+        if b.hp <= 0 < before and not b.bare and all(w[:2] != (b.x, b.y) for w in s.sand[sand:]):  # an undoing may have dropped it already
             s.fell(b, armed)
         if a.k == "axe" and not reply:
             s.splash(a, b, (hurt // 2 if s.big(a, "Sailor") else 0) + (max(0, hurt - before) if s.small(a, "Sailor") else 0))
