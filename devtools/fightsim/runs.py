@@ -13,13 +13,13 @@ from statistics import mean
 
 import stages
 from classes import ClassFight
-from fight import RANGE, TWICE, fights
+from fight import LOOKS, RANGE, TWICE, fights
 from stages import STAGES, Case, StageRules
 
 BIG = (3, 6, 9)  # the fights that end a circuit
 FULL = 4
 CASES = {name: case for name, case in stages.CASES.items() if not case.short}
-CASES |= {"careful": Case(keeps=5), "careful or safe": Case(keeps=5, safe=True)}
+CASES |= {"careful": Case(keeps=5), "careful or safe": Case(keeps=5, safe=True), "thinks ahead": Case(ahead=1)}
 PURSE = (3, 5, 7)  # coins for a win in each circuit, plus one for each roar left
 PRICE = {3: 10, 6: 10, 9: 20}  # * the shop before these fights sells one step up: steel, steel, a showpiece (TEAM.md)
 # How tough the rivals of each fight are. From --tune
@@ -86,16 +86,24 @@ def road(team, fight, r, had):
 
 # Fights
 
+ANYONE = -1
+
+
 class RunFight(ClassFight):
     """Remembers whom the crowd saved and how high roar went, and can be careful about paying it."""
 
     kept = frozenset()  # replaced, never changed, because planning copies fights
     peak = keeps = 0
     safe = False
+    ahead = None  # see Case
+    buyer = ANYONE  # with ahead: the place of whoever may pay for a sure crit now, or None
+    used = frozenset()  # what your side bought this turn, each thing once
 
     def sure(s, a, b, reply=False):
         if not super().sure(a, b, reply):
             return False
+        if s.ahead is not None:
+            return s.buyer == ANYONE or s.units.index(a) == s.buyer
         crit = s.full(a, b) * s.times(a)
         return s.may_pay(s.crits.sure_cost, s.live(True) == [b] and ((crit + 1) // 2 if b.br else crit) >= b.hp)
 
@@ -109,6 +117,102 @@ class RunFight(ClassFight):
             return near * s.full(r, u) * (1 + (r.spd - u.spd >= TWICE))
 
         return all(sum(most(r, u) for r in s.live(True)) < u.hp for u in s.live(False))
+
+    # Thinking ahead about roar
+
+    def worth(s):
+        return super().worth() + (s.ahead or 0) * s.roar
+
+    def could_buy(s, u, b):
+        """Could u pay for a sure crit on b, now or with a second strike?"""
+        if b is None or not b.foe or b.hp <= 0 or s.crits is None or s.crits.sure_cost is None:
+            return False
+        return s.roar >= s.crits.sure_cost and (b.off or u.spd - b.spd >= TWICE)
+
+    def outlook(s, seeds, unit, move, *more):
+        if s.ahead is None:
+            return super().outlook(seeds, unit, move, *more)
+        was, seen = s.buyer, []
+        for s.buyer in (s.units.index(unit), None) if s.could_buy(unit, move[3]) and was == ANYONE else (None if was == ANYONE else was,):
+            seen.append(super().outlook(seeds, unit, move, *more))
+        s.buyer = was
+        return max(seen)
+
+    def choose(s, ready):
+        if s.ahead is None:
+            return super().choose(ready)
+        s.buyer = ANYONE
+        unit, move, *more = super().choose(ready)
+        s.buyer = None
+        if s.could_buy(unit, move[3]):
+            seeds, seen = s.dice(), {}
+            for s.buyer in (None, s.units.index(unit)):
+                seen[s.buyer] = s.outlook(seeds, unit, move, *more)
+            s.buyer = max(seen, key=seen.get)
+        return unit, move, *more
+
+    def dice(s, n=LOOKS):
+        return [s.plan_rnd.random() for _ in range(n)]
+
+    def encore_cost(s, u, move):
+        return 3
+
+    def offers(s):
+        """What your side could buy after everyone has gone: (what, its cost, and what pay needs). Targets are places, so an offer fits a copy."""
+        out = []
+        if s.roar >= 4 and "encore" not in s.used:
+            s.buyer = ANYONE
+            for i, u in enumerate(s.units):
+                if u.foe or u.hp <= 0:
+                    continue
+                for v, x, y, b in s.options(u).values():
+                    move = (v, x, y, None if b is None else s.units.index(b))
+                    cost = s.encore_cost(u, move)
+                    s.roar -= cost
+                    out += [("encore", cost, i, move, crit) for crit in ((False, True) if s.could_buy(u, b) else (False,))]
+                    s.roar += cost
+            s.buyer = None
+        return out
+
+    def pay(s, offer):
+        name, cost, *more = offer
+        s.roar -= cost
+        s.used |= {name}
+        getattr(s, name.lower().replace(" ", "_"))(*more)
+
+    def encore(s, who, move, crit):
+        v, x, y, b = move
+        s.notes["encores"] = s.notes.get("encores", 0) + 1
+        s.buyer = who if crit else None
+        s.go(s.units[who], (v, x, y, None if b is None else s.units[b]), name="encore")
+
+    def after(s, offer, seeds):
+        """How good things look, over these dice, after buying this (None: nothing) and the rivals' turn."""
+        total = 0
+        for seed in seeds:
+            f = s.copy()
+            f.planner, f.rnd = False, random.Random(seed)
+            if offer:
+                f.pay(offer)
+            if not f.over():
+                f.side(True)
+            total += f.worth()
+        return total
+
+    def spend(s):
+        """Buy the best thing on offer for as long as something beats saving. A second, longer look keeps one lucky look from deciding."""
+        while not s.over():
+            seeds = s.dice()
+            best = max(s.offers(), key=lambda offer: s.after(offer, seeds), default=None)
+            seeds = s.dice(2 * LOOKS)
+            if best is None or s.after(best, seeds) <= s.after(None, seeds):
+                return
+            s.pay(best)
+
+    def side(s, foe):
+        super().side(foe)
+        if foe:
+            s.used = frozenset()
 
     def result(s):
         return {**super().result(), "peak": max(s.peak, s.roar)}
@@ -132,6 +236,10 @@ class RunFight(ClassFight):
 class RunRules(StageRules):
     def after_side(self, fight, foe):
         fight.peak = max(fight.peak, fight.roar)
+        if fight.ahead is not None:
+            if fight.planner and not foe:  # not in the copies that planning plays
+                fight.spend()
+            return
         if foe or not fight.keeps:
             return super().after_side(fight, foe)
         f = fight.copy()  # paid, and with the encore where it would go
@@ -153,10 +261,10 @@ def member(f, fight, case, noble):
     return stages.member(random.Random(f.seed), fight + f.lessons, case.powers, attack, noble and fight == 9)
 
 
-def battle(team, fight, case, tough, seed, planner=True):
+def battle(team, fight, case, tough, seed, planner=True, kind=RunFight):
     yours = [member(f, fight, case, i == 0) for i, f in enumerate(team)]
-    f = RunFight(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner)
-    f.mine, f.keeps, f.safe = len(team), case.keeps, case.safe
+    f = kind(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner)
+    f.mine, f.keeps, f.safe, f.ahead = len(team), case.keeps, case.safe, case.ahead
     for u, who in zip(f.units, team):
         u.hp = max(1, round(u.max * who.health))
     return f

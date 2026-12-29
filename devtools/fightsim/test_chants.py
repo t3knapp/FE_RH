@@ -72,6 +72,7 @@ class Bought(unittest.TestCase):
             self.assertEqual(f.forecast(foe, foe.x, foe.y, you)[0], 10)
             self.assertEqual(f.roar, 0)
         f.side(True)
+        foe.tr = {}
         self.assertEqual(f.forecast(foe, foe.x, foe.y, you)[0], 20, "only that turn")
 
     def test_switch_trades_two_neighbors_for_one(self):
@@ -137,6 +138,7 @@ class Always(unittest.TestCase):
     def test_scars_pay_once_a_fight_for_each_fighter_under_half(self):
         f = fight("Scars", roar=0, yours=((1, 1), (1, 2)), rivals=((2, 1),))
         a, b, foe = f.units
+        foe.hp = 200
         f.blow(a, foe, False)
         self.assertEqual(f.roar, 0, "healthy")
         a.hp = b.hp = 44

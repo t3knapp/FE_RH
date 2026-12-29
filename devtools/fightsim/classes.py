@@ -75,6 +75,7 @@ class ClassFight(Fight):
     def __init__(s, units, mechanic, seed, planner=False):
         s.traps = ()  # (x, y, snare or spikes, whose)
         s.theirs = False  # is it the rivals' turn?
+        s.back = False  # is one of yours hitting back?
         s.team_went = False  # has the shared extra go been taken this turn?
         super().__init__(units, mechanic, seed, planner)
 
@@ -215,6 +216,9 @@ class ClassFight(Fight):
     # What a hit sets off
 
     def cheer(s, n):
+        """Roar you earn. Hitting back never pays, and the rivals' turn pays only if someone of yours attacked before it."""
+        if s.back or s.theirs and not s.attacked:
+            return
         s.roar = min(10, s.roar + n)
         s.cheered |= n > 0
 
@@ -311,6 +315,7 @@ class ClassFight(Fight):
 
     def blow(s, a, b, reply):
         before, dead, saved, lost = b.hp, s.dead, s.saved, s.first_lost
+        s.back = reply and not a.foe
         hurt, crit = super().blow(a, b, reply)
         if a.foe:
             if b.hp <= 0:
@@ -344,6 +349,7 @@ class ClassFight(Fight):
                     s.element(f, kind)
         if not a.left:
             a.ench = None
+        s.back = False
         return hurt, crit
 
     # Tricks done on the side: traps, enchantments and curses
@@ -562,6 +568,10 @@ class ClassFight(Fight):
         u.x, u.y = min(s.reach(u), key=risk)
         u.mv = speed
 
+    def sprung(s):
+        """A rival stepped on a trap."""
+        s.cheer(1)
+
     def march(s, u, move):
         """A rival's move, over whatever is hidden on the road."""
         _, x, y, b = move
@@ -572,7 +582,7 @@ class ClassFight(Fight):
                     continue
                 _, _, kind, whose = traps[p]
                 s.traps = tuple(t for t in s.traps if t[:2] != p)
-                s.cheer(1)
+                s.sprung()
                 s.harm(u, SNARE if kind == "snare" else SPIKES)
                 s.disarm(s.units[whose], u)
                 if kind == "snare":

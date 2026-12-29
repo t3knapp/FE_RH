@@ -152,6 +152,13 @@ class Tricks(unittest.TestCase):
             f.side(True)
             self.assertEqual((f.units[1].hp, f.roar), (0, roar))
 
+    def test_a_splash_from_hitting_back_never_pays(self):
+        for reply, roar in ((False, 4), (True, 3)):
+            f = fight(you(1, 3, ("Mage", "Sage"), k="magic"), foe(2, 3, hp=60), foe(3, 3, hp=1), foe(6, 6))
+            f.theirs = f.attacked = True
+            f.blow(f.units[0], f.units[1], reply)
+            self.assertEqual((f.units[2].hp <= 0, f.roar), (True, roar))
+
     def test_traps_can_down_a_rival_and_disarm_one(self):
         f, r = self.trapped("spikes", hp=9)
         self.assertEqual((r.hp, f.roar), (0, 5))

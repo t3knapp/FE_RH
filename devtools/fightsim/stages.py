@@ -53,7 +53,8 @@ class Case(NamedTuple):
     """powers: -1 lacks the newest one, 1 has the next one early. short: how many are missing from the team.
 
     keeps: roar that must be left after paying, unless paying ends the fight. safe: or unless nobody could fall next turn.
-    Only runs.py plays by these two.
+    ahead: pays for an encore or a sure crit only when that looks better after the rivals' reply, counting each roar left as
+    worth this much (a healthy fighter is worth 20). Only runs.py and chants.py play by these three.
     """
 
     gear: str = "mid"
@@ -62,6 +63,7 @@ class Case(NamedTuple):
     short: int = 0
     keeps: int = 0
     safe: bool = False
+    ahead: float | None = None
 
 
 CASES = {
