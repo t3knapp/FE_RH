@@ -37,7 +37,7 @@ TEAMS = {
 }
 WANTS = {"Boo": "alone", "Switch": "wall", "Stagehands": "tricksters", "Showstopper": "heavy", "Headliner": "pair", "Trap Gallery": "trappers",
          "Underdogs": "pair", "Scars": "berserkers"}  # the rest suit no team in particular
-PLACES = (2, 4, 7)  # an early, a middle and a late stage, in STAGES
+PLACES = (2, 5, 7)  # the big fights that end each circuit, 3, 6 and 9, in STAGES
 TOUGH = {}
 
 

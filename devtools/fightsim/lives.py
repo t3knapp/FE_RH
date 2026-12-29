@@ -80,17 +80,36 @@ class LifeFight(runs.RunFight):
         if s.paid and not reply:
             s.tithe(s.crits.sure_cost)
         if b.hp <= 0 < before and not b.bare:
-            s.sand += ((b.x, b.y, armed),)
+            s.fell(b, armed)
         if a.k == "axe" and not reply:
             s.splash(a, b, (hurt // 2 if s.big(a, "Sailor") else 0) + (max(0, hurt - before) if s.small(a, "Sailor") else 0))
         if crit and s.big(a, "Duelist") and a.k == "sword" and b.hp > 0 and not b.bare and (s.old or "disarm" not in s.used):
             s.used |= {"disarm"}
-            s.sand += ((b.x, b.y, b.k),)
+            s.fell(b, b.k)
             b.bare, b.k, b.pow = True, "fists", max(0, b.pow - BARE)
         if s.small(a, "Performer") and not reply and not s.theirs:
             s.perform("crit", crit and not s.paid)
             s.perform("down", b.hp <= 0)
         return hurt, crit
+
+    def fell(s, b, weapon):
+        """A rival's weapon lands on the sand."""
+        s.sand += ((b.x, b.y, weapon),)
+
+    def disarm(s, by, b):
+        weapon, bare = b.k, b.bare
+        super().disarm(by, b)
+        if b.bare and not bare:
+            s.fell(b, weapon)
+
+    def harm(s, b, d, by=None):
+        stood = b.hp > 0
+        super().harm(b, d, by)
+        if stood and b.hp <= 0:
+            if not b.bare:
+                s.fell(b, b.k)
+            if by is not None and s.small(by, "Performer") and not s.back and not s.theirs:
+                s.perform("down", True)
 
     def splash(s, a, b, amount):
         """Damage to whichever rival beside b has the least health."""
@@ -104,7 +123,7 @@ class LifeFight(runs.RunFight):
             s.cheer(1)
 
     def act(s, u, move, trick=None):
-        _, x, y, b = move
+        _, x, y, _ = move
         who = s.units.index(u)
         if not u.foe and who not in s.grabbed:
             loose = s.loose(u, x, y)
@@ -115,7 +134,10 @@ class LifeFight(runs.RunFight):
             s.undoer = True  # * their trick or their blow put the third trouble on
         super().act(u, move, trick)
         s.undoer = False
-        if b is not None and b.foe and not u.foe:
+
+    def strike(s, u, x, y, b):
+        super().strike(u, x, y, b)
+        if b is not None:  # an attack, not a trick in its place
             for i, a in enumerate(s.units):
                 if a.hp > 0 and a is not u and i not in s.lent and a.k == "lance" and s.big(a, "Soldier") and b.hp > 0 and gap(a, b) == 1:
                     s.lent |= {i}
