@@ -10,7 +10,7 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. **The first and third are decided, the second mostly, the fourth and fifth except for some details. Coins only buy gear, and the shop is a proposal.**
+In this order, because each one leans on those before it. **The first and third are decided, the second mostly, the fourth and fifth except for some details. Coins buy gear and Chants, and the shop is a proposal.**
 
 ### 1. When do you choose your reward? Decided
 
@@ -75,7 +75,7 @@ The three actions are Claude's suggestion. How recruiting works is Tyler's, 2026
 | 5, 6, 7 | 6, 7, 8 | Both classes | Uncommon |
 | 8 | 9 | Both, one as a legend | Uncommon, and a common item |
 
-They never bring rare gear, a charm or an epithet. Their classes are already picked, so you get what you roll. If legend ends up needing epithets, the last row changes.
+They never bring rare gear or better, a charm or an epithet. Their classes are already picked, so you get what you roll. If legend ends up needing epithets, the last row changes.
 
 **How it fits the rest**
 
@@ -117,7 +117,7 @@ Not tested: a run of fights in a row, epithets, gear, or how much a matching tea
 
 ### 6. Where do shops and coins fit? Partly decided
 
-**Coins only buy gear, never freedom** (Tyler, 2026-12-29). The details are in [RUN.md](RUN.md).
+**Coins buy gear and Chants, never freedom** (Tyler, 2026-12-29). The details are in [RUN.md](RUN.md).
 
 **Leaning: one shop before each circuit's big fight.** A way to fix bad luck, with few menus. You can't pay to turn down three offers, because a bad roll should sting.
 
@@ -213,7 +213,7 @@ Only the last column has the Warlord's bonus.
 | TEAM.md | Buy fighters at the market | Done. Recruits come from the road or a rest |
 | CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
 | PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
-| RUN.md | 40 coins a run go on new fighters | Done. Smaller purses, and coins only buy gear |
+| RUN.md | 40 coins a run go on new fighters | Done. Smaller purses, and coins never buy freedom |
 | HOUSES.md | One extra lesson per fighter per circuit | Must hold for every source of lessons. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
 **Still to test:** a small Warlord team spends the same eight picks on fewer people, so each one gets more. That could tip the balance back toward going alone.

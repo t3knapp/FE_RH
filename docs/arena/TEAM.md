@@ -102,14 +102,14 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 - Weapons wear out. A good one lasts about three bouts.
 - Class decides what you can use, as in the base game.
 
-| Kind | Uses | Price | Notes |
-|---|---|---|---|
-| Training | Endless | Free | Weak. You are never unarmed |
-| Iron | 20 | 5 | Fine |
-| Steel | 15 | 10 | Strong, heavy |
-| Oddities | 10 | 12 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
-| Showpiece | 8 | 20 | A killer weapon: criticals, and so roar |
+| Kind | Tier | Uses | Price | Notes |
+|---|---|---|---|---|
+| Training | None | Endless | Free | Weak. You are never unarmed |
+| Iron | Common | 20 | 5 | Fine |
+| Steel | Uncommon | 15 | 10 | Strong, heavy |
+| Oddities | Uncommon | 10 | 10 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
+| Showpiece | Rare | 8 | 20 | A killer weapon: criticals, and so roar |
 
-Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
+Better weapons, and all five tiers, are in [REWARDS.md](REWARDS.md). Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
 
 Charms, trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).

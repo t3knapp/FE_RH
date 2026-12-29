@@ -301,7 +301,7 @@ You start with two of five. All seven have map figures and battle animations in 
 | **Recruit** | One roll of three beasts at about your level, **already fed.** You see what is in their bellies, and a later one arrives in a form |
 | **Training** | Works the same |
 | **Item pack** | The best reward in this house. The Lord keeps one, the beasts eat the rest |
-| **Legendary pack** | One of you gets a relic. Which one? |
+| **Relic pack** | One of you gets a relic. Which one? |
 | **Consumables** | The weak one. Only the Lord carries an item, though they can use medicine on a beast beside them |
 | **Charms** | Only the Lord can wear one |
 
@@ -343,7 +343,7 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 
 | Rule | Working number |
 |---|---|
-| Claw damage, before the beast's own attack | Nothing or common eaten: 7. Uncommon: 10. Rare: 13. Relic: 16, untested. A person's plain, steel and silver swords are 5, 8 and 13 |
+| Claw damage, before the beast's own attack | Nothing or common eaten: 7. Uncommon: 10. Rare: 13. Legendary: 14 and relic: 16, both untested. A person's plain, steel and silver swords are 5, 8 and 13 |
 | Eating off the sand | End a move on a fallen rival's weapon. Heals a third of full health, and the weapon is gone. The beast can still attack that turn |
 | Feeding from the Lord's hand | The Lord gives up their attack, and must be on one of the four tiles beside the beast. Heals the same |
 | When claws grow | At once |
