@@ -73,9 +73,9 @@ One fighter alone against ordinary first-circuit gladiators, 120 fights each:
 
 ## Second round: the changed classes and the support Lord
 
-Played with the class thread's newer working numbers (Blade 19 HP and 5 Pow, Spear 6 Pow, Hexer and Enchanter do a trick or attack), which are not in this repo's `classes.json` yet. Tyler has not ruled on any of this.
+Played with the class thread's newer working numbers (Blade 19 HP and 5 Pow, Spear 6 Pow, Hexer and Enchanter do a trick or attack). Tyler has not ruled on any of this.
 
-**Fixes for weak and strong powers.** They are switches on `ClassFight`, off by default.
+**Fixes for weak and strong powers.** They are switches on `ClassFight`.
 
 | Fix | Result |
 |---|---|
@@ -125,6 +125,44 @@ Played with the class thread's newer working numbers (Blade 19 HP and 5 Pow, Spe
 At level 6, over all 60 builds: lending nothing 61%, the first power 66% (+6 ±2), both powers 69% (+9 ±2). Both beat one by 3 ±2, so lending both is not too strong. Shared Necromancer and shared Assassin are not too strong either.
 
 The Lord is a target here: rivals are greedy, and the computer pulls teammates toward the Lord with a rule of thumb, so a person may get more out of it.
+
+## Third round: Valkyrie, Mage Knight and enchantments
+
+The numbers of the second round are in the class library and are the simulator's defaults now, and so are the two changes marked in bold here. Rivals at levels 6 and 9 were made a little weaker to match (1.6, from 1.63 and 1.65), after the runs below.
+
+| Change | Result |
+|---|---|
+| Enchantments last 3 hits, not 2 | Nothing measurable: +1 ±3, +2 ±2 and -2 ±2 at levels 1, 3 and 6, and no more enchanting than before |
+| **Valkyrie: teammates beside them always hit 3 harder** | Lent by the support Lord +5 ±6 over lending nothing, against -2 ±6 for the older power. No stronger as an ordinary pick (60% both ways, ±6). As a legend 60%, against 57% for the other legend (±5) |
+| The same with 2 harder | Lent, -2 ±6 |
+| **Mage Knight: only the first hit each turn carries an element** | On a Mage 73%, down from 85%, beside Druid 72% and Sage 68%. On an Enchanter 78%, down from 82%, still ahead of Sage (69%) and Valkyrie (64%). As a second class +5 ±5, was +14. Lent +8 ±5, was +11 |
+| Every hit, but never the same element twice running on one rival | Hardly weaker: 82% on both starters |
+
+The Mage Knight's legend was not replayed after the last change. It can only have become weaker than the 78% above.
+
+## The Beastmaster
+
+A random Lord with three random beasts, in the same fights as that Lord with three random people. A fight counts as won only if the Lord lives. 200 fights a row at levels 1 and 3, 120 at level 6. Rules: `docs/arena/HOUSES.md`, section 3.
+
+**The beasts are far too weak as written.**
+
+| Level | Three people | Claws as written | Claws that keep up |
+|---|---|---|---|
+| 1 | 53% | 3: **12%** | 7: 50% (6: 42%, 8: 58%) |
+| 3 | 52% | 5: **33%** (8: 42%) | 10: 49% (13: 60%) |
+| 6 | 52% | 5: **25%** (8: 41%) | 10 to 13: 46 to 55% |
+
+Error about 9 points, 11 at level 6. People hold a plain weapon, worth 5, at every level here. If they carry better ones by level 3 or 6, beasts need even more.
+
+**Eating off the sand doesn't snowball.** A pack eats about 1.4 weapons a fight, but healing a third of their health adds only 2 ±5 at level 1 and at level 3 with claws that keep up, and nothing measurable as written. Most fights are decided in four turns.
+
+**Forms at level 3** (claws 10, the first beast gets each form in turn): Spitter 60% is the only one that stands out, +9 ±6 over the average. Pinner 52%, Turncoat 52%, Leech 52%, Brute 50%, Venomous 50%, Shellcracker 49%, Frenzied 48%, Runed 46%, all within the error.
+
+**Beasts at level 1** (claws 7): Horned 62% and Eye 58% lead, Dead one 55%, Hound 50%, Spider 48%, Winged 47%, Bones 42%. Error 6 points. Winged has no pits to fly over here.
+
+**Example packs,** with claws as written: Feeding Frenzy 24% and 25% at levels 3 and 6, Slow Death 26% and 28%, Raid 29% and 18%. None runs away. They need another look once claws are fixed.
+
+Readings: a weapon that heals is any fallen rival's, and is gone once eaten. The Dead one gets up at once, where it fell. The Eye reaches one or two tiles. Slowing and poison don't count as troubles that undo a rival. Not simulated: feeding from the Lord's hand, claws growing in a fight, gear, pasts, pits.
 
 ## What to keep in mind
 

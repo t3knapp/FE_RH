@@ -259,11 +259,12 @@ if __name__ == "__main__":
     cli.add_argument("level", type=int, choices=(1, 3, 6), nargs="?", default=1)
     cli.add_argument("fights", nargs="?", type=fights, default=100, help="for each row")
     cli.add_argument("--compare", choices=("people", "food", "kinds", "forms", "packs"), default="people", help="what the rows are")
+    cli.add_argument("--claws", type=int, help="damage of the beasts' claws, instead of what the level gives them")
     args = cli.parse_args()
     if args.level == 1 and args.compare == "forms":
         cli.error("beasts have no form before level 3")
     with Pool() as pool:
-        rows = {name: play(pool, args.level, args.fights, **options) for name, options in sweeps(args.level, args.compare).items()}
+        rows = {name: play(pool, args.level, args.fights, **{"claws": args.claws, **options}) for name, options in sweeps(args.level, args.compare).items()}
     typical = [mean(row[i] for row in map(won, rows.values())) for i in range(args.fights)]
     base = typical if args.compare in ("kinds", "forms", "packs") else won(next(iter(rows.values())))
     print(f"{'':20}{'won, against ' + ('the average here' if base is typical else 'the first row'):>40}{'lost':>7}{'turns':>7}{'eaten':>7}")

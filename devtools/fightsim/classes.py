@@ -27,7 +27,7 @@ PLAIN = 5  # damage of a plain weapon
 LEVELS = (1, 3, 6, 9)
 BOUT = {1: 1, 3: 3, 6: 6, 9: 8}  # whose rivals a level meets, in warlord.py's tables
 # How much tougher rivals are, so that a team of random classes wins about 63%. From --even-out, then adjusted
-EVEN = {1: 0.87, 3: 1.46, 6: 1.63, 9: 1.65}
+EVEN = {1: 0.87, 3: 1.46, 6: 1.6, 9: 1.6}
 # Rivals resist magic as your own classes do in the library: about 0.4 of defense with a weapon, 1.5 times it with magic
 WARD = 0.4
 
@@ -49,7 +49,7 @@ def gap(a, b):
 class Gladiator(Unit):
     """can: the starter whose trick, and the classes whose powers, this fighter has. free: those with no limit left."""
 
-    __slots__ = "can free tr ember rode ench left boost bare raised lost used robbed again mercy downs hit held_one stormed".split()
+    __slots__ = "can free tr ember rode ench left boost bare raised lost used robbed again mercy downs hit held_one stormed last".split()
 
     def __init__(s, *a, can=(), free=()):
         super().__init__(*a)
@@ -57,6 +57,7 @@ class Gladiator(Unit):
         s.tr = {}  # {trouble: rivals' turns left}. Replaced, never changed, because planning copies fighters
         s.ench, s.left = None, 0
         s.ember = s.rode = s.boost = s.downs = 0
+        s.last = None  # the element a Mage Knight last put on this fighter
         s.hit = frozenset()  # the places of those who hit this fighter this turn
         s.bare = s.raised = s.lost = s.used = s.robbed = s.again = s.mercy = s.stormed = s.held_one = False
 
@@ -90,7 +91,8 @@ class ClassFight(Fight):
     long_ride = True  # a Paladin rides on with their full movement, not what is left of it
     one_storm = True  # a legendary Mage Knight carries more than one element only with the first hit each turn
     storm = 2  # how many elements that hit carries
-    banner = 0  # * being tried: damage a Valkyrie adds for whoever is beside them, always. 0 is the written rule, one teammate after acting
+    carry = "first"  # which hits of a Mage Knight carry an element: only the first each turn. "all": every one. "fresh": every one, but never the same twice running on one rival
+    banner = 3  # damage a Valkyrie adds for whoever is beside them, always. 0: the older rule, 3 for one teammate after acting
 
     def near_lord(s, u, x=None, y=None):
         lord = s.units[0]
@@ -270,16 +272,19 @@ class ClassFight(Fight):
         """Everything a's hit leaves on b besides damage."""
         if b.hp > 0 and s.has(a, "Mage"):
             b.ember = 2
-        if s.has(a, "Mage Knight"):
+        if s.has(a, "Mage Knight") and not (s.carry == "first" and a.stormed):
             if "Mage Knight" in a.free and not (s.one_storm and a.stormed):
                 a.stormed = True
                 jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
                 for kind in ELEMENTS if s.storm > 2 else ("fire", "spark" if jump else "frost"):
                     s.element(b, kind)
             else:  # * spark if it can jump, frost for whoever can't already reach somebody, else fire
+                a.stormed = True
                 close = any(s.in_range(b.k, gap(u, b)) for u in s.live(False))
                 jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
-                s.element(b, "spark" if jump else "fire" if close else "frost")
+                liked = ["spark"] * jump + (["fire", "frost"] if close else ["frost", "fire"])
+                b.last = next(kind for kind in liked if s.carry != "fresh" or kind != b.last)
+                s.element(b, b.last)
         s.disarm(a, b)
         if "Ranger" in a.free and not a.held_one:
             a.held_one = True

@@ -352,11 +352,13 @@ class Powers(unittest.TestCase):
 
     def test_valkyrie_encourages_one_teammate_beside_them(self):
         f = fight(you(1, 3, ("Surgeon", "Valkyrie"), k="magic"), foe(6, 3), you(1, 4), you(1, 2, pw=9), you(1, 6, pw=20))
+        f.banner = 0  # the older rule
         f.act(f.units[0], (0, 1, 3, None))
         self.assertEqual([f.full(u, f.units[1]) for u in f.units[2:]], [11, 7, 18], "whatever they do, for the harder hitter in reach")
         f.side(True)
         self.assertEqual(f.full(f.units[2], f.units[1]), 8, "gone after the turn")
         f = fight(you(1, 3, ("Surgeon", "Valkyrie"), ("Valkyrie",), k="magic"), foe(6, 3), you(6, 5, hp=30))
+        f.banner = 0
         f.units[2].hp = 9
         self.assertIn(f.units[2], f.options(f.units[0]))
         f.act(f.units[0], (0, 1, 3, None))
@@ -465,7 +467,7 @@ class Edges(unittest.TestCase):
 
 
 class Fixes(unittest.TestCase):
-    """Rules that can be switched to try others. All but the Valkyrie's and the longer enchantment are the library's now."""
+    """Rules that can be switched to try others. All but the longer enchantment are the library's now."""
 
     def test_warrior_and_general(self):
         f = fight(you(1, 3, ("Warrior", "General")), foe(2, 3), foe(1, 2), you(1, 4, ("Shield",)))
@@ -485,9 +487,10 @@ class Fixes(unittest.TestCase):
         f = fight(you(1, 3, ("Mage Knight",), ("Mage Knight",), k="magic"), foe(3, 3, hp=99), foe(2, 5, hp=99))
         f.one_storm, f.undo = True, 0
         hit(f, 0, 1)
-        f.units[1].tr = f.units[2].tr = {}
-        hit(f, 0, 1)
-        self.assertEqual(len(f.units[1].tr), 1)
+        for carry, later in (("first", 0), ("all", 1)):
+            f.carry, f.units[1].tr, f.units[2].tr = carry, {}, {}
+            hit(f, 0, 1)
+            self.assertEqual(len(f.units[1].tr), later)
         f.side(True)
         self.assertFalse(f.units[0].stormed)
 
@@ -498,6 +501,25 @@ class Fixes(unittest.TestCase):
             f.element = lambda b, kind: seen.append(kind)
             hit(f, 0, 1)
             self.assertEqual(seen, ["fire", carried])
+
+    def test_which_hits_of_a_mage_knight_carry(self):
+        for carry, kinds in (("all", ["fire"] * 3), ("first", ["fire"]), ("fresh", ["fire", "frost", "fire"])):
+            f, seen = fight(you(1, 3, ("Mage Knight",), k="magic"), foe(2, 3, hp=99)), []
+            f.carry, f.element = carry, lambda b, kind: seen.append(kind)
+            for _ in range(3):
+                hit(f)
+            self.assertEqual(seen, kinds, carry)
+            f.side(True)
+            seen.clear()
+            hit(f)
+            self.assertEqual(len(seen), 1, "again next turn")
+
+    def test_a_lent_mage_knight_carries_once_each(self):
+        f, seen = fight(you(1, 3, ("Mage Knight",), k="magic"), foe(3, 3, hp=99), you(2, 3), you(3, 2)), []
+        f.shared, f.carry, f.element = frozenset({"Mage Knight"}), "first", lambda b, kind: seen.append(kind)
+        for place in (0, 2, 2):
+            hit(f, place, 1)
+        self.assertEqual(len(seen), 2)
 
     def test_valkyrie_always_lifts_those_beside_them(self):
         f = fight(you(1, 3, ("Valkyrie",)), foe(6, 3), you(1, 4), you(1, 2), you(1, 6))
