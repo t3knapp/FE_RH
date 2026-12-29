@@ -86,6 +86,7 @@ Same fights, teams, yardstick and 7 to 17 range. The bonus at two stays as retun
 | **Priest** | the whole team heals 4 for each roar paid, and takes 3 less from each hit until its next turn | **+8 ±3** | +10 ±3 | in range |
 
 - **The Priest works for both kinds of spender now:** +14 ±4 for someone who spends freely, on its own team. Someone who never spends still gets nothing.
-- **Brawler fades late on its own team:** +11 ±5 at fight 3, +6 ±5 at fight 6, -1 ±5 at fight 9. That team already wins 82% of fight 9, so there is little left to gain.
+- **Both fade late on their own team.** Fights 3, 6 and 9: Brawler +11, +6 and -1, Priest +17, +4 and +3, each give or take 4 to 6. That team already wins 82% of fight 9, so there is little left to gain. On a random team Priest holds up: +13, +8 and +9.
+- **Both sit at the edge of the range.** With these margins, neither "just under" nor "in range" is firm.
 - **Brawler needs no weapon,** so a random team is arguably the fairer test for it. The range was set on built teams, so that is a judgement, not a result.
-- The 3 less counts like defense, before a critical doubles the hit.
+- The 3 less comes off before a critical doubles the hit, and after blinding halves it.
