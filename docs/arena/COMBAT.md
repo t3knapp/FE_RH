@@ -64,6 +64,14 @@ The simulator is in `devtools/fightsim`, in [PR 3](https://github.com/t3knapp/FE
 
 **The stored Encore mockup keeps its free sure crit,** because it is saved as Tyler played it.
 
+### Small rulings
+
+Questions the simulator raised. Tyler answered the first two on 2026-12-29.
+
+- **A disarmed archer can't shoot.** Other disarmed fighters still fight on with 4 less attack. Not decided: whether a disarmed archer can still hit someone right next to them.
+- **A Priest who gets back up can hit back straight away.** This is the Priest from Past Lives.
+- **Still open:** may a fighter who strikes twice knock a rival off balance and then finish them alone, or does finishing take a teammate?
+
 ### Fits the growth curve
 
 Checked by hand against the table in [GROWTH.md](GROWTH.md). It counts solid hits. Three things follow:
