@@ -2,7 +2,7 @@
 
 A gameplay set, not yet played by Tyler: [play it](https://claude.ai/artifact/FWP7XoHRzRHYgmh26bSYmw). It is [Full Voice](CHANTS.md) with one-use items. Tyler, 2026-12-29, on the twelve items: "Yeah let's try those out, they seem fine."
 
-You pick three fighters, three items and three Chants. A Vulnerary always comes along. The items follow the consumables draft in pull request 32.
+You pick three fighters, three items and three Chants. A Vulnerary always comes along. The rules are in [CONSUMABLES.md](CONSUMABLES.md).
 
 ## Changed from Full Voice, so every item has a job
 
