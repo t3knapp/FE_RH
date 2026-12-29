@@ -262,7 +262,7 @@ The sand matters early. There may be only one pack before fight 3, which is two 
 | **Tomes** | Runed | Hits resistance instead of defense | Magic does half damage to it |
 | **Staves** | Leech | Heals for half the damage it deals | The rest of the pack heals too |
 
-**Poison may change.** The fight rules draft has a poison that adds up and then fades. If Tyler picks it, the Venomous form uses the same one. Its legend no longer lasts until the fight ends, because poison that never fades made running away nearly as good as attacking in simulated fights (68% wins against 76%).
+**Open: does the poison stay?** Tyler shelved the separate poison build for fights on 2026-12-29, and hasn't said anything about this form. It keeps its own simple poison, and we look again when the fight rules are settled. The same goes for the Slow Death pack below. Its legend no longer lasts until the fight ends, because poison that never fades made running away nearly as good as attacking in simulated fights (68% wins against 76%).
 
 The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
 
