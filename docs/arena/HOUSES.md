@@ -9,7 +9,7 @@ The Warlord is settled. **Everything else here is a proposal:** names, the other
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
 | **The Warlord** | A one-person army, or an ordinary Lord with a full team | Anything from nobody to three others | Stronger for each empty place | Every helper costs you strength |
-| **The Banner** | Barely fights | Four humans, one of them your star | Orders, and giving your own training away | Fragile, and always the target |
+| **The Banner** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates beside the noble have the noble's class power too | The noble has to be up front |
 | **The Beastmaster** | Leads the hunt from the front | You and three monsters | Beasts rush whoever you hit | Beasts eat, and can't use gear |
 | **The crowd house** | Open | Open | Plays with the roar | Being brainstormed on its own |
 
@@ -19,11 +19,11 @@ The Warlord and the Banner see the same 24 fighters, classes, weapons and charms
 
 | You find | The Warlord thinks | The Banner thinks |
 |---|---|---|
-| A surgeon | Maybe the one helper worth a place | One of four, handy |
-| A netter | Is holding one rival worth what I lose? | Stops them reaching my noble |
-| A glass cannon | I already hit hard enough | My next monster |
-| A shield | Someone to stand in the way of the archers | The noble's bodyguard |
-| A steel sword | Mine | Whoever I'm raising |
+| A surgeon | Maybe the one helper worth a place | Keeps the noble standing up front |
+| A netter | Is holding one rival worth what I lose? | Stops them reaching my noble. Do they gain from my power? |
+| A glass cannon | I already hit hard enough | Give them my power and watch |
+| A shield | Someone to stand in the way of the archers | Protects the noble just by standing where my power reaches |
+| A steel sword | Mine | Whoever hits hardest beside me |
 
 I read Tyler's "only monsters" as still true for the Beastmaster, who picks from the beasts below instead.
 
@@ -80,42 +80,74 @@ Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. 
 
 ## 2. The Banner
 
-*Never the fighter. The one the fighters would die for.*
+*They don't fight for you. They fight like you.*
 
-**Low attack, about half of normal.** The noble gives one order a turn instead of attacking:
+**A proposal, reworked 2026-12-29** for the new classes and levels. Tyler hasn't reacted yet.
 
-| Order | What it does |
+**Follow Me.** Teammates beside the noble have the noble's class power too. That is the whole power.
+
+It counts where they stand when they attack or get attacked, and beside means the four tiles that touch. The noble is an ordinary fighter otherwise, from any starting class.
+
+| Level | What the noble shares |
 |---|---|
-| **Press** | One ally within two tiles deals +3 damage this turn. +10 critical chance as well once the noble is a champion |
-| **Change places** | Swap with an ally up to three tiles away |
-| **Hold** | Allies next to the noble take 2 less damage until your next turn |
+| 1 | The trick of their starting class |
+| 3 | The class power they pick |
+| 6 | A second one, from a class they turned down |
+| 9 | No more than that. The legend version stays their own |
 
-An order counts as attacking for the crowd, so the noble is never dead weight on the meter.
+**Every class pick is a pick for the whole team.** Swordmaster on anyone else makes one person better at criticals. On this noble, it does that for whoever stands beside them. The Warlord asks "is this person worth a place?" The Banner asks "who would be deadly with my power?"
 
-**Give it away.** Once a circuit, the noble can give the day's mark to a fighter. **You choose who becomes the monster.** Someone given all three gets their first class at bout 2, champion at bout 4 and legend at bout 7. In return the noble falls behind: give two or more and the noble never reaches legend.
+**What it costs.** To share, the noble has to be up front, and if they die the run ends. There is no added weakness, and rivals don't need a special reason to go for them.
 
-No fighter can get more than one extra mark a circuit, counting both this and a lesson at a Yard.
+**How it reads with the other classes**
 
-**The noble's own legend:** once a turn, an ally next to the noble who has already acted may act again. It comes late, if at all, and it is the same prize as an encore, so the fight design has the last word on it.
+- **Having the same power twice does nothing.** So you want teammates of other classes, and each pairing is a new combination.
+- **A power with a limit shares that limit across the team.** An Assassin's extra action is still once a turn, no matter who takes it. Otherwise four people could each act twice.
+- **The legend version isn't shared,** because of the General: "teammates beside them can't be hurt" would make the noble and everyone around them unkillable.
 
-**Burden:** fragile, and rivals go for the noble first whenever they can reach. Protecting them is the puzzle of every map.
+**You should see it.** The noble carries a banner with their class's emblem, and adds a second emblem at level 6. Teammates in reach show the same emblem. That sits on top of the change of looks every promotion gets, and belongs to the artwork step.
 
-**What +3 is worth:** an untrained fighter needs four hits to down an ordinary gladiator, and three with Press. At legend it turns two hits into two hits, which is why the critical chance is added later.
+### Three teams a player might build
 
-**Builds players might drift to**
+None of this is a rule, and all three use the same recruits as any house.
 
-| Team | Who | How it wins | What beats it |
-|---|---|---|---|
-| **The Chosen One** | One Crusher on the way to Berserker, a Shield, a Surgeon | All the spare marks go to one person. Everyone else keeps them alive | Netters. Pin the one and there is no plan |
-| **The Firing Line** | Two Archers and a Mage | Press for one volley, Hold when they arrive. Nothing gets close healthy | The Pack |
-| **The Revolving Door** | Blade, Rider, Netter | Change places pulls each striker out after the hit, so rivals only ever reach someone fresh | Long Reach, who hit whoever you pull back |
-| **The Phalanx** | Two Shields and a Crusher around the noble | Hold and armor make ordinary hits almost nothing. Shuffles forward as one | Casters, and the crowd: it is slow, so it pays badly |
+| Team | The noble shares | Who they'd want | A turn looks like | What beats it |
+|---|---|---|---|---|
+| **The Raiders** | Spear, then **Paladin** (move again after attacking), then **Great Knight** (+1 damage per tile moved before the hit) | People who hit hard and can't take a hit: a Blade, a Crusher, a Mage | Run in, hit from beside the noble, and leave. Rivals find only the noble in reach | Long Reach and Netters |
+| **The Showstoppers** | Blade, then **Swordmaster** (+15 critical chance, triple damage), then **Hero** (extra roar) | Slow, heavy hitters whose triple is huge: a Crusher, an Archer, a Hexer to crack armor first | Everyone attacks around the noble, hoping for the big one. The crowd loves it, and roar pays | The Pack. Nobody here can take a beating |
+| **The Living Wall** | Shield, then **General** (whoever is beside you takes 3 less) | People who like being in the thick of it: a Warrior, a Berserker, a Surgeon | March as one block. Teammates now protect the noble back, which no other team can do | Casters who burn, and a bored crowd: it is slow |
+
+The same recruit changes jobs. A Crusher rides with the Raiders, gambles with the Showstoppers and holds the line in the Wall.
+
+### What about giving their levels away?
+
+The old Banner gave their own training to a teammate. **With levels it doesn't hold up, so I'd drop it.**
+
+- **It moves levels around without adding any.** Three gifts a circuit put three teammates a level ahead and leave the noble at level 1.
+- **The noble would never promote.** No new class and no new look, on the one person who is there all run.
+- **A level 1 noble in fight 9 is a way to lose the run in one hit.**
+- **Without a limit it snowballs.** One star fed every level is a champion at fight 4 and a legend at fight 5, instead of 6 and 9. With the limit of one extra lesson per circuit, it is the same boost anyone gets from a training reward.
+- **It fights the new power,** which gets better when the noble promotes.
+
+The old orders go too: that was three rules, and "press" is what the Valkyrie does now.
+
+### Where it could go wrong
+
+- **Healer nobles are weak here.** Sharing a Surgeon's or Bishop's power does nothing for someone without a staff. That is awkward for a support Lord, and the biggest hole. A Valkyrie barely shares anything either.
+- **Archers have it easier.** A melee fighter beside the noble drags the noble next to the enemy. An archer can shoot from two tiles back.
+- **Too strong, to check first:** Assassin, Mage Knight and Sage. Too much at once is likelier here than in any other house.
+- **Standing still.** The Living Wall must not become the best way to play. The crowd's drain for waiting has to bite.
+- **Some powers wait for the fight rules:** Trapper, Enchanter, Hexer, Ranger and Mage Knight.
+
+Nothing here has been simulated, because the class numbers are still being tested. When they settle: the noble with three teammates of other classes, with the power on and off.
+
+**Earlier versions:** orders and giving training away, above. Before that, lending strength to the Lord, which Tyler turned down for the Warlord.
 
 ## 3. The Beastmaster
 
 *The empire keeps monsters for the show. You are the only one they listen to.*
 
-**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. That is the difference from the Banner, who stands behind and gives orders. The weapon is open: a bow marks from safety, while a sword or lance hits harder and puts the noble in the middle of the pack.
+**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. The Banner's noble shares by standing beside people, this one by attacking.
 
 **Sic 'em.** The last rival your noble hit is the prey. Beasts going for the prey move 2 tiles further and get +10 critical chance. Hit the right one first and the pack arrives all at once.
 
@@ -186,12 +218,12 @@ Rules to hold every house to. The teams above are first guesses at passing them,
 
 **How we'd check:** play every team against every enemy type in the fight simulator. No team should win most against all ten, and no house should have one team far ahead of its others.
 
-**Where I expect trouble:** The Warlord and the Banner's Chosen One both put everything in one fighter, which this game's growth rewards. If they come out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power.
+**Where I expect trouble:** The Warlord puts everything in one fighter, which this game's growth rewards. If that comes out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power. The Banner's danger is the opposite: one class power so good to share that every run picks it.
 
-**Keeping those two apart:** the Warlord's star is always the noble, and gets stronger the fewer people there are. The Banner's star is someone you found, starts as nobody, and is fed by marks and orders.
+**Keeping those two apart:** the Warlord's star is always the noble, and gets stronger the fewer people there are. The Banner has no star. The noble's power is worth more the more people can use it.
 
 ## Things I'd test first
 
 1. **The Warlord alone:** does it feel like an expert challenge, or just unfair?
-2. **Rivals going for the Banner first:** tense, or a chore?
+2. **Staying beside the Banner's noble:** a fun puzzle on every map, or a leash?
 3. **A pack of three rushing one rival on turn 1.** Teams start close together, so Sic 'em may be too much.

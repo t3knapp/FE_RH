@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - The second class is one you turned down, and it shows
+
+- **Decided by Tyler:** at level 6 a fighter adds a class they turned down at level 3. "I want visual changes when chosen, even if it means new art"
+- **Why:** you can plan both picks from the start, and every pairing is one we designed
+- **Alternatives rejected:** a new set of classes at level 6
+
 ## 2026-12-28 - Classes and houses before items
 
 - **Decided by Tyler:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Item packs are paused with a draft saved. Artwork and the UI are their own work, later
