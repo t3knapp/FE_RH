@@ -1,5 +1,7 @@
 # A run, from chains to freedom
 
+> **Being reworked.** Training marks are giving way to levels, and you pick a class at each promotion (Tyler, 2026-12-28). See [REWARDS.md](REWARDS.md). Read the free training step and the festival below as the older draft.
+
 Every number is a starting guess.
 
 ## Shape
