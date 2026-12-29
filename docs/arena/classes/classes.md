@@ -43,17 +43,17 @@ flowchart LR
 | Assassin | Finishing | Sword | Acts again after downing someone, once a turn | Acts again after every one they down | A full new move and attack. Downing someone while hitting back does not count. | Assassin M | 23 |
 | Hero | The crowd | Sword, Axe | Their criticals and finishes give 1 extra roar | +1 attack for each point of roar above 5 | Extra roar only on your own turn, like all roar. A critical that also finishes gives 2 extra. | Hero M | 17 |
 | Berserker | Staying hurt | Axe | +1 attack for every 4 health they've lost | Can't fall while the roar is 8 or more | As a legend they stop at 1 health instead of falling. | Berserker | 67 |
-| Warrior | Being surrounded | Axe, Bow | +2 damage for each rival beside them | Hits everyone around them | The target counts if it stands beside them. As a legend every rival beside them takes the full hit. | Warrior | 64 |
-| General | The wall | Sword, Lance, Axe | Teammates beside them take 3 less damage | Teammates beside them can't be hurt | Replaces the Shield's 2, does not add to it. Does not protect the General. | General M | 11 |
+| Warrior | Being surrounded | Axe, Bow | +3 damage for each rival beside them | Hits everyone around them | The target counts if it stands beside them. As a legend every rival beside them takes the full hit. | Warrior | 64 |
+| General | The wall | Sword, Lance, Axe | Teammates beside them take 3 less damage, and they take 2 less themselves | Teammates beside them can't be hurt | Replaces the Shield's 2, does not add to it. The legend does not cover the General, who still takes 2 less. | General M | 11 |
 | Great Knight | The charge | Sword, Lance, Axe | +1 damage for each tile ridden before the hit | Hits everyone in the line they charge | Tiles actually moved that turn, up to their movement. | Great Knight M | 53 |
-| Paladin | Hit and run | Sword, Lance | Moves again after attacking | Can hit a second rival on the way out | With whatever movement is left. The second hit must be on someone else. | Paladin M | 7 |
+| Paladin | Hit and run | Sword, Lance | Moves again after attacking, their full distance | Can hit a second rival on the way out | It does not matter how far they moved before. The second hit must be on someone else. | Paladin M | 7 |
 | Wyvern Lord | Above it all | Sword, Lance | Flies over pits and fire. Arrows hit 5 harder | Arrows are harmless, and nobody can hit back | Flying also passes over rivals and pillars. | Wyvern Lord M | 33 |
 | Sniper | Safe shots | Bow | One more tile of range, and +10 critical chance against anyone who can't hit back | Shoots anyone they can see | Range 2 to 3. Can't hit back means off balance, already used their one answer, or out of reach. | Sniper M | 27 |
 | Ranger | The hunt | Sword, Bow | +4 damage to anyone held, frozen, lured or already attacked by a teammate this turn | Their first hit each turn also holds the target | Held means no movement on their next turn. They can still attack. The bonus does not grow if several apply. | Ranger M | 29 |
 | Rogue | Loose weapons | Sword | Once a fight, their hit or trap knocks a weapon onto the sand | Every hit and trap does | The rival fights on with 4 less attack. | Rogue | 51 |
 | Sage | Spreading it | Anima, Light, Staff | Attacks, spells and tricks also land on one neighbor of the target | They cover a whole patch of sand | The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it. | Sage M | 39 |
 | Druid | Draining | Dark, Anima, Staff | Heals for half the damage they deal | Heals for all of it, even past full health | Past full health stops at the 63 the game can store. | Druid M | 47 |
-| Mage Knight | Elements | Anima, Staff | Their own attacks always carry fire, frost or spark | All three at once | They choose with each attack. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
+| Mage Knight | Elements | Anima, Staff | Their own attacks always carry fire, frost or spark | Two at once with their first hit each turn | They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
 | Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival | Gets one fallen teammate back up, once a fight | The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
 | Valkyrie | Encouragement | Light, Staff | After they act, one teammate beside them hits 3 harder this turn | Reaches anyone on the sand | Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate. | Valkyrie | 76 |
 | Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. | Necromancer | 79 |
@@ -168,14 +168,11 @@ Tyler decided that the support Lord shares their class power with teammates in t
 
 ## Fixes to test
 
-Proposals after the first simulations. They are not in the rules above.
+Proposals after the simulations. They are not in the rules above.
 
 | Class | Fix |
 |---|---|
-| Mage Knight | As a legend, all three elements land only with their first hit each turn. Later hits carry one |
-| Warrior | +3 damage for each rival beside them, up from 2 |
-| General | They also take 2 less damage themselves. Shared, everyone in the square does too |
-| Paladin | After attacking they can move their full distance again, not only what is left. Shared, a teammate hits beside the Lord and gets well clear |
+| Valkyrie | Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it |
 
 ## Depends on something undecided, or needs watching
 
@@ -186,8 +183,10 @@ Proposals after the first simulations. They are not in the rules above.
 | Hexer | traps and troubles in the final fight rules | - |
 | Assassin | a price that fits the encore, which is the same prize | Close to a free encore, but about average in the simulator |
 | Berserker | - | Healing them makes them weaker, which should feel like a choice |
-| General | - | Adds almost nothing as a second class in the simulator. The legend only brings a weak class up to average |
+| Warrior | - | Adds only a little as a second class in the simulator |
+| General | - | The legend only brings a weak class up to average in the simulator |
+| Paladin | - | Adds only a little as a second class in the simulator |
 | Sage | - | Doubles every curse and enchantment |
-| Mage Knight | traps and troubles in the final fight rules | The legend is too strong: teams with one won 84 to 98% in the simulator, where 65% is average |
+| Mage Knight | traps and troubles in the final fight rules | All three elements at once won about 91% in the simulator, so the legend carries two. That wins 78%, level with their other legends |
 | Bishop | - | Overlaps with the Priest past |
-| Necromancer | - | Not too strong in the simulator. Sharing it with the support Lord is not tested yet |
+| Necromancer | - | Not too strong in the simulator. Nor is sharing it with the support Lord |
