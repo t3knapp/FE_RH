@@ -134,10 +134,12 @@ class RunRules(StageRules):
         fight.peak = max(fight.peak, fight.roar)
         if foe or not fight.keeps:
             return super().after_side(fight, foe)
-        moves = [(fight.best(u), u) for u in fight.live(False)]
-        (_, x, y, b), u = max(moves, key=lambda m: m[0][0])
-        ends = b is not None and fight.live(True) == [b] and fight.forecast(u, x, y, b)[1] >= b.hp  # even a graze would do
-        if fight.may_pay(self.cost, ends):
+        f = fight.copy()  # paid, and with the encore where it would go
+        f.roar -= self.cost
+        (_, x, y, b), u = max(((f.best(u), u) for u in f.live(False)), key=lambda m: m[0][0])
+        ends = b is not None and f.live(True) == [b] and f.forecast(u, x, y, b)[1] >= b.hp  # even a graze would do
+        u.x, u.y = x, y
+        if f.roar >= f.keeps or ends or f.safe and f.nobody_can_fall():
             super().after_side(fight, foe)
 
 
