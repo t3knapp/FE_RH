@@ -27,7 +27,7 @@ PLAIN = 5  # damage of a plain weapon
 LEVELS = (1, 3, 6, 9)
 BOUT = {1: 1, 3: 3, 6: 6, 9: 8}  # whose rivals a level meets, in warlord.py's tables
 # How much tougher rivals are, so that a team of random classes wins about 63%. From --even-out, then adjusted
-EVEN = {1: 0.87, 3: 1.46, 6: 1.63, 9: 1.65}
+EVEN = {1: 0.87, 3: 1.46, 6: 1.6, 9: 1.6}
 # Rivals resist magic as your own classes do in the library: about 0.4 of defense with a weapon, 1.5 times it with magic
 WARD = 0.4
 
@@ -49,7 +49,7 @@ def gap(a, b):
 class Gladiator(Unit):
     """can: the starter whose trick, and the classes whose powers, this fighter has. free: those with no limit left."""
 
-    __slots__ = "can free tr ember rode ench left boost bare raised lost used robbed again mercy downs hit held_one stormed".split()
+    __slots__ = "can free tr ember rode ench left boost bare raised lost used robbed again mercy downs hit held_one stormed last".split()
 
     def __init__(s, *a, can=(), free=()):
         super().__init__(*a)
@@ -57,6 +57,7 @@ class Gladiator(Unit):
         s.tr = {}  # {trouble: rivals' turns left}. Replaced, never changed, because planning copies fighters
         s.ench, s.left = None, 0
         s.ember = s.rode = s.boost = s.downs = 0
+        s.last = None  # the element a Mage Knight last put on this fighter
         s.hit = frozenset()  # the places of those who hit this fighter this turn
         s.bare = s.raised = s.lost = s.used = s.robbed = s.again = s.mercy = s.stormed = s.held_one = False
 
@@ -82,13 +83,16 @@ class ClassFight(Fight):
         return Gladiator(*u[:11], can=u[11] if len(u) > 11 else (), free=u[12] if len(u) > 12 else ())
 
     shared = frozenset()  # what a support Lord, always the first fighter, shares with the square around them
-    # Fixes being tried. None is in the class library yet
-    swarm = 2  # damage a Warrior adds for each rival beside them
-    sturdy = 0  # how much less a General is hurt
-    long_ride = False  # a Paladin rides on with their full movement, not what is left of it
-    one_storm = False  # a legendary Mage Knight's three elements come only with the first hit each turn
-    storm = 3  # how many elements a legendary Mage Knight's hit carries
-    either = False  # Hexers and Enchanters do a trick or attack, not both
+    # Working numbers of the class library. Change them here or with `changes` to try others
+    either = True  # Hexers and Enchanters do a trick or attack, not both
+    charges = 2  # hits an enchantment lasts
+    swarm = 3  # damage a Warrior adds for each rival beside them
+    sturdy = 2  # how much less a General is hurt
+    long_ride = True  # a Paladin rides on with their full movement, not what is left of it
+    one_storm = True  # a legendary Mage Knight carries more than one element only with the first hit each turn
+    storm = 2  # how many elements that hit carries
+    carry = "first"  # which hits of a Mage Knight carry an element: only the first each turn. "all": every one. "fresh": every one, but never the same twice running on one rival
+    banner = 3  # damage a Valkyrie adds for whoever is beside them, always. 0: the older rule, 3 for one teammate after acting
 
     def near_lord(s, u, x=None, y=None):
         lord = s.units[0]
@@ -153,6 +157,14 @@ class ClassFight(Fight):
         own = s.sturdy * s.has(b, "General")
         return own + max((3 if s.has(u, "General") else 2 if s.has(u, "Shield") else 0 for u in beside), default=0)
 
+    def guard(s, a, b):
+        """What b's defense or resistance takes off a hit by a."""
+        return b.res if a.k == "magic" else b.df
+
+    def extra(s, a, b):
+        """More damage for one of yours, for whoever builds on these rules."""
+        return 0
+
     def full(s, a, b):
         cover = s.cover(b)
         arrow = a.k.endswith("bow")
@@ -160,6 +172,9 @@ class ClassFight(Fight):
             return 0
         more = a.boost + EDGE * (a.left > 0)
         if not a.foe:
+            more += s.extra(a, b)
+            if s.banner:
+                more += s.banner * any("Valkyrie" in u.free or s.has(u, "Valkyrie") and gap(u, a) == 1 for u in s.live(False) if u is not a)
             more += 3 * (s.has(a, "Crusher") and not b.hit and not s.theirs)
             if s.has(a, "Spear") and gap(a, b) == 1:
                 more += 3 * any((u.x, u.y) == (2 * b.x - a.x, 2 * b.y - a.y) for u in s.live(a.foe) if u is not a)
@@ -174,7 +189,7 @@ class ClassFight(Fight):
             if "Hero" in a.free:
                 more += max(0, s.roar - 5)
         more += CRACK * ("cracked" in b.tr) + 5 * (arrow and s.has(b, "Wyvern Lord")) - cover
-        d = max(s.min_damage, a.pow + more - (b.res if a.k == "magic" else b.df))
+        d = max(s.min_damage, a.pow + more - s.guard(a, b))
         return (d + 1) // 2 if "blinded" in a.tr else d
 
     def luck(s, a, b):
@@ -257,16 +272,19 @@ class ClassFight(Fight):
         """Everything a's hit leaves on b besides damage."""
         if b.hp > 0 and s.has(a, "Mage"):
             b.ember = 2
-        if s.has(a, "Mage Knight"):
+        if s.has(a, "Mage Knight") and not (s.carry == "first" and a.stormed):
             if "Mage Knight" in a.free and not (s.one_storm and a.stormed):
                 a.stormed = True
                 jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
                 for kind in ELEMENTS if s.storm > 2 else ("fire", "spark" if jump else "frost"):
                     s.element(b, kind)
             else:  # * spark if it can jump, frost for whoever can't already reach somebody, else fire
+                a.stormed = True
                 close = any(s.in_range(b.k, gap(u, b)) for u in s.live(False))
                 jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
-                s.element(b, "spark" if jump else "fire" if close else "frost")
+                liked = ["spark"] * jump + (["fire", "frost"] if close else ["frost", "fire"])
+                b.last = next(kind for kind in liked if s.carry != "fresh" or kind != b.last)
+                s.element(b, b.last)
         s.disarm(a, b)
         if "Ranger" in a.free and not a.held_one:
             a.held_one = True
@@ -374,7 +392,7 @@ class ClassFight(Fight):
             if kind in HEXES:
                 s.trouble(f, kind)
             else:
-                f.ench, f.left = kind, 2
+                f.ench, f.left = kind, s.charges
 
     walls = 2  # * how much your side likes a tile beside a Shield or General, or beside whom one protects
 
@@ -383,7 +401,7 @@ class ClassFight(Fight):
             return 0
         beside = [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) == 1]
         wall = lambda f: bool((f.can | (s.shared if s.near_lord(f) else set())) & {"Shield", "General"})
-        return 2 * s.near_lord(u, x, y) + s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * (s.has(u, "Valkyrie") and any(not f.gone for f in beside))
+        return 2 * s.near_lord(u, x, y) + s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * (s.has(u, "Valkyrie") and any(s.banner or not f.gone for f in beside))
 
     # Instead of attacking: healing, and getting people up
 
@@ -495,7 +513,7 @@ class ClassFight(Fight):
             if b is not None and u.hp > 0 and s.has(u, "Paladin") and trick != "stay" and s.live(True):
                 s.ride_on(u, b, rest)
         u.rode = 0
-        if s.has(u, "Valkyrie") and u.hp > 0:  # * whoever hits hardest of those yet to act
+        if not s.banner and s.has(u, "Valkyrie") and u.hp > 0:  # * whoever hits hardest of those yet to act
             near = [f for f in s.live(False) if f is not u and not f.gone and ("Valkyrie" in u.free or gap(f, u) == 1)]
             if near:
                 max(near, key=lambda f: f.pow).boost = 3

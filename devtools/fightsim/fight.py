@@ -89,6 +89,10 @@ class Fight:
     def in_range(s, k, gap):
         return gap in RANGE.get(k, (1,))
 
+    def beats(s, a, b):
+        """Does a win the weapon triangle against b?"""
+        return BEATS.get(a.k) == b.k
+
     def full(s, a, b):
         """Damage of a plain solid hit."""
         return max(s.min_damage, a.pow - (b.res if a.k == "magic" else b.df))
@@ -119,7 +123,7 @@ class Fight:
         dmg, graze = full * s.times(a) if sure else full, (full + 1) // 2
         if b.br:
             dmg, graze = (dmg + 1) // 2, (graze + 1) // 2
-        trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
+        trips = not b.off and not b.br and (s.beats(a, b) or s.caught(a, x, y, b))
         return dmg, graze, pct, trips
 
     def spared(s, b):
