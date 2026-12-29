@@ -43,7 +43,8 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### The crowd ([details](arena/CROWD.md))
 - **Decided:** a crowd meter is at the heart of the game ("Crowd mechanic is sick").
-- **Proposed:** the roar runs from 0 to 10. Bold play raises it, waiting drains it. It pays you, throws gifts, and saves your fallen at 5 or more.
+- **Accepted for version 1** ("Yeah those seem fine for v1"): one pot from 0 to 10, starting at 3. Bold play raises it, waiting drains it. Spend 3 on an encore or a sure crit, or keep it at 5 so your fallen live. What is left after a win is coins.
+- **Being looked at:** whether saving is simply better than spending, and more ways to spend. Tyler: "We may need better ways to use it in a battle to balance if conserving is just plain better though."
 
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
@@ -51,7 +52,6 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Now: [Low Blows](arena/LOW_BLOWS.md),** both sets combined ([play it](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)). Tyler wants the Dirty Tricks part, and is keeping off balance "for now, we will try it out".
 - **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md).
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
-- **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 
 ### Break time ([four versions](arena/BREAK.md))
 - **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
@@ -152,8 +152,8 @@ Working title: **The Roar**.
 
 **The crowd**
 
-- **B6:** The roar starts at 3, or 4 with the noble fighting, stays between 0 and 10, and is always visible with the current verdict.
-- **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
+- **B6:** The roar starts every fight at 3, stays between 0 and 10, and is always visible with the current verdict.
+- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.

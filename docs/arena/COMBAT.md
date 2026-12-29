@@ -33,7 +33,7 @@ Tyler, 2026-12-28, on what to keep from Fire Emblem. This wins over anything bel
 
 ### Crits
 
-Tyler: "Yeah we need base crit and some classes will be built around it. I think situations that do certain crit we will need to be careful about it costing something for sure." The numbers and the price are Claude's proposal.
+Tyler: "Yeah we need base crit and some classes will be built around it. I think situations that do certain crit we will need to be careful about it costing something for sure." The numbers are Claude's proposal. Tyler accepted the price for version 1.
 
 - **Base chance:** a fighter's skill, in percent, so about 3 to 9 at first. Class, weapon and training add to it. The forecast shows it.
 - **It grows.** A weakish unit crits now and then, and a finished crit class does it often. That is part of the "growing into a monster" feeling Tyler wants.
@@ -46,6 +46,8 @@ Tyler: "Yeah we need base crit and some classes will be built around it. I think
 Why 3: in an early test, a price of 2 helped about twice as much and 4 hardly at all. Making the attacker end off balance instead looked like a price but set off chains of sure crits.
 
 ### Spending roar: encore and sure crits together
+
+The roar rules are in [CROWD.md](CROWD.md), accepted by Tyler for version 1. This is why the prices are what they are.
 
 **Encore now needs a roar of 4 or more, and still costs 3.** Before, 3 was enough, and fights start at 3, so it was there on turn one every time. Tyler: it "feels too free".
 
@@ -150,7 +152,7 @@ The roar also decides who lives, at 5 or more. So every encore is a bet with you
 
 ### Roar
 
-Changes to the table in CROWD.md: none to the numbers, and a counterattack earns nothing. Criticals still give 1, but now you make them happen.
+As in [CROWD.md](CROWD.md), except that this stored set has a free sure critical and an encore from 3 roar.
 
 ## One turn
 
@@ -206,7 +208,6 @@ Keeping normal turns removes the riskiest piece of the first version.
 
 ## If Tyler agrees, this changes
 
-- **CROWD.md:** the note on counterattacks
 - **TEAM.md:** the Huntmaster's gift (mark: the first hit unbalances), the Peerless (+15 critical), the Ghost (+20 avoid), the Reaper (counts counterattacks)
 - **BUILDS.md:** showpieces unbalance more easily instead of raising a critical chance, and Red Ribbon already gives up hitting back
 - **ARENAS.md:** starting tiles closer together
@@ -214,5 +215,4 @@ Keeping normal turns removes the riskiest piece of the first version.
 
 ## Questions for Tyler
 
-1. Is spending roar on an encore a good bet, or should the roar only protect people?
-2. Is no missing at all right, or do you want some luck back?
+1. Is no missing at all right, or do you want some luck back?
