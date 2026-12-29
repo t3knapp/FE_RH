@@ -20,6 +20,32 @@ The error is 4 to 6 points. Fights and losses are averages over all runs, includ
 - **Saving roar for the crowd pays off over a run:** 47% finish, against 35%.
 - **Careful play doubles the odds.** Careless takes the best-looking hit. The others think one turn ahead.
 
+These are from before paid crits stopped earning crit roar. Under the new rule the typical build finishes 37%, so the rivals stay as they are.
+
+## Is saving roar simply better than spending it?
+
+**No. Spending carelessly is worse than saving, but a careful spender does at least as well as the saver.** 300 runs a plan, 200 with a shop.
+
+| How you pay roar | Finishes | With a shop | Teammates lost | Roar left after a win | Coins at the end |
+|---|---|---|---|---|---|
+| Whenever you can | 37% ±5 | 46% ±7 | 3.0 | 2.9 | 39 |
+| Never | 46% ±6 | 53% ±7 | 2.2 | 6.6 | 66 |
+| Only if 5 is left, or it ends the fight | 45% ±6 | not run | 2.2 | 4.5 | 53 |
+| Only when it looks better after the rivals' reply | 52% ±6 | 62% ±7 | 2.1 | 5.5 | 61 |
+
+- **Spending is a skill.** The thinker finishes 15 points more than the careless spender. The lead over never spending, 6 and 9 points, is about the size of the margin.
+- **It still mostly saves.** The thinker ends 64% of won fights at 5 or more, the careless spender 12%, the saver 85%.
+- **Roar gets high in about half of fights at most.** It reaches 7 in 44% of the thinker's fights and 8 in 29%.
+- **Coins barely punish spending well:** 61 against 66.
+
+**How it was tested**
+
+- **Control:** same seeds, starting teams, rivals and shop for every plan. Only how roar is paid differs. What happens later in a run then follows from that.
+- **The thinker** compares each purchase with not buying, by playing out the rivals' next turn, and values each roar kept. How much was picked on 180 other runs.
+- **The shop** is a stand-in: a set of good gear for 10, 10 and 20 coins before fights 3, 6 and 9. Purses are 3, 5 and 7, plus 1 for each roar left.
+- **What balanced means here:** the best plan should both spend and save. If never spending came first, the things to buy would be too weak. If spending whenever you can came first, 5 roar would protect too little.
+- **What it can't show:** a person's plans over several turns, Chants, items, or a team built to spend.
+
 ## How it is tuned
 
 The aim was a typical team winning about 95% of the six ordinary fights and 80% of the three big ones (Claude's proposal). Each fight's rivals were tuned against the teams that really reach it. Typical runs then won:

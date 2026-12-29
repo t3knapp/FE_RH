@@ -14,7 +14,7 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
 - Losing someone leaves a hole. Filling it costs a rest action ([BREAK.md](BREAK.md)).
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.
-- **Each one has:** a name, an origin, a starting class and one quirk. Past Lives, still being designed, would add two pasts.
+- **Each one has:** a name, an origin, a starting class and one quirk. [Past Lives](PAST_LIVES.md), proposed for version 1, adds two pasts.
 
 **Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 
@@ -104,9 +104,9 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 
 | Kind | Tier | Uses | Price | Notes |
 |---|---|---|---|---|
-| Training | None | Endless | Free | Weak. You are never unarmed |
-| Iron | Common | 20 | 5 | Fine |
-| Steel | Uncommon | 15 | 10 | Strong, heavy |
+| Training | None | Endless | Free | 3 weaker than steel. Only for when you have nothing else |
+| Steel | Common | 15 | 5 | The floor. Everyone starts with it |
+| Fine | Uncommon | 15 | 10 | 2 stronger than steel |
 | Oddities | Uncommon | 10 | 10 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
 | Showpiece | Rare | 8 | 20 | A killer weapon: criticals, and so roar |
 

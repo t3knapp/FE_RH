@@ -99,7 +99,7 @@ Chosen at the start of a run, after your first freedom. Harder rules, and a mark
 
 - **Vow of Silence:** no demands are shown
 - **Vow of Mercy:** you may never finish a captain
-- **Vow of Iron:** no steel, no showpieces
+- **Vow of Steel:** nothing better than plain steel
 - **Vow of the Few:** never more than three on the team
 - **Vow of the Unloved:** thumbs up needs 7, not 5
 

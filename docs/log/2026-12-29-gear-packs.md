@@ -1,0 +1,3 @@
+# 2026-12-29 - Gear packs, relics and consumables
+
+Tyler accepted the pack themes for version 1 and asked for magic to be spread through them. Thirteen packs are in `docs/arena/PACKS.md`, and a first draft of consumables is in `docs/arena/CONSUMABLES.md`. Tyler wants relics that are strong without trivializing the run, some boosting a house or a past, and one that is just big stats. Eleven are drafted in `docs/arena/RELICS.md`. Still Claude's proposals: poisoned weapons leaving the loot, and killer weapons at +20 critical. Next: Tyler's word on the relics, then the charms that aren't in packs.

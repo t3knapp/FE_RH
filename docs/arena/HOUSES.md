@@ -260,15 +260,15 @@ The sand matters early. There may be only one pack before fight 3, which is two 
 | **Crit weapons** | Frenzied | +15 critical chance, criticals hit for triple | Criticals also strike everyone beside the target |
 | **Bows and thrown weapons** | Spitter | One more tile of reach, but 2 less damage from there | Two more, same cost |
 | **Reavers** | Turncoat | Always wins the triangle against swords, lances and axes | And those it beats can't hit back |
-| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Its bites also poison everyone beside the target |
+| **Trick weapons** | Nasty | Its first bite each turn leaves the trouble it ate, such as burning | Every bite does |
 | **Tomes** | Runed | Hits resistance instead of defense | Magic does half damage to it |
 | **Staves** | Leech | Heals for half the damage it deals | The rest of the pack heals too |
 
-**Open: does the poison stay?** Tyler shelved the separate poison build for fights on 2026-12-29, and hasn't said anything about this form. It keeps its own simple poison, and we look again when the fight rules are settled. The same goes for the Slow Death pack below. Its legend no longer lasts until the fight ends, because poison that never fades made running away nearly as good as attacking in simulated fights (68% wins against 76%).
+**Poison is out.** Tyler, 2026-12-29: "Take poison weapons out." The Venomous form went with it, and Nasty is its replacement, a proposal nobody has simulated. The results below still have Venomous, and Slow Death with poison.
 
 The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
 
-Trick weapons come later, with the fight rules. A relic gives the best claws there are.
+A relic gives the best claws there are.
 
 ### The beasts
 
@@ -336,7 +336,7 @@ None of this is a rule.
 | Pack | Beasts and food | How it wins | What beats it |
 |---|---|---|---|
 | **The Feeding Frenzy** | A Hound, Bones and a Dead one on **crit weapons**, then **staves**. A Duelist Lord with a sword | Three Duelists, so sword criticals knock weapons onto the sand. The pack eats them, heals and keeps going | Iron Wall. Teeth bounce off armor |
-| **The Slow Death** | A Spider, a Dead one and an Eye on **horse-killers** and **poison** | Slow them, poison them, and let it work. Nothing gets away | The Coven's magic, and a crowd that wants blood |
+| **The Slow Death** | A Spider, a Dead one and an Eye on **horse-killers** and **trick weapons** | Slow them, burn them, and let it work. Nothing gets away | The Coven's magic, and a crowd that wants blood |
 | **The Raid** | Two Winged and a Horned on **tomes** and **armor breakers** | Over the pits and onto the back line in one turn, hitting whatever is weakest about them | Long Reach. Arrows hurt |
 
 The first one is the kind of loop we want: past, form and food all feed each other.
@@ -350,7 +350,6 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 | Feeding from the Lord's hand | The Lord gives up their attack, and must be on one of the four tiles beside the beast. Heals the same |
 | When claws grow | At once |
 | When forms change | Only between fights, at levels 3 and 6 |
-| Poison | 3 damage at the start of each of the rival's next two turns. A new hit restarts it and doesn't add up |
 | Half movement | Rounded down, for the rival's next turn |
 
 ### Where it could go wrong

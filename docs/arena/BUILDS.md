@@ -1,5 +1,7 @@
 # Builds, custom weapons and charms
 
+> **Older draft.** The weapons and charms that made it into gear packs are in [PACKS.md](PACKS.md), which wins where the two differ. Tempering is proposed to go ([REWARDS.md](REWARDS.md)).
+
 Tyler, 2026-12-28: "The builds are gonna require custom items and some new mechanics I think."
 
 Yes, and the game can take it. The trick is to add **a few new mechanics and use each one everywhere**, not one special rule per item.
