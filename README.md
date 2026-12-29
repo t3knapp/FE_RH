@@ -17,7 +17,8 @@ Starting point for new projects. Click **Use this template** to create a new rep
 
 - `CLAUDE.md` - the rules every session follows
 - `docs/DESIGN.md` - design doc skeleton, starts as `DRAFT`
-- `docs/PROGRESS.md` - session handoff log
+- `docs/PROGRESS.md` - where things stand now
+- `docs/log/` - what happened, one file per entry
 - `docs/DECISIONS.md` - decision log
 - `docs/BACKLOG.md` - things noticed but not in scope
 - `.github/pull_request_template.md` - PR checklist with blockers and review notes
