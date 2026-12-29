@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - About 1 run in 3 succeeds
+
+- **Decided by Tyler, for now:** "Yeah 1/3 sounds okay for now", for a decent run
+- **Proposed by Claude:** easier road fights and three hard big ones, and better than half for a strong build (`arena/RUN.md`)
+- **Why:** with every fight at 80%, only about 1 run in 5 finishes
+- **Alternatives, not picked:** a second chance for the noble (kept in reserve), or a noble who only dies if the whole team loses
+
 ## 2026-12-29 - Legends are rare
 
 - **Why:** Tyler: "Yeah I feel like it should be rare." On levels alone, everyone who survives to the last fight would become one.
