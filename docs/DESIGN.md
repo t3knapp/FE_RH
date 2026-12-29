@@ -43,7 +43,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### The crowd ([details](arena/CROWD.md))
 - **Decided:** a crowd meter is at the heart of the game ("Crowd mechanic is sick").
-- **Proposed:** the roar runs from 0 to 10. Bold play raises it, waiting drains it. It pays you, throws gifts, and saves your fallen at 5 or more.
+- **Accepted for version 1** ("Yeah those seem fine for v1"): one pot from 0 to 10, starting at 3. Bold play raises it, waiting drains it. Spend 3 on an encore or a sure crit, or keep it at 5 so your fallen live. What is left after a win is coins.
+- **Chants** ([list](arena/CHANTS.md)): Tyler's idea. You buy things that change what roar does. Decided: three slots to start, and extra turns stay at one a turn. Twelve to start from ("all sound okay for a start"), to be graded in the simulator and put in five tiers: common, uncommon, rare, legendary, relic.
+- **Being looked at:** whether saving is simply better than spending, and more ways to spend. Tyler: "We may need better ways to use it in a battle to balance if conserving is just plain better though."
 
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
@@ -51,14 +53,15 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Now: [Low Blows](arena/LOW_BLOWS.md),** both sets combined ([play it](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)). Tyler wants the Dirty Tricks part, and is keeping off balance "for now, we will try it out".
 - **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md).
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
-- **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 
 ### Break time ([four versions](arena/BREAK.md))
 - **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
 - **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
-- **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
+- **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, relic packs and consumables as rewards ([draft](arena/REWARDS.md)).
+- **Decided:** loot has five tiers. Common is white, uncommon green, rare blue, legendary yellow and relic red. Chants use the same five.
+- **Decided:** Chants, bought during a run, change what roar can do. Three slots to start. How you get them is [a working proposal](arena/RUN.md#chants).
 - **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
 - **Decided:** someone you let go leaves nothing behind.
 - **Leaning:** one shop before each circuit's big fight ([prices and purses](arena/RUN.md)).
@@ -82,7 +85,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
 - **Decided, for now:** about 1 decent run in 3 succeeds ([how](arena/RUN.md)).
-- **Decided:** win the tournament and you go free, with everyone on your team who survives it. Coins only buy gear.
+- **Decided:** win the tournament and you go free, with everyone on your team who survives it. Coins buy gear and Chants, never freedom.
 - **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
 - **Proposed:** nine fights in three circuits, about an hour, six routes in each. Coins from purses and roar, spent at one shop before each big fight.
 
@@ -152,8 +155,8 @@ Working title: **The Roar**.
 
 **The crowd**
 
-- **B6:** The roar starts at 3, or 4 with the noble fighting, stays between 0 and 10, and is always visible with the current verdict.
-- **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
+- **B6:** The roar starts every fight at 3, stays between 0 and 10, and is always visible with the current verdict.
+- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
@@ -216,7 +219,7 @@ Working title: **The Roar**.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
-- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables and mending.
+- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables, Chants and mending.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.

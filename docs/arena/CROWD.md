@@ -8,26 +8,49 @@ Good Fire Emblem play is often slow: stand in a doorway and let them come. In an
 
 ## The roar
 
-A meter from 0 to 10, always on screen. It starts each bout at 3, or 4 if your noble is fighting.
+**Version 1.** Tyler, 2026-12-29: "Yeah those seem fine for v1." These are the rules for every ordinary Lord. They win over any other page that disagrees.
 
-| What happens | Roar |
+**Roar is one pot. Spend it to win faster, or keep it at 5 so your people live.** It runs from 0 to 10, is always on screen, and starts every fight at 3.
+
+| Goes up | Roar |
 |---|---|
-| You down someone on **your** turn | +1 |
-| A critical hit, or a shove into a hazard | +1 |
-| Every fighter you brought has attacked at least once | +1, once |
+| You down a rival | +1 |
+| You land a critical | +1 |
+| A rival steps on your trap | +1 |
+| You undo a rival with three different troubles | +2 |
 | You meet the crowd's demand | +2 |
+| You finish a beaten captain | +2 |
+
+| Goes down | Roar |
+|---|---|
 | Each new turn, from turn 2 | -1 |
-| You end a turn without attacking | -1 more |
+| Nobody on your team attacked in the turn before | -1 more |
+| You spare a beaten captain | -1 |
 
-Someone who dies attacking you, on *their* turn, earns nothing. That one line is what kills turtling.
+- **They add up.** A critical that downs someone gives 2.
+- **A critical you paid for earns nothing for being a critical,** only for the down. Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure."
+- **Hitting back never pays,** not even with a critical or when it downs them. That kills turtling.
+- **What traps and fire do on the rivals' turn pays only if someone of yours attacked that turn,** so hiding behind them earns nothing.
+- **Tricks alone don't count as attacking.**
 
-**What it does**
+| Spend it on | Cost |
+|---|---|
+| **Encore:** someone who has gone goes again. Once a turn | 3, and you need at least 4 |
+| **A sure critical** on someone off balance | 3 |
 
-- **At 5 or more, your fallen live.** See the verdict below.
-- **At 8 or more, they throw gifts.** Once per bout a weapon or a healing item lands on the sand, on a tile marked the turn before. The other team can walk over and take it.
-- **At the end, it is your pay.** See [RUN.md](RUN.md).
+| What it does | When |
+|---|---|
+| **Your fallen live.** See the verdict below | At 5 or more |
+| **They throw a gift.** Once a fight a weapon or a healing item lands on the sand, on a tile marked the turn before. The rivals can take it too | At 8 or more |
+| **It pays you.** Each point left is one coin, on top of the purse ([RUN.md](RUN.md)). A lost fight pays nothing | After a win |
 
-A lively win ends around 7. A careful one, built on counterattacks, ends near 2.
+Roar doesn't carry over to the next fight. Chants, which you buy to change these rules, are in [CHANTS.md](CHANTS.md).
+
+**Why 3 for everyone at the start:** an earlier draft gave 4 when your noble fights. An encore needs 4, so it would be there on turn one every time, which Tyler found "too free". Anything that raises the start has the same problem, such as the Beloved epithet in [TEAM.md](TEAM.md). That one needs another gift or its own limit.
+
+**Dropped:** +1 once everyone has attacked. No playable fight had it, and it punishes tricksters, who often skip attacking.
+
+**Not played yet:** the demand, gifts, captains who kneel, and coins.
 
 ## The demand
 
@@ -72,6 +95,7 @@ Every fighter can **shove** someone next to them, friend or enemy, one tile stra
 - **Into spikes:** 8 damage. **Into fire:** whatever the fire does. **Into a wall or another fighter:** nothing moves.
 - **Into a pit or deep water:** out of the bout. For them, it counts as a win, but their weapon goes down too. For yours, no verdict: they climb out wounded.
 - Captains cannot be shoved into a pit until they are under half health.
+- Shoving a rival into a hazard would give +1 roar.
 - Shoving a friend is how you save someone from fire, or give them a tile of extra reach.
 
 Small arenas plus shoving turn position into a weapon. A weak fighter in the right place beats a strong one in the wrong place.

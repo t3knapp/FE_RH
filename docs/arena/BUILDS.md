@@ -19,7 +19,7 @@ Everything new in combat is one of these. Learn six words and you can read every
 
 ## Trick weapons
 
-They cost more, break sooner and hit softer than plain steel. You buy the trick.
+They are uncommon and cost the same as plain steel, but break sooner and hit softer. You buy the trick.
 
 | Weapon | Type | Keyword |
 |---|---|---|
