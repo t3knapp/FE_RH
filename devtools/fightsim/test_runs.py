@@ -149,6 +149,15 @@ class Roar(unittest.TestCase):
         f = self.fight("careful or safe", 4, (2, 1, 90), (6, 5, 90), hp=blow + 1)
         self.assertTrue(f.sure(f.units[0], f.units[1]), "the other is out of reach")
 
+    def test_an_encore_is_safe_only_if_it_is_where_it_ends(self):
+        """The encore itself can walk someone into reach."""
+        for far, buys in (((4, 1), False), ((2, 1), True)):
+            f = self.fight("careful or safe", 4, (*far, 90), hp=1, off=False)
+            f.units[0].mv = 4
+            f.units[1].pow = f.units[0].df + (5 if buys is False else 0)
+            f.mechanic.after_side(f, False)
+            self.assertEqual(f.notes["encores"], int(buys), far)
+
     def test_the_highest_roar_of_a_fight_is_kept(self):
         f = self.fight("saves roar", 6, (2, 1, 5), off=False)
         f.rnd = type("Dice", (), {"random": lambda _: 0.0})()
