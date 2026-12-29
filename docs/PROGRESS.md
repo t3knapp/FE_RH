@@ -6,7 +6,7 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** Tyler on what someone you let go leaves behind, then shops and coins. Then settle the fight rules. Beast claws at level 6 wait for the item packs. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** Tyler on shops and coins. Then settle the fight rules. Beast claws at level 6 wait for the item packs. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
@@ -72,3 +72,5 @@
 2026-12-29 - Tyler decided beasts can eat weapons off the ground mid-fight. Claws are one step weaker than the real weapon. The exact rules went to the simulator thread.
 
 2026-12-29 - Tyler settled that the crowd decides who lives in a won fight, with roar unchanged. Drafted what hurt means, and Tyler's rest choice: one of three actions, where replacing the dead costs one. The simulator found beasts far too weak, so claws went up to 7, 10 and 13. Then Tyler settled recruits: one roll of three fills every gap, at about the team's level with middling gear. Next: what someone you let go leaves behind, then shops and coins.
+
+2026-12-29 - Tyler: someone you let go leaves nothing behind. Next: shops and coins. Rests now cover hiring and healing, so the coin budget in `docs/arena/RUN.md` needs new numbers.

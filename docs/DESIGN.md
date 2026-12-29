@@ -60,7 +60,8 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
 - **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
-- **Open:** what a leaver leaves behind, and shops and coins.
+- **Decided:** someone you let go leaves nothing behind.
+- **Open:** shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
