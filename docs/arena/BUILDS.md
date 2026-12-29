@@ -59,7 +59,7 @@ One per fighter, never for sale. They come from patrons, returning champions and
 
 ## Builds that click
 
-The fun is finding a combination that feels unfair. Marks, epithets, charms, weapons and arenas should keep producing them. Some I'm aiming for:
+The fun is finding a combination that feels unfair. Classes, epithets, charms, weapons and arenas should keep producing them. Some I'm aiming for:
 
 | Build | Pieces | What it does |
 |---|---|---|

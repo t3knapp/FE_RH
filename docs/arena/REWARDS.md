@@ -40,9 +40,9 @@ Levels replace marks, so these need rework in their own step:
 
 | Where | What it said | What happens to it |
 |---|---|---|
-| TEAM.md, classes | Recipes of 3 and 7 marks | Goes. You pick from two or three classes. The class thread has this |
-| TEAM.md, GROWTH.md, legend | Ten marks and two epithets | Level 9, and maybe the epithets |
-| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Arrive at about the team's level, set per stage ([table](BREAK.md)) |
+| TEAM.md, classes | Recipes of 3 and 7 marks | Done. You pick from three classes, then add one you turned down |
+| TEAM.md, GROWTH.md, legend | Ten marks and two epithets | Done. Level 9. Whether it also needs epithets is still open |
+| GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Done. They arrive at about the team's level, set per stage ([table](BREAK.md)) |
 | RUN.md, festival | Two marks after fights 3 and 6 | Not needed. Everyone promotes around then anyway |
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
 | HOUSES.md, the Banner | Gives a mark to a fighter | Dropped. The Banner shares a class power instead |

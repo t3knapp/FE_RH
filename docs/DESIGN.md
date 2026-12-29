@@ -62,7 +62,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
-- **Being replaced:** training marks and class recipes. Levels and a pick at each promotion take their place, and the class step works out the classes.
+- **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
 - **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, a last legend step, charms and trick weapons.
 
 ### Past Lives ([design](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd))
@@ -172,7 +172,7 @@ Working title: **The Roar**.
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
 - **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
-- **B23:** A first class fighter who reaches the champion level promotes the same way.
+- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
 - **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
@@ -215,7 +215,7 @@ Working title: **The Roar**.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion who reaches the legend level, with two epithets, becomes a legend, if unlocked, and gains the power listed for that class.
+- **B57:** A champion who reaches the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Whether it also takes two epithets is open.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
