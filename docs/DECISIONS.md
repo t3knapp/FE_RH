@@ -39,7 +39,7 @@
 ## 2026-12-29 - A bar and challenges open things
 
 - **Decided by Tyler:** "Yeah mix, lock some of the relics behind challenges". A bar that fills every run opens houses and packs, and challenges open extras. On strength: "unlocks will give options and it's okay if some are stronger naturally"
-- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`)
+- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`). Tyler gave the pace, about 11 runs to open everything, a thumbs-up
 - **Why:** a lost run still gets you somewhere, and challenges are a reason to try a strange build
 - **Alternatives rejected:** only a bar, which can feel like a grind, and only challenges, where you can get stuck
 

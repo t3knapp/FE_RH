@@ -21,7 +21,7 @@
 | **5. Past Lives** | The idea is decided. [Eight pasts](arena/PAST_LIVES.md) are proposed for version 1 | Tyler, on the eight and the name |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are accepted for version 1. The other charms are next | Tyler, on killer weapons |
-| **8. Progression:** what is there in the first run, and what unlocks | [Drafted](arena/PROGRESSION.md): a bar for every run, and challenges. The mix is decided, the details are proposals | Tyler, on the pace and the challenges |
+| **8. Progression:** what is there in the first run, and what unlocks | [Drafted](arena/PROGRESSION.md): a bar for every run, and challenges. The mix and a pace of about 11 runs are accepted, the details are proposals | Tyler, on the challenges |
 | **9. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
 | **Later: the UI** | "Much later but very important" (Tyler) | The same |
@@ -304,7 +304,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **Step 5:** the eight pasts proposed for version 1, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** the charms that aren't in packs, and the prices and limits of the consumables.
-- **Step 8:** whether about 11 runs to open everything feels right, and which challenges to change.
+- **Step 8:** which challenges to change.
 - **Any time:** tone (grim, or a bit of swagger) and who the empire is and why your house fell.
 
 **Risks**

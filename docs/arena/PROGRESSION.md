@@ -8,11 +8,12 @@
 - **Unlocks are options, and some may be stronger:** "I think unlocks will give options and it's okay if some are stronger naturally".
 - **The first run is simple:** "I want the game to feel simple to start, showcasing the crowd mechanics and other core features. Maybe a few backgrounds and how to buy things in a first run. As you unlock you get weird houses, more specific weapons and characters to round it out."
 - **The order of the houses:** Warlord, Beastmaster, Standard Bearer, Crowdpleaser.
+- **About 11 runs to open everything,** for someone who wins about 1 run in 3. Tyler gave this a thumbs-up on 2026-12-29.
 - Some classes and the higher tier are locked. Vows, new arenas and twists, and small upgrades are in.
 - Champions from winning teams return as rare rivals leading a team, with a symbol on their name card and a small boost in stats and items over their team.
 - Patrons are optional side goals, with extra difficulty or a penalty for failing. They live in [RUN.md](RUN.md).
 
-**Everything else here is a proposal:** what is in the first run, the steps, the points and every challenge.
+**Everything else here is a proposal:** what is in the first run, the steps, how the points are split and every challenge.
 
 ## Rules
 
