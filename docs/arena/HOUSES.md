@@ -143,7 +143,7 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Druid** | Heal for half the damage they deal | Strong for everyone |
 | **Mage Knight** | Their attacks carry fire, frost or spark | Strong. Waits for the fight rules |
 | **Bishop** | Healing reaches every teammate within 2 tiles, **and downing a rival heals them for 5** | Was useless without a staff |
-| **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
+| **Valkyrie** | **Teammates beside them** hit 3 harder, always on | Was useless without a staff. Now packing together pays |
 | **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Good, and not too strong in the simulator |
 
 **Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
@@ -161,10 +161,10 @@ Each fight was played by a computer and counts as won only if the Lord lives. Th
 | Hero, Mage Knight, Great Knight | +10 to +12, give or take 5 to 8 |
 | Sage, Necromancer, Bishop, Rogue, Berserker, Warrior, Paladin | +6 to +9, give or take 5 to 11 |
 | Wyvern Lord, Ranger, Swordmaster, Druid, Assassin | +3 to +4, give or take 5 to 7. Not proven useful yet |
-| **Valkyrie** | **+1, give or take 5. The clear miss** |
+| **Valkyrie** | **+1, give or take 5. The clear miss, with its old power** |
 
 - **A Mage Knight Lord wins most often,** 86%. The Necromancer and Assassin, our two worries, are not too strong when shared.
-- **The Valkyrie gets another try.** The class thread suggests something simpler, not tested yet: teammates beside them always hit 3 harder.
+- **The Valkyrie has a new power since,** teammates beside them always hit 3 harder. Shared, it gains 5 points, give or take 6, where the old one lost 2. Better, but not proven.
 - **Before level 3,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two fights, so I'd leave it.
 - **Leaves out** pits, gear, Past Lives and more than one fight in a row. The Wyvern Lord can't shine without pits to fly over, and a person may place the team better than the computer does.
 
