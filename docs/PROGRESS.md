@@ -13,6 +13,8 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
+2026-12-29 - Tyler settled the level 6 pick (a class turned down at level 3) and wants a visible change at every pick. Listed the art that takes in `docs/arena/classes/looks.md`. Nothing drawn. Next: Tyler on how far the champion look goes, and the simulation results.
+
 2026-12-29 - Drafted 28 arena classes with stats, powers and promotion paths (`docs/arena/classes/`). The simulator thread is testing them. Next: Tyler on the level 6 pick, then tweak the paths.
 
 2026-12-28 - Tyler shelved The Long Siege and pitched a gladiator arena roguelike. Drafted the whole design on paper. Checked arena layouts, class pacing and the coin budget with throwaway scripts. Next: Tyler's reactions.

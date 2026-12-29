@@ -1,6 +1,6 @@
 # Arena classes
 
-A proposal, not played, and nothing in it is approved. Full records are in `data/classes.json`, and [stats.md](stats.md) explains the numbers. It replaces the class and mark recipes in [TEAM.md](../TEAM.md) once Tyler agrees. These files are generated: edit `arena/classes/scripts/classes.py` in the project files and run `build.py` there.
+A proposal, not played, and nothing in it is approved. Full records are in `data/classes.json`, and [stats.md](stats.md) explains the numbers. It replaces the class and mark recipes in [TEAM.md](../TEAM.md) once Tyler agrees. These files are generated: edit `arena/classes/scripts/classes.py` in the project files and run `build.py` there. [looks.md](looks.md) says how fighters change with each pick.
 
 ## Promotion paths
 
