@@ -13,12 +13,15 @@ from statistics import mean
 
 import stages
 from classes import ClassFight
-from fight import fights
-from stages import STAGES, StageRules
+from fight import RANGE, TWICE, fights
+from stages import STAGES, Case, StageRules
 
 BIG = (3, 6, 9)  # the fights that end a circuit
 FULL = 4
 CASES = {name: case for name, case in stages.CASES.items() if not case.short}
+CASES |= {"careful": Case(keeps=5), "careful or safe": Case(keeps=5, safe=True)}
+PURSE = (3, 5, 7)  # coins for a win in each circuit, plus one for each roar left
+PRICE = {3: 10, 6: 10, 9: 20}  # * the shop before these fights sells one step up: steel, steel, a showpiece (TEAM.md)
 # How tough the rivals of each fight are. From --tune
 TOUGH = (.57, .81, 1.36, 1.1, 1.36, 1.6, 1.31, 1.27, 1.53)
 
@@ -31,6 +34,7 @@ class Fighter:
     lessons: int = 0  # levels beyond one a fight
     taught: int = 0  # the circuit of their last extra lesson
     recruit: bool = False
+    bought: bool = False  # holds good gear from the shop
 
 
 # Between fights
@@ -83,13 +87,37 @@ def road(team, fight, r, had):
 # Fights
 
 class RunFight(ClassFight):
-    """Remembers whom the crowd saved."""
+    """Remembers whom the crowd saved and how high roar went, and can be careful about paying it."""
 
     kept = frozenset()  # replaced, never changed, because planning copies fights
+    peak = keeps = 0
+    safe = False
+
+    def sure(s, a, b, reply=False):
+        if not super().sure(a, b, reply):
+            return False
+        crit = s.full(a, b) * s.times(a)
+        return s.may_pay(s.crits.sure_cost, s.live(True) == [b] and ((crit + 1) // 2 if b.br else crit) >= b.hp)
+
+    def may_pay(s, cost, ends):
+        return not s.keeps or ends or s.roar - cost >= s.keeps or s.safe and s.nobody_can_fall()
+
+    def nobody_can_fall(s):
+        """Not even if every rival near enough hits the same one of yours. * Lucky crits and pillars in the way don't count."""
+        def most(r, u):
+            near = abs(r.x - u.x) + abs(r.y - u.y) <= (0 if r.still else r.mv) + max(RANGE.get(r.k, (1,)))
+            return near * s.full(r, u) * (1 + (r.spd - u.spd >= TWICE))
+
+        return all(sum(most(r, u) for r in s.live(True)) < u.hp for u in s.live(False))
+
+    def result(s):
+        return {**super().result(), "peak": max(s.peak, s.roar)}
 
     def blow(s, a, b, reply):
         saved, dead = s.saved, s.dead
+        s.peak = max(s.peak, s.roar)  # before a sure crit takes some
         out = super().blow(a, b, reply)
+        s.peak = max(s.peak, s.roar)
         if s.saved > saved:
             s.kept |= {s.units.index(b)}
         elif s.dead > dead:  # someone can be saved, raised and killed in one fight
@@ -101,37 +129,60 @@ class RunFight(ClassFight):
         return [u.hp / u.max if u.hp > 0 else 0 if i in s.kept else None for i, u in enumerate(s.units) if i < s.mine]
 
 
+class RunRules(StageRules):
+    def after_side(self, fight, foe):
+        fight.peak = max(fight.peak, fight.roar)
+        if foe or not fight.keeps:
+            return super().after_side(fight, foe)
+        moves = [(fight.best(u), u) for u in fight.live(False)]
+        (_, x, y, b), u = max(moves, key=lambda m: m[0][0])
+        ends = b is not None and fight.live(True) == [b] and fight.forecast(u, x, y, b)[1] >= b.hp  # even a graze would do
+        if fight.may_pay(self.cost, ends):
+            super().after_side(fight, foe)
+
+
 def member(f, fight, case, noble):
     """As the engine wants them. A recruit brings middling gear, or takes over what the dead left if that is better.
 
     * Only the noble becomes a legend, and only for the last fight: it takes two epithets, and recruits never bring one.
     """
     gear = next(s for s in reversed(STAGES) if s.fight <= fight).gear
-    attack = max(gear["mid"], gear[case.gear]) if f.recruit else gear[case.gear]
+    attack = max(gear[case.gear], gear["mid"] if f.recruit else 0, gear["good"] if f.bought else 0)
     return stages.member(random.Random(f.seed), fight + f.lessons, case.powers, attack, noble and fight == 9)
 
 
 def battle(team, fight, case, tough, seed, planner=True):
     yours = [member(f, fight, case, i == 0) for i, f in enumerate(team)]
-    f = RunFight(stages.board(random.Random(seed), yours, fight, tough), StageRules(case.spends), seed * 7 + 1, planner)
-    f.mine = len(team)
+    f = RunFight(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner)
+    f.mine, f.keeps, f.safe = len(team), case.keeps, case.safe
     for u, who in zip(f.units, team):
         u.hp = max(1, round(u.max * who.health))
     return f
 
 
-def play_run(seed, name, tough, planner=True, battle=None):
-    """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there."""
+def play_run(seed, name, tough, planner=True, battle=None, shop=False):
+    """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there.
+
+    shop: coins buy good gear, a set at a time. The noble gets the first, and what the dead held goes to the next in line.
+    """
     play = battle or globals()["battle"]
     r = random.Random(seed)
     team = [Fighter(r.randrange(10**9)) for _ in range(3)]
-    out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter(), "team": None}
+    out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter(), "team": None,
+           "roar": [], "peak": [], "coins": 0}
+    sets = 0
     for fight in range(1, len(tough) + 1):
         out["reached"] = fight
+        while shop and fight in PRICE and out["coins"] >= PRICE[fight] and sets < FULL:
+            out["coins"] -= PRICE[fight]
+            sets += 1
+        team = [replace(f, bought=i < sets) for i, f in enumerate(team)]
         out["sizes"].append(len(team))
         out["health"].append(mean(f.health for f in team))
         f = play(team, fight, CASES[name], tough[fight - 1], r.randrange(10**9), planner)
-        won, left = f.play()["win"], f.standing()
+        q = f.play()
+        won, left = q["win"], f.standing()
+        out["peak"].append(q.get("peak", 0))
         out["lost"] += left[1:].count(None)
         out["saved"] += sum(h == 0 for h in left)
         out["wins"].append(bool(won and left[0] is not None))
@@ -139,6 +190,9 @@ def play_run(seed, name, tough, planner=True, battle=None):
             out["ended"] = "the noble died"
             return out
         out["won"] += won
+        if won:
+            out["roar"].append(q.get("roar", 0))
+            out["coins"] += (PURSE[(fight - 1) // 3] + q.get("roar", 0)) * (fight < 9)  # the last one pays in freedom
         team = settle(team, left)
         if fight == 9:
             out["finished"] = bool(won)
@@ -157,8 +211,8 @@ def _run(job):
     return play_run(*job)
 
 
-def play(pool, name, n, tough=TOUGH, planner=True, first=0):
-    return pool.map(_run, [(first + i, name, tough, planner) for i in range(n)], chunksize=1)
+def play(pool, name, n, tough=TOUGH, planner=True, first=0, shop=False):
+    return pool.map(_run, [(first + i, name, tough, planner, None, shop) for i in range(n)], chunksize=1)
 
 
 def _arrive(job):
@@ -190,10 +244,10 @@ def tune(pool, fight, target, tough, n=240):
     return best, seen[best], len(teams)
 
 
-def print_builds(pool, names, n, tough, planner):
+def print_builds(pool, names, n, tough, planner, shop=False):
     print(f"{'':16}{'finished':>12}{'noble died':>12}{'lost the last':>15}{'fights won':>12}{'lost':>7}{'saved':>7}   rests, and wins of each fight reached")
     for name in names:
-        rows = play(pool, name, n, tough, planner)
+        rows = play(pool, name, n, tough, planner, shop=shop)
         done = mean(q["finished"] for q in rows)
         rests = sum((q["rests"] for q in rows), Counter())
         each = [[q["wins"][i] for q in rows if len(q["wins"]) > i] for i in range(9)]
@@ -201,6 +255,9 @@ def print_builds(pool, names, n, tough, planner):
               f"{mean(q['ended'] == 'lost the last fight' for q in rows):15.0%}{mean(q['won'] for q in rows):12.1f}{mean(q['lost'] for q in rows):7.1f}{mean(q['saved'] for q in rows):7.1f}   "
               + ", ".join(f"{what} {rests[what] / n:.1f}" for what in ("recruit", "patch up", "train"))
               + " | " + " ".join(f"{mean(w):.0%}" if w else "-" for w in each), flush=True)
+        left, tops = [r for q in rows for r in q["roar"]] or [0], [p for q in rows for p in q["peak"]]
+        print(f"{'':16}roar left after a win {mean(left):.1f}, at 5 or more {mean(r >= 5 for r in left):.0%}. Fights where it reached "
+              + ", ".join(f"{k}: {mean(p >= k for p in tops):.0%}" for k in (6, 7, 8)) + f". Coins at the end {mean(q['coins'] for q in rows):.0f}", flush=True)
 
 
 if __name__ == "__main__":
@@ -208,6 +265,7 @@ if __name__ == "__main__":
     cli.add_argument("runs", nargs="?", type=fights, default=200, help="for each build")
     cli.add_argument("--case", choices=CASES, nargs="+", default=list(CASES))
     cli.add_argument("--scale", type=float, default=1, help="every rival this much tougher")
+    cli.add_argument("--shop", action="store_true", help="coins buy good gear before fights 3, 6 and 9")
     cli.add_argument("--simple", action="store_true", help="your side takes the best-looking hit and never thinks ahead")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH for these win rates, such as .95 .8")
     cli.add_argument("--after", type=int, choices=range(9), default=0, help="with --tune, keep TOUGH up to this fight")
@@ -220,4 +278,4 @@ if __name__ == "__main__":
                 tough.append(best)
                 print(f"fight {fight}: {best} ({won:.0%} of the {teams} teams that got there)", flush=True)
         else:
-            print_builds(pool, args.case, args.runs, tuple(t * args.scale for t in TOUGH), not args.simple)
+            print_builds(pool, args.case, args.runs, tuple(t * args.scale for t in TOUGH), not args.simple, args.shop)
