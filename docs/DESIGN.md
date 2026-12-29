@@ -58,7 +58,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
 - **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
-- **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
+- **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, relic packs and consumables as rewards ([draft](arena/REWARDS.md)).
+- **Decided:** loot has five tiers. Common is white, uncommon green, rare blue, legendary yellow and relic red. Chants use the same five.
+- **Decided:** Chants, bought during a run, change what roar can do. Three slots to start. How you get them is [a working proposal](arena/RUN.md#chants).
 - **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
 - **Decided:** someone you let go leaves nothing behind.
 - **Leaning:** one shop before each circuit's big fight ([prices and purses](arena/RUN.md)).
@@ -82,7 +84,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
 - **Decided, for now:** about 1 decent run in 3 succeeds ([how](arena/RUN.md)).
-- **Decided:** win the tournament and you go free, with everyone on your team who survives it. Coins only buy gear.
+- **Decided:** win the tournament and you go free, with everyone on your team who survives it. Coins buy gear and Chants, never freedom.
 - **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
 - **Proposed:** nine fights in three circuits, about an hour, six routes in each. Coins from purses and roar, spent at one shop before each big fight.
 
@@ -216,7 +218,7 @@ Working title: **The Roar**.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
-- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables and mending.
+- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables, Chants and mending.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.

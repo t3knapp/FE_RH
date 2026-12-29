@@ -2,6 +2,19 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Chants
+
+- **Decided by Tyler:** during a run you can buy things that change roar, called Chants, with three slots to start and the same five tiers as loot
+- **Proposed by Claude:** one free pick of three at the start, two more from the first two shops, a swap at the last (`arena/RUN.md`)
+- **Why:** with only three shops, slots filled there alone would come too late to matter
+
+## 2026-12-29 - Five loot tiers
+
+- **Decided by Tyler:** "common, uncommon, rare, legendary, relic. White, green, blue, yellow, red." Chants use the same five
+- **Proposed by Claude:** which weapons sit in each tier, prices of 5, 10, 20 and 35, and relics only from elites (`arena/REWARDS.md`)
+- **Why:** Tyler: "let's keep it simple"
+- **Replaces:** three rarities with a separate relic pack
+
 ## 2026-12-29 - Win the tournament and go free, and coins only buy gear
 
 - **Decided by Tyler:** "Yeah let's keep it simple. The winner of the tournament goes free." Survivors go free with the noble. Coins no longer buy freedom
