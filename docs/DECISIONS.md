@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Beasts eat the gear you win
+
+- **Decided by Tyler:** the Beastmaster's monsters eat gear, and what they eat decides what they become ("Yeah that sounds sick")
+- **Why:** beasts can't use weapons, so half the rewards were useless to this house. Now every weapon is a choice
+- **Alternatives rejected:** meat, bone and blood as a separate daily meal
+
 ## 2026-12-29 - The support Lord shares their class
 
 - **Decided by Tyler:** teammates around the Lord have the Lord's class power too ("Yeah that sounds fun!"). No class should be a useless pick on this Lord, and powers can be retuned for it

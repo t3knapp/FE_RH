@@ -46,7 +46,7 @@ Levels replace marks, so these need rework in their own step:
 | RUN.md, festival | Two marks after fights 3 and 6 | Not needed. Everyone promotes around then anyway |
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
 | HOUSES.md, the Banner | Gives a mark to a fighter | Dropped. The Banner shares a class power instead |
-| HOUSES.md, the Beastmaster | Meals work like marks | Could stay, or meals become levels. Open |
+| HOUSES.md, the Beastmaster | Meals work like marks | Beasts level like people, and eat the gear you win to choose a form |
 | Past Lives, Scholar | Better level-ups, extra marks | Still works for level-ups. The extra mark needs a new version |
 
 ## What the road can pay (draft)
@@ -121,5 +121,5 @@ It fits either way, but tempering takes most of the slack. **My suggestion is to
 
 Ask of every theme: which class wants it, which house wants it, and which past reacts to it? A theme with no answer goes. Two gaps we already know:
 
-- **Beasts can't carry anything,** so item packs are nearly worthless to the Beastmaster.
+- **Beasts eat weapons** and become what they ate, so every weapon needs to belong to one theme. See [what the Beastmaster needs](HOUSES.md).
 - **Trick weapons** have no theme yet. They wait for the fight rules.

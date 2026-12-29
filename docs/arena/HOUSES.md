@@ -10,7 +10,7 @@ The Warlord is settled. **Everything else here is a proposal:** names, the other
 |---|---|---|---|---|
 | **The Warlord** | A one-person army, or an ordinary Lord with a full team | Anything from nobody to three others | Stronger for each empty place | Every helper costs you strength |
 | **The Banner** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates in the square around the noble have the noble's class power too | The noble has to be up front |
-| **The Beastmaster** | Leads the hunt from the front | You and three monsters | Beasts rush whoever you hit | Beasts eat, and can't use gear |
+| **The Beastmaster** | The keeper, and the only one with hands | You and up to three monsters | Beasts eat the gear you win and become it | What they eat is gone |
 | **The crowd house** | Open | Open | Plays with the roar | Being brainstormed on its own |
 
 ## The same fighters, wanted for different reasons
@@ -123,7 +123,7 @@ The same recruit changes jobs. A Crusher rides with the Raiders, gambles with th
 
 ### What each class gives the team
 
-Every class has to be worth picking on this Lord, and still be good in the other houses. **Bold is a change** to make that true. The class thread owns the powers, and none of this is simulated.
+Every class has to be worth picking on this Lord, and still be good in the other houses. **Bold is a change** to make that true. The class thread owns the powers and keeps tuning them, so [its library](classes/classes.md) has the last word on numbers.
 
 | The Lord picks | Everyone around them | Worth it? |
 |---|---|---|
@@ -144,11 +144,29 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Mage Knight** | Their attacks carry fire, frost or spark | Strong. Waits for the fight rules |
 | **Bishop** | Healing reaches every teammate within 2 tiles, **and downing a rival heals them for 5** | Was useless without a staff |
 | **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
-| **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Probably too strong. Simulate it first |
+| **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Good, and not too strong in the simulator |
 
 **Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
 
 The class thread agreed to all of these on 2026-12-29.
+
+### What the simulator says
+
+Each fight was played by a computer and counts as won only if the Lord lives. The gain is over the same Lord sharing nothing. The [full tables](https://github.com/t3knapp/FE_RH/pull/14) are in PR 14, "Second round".
+
+| Shared at level 3 | Gain in wins, in points |
+|---|---|
+| General | +27, give or take 11 |
+| Sniper | +19, give or take 11 |
+| Hero, Mage Knight, Great Knight | +10 to +12, give or take 5 to 8 |
+| Sage, Necromancer, Bishop, Rogue, Berserker, Warrior, Paladin | +6 to +9, give or take 5 to 11 |
+| Wyvern Lord, Ranger, Swordmaster, Druid, Assassin | +3 to +4, give or take 5 to 7. Not proven useful yet |
+| **Valkyrie** | **+1, give or take 5. The clear miss** |
+
+- **A Mage Knight Lord wins most often,** 86%. The Necromancer and Assassin, our two worries, are not too strong when shared.
+- **The Valkyrie gets another try.** The class thread suggests something simpler, not tested yet: teammates beside them always hit 3 harder.
+- **Before level 3,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two fights, so I'd leave it.
+- **Leaves out** pits, gear, Past Lives and more than one fight in a row. The Wyvern Lord can't shine without pits to fly over, and a person may place the team better than the computer does.
 
 ### Does the square make it too easy?
 
@@ -170,7 +188,7 @@ Eight tiles sounds like a lot, but there are only ever three teammates to fill t
 
 **Both, is my pick.** The second pick should be the moment the whole team turns into monsters, the way the Warlord's bonus doubles at the same point. Sharing one at a time would need a menu every turn, and level 6 would only add a choice.
 
-It could be too much. Check these pairs first: Swordmaster with Assassin, Sage with Mage Knight, and anything with Necromancer. **If the simulator says so, fall back to one at a time,** chosen at the start of your turn.
+**The simulator agrees it isn't too much.** Over all 60 builds at level 6, sharing one power gains 6 points and sharing both gains 9, each give or take 2. If single pairs turn out too strong in play, the fallback is one at a time, chosen at the start of your turn.
 
 ### What about giving their levels away?
 
@@ -187,11 +205,11 @@ The old orders go too: that was three rules, and "press" is what the Valkyrie do
 ### Where it could go wrong
 
 - **Archers have it easier.** With an archer around them the noble can stay up to four tiles from the target. Up close it is three at most.
-- **Too strong, to check first:** Assassin, Mage Knight and Sage. Too much at once is likelier here than in any other house.
+- **Too strong, to watch:** the Mage Knight, which already wins most.
 - **Standing still.** The Living Wall must not become the best way to play. The crowd's drain for waiting has to bite.
 - **Some powers wait for the fight rules:** Trapper, Enchanter, Hexer, Ranger and Mage Knight.
 
-Nothing here has been simulated, because the class numbers are still being tested. When they settle: the noble with three teammates of other classes, with the power on and off.
+The class numbers behind the simulation are working numbers, and nobody has played any of this.
 
 **Earlier versions:** orders and giving training away, above. Before that, lending strength to the Lord, which Tyler turned down for the Warlord.
 
@@ -199,63 +217,142 @@ Nothing here has been simulated, because the class numbers are still being teste
 
 *The empire keeps monsters for the show. You are the only one they listen to.*
 
-**A hunter, not a helper.** The noble has to land a hit for the pack to move, so they fight up front. The Banner's noble shares by standing beside people, this one by attacking. The weapon is open: a bow marks from safety, while a sword or lance hits harder and puts the noble in the middle of the pack.
+**Tyler likes the core of it,** 2026-12-29. Asked whether beasts should eat the gear you win, and become something based on what they ate: "Yeah that sounds sick". Only monsters on the team is Tyler's too. The details below are proposals.
 
-**Sic 'em.** The last rival your noble hit is the prey. Beasts going for the prey move 2 tiles further and get +10 critical chance. Hit the right one first and the pack arrives all at once.
+**You Are What You Eat.** Beasts can't use weapons. They eat them. That is the whole power, and it does three things:
 
-**Only monsters.** You choose two from five at the start, and the third place fills on the road. The market has a pen instead of a block, a fighter as a prize becomes a beast, and a captain who owes you sells you theirs at half price.
+1. **It heals them,** for a third of their health.
+2. **Their claws get as strong as the best thing they ever ate.** Feed one a silver axe and it hits like a silver axe for the rest of the run.
+3. **They turn into it.** At levels 3 and 6 a beast takes a new form from what is in its belly.
+
+Whatever they eat is gone for good. So every weapon you win asks: **wear it or feed it?** Your Lord is the only one who can hold it.
+
+### How it fits with levels
+
+Beasts gain a level from every fight, like everyone else.
+
+| Level | People | Beasts |
+|---|---|---|
+| 1 | A starting class with a trick | A kind of beast with a trick |
+| 3 | Pick one of three classes | Pick a form from the last three different foods it ate |
+| 6 | Add a class you turned down | Add another food from its belly, or plain if there is nothing new |
+| 9 | One power loses its limit | The same |
+
+One difference: a beast's choices are ones **you put there.** Win an armor buster pack before fight 6 and you can still raise something that cracks armor.
+
+### Where food comes from
+
+- **Item packs,** which is where the good food is.
+- **The sand.** A beast that ends its move on a dropped weapon eats it on the spot. Most rivals carry plain gear, so this is mostly healing and basic forms.
+- **The Lord's hand.** In a fight, the Lord can give up their attack to feed a weapon they carry to a beast beside them.
+
+The sand matters early. There may be only one pack before fight 3, which is two or three weapons for up to three hungry beasts.
+
+### What each food makes
+
+| Food | Form | What it does | As a legend |
+|---|---|---|---|
+| **Plain** swords, lances, axes | Brute | +3 damage | Hits everyone beside it |
+| **Armor breakers** | Shellcracker | Ignores half the target's defense | Ignores all of it |
+| **Horse-killers** | Pinner | Whoever it hits moves half as far next turn | They can't move at all |
+| **Crit weapons** | Frenzied | +15 critical chance, criticals hit for triple | Criticals also strike everyone beside the target |
+| **Bows and thrown weapons** | Spitter | One more tile of reach | Two more |
+| **Reavers** | Turncoat | Always wins the triangle against swords, lances and axes | And those it beats can't hit back |
+| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Until the fight ends |
+| **Tomes** | Runed | Hits resistance instead of defense | Magic does half damage to it |
+| **Staves** | Leech | Heals for half the damage it deals | The rest of the pack heals too |
+
+The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
+
+Trick weapons come later, with the fight rules. A relic is simply the best claws there are.
 
 ### The beasts
 
-All of these are in Sacred Stones with their own map figure, battle animation and face. All but the egg already come as a pair, a weak form and a strong one. Their numbers would be ours, because the base game gives no stat gain when a monster changes form.
-
-| Beast | First form, then second | On the sand | Fights as |
+| Beast | Its trick | Good at | Fights as |
 |---|---|---|---|
-| **Hound** | Mauthe Doog, Gwyllgi | Fastest thing here, often criticals, breaks easily | Sword |
-| **Spider** | Bael, Elder Bael | Heavy, poisons | Axe |
-| **Dead one** | Revenant, Entombed | Huge health, slow, weak | Axe |
-| **Bones** | Bonewalker, Wight | The only beast that can use weapons off the sand | What it holds |
-| **Eye** | Mogall, Arch Mogall | Floats over pits, dark magic | Dark |
-| **Winged** | Gargoyle, Deathgoyle | Flies, hates arrows | Lance |
-| **Horned** | Tarvos, Maelduin | Charges, hits hard | Axe |
-| **The egg** | Gorgon Egg, Gorgon | Cannot move or fight until it hatches at its first change. Then it turns people to stone | Dark |
+| **Hound** | +3 damage to anyone a teammate already attacked this turn | Fast, breaks easily | Sword |
+| **Spider** | Rivals beside it lose 2 movement | Tough | Axe |
+| **Dead one** | Gets back up once a fight, at a quarter of its health | Huge health, slow | Axe |
+| **Bones** | Can't be hit by criticals | All-round | Sword |
+| **Eye** | Floats over pits, attacks from two tiles | Magic, fragile | Dark |
+| **Winged** | Flies, but no further than people walk. Arrows hit it 5 harder | Reaching the back line | Lance |
+| **Horned** | +1 damage for each tile it moved before the hit | Charging | Axe |
 
-In the base game claws, fangs and eyes sit outside the weapon triangle. Tyler wants the triangle to matter, so here each counts as an existing type.
+| Level 1, untested | Health | Attack, without claws | Skill | Speed | Defense | Resistance | Movement |
+|---|---|---|---|---|---|---|---|
+| Hound | 15 | 4 | 4 | 6 | 1 | 0 | 6 |
+| Spider | 18 | 4 | 3 | 3 | 3 | 0 | 5 |
+| Dead one | 24 | 5 | 1 | 1 | 2 | 0 | 4 |
+| Bones | 16 | 4 | 5 | 4 | 2 | 0 | 5 |
+| Eye | 14 | 4 | 3 | 3 | 1 | 4 | 5 |
+| Winged | 16 | 4 | 3 | 5 | 2 | 0 | 5 |
+| Horned | 20 | 5 | 2 | 3 | 3 | 0 | 6 |
 
-Open at first: Hound, Spider, Bones and Eye. Win a beast hunt against one of the others to unlock it. The Cyclops and the Draco Zombie stay as things you fight.
+<!-- Growths, from the class thread: attack/skill/speed/defense/resistance. Hound 70/60/100/40/30, Spider 80/50/50/80/40, Dead one 100/30/30/80/60, Bones 80/90/60/40/30, Eye 100/50/50/20/80, Winged 80/50/80/60/30, Horned 100/30/50/80/40. Forms gain +4/3/1/2/2/1 at level 3, +6/4/2/4/3/1 at 6, +5/3/1/2/2/1 at 9 (health first). -->
 
-### How a beast grows
+You start with two of five. All seven have map figures and battle animations in Sacred Stones already. The Gorgon egg from the old draft is parked, because the game has no battle animation for it.
 
-**You feed it.** This replaces training: one meal a day, the same clock as everyone else, and the same three big jumps from [GROWTH.md](GROWTH.md).
+### What the rewards mean here
 
-| Meal | Its next level surely raises | Fed mostly this, it becomes a |
-|---|---|---|
-| **Meat** | Health and attack | **Brute:** hits everyone in front of it |
-| **Bone** | Defense and resistance | **Shell:** the noble and beasts beside it take less damage |
-| **Blood** | Speed and skill | **Stalker:** moves again after it hits |
+| Reward | For the Beastmaster |
+|---|---|
+| **Recruit** | Three beasts, about one level behind you, **already fed.** You see what is in their bellies, and a later one arrives in a form |
+| **Training** | Works the same |
+| **Item pack** | The best reward in this house. The Lord keeps one, the beasts eat the rest |
+| **Legendary pack** | One of you gets a relic. Which one? |
+| **Consumables** | The weak one. Only the Lord carries an item, though they can use medicine on a beast beside them |
+| **Charms** | Only the Lord can wear one |
 
-- **3 meals, first change:** a new color, and the temper it was fed most. A tie is your choice.
-- **7 meals and an epithet, second change:** the second form. A scrappy hound becomes a Gwyllgi. Unlocked by winning the Governor's Games, like the champions.
-- **10 meals and two epithets, legend:** black and gold, and the temper breaks a rule. A Brute hits everyone around it, a Shell's neighbors cannot be hurt, a Stalker acts again after every kill.
+### What the Lord does in a fight
 
-Eight kinds and three tempers make 24 monsters to raise. **Epithets work as they are**, and "Fang the Undying" is the point of the house.
+**The keeper.** The Lord is an ordinary fighter of any starting class, and the only one with hands. They use weapons and medicine, and they feed the pack. A spare weapon in their second slot is a heal waiting to be thrown.
 
-**Packs players might drift to**
+That is a different kind of support from the Banner. **The Banner's Lord makes the team strong by where they stand. This one does it by what they give up.**
 
-| Pack | Beasts | How it wins | What beats it |
+The old "Sic 'em" order is out, to keep it to one rule. If the Lord feels idle in play, it is the first thing to bring back.
+
+### You should see it
+
+Every form has to show, like any class change. **There is a catch: in Sacred Stones only the Hound's two forms fight with different art.** Every other beast and its bigger version share one animation in different colors.
+
+- **Level 3:** one color per food, drawn into the map figure and recolored in battle. Seven beasts times nine foods is too much to draw one by one.
+- **Level 6:** the bigger version of the beast, with both foods showing. The Hound grows three heads. The other six need new drawing to feel like a real change.
+- **Spitters** need a new attack animation, because claws only reach one tile.
+
+### Past Lives
+
+**Beasts have pasts already,** from [the Past Lives draft](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd): the Hound is a Duelist and a Brawler, Bones a Soldier and a Duelist. Claws count as the weapon type in the table above.
+
+Eating also fixes the one past that did nothing here. A Thief gets a bonus on the first hit with a weapon off the sand. **For a beast, that is the first hit after eating off the sand.**
+
+### Three packs a player might raise
+
+None of this is a rule.
+
+| Pack | Beasts and food | How it wins | What beats it |
 |---|---|---|---|
-| **The Hunt** | Two Hounds and a Winged, all Stalkers | Your hit picks one rival, three beasts land on them and get out again | Iron Wall. Fangs bounce off armor |
-| **The Nest** | Spider and Dead one as Shells, an Eye | A wall of bodies you and the Eye fight from behind. Wants a bow, magic or a long lance | Long Reach and the Coven |
-| **The Storm** | Two Winged and an Eye | Fights from over the pits, where nobody can follow | Archers, badly |
-| **The Hatchery** | The egg, a Spider Shell, a Horned Brute | Two fight as three until the egg hatches at bout 3. Then you have a Gorgon far earlier than anything like it | Anyone, for the first two bouts |
+| **The Feeding Frenzy** | A Hound, Bones and a Dead one on **crit weapons**, then **staves**. A Duelist Lord with a sword | Three Duelists, so sword criticals knock weapons onto the sand. The pack eats them, heals and keeps going | Iron Wall. Teeth bounce off armor |
+| **The Slow Death** | A Spider, a Dead one and an Eye on **horse-killers** and **poison** | Slow them, poison them, and let it work. Nothing gets away | The Coven's magic, and a crowd that wants blood |
+| **The Raid** | Two Winged and a Horned on **tomes** and **armor breakers** | Over the pits and onto the back line in one turn, hitting whatever is weakest about them | Long Reach. Arrows hurt |
 
-### What beasts can't do
+The first one is the kind of loop we want: past, form and food all feed each other.
 
-- **No weapons, charms or items,** and none from the rack. Claws and fangs never wear out and get stronger with each form. Bones is the exception, and only for weapons lying on the sand.
-- **No healer.** The noble can carry medicine and use it on a neighbor.
-- **They eat.** 3 coins a day each instead of 1. For a full team that is about 80 coins a run, against 32 for humans. The 48 extra roughly match the weapons you don't buy for three fighters, about 45 of the usual 60.
+### Where it could go wrong
 
-Wounds, the verdict, prices of freedom and the hall of champions work as for people. A beast from a winning run can return at the head of a wild pack.
+- **Claws never wear out.** Everyone else's good weapon lasts about three fights. One lucky rare pack could carry a beast for the whole run, so claws may need to be a step weaker than the real thing.
+- **Eating off the sand could snowball.** Every rival who falls is a heal. If a third is too much, lower it for the sand first.
+- **A Lord with nothing.** If feeding is always better than wearing, it isn't a choice. The Lord's death still ends the run, which should keep one good weapon in their hands.
+- **No belly, no form.** A beast that reaches level 3 having eaten nothing becomes a Brute.
+- **More menus.** Feeding has to be one tap on the reward screen.
+
+Nothing here has been simulated or played.
+
+### What the items step has to provide
+
+- **Every weapon belongs to exactly one food.** The nine foods follow the draft pack themes, so an armor buster pack feeds an armor cracker.
+- **Every pack holds something worth eating,** and one weapon the Lord can use.
+- **At least one pack on offer in circuit 1,** or a start with a weapon to spare.
+- **Consumables need a reason to exist here.** Maybe one treat in each kit that beasts can eat.
 
 ## The design challenge: several good teams per house
 
@@ -278,4 +375,4 @@ Rules to hold every house to. The teams above are first guesses at passing them,
 
 1. **The Warlord alone:** does it feel like an expert challenge, or just unfair?
 2. **Staying beside the Banner's noble:** a fun puzzle on every map, or a leash?
-3. **A pack of three rushing one rival on turn 1.** Teams start close together, so Sic 'em may be too much.
+3. **Wear it or feed it:** a real choice every time, or is feeding always right?
