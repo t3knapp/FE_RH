@@ -14,6 +14,11 @@ python3 warlord.py 100               # the Warlord house at every team size and 
 python3 pasts.py Soldier 100 --same  # one of the Past Lives, with and without it, about a minute and a half
 python3 pasts.py Duelist+Thief       # two at once, held by two armed teammates, to see whether they and their pair effect beat the two apart
 python3 tricks.py                    # the Dirty Tricks set, every mix of tricksters and plain fighters, about 90 seconds
+python3 classes.py 3 100             # every class at level 3 in the same place of the same teams, about 7 minutes. Levels 1, 3, 6, 9
+python3 classes.py 6 80 --of Blade --without second   # what a second power adds, for one starter
+python3 classes.py 1 60 --alone       # how many first-circuit gladiators one fighter beats alone, level by level
+python3 beasts.py 3 200               # the Beastmaster: a Lord with three beasts against a Lord with three people, about 2 minutes. Levels 1, 3, 6
+python3 beasts.py 3 200 --compare forms --claws 10   # or food, kinds, packs
 python3 -m unittest                  # the checks
 ```
 
@@ -24,10 +29,12 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`warlord.py`**: an example of testing a house. It has the growth numbers, rival teams by circuit, and which of those numbers are guesses (marked `*`). Rivals are made tougher or weaker so an ordinary full team wins, with the Lord alive, about 80% of fights. `--as-written` turns that off, and `--foes` picks a kind of rival team.
 - **`tricks.py`**: the Dirty Tricks set, which has its own rules and so its own small engine. 900 random fights matched its playable copy exactly, whole board, every turn. How well your side plays depends on `--looks`, so compare teams at the same number.
 - **`pasts.py`**: an example of testing bonuses that a team shares. `--same` gives the teammates the past's weapon, `--behind` makes whoever shares a past pay for it with a weaker teammate, `--save` never spends roar, and `--first` plays Duelist, Thief and Priest as first written.
+- **`classes.py`**: the arena classes. Stats come straight from `docs/arena/classes/data/classes.json`, so a changed number there counts at once. The rules of tricks and powers are written out in the code, so a changed rule needs a change here. Readings and guesses are marked `*`. Rivals are evened out so a random team wins about 63%. `--ward` sets how well they resist magic, which decides much of how good casters look. `fight_of(..., shared=...)` and `play(..., shared=...)` make the first fighter a support Lord who lends those powers to teammates close by, and the switches at the top of `ClassFight` try out rule changes, for example `changes={'charges': 3}`.
+- **`beasts.py`**: the Beastmaster's beasts, food and forms, from `docs/arena/HOUSES.md`, on top of `classes.py`. The Lord, the rivals, the tiles and the dice are the same as for a team of people.
 
 ## Tests
 
-`python3 -m unittest` runs in about 40 seconds, and on every pull request. Besides the rules themselves:
+`python3 -m unittest` runs in about a minute, and on every pull request. Besides the rules themselves:
 
 - **`test_stability.py`**: legal boards after every move, planning that changes nothing, the same results in every process, and clear errors. Add a new rule to `RULES` there and it gets all of that.
 - **`test_numbers.py`**: small fixed runs of every tool against `numbers.json`. It fails when a change moves the balance numbers, on purpose or not. Its first lines say what to do then.

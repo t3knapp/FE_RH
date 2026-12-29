@@ -3,7 +3,7 @@
 A failure means a code change moved the balance numbers. If that was meant, save the new ones with
     python3 test_numbers.py --update
 and say which results already reported need another run. If a rule or stat of the Warlord changed, also run
-python3 warlord.py --even-out, because its rivals are tuned to the rules.
+python3 warlord.py --even-out, because its rivals are tuned to the rules. The same goes for classes.py LEVEL --even-out.
 """
 
 import json
@@ -11,6 +11,7 @@ import pathlib
 import sys
 import unittest
 
+import classes
 import encore
 import fight
 import pasts
@@ -47,6 +48,11 @@ def measure():
                 warlord.matchup(i, bout, 4, warlord.PROPOSED, weapon, mates=(weapon, weapon) if weapon else ()),
                 pasts.Saving() if "Priest" in shared else warlord.Rules(), i, i == 0, shared,
             ).play() for bout in warlord.LORD for i in range(20)
+        ])
+    for level in classes.LEVELS:
+        whos = classes.everyone(level)
+        out[f"classes, level {level}"] = total([
+            classes.fight_of(i, (whos[i * 7 % len(whos)], None, None, None), classes.EVEN[level], planner=i == 0).play() for i in range(40)
         ])
     for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
         out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
