@@ -217,12 +217,12 @@ The class numbers behind the simulation are working numbers, and nobody has play
 
 *The empire keeps monsters for the show. You are the only one they listen to.*
 
-**Tyler likes the core of it,** 2026-12-29. Asked whether beasts should eat the gear you win, and become something based on what they ate: "Yeah that sounds sick". Only monsters on the team is Tyler's too. The details below are proposals.
+**Tyler likes the core of it,** 2026-12-29. Asked whether beasts should eat the gear you win, and become something based on what they ate: "Yeah that sounds sick". Only monsters on the team is Tyler's too. **Also decided:** beasts can eat weapons off the ground in the middle of a fight ("Yeah beasts eating off ground is fine"). The other details below are proposals.
 
 **You Are What You Eat.** Beasts can't use weapons. They eat them. That is the whole power, and it does three things:
 
 1. **It heals them,** for a third of their health.
-2. **Their claws get as strong as the best thing they ever ate.** Feed one a silver axe and it hits like a silver axe for the rest of the run.
+2. **Their claws grow with the best thing they ever ate, one step weaker than the real weapon.** Feed one a silver axe and it hits like a steel one for the rest of the run.
 3. **They turn into it.** At levels 3 and 6 a beast takes a new form from what is in its belly.
 
 Whatever they eat is gone for good. So every weapon you win asks: **wear it or feed it?** Your Lord is the only one who can hold it.
@@ -264,7 +264,7 @@ The sand matters early. There may be only one pack before fight 3, which is two 
 
 The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
 
-Trick weapons come later, with the fight rules. A relic is simply the best claws there are.
+Trick weapons come later, with the fight rules. A relic gives the best claws there are, as strong as a rare weapon.
 
 ### The beasts
 
@@ -337,15 +337,27 @@ None of this is a rule.
 
 The first one is the kind of loop we want: past, form and food all feed each other.
 
+### The exact rules, for testing
+
+| Rule | Working number |
+|---|---|
+| Claw damage, before the beast's own attack | Nothing or common eaten: 3. Uncommon: 5. Rare: 8. Relic: 13. A person's plain, steel and silver swords are 5, 8 and 13 |
+| Eating off the sand | End a move on a fallen rival's weapon. Heals a third of full health, and the weapon is gone. The beast can still attack that turn |
+| Feeding from the Lord's hand | The Lord gives up their attack, and must be on one of the four tiles beside the beast. Heals the same |
+| When claws grow | At once |
+| When forms change | Only between fights, at levels 3 and 6 |
+| Poison | 3 damage at the start of each of the rival's next two turns. A new hit restarts it and doesn't add up |
+| Half movement | Rounded down, for the rival's next turn |
+
 ### Where it could go wrong
 
-- **Claws never wear out.** Everyone else's good weapon lasts about three fights. One lucky rare pack could carry a beast for the whole run, so claws may need to be a step weaker than the real thing.
+- **Claws never wear out.** Everyone else's good weapon lasts about three fights. That is why claws are a step weaker. If one lucky rare pack still carries a beast all run, make it two steps.
 - **Eating off the sand could snowball.** Every rival who falls is a heal. If a third is too much, lower it for the sand first.
 - **A Lord with nothing.** If feeding is always better than wearing, it isn't a choice. The Lord's death still ends the run, which should keep one good weapon in their hands.
 - **No belly, no form.** A beast that reaches level 3 having eaten nothing becomes a Brute.
 - **More menus.** Feeding has to be one tap on the reward screen.
 
-Nothing here has been simulated or played.
+Nothing here has been played. The simulator thread has the rules above.
 
 ### What the items step has to provide
 
