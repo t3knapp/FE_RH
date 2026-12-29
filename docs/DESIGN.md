@@ -90,8 +90,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
 - **Proposed:** nine fights in three circuits, about an hour, six routes in each. Coins from purses and roar, spent at one shop before each big fight.
 
-### Rivals and arenas ([enemy teams](arena/TEAMS.md), [arenas](arena/ARENAS.md))
+### Rivals and arenas ([bosses](arena/BOSSES.md), [enemy teams](arena/TEAMS.md), [arenas](arena/ARENAS.md))
 - **Decided:** team types such as long range, big armor, mobility and all crit, mixed with random teams. Several small arenas with interesting features.
+- **Accepted for now:** five bosses for the three big fights, each bending one rule: the Collector, the Beast Pit, the Twins, the Favorite and the Old Champion. The map shows which one is coming. The crowd throws more weapons than usual for the Collector.
 - **Proposed:** ten team types, four rival schools, ten arenas. Fight 1 rivals are a third weaker, as a working number.
 
 ### Between runs ([details](arena/PROGRESSION.md))
@@ -213,6 +214,12 @@ Working title: **The Roar**.
 **Champions and patrons**
 
 - **B43:** At most once a run, a blood bout can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
+- **B73:** Each big fight's boss is picked from the ones BOSSES.md allows there, never repeats in a run, and is shown on the road map with its rule from the circuit's first day.
+- **B74:** Against the Collector, a weapon lands every turn from turn 2 to turn 6 on a tile marked the turn before, nearer the player's team at roar 5 or more. Each weapon the Collector takes raises their damage, up to five. A critical on them knocks out the newest.
+- **B75:** In the Beast Pit, two beasts start, two enter on turn 3 and two on turn 5, and the fight is won when all six are down.
+- **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar.
+- **B77:** The Favorite's own meter changes as BOSSES.md says. At 4 or more the Favorite acts twice on the next rival turn, and 3 is taken off.
+- **B78:** The Old Champion has the class, powers and gear the leader of the last winning team had at the end of that run.
 - **B44:** A returning champion shows the laurel on the map and on their name card, and nobody else does.
 - **B45:** A returning champion is scaled to the circuit, and is stronger than their team by the amounts in PROGRESSION.md.
 - **B46:** A patron's deal is shown in full (goal, prize, cost) before the bout, and declining it changes nothing.

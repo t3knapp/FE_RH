@@ -17,7 +17,7 @@ Each one asks a different question, and has an answer you could work out before 
 | **The Coven** | Hexers who drain and weaken | Can you finish quickly? | High resistance, rush the healer |
 | **Netters** | Pin one of yours, then all pile on | Can everyone stand alone? | Stay close, free the pinned |
 | **The Menagerie** | One handler, three beasts | Whom do you go for? | Down the handler and the beasts turn on everyone |
-| **The Twins** | Two strong captains, nobody else | Can you focus? | Down one and the other goes wild: hits harder, guards less |
+| **The Two Captains** | Two strong captains, nobody else | Can you focus? | Down one and the other goes wild: hits harder, guards less |
 | **The Giant** | One huge fighter with several health bars | Can you last? | Hazards, pinning, taking turns |
 | **The Mirror** | The same classes as your team, one level up | What is *your* weakness? | You tell me |
 
@@ -45,14 +45,14 @@ About **one fight in three** is a random team: four or five fighters thrown toge
 
 ## Schools and types
 
-Rival schools have favorite types, so knowing the big fight's school tells you roughly what to train for.
+Rival schools have favorite types. The big fights no longer belong to a school with a twist of its own. They have bosses instead, in [BOSSES.md](BOSSES.md).
 
-| School | Favors | The big fight's twist |
-|---|---|---|
-| **Varr** | Iron Wall, the Giant | Their captain cannot be hurt while a heavy stands next to them |
-| **Oline** | Long Reach, Netters | Fighters swap in from the bench: six of them, four at a time |
-| **Sable** | The Coven, the Killers | Whoever you down first comes back once |
-| **Imperial** | The Mirror, the Twins | They play to the crowd too: the roar falls when *they* down someone |
+| School | Favors |
+|---|---|
+| **Varr** | Iron Wall, the Giant |
+| **Oline** | Long Reach, Netters |
+| **Sable** | The Coven, the Killers |
+| **Imperial** | The Mirror, the Two Captains |
 
 ## Champions
 
