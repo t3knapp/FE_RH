@@ -527,6 +527,54 @@
   "win": 61,
   "won, first alive": 60
  },
+ "classes, level 1": {
+  "encores": 26,
+  "first lost": 28,
+  "lost": 109,
+  "on turn 1": 14,
+  "roar": 69,
+  "saved": 0,
+  "turns": 151,
+  "unfinished": 0,
+  "win": 22,
+  "won, first alive": 12
+ },
+ "classes, level 3": {
+  "encores": 34,
+  "first lost": 27,
+  "lost": 104,
+  "on turn 1": 23,
+  "roar": 78,
+  "saved": 2,
+  "turns": 152,
+  "unfinished": 0,
+  "win": 23,
+  "won, first alive": 13
+ },
+ "classes, level 6": {
+  "encores": 41,
+  "first lost": 25,
+  "lost": 95,
+  "on turn 1": 29,
+  "roar": 89,
+  "saved": 10,
+  "turns": 133,
+  "unfinished": 0,
+  "win": 23,
+  "won, first alive": 14
+ },
+ "classes, level 9": {
+  "encores": 52,
+  "first lost": 25,
+  "lost": 88,
+  "on turn 1": 29,
+  "roar": 121,
+  "saved": 14,
+  "turns": 186,
+  "unfinished": 2,
+  "win": 25,
+  "won, first alive": 14
+ },
  "tricks, bruiser plain plain plain": {
   "left": -741,
   "lost": 48,
