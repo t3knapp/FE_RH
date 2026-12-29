@@ -36,6 +36,13 @@
 - **Order of the houses, from Tyler:** the Warlord first, then the Beastmaster, the Standard Bearer (the Banner until now) and the Crowdpleaser (the crowd house)
 - **Replaces:** all four houses open from the first run
 
+## 2026-12-29 - A bar and challenges open things
+
+- **Decided by Tyler:** "Yeah mix, lock some of the relics behind challenges". A bar that fills every run opens houses and packs, and challenges open extras. On strength: "unlocks will give options and it's okay if some are stronger naturally"
+- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`)
+- **Why:** a lost run still gets you somewhere, and challenges are a reason to try a strange build
+- **Alternatives rejected:** only a bar, which can feel like a grind, and only challenges, where you can get stuck
+
 ## 2026-12-29 - Chants
 
 - **Decided by Tyler:** during a run you can buy things that change roar, called Chants, with three slots to start and the same five tiers as loot

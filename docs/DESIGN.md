@@ -96,7 +96,8 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### Between runs ([details](arena/PROGRESSION.md))
 - **Decided:** the first run is simple. It shows the crowd and the other core features, with maybe a few pasts and how to buy things. The Warlord is the first house, then the Beastmaster, the Standard Bearer and the Crowdpleaser. Some Chants, loot and characters unlock later too, along with some classes and higher tiers. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
-- **Proposed:** what unlocks each thing, and by how much.
+- **Decided:** unlocks come from a mix. A bar that fills every run, even a loss, opens houses and packs. Challenges open extras such as characters, some relics and strange Chants. Unlocks are options, and some may be stronger.
+- **Proposed:** what is in the first run, eleven steps on the bar, and every challenge.
 
 ### Tools
 - **The simulator** plays thousands of fights to test balance: [PR 3](https://github.com/t3knapp/FE_RH/pull/3) (merged), [PR 4](https://github.com/t3knapp/FE_RH/pull/4) for Past Lives, and [PR 6](https://github.com/t3knapp/FE_RH/pull/6) with the fixes. It can't tell us what is fun.
@@ -205,8 +206,10 @@ Working title: **The Roar**.
 **Between runs**
 
 - **B36:** Unlocks survive losing, starting a new run and turning the game off.
-- **B37:** An unlock can be used in the run where it was earned.
-- **B38:** Locked classes, arenas and vows are listed with what opens them.
+- **B37:** An unlock can be used in the run where it was earned, except a house or a noble's past, which are picked at the start.
+- **B38:** Everything locked is listed with what opens it, and the progress so far.
+- **B71:** Each fight won adds one point to the unlock bar, and a run that ends after at least one finished fight adds two more, won or lost. The bar opens the steps in PROGRESSION.md in order.
+- **B72:** Doing a challenge in PROGRESSION.md opens its reward for good, even if the run is lost.
 - **B39:** The fighters on a winning team, but not the noble, enter the hall. It keeps twelve, and the thirteenth replaces the oldest.
 - **B40:** A run can be suspended at any point and resumed exactly.
 

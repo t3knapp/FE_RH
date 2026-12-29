@@ -139,10 +139,10 @@ Everyone on a winning team enters the hall of champions, and may come back one d
 
 ## A sample first run
 
-1. **Day 0.** You pick the Standard Bearer, and take Orsa (Might) and Brother Cael (Lore).
+1. **Day 0.** You are the Warlord, the only house open yet, and take Orsa (Might) and Brother Cael (Lore).
 2. **Bouts 1 and 2.** The Pit and the Well. Orsa shoves a captain's archer into the spikes. You spare the captain.
-3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That unlocks the champion tier for good, with Warrior first.
+3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That fills the bar far enough to open the Spear, a new class.
 4. **Bout 5.** You get greedy in the Cistern. Cael falls at roar 4. Thumbs down.
 5. **Bout 6.** Orsa the Ox becomes a Warrior.
 6. **Before the last bout.** The shop has a killer axe for all your coins, or you can mend everything you own. You buy the axe.
-7. You lose. But you unlocked Warrior, a new class and a new arena, and next time you will know what the Cistern does on turn 3.
+7. You lose. But the Beastmaster is open now, and next time you will know what the Cistern does on turn 3.
