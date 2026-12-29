@@ -327,7 +327,7 @@ class ClassFight(Fight):
         if down:
             s.bless(a)
         if s.has(a, "Hero") and not reply:
-            s.cheer(int(crit) + int(down))
+            s.cheer(int(crit and not s.paid) + int(down))
         s.drain(a, min(before, hurt))
         out = s.spread(a, b, hurt, crit, reply)
         s.touch(a, b)
