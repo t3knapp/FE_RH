@@ -13,6 +13,8 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
+2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Tyler: "Demo is fine." Next: whether off balance matters, and a Lord on the player's side in the next demo.
+
 2026-12-29 - Brought `docs/arena/TEAM.md` and `GROWTH.md` in line with the new classes: levels and class picks, no marks. Still on the older draft: the unlock list in `PROGRESSION.md`, builds in `BUILDS.md` that use the Netter and Sellsword, and the training step in `RUN.md` and `PATH.md`. Next: Tyler on whether everyone who stays becomes a legend.
 
 2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
