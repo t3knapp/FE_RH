@@ -2,6 +2,93 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Classes and houses before items
+
+- **Decided by Tyler:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Item packs are paused with a draft saved. Artwork and the UI are their own work, later
+- **Why:** items are where the other systems should meet
+- **Alternatives rejected:** designing item packs now, as part of break time
+
+## 2026-12-28 - Levels from every fight, and you pick the class
+
+- **Decided by Tyler:** every fight gives exp, like gold in Slay the Spire, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme
+- **Leaning, not decided:** promoting automatically at a set level ("Maybe we auto promote at a certain level?")
+- **Why:** growth is steady for everyone, and extra exp means becoming a monster sooner
+- **Alternatives rejected:** training marks and class recipes, which this replaces
+
+## 2026-12-28 - You choose your reward before the fight
+
+- **Decided by Tyler:** the road shows what kind of reward each fight pays. After a win you keep one of three offers of that kind.
+- **Why:** it ties rewards to the path choice Tyler asked for, and all three offers are something you were after
+- **Alternatives rejected:** every win offering a mix of a recruit, gear and training
+
+## 2026-12-28 - A roguelike first, and a second big mechanic
+
+- **Decided by Tyler:** "this should be a good rougelike first, that borrows FE animations and mechanics." Beside the crowd there is a crew system built on what fighters have in common. Brawler is one of its groups.
+- **Why:** Tyler wants "the feeling of choice and ability for mechanics to mesh together and be bigger than the sum of their parts", with Slay the Spire as the example.
+- **Leaning, not decided:** the Core for break time. "I think the core sounds good, well noodle on that idea some more."
+- **Alternatives rejected:** team moves, stolen arts and scars as the second mechanic
+
+## 2026-12-28 - What fights keep from Fire Emblem
+
+- **Decided by Tyler:** whole-team turns and short fights. The weapon triangle, speed and special weapons stay. Everyone has a base chance to crit, some classes are built around it, and a certain crit must cost something
+- **Why:** Tyler wants fights "somewhat fresh, not just FE combat", on "good bones"
+- **Still open:** Encore, Dirty Tricks or a mix, shoving, and every price and number
+- **Alternatives rejected:** trading moves one fighter at a time, support bonds, secret stances, stamina, an arena that does the killing
+
+## 2026-12-28 - The Warlord is settled
+
+- **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."
+- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, two helpers match a full team, one helper mostly does, and going alone is hard but possible.
+- **Working number, easy to change:** fight 1 rivals have 0.65 times the ordinary strength (0.66 until the simulator was retuned the same day)
+- **Alternatives rejected:** the same bonus for every empty place all run, which was too good in bout 1 and useless by bout 6
+
+## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house
+
+- **Decided by Tyler:** those four, the last still being brainstormed. The beastmaster has only monsters and is separate from the support Lord. All houses share the same recruits and options. Each house should support several different strong teams, which players find for themselves. The strong Lord gains strength for each empty place on the team and is an ordinary Lord with a full one. Players choose the noble's weapon each run.
+- **Filled in by Claude, open to change:** every name, power, burden, example team and number
+- **Alternatives rejected:** the earlier Duelist, Castellan, Scholar and Huntmaster; recruits that belong to one house; teammates who lend the strong Lord their strength; weapons fixed by house
+
+## 2026-12-28 - Growth goes from weak to monster
+
+- **Why:** Tyler: "What will make this fun is that growing into a monster feeling from weakish units."
+- **Filled in by Claude, open to change:** three big jumps, a legend step, old enemies coming back, every number
+- **Alternatives rejected:** the earlier even slope of two stats a level
+
+## 2026-12-28 - The crowd is in, shoving is undecided, paths and team types are in
+
+- **Why:** Tyler: "Crowd mechanic is sick, not sure about shoving but maybe can be convinced if you show me." Tyler also wants to choose a path between fights, and enemy team types (long range, big armor, mobility, all crit) mixed with random teams.
+- **Filled in by Claude, open to change:** the road map, stops, all team types beyond those four
+- **Alternatives rejected:** two offers with every shop open each day
+
+## 2026-12-28 - Shorter runs, teams of 3 or 4, small arenas, custom items
+
+- **Why:** Tyler: "Let's keep it on the shorter side. One way is to keep teams to like 3 or 4 characters I think and the maps not too large but with interesting features." And that builds need custom items and new mechanics.
+- **Filled in by Claude, open to change:** nine bouts, about an hour, no bench, six keywords, the items themselves
+- **Alternatives rejected:** twelve bouts with a team of eight; a run of five hours
+
+## 2026-12-28 - Four houses, champions as rare rivals, patrons as risky side goals
+
+- **Why:** Tyler: "all sound awesome", on houses, a hall of champions, patrons, small upgrades, new arenas and vows. Then, more exactly: four houses to start; members of a winning team, not nobles, return as rare rivals leading a team, with a symbol on the name card and a small stat and item boost; patrons are optional, with added difficulty or a cost for failing.
+- **Filled in by Claude, open to change:** which four houses, the numbers, the patrons themselves, one upgrade per run
+- **Alternatives rejected:** freed fighters returning as helpers; no upgrades at all
+
+## 2026-12-28 - Classes and champion tiers unlock across runs
+
+- **Why:** Tyler: "I think we lock some classes and evolving to higher tier classes behind progression."
+- **Filled in by Claude, open to change:** which are locked, what opens them, and everything else in `arena/PROGRESSION.md`
+- **Alternatives rejected:** starting every run from nothing
+
+## 2026-12-28 - Design in depth before any code
+
+- **Why:** Tyler: "We should design way more fleshed out first before any code now that we have a way to edit the rom and test."
+- **Alternatives rejected:** starting with a prototype, as with The Long Siege
+
+## 2026-12-28 - New concept: a gladiator arena roguelike
+
+- **Why:** Tyler wants something more innovative. Tyler's outline: a lesser noble, class chosen at the start, enslaved by an empire; a team of gladiators; freedom as the goal; roguelike progression; several custom arenas; steering growth and classes; scarce weapons and items.
+- **Filled in by Claude, open to change:** the crowd, shoving, one-screen arenas, epithets, the three ways out
+- **Alternatives rejected:** continuing The Long Siege, which is shelved and kept
+
 <!--
 ## YYYY-MM-DD - <decision>
 
