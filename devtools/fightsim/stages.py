@@ -102,29 +102,39 @@ def powers(who, level, step=0, legend=True):
     return ladder[1 + (level >= 3) + (level >= 6) + (level >= 9 and legend) + step]
 
 
-def matchup(seed, stage, case, tough):
-    """The noble is always the first unit, and is of a random class like everyone else. * At level 9 only the noble is a legend,
-    because that takes two epithets and REWARDS.md aims for one or two a run."""
-    r = random.Random(seed)
+def someone(d):
+    """A random (starter, first, second, the one of those two that would be the legend)."""
+    starter = d.choice(list(PATHS))
+    first, second = d.sample(PATHS[starter], 2)
+    return starter, first, second, d.choice((first, second))
+
+
+def member(d, level, step, gear, legend):
+    """A random fighter of yours at this level, the same one for the same dice d. gear: attack on top."""
+    who = someone(d)
+    can, free = powers(who, level, step, legend)
+    unit = person(d, stats(who[:3], level, legend), WEAPON.get(who[0], "magic"), MOVE[who[1] if level >= 3 else who[0]], can, free)
+    return (*unit[:2], unit[2] + gear, *unit[3:])
+
+
+def board(r, yours, fight, tough):
+    """Everyone on their tiles, against the rivals of that fight of a run."""
     spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
-    yours = []
-    for i in range(stage.team - case.short):
-        d = random.Random(seed * 31 + i)
-        starter = d.choice(list(PATHS))
-        first, second = d.sample(PATHS[starter], 2)
-        who = (starter, first, second, d.choice((first, second)))
-        can, free = powers(who, stage.level, case.powers, legend=i == 0)
-        unit = list(person(d, stats(who[:3], stage.level, legend=i == 0), WEAPON.get(starter, "magic"), MOVE[first if stage.level >= 3 else starter], can, free))
-        unit[2] += stage.gear[case.gear]
-        yours.append(unit)
     count = r.choice((4, 5))
     kinds = pick(r, count)
-    rows = [between(table, stage.fight) for table in (CAPTAIN, RIVAL)]
+    rows = [between(table, fight) for table in (CAPTAIN, RIVAL)]
     theirs = [list(fighter(r, [round(v * tough) for v in rows[i > 0]], k)) for i, k in enumerate(kinds)]
     for f in theirs:
         f[-1] = round(f[3] * (1.5 if f[0] == "magic" else WARD))  # resistance as in classes.py
     tiles = r.sample(spots[0], 4), r.sample(spots[1], count)
     return [(*f[:6], foe, x, y, *f[6:]) for foe, side in ((False, yours), (True, theirs)) for f, (x, y) in zip(side, tiles[foe])]
+
+
+def matchup(seed, stage, case, tough):
+    """The noble is always the first unit, and is of a random class like everyone else. * At level 9 only the noble is a legend,
+    because that takes two epithets and REWARDS.md aims for one or two a run."""
+    yours = [member(random.Random(seed * 31 + i), stage.level, case.powers, stage.gear[case.gear], i == 0) for i in range(stage.team - case.short)]
+    return board(random.Random(seed), yours, stage.fight, tough)
 
 
 class StageRules(Rules):

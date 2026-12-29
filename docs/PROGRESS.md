@@ -80,3 +80,5 @@
 2026-12-29 - Tyler set the target: about 1 decent run in 3 succeeds, for now. The Dev tools thread tunes the rivals to it. Next: Tyler on coins and freedom.
 
 2026-12-29 - The simulator now records clean wins, health left, who fell and when, damage and downs per fighter, and moves used. It also plays a typical team at eight stages of a run, with better and worse gear and powers (`docs/devtools/STAGE_SIMS.md`). A typical run loses about five teammates over nine wins. Gear is a stand-in until item packs are designed.
+
+2026-12-29 - The simulator plays whole runs, with wounds, deaths, recruits and rests carried over (`docs/devtools/RUN_SIMS.md`). Rivals are tuned so 35% of typical runs finish, after Tyler agreed on about 1 in 3 for now. Strong builds finish 69%, weak ones 11%.
