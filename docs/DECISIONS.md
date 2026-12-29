@@ -2,6 +2,19 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - The support Lord shares their class
+
+- **Decided by Tyler:** teammates around the Lord have the Lord's class power too ("Yeah that sounds fun!"). No class should be a useless pick on this Lord, and powers can be retuned for it
+- **Working rule, a "maybe":** the area is the full square, corners included
+- **Why:** every class pick for the Lord becomes a pick for the whole team
+- **Alternatives rejected:** giving orders, and giving the Lord's training away
+
+## 2026-12-29 - The second class is one you turned down, and every pick shows
+
+- **Why:** Tyler: "Yeah I think we stick with turned down classes. I want visual changes when chosen, even if it means new art"
+- **Filled in by Claude, open to change:** one champion outfit per class, colored by the second class; map figures before battle scenes; the second class brings its power and stats but not its weapons (`arena/classes/looks.md`)
+- **Alternatives rejected:** new options at level 6, which means many more pairings to balance
+
 ## 2026-12-28 - Classes and houses before items
 
 - **Decided by Tyler:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Item packs are paused with a draft saved. Artwork and the UI are their own work, later

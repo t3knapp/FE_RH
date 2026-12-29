@@ -16,8 +16,8 @@
 |---|---|---|
 | **1. Trust the simulator** | The simulator is merged. Fixes and better tests are under way | The Dev tools thread |
 | **2. Break time between fights** | The frame is set: the Core, rewards chosen before a fight, levels from every fight | Tyler, [a few small decisions](arena/BREAK.md) |
-| **3. Classes:** what to keep, what to drop, new ones | **Now,** in its own thread | A first list, then Tyler |
-| **4. Houses, one at a time** | The Warlord is finished, three to go | A first shape for step 3 |
+| **3. Classes:** what to keep, what to drop, new ones | The structure is decided, in [the class library](arena/classes/classes.md). Numbers are being tested | The class thread |
+| **4. Houses, one at a time** | The Warlord is finished. **Now: the support Lord** | Tyler, on [the Banner](arena/HOUSES.md) |
 | **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
@@ -55,6 +55,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
+- **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
 - **Open:** what a leaver or a death leaves behind, and shops and coins.
 
@@ -71,7 +72,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 ### Houses ([details](arena/HOUSES.md))
 - **Decided:** four houses, all using the same recruits, each with several good ways to build. Players pick the Lord's weapon each run.
 - **The Warlord: finished.** Stronger for each empty place on the team, doubled once the Lord is a champion. An ordinary Lord with a full team.
-- **The support Lord:** decided as a house. The Banner is a proposal.
+- **The support Lord:** decided as a house. Teammates in the square around the noble have the noble's class power too ("that sounds fun!"), and no class should be a useless pick for them. The details are proposals.
 - **The beastmaster:** decided as a house with only monsters. How they grow is a proposal.
 - **The crowd house:** decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
 
@@ -223,7 +224,8 @@ Working title: **The Roar**.
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
 - **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
-- **B62:** The Banner's noble can give one order a turn instead of attacking, and once a circuit can give a lesson to a fighter. No fighter gains more than one extra lesson a circuit from any source.
+- **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
+- **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
 - **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
 - **B65:** A beast is fed one meal a day and changes at 3 meals, at 7 with an epithet, and at 10 with two, as HOUSES.md says. Its meals decide its temper.
@@ -272,7 +274,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 6 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
 - **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67, B68. Three bouts, the road map, the day screen, the market
-- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60. Levels, classes, epithets, charms, trick weapons, tempering
+- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60, B69. Levels, classes, epithets, charms, trick weapons, tempering
 - **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
 - **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
 - **M7: The rest** - B34, the last arenas, bout types, vows and testimonies

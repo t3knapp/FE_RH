@@ -45,7 +45,7 @@ Levels replace marks, so these need rework in their own step:
 | GROWTH.md, late recruits | Arrive with 2, 4 or 7 marks | Arrive one level behind the fight number |
 | RUN.md, festival | Two marks after fights 3 and 6 | Not needed. Everyone promotes around then anyway |
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
-| HOUSES.md, the Banner | Gives a mark to a fighter | Gives a lesson. Counts toward the limit |
+| HOUSES.md, the Banner | Gives a mark to a fighter | Dropped. The Banner shares a class power instead |
 | HOUSES.md, the Beastmaster | Meals work like marks | Could stay, or meals become levels. Open |
 | Past Lives, Scholar | Better level-ups, extra marks | Still works for level-ups. The extra mark needs a new version |
 
