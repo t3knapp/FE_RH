@@ -44,3 +44,5 @@
 2026-12-28 - First break time decision made: rewards are chosen before the fight, by kind, on the road map. Next: training, with Tyler now.
 
 2026-12-28 - Tyler replaced training marks with levels from every fight, and a pick of two or three classes at each promotion. Drafted rewards and item packs, then paused items: Tyler wants classes, houses and Past Lives first. New order in `docs/DESIGN.md`. Next: the class list, in its own thread.
+
+2026-12-28 - Added a lookup library of what already exists in Sacred Stones (`docs/library/`): classes, stats and fight rules, items, enemies. Facts only, read from the game file. Next: the class system thread builds on it.

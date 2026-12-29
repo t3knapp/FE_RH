@@ -1,0 +1,9210 @@
+[
+{
+"id": 1,
+"key": "CLASS_EPHRAIM_LORD",
+"name": "Lord (Ephraim)",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 18,
+"pow": 6,
+"skl": 6,
+"spd": 7,
+"def": 6,
+"res": 0,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 90,
+"pow": 45,
+"skl": 40,
+"spd": 45,
+"lck": 40,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [],
+"promotes_to": [
+3
+],
+"promotes_from": [],
+"promotion_items": [
+"Solar Brace"
+],
+"battle_art": {
+"lorm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Ephraim"
+],
+"flags": [
+"LORD",
+"LOCK_5"
+]
+},
+{
+"id": 2,
+"key": "CLASS_EIRIKA_LORD",
+"name": "Lord (Eirika)",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "E"
+},
+"base": {
+"hp": 16,
+"pow": 4,
+"skl": 8,
+"spd": 9,
+"def": 3,
+"res": 1,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 90,
+"pow": 45,
+"skl": 40,
+"spd": 45,
+"lck": 40,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [],
+"promotes_to": [
+4
+],
+"promotes_from": [],
+"promotion_items": [
+"Lunar Brace"
+],
+"battle_art": {
+"lorf_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Eirika"
+],
+"flags": [
+"LORD",
+"LOCK_2",
+"LOCK_4"
+]
+},
+{
+"id": 3,
+"key": "CLASS_EPHRAIM_MASTER_LORD",
+"name": "Great Lord (Ephraim)",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Lance": "C"
+},
+"base": {
+"hp": 18,
+"pow": 3,
+"skl": 3,
+"spd": 4,
+"def": 5,
+"res": 0,
+"con": 10,
+"mov": 7
+},
+"growth": {
+"hp": 90,
+"pow": 45,
+"skl": 40,
+"spd": 45,
+"lck": 40,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 26,
+"spd": 24,
+"def": 23,
+"res": 23,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 3,
+"spd": 2,
+"def": 2,
+"res": 5
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+1
+],
+"promotion_items": [],
+"battle_art": {
+"lomm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED",
+"LORD",
+"LOCK_5"
+]
+},
+{
+"id": 4,
+"key": "CLASS_EIRIKA_MASTER_LORD",
+"name": "Great Lord (Eirika)",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "C"
+},
+"base": {
+"hp": 18,
+"pow": 3,
+"skl": 3,
+"spd": 4,
+"def": 5,
+"res": 0,
+"con": 7,
+"mov": 7
+},
+"growth": {
+"hp": 90,
+"pow": 45,
+"skl": 40,
+"spd": 45,
+"lck": 40,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 29,
+"spd": 30,
+"def": 22,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 2,
+"spd": 1,
+"def": 3,
+"res": 5
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+2
+],
+"promotion_items": [],
+"battle_art": {
+"lomf_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED",
+"LORD",
+"LOCK_2",
+"LOCK_4"
+]
+},
+{
+"id": 5,
+"key": "CLASS_CAVALIER",
+"name": "Cavalier M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "E",
+"Lance": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 2,
+"spd": 5,
+"def": 6,
+"res": 0,
+"con": 9,
+"mov": 7
+},
+"growth": {
+"hp": 75,
+"pow": 35,
+"skl": 40,
+"spd": 28,
+"lck": 30,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "horse",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+7,
+53
+],
+"promotes_from": [],
+"promotion_items": [
+"Knight Crest",
+"Master Seal"
+],
+"battle_art": {
+"sokm_sp1": [
+"Sword",
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Forde, Franz, Kyle",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"MOUNTED"
+]
+},
+{
+"id": 6,
+"key": "CLASS_CAVALIER_F",
+"name": "Cavalier F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "E",
+"Lance": "D"
+},
+"base": {
+"hp": 18,
+"pow": 5,
+"skl": 3,
+"spd": 3,
+"def": 6,
+"res": 0,
+"con": 9,
+"mov": 7
+},
+"growth": {
+"hp": 75,
+"pow": 35,
+"skl": 40,
+"spd": 28,
+"lck": 30,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 1,
+"pow": 0,
+"skl": 2,
+"spd": 2,
+"def": 0,
+"res": 2
+},
+"class_power": 3,
+"movement": "horse",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+8,
+54
+],
+"promotes_from": [
+71
+],
+"promotion_items": [
+"Knight Crest",
+"Master Seal"
+],
+"battle_art": {
+"sokf_sp1": [
+"Sword",
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"MOUNTED"
+]
+},
+{
+"id": 7,
+"key": "CLASS_PALADIN",
+"name": "Paladin M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Lance": "D"
+},
+"base": {
+"hp": 23,
+"pow": 7,
+"skl": 4,
+"spd": 7,
+"def": 8,
+"res": 3,
+"con": 11,
+"mov": 8
+},
+"growth": {
+"hp": 70,
+"pow": 25,
+"skl": 30,
+"spd": 18,
+"lck": 25,
+"def": 12,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 26,
+"spd": 24,
+"def": 25,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+5
+],
+"promotion_items": [],
+"battle_art": {
+"pakm_sw1": [
+"Sword",
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Orson, Seth",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 8,
+"key": "CLASS_PALADIN_F",
+"name": "Paladin F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Lance": "D"
+},
+"base": {
+"hp": 23,
+"pow": 6,
+"skl": 6,
+"spd": 11,
+"def": 7,
+"res": 6,
+"con": 9,
+"mov": 8
+},
+"growth": {
+"hp": 70,
+"pow": 25,
+"skl": 35,
+"spd": 25,
+"lck": 25,
+"def": 12,
+"res": 25
+},
+"cap": {
+"hp": 60,
+"pow": 23,
+"skl": 27,
+"spd": 25,
+"def": 24,
+"res": 26,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 1,
+"pow": 1,
+"skl": 1,
+"spd": 2,
+"def": 1,
+"res": 2
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+6,
+55
+],
+"promotion_items": [],
+"battle_art": {
+"paif_sw1": [
+"Sword",
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 9,
+"key": "CLASS_ARMOR_KNIGHT",
+"name": "Knight M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 17,
+"pow": 5,
+"skl": 2,
+"spd": 0,
+"def": 9,
+"res": 0,
+"con": 13,
+"mov": 4
+},
+"growth": {
+"hp": 80,
+"pow": 40,
+"skl": 30,
+"spd": 15,
+"lck": 25,
+"def": 28,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "armor",
+"target": [],
+"skills": [],
+"promotes_to": [
+11,
+53
+],
+"promotes_from": [],
+"promotion_items": [
+"Knight Crest",
+"Master Seal"
+],
+"battle_art": {
+"armm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Gilliam",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 10,
+"key": "CLASS_ARMOR_KNIGHT_F",
+"name": "Knight F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 16,
+"pow": 4,
+"skl": 3,
+"spd": 1,
+"def": 8,
+"res": 1,
+"con": 10,
+"mov": 4
+},
+"growth": {
+"hp": 80,
+"pow": 40,
+"skl": 30,
+"spd": 15,
+"lck": 25,
+"def": 28,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 0
+},
+"class_power": 3,
+"movement": "armor",
+"target": [],
+"skills": [],
+"promotes_to": [
+12,
+54
+],
+"promotes_from": [
+71
+],
+"promotion_items": [
+"Knight Crest",
+"Master Seal"
+],
+"battle_art": {
+"armm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": []
+},
+{
+"id": 11,
+"key": "CLASS_GENERAL",
+"name": "General M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E",
+"Lance": "C",
+"Axe": "E"
+},
+"base": {
+"hp": 21,
+"pow": 8,
+"skl": 4,
+"spd": 3,
+"def": 13,
+"res": 3,
+"con": 15,
+"mov": 5
+},
+"growth": {
+"hp": 75,
+"pow": 30,
+"skl": 20,
+"spd": 10,
+"lck": 20,
+"def": 23,
+"res": 25
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 27,
+"spd": 24,
+"def": 30,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 2,
+"spd": 3,
+"def": 2,
+"res": 3
+},
+"class_power": 3,
+"movement": "armor",
+"target": [],
+"skills": [
+"Great Shield"
+],
+"promotes_to": [],
+"promotes_from": [
+9
+],
+"promotion_items": [],
+"battle_art": {
+"genm_al1": [
+"Lance",
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Item",
+"Hatchet"
+],
+"genm_sw1": [
+"Sword"
+]
+},
+"attacks_with": [
+"Lance",
+"Axe",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Fado",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 12,
+"key": "CLASS_GENERAL_F",
+"name": "General F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E",
+"Lance": "C",
+"Axe": "E"
+},
+"base": {
+"hp": 20,
+"pow": 8,
+"skl": 5,
+"spd": 5,
+"def": 11,
+"res": 4,
+"con": 11,
+"mov": 5
+},
+"growth": {
+"hp": 75,
+"pow": 30,
+"skl": 25,
+"spd": 10,
+"lck": 20,
+"def": 23,
+"res": 25
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 28,
+"spd": 25,
+"def": 29,
+"res": 26,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 3,
+"spd": 2,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "armor",
+"target": [],
+"skills": [
+"Great Shield"
+],
+"promotes_to": [],
+"promotes_from": [
+10
+],
+"promotion_items": [],
+"battle_art": {
+"genm_al1": [
+"Lance",
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Item",
+"Hatchet"
+],
+"genm_sw1": [
+"Sword"
+]
+},
+"attacks_with": [
+"Lance",
+"Axe",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 13,
+"key": "CLASS_THIEF",
+"name": "Thief",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "E"
+},
+"base": {
+"hp": 16,
+"pow": 3,
+"skl": 1,
+"spd": 9,
+"def": 2,
+"res": 0,
+"con": 6,
+"mov": 6
+},
+"growth": {
+"hp": 50,
+"pow": 5,
+"skl": 45,
+"spd": 40,
+"lck": 40,
+"def": 5,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "thief",
+"target": [],
+"skills": [
+"Steal",
+"uses lockpicks, sees further in fog"
+],
+"promotes_to": [
+23,
+51
+],
+"promotes_from": [],
+"promotion_items": [
+"Master Seal",
+"Ocean Seal"
+],
+"battle_art": {
+"thim_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Colm",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"STEAL",
+"THIEF"
+]
+},
+{
+"id": 14,
+"key": "CLASS_MANAKETE",
+"name": "Manakete (spare)",
+"kind": "base",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 12,
+"pow": 0,
+"skl": 0,
+"spd": 2,
+"def": 2,
+"res": 2,
+"con": 5,
+"mov": 8
+},
+"growth": {
+"hp": 95,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"mf_mi1": [
+"Item",
+"Dragonstone"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture only (dragon form)"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 15,
+"key": "CLASS_MERCENARY",
+"name": "Mercenary M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 18,
+"pow": 4,
+"skl": 8,
+"spd": 8,
+"def": 4,
+"res": 0,
+"con": 9,
+"mov": 5
+},
+"growth": {
+"hp": 80,
+"pow": 40,
+"skl": 40,
+"spd": 32,
+"lck": 30,
+"def": 18,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+17,
+29
+],
+"promotes_from": [],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"merm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Gerik",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 16,
+"key": "CLASS_MERCENARY_F",
+"name": "Mercenary F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 16,
+"pow": 3,
+"skl": 5,
+"spd": 6,
+"def": 2,
+"res": 0,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 80,
+"pow": 40,
+"skl": 40,
+"spd": 32,
+"lck": 30,
+"def": 18,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+18,
+30
+],
+"promotes_from": [],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"merm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 17,
+"key": "CLASS_HERO",
+"name": "Hero M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "C",
+"Axe": "D"
+},
+"base": {
+"hp": 22,
+"pow": 6,
+"skl": 9,
+"spd": 10,
+"def": 8,
+"res": 2,
+"con": 11,
+"mov": 6
+},
+"growth": {
+"hp": 75,
+"pow": 30,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 20,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 30,
+"spd": 26,
+"def": 25,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 1,
+"skl": 2,
+"spd": 2,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+15,
+63,
+126
+],
+"promotion_items": [],
+"battle_art": {
+"bram_sw1": [
+"Sword",
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Item",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Sword",
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Caellach",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 18,
+"key": "CLASS_HERO_F",
+"name": "Hero F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "C",
+"Axe": "D"
+},
+"base": {
+"hp": 22,
+"pow": 6,
+"skl": 10,
+"spd": 11,
+"def": 6,
+"res": 3,
+"con": 9,
+"mov": 6
+},
+"growth": {
+"hp": 75,
+"pow": 30,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 20,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 30,
+"spd": 26,
+"def": 24,
+"res": 24,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+16
+],
+"promotion_items": [],
+"battle_art": {
+"bram_sw1": [
+"Sword",
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Item",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Sword",
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"never used"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 19,
+"key": "CLASS_MYRMIDON",
+"name": "Myrmidon M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 16,
+"pow": 4,
+"skl": 9,
+"spd": 9,
+"def": 2,
+"res": 0,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 40,
+"spd": 40,
+"lck": 30,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+23,
+21
+],
+"promotes_from": [],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"myrm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Joshua",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"LOCK_2"
+]
+},
+{
+"id": 20,
+"key": "CLASS_MYRMIDON_F",
+"name": "Myrmidon F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 15,
+"pow": 3,
+"skl": 9,
+"spd": 10,
+"def": 1,
+"res": 1,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 40,
+"spd": 40,
+"lck": 30,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+24,
+22
+],
+"promotes_from": [],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"myrf_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Marisa",
+"story enemy"
+],
+"flags": [
+"LOCK_2"
+]
+},
+{
+"id": 21,
+"key": "CLASS_SWORDMASTER",
+"name": "Swordmaster M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "C"
+},
+"base": {
+"hp": 21,
+"pow": 6,
+"skl": 11,
+"spd": 10,
+"def": 5,
+"res": 2,
+"con": 9,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 25,
+"skl": 30,
+"spd": 30,
+"lck": 25,
+"def": 15,
+"res": 22
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 29,
+"spd": 30,
+"def": 22,
+"res": 23,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 5,
+"pow": 2,
+"skl": 0,
+"spd": 0,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [
+"+15 crit"
+],
+"promotes_to": [],
+"promotes_from": [
+19
+],
+"promotion_items": [],
+"battle_art": {
+"swmm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"CRITBONUS",
+"PROMOTED",
+"LOCK_2"
+]
+},
+{
+"id": 22,
+"key": "CLASS_SWORDMASTER_F",
+"name": "Swordmaster F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "C"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 11,
+"spd": 12,
+"def": 4,
+"res": 3,
+"con": 7,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 25,
+"skl": 30,
+"spd": 30,
+"lck": 25,
+"def": 15,
+"res": 22
+},
+"cap": {
+"hp": 60,
+"pow": 22,
+"skl": 29,
+"spd": 30,
+"def": 22,
+"res": 25,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 1,
+"spd": 0,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [
+"+15 crit"
+],
+"promotes_to": [],
+"promotes_from": [
+20
+],
+"promotion_items": [],
+"battle_art": {
+"swmf_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Ismaire"
+],
+"flags": [
+"CRITBONUS",
+"PROMOTED",
+"LOCK_2"
+]
+},
+{
+"id": 23,
+"key": "CLASS_ASSASSIN",
+"name": "Assassin M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 16,
+"pow": 3,
+"skl": 1,
+"spd": 9,
+"def": 2,
+"res": 0,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 50,
+"pow": 5,
+"skl": 45,
+"spd": 40,
+"lck": 40,
+"def": 5,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 30,
+"spd": 30,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 0,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "thief",
+"target": [],
+"skills": [
+"uses lockpicks, sees further in fog",
+"Silencer"
+],
+"promotes_to": [],
+"promotes_from": [
+13,
+19
+],
+"promotion_items": [],
+"battle_art": {
+"asnm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"THIEF",
+"PROMOTED",
+"LOCK_2",
+"ASSASSIN"
+]
+},
+{
+"id": 24,
+"key": "CLASS_ASSASSIN_F",
+"name": "Assassin F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D"
+},
+"base": {
+"hp": 16,
+"pow": 3,
+"skl": 1,
+"spd": 9,
+"def": 2,
+"res": 0,
+"con": 6,
+"mov": 6
+},
+"growth": {
+"hp": 50,
+"pow": 5,
+"skl": 45,
+"spd": 40,
+"lck": 40,
+"def": 5,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 30,
+"spd": 30,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "thief",
+"target": [],
+"skills": [
+"uses lockpicks, sees further in fog",
+"Silencer"
+],
+"promotes_to": [],
+"promotes_from": [
+20
+],
+"promotion_items": [],
+"battle_art": {
+"asnm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"THIEF",
+"PROMOTED",
+"LOCK_2",
+"ASSASSIN"
+]
+},
+{
+"id": 25,
+"key": "CLASS_ARCHER",
+"name": "Archer M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Bow": "D"
+},
+"base": {
+"hp": 18,
+"pow": 4,
+"skl": 3,
+"spd": 3,
+"def": 3,
+"res": 0,
+"con": 7,
+"mov": 5
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 40,
+"spd": 32,
+"lck": 35,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [
+"can use ballistae"
+],
+"promotes_to": [
+27,
+29
+],
+"promotes_from": [],
+"promotion_items": [
+"Orion's Bolt",
+"Master Seal"
+],
+"battle_art": {
+"arcm_ar1": [
+"Bow",
+"Item"
+],
+"stam_ar1": [
+"Ballista",
+"Iron Ballista",
+"Killer Ballista"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"BALLISTAE"
+]
+},
+{
+"id": 26,
+"key": "CLASS_ARCHER_F",
+"name": "Archer F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Bow": "D"
+},
+"base": {
+"hp": 17,
+"pow": 3,
+"skl": 3,
+"spd": 4,
+"def": 3,
+"res": 0,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 40,
+"spd": 32,
+"lck": 35,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [
+"can use ballistae"
+],
+"promotes_to": [
+28,
+30
+],
+"promotes_from": [],
+"promotion_items": [
+"Orion's Bolt",
+"Master Seal"
+],
+"battle_art": {
+"arcf_ar1": [
+"Bow",
+"Item"
+],
+"empty": [
+"Ballista",
+"Iron Ballista",
+"Killer Ballista"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Neimi"
+],
+"flags": [
+"BALLISTAE"
+]
+},
+{
+"id": 27,
+"key": "CLASS_SNIPER",
+"name": "Sniper M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Bow": "C"
+},
+"base": {
+"hp": 21,
+"pow": 7,
+"skl": 6,
+"spd": 5,
+"def": 5,
+"res": 2,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 30,
+"skl": 30,
+"spd": 20,
+"lck": 30,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 30,
+"spd": 28,
+"def": 25,
+"res": 23,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 2,
+"spd": 2,
+"def": 2,
+"res": 3
+},
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [
+"can use ballistae",
+"Sure Shot"
+],
+"promotes_to": [],
+"promotes_from": [
+25
+],
+"promotion_items": [],
+"battle_art": {
+"snim_ar1": [
+"Bow",
+"Item"
+],
+"empty": [
+"Ballista",
+"Iron Ballista",
+"Killer Ballista"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Innes",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"BALLISTAE",
+"PROMOTED"
+]
+},
+{
+"id": 28,
+"key": "CLASS_SNIPER_F",
+"name": "Sniper F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Bow": "C"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 6,
+"spd": 7,
+"def": 5,
+"res": 3,
+"con": 6,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 30,
+"skl": 30,
+"spd": 20,
+"lck": 30,
+"def": 15,
+"res": 25
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 30,
+"spd": 29,
+"def": 24,
+"res": 24,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 3,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "foot+",
+"target": [],
+"skills": [
+"can use ballistae",
+"Sure Shot"
+],
+"promotes_to": [],
+"promotes_from": [
+26
+],
+"promotion_items": [],
+"battle_art": {
+"snif_ar1": [
+"Bow",
+"Item"
+],
+"empty": [
+"Ballista",
+"Iron Ballista",
+"Killer Ballista"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"BALLISTAE",
+"PROMOTED"
+]
+},
+{
+"id": 29,
+"key": "CLASS_RANGER",
+"name": "Ranger M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Bow": "D"
+},
+"base": {
+"hp": 21,
+"pow": 7,
+"skl": 6,
+"spd": 7,
+"def": 6,
+"res": 3,
+"con": 9,
+"mov": 7
+},
+"growth": {
+"hp": 60,
+"pow": 25,
+"skl": 30,
+"spd": 35,
+"lck": 25,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 28,
+"spd": 30,
+"def": 24,
+"res": 23,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 1,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "beast+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+15,
+25
+],
+"promotion_items": [],
+"battle_art": {
+"form_ar1": [
+"Bow"
+],
+"form_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Bow",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Hayden",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 30,
+"key": "CLASS_RANGER_F",
+"name": "Ranger F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Bow": "D"
+},
+"base": {
+"hp": 21,
+"pow": 6,
+"skl": 6,
+"spd": 7,
+"def": 5,
+"res": 4,
+"con": 8,
+"mov": 7
+},
+"growth": {
+"hp": 60,
+"pow": 25,
+"skl": 30,
+"spd": 35,
+"lck": 25,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 23,
+"skl": 28,
+"spd": 30,
+"def": 22,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 2,
+"skl": 2,
+"spd": 1,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "beast+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+16,
+26
+],
+"promotion_items": [],
+"battle_art": {
+"forf_ar1": [
+"Bow"
+],
+"forf_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Bow",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 31,
+"key": "CLASS_WYVERN_RIDER",
+"name": "Wyvern Rider M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 20,
+"pow": 7,
+"skl": 3,
+"spd": 5,
+"def": 8,
+"res": 0,
+"con": 10,
+"mov": 7
+},
+"growth": {
+"hp": 80,
+"pow": 45,
+"skl": 35,
+"spd": 30,
+"lck": 25,
+"def": 25,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+33,
+35
+],
+"promotes_from": [],
+"promotion_items": [
+"Elysian Whip",
+"Master Seal"
+],
+"battle_art": {
+"drkm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Cormag",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"WYVERN"
+]
+},
+{
+"id": 32,
+"key": "CLASS_WYVERN_RIDER_F",
+"name": "Wyvern Rider F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 5,
+"spd": 5,
+"def": 7,
+"res": 0,
+"con": 9,
+"mov": 7
+},
+"growth": {
+"hp": 80,
+"pow": 45,
+"skl": 35,
+"spd": 30,
+"lck": 25,
+"def": 25,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+34,
+36
+],
+"promotes_from": [],
+"promotion_items": [
+"Elysian Whip",
+"Master Seal"
+],
+"battle_art": {
+"drkm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"never used"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"WYVERN"
+]
+},
+{
+"id": 33,
+"key": "CLASS_WYVERN_LORD",
+"name": "Wyvern Lord M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Lance": "C"
+},
+"base": {
+"hp": 25,
+"pow": 9,
+"skl": 5,
+"spd": 7,
+"def": 10,
+"res": 1,
+"con": 11,
+"mov": 8
+},
+"growth": {
+"hp": 75,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 20,
+"def": 20,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 25,
+"spd": 23,
+"def": 28,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 2,
+"spd": 0,
+"def": 2,
+"res": 0
+},
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+31
+],
+"promotion_items": [],
+"battle_art": {
+"drmm_sp1": [
+"Lance",
+"Item",
+"Sword"
+]
+},
+"attacks_with": [
+"Lance",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Glen",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"WYVERN"
+]
+},
+{
+"id": 34,
+"key": "CLASS_WYVERN_LORD_F",
+"name": "Wyvern Lord F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "D",
+"Lance": "C"
+},
+"base": {
+"hp": 24,
+"pow": 8,
+"skl": 7,
+"spd": 7,
+"def": 9,
+"res": 2,
+"con": 10,
+"mov": 8
+},
+"growth": {
+"hp": 75,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 20,
+"def": 20,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 26,
+"spd": 24,
+"def": 27,
+"res": 23,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+32
+],
+"promotion_items": [],
+"battle_art": {
+"drmm_sp1": [
+"Lance",
+"Item",
+"Sword"
+]
+},
+"attacks_with": [
+"Lance",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"never used"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"WYVERN"
+]
+},
+{
+"id": 35,
+"key": "CLASS_WYVERN_KNIGHT",
+"name": "Wyvern Knight M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Lance": "C"
+},
+"base": {
+"hp": 20,
+"pow": 7,
+"skl": 7,
+"spd": 8,
+"def": 7,
+"res": 1,
+"con": 10,
+"mov": 8
+},
+"growth": {
+"hp": 65,
+"pow": 35,
+"skl": 30,
+"spd": 30,
+"lck": 25,
+"def": 15,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 26,
+"spd": 28,
+"def": 24,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 2,
+"spd": 3,
+"def": 0,
+"res": 1
+},
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting",
+"Pierce"
+],
+"promotes_to": [],
+"promotes_from": [
+31
+],
+"promotion_items": [],
+"battle_art": {
+"wykm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Valter",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"WYVERN"
+]
+},
+{
+"id": 36,
+"key": "CLASS_WYVERN_KNIGHT_F",
+"name": "Wyvern Knight F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Lance": "C"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 8,
+"spd": 9,
+"def": 6,
+"res": 2,
+"con": 9,
+"mov": 8
+},
+"growth": {
+"hp": 65,
+"pow": 35,
+"skl": 30,
+"spd": 30,
+"lck": 25,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 27,
+"spd": 29,
+"def": 23,
+"res": 23,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 2,
+"def": 1,
+"res": 1
+},
+"class_power": 3,
+"movement": "flying",
+"target": [
+"wyvern"
+],
+"skills": [
+"moves again after acting",
+"Pierce"
+],
+"promotes_to": [],
+"promotes_from": [
+32,
+72
+],
+"promotion_items": [],
+"battle_art": {
+"wykm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"WYVERN"
+]
+},
+{
+"id": 37,
+"key": "CLASS_MAGE",
+"name": "Mage M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Anima": "D"
+},
+"base": {
+"hp": 16,
+"pow": 1,
+"skl": 2,
+"spd": 3,
+"def": 3,
+"res": 3,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 55,
+"pow": 55,
+"skl": 40,
+"spd": 35,
+"lck": 20,
+"def": 5,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 1,
+"pow": 0,
+"skl": 1,
+"spd": 2,
+"def": 1,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+39,
+41
+],
+"promotes_from": [
+62
+],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"magm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 38,
+"key": "CLASS_MAGE_F",
+"name": "Mage F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Anima": "D"
+},
+"base": {
+"hp": 16,
+"pow": 1,
+"skl": 3,
+"spd": 2,
+"def": 2,
+"res": 4,
+"con": 3,
+"mov": 5
+},
+"growth": {
+"hp": 55,
+"pow": 55,
+"skl": 40,
+"spd": 35,
+"lck": 20,
+"def": 5,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+40,
+42
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"magf_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Lute"
+],
+"flags": []
+},
+{
+"id": 39,
+"key": "CLASS_SAGE",
+"name": "Sage M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "D",
+"Anima": "C",
+"Light": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 4,
+"spd": 4,
+"def": 5,
+"res": 5,
+"con": 7,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 45,
+"skl": 30,
+"spd": 25,
+"lck": 15,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 28,
+"skl": 30,
+"spd": 26,
+"def": 21,
+"res": 25,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 1,
+"skl": 0,
+"spd": 0,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+37,
+68,
+69,
+127
+],
+"promotion_items": [],
+"battle_art": {
+"sagm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player: Saleh",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 40,
+"key": "CLASS_SAGE_F",
+"name": "Sage F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "D",
+"Anima": "C",
+"Light": "D"
+},
+"base": {
+"hp": 19,
+"pow": 4,
+"skl": 6,
+"spd": 5,
+"def": 3,
+"res": 6,
+"con": 4,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 45,
+"skl": 30,
+"spd": 25,
+"lck": 15,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 28,
+"spd": 26,
+"def": 21,
+"res": 25,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 1,
+"spd": 0,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+38
+],
+"promotion_items": [],
+"battle_art": {
+"sagf_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 41,
+"key": "CLASS_MAGE_KNIGHT",
+"name": "Mage Knight M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "D",
+"Anima": "C"
+},
+"base": {
+"hp": 20,
+"pow": 4,
+"skl": 3,
+"spd": 5,
+"def": 5,
+"res": 5,
+"con": 8,
+"mov": 7
+},
+"growth": {
+"hp": 45,
+"pow": 40,
+"skl": 30,
+"spd": 40,
+"lck": 30,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 26,
+"spd": 25,
+"def": 24,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 0,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+37
+],
+"promotion_items": [],
+"battle_art": {
+"mgkm_mg1": [
+"Staff",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player, by promotion",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 42,
+"key": "CLASS_MAGE_KNIGHT_F",
+"name": "Mage Knight F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "D",
+"Anima": "C"
+},
+"base": {
+"hp": 19,
+"pow": 3,
+"skl": 5,
+"spd": 6,
+"def": 3,
+"res": 6,
+"con": 6,
+"mov": 7
+},
+"growth": {
+"hp": 45,
+"pow": 40,
+"skl": 30,
+"spd": 40,
+"lck": 40,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 24,
+"spd": 25,
+"def": 24,
+"res": 28,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+38,
+75
+],
+"promotion_items": [],
+"battle_art": {
+"mgkf_mg1": [
+"Staff",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player: Selena",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 43,
+"key": "CLASS_BISHOP",
+"name": "Bishop M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "C",
+"Light": "D"
+},
+"base": {
+"hp": 21,
+"pow": 4,
+"skl": 4,
+"spd": 4,
+"def": 3,
+"res": 8,
+"con": 7,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 35,
+"skl": 25,
+"spd": 22,
+"lck": 40,
+"def": 8,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 26,
+"spd": 24,
+"def": 22,
+"res": 30,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 0,
+"def": 3,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [
+"Slayer"
+],
+"promotes_to": [],
+"promotes_from": [
+68,
+69
+],
+"promotion_items": [],
+"battle_art": {
+"bism_mg1": [
+"Staff",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player: Riev",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 44,
+"key": "CLASS_BISHOP_F",
+"name": "Bishop F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "C",
+"Light": "D"
+},
+"base": {
+"hp": 19,
+"pow": 4,
+"skl": 5,
+"spd": 4,
+"def": 2,
+"res": 9,
+"con": 5,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 35,
+"skl": 25,
+"spd": 22,
+"lck": 40,
+"def": 8,
+"res": 50
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 25,
+"spd": 26,
+"def": 21,
+"res": 30,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 2,
+"spd": 1,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [
+"Slayer"
+],
+"promotes_to": [],
+"promotes_from": [
+74
+],
+"promotion_items": [],
+"battle_art": {
+"bisf_mg1": [
+"Staff",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 45,
+"key": "CLASS_SHAMAN",
+"name": "Shaman M",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Dark": "D"
+},
+"base": {
+"hp": 16,
+"pow": 2,
+"skl": 1,
+"spd": 2,
+"def": 2,
+"res": 4,
+"con": 7,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 50,
+"skl": 32,
+"spd": 30,
+"lck": 20,
+"def": 10,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 1,
+"pow": 2,
+"skl": 0,
+"spd": 1,
+"def": 1,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+47,
+49
+],
+"promotes_from": [
+62
+],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"sham_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"player: Knoll",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 46,
+"key": "CLASS_SHAMAN_F",
+"name": "Shaman F",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Dark": "D"
+},
+"base": {
+"hp": 15,
+"pow": 3,
+"skl": 1,
+"spd": 1,
+"def": 1,
+"res": 5,
+"con": 3,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 45,
+"skl": 32,
+"spd": 30,
+"lck": 20,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+47,
+49
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"shaf_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": "own figure",
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 47,
+"key": "CLASS_DRUID",
+"name": "Druid M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "E",
+"Anima": "D",
+"Dark": "C"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 3,
+"spd": 4,
+"def": 4,
+"res": 6,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 55,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 10,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 26,
+"spd": 26,
+"def": 21,
+"res": 28,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 0,
+"skl": 0,
+"spd": 3,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+45,
+46
+],
+"promotion_items": [],
+"battle_art": {
+"drum_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 48,
+"key": "CLASS_DRUID_F",
+"name": "Druid F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "E",
+"Anima": "D",
+"Dark": "C"
+},
+"base": {
+"hp": 17,
+"pow": 7,
+"skl": 3,
+"spd": 4,
+"def": 3,
+"res": 7,
+"con": 4,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 55,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 10,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 26,
+"spd": 26,
+"def": 20,
+"res": 29,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"druf_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "own figure",
+"used": [
+"never used"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 49,
+"key": "CLASS_SUMMONER",
+"name": "Summoner M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "E",
+"Dark": "C"
+},
+"base": {
+"hp": 18,
+"pow": 5,
+"skl": 3,
+"spd": 4,
+"def": 3,
+"res": 5,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 50,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 8,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 27,
+"spd": 26,
+"def": 20,
+"res": 28,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 0,
+"skl": 1,
+"spd": 3,
+"def": 1,
+"res": 3
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [
+"Summon"
+],
+"promotes_to": [],
+"promotes_from": [
+45,
+46
+],
+"promotion_items": [],
+"battle_art": {
+"smnm_ro1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"PROMOTED",
+"SUMMON"
+]
+},
+{
+"id": 50,
+"key": "CLASS_SUMMONER_F",
+"name": "Summoner F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "E",
+"Dark": "C"
+},
+"base": {
+"hp": 18,
+"pow": 5,
+"skl": 3,
+"spd": 4,
+"def": 3,
+"res": 5,
+"con": 4,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 50,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 8,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 27,
+"spd": 26,
+"def": 20,
+"res": 28,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [
+"Summon"
+],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"smnm_ro1": [
+"Anima",
+"Light",
+"Dark",
+"Item",
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": "same figure",
+"used": [
+"never used"
+],
+"flags": [
+"PROMOTED",
+"SUMMON"
+]
+},
+{
+"id": 51,
+"key": "CLASS_ROGUE",
+"name": "Rogue",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E"
+},
+"base": {
+"hp": 16,
+"pow": 3,
+"skl": 1,
+"spd": 9,
+"def": 2,
+"res": 0,
+"con": 7,
+"mov": 6
+},
+"growth": {
+"hp": 50,
+"pow": 10,
+"skl": 45,
+"spd": 35,
+"lck": 40,
+"def": 5,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 30,
+"spd": 30,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "thief",
+"target": [],
+"skills": [
+"Steal",
+"uses lockpicks, sees further in fog",
+"Pick (no lockpick needed)"
+],
+"promotes_to": [],
+"promotes_from": [
+13
+],
+"promotion_items": [],
+"battle_art": {
+"rogm_sw1": [
+"Sword",
+"Item"
+]
+},
+"attacks_with": [
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Rennac",
+"story enemy"
+],
+"flags": [
+"STEAL",
+"THIEF",
+"PROMOTED"
+]
+},
+{
+"id": 52,
+"key": "CLASS_GORGONEGG2",
+"name": "Gorgon Egg (hatching)",
+"kind": "monster",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 50,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 10,
+"res": 10,
+"con": 6,
+"mov": 0
+},
+"growth": {
+"hp": 100,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 30,
+"spd": 30,
+"def": 30,
+"res": 30,
+"con": 30,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "horse+",
+"target": [],
+"skills": [],
+"promotes_to": [
+97
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"what a Gorgon Egg turns into while hatching"
+],
+"flags": []
+},
+{
+"id": 53,
+"key": "CLASS_GREAT_KNIGHT",
+"name": "Great Knight M",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E",
+"Lance": "D",
+"Axe": "D"
+},
+"base": {
+"hp": 21,
+"pow": 8,
+"skl": 4,
+"spd": 6,
+"def": 11,
+"res": 3,
+"con": 13,
+"mov": 6
+},
+"growth": {
+"hp": 70,
+"pow": 30,
+"skl": 20,
+"spd": 15,
+"lck": 20,
+"def": 21,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 28,
+"skl": 24,
+"spd": 24,
+"def": 29,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 2,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+5,
+9
+],
+"promotion_items": [],
+"battle_art": {
+"grkm_sw1": [
+"Sword",
+"Item"
+],
+"grkm_sp1": [
+"Lance"
+],
+"grkm_ax1": [
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance",
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player: Duessel",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 54,
+"key": "CLASS_GREAT_KNIGHT_F",
+"name": "Great Knight F",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E",
+"Lance": "D",
+"Axe": "D"
+},
+"base": {
+"hp": 20,
+"pow": 6,
+"skl": 6,
+"spd": 7,
+"def": 9,
+"res": 3,
+"con": 10,
+"mov": 6
+},
+"growth": {
+"hp": 70,
+"pow": 30,
+"skl": 25,
+"spd": 20,
+"lck": 20,
+"def": 21,
+"res": 22
+},
+"cap": {
+"hp": 60,
+"pow": 26,
+"skl": 26,
+"spd": 25,
+"def": 28,
+"res": 26,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 1,
+"spd": 2,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+6,
+10
+],
+"promotion_items": [],
+"battle_art": {
+"grkm_sw1": [
+"Sword",
+"Item"
+],
+"grkm_sp1": [
+"Lance"
+],
+"grkm_ax1": [
+"Axe",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance",
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": "same figure",
+"used": [
+"player, by promotion"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 55,
+"key": "CLASS_RECRUIT_T1",
+"name": "Recruit (tier 1)",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 18,
+"pow": 5,
+"skl": 3,
+"spd": 3,
+"def": 6,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 75,
+"pow": 45,
+"skl": 40,
+"spd": 40,
+"lck": 40,
+"def": 25,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+8,
+58
+],
+"promotes_from": [
+71
+],
+"promotion_items": [
+"Knight Crest",
+"Master Seal"
+],
+"battle_art": {
+"pbrf_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": []
+},
+{
+"id": 56,
+"key": "CLASS_JOURNEYMAN_T2",
+"name": "Journeyman (super)",
+"kind": "trainee",
+"promoted": true,
+"weapons": {
+"Axe": "C"
+},
+"base": {
+"hp": 28,
+"pow": 8,
+"skl": 5,
+"spd": 6,
+"def": 5,
+"res": 0,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 85,
+"pow": 55,
+"skl": 40,
+"spd": 32,
+"lck": 40,
+"def": 18,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 26,
+"skl": 29,
+"spd": 28,
+"def": 23,
+"res": 23,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 1,
+"skl": 2,
+"spd": 2,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [
+"+15 crit"
+],
+"promotes_to": [],
+"promotes_from": [
+126
+],
+"promotion_items": [],
+"battle_art": {
+"pbfm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": [
+"CRITBONUS",
+"PROMOTED"
+]
+},
+{
+"id": 57,
+"key": "CLASS_PUPIL_T2",
+"name": "Pupil (super)",
+"kind": "trainee",
+"promoted": true,
+"weapons": {
+"Anima": "C",
+"Light": "E",
+"Dark": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 4,
+"spd": 4,
+"def": 5,
+"res": 5,
+"con": 5,
+"mov": 6
+},
+"growth": {
+"hp": 55,
+"pow": 55,
+"skl": 40,
+"spd": 35,
+"lck": 40,
+"def": 10,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 28,
+"spd": 27,
+"def": 21,
+"res": 26,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 2,
+"skl": 0,
+"spd": 1,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+127
+],
+"promotion_items": [],
+"battle_art": {
+"pbmm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 58,
+"key": "CLASS_RECRUIT_T2",
+"name": "Recruit (super)",
+"kind": "trainee",
+"promoted": true,
+"weapons": {
+"Lance": "C"
+},
+"base": {
+"hp": 23,
+"pow": 6,
+"skl": 6,
+"spd": 11,
+"def": 7,
+"res": 6,
+"con": 6,
+"mov": 6
+},
+"growth": {
+"hp": 75,
+"pow": 45,
+"skl": 40,
+"spd": 40,
+"lck": 40,
+"def": 25,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 23,
+"skl": 30,
+"spd": 29,
+"def": 22,
+"res": 26,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 2,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 1
+},
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [
+"+15 crit"
+],
+"promotes_to": [],
+"promotes_from": [
+55
+],
+"promotion_items": [],
+"battle_art": {
+"pbrf_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": [
+"CRITBONUS",
+"PROMOTED"
+]
+},
+{
+"id": 59,
+"key": "CLASS_MANAKETE_2",
+"name": "Manakete (Morva)",
+"kind": "promoted",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 20,
+"pow": 0,
+"skl": 0,
+"spd": 2,
+"def": 1,
+"res": 1,
+"con": 25,
+"mov": 3
+},
+"growth": {
+"hp": 95,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"fifd_mg1": [
+"Item",
+"Wretched Air"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 60,
+"key": "CLASS_MANAKETE_MYRRH",
+"name": "Manakete (Myrrh)",
+"kind": "base",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 12,
+"pow": 0,
+"skl": 0,
+"spd": 2,
+"def": 2,
+"res": 2,
+"con": 5,
+"mov": 6
+},
+"growth": {
+"hp": 95,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"mf_mi1": [
+"Item",
+"Dragonstone"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Myrrh"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 61,
+"key": "CLASS_JOURNEYMAN",
+"name": "Journeyman",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Axe": "E"
+},
+"base": {
+"hp": 14,
+"pow": 3,
+"skl": 0,
+"spd": 1,
+"def": 1,
+"res": 0,
+"con": 8,
+"mov": 4
+},
+"growth": {
+"hp": 85,
+"pow": 55,
+"skl": 40,
+"spd": 32,
+"lck": 40,
+"def": 18,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "fighter",
+"target": [],
+"skills": [
+"level cap 10"
+],
+"promotes_to": [
+63,
+66,
+126
+],
+"promotes_from": [],
+"promotion_items": [
+"automatic at level 10 (Ross, Ewan, Amelia only)"
+],
+"battle_art": {
+"pbfm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Ross"
+],
+"flags": [
+"MAXLEVEL10"
+]
+},
+{
+"id": 62,
+"key": "CLASS_PUPIL",
+"name": "Pupil",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Anima": "E"
+},
+"base": {
+"hp": 13,
+"pow": 1,
+"skl": 0,
+"spd": 1,
+"def": 0,
+"res": 3,
+"con": 5,
+"mov": 4
+},
+"growth": {
+"hp": 55,
+"pow": 55,
+"skl": 40,
+"spd": 35,
+"lck": 40,
+"def": 10,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "mage",
+"target": [],
+"skills": [
+"level cap 10"
+],
+"promotes_to": [
+37,
+45,
+127
+],
+"promotes_from": [],
+"promotion_items": [
+"automatic at level 10 (Ross, Ewan, Amelia only)"
+],
+"battle_art": {
+"pbmm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Ewan"
+],
+"flags": [
+"MAXLEVEL10"
+]
+},
+{
+"id": 63,
+"key": "CLASS_FIGHTER",
+"name": "Fighter",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Axe": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 2,
+"spd": 4,
+"def": 2,
+"res": 0,
+"con": 11,
+"mov": 5
+},
+"growth": {
+"hp": 85,
+"pow": 55,
+"skl": 35,
+"spd": 30,
+"lck": 15,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 2,
+"skl": 1,
+"spd": 0,
+"def": 0,
+"res": 1
+},
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [],
+"promotes_to": [
+17,
+64
+],
+"promotes_from": [
+61
+],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"figm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Garcia",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 64,
+"key": "CLASS_WARRIOR",
+"name": "Warrior",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Axe": "C",
+"Bow": "E"
+},
+"base": {
+"hp": 28,
+"pow": 8,
+"skl": 5,
+"spd": 6,
+"def": 5,
+"res": 0,
+"con": 13,
+"mov": 6
+},
+"growth": {
+"hp": 80,
+"pow": 45,
+"skl": 25,
+"spd": 20,
+"lck": 15,
+"def": 16,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 28,
+"spd": 26,
+"def": 26,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 1,
+"skl": 2,
+"spd": 0,
+"def": 3,
+"res": 3
+},
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+63,
+65,
+66
+],
+"promotion_items": [],
+"battle_art": {
+"warm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+],
+"warm_ar1": [
+"Bow"
+]
+},
+"attacks_with": [
+"Axe",
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 65,
+"key": "CLASS_BRIGAND",
+"name": "Brigand",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Axe": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 1,
+"spd": 5,
+"def": 3,
+"res": 0,
+"con": 12,
+"mov": 5
+},
+"growth": {
+"hp": 82,
+"pow": 50,
+"skl": 30,
+"spd": 20,
+"lck": 15,
+"def": 10,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 0,
+"def": 1,
+"res": 1
+},
+"class_power": 3,
+"movement": "brigand",
+"target": [],
+"skills": [],
+"promotes_to": [
+64,
+67
+],
+"promotes_from": [],
+"promotion_items": [
+"Master Seal",
+"Ocean Seal"
+],
+"battle_art": {
+"banm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 66,
+"key": "CLASS_PIRATE",
+"name": "Pirate",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Axe": "D"
+},
+"base": {
+"hp": 19,
+"pow": 4,
+"skl": 2,
+"spd": 6,
+"def": 3,
+"res": 0,
+"con": 10,
+"mov": 5
+},
+"growth": {
+"hp": 75,
+"pow": 50,
+"skl": 35,
+"spd": 25,
+"lck": 15,
+"def": 10,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 2,
+"skl": 0,
+"spd": 1,
+"def": 1,
+"res": 0
+},
+"class_power": 3,
+"movement": "pirate",
+"target": [],
+"skills": [],
+"promotes_to": [
+64,
+67
+],
+"promotes_from": [
+61
+],
+"promotion_items": [
+"Master Seal",
+"Ocean Seal"
+],
+"battle_art": {
+"pirm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 67,
+"key": "CLASS_BERSERKER",
+"name": "Berserker",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Axe": "C"
+},
+"base": {
+"hp": 24,
+"pow": 7,
+"skl": 6,
+"spd": 7,
+"def": 6,
+"res": 0,
+"con": 13,
+"mov": 6
+},
+"growth": {
+"hp": 75,
+"pow": 50,
+"skl": 35,
+"spd": 25,
+"lck": 15,
+"def": 10,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 29,
+"spd": 28,
+"def": 23,
+"res": 21,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 4,
+"pow": 1,
+"skl": 1,
+"spd": 1,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "berserker",
+"target": [],
+"skills": [
+"+15 crit"
+],
+"promotes_to": [],
+"promotes_from": [
+65,
+66
+],
+"promotion_items": [],
+"battle_art": {
+"brsm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Dozla",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"CRITBONUS",
+"PROMOTED"
+]
+},
+{
+"id": 68,
+"key": "CLASS_MONK",
+"name": "Monk",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Light": "E"
+},
+"base": {
+"hp": 18,
+"pow": 1,
+"skl": 1,
+"spd": 2,
+"def": 1,
+"res": 5,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 30,
+"skl": 35,
+"spd": 32,
+"lck": 45,
+"def": 8,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+43,
+39
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"monm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Artur",
+"story enemy"
+],
+"flags": []
+},
+{
+"id": 69,
+"key": "CLASS_PRIEST",
+"name": "Priest",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Staff": "D"
+},
+"base": {
+"hp": 18,
+"pow": 1,
+"skl": 1,
+"spd": 2,
+"def": 1,
+"res": 5,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 30,
+"skl": 35,
+"spd": 32,
+"lck": 45,
+"def": 8,
+"res": 50
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+43,
+39
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"prim_ro1": [
+"Staff",
+"Item"
+]
+},
+"attacks_with": [],
+"can_heal_or_support_art": true,
+"gender_art": null,
+"used": [
+"player: Moulder",
+"story enemy"
+],
+"flags": []
+},
+{
+"id": 70,
+"key": "CLASS_BARD",
+"name": "Bard",
+"kind": "base",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 14,
+"pow": 1,
+"skl": 2,
+"spd": 7,
+"def": 1,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 45,
+"pow": 45,
+"skl": 30,
+"spd": 60,
+"lck": 70,
+"def": 0,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 10,
+"skl": 10,
+"spd": 30,
+"def": 24,
+"res": 26,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "foot",
+"target": [],
+"skills": [
+"Play"
+],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"never used"
+],
+"flags": [
+"PLAY"
+]
+},
+{
+"id": 71,
+"key": "CLASS_RECRUIT",
+"name": "Recruit",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Lance": "E"
+},
+"base": {
+"hp": 13,
+"pow": 3,
+"skl": 0,
+"spd": 1,
+"def": 0,
+"res": 1,
+"con": 6,
+"mov": 4
+},
+"growth": {
+"hp": 75,
+"pow": 45,
+"skl": 40,
+"spd": 40,
+"lck": 40,
+"def": 25,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "foot",
+"target": [],
+"skills": [
+"level cap 10"
+],
+"promotes_to": [
+10,
+6,
+55
+],
+"promotes_from": [],
+"promotion_items": [
+"automatic at level 10 (Ross, Ewan, Amelia only)"
+],
+"battle_art": {
+"pbrf_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Amelia",
+"story enemy"
+],
+"flags": [
+"MAXLEVEL10"
+]
+},
+{
+"id": 72,
+"key": "CLASS_PEGASUS_KNIGHT",
+"name": "Pegasus Knight",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "D"
+},
+"base": {
+"hp": 14,
+"pow": 4,
+"skl": 5,
+"spd": 5,
+"def": 3,
+"res": 2,
+"con": 5,
+"mov": 7
+},
+"growth": {
+"hp": 65,
+"pow": 35,
+"skl": 40,
+"spd": 40,
+"lck": 35,
+"def": 12,
+"res": 35
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [
+"pegasus"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+73,
+36
+],
+"promotes_from": [],
+"promotion_items": [
+"Elysian Whip",
+"Master Seal"
+],
+"battle_art": {
+"pekf_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Tana, Vanessa",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PEGASUS"
+]
+},
+{
+"id": 73,
+"key": "CLASS_FALCON_KNIGHT",
+"name": "Falcon Knight",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Sword": "E",
+"Lance": "C"
+},
+"base": {
+"hp": 20,
+"pow": 6,
+"skl": 7,
+"spd": 7,
+"def": 5,
+"res": 4,
+"con": 6,
+"mov": 8
+},
+"growth": {
+"hp": 60,
+"pow": 30,
+"skl": 30,
+"spd": 30,
+"lck": 30,
+"def": 12,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 23,
+"skl": 25,
+"spd": 28,
+"def": 23,
+"res": 26,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 5,
+"pow": 2,
+"skl": 0,
+"spd": 2,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "flying",
+"target": [
+"pegasus"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+72
+],
+"promotion_items": [],
+"battle_art": {
+"fakf_sp1": [
+"Lance",
+"Item",
+"Sword"
+]
+},
+"attacks_with": [
+"Lance",
+"Sword"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Syrene",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"PEGASUS"
+]
+},
+{
+"id": 74,
+"key": "CLASS_CLERIC",
+"name": "Cleric",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Staff": "D"
+},
+"base": {
+"hp": 16,
+"pow": 1,
+"skl": 2,
+"spd": 2,
+"def": 0,
+"res": 6,
+"con": 4,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 30,
+"skl": 35,
+"spd": 32,
+"lck": 45,
+"def": 8,
+"res": 50
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+44,
+76
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"prif_ro1": [
+"Staff",
+"Item"
+]
+},
+"attacks_with": [],
+"can_heal_or_support_art": true,
+"gender_art": null,
+"used": [
+"player: Natasha"
+],
+"flags": []
+},
+{
+"id": 75,
+"key": "CLASS_TROUBADOUR",
+"name": "Troubadour",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Staff": "D"
+},
+"base": {
+"hp": 15,
+"pow": 1,
+"skl": 1,
+"spd": 3,
+"def": 2,
+"res": 5,
+"con": 5,
+"mov": 6
+},
+"growth": {
+"hp": 50,
+"pow": 25,
+"skl": 35,
+"spd": 55,
+"lck": 45,
+"def": 12,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "horse",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [
+76,
+42
+],
+"promotes_from": [],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"trof_ro1": [
+"Staff",
+"Item"
+]
+},
+"attacks_with": [],
+"can_heal_or_support_art": true,
+"gender_art": null,
+"used": [
+"player: L'Arachel",
+"story enemy"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"MOUNTED"
+]
+},
+{
+"id": 76,
+"key": "CLASS_VALKYRIE",
+"name": "Valkyrie",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "D",
+"Light": "D"
+},
+"base": {
+"hp": 19,
+"pow": 4,
+"skl": 3,
+"spd": 5,
+"def": 4,
+"res": 8,
+"con": 6,
+"mov": 7
+},
+"growth": {
+"hp": 45,
+"pow": 35,
+"skl": 25,
+"spd": 45,
+"lck": 40,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 24,
+"spd": 25,
+"def": 24,
+"res": 28,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 3,
+"pow": 2,
+"skl": 1,
+"spd": 0,
+"def": 2,
+"res": 3
+},
+"class_power": 3,
+"movement": "horse+",
+"target": [
+"horse"
+],
+"skills": [
+"moves again after acting"
+],
+"promotes_to": [],
+"promotes_from": [
+74,
+75
+],
+"promotion_items": [],
+"battle_art": {
+"valf_mg1": [
+"Staff",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": null,
+"used": [
+"player, by promotion",
+"story enemy",
+"arena opponent"
+],
+"flags": [
+"MOUNTEDAID",
+"CANTO",
+"PROMOTED",
+"MOUNTED"
+]
+},
+{
+"id": 77,
+"key": "CLASS_DANCER",
+"name": "Dancer",
+"kind": "base",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 14,
+"pow": 1,
+"skl": 2,
+"spd": 7,
+"def": 0,
+"res": 1,
+"con": 4,
+"mov": 5
+},
+"growth": {
+"hp": 45,
+"pow": 45,
+"skl": 30,
+"spd": 60,
+"lck": 70,
+"def": 0,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 10,
+"skl": 10,
+"spd": 30,
+"def": 24,
+"res": 26,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "foot",
+"target": [],
+"skills": [
+"Dance"
+],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"danf_da1": [
+"Item",
+"Anima",
+"Light",
+"Dark"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player: Tethys"
+],
+"flags": [
+"DANCE"
+]
+},
+{
+"id": 78,
+"key": "CLASS_SOLDIER",
+"name": "Soldier",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Lance": "E"
+},
+"base": {
+"hp": 20,
+"pow": 3,
+"skl": 0,
+"spd": 1,
+"def": 0,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 80,
+"pow": 50,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 12,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 2,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"solm_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"arena opponent"
+],
+"flags": []
+},
+{
+"id": 79,
+"key": "CLASS_NECROMANCER",
+"name": "Necromancer",
+"kind": "promoted",
+"promoted": true,
+"weapons": {
+"Staff": "S",
+"Dark": "S"
+},
+"base": {
+"hp": 18,
+"pow": 9,
+"skl": 4,
+"spd": 5,
+"def": 3,
+"res": 8,
+"con": 7,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 55,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 10,
+"res": 35
+},
+"cap": {
+"hp": 80,
+"pow": 30,
+"skl": 25,
+"spd": 25,
+"def": 30,
+"res": 30,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [
+"Summon"
+],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"necm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+],
+"necm_ro1": [
+"Staff"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": true,
+"gender_art": null,
+"used": [
+"player: Lyon",
+"story enemy"
+],
+"flags": [
+"PROMOTED",
+"SUMMON"
+]
+},
+{
+"id": 80,
+"key": "CLASS_FLEET",
+"name": "Fleet",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Bow": "C"
+},
+"base": {
+"hp": 19,
+"pow": 1,
+"skl": 1,
+"spd": 2,
+"def": 5,
+"res": 0,
+"con": 25,
+"mov": 3
+},
+"growth": {
+"hp": 75,
+"pow": 35,
+"skl": 40,
+"spd": 32,
+"lck": 15,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 30,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "pirate",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy"
+],
+"flags": []
+},
+{
+"id": 81,
+"key": "CLASS_PHANTOM",
+"name": "Phantom",
+"kind": "base",
+"promoted": false,
+"weapons": {
+"Axe": "C"
+},
+"base": {
+"hp": 1,
+"pow": 5,
+"skl": 2,
+"spd": 4,
+"def": 0,
+"res": 0,
+"con": 11,
+"mov": 5
+},
+"growth": {
+"hp": 0,
+"pow": 55,
+"skl": 35,
+"spd": 45,
+"lck": 50,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 1,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 0,
+"res": 0,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"made by Summon"
+],
+"flags": []
+},
+{
+"id": 82,
+"key": "CLASS_REVENANT",
+"name": "Revenant",
+"kind": "monster",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 25,
+"pow": 2,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 6,
+"mov": 4
+},
+"growth": {
+"hp": 95,
+"pow": 50,
+"skl": 30,
+"spd": 20,
+"lck": 10,
+"def": 10,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+83
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"zom_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 83,
+"key": "CLASS_ENTOUMBED",
+"name": "Entombed",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 35,
+"pow": 3,
+"skl": 0,
+"spd": 1,
+"def": 0,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 85,
+"pow": 40,
+"skl": 25,
+"spd": 17,
+"lck": 50,
+"def": 10,
+"res": 13
+},
+"cap": {
+"hp": 80,
+"pow": 25,
+"skl": 22,
+"spd": 21,
+"def": 24,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+82
+],
+"promotion_items": [],
+"battle_art": {
+"zom_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 84,
+"key": "CLASS_BONEWALKER",
+"name": "Bonewalker",
+"kind": "monster",
+"promoted": false,
+"weapons": {
+"Sword": "C",
+"Lance": "C"
+},
+"base": {
+"hp": 20,
+"pow": 4,
+"skl": 2,
+"spd": 3,
+"def": 3,
+"res": 0,
+"con": 7,
+"mov": 5
+},
+"growth": {
+"hp": 80,
+"pow": 50,
+"skl": 30,
+"spd": 20,
+"lck": 10,
+"def": 12,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+86
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"sks_sw1": [
+"Sword",
+"Item"
+],
+"sks_sp1": [
+"Lance"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"LOCK_2"
+]
+},
+{
+"id": 85,
+"key": "CLASS_BONEWALKER_BOW",
+"name": "Bonewalker (bow)",
+"kind": "monster",
+"promoted": false,
+"weapons": {
+"Bow": "C"
+},
+"base": {
+"hp": 18,
+"pow": 4,
+"skl": 3,
+"spd": 2,
+"def": 3,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 40,
+"spd": 32,
+"lck": 10,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [
+87
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"ska_ar1": [
+"Bow"
+],
+"sks_sw1": [
+"Item"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": []
+},
+{
+"id": 86,
+"key": "CLASS_WIGHT",
+"name": "Wight",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Sword": "A",
+"Lance": "A"
+},
+"base": {
+"hp": 21,
+"pow": 7,
+"skl": 5,
+"spd": 6,
+"def": 5,
+"res": 2,
+"con": 9,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 25,
+"skl": 25,
+"spd": 20,
+"lck": 10,
+"def": 15,
+"res": 22
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 28,
+"spd": 26,
+"def": 22,
+"res": 23,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+84
+],
+"promotion_items": [],
+"battle_art": {
+"sks_sw1": [
+"Sword",
+"Item"
+],
+"sks_sp1": [
+"Lance"
+]
+},
+"attacks_with": [
+"Sword",
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_2"
+]
+},
+{
+"id": 87,
+"key": "CLASS_WIGHT_BOW",
+"name": "Wight (bow)",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Bow": "A"
+},
+"base": {
+"hp": 21,
+"pow": 6,
+"skl": 6,
+"spd": 5,
+"def": 5,
+"res": 2,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 65,
+"pow": 30,
+"skl": 30,
+"spd": 20,
+"lck": 10,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 25,
+"skl": 30,
+"spd": 28,
+"def": 25,
+"res": 23,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "foot",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+85
+],
+"promotion_items": [],
+"battle_art": {
+"ska_ar1": [
+"Bow"
+],
+"sks_sw1": [
+"Item"
+]
+},
+"attacks_with": [
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 88,
+"key": "CLASS_BAEL",
+"name": "Bael",
+"kind": "monster",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 25,
+"pow": 6,
+"skl": 3,
+"spd": 3,
+"def": 6,
+"res": 1,
+"con": 12,
+"mov": 5
+},
+"growth": {
+"hp": 82,
+"pow": 50,
+"skl": 30,
+"spd": 20,
+"lck": 15,
+"def": 18,
+"res": 13
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 28,
+"spd": 26,
+"def": 26,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "brigand",
+"target": [],
+"skills": [],
+"promotes_to": [
+89
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"bae_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 89,
+"key": "CLASS_ELDER_BAEL",
+"name": "Elder Bael",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 36,
+"pow": 8,
+"skl": 5,
+"spd": 5,
+"def": 9,
+"res": 4,
+"con": 15,
+"mov": 6
+},
+"growth": {
+"hp": 85,
+"pow": 45,
+"skl": 25,
+"spd": 20,
+"lck": 10,
+"def": 21,
+"res": 17
+},
+"cap": {
+"hp": 80,
+"pow": 30,
+"skl": 28,
+"spd": 26,
+"def": 26,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "brigand",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+88
+],
+"promotion_items": [],
+"battle_art": {
+"bae_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 90,
+"key": "CLASS_CYCLOPS",
+"name": "Cyclops",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Axe": "A"
+},
+"base": {
+"hp": 40,
+"pow": 8,
+"skl": 5,
+"spd": 6,
+"def": 13,
+"res": 0,
+"con": 16,
+"mov": 5
+},
+"growth": {
+"hp": 95,
+"pow": 30,
+"skl": 35,
+"spd": 25,
+"lck": 10,
+"def": 24,
+"res": 25
+},
+"cap": {
+"hp": 80,
+"pow": 29,
+"skl": 29,
+"spd": 28,
+"def": 30,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"cyc_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 91,
+"key": "CLASS_MAUTHEDOOG",
+"name": "Mauthe Doog",
+"kind": "monster",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 16,
+"pow": 4,
+"skl": 10,
+"spd": 10,
+"def": 2,
+"res": 0,
+"con": 6,
+"mov": 7
+},
+"growth": {
+"hp": 70,
+"pow": 35,
+"skl": 45,
+"spd": 45,
+"lck": 30,
+"def": 15,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "beast",
+"target": [],
+"skills": [],
+"promotes_to": [
+92
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"mdg_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 92,
+"key": "CLASS_GWYLLGI",
+"name": "Gwyllgi",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 21,
+"pow": 6,
+"skl": 12,
+"spd": 12,
+"def": 5,
+"res": 2,
+"con": 8,
+"mov": 8
+},
+"growth": {
+"hp": 65,
+"pow": 28,
+"skl": 35,
+"spd": 35,
+"lck": 25,
+"def": 16,
+"res": 22
+},
+"cap": {
+"hp": 60,
+"pow": 24,
+"skl": 29,
+"spd": 30,
+"def": 22,
+"res": 23,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "beast+",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+91
+],
+"promotion_items": [],
+"battle_art": {
+"cer_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 93,
+"key": "CLASS_TARVOS",
+"name": "Tarvos",
+"kind": "monster",
+"promoted": false,
+"weapons": {
+"Axe": "C"
+},
+"base": {
+"hp": 21,
+"pow": 6,
+"skl": 2,
+"spd": 5,
+"def": 7,
+"res": 0,
+"con": 10,
+"mov": 7
+},
+"growth": {
+"hp": 80,
+"pow": 35,
+"skl": 40,
+"spd": 28,
+"lck": 10,
+"def": 15,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "beast",
+"target": [],
+"skills": [],
+"promotes_to": [
+94
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"mcd_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": []
+},
+{
+"id": 94,
+"key": "CLASS_MAELDUIN",
+"name": "Maelduin",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Axe": "A",
+"Bow": "A"
+},
+"base": {
+"hp": 25,
+"pow": 8,
+"skl": 4,
+"spd": 7,
+"def": 9,
+"res": 3,
+"con": 12,
+"mov": 8
+},
+"growth": {
+"hp": 75,
+"pow": 30,
+"skl": 30,
+"spd": 18,
+"lck": 10,
+"def": 13,
+"res": 20
+},
+"cap": {
+"hp": 80,
+"pow": 25,
+"skl": 26,
+"spd": 24,
+"def": 25,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "beast+",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+93
+],
+"promotion_items": [],
+"battle_art": {
+"mcd_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk"
+],
+"grkm_ax1": [
+"Hatchet"
+],
+"mcd_ar1": [
+"Bow"
+]
+},
+"attacks_with": [
+"Axe",
+"Bow"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 95,
+"key": "CLASS_MOGALL",
+"name": "Mogall",
+"kind": "monster",
+"promoted": false,
+"weapons": {
+"Dark": "C"
+},
+"base": {
+"hp": 15,
+"pow": 2,
+"skl": 1,
+"spd": 2,
+"def": 2,
+"res": 4,
+"con": 4,
+"mov": 5
+},
+"growth": {
+"hp": 50,
+"pow": 45,
+"skl": 32,
+"spd": 30,
+"lck": 30,
+"def": 10,
+"res": 28
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [
+96
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"bgl_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"LOCK_3"
+]
+},
+{
+"id": 96,
+"key": "CLASS_ARCH_MOGALL",
+"name": "Arch Mogall",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Dark": "A"
+},
+"base": {
+"hp": 17,
+"pow": 6,
+"skl": 3,
+"spd": 3,
+"def": 3,
+"res": 7,
+"con": 5,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 55,
+"skl": 30,
+"spd": 25,
+"lck": 20,
+"def": 10,
+"res": 28
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 26,
+"spd": 26,
+"def": 20,
+"res": 29,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+95
+],
+"promotion_items": [],
+"battle_art": {
+"bgl_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 97,
+"key": "CLASS_GORGON",
+"name": "Gorgon",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Dark": "A"
+},
+"base": {
+"hp": 19,
+"pow": 8,
+"skl": 3,
+"spd": 4,
+"def": 5,
+"res": 7,
+"con": 11,
+"mov": 6
+},
+"growth": {
+"hp": 45,
+"pow": 60,
+"skl": 30,
+"spd": 25,
+"lck": 30,
+"def": 10,
+"res": 40
+},
+"cap": {
+"hp": 60,
+"pow": 29,
+"skl": 26,
+"spd": 26,
+"def": 21,
+"res": 28,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+52,
+98
+],
+"promotion_items": [],
+"battle_art": {
+"gog_mg1": [
+"Item",
+"Anima",
+"Light",
+"Dark"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 98,
+"key": "CLASS_GORGONEGG",
+"name": "Gorgon Egg",
+"kind": "monster",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 50,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 10,
+"res": 10,
+"con": 6,
+"mov": 0
+},
+"growth": {
+"hp": 100,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 60,
+"pow": 30,
+"skl": 30,
+"spd": 30,
+"def": 30,
+"res": 30,
+"con": 30,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [
+97
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy"
+],
+"flags": []
+},
+{
+"id": 99,
+"key": "CLASS_GARGOYLE",
+"name": "Gargoyle",
+"kind": "monster",
+"promoted": false,
+"weapons": {
+"Lance": "C"
+},
+"base": {
+"hp": 19,
+"pow": 6,
+"skl": 3,
+"spd": 6,
+"def": 6,
+"res": 0,
+"con": 8,
+"mov": 6
+},
+"growth": {
+"hp": 80,
+"pow": 45,
+"skl": 35,
+"spd": 35,
+"lck": 10,
+"def": 25,
+"res": 15
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [
+100
+],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"gar_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": []
+},
+{
+"id": 100,
+"key": "CLASS_DEATHGOYLE",
+"name": "Deathgoyle",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Lance": "A"
+},
+"base": {
+"hp": 23,
+"pow": 8,
+"skl": 5,
+"spd": 8,
+"def": 9,
+"res": 1,
+"con": 11,
+"mov": 7
+},
+"growth": {
+"hp": 75,
+"pow": 40,
+"skl": 30,
+"spd": 25,
+"lck": 10,
+"def": 20,
+"res": 17
+},
+"cap": {
+"hp": 60,
+"pow": 27,
+"skl": 25,
+"spd": 23,
+"def": 28,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [
+99
+],
+"promotion_items": [],
+"battle_art": {
+"gar_sp1": [
+"Lance",
+"Item"
+]
+},
+"attacks_with": [
+"Lance"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 101,
+"key": "CLASS_DRACO_ZOMBIE",
+"name": "Draco Zombie",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 53,
+"pow": 1,
+"skl": 0,
+"spd": 1,
+"def": 0,
+"res": 3,
+"con": 25,
+"mov": 5
+},
+"growth": {
+"hp": 85,
+"pow": 35,
+"skl": 20,
+"spd": 20,
+"lck": 25,
+"def": 30,
+"res": 10
+},
+"cap": {
+"hp": 100,
+"pow": 50,
+"skl": 50,
+"spd": 50,
+"def": 50,
+"res": 50,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "flying",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"drz_mg1": [
+"Item",
+"Wretched Air"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy",
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 102,
+"key": "CLASS_DEMON_KING",
+"name": "Demon King",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 120,
+"pow": 23,
+"skl": 20,
+"spd": 18,
+"def": 25,
+"res": 25,
+"con": 25,
+"mov": 2
+},
+"growth": {
+"hp": 95,
+"pow": 40,
+"skl": 30,
+"spd": 20,
+"lck": 25,
+"def": 20,
+"res": 20
+},
+"cap": {
+"hp": 120,
+"pow": 50,
+"skl": 50,
+"spd": 50,
+"def": 50,
+"res": 50,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 5,
+"movement": "demon king",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"bos_at1": [
+"Monster",
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Monster",
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 103,
+"key": "CLASS_BLST_REGULAR_USED",
+"name": "Ballista, crewed",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 104,
+"key": "CLASS_BLST_LONG_USED",
+"name": "Iron Ballista, crewed",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 105,
+"key": "CLASS_BLST_KILLER_USED",
+"name": "Killer Ballista, crewed",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 106,
+"key": "CLASS_BLST_REGULAR_EMPTY",
+"name": "Ballista, empty",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 107,
+"key": "CLASS_BLST_LONG_EMPTY",
+"name": "Iron Ballista, empty",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 108,
+"key": "CLASS_BLST_KILLER_EMPTY",
+"name": "Killer Ballista, empty",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture for ballistae"
+],
+"flags": []
+},
+{
+"id": 109,
+"key": "CLASS_CIVILIAN_M1",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 8,
+"pow": 1,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 4,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 110,
+"key": "CLASS_CIVILIAN_F1",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 7,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 1,
+"con": 3,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 111,
+"key": "CLASS_CIVILIAN_M2",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 1,
+"spd": 0,
+"def": 0,
+"res": 2,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 112,
+"key": "CLASS_CIVILIAN_F2",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 9,
+"pow": 0,
+"skl": 1,
+"spd": 0,
+"def": 0,
+"res": 1,
+"con": 4,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 113,
+"key": "CLASS_CIVILIAN_M3",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 12,
+"pow": 3,
+"skl": 0,
+"spd": 0,
+"def": 2,
+"res": 0,
+"con": 7,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 114,
+"key": "CLASS_CIVILIAN_F3",
+"name": "Civilian",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 1,
+"spd": 0,
+"def": 1,
+"res": 1,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 115,
+"key": "CLASS_PEER",
+"name": "Peer (story)",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"map picture in story scenes"
+],
+"flags": []
+},
+{
+"id": 116,
+"key": "CLASS_QUEEN",
+"name": "Queen",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 117,
+"key": "CLASS_PRINCE",
+"name": "Prince (story)",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 7,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 118,
+"key": "CLASS_QUEEN_2",
+"name": "Queen (second)",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 6,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 119,
+"key": "CLASS_UNK77",
+"name": "No name",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"mov": 0
+},
+"growth": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 0
+},
+"cap": {
+"hp": 0,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 0,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 0,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 120,
+"key": "CLASS_FALLEN_PRINCE",
+"name": "Fallen prince (story)",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 25,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"never used"
+],
+"flags": []
+},
+{
+"id": 121,
+"key": "CLASS_TENT",
+"name": "Tent",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 15,
+"pow": 0,
+"skl": 3,
+"spd": 3,
+"def": 3,
+"res": 0,
+"con": 25,
+"mov": 0
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"the supply tent"
+],
+"flags": [
+"SUPPLY",
+"UNSELECTABLE"
+]
+},
+{
+"id": 122,
+"key": "CLASS_PONTIFEX",
+"name": "Pontifex",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story ally"
+],
+"flags": []
+},
+{
+"id": 123,
+"key": "CLASS_FALLEN_PEER",
+"name": "Fallen peer (story)",
+"kind": "nonfighter",
+"promoted": false,
+"weapons": {},
+"base": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"def": 0,
+"res": 0,
+"con": 25,
+"mov": 5
+},
+"growth": {
+"hp": 10,
+"pow": 0,
+"skl": 0,
+"spd": 0,
+"lck": 0,
+"def": 0,
+"res": 10
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 1,
+"movement": "civilian",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {},
+"attacks_with": [],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"story enemy"
+],
+"flags": []
+},
+{
+"id": 124,
+"key": "CLASS_CYCLOPS_2",
+"name": "Cyclops (rich drops)",
+"kind": "monster",
+"promoted": true,
+"weapons": {
+"Axe": "S"
+},
+"base": {
+"hp": 40,
+"pow": 8,
+"skl": 5,
+"spd": 6,
+"def": 13,
+"res": 0,
+"con": 16,
+"mov": 5
+},
+"growth": {
+"hp": 95,
+"pow": 30,
+"skl": 35,
+"spd": 25,
+"lck": 10,
+"def": 24,
+"res": 25
+},
+"cap": {
+"hp": 80,
+"pow": 29,
+"skl": 29,
+"spd": 28,
+"def": 30,
+"res": 25,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"cyc_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"random encounters"
+],
+"flags": [
+"PROMOTED"
+]
+},
+{
+"id": 125,
+"key": "CLASS_ELDER_BAEL_2",
+"name": "Elder Bael (rich drops)",
+"kind": "monster",
+"promoted": true,
+"weapons": {},
+"base": {
+"hp": 36,
+"pow": 8,
+"skl": 5,
+"spd": 5,
+"def": 9,
+"res": 4,
+"con": 15,
+"mov": 6
+},
+"growth": {
+"hp": 85,
+"pow": 45,
+"skl": 25,
+"spd": 20,
+"lck": 10,
+"def": 21,
+"res": 17
+},
+"cap": {
+"hp": 80,
+"pow": 30,
+"skl": 28,
+"spd": 26,
+"def": 26,
+"res": 22,
+"con": 25,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": null,
+"class_power": 3,
+"movement": "brigand",
+"target": [],
+"skills": [],
+"promotes_to": [],
+"promotes_from": [],
+"promotion_items": [],
+"battle_art": {
+"bae_at1": [
+"Monster",
+"Item"
+]
+},
+"attacks_with": [
+"Monster"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"random encounters"
+],
+"flags": [
+"PROMOTED",
+"LOCK_3"
+]
+},
+{
+"id": 126,
+"key": "CLASS_JOURNEYMAN_T1",
+"name": "Journeyman (tier 1)",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Axe": "D"
+},
+"base": {
+"hp": 20,
+"pow": 5,
+"skl": 3,
+"spd": 4,
+"def": 2,
+"res": 1,
+"con": 8,
+"mov": 5
+},
+"growth": {
+"hp": 85,
+"pow": 55,
+"skl": 40,
+"spd": 32,
+"lck": 40,
+"def": 18,
+"res": 20
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 0,
+"skl": 2,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "fighter",
+"target": [],
+"skills": [],
+"promotes_to": [
+17,
+56
+],
+"promotes_from": [
+61
+],
+"promotion_items": [
+"Hero Crest",
+"Master Seal"
+],
+"battle_art": {
+"pbfm_ax1": [
+"Axe",
+"Item",
+"Hand Axe",
+"Tomahawk",
+"Hatchet"
+]
+},
+"attacks_with": [
+"Axe"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": []
+},
+{
+"id": 127,
+"key": "CLASS_PUPIL_T1",
+"name": "Pupil (tier 1)",
+"kind": "trainee",
+"promoted": false,
+"weapons": {
+"Anima": "D"
+},
+"base": {
+"hp": 17,
+"pow": 2,
+"skl": 3,
+"spd": 3,
+"def": 3,
+"res": 3,
+"con": 5,
+"mov": 5
+},
+"growth": {
+"hp": 55,
+"pow": 55,
+"skl": 40,
+"spd": 35,
+"lck": 40,
+"def": 10,
+"res": 30
+},
+"cap": {
+"hp": 60,
+"pow": 20,
+"skl": 20,
+"spd": 20,
+"def": 20,
+"res": 20,
+"con": 20,
+"lck": 30,
+"mov": 15
+},
+"promo_gain": {
+"hp": 2,
+"pow": 1,
+"skl": 1,
+"spd": 0,
+"def": 2,
+"res": 2
+},
+"class_power": 3,
+"movement": "mage",
+"target": [],
+"skills": [],
+"promotes_to": [
+39,
+57
+],
+"promotes_from": [
+62
+],
+"promotion_items": [
+"Guiding Ring",
+"Master Seal"
+],
+"battle_art": {
+"pbmm_mg1": [
+"Anima",
+"Light",
+"Dark",
+"Item"
+]
+},
+"attacks_with": [
+"Anima",
+"Light",
+"Dark"
+],
+"can_heal_or_support_art": false,
+"gender_art": null,
+"used": [
+"player, by promotion"
+],
+"flags": []
+}
+]
