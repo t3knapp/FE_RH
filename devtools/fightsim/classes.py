@@ -88,6 +88,8 @@ class ClassFight(Fight):
     long_ride = False  # a Paladin rides on with their full movement, not what is left of it
     one_storm = False  # a legendary Mage Knight's three elements come only with the first hit each turn
     storm = 3  # how many elements a legendary Mage Knight's hit carries
+    banner = 0  # damage a Valkyrie adds for whoever is beside them, always. 0: the written rule, one teammate after acting
+    charges = 2  # hits an enchantment lasts
     either = False  # Hexers and Enchanters do a trick or attack, not both
 
     def near_lord(s, u, x=None, y=None):
@@ -160,6 +162,8 @@ class ClassFight(Fight):
             return 0
         more = a.boost + EDGE * (a.left > 0)
         if not a.foe:
+            if s.banner:
+                more += s.banner * any("Valkyrie" in u.free or s.has(u, "Valkyrie") and gap(u, a) == 1 for u in s.live(False) if u is not a)
             more += 3 * (s.has(a, "Crusher") and not b.hit and not s.theirs)
             if s.has(a, "Spear") and gap(a, b) == 1:
                 more += 3 * any((u.x, u.y) == (2 * b.x - a.x, 2 * b.y - a.y) for u in s.live(a.foe) if u is not a)
@@ -372,7 +376,7 @@ class ClassFight(Fight):
             if kind in HEXES:
                 s.trouble(f, kind)
             else:
-                f.ench, f.left = kind, 2
+                f.ench, f.left = kind, s.charges
 
     walls = 2  # * how much your side likes a tile beside a Shield or General, or beside whom one protects
 
@@ -381,7 +385,7 @@ class ClassFight(Fight):
             return 0
         beside = [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) == 1]
         wall = lambda f: bool((f.can | (s.shared if s.near_lord(f) else set())) & {"Shield", "General"})
-        return 2 * s.near_lord(u, x, y) + s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * (s.has(u, "Valkyrie") and any(not f.gone for f in beside))
+        return 2 * s.near_lord(u, x, y) + s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * (s.has(u, "Valkyrie") and any(s.banner or not f.gone for f in beside))
 
     # Instead of attacking: healing, and getting people up
 
@@ -493,7 +497,7 @@ class ClassFight(Fight):
             if b is not None and u.hp > 0 and s.has(u, "Paladin") and trick != "stay" and s.live(True):
                 s.ride_on(u, b, rest)
         u.rode = 0
-        if s.has(u, "Valkyrie") and u.hp > 0:  # * whoever hits hardest of those yet to act
+        if not s.banner and s.has(u, "Valkyrie") and u.hp > 0:  # * whoever hits hardest of those yet to act
             near = [f for f in s.live(False) if f is not u and not f.gone and ("Valkyrie" in u.free or gap(f, u) == 1)]
             if near:
                 max(near, key=lambda f: f.pow).boost = 3

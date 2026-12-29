@@ -498,6 +498,27 @@ class Fixes(unittest.TestCase):
             hit(f, 0, 1)
             self.assertEqual(seen, ["fire", carried])
 
+    def test_valkyrie_always_lifts_those_beside_them(self):
+        f = fight(you(1, 3, ("Valkyrie",)), foe(6, 3), you(1, 4), you(1, 2), you(1, 6))
+        f.banner = 3
+        self.assertEqual([f.full(u, f.units[1]) for u in f.units[2:]], [11, 11, 8], "without acting first")
+        self.assertEqual(f.full(f.units[0], f.units[1]), 8, "not themselves")
+        f.act(f.units[0], (0, 1, 3, None))
+        self.assertEqual(f.full(f.units[2], f.units[1]), 11, "and no more after acting")
+        f.units[0].free = frozenset({"Valkyrie"})
+        self.assertEqual(f.full(f.units[4], f.units[1]), 11)
+
+    def test_lent_valkyrie(self):
+        f = fight(you(1, 3, ("Valkyrie",)), foe(6, 3), you(2, 4), you(2, 5), you(1, 6))
+        f.banner, f.shared = 3, frozenset({"Valkyrie"})
+        self.assertEqual([f.full(u, f.units[1]) for u in (f.units[2], f.units[3], f.units[4])], [8, 11, 8], "diagonal to the Lord, beside one who borrows it, beside nobody")
+
+    def test_longer_enchantment(self):
+        f = fight(you(1, 3, ("Enchanter",), k="magic"), foe(6, 3), you(1, 4))
+        f.charges = 3
+        f.do_trick(f.units[0], ("fire", 2))
+        self.assertEqual(f.units[2].left, 3)
+
 
 class SupportLord(unittest.TestCase):
     """The Lord stands at 3, 3 and is always the first unit. HOUSES.md, the Banner."""
