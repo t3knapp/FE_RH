@@ -16,7 +16,7 @@ python3 pasts.py Duelist+Thief       # two at once, held by two armed teammates,
 python3 tricks.py                    # the Dirty Tricks set, every mix of tricksters and plain fighters, about 90 seconds
 python3 classes.py 3 100             # every class at level 3 in the same place of the same teams, about 7 minutes. Levels 1, 3, 6, 9
 python3 classes.py 6 80 --of Blade --without second   # what a second power adds, for one starter
-python3 classes.py --alone 60        # how many first-circuit gladiators one fighter beats alone, level by level
+python3 classes.py 1 60 --alone       # how many first-circuit gladiators one fighter beats alone, level by level
 python3 -m unittest                  # the checks
 ```
 
@@ -31,7 +31,7 @@ The first three encore runs take about 20 seconds each on 4 cores.
 
 ## Tests
 
-`python3 -m unittest` runs in about 40 seconds, and on every pull request. Besides the rules themselves:
+`python3 -m unittest` runs in about a minute, and on every pull request. Besides the rules themselves:
 
 - **`test_stability.py`**: legal boards after every move, planning that changes nothing, the same results in every process, and clear errors. Add a new rule to `RULES` there and it gets all of that.
 - **`test_numbers.py`**: small fixed runs of every tool against `numbers.json`. It fails when a change moves the balance numbers, on purpose or not. Its first lines say what to do then.

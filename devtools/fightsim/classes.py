@@ -32,7 +32,9 @@ EVEN = {1: 0.87, 3: 1.46, 6: 1.63, 9: 1.65}
 WARD = 0.4
 
 CEILING = 75  # crit chance nobody passes without paying roar
+KEEN = 10  # a Blade's extra crit chance
 CRACK, FIRE, SPARK, UNDO = 5, 5, 5, 14  # from the Dirty Tricks set
+EDGE = 2  # damage an enchanted weapon adds
 SNARE, SPIKES, TRAPS, TRICK_RANGE = 3, 9, 3, 3
 ELEMENTS = {"fire": "burning", "frost": "frozen", "spark": "shocked"}
 HEXES = ("cracked", "blinded", "lured")
@@ -122,7 +124,7 @@ class ClassFight(Fight):
         arrow = a.k.endswith("bow")
         if cover is None or arrow and "Wyvern Lord" in b.free:
             return 0
-        more = a.boost + 2 * (a.left > 0)
+        more = a.boost + EDGE * (a.left > 0)
         if a.can:
             more += 3 * ("Crusher" in a.can and not b.hit and not s.theirs)
             if "Spear" in a.can and gap(a, b) == 1:
@@ -145,7 +147,7 @@ class ClassFight(Fight):
         more = 0
         if not a.foe:
             helpless = not b.ans or b.off or not s.in_range(b.k, gap(a, b))
-            more = 10 * ("Blade" in a.can) + 15 * ("Swordmaster" in a.can) + 10 * ("Archer" in a.can and b.hp < b.max)
+            more = KEEN * ("Blade" in a.can) + 15 * ("Swordmaster" in a.can) + 10 * ("Archer" in a.can and b.hp < b.max)
             more += 10 * ("Sniper" in a.can and helpless) + s.extra_luck
         luck = super().luck(a, b) + more
         return luck if s.ceiling is None else min(luck, s.ceiling)

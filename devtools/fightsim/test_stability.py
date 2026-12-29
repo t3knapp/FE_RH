@@ -151,7 +151,7 @@ class ClearErrors(unittest.TestCase):
 
     def test_too_few_fights_or_an_unknown_past(self):
         for args in (["encore.py", "1"], ["encore.py", "0"], ["warlord.py", "1"], ["tricks.py", "1"], ["pasts.py", "Soldier", "1"],
-                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["pasts.py", "Soldier+Soldier"], ["pasts.py", "Soldier+Thief+Priest"]):
+                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["classes.py", "4"], ["classes.py", "3", "1"], ["pasts.py", "Soldier+Soldier"], ["pasts.py", "Soldier+Thief+Priest"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual(out.returncode, 2)
@@ -186,7 +186,8 @@ class Pairs(unittest.TestCase):
 class CommandLines(unittest.TestCase):
     def test_they_run_and_show_margins(self):
         for args in (["encore.py", "4"], ["encore.py", "4", "--crits"], ["warlord.py", "2", "--simple"],
-                     ["tricks.py", "2", "--looks", "8"], ["pasts.py", "Soldier", "2", "--same", "--sizes", "2"]):
+                     ["tricks.py", "2", "--looks", "8"], ["pasts.py", "Soldier", "2", "--same", "--sizes", "2"],
+                     ["classes.py", "6", "2", "--of", "Blade", "--without", "second"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual((out.returncode, out.stderr), (0, ""))
