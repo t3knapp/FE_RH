@@ -68,9 +68,7 @@ When you win, **the fighters on your team** go into the hall. Not the noble. Lat
 - **Scaled to where you meet them.** They keep the build but not the level, so an old hero can turn up in circuit 1 without ending your run.
 - **Rare.** At most one a run, in about one run in three.
 - **Your choice.** They are a blood bout on one road, so you can go around them.
-- **What you win:** a charm. Spare them and you can hire them, at triple price.
-
-**One suggestion.** If you bought only your own freedom and left the team behind, the strongest of them is *certain* to be in your next run, as the final opponent. They remember who left.
+- **What you win:** a charm. Spare them and they can turn up when you recruit.
 
 The hall holds twelve. When it is full, the oldest name fades.
 
@@ -80,7 +78,7 @@ Eight arenas are open from the start. The Shifting Walls open when you first rea
 
 ## 5. Vows
 
-Chosen at the start of a run, after your first freedom. Harder rules for a bigger purse, and a mark beside your win for keeping one.
+Chosen at the start of a run, after your first freedom. Harder rules, and a mark beside your win for keeping one.
 
 - **Vow of Silence:** no demands are shown
 - **Vow of Mercy:** you may never finish a captain
@@ -93,14 +91,14 @@ Chosen at the start of a run, after your first freedom. Harder rules for a bigge
 Small upgrades to where your team sleeps, opened by winning main events. **You choose one per run**, so they add a choice instead of stacking into easy wins.
 
 - **Extra bunk:** a fifth person on the team. Still only four fight
-- **Whetstone:** the first mend each day is free
+- **Whetstone:** the first mend at each shop is free
 - **Infirmary cot:** wounded fighters fight at full health
 - **Practice posts:** one free lesson per run, anywhere
 - **A friend at the gate:** once a run, take a road that isn't connected
 
 ## 7. Testimony
 
-Each noble knows one piece of why their house fell. Winning with a noble gives their testimony. Together the four tell the real story and change the uprising's ending. Tyler's story outlines would go here, a page at a time, without long scenes in the way of a run.
+Each noble knows one piece of why their house fell. Winning with a noble gives their testimony. Together the four tell the real story. Tyler's story outlines would go here, a page at a time, without long scenes in the way of a run.
 
 ## How it might feel
 
@@ -113,7 +111,7 @@ Yes, with room to spare. Read from the game's source, not yet tried:
 | What | Bytes |
 |---|---|
 | Classes, houses, arenas, bouts, twists, vows, quarters, testimonies | 24 |
-| Fighters met and freed, charms seen | 12 |
+| Fighters met, charms seen | 12 |
 | Hall of champions: 12 entries of 48 (the game saves a fighter in 36) | 576 |
 | Counters, version, checksum | 32 |
 | **Total** | **644** |

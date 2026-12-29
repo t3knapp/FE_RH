@@ -32,7 +32,7 @@ Criticals and getting everyone to attack earn nothing here. Downing weaker rival
 
 **The demand becomes a plea.** "Leave the old one be!" "Fight their champion fairly!" Every plea is broken by *doing* something. A plea that waiting could break, such as "first blood by turn 2", never appears.
 
-**Burden:** the meter starts at 3 even when your noble fights, and playing fair pays nothing. Sparing costs double, which makes the uprising the hardest way out for this house.
+**Burden:** the meter starts at 3 even when your noble fights, and playing fair pays nothing. Sparing costs double.
 
 ### Why stalling loses
 

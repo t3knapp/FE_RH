@@ -55,7 +55,7 @@ One per fighter, never for sale. They come from patrons, returning champions and
 | Beggar's Bowl | Weapons on their last three uses hit for +5 |
 | Long Tether | Trade places with an ally within three tiles instead of moving |
 | Red Ribbon | Your criticals give +2 roar, not +1. You cannot counterattack |
-| Broken Chain | +1 to every stat for each person you have freed this run |
+| Broken Chain | +1 to every stat for each captain you have spared this run, up to 3 |
 
 ## Builds that click
 
@@ -69,9 +69,9 @@ The fun is finding a combination that feels unfair. Classes, epithets, charms, w
 | **The Scrapper** | Sellsword, the Scavenger, Beggar's Bowl | Buys nothing all run. Fights with whatever just fell |
 | **The Darling** | Swordmaster, Red Ribbon, a showpiece | A roar engine that keeps everyone else alive, and dies if looked at |
 | **The Last One** | Berserker, the Undying | At their best on 1 health |
-| **The Liberator** | Anyone, Broken Chain | Free people early and send in one monster |
+| **The Merciful** | Anyone, Broken Chain | Spare captains early and grow one monster |
 
-**If shoving is dropped:** the Bull goes, and the Fisher becomes a pin-and-burn build. Push and Pull could stay on a few weapons. The Salamander, Scrapper, Darling, Last One and Liberator don't need it.
+**If shoving is dropped:** the Bull goes, and the Fisher becomes a pin-and-burn build. Push and Pull could stay on a few weapons. The Salamander, Scrapper, Darling, Last One and Merciful don't need it.
 
 **Three rules for keeping it good**
 

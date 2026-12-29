@@ -12,11 +12,11 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 
 - You start with the noble and **two fighters picked from five**. The Warlord may take fewer.
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
-- Losing someone leaves a hole you must buy your way out of. The market always has a fighter you can afford at the cheapest price.
+- Losing someone leaves a hole. Filling it costs a rest action ([BREAK.md](BREAK.md)).
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.
-- **Each one has:** a name, an origin, a starting class, one quirk, and a price for their freedom. Past Lives, still being designed, would add two pasts.
+- **Each one has:** a name, an origin, a starting class and one quirk. Past Lives, still being designed, would add two pasts.
 
-**Three ways to get people:** buy at the market, hire a captain you spared for half price, or accept someone as part of a bout's prize.
+**Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 
 Six examples:
 
@@ -27,7 +27,7 @@ Six examples:
 | Little Sen | Street acrobat | Trapper | Can walk through enemies |
 | Ystra | Poacher | Archer | Picks up weapons without stopping |
 | Brother Cael | Defrocked priest | Surgeon | Healing also raises roar the first time |
-| Dunmar | Won their freedom once, came back | Your choice | Costs double to free |
+| Dunmar | Won their freedom once, came back | Your choice | Never hurt: starts every bout at full health |
 
 ## Growing a fighter
 
@@ -100,6 +100,6 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 | Oddities | 10 | 12 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
 | Showpiece | 8 | 20 | A killer weapon: criticals, and so roar |
 
-Mending costs half the price. Everything you own came from the market, the crowd, or a hand that no longer needed it.
+Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
 
 Charms, trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).

@@ -26,6 +26,8 @@ Six routes a circuit. Every step is one choice with two halves: **where you stop
 
 You don't get to do everything any more. You get the stop on the road you took. That is the agency: a road with an easy fight may have no surgeon on it.
 
+**Older draft.** Rests now cover the surgeon, the yard and hiring ([BREAK.md](BREAK.md)), and one shop before each big fight covers the market and the smith ([RUN.md](RUN.md)). That leaves the tavern and unmarked stops.
+
 | Stop | What you can do there |
 |---|---|
 | **Market** | Buy fighters, weapons, items |
@@ -35,9 +37,9 @@ You don't get to do everything any more. You get the stop on the road you took. 
 | **Tavern** | A patron's deal, always. Rumors: see the big fight in full |
 | **Unmarked** | An event with a choice. Could be good, could cost you |
 
-**Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price or check the ledger. You also get one rest action: recruit, train or patch up ([draft](BREAK.md)). It would replace the yard, the surgeon and hiring here.
+**Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price. You also get one rest action: recruit, train or patch up ([draft](BREAK.md)). It would replace the yard, the surgeon and hiring here.
 
-**Before each big fight** there is always a market and a surgeon, so a bad road is never a death sentence.
+**Before each big fight** there is always a shop for gear and mending ([RUN.md](RUN.md)).
 
 ## What you know
 
@@ -47,7 +49,7 @@ You don't get to do everything any more. You get the stop on the road you took. 
 
 ## Danger and prizes
 
-**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays (a recruit, gear or training), and after a win you keep one of three offers of that kind. See [BREAK.md](BREAK.md). The prizes below, and the marks at the Yard and the old gladiator, are the older draft. [REWARDS.md](REWARDS.md) has the newer one.
+**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays (a recruit, gear or training), and after a win you keep one of three offers of that kind. See [BREAK.md](BREAK.md). The prizes and purses below, and the marks at the Yard and the old gladiator, are the older draft. [REWARDS.md](REWARDS.md) has the newer one.
 
 | Danger | The fight | The prize |
 |---|---|---|
@@ -61,7 +63,7 @@ Each circuit has exactly one blood bout, on one road. You can always go around i
 
 Two examples of about twelve:
 
-- **A guard with a grudge.** Pay 10 coins, or your best weapon goes missing until after the fight.
+- **A guard with a grudge.** Pay 5 coins, or your best weapon goes missing until after the fight.
 - **An old gladiator** offers to teach an epithet's skill to someone. In return they take that fighter's last two marks.
 
 ## Why this shape
