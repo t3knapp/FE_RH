@@ -47,7 +47,7 @@ I read Tyler's "only monsters" as still true for the Beastmaster, who picks from
 | Alone | +7 health, +5 attack, +2 speed, +2 defense | +15, +10, +5, +5 |
 
 - **You can start with two, one or no fighters,** and hire or let people go as the run changes.
-- **Places are counted when a bout begins.** Losing someone mid-fight doesn't make the noble stronger until the next one. A wounded fighter who rests still fills their place.
+- **Places are counted when a bout begins.** Losing someone mid-fight doesn't make the noble stronger until the next one.
 - **There is no cap and no other rule.** The cost is built in: fewer hands, fewer bodies to hide behind, and if the noble dies the run ends.
 
 Otherwise the noble trains, changes class and becomes a legend like anyone else, so they still grow from weakish to monster. They just get there sooner when they stand alone.
@@ -143,7 +143,7 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Druid** | Heal for half the damage they deal | Strong for everyone |
 | **Mage Knight** | Their attacks carry fire, frost or spark | Strong. Waits for the fight rules |
 | **Bishop** | Healing reaches every teammate within 2 tiles, **and downing a rival heals them for 5** | Was useless without a staff |
-| **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
+| **Valkyrie** | **Teammates beside them** hit 3 harder, always on | Was useless without a staff. Now packing together pays |
 | **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Good, and not too strong in the simulator |
 
 **Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
@@ -161,10 +161,10 @@ Each fight was played by a computer and counts as won only if the Lord lives. Th
 | Hero, Mage Knight, Great Knight | +10 to +12, give or take 5 to 8 |
 | Sage, Necromancer, Bishop, Rogue, Berserker, Warrior, Paladin | +6 to +9, give or take 5 to 11 |
 | Wyvern Lord, Ranger, Swordmaster, Druid, Assassin | +3 to +4, give or take 5 to 7. Not proven useful yet |
-| **Valkyrie** | **+1, give or take 5. The clear miss** |
+| **Valkyrie** | **+1, give or take 5. The clear miss, with its old power** |
 
 - **A Mage Knight Lord wins most often,** 86%. The Necromancer and Assassin, our two worries, are not too strong when shared.
-- **The Valkyrie gets another try.** The class thread suggests something simpler, not tested yet: teammates beside them always hit 3 harder.
+- **The Valkyrie has a new power since,** teammates beside them always hit 3 harder. Shared, it gains 5 points, give or take 6, where the old one lost 2. Better, but not proven.
 - **Before level 3,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two fights, so I'd leave it.
 - **Leaves out** pits, gear, Past Lives and more than one fight in a row. The Wyvern Lord can't shine without pits to fly over, and a person may place the team better than the computer does.
 
@@ -222,7 +222,7 @@ The class numbers behind the simulation are working numbers, and nobody has play
 **You Are What You Eat.** Beasts can't use weapons. They eat them. That is the whole power, and it does three things:
 
 1. **It heals them,** for a third of their health.
-2. **Their claws grow with the best thing they ever ate, one step weaker than the real weapon.** Feed one a silver axe and it hits like a steel one for the rest of the run.
+2. **Their claws grow with the best thing they ever ate.** Feed one a rare axe and it hits that hard for the rest of the run.
 3. **They turn into it.** At levels 3 and 6 a beast takes a new form from what is in its belly.
 
 Whatever they eat is gone for good. So every weapon you win asks: **wear it or feed it?** Your Lord is the only one who can hold it.
@@ -256,15 +256,17 @@ The sand matters early. There may be only one pack before fight 3, which is two 
 | **Armor breakers** | Shellcracker | Ignores half the target's defense | Ignores all of it |
 | **Horse-killers** | Pinner | Whoever it hits moves half as far next turn | They can't move at all |
 | **Crit weapons** | Frenzied | +15 critical chance, criticals hit for triple | Criticals also strike everyone beside the target |
-| **Bows and thrown weapons** | Spitter | One more tile of reach | Two more |
+| **Bows and thrown weapons** | Spitter | One more tile of reach, but 2 less damage from there | Two more, same cost |
 | **Reavers** | Turncoat | Always wins the triangle against swords, lances and axes | And those it beats can't hit back |
-| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Until the fight ends |
+| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Its bites also poison everyone beside the target |
 | **Tomes** | Runed | Hits resistance instead of defense | Magic does half damage to it |
 | **Staves** | Leech | Heals for half the damage it deals | The rest of the pack heals too |
 
+**Open: does the poison stay?** Tyler shelved the separate poison build for fights on 2026-12-29, and hasn't said anything about this form. It keeps its own simple poison, and we look again when the fight rules are settled. The same goes for the Slow Death pack below. Its legend no longer lasts until the fight ends, because poison that never fades made running away nearly as good as attacking in simulated fights (68% wins against 76%).
+
 The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
 
-Trick weapons come later, with the fight rules. A relic gives the best claws there are, as strong as a rare weapon.
+Trick weapons come later, with the fight rules. A relic gives the best claws there are.
 
 ### The beasts
 
@@ -296,7 +298,7 @@ You start with two of five. All seven have map figures and battle animations in 
 
 | Reward | For the Beastmaster |
 |---|---|
-| **Recruit** | Three beasts, about one level behind you, **already fed.** You see what is in their bellies, and a later one arrives in a form |
+| **Recruit** | One roll of three beasts at about your level, **already fed.** You see what is in their bellies, and a later one arrives in a form |
 | **Training** | Works the same |
 | **Item pack** | The best reward in this house. The Lord keeps one, the beasts eat the rest |
 | **Legendary pack** | One of you gets a relic. Which one? |
@@ -341,7 +343,7 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 
 | Rule | Working number |
 |---|---|
-| Claw damage, before the beast's own attack | Nothing or common eaten: 3. Uncommon: 5. Rare: 8. Relic: 13. A person's plain, steel and silver swords are 5, 8 and 13 |
+| Claw damage, before the beast's own attack | Nothing or common eaten: 7. Uncommon: 10. Rare: 13. Relic: 16, untested. A person's plain, steel and silver swords are 5, 8 and 13 |
 | Eating off the sand | End a move on a fallen rival's weapon. Heals a third of full health, and the weapon is gone. The beast can still attack that turn |
 | Feeding from the Lord's hand | The Lord gives up their attack, and must be on one of the four tiles beside the beast. Heals the same |
 | When claws grow | At once |
@@ -351,13 +353,37 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 
 ### Where it could go wrong
 
-- **Claws never wear out.** Everyone else's good weapon lasts about three fights. That is why claws are a step weaker. If one lucky rare pack still carries a beast all run, make it two steps.
-- **Eating off the sand could snowball.** Every rival who falls is a heal. If a third is too much, lower it for the sand first.
+- **Claws never wear out.** Everyone else's good weapon lasts about three fights. They were a step weaker for that reason, but the simulator showed beasts need strong claws just to keep up. Watch whether one lucky rare pack carries a beast all run.
+- **Eating off the sand could snowball.** Every rival who falls is a heal. In simulated fights it didn't, so a third stays.
 - **A Lord with nothing.** If feeding is always better than wearing, it isn't a choice. The Lord's death still ends the run, which should keep one good weapon in their hands.
 - **No belly, no form.** A beast that reaches level 3 having eaten nothing becomes a Brute.
 - **More menus.** Feeding has to be one tap on the reward screen.
 
-Nothing here has been played. The simulator thread has the rules above.
+### What the simulator says
+
+One Lord with three beasts, against the same rivals as that Lord with three people. A win needs the Lord alive.
+
+| Level | Three people | Beasts, first draft | Beasts, stronger claws |
+|---|---|---|---|
+| 1 | 53% | 12% (claws 3) | 50% (claws 7) |
+| 3 | 52% | 33% (claws 5) | 49% (claws 10) |
+| 6 | 52% | 25% (claws 5) | 46 to 55% (claws 10 to 13) |
+
+The error is about 9 points, 11 at level 6. So the working claws are now 7, 10 and 13. Played again with those:
+
+- **Level 6 hangs on what people carry by then.** With steel weapons people won 51%, against 38% for beasts with claws of 13 and 28% with claws of 10. So claws wait for the item packs before they change again.
+- **The Spitter is fixed at level 3.** With 2 less damage from range it wins 53%, where all nine forms are 48 to 55%. At level 6 it leads a little, 51% against an average of 43%. Leech trails there with 35%, Venomous and Turncoat with 38%.
+- **The three packs are even at level 3 and split at level 6** (claws of 10):
+
+| Pack | Level 3 | Level 6 |
+|---|---|---|
+| Feeding Frenzy | 50% | 56% |
+| Slow Death | 50% | 46% |
+| Raid | 52% | 38% |
+
+The error is 5 points at level 3, 7 for forms and packs at level 6, and about 9 for the steel test. The Raid loses something because the simulator has no pits for its Winged to fly over.
+
+Nobody has played this in a real game. All results: `docs/devtools/CLASS_SIMS.md`, once the simulator's pull request 14 is in.
 
 ### What the items step has to provide
 

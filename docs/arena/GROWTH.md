@@ -80,5 +80,5 @@ Powers that make criticals certain are left out on purpose. Tyler wants those to
 - **Extra training is limited** to one lesson per fighter per circuit, so one or two people pull ahead and the others carry them.
 - **Still open: should everyone who stays become a legend?** On levels alone they all do, at the last fight. The older draft wanted one legend in a normal run and two in a great one. Asking for two epithets as well would bring that back.
 - **Monsters are expensive to free:** +20 coins for champion, +20 more for legend. The one you most want to take with you is the one you can least afford.
-- **Losing them hurts, but doesn't end you.** New fighters arrive one level behind the number of the fight. A late recruit becomes champion soon after, but only reaches legend with extra training.
+- **Losing them hurts, but doesn't end you.** New fighters arrive at about the team's level, with middling gear and no epithets ([table](BREAK.md)).
 - **The first run still gets there.** Legend is locked until you win the Festival (bout 6), and opens on the spot, in time for the last circuit.

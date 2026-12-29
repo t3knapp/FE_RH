@@ -35,7 +35,7 @@ You don't get to do everything any more. You get the stop on the road you took. 
 | **Tavern** | A patron's deal, always. Rumors: see the big fight in full |
 | **Unmarked** | An event with a choice. Could be good, could cost you |
 
-**Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price, check the ledger, or hire the cheapest fighter if you have a gap in the team.
+**Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price or check the ledger. You also get one rest action: recruit, train or patch up ([draft](BREAK.md)). It would replace the yard, the surgeon and hiring here.
 
 **Before each big fight** there is always a market and a surgeon, so a bad road is never a death sentence.
 
