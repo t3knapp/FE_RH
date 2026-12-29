@@ -17,7 +17,7 @@
 | **1. Trust the simulator** | The simulator is merged. Fixes and better tests are under way | The Dev tools thread |
 | **2. Break time between fights** | The frame is set: the Core, rewards chosen before a fight, levels from every fight | Tyler, [a few small decisions](arena/BREAK.md) |
 | **3. Classes:** what to keep, what to drop, new ones | The structure is decided, in [the class library](arena/classes/classes.md). Numbers are being tested | The class thread |
-| **4. Houses, one at a time** | The Warlord is finished. **Now: the support Lord** | Tyler, on [the Banner](arena/HOUSES.md) |
+| **4. Houses, one at a time** | The Warlord is finished. Tyler likes the support Lord. **Now: the Beastmaster** | Tyler, on [the details](arena/HOUSES.md) |
 | **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
@@ -73,7 +73,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Decided:** four houses, all using the same recruits, each with several good ways to build. Players pick the Lord's weapon each run.
 - **The Warlord: finished.** Stronger for each empty place on the team, doubled once the Lord is a champion. An ordinary Lord with a full team.
 - **The support Lord:** decided as a house. Teammates in the square around the noble have the noble's class power too ("that sounds fun!"), and no class should be a useless pick for them. The details are proposals.
-- **The beastmaster:** decided as a house with only monsters. How they grow is a proposal.
+- **The beastmaster:** decided as a house with only monsters. They eat the gear you win and become what they ate ("that sounds sick"). The details are proposals.
 - **The crowd house:** decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
@@ -226,9 +226,9 @@ Working title: **The Roar**.
 - **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
 - **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
-- **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms.
-- **B64:** The last rival the Beastmaster hit is the prey, and beasts attacking the prey get Sic 'em's bonuses.
-- **B65:** A beast is fed one meal a day and changes at 3 meals, at 7 with an epithet, and at 10 with two, as HOUSES.md says. Its meals decide its temper.
+- **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
+- **B64:** Eating heals a beast for a third of its health, and its attack is as strong as the best weapon it has eaten.
+- **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
 
 **Build**
 
@@ -285,7 +285,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 - **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md), and whether a legend needs more than levels.
 - **Step 3:** the class list.
-- **Step 4:** the Banner, the Beastmaster, and which crowd house ideas you like.
+- **Step 4:** the Beastmaster's details, and which crowd house ideas you like.
 - **Step 5:** the reworked pasts, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
