@@ -1,0 +1,58 @@
+# Weapon mastery
+
+2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion. Tyler hasn't approved it.**
+
+**The rule tested:** after 3 fights with a kind of weapon, +2 damage with it. After 6, a perk too: swords +10 critical chance, lances +5 damage when hitting back, axes shove the rival one tile after the exchange (or unbalance them against something solid), bows ignore up to 3 defense. The sizes of the perks are guesses. Magic gets the +2 but has no perk yet.
+
+## Results
+
+| | Runs finished | Against no mastery | Teammates lost |
+|---|---|---|---|
+| No mastery | 43% | | 2.6 |
+| +2 only | 49% | +6 ±6 | 2.3 |
+| **+2 and perks** | **52%** | **+9 ±6** | 2.3 |
+| Same, and recruits arrive with the first step | 52% | +9 ±6 | 2.2 |
+
+**It helps, and it does not make teams that are ahead run away.** Mastery starts to matter in fight 4, so runs are split by whether anybody had died before it:
+
+| | Without | With mastery | Gain |
+|---|---|---|---|
+| Nobody dead yet (191 runs) | 54% | 60% | +6 ±9 |
+| Somebody dead (150 runs) | 46% | 62% | +16 ±10 |
+
+If anything the teams behind gain more, but that gap (10 ±13) is inside its margin. A small snowball can't be ruled out, a big one can.
+
+**People still pick a class with a new weapon, but mostly for its power, not the weapon.**
+
+| | No mastery | Mastery |
+|---|---|---|
+| Everyone takes a first class with a new weapon if there is one | 45% | 55% |
+| Everyone takes one without | 50% | 57% |
+| The gap | 5 | 2 |
+| Fighters who left their first weapon by fight 9, any class | 24% | 16% |
+| What being allowed to change weapon adds, in runs finished | +4 ±5 | 0 (52% either way) |
+
+- **Mastery doesn't punish the choice of class,** because a Hero can go on using a sword. Both gaps are inside the margin.
+- **It does make the new weapon itself close to worthless.** A weapon one tier better no longer tempts anyone with a practiced arm, two tiers better still does.
+- **So a new class should feel new through its power,** or the new weapon should start with some practice.
+
+## Steel as the floor
+
+Everyone starts with steel, and nothing weaker exists. Rivals had to be retuned, by less than expected, because the older stand-in gear reached steel by fight 6 anyway:
+
+| Fight | 1 | 2 | **3** | 4 | 5 | **6** | 7 | 8 | **9** |
+|---|---|---|---|---|---|---|---|---|---|
+| Before | 0.57 | 0.81 | **1.36** | 1.1 | 1.36 | **1.6** | 1.31 | 1.27 | **1.53** |
+| With steel | 0.62 | 0.76 | **1.42** | 1.17 | 1.48 | **1.67** | 1.4 | 1.29 | **1.58** |
+
+That is 4% tougher on average, from 6% weaker to 9% tougher. `runs.py`, the Chants and the Past Lives still use the older gear, so don't compare totals across pages.
+
+## How it was tested
+
+- **Control:** the same 400 runs in every row, with the same starting people, rivals and offers of weapons, and no mastery. Only the rule named differs. What happens after that follows from it.
+- **Ahead or behind** is read from the run without mastery, so mastery has no say in which group a run is in.
+- **Weapons** follow [REWARDS.md](../arena/REWARDS.md): a pack after half of wins, one of three to keep, better tiers later, three fights before a good weapon breaks. Nobody plans further than three fights ahead when choosing one.
+- **The computer** plays each turn through the rivals' reply and spends roar only when that looks better.
+- **What balanced means here:** rivals are tuned so that a typical team wins about 95% of ordinary fights and 80% of the big ones without mastery. Mastery on top makes the game easier, so it needs tougher rivals. It is healthy if the gain is similar for teams ahead and behind.
+- **Margins** are 95%. With 400 runs they are about 6 points, 9 to 10 for the halves.
+- **What it can't show:** changing weapons during a fight, which would make a second weapon worth more. Killer and trick weapons, charms, the shop, Past Lives, and a person building a team on purpose. Shields and Spears always gain a weapon with their first class, so for them there was no choice to compare. Shoving is also something Tyler hasn't agreed to.
