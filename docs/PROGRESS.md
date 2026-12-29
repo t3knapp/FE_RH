@@ -74,3 +74,5 @@
 2026-12-29 - Tyler settled that the crowd decides who lives in a won fight, with roar unchanged. Drafted what hurt means, and Tyler's rest choice: one of three actions, where replacing the dead costs one. The simulator found beasts far too weak, so claws went up to 7, 10 and 13. Then Tyler settled recruits: one roll of three fills every gap, at about the team's level with middling gear. Next: what someone you let go leaves behind, then shops and coins.
 
 2026-12-29 - The simulator now records clean wins, health left, who fell and when, damage and downs per fighter, and moves used. It also plays a typical team at eight stages of a run, with better and worse gear and powers (`docs/devtools/STAGE_SIMS.md`). A typical run loses about five teammates over nine wins. Gear is a stand-in until item packs are designed.
+
+2026-12-29 - The simulator plays whole runs, with wounds, deaths, recruits and rests carried over (`docs/devtools/RUN_SIMS.md`). Rivals are tuned so 35% of typical runs finish, after Tyler agreed on about 1 in 3 for now. Strong builds finish 69%, weak ones 11%.
