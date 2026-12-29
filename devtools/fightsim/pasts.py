@@ -119,7 +119,7 @@ class PastFight(Fight):
                 a.snatch = not b.bare
             if crit and a.k == "sword" and ("Duelist" in a.big or cut) and b.hp > 0 and not b.bare:
                 s.drop(b)
-                b.bare, b.pow = True, max(0, b.pow - BARE)
+                b.bare, b.k, b.pow = True, "fists", max(0, b.pow - BARE)  # fists reach one tile and are outside the triangle
         return hurt, crit
 
     def loose(s, u, x, y):

@@ -1,6 +1,6 @@
 # Fight simulator sweep, 2026-12-28
 
-**Fixed since:** 1 to 5, 7, 8 and 10 to 13. Items 1, 2, 6 and 9 were corrected while fixing, and say how; 6 and 9 turned out not to be bugs. Of 14, the command lines now have tests and the players' judgment still has none. 15 settles itself when the combat design branch merges. Section D waits for Tyler.
+**Fixed since:** 1 to 5, 7, 8 and 10 to 13. Items 1, 2, 6 and 9 were corrected while fixing, and say how; 6 and 9 turned out not to be bugs. Of 14, the command lines now have tests and the players' judgment still has none. 15 settles itself when the combat design branch merges. Section D holds rule questions, with Tyler's answers.
 
 A read of everything in `devtools/fightsim` as of PR 4 (commit 6166dd0, which includes PR 3), plus probes: 9,920 random fights with rule checks switched on, odd command line inputs, and reruns of stored numbers. All 86 tests pass. Nothing found overturns a balance result already reported, but two findings shift numbers and are marked **changes numbers**.
 
@@ -32,10 +32,10 @@ Each item says what goes wrong and what to do. "Fix" items are for the fix pass.
 
 ## D. Rule questions for Tyler, not bugs
 
-16. A disarmed rival loses 4 attack but keeps their weapon's reach and its place in the triangle. A disarmed archer still shoots from two tiles.
-17. A Priest who gets back up can hit back in the same exchange (1 of 18 times it came up).
-18. The sure crit is always bought when affordable, even when it drops the roar below the line that saves your fallen.
-19. Someone who strikes twice can finish a rival they unbalanced with their own first blow.
+16. A disarmed rival loses 4 attack but keeps their weapon's reach and its place in the triangle. A disarmed archer still shoots from two tiles. **Tyler, 2026-12-28: no.** *Changed: they fight with their fists, so one tile of reach, stopped by defense, and outside the triangle. A sword trio's gain moved by 1 point.*
+17. A Priest who gets back up can hit back in the same exchange (1 of 18 times it came up). **Tyler: "Sure".** Stays.
+18. The sure crit is always bought when affordable, even when it drops the roar below the line that saves your fallen. **Tyler: "that's fine for now".** Stays.
+19. Someone who strikes twice can finish a rival they unbalanced with their own first blow. Waiting for Tyler.
 
 ## Left alone on purpose
 
