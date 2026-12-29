@@ -107,6 +107,58 @@ class Fielded(unittest.TestCase):
         self.assertEqual([free(8, True), free(9, True), free(9, False)], [False, True, False])
 
 
+class Roar(unittest.TestCase):
+    """When each plan pays: freely, never, or carefully, which keeps 5 so the crowd still saves people."""
+
+    def fight(self, plan, roar, *rivals, hp=90, off=True):
+        f = runs.battle(team(1), 4, runs.CASES[plan], 1, 3)
+        f.units = f.units[: 1 + len(rivals)]
+        u = f.units[0]
+        u.x, u.y, u.k, u.pow, u.hp, u.max, u.can, u.free = 1, 1, "sword", 20, hp, 90, frozenset(), frozenset()
+        for b, (x, y, health) in zip(f.units[1:], rivals):
+            b.x, b.y, b.k, b.pow, b.df, b.hp, b.max, b.spd, b.mv, b.off = x, y, "sword", 20, 0, health, 90, 0, 0, off
+        f.roar = roar
+        return f
+
+    def test_a_sure_crit(self):
+        for plan, roar, health, buys in (("typical", 3, 90, True), ("saves roar", 9, 90, False), ("careful", 7, 90, False), ("careful", 8, 90, True),
+                                         ("careful", 3, 40, True), ("careful", 3, 41, False)):
+            with self.subTest(plan, roar=roar, health=health):
+                f = self.fight(plan, roar, (2, 1, health), hp=20)
+                self.assertEqual(f.sure(f.units[0], f.units[1]), buys)
+
+    def test_ending_the_fight_means_the_last_rival(self):
+        f = self.fight("careful", 3, (2, 1, 10), (1, 2, 90))
+        self.assertFalse(f.sure(f.units[0], f.units[1]))
+
+    def test_an_encore(self):
+        for plan, roar, health, buys in (("typical", 4, 90, True), ("saves roar", 9, 90, False), ("careful", 7, 90, False), ("careful", 8, 90, True),
+                                         ("careful", 4, 10, True), ("careful", 4, 11, False)):
+            with self.subTest(plan, roar=roar, health=health):
+                f = self.fight(plan, roar, (2, 1, health), hp=20, off=False)
+                f.mechanic.after_side(f, False)
+                self.assertEqual(f.notes["encores"], int(buys))
+
+    def test_careful_or_safe_also_pays_when_nobody_could_fall_next_turn(self):
+        blow = 20 - runs.battle(team(1), 4, runs.CASES["typical"], 1, 3).units[0].df
+        for hp, buys in ((blow, False), (blow + 1, True)):
+            f = self.fight("careful or safe", 4, (2, 1, 90), hp=hp)
+            self.assertEqual(f.sure(f.units[0], f.units[1]), buys, hp)
+        f = self.fight("careful or safe", 4, (2, 1, 90), (1, 2, 90), hp=blow + 1)
+        self.assertFalse(f.sure(f.units[0], f.units[1]), "two of them together could")
+        f = self.fight("careful or safe", 4, (2, 1, 90), (6, 5, 90), hp=blow + 1)
+        self.assertTrue(f.sure(f.units[0], f.units[1]), "the other is out of reach")
+
+    def test_the_highest_roar_of_a_fight_is_kept(self):
+        f = self.fight("saves roar", 6, (2, 1, 5), off=False)
+        f.rnd = type("Dice", (), {"random": lambda _: 0.0})()
+        f.blow(f.units[0], f.units[1], False)
+        top = f.roar
+        f.roar = 0
+        self.assertGreater(top, 6)
+        self.assertEqual(f.result()["peak"], top)
+
+
 class Tuning(unittest.TestCase):
     """With fights that go one way, so only the search and who arrives are tested."""
 
@@ -171,6 +223,36 @@ class WholeRuns(unittest.TestCase):
         finally:
             runs.road = real
         self.assertEqual(seen[2], (3, 4))
+
+    def paid(self, roar, shop=False, wins=(True,) * 9):
+        """A run of nine fights that end with this much roar, and who had bought gear in each."""
+        seen, script = [], iter(wins)
+
+        def battle(team, *_):
+            seen.append([f.bought for f in team])
+            won = next(script)
+            return type("Told", (), {"play": lambda _: {"win": won, "roar": roar, "peak": roar}, "standing": lambda _: [1] * len(team)})()
+
+        return runs.play_run(1, "typical", (1,) * 9, battle=battle, shop=shop), seen
+
+    def test_a_win_pays_its_purse_and_a_coin_for_each_roar_left(self):
+        q, seen = self.paid(4)
+        self.assertEqual(q["coins"], 3 * 3 + 3 * 5 + 2 * 7 + 8 * 4, "the last fight pays in freedom")
+        self.assertFalse(any(map(any, seen)), "no shop")
+        self.assertEqual((q["roar"], q["peak"]), ([4] * 9, [4] * 9))
+        self.assertEqual(self.paid(4, wins=(False,) + (True,) * 8)[0]["coins"], 2 * 3 + 3 * 5 + 2 * 7 + 7 * 4, "a loss pays nothing")
+
+    def test_the_shop_sells_good_gear_before_the_big_fights_the_noble_first(self):
+        q, seen = self.paid(2, shop=True)  # 10 coins before fight 3, so one steel
+        self.assertEqual([sum(s) for s in seen[:3]], [0, 0, 1])
+        self.assertTrue(seen[2][0])
+        self.assertEqual(sum(seen[5]), 2, "5 + 7 + 7 more, so one more steel")
+        self.assertEqual(q["coins"], 10 - 10 + 19 - 10 + 7 + 9 + 9 - 20)
+        self.assertEqual(sum(seen[8]), 3, "a showpiece costs 20")
+
+    def test_bought_gear_is_as_good_as_good_gear(self):
+        at = lambda f, case: runs.member(f, 5, runs.CASES[case], False)
+        self.assertEqual(at(Fighter(5, bought=True), "typical"), at(Fighter(5), "good gear"))
 
     @staticmethod
     def easy(team, *_):
