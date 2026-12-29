@@ -38,6 +38,25 @@ def hit(f, a=0, b=1, trick="stay"):
     return before - t.hp
 
 
+class PaidCrits(unittest.TestCase):
+    """Tyler: "paid crits gen no roar for sure". A down still pays, and so does a crit nobody paid for."""
+
+    def left(self, can, hp):
+        f = fight(you(1, 3, can), foe(2, 3, hp=hp), foe(6, 6), roar=6)
+        f.crits = Crits()
+        f.units[1].off = True
+        f.blow(f.units[0], f.units[1], False)
+        return f.roar
+
+    def test_only_the_down_pays(self):
+        self.assertEqual(self.left((), 60), 3)
+        self.assertEqual(self.left((), 5), 3 + 1)
+
+    def test_a_hero_gets_one_more_for_the_down_only(self):
+        self.assertEqual(self.left(("Hero",), 60), 3)
+        self.assertEqual(self.left(("Hero",), 5), 3 + 2)
+
+
 class Starters(unittest.TestCase):
     def test_blade_archer_swordmaster_and_sniper_raise_the_chance_to_crit(self):
         luck = Crits(off=30)
