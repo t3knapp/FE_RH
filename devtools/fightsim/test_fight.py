@@ -105,10 +105,10 @@ class CritRules(unittest.TestCase):
         f.blow(you, foe, False)
         self.assertEqual((foe.hp, f.roar), (85, 3))
 
-    def test_sure_crit_costs_three_and_the_crit_earns_one(self):
+    def test_sure_crit_costs_three_and_the_crit_earns_nothing(self):  # Tyler, 2026-12-29: "paid crits gen no roar for sure"
         f, you, foe = self.pair((0,), Crits())
         f.blow(you, foe, False)
-        self.assertEqual((foe.hp, f.roar), (70, 1))
+        self.assertEqual((foe.hp, f.roar), (70, 0))
 
     def test_no_sure_crit_without_the_roar(self):
         f, you, foe = self.pair((0, 0.9), Crits(), roar=2)
