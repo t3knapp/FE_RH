@@ -75,3 +75,17 @@ Same fights, teams and yardstick, with the 7 to 17 range kept from the first rou
 
 - **The Priest depends on how you play.** Someone who spends freely gets +7 ±4 and +8 ±4 on its own team (600 fights). Someone who never spends gets nothing.
 - **A third Brawler or Priest adds almost nothing on its own team,** so there is little reason to look for one. The bonus at three is what needs work, not the one at two.
+
+## A new bonus at three, third round
+
+Same fights, teams, yardstick and 7 to 17 range. The bonus at two stays as retuned. Claude's guesses, not approved rules.
+
+| Past | New at three | Own team, three | Random team, three | Verdict |
+|---|---|---|---|---|
+| **Brawler** | the whole team gets +5 attack below three quarters health, and no crit | **+6 ±3** | +10 ±3 | just under the range |
+| **Priest** | the whole team heals 4 for each roar paid, and takes 3 less from each hit until its next turn | **+8 ±3** | +10 ±3 | in range |
+
+- **The Priest works for both kinds of spender now:** +14 ±4 for someone who spends freely, on its own team. Someone who never spends still gets nothing.
+- **Brawler fades late on its own team:** +11 ±5 at fight 3, +6 ±5 at fight 6, -1 ±5 at fight 9. That team already wins 82% of fight 9, so there is little left to gain.
+- **Brawler needs no weapon,** so a random team is arguably the fairer test for it. The range was set on built teams, so that is a judgement, not a result.
+- The 3 less counts like defense, before a critical doubles the hit.
