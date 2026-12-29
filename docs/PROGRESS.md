@@ -74,3 +74,5 @@
 2026-12-29 - Tyler settled that the crowd decides who lives in a won fight, with roar unchanged. Drafted what hurt means, and Tyler's rest choice: one of three actions, where replacing the dead costs one. The simulator found beasts far too weak, so claws went up to 7, 10 and 13. Then Tyler settled recruits: one roll of three fills every gap, at about the team's level with middling gear. Next: what someone you let go leaves behind, then shops and coins.
 
 2026-12-29 - Tyler: someone you let go leaves nothing behind. Next: shops and coins. Rests now cover hiring and healing, so the coin budget in `docs/arena/RUN.md` needs new numbers.
+
+2026-12-29 - Tyler set the target: about 1 decent run in 3 succeeds, for now. The Dev tools thread tunes the rivals to it. Next: Tyler on coins and freedom.

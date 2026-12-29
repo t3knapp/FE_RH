@@ -81,6 +81,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **The crowd house:** decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
+- **Decided, for now:** about 1 decent run in 3 succeeds ([how](arena/RUN.md)).
 - **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
 - **Proposed:** nine fights in three circuits, about an hour, six routes in each. One currency, and three ways to win freedom.
 
