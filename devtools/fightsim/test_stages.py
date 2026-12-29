@@ -35,39 +35,41 @@ class Stages(unittest.TestCase):
 
 class Cases(unittest.TestCase):
     def units(self, seed, stage, case):
-        return stages.matchup(seed, stage, *stages.CASES[case][:2], tough=1.2)
+        return stages.matchup(seed, stage, stages.CASES[case], tough=1.2)
 
-    def test_only_loot_or_powers_differ(self):
-        for i, stage in enumerate(stages.STAGES):
+    def test_only_what_the_case_names_differs(self):
+        for stage in stages.STAGES:
             for seed in range(8):
                 mine, theirs = sides(self.units(seed, stage, "typical"))
                 self.assertEqual(len(mine), stage.team)
                 self.assertIn(len(theirs), (4, 5))
-                for case in stages.CASES:
-                    other, foes = sides(self.units(seed, stage, case))
+                for name, case in stages.CASES.items():
+                    other, foes = sides(self.units(seed, stage, name))
                     self.assertEqual(foes, theirs)
+                    self.assertEqual(len(other), stage.team - case.short)
                     for a, b in zip(mine, other):
-                        self.assertEqual((a[1], a[3:11]), (b[1], b[3:11]), "health and stats but attack, and tiles")
-                        if "loot" not in case and case not in ("both low", "both high"):
-                            self.assertEqual(a[2], b[2])
-                        if case.endswith("loot"):
+                        self.assertEqual((*a[:2], *a[3:11]), (*b[:2], *b[3:11]), "who they are, stats but attack, and tiles")
+                        self.assertEqual(b[2] - a[2], stage.gear[case.gear] - stage.gear["mid"])
+                        if not case.powers:
                             self.assertEqual(a[11:], b[11:])
 
-    def test_better_loot_is_never_worse(self):
-        for stage in stages.STAGES:
-            totals = []
-            for case in ("poor loot", "typical", "good loot"):
-                teams = [sides(self.units(seed, stage, case))[0] for seed in range(40)]
-                totals.append([u[2] for team in teams for u in team])
-            self.assertTrue(all(a <= b <= c for a, b, c in zip(*totals)))
-            if stage is stages.STAGES[0]:
-                self.assertEqual(totals[0], totals[2], "nothing won yet")
-            else:
-                self.assertLess(sum(totals[0]), sum(totals[2]))
+    def test_gear_is_fixed_for_a_stage_with_mid_between_poor_and_good(self):
+        for stage in stages.STAGES[1:]:
+            self.assertLess(stage.gear["poor"], stage.gear["mid"])
+            self.assertLess(stage.gear["mid"], stage.gear["good"])
+        self.assertEqual(set(stages.STAGES[0].gear.values()), {0}, "nothing won yet")
 
     def test_saving_roar_buys_nothing(self):
         q = stages.play_one((3, 4, "saves roar", 1.2, False))
         self.assertFalse({"encore", "sure crit"} & set(q["moves"]))
+
+
+class Report(unittest.TestCase):
+    def test_a_win_needs_the_noble_alive(self):
+        q = lambda win, noble, lost, saved=0: {"win": win, "first lost": noble, "lost": lost, "saved": saved, "health": 50}
+        rows = [q(True, False, 0), q(True, False, 2, 1), q(True, True, 1), q(False, True, 4)]
+        self.assertEqual(stages.summary(rows), {
+            "won": .5, "clean": .25, "health": 50, "lost": 1, "saved": .5, "two lost": .5, "noble lost": .5})
 
 
 if __name__ == "__main__":
