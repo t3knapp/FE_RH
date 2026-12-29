@@ -4,10 +4,26 @@ Tyler, 2026-12-28: "I think we lock some classes and evolving to higher tier cla
 
 Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 houses. Hall of champions show up as rare rivals [...] Patrons are maybe optional side goals you can complete for a bonus but they either add difficulty or negativity on failure."
 
+## Tyler's direction: a simple first run
+
+Tyler, 2026-12-29:
+
+> For chants and loot, houses and some characters we should lock them behind progression.
+>
+> I want the game to feel simple to start, showcasing the crowd mechanics and other core features. Maybe a few backgrounds and how to buy things in a first run.
+>
+> As you unlock you get weird houses, more specific weapons and characters to round it out. Once we finish designing weapons and items we should think about how progression works
+
+- **The first run** is simple. It shows the crowd and the other core features, with maybe a few pasts ("backgrounds", as Claude reads it) and how to buy things.
+- **Unlocked later:** the weird houses, more specific weapons, more characters and more Chants.
+- **When we design it:** after weapons and items, as step 8 in [DESIGN.md](../DESIGN.md).
+
+**Everything below is an older draft.** Where it disagrees with this, this wins. The full unlock list waits for step 8.
+
 **Decided by Tyler**
 
 - Some classes and the higher tier are locked behind progression.
-- Four noble houses to start.
+- Four noble houses. Tyler first said "let's start with 4 houses", and now wants some locked at first.
 - Champions from winning teams return as rare rivals leading a team, with a symbol on their name card and a small boost in stats and items over their team.
 - Patrons are optional side goals, with extra difficulty or a penalty for failing. They live in [RUN.md](RUN.md).
 - Vows, new arenas and twists, and small upgrades are in.
@@ -57,7 +73,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 
 ## 2. Noble houses
 
-Four, all open from the first run. See [HOUSES.md](HOUSES.md). The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
+Four in all ([HOUSES.md](HOUSES.md)). Some unlock later, and which ones is open. The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
 
 ## 3. The hall of champions
 

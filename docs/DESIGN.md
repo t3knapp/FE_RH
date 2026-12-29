@@ -21,7 +21,8 @@
 | **5. Past Lives** | The idea is decided, the bonuses are open | Steps 3 and 6 |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
 | **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
-| **8. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
+| **8. Progression:** what is there in the first run, and what unlocks | [Tyler's direction is set](arena/PROGRESSION.md). The unlock list isn't designed yet | Step 7: "Once we finish designing weapons and items" (Tyler) |
+| **9. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
 | **Later: the UI** | "Much later but very important" (Tyler) | The same |
 
@@ -35,7 +36,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 **To raise when we reach step 4:** building the real fight before the last three houses. That fight only needs an ordinary Lord or the Warlord, and it would show whether fights are fun before we design more houses.
 
-**Doesn't hold anything up:** story, tone, enemy teams, arenas, money, unlocks between runs. Drafts exist for all but the story.
+**Doesn't hold anything up:** story, tone, enemy teams, arenas, money. Drafts exist for all but the story.
 
 ## The systems
 
@@ -93,7 +94,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Proposed:** ten team types, four rival schools, ten arenas. Fight 1 rivals are a third weaker, as a working number.
 
 ### Between runs ([details](arena/PROGRESSION.md))
-- **Decided:** some classes and higher tiers unlock over time. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
+- **Decided:** the first run is simple. It shows the crowd and the other core features, with maybe a few pasts and how to buy things. Some Chants, loot, houses and characters unlock later, along with some classes and higher tiers. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
 - **Proposed:** what unlocks each thing, and by how much.
 
 ### Tools
@@ -104,7 +105,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 # Reference for building
 
-Everything from here down is for step 8. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
+Everything from here down is for step 9. It is a draft that follows the proposals above, and changes when they do. The fight rules and Past Lives aren't written into it yet.
 
 ## 1. Goal
 
@@ -146,7 +147,7 @@ Working title: **The Roar**.
 
 **Starting**
 
-- **B1:** A new run offers four noble houses, each with its own power and burden, then five fighters or beasts, of whom you take two (up to two for the Warlord). Every house with a human team draws from the same fighters.
+- **B1:** A new run offers the noble houses unlocked so far, four in all, each with its own power and burden, then five fighters or beasts, of whom you take two (up to two for the Warlord). Every house with a human team draws from the same fighters.
 - **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
 - **B3:** The map shows arena, team type, danger and prize for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
 - **B4:** No arena appears twice in one circuit.
@@ -299,6 +300,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **Step 5:** the reworked pasts, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
+- **Step 8:** what the first run holds, and what unlocks after it.
 - **Any time:** tone (grim, or a bit of swagger) and who the empire is and why your house fell.
 
 **Risks**
