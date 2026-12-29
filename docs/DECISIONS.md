@@ -2,13 +2,19 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Useful packs, no poison, and a shop for basics
+
+- **Decided by Tyler:** "Relics are in a good spot." "Take poison weapons out." Packs shouldn't be useless: "Once in a while is okay but not consistently." The shop has vulneraries and basic weapons such as steel, "so that you don't go to a fight bare handed"
+- **Proposed by Claude:** every pack holds something useful and one of three holds something stronger ([PACKS.md](arena/PACKS.md)), basics at every rest with their prices ([RUN.md](arena/RUN.md)), and trick weapons replacing poison as a beast food
+- **Alternatives rejected:** promising something stronger in all three packs, which leaves less room for trick weapons and, in a first run, too few themes to fill three packs up to 9% of the time
+
 ## 2026-12-29 - Gear packs version 1, and what relics are
 
 - **Decided by Tyler:** the pack themes ("Those look fine for v1"), and putting tomes in most packs ("Spread magic")
 - **Why:** with one magic pack, a Mage had one thing to hope for where a sword fighter had eleven
 - **Also decided, on relics:** "They should be strong but not trivialize the run. Strong is augmenting house mechanics or backgrounds for some. Maybe include a fat stat stick in there for one."
 - **Alternatives rejected:** keeping magic in a pack of its own
-- **Proposed by Claude:** the eleven relics in `arena/RELICS.md`, every item, number and tier in `arena/PACKS.md`, poisoned weapons leaving the loot, and killer weapons at +20 critical
+- **Proposed by Claude:** the eleven relics in `arena/RELICS.md`, every item, number and tier in `arena/PACKS.md`, and killer weapons at +20 critical
 
 ## 2026-12-29 - A simple first run, and more unlocks later
 

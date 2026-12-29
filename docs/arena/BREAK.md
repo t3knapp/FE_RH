@@ -119,9 +119,11 @@ Not tested: a run of fights in a row, epithets, gear, or how much a matching tea
 
 **Coins buy gear and Chants, never freedom** (Tyler, 2026-12-29). The details are in [RUN.md](RUN.md).
 
-**Leaning: one shop before each circuit's big fight.** A way to fix bad luck, with few menus. You can't pay to turn down three offers, because a bad roll should sting.
+**Vulneraries and basic weapons are for sale at every rest** ([RUN.md](RUN.md)), from Tyler's ask on 2026-12-29.
 
-*Not picked: a shop at every break, or no shops.*
+**Leaning: one bigger shop before each circuit's big fight.** A way to fix bad luck, with few menus. You can't pay to turn down three offers, because a bad roll should sting.
+
+*Not picked: the full shop at every break, or no shops.*
 
 **After these:** which items turn up. That waits for classes, houses and Past Lives, so items can mesh with them.
 

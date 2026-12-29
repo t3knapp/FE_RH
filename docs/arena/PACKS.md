@@ -7,7 +7,7 @@
 ## How a pack works
 
 - After a win you see three packs and keep one. Each holds two items, sometimes three.
-- **Someone on your team can use every item in it.** Magic made packs wider, so this got stricter: before, only one item had to fit.
+- **Someone on your team can use every item in it, and at least one is really useful to them.** One of the three packs always holds something stronger than what somebody carries ([the rule](#is-a-pack-ever-useless)).
 - Each item rolls its own tier: common (white), uncommon (green), rare (blue), legendary (yellow). Relics (red) come alone, from elites.
 - If a pack has nothing as low as the roll, you get its next tier up, **already half worn out.** That jumps one tier at most. If it has nothing as high, you get the next one down.
 - **Six packs can hold a charm.** Someone who never swings a weapon can want a pack too.
@@ -210,6 +210,31 @@ A Devil weapon never takes your last point of health.
 - **Classes:** Necromancer above all. Crusher and Warrior with the axe, and a Bishop once they are a legend.
 - **Past:** none yet.
 
+## Is a pack ever useless?
+
+**Tyler, 2026-12-29:** "I don't want gear packs to be useless where no items fit. Once in a while is okay but not consistently."
+
+A pack is **useful** if one of its items is stronger than what somebody who can use it carries, or gives them a weapon rule they don't have, on a weapon at least as good as theirs. Being able to hold it isn't enough. A charm counts if nobody has it.
+
+**The rule (a proposal):**
+
+1. **Every pack holds at least one useful item.** If a theme has none, you see another theme.
+2. **One of the three always holds something stronger.** The other two may be a new trick instead.
+3. **If nothing passes,** which is rare, the old rule applies: someone can at least use it.
+
+How often a pack is useless, over a run:
+
+| Team | Only "someone can use it" | With the new rule |
+|---|---|---|
+| Four people, first run | 10 to 17% | 1% or less |
+| Four people, everything unlocked | 7 to 13% | Under 1% |
+| The Warlord with one helper | 17 to 23% | Under 1% |
+| The Warlord alone | 26 to 36% | About 2% |
+
+The Warlord alone was the real problem: all three packs were useless up to 7% of the time. That drops under half a percent.
+
+**How this was counted:** 4,000 random runs a row, with eight offers each. The team keeps what it wins and buys, weapons break after three fights, and somebody new turns up after 30% of fights. The ranges cover early and late fights, and three to five packs won a run for the teams of four. The Warlord rows assume five. **Balanced isn't the question here:** it counts whether a pack helps, not how many fights it wins. It leaves out Beastmasters, relics, weapons from the sand and the shop before big fights. The script is `arena/packs/upgrades.py` in the project files.
+
 ## Does every caster have something to hope for?
 
 **Yes, five to eight packs each.** Before, it was one.
@@ -259,11 +284,11 @@ How often one of your three packs holds a weapon this fighter can use, with ever
 
 **Weak spots:** Priest and Scholar only have a loose link, and their rules are still being tested. No Escape, Troublemakers and Grave Goods lean on classes, with no past of their own.
 
-## Poisoned weapons (proposal, waiting for Tyler)
+## Poisoned weapons
 
-**Take them out of the loot.** Tyler shelved poison, and on their own they are just weak weapons. Four of the Troublemakers take over their places in the game.
+**Out.** Tyler, 2026-12-29: "Take poison weapons out." Four of the Troublemakers take over their places in the game.
 
-That fixes a hole for the Beastmaster too. Poisoned weapons were a food and trick weapons weren't. Trick weapons become the food, and the Venomous form becomes one whose first bite each turn leaves the trouble it ate, such as burning.
+They were also a food for the Beastmaster. Trick weapons take over there too (a proposal): the beast's first bite each turn leaves the trouble it ate, such as burning.
 
 ## What this means for beasts
 

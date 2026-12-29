@@ -6,7 +6,7 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** settle the fight rules, and Tyler on the shop and purses (`docs/arena/RUN.md`). Beast claws at level 6 need a new test with the packs. The Crowdpleaser waits for those. Pack themes are accepted for version 1 (`docs/arena/PACKS.md`), relics (`docs/arena/RELICS.md`) and consumables (`docs/arena/CONSUMABLES.md`) are drafted, and the other charms come next
+- **Next:** settle the fight rules, and Tyler on the shop and purses (`docs/arena/RUN.md`). Beast claws at level 6 need a new test with the packs. The Crowdpleaser waits for those. Pack themes are accepted for version 1 (`docs/arena/PACKS.md`), relics are in a good spot (`docs/arena/RELICS.md`), consumables (`docs/arena/CONSUMABLES.md`) are drafted, and the other charms come next
 - **Blocked:** -
 
 ## Log

@@ -1,6 +1,6 @@
 # Relics
 
-**A proposal.** Tyler, 2026-12-29: "come up with some good ones. They should be strong but not trivialize the run. Strong is augmenting house mechanics or backgrounds for some. Maybe include a fat stat stick in there for one."
+**Tyler, 2026-12-29: "Relics are in a good spot."** What Tyler asked for: "come up with some good ones. They should be strong but not trivialize the run. Strong is augmenting house mechanics or backgrounds for some. Maybe include a fat stat stick in there for one."
 
 **Eleven relics, five for a first run and six to unlock.** Each borrows the look of a famous weapon from Sacred Stones and bends one rule.
 
