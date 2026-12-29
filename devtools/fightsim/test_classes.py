@@ -280,6 +280,8 @@ class Powers(unittest.TestCase):
         f = fight(you(1, 3, ("Ranger",)), foe(2, 3))
         f.trouble(f.units[1], "held")
         self.assertEqual(f.full(*f.units), 12)
+        f = fight(you(1, 3, ("Ranger",)), foe(2, 3, hp=60), you(2, 2))
+        self.assertEqual([hit(f), hit(f), hit(f, 2), f.full(f.units[0], f.units[1])], [8, 8, 8, 12], "after a teammate's attack, not their own")
         f = fight(you(1, 3, ("Ranger",), ("Ranger",)), foe(2, 3), foe(1, 2))
         hit(f, 0, 1)
         hit(f, 0, 2)
@@ -292,6 +294,7 @@ class Powers(unittest.TestCase):
             hit(f, 0, 1)
             hit(f, 0, 2)
             self.assertEqual([u.pow for u in f.units[1:]], [8, second])
+            self.assertEqual(f.units[1].k, "fists")
 
     def test_sage_spreads_half_the_hit_and_the_whole_trick(self):
         for free, others in ((), [25, 30]), (("Sage",), [25, 25]):
@@ -330,6 +333,11 @@ class Powers(unittest.TestCase):
             u.hp = 10
         f.act(f.units[0], (0, 1, 3, f.units[2]))
         self.assertEqual([u.hp for u in f.units[2:]], [20, 20, 10])
+        f = fight(you(1, 3, ("Surgeon", "Bishop"), k="magic"), foe(3, 3, hp=1), you(1, 5), you(1, 6), foe(6, 6))
+        for u in (f.units[0], *f.units[2:4]):
+            u.hp = 10
+        hit(f)
+        self.assertEqual([f.units[i].hp for i in (0, 2, 3)], [15, 15, 10])
 
     def test_bishop_legend_gets_one_teammate_up(self):
         f = fight(you(1, 3, ("Surgeon", "Bishop"), ("Bishop",), k="magic"), foe(6, 3, skl=30), you(5, 3, hp=1), you(5, 4, hp=1))
@@ -341,14 +349,17 @@ class Powers(unittest.TestCase):
         self.assertEqual((up.hp, f.dead, f.dead + f.saved), (1, 1, 1))
         self.assertNotIn(f.units[3], f.options(f.units[0]))
 
-    def test_valkyrie(self):
-        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), k="magic"), foe(6, 3), you(1, 4))
-        f.act(f.units[0], (0, 1, 3, f.units[2]))
-        self.assertEqual(f.full(f.units[2], f.units[1]), 11)
+    def test_valkyrie_encourages_one_teammate_beside_them(self):
+        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), k="magic"), foe(6, 3), you(1, 4), you(1, 2, pw=9), you(1, 6, pw=20))
+        f.act(f.units[0], (0, 1, 3, None))
+        self.assertEqual([f.full(u, f.units[1]) for u in f.units[2:]], [11, 7, 18], "whatever they do, for the harder hitter in reach")
         f.side(True)
-        self.assertEqual(f.full(f.units[2], f.units[1]), 8)
-        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), ("Valkyrie",), k="magic"), foe(6, 3), you(6, 5))
+        self.assertEqual(f.full(f.units[2], f.units[1]), 8, "gone after the turn")
+        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), ("Valkyrie",), k="magic"), foe(6, 3), you(6, 5, hp=30))
+        f.units[2].hp = 9
         self.assertIn(f.units[2], f.options(f.units[0]))
+        f.act(f.units[0], (0, 1, 3, None))
+        self.assertEqual(f.units[2].boost, 3)
 
     def test_necromancer(self):
         f = fight(you(4, 3, ("Necromancer",), k="magic", mv=0), foe(5, 3), foe(5, 4), foe(1, 1, hp=99))
@@ -375,6 +386,20 @@ class Powers(unittest.TestCase):
         self.assertFalse(raising())
         dead[0].hp = 0
         self.assertTrue(raising())
+
+
+class Steps(unittest.TestCase):
+    def test_what_a_step_added_can_be_left_out(self):
+        import random
+        who = classes.build("Blade", "Swordmaster", "Assassin", "Assassin")
+        self.assertEqual(classes.recruit(random.Random(1), who, without="legend")[-2:], (who[1:4], ()))
+        self.assertEqual(classes.recruit(random.Random(1), classes.build("Blade", "Hero", "Assassin"), without="second")[-2:], (("Blade", "Hero"), ()))
+
+    def test_ordinary_gladiators_and_the_warlord(self):
+        who = classes.build("Blade")
+        self.assertEqual(sum(u[6] for u in classes.matchup(2, (who,), 1, 1, ordinary=3)), 3)
+        plain, lord = (classes.matchup(2, (who, None), 1, 1, bonus=b)[0] for b in (False, True))
+        self.assertEqual([b - a for a, b in zip(plain[1:5], lord[1:5])], [6, 4, 2, 0])
 
 
 class Library(unittest.TestCase):

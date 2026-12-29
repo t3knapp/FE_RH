@@ -15,7 +15,8 @@ from multiprocessing import Pool
 from statistics import mean
 
 from fight import H, PILLARS, RANGE, W, Crits, Fight, Unit, fights, versus
-from warlord import CAPTAIN, KINDS, RIVAL, Rules, fighter, pick
+from pasts import BARE
+from warlord import CAPTAIN, PROPOSED, RIVAL, Rules, fighter, pick
 
 DATA = json.loads((pathlib.Path(__file__).parent / "classes.json").read_text())
 PATHS = DATA["paths"]
@@ -52,7 +53,8 @@ class Gladiator(Unit):
         s.tr = {}  # {trouble: rivals' turns left}. Replaced, never changed, because planning copies fighters
         s.ench, s.left = None, 0
         s.ember = s.rode = s.boost = s.downs = 0
-        s.bare = s.raised = s.lost = s.used = s.again = s.mercy = s.hit = s.held_one = False
+        s.hit = frozenset()  # the places of those who hit this fighter this turn
+        s.bare = s.raised = s.lost = s.used = s.again = s.mercy = s.held_one = False
 
     @property
     def still(s):
@@ -130,7 +132,7 @@ class ClassFight(Fight):
             if "Great Knight" in a.can:
                 more += a.rode
             if "Ranger" in a.can:
-                more += 4 * (b.still or "lured" in b.tr)
+                more += 4 * (b.still or "lured" in b.tr or bool(b.hit - {s.units.index(a)}))
             if "Hero" in a.free:
                 more += max(0, s.roar - 5)
         more += CRACK * ("cracked" in b.tr) + 5 * (arrow and "Wyvern Lord" in b.can) - cover
@@ -174,6 +176,14 @@ class ClassFight(Fight):
             s.cheer(1 + (by is not None and "Hero" in by.can))
             if by:
                 by.downs += 1
+                s.bless(by)
+
+    def bless(s, a):
+        """A Bishop downed someone."""
+        if "Bishop" in a.can:
+            for f in s.live(False):
+                if gap(f, a) <= 2:
+                    f.hp = max(f.hp, min(f.max, f.hp + 5))
 
     def drain(s, a, dealt):
         if "Druid" in a.free:
@@ -203,7 +213,7 @@ class ClassFight(Fight):
     def disarm(s, by, b):
         if "Rogue" in by.can and not b.bare and b.hp > 0 and ("Rogue" in by.free or not by.used):
             b.bare, by.used = True, True
-            b.pow = max(0, b.pow - 4)
+            b.k, b.pow = "fists", max(0, b.pow - BARE)  # Tyler: a disarmed archer can't keep shooting
 
     def touch(s, a, b):
         """Everything a's hit leaves on b besides damage."""
@@ -234,7 +244,7 @@ class ClassFight(Fight):
         if not reply and "Great Knight" in a.free and gap(a, b) == 1:  # * the rival they hit, and two tiles more behind
             dx, dy = b.x - a.x, b.y - a.y
             out.update({f: s.full(a, f) for f in others if (f.x, f.y) in ((b.x + dx, b.y + dy), (b.x + 2 * dx, b.y + 2 * dy))})
-        if "Sage" in a.can and a.k == "magic" and beside:  # * a legend's patch also takes half
+        if "Sage" in a.can and beside:  # * a legend's patch also takes half
             for f in beside if "Sage" in a.free else [min(beside, key=lambda f: f.hp)]:
                 out[f] = max(out.get(f, 0), hurt // 2)
         return out
@@ -251,9 +261,11 @@ class ClassFight(Fight):
                 if stands:
                     b.hp = 1
             return hurt, crit
-        b.hit = True
+        b.hit |= {s.units.index(a)}
         down = b.hp <= 0
         a.downs += down
+        if down:
+            s.bless(a)
         if "Hero" in a.can and not reply:
             s.cheer(int(crit) + int(down))
         s.drain(a, min(before, hurt))
@@ -265,10 +277,10 @@ class ClassFight(Fight):
             s.element(b, kind)
         for f, d in out.items():
             s.harm(f, d, a)
-            f.hit = True
+            f.hit |= {s.units.index(a)}
             if "Sage" in a.can:
                 s.touch(a, f)
-                if kind and a.k == "magic":
+                if kind:
                     s.element(f, kind)
         if not a.left:
             a.ench = None
@@ -320,7 +332,15 @@ class ClassFight(Fight):
                 s.trouble(f, kind)
             else:
                 f.ench, f.left = kind, 2
-                f.boost = 3 * ("Valkyrie" in u.can)
+
+    walls = 2  # * how much your side likes a tile beside a Shield or General, or beside whom one protects
+
+    def pull(s, u, x, y):
+        if u.foe:
+            return 0
+        beside = [f for f in s.live(False) if f is not u and abs(f.x - x) + abs(f.y - y) == 1]
+        wall = lambda f: bool(f.can & {"Shield", "General"})
+        return s.walls * sum(wall(f) or wall(u) for f in beside) + 3 * ("Valkyrie" in u.can and any(not f.gone for f in beside))
 
     # Instead of attacking: healing, and getting people up
 
@@ -361,8 +381,8 @@ class ClassFight(Fight):
         if "Surgeon" in u.can:
             far = 99 if "Valkyrie" in u.free else 2 if "Bishop" in u.can else 1
             for f in s.live(False):
-                if f is not u and (f.hp < f.max or "Valkyrie" in u.can and not f.gone):
-                    offer(f, 20 + .8 * min(u.pow, f.max - f.hp) + 2 * ("Valkyrie" in u.can and not f.gone), far)
+                if f is not u and f.hp < f.max:
+                    offer(f, 20 + .8 * min(u.pow, f.max - f.hp), far)
         free = lambda f: all((o.x, o.y) != (f.x, f.y) for o in s.units if o.hp > 0)
         down = [f for f in s.units if f.hp <= 0 and free(f)]
         dead = [f for f in down if f.foe or f.raised]
@@ -377,8 +397,6 @@ class ClassFight(Fight):
         if b.hp > 0:
             for f in s.helped(u, u.x, u.y, b):
                 f.hp = max(f.hp, min(f.max, f.hp + u.pow))  # 5 + Pow, which is what the weapon makes it
-                if "Valkyrie" in u.can:
-                    f.boost = 3
             return
         b.hp, b.off, b.br, b.tr, b.ember = max(1, b.max // 2), False, False, {}, 0
         if b.foe or b.raised:
@@ -416,6 +434,10 @@ class ClassFight(Fight):
             if b is not None and u.hp > 0 and "Paladin" in u.can and trick != "stay" and s.live(True):
                 s.ride_on(u, b, rest)
         u.rode = 0
+        if "Valkyrie" in u.can and u.hp > 0:  # * whoever hits hardest of those yet to act
+            near = [f for f in s.live(False) if f is not u and not f.gone and ("Valkyrie" in u.free or gap(f, u) == 1)]
+            if near:
+                max(near, key=lambda f: f.pow).boost = 3
         if u.downs and u.hp > 0 and "Assassin" in u.can and ("Assassin" in u.free or not u.again):
             u.gone, u.again = False, True
 
@@ -492,7 +514,7 @@ class ClassFight(Fight):
         s.theirs = False
         for u in s.units:
             u.tr = {k: t - 1 for k, t in u.tr.items() if t > 1}
-            u.hit = u.held_one = u.again = False
+            u.hit, u.held_one, u.again = frozenset(), False, False
 
     def choose(s, ready):
         """The best move, then the best trick to go with it."""
@@ -531,33 +553,41 @@ def everyone(level):
     return [build(*p) for p in pairs] if level == 6 else [build(*p, free) for p in pairs for free in p[1:]]
 
 
-def recruit(r, who, powers=True):
-    """powers: whether tricks and class powers work, or a number of powers to keep, the starter's trick first."""
+def recruit(r, who, powers=True, without=None):
+    """powers: whether tricks and class powers work. without: "second" or "legend", to leave out just what that step added."""
     level, starter, first, second, legend = who
     first = first or PATHS[starter][0]
     stats = BUILDS[starter, first, second or next(c for c in PATHS[starter] if c != first)][f"level{level}"]
     can = tuple(c for c in who[1:4] if c)
     move = MOVE[(first if level > 1 else starter)]
-    return person(r, stats, WEAPON.get(starter, "magic"), move, can, (legend,) if legend else (), powers)
+    can = can[:2] if without == "second" else can
+    return person(r, stats, WEAPON.get(starter, "magic"), move, can, (legend,) if legend and without != "legend" else (), powers)
 
 
-def matchup(seed, team, bout, tough, powers=(), rivals=None):
-    """team: who fights on your side, None for a random fighter of the same level as the first. rivals: how many, or 4 to 5.
+def matchup(seed, team, bout, tough, off=(), without=None, ordinary=None, bonus=False):
+    """team: who fights on your side, None for a random fighter of the same level as the first. One to four of them.
 
-    powers: places in the team whose tricks and powers are switched off, leaving only their stats.
+    off: places in the team whose tricks and powers are switched off, leaving only their stats.
+    without: what the first fighter lacks, see recruit. bonus: the first is a Warlord, stronger for each empty place.
+    ordinary: meet this many ordinary gladiators, not a captain with three or four.
     """
     r = random.Random(seed)
     spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
     level = team[0][0] if team[0] else 1
     fill = [r.choice(everyone(level)) for _ in team]
     dice = [random.Random(seed * 31 + i) for i in range(len(team))]  # so a class never changes the luck of the others
-    yours = [recruit(d, who or other, i not in powers) for i, (d, who, other) in enumerate(zip(dice, team, fill))]
-    count = r.choice((4, 5))
+    yours = [recruit(d, who or other, i not in off, None if i else without) for i, (d, who, other) in enumerate(zip(dice, team, fill))]
+    if bonus and len(team) < 4:
+        lord = list(yours[0])
+        for i, extra in zip((1, 2, 6, 3), PROPOSED[bout][3 - len(team)]):
+            lord[i] += extra
+        yours[0] = tuple(lord)
+    count = ordinary + 1 if ordinary else r.choice((4, 5))
     kinds = pick(r, count)
     theirs = [fighter(r, [round(v * tough) for v in (RIVAL if i else CAPTAIN)[bout]], k) for i, k in enumerate(kinds)]
     tiles = r.sample(spots[0], 4), r.sample(spots[1], count)
-    if rivals:
-        theirs, tiles = theirs[1 : rivals + 1], (tiles[0], tiles[1][1:])
+    if ordinary:
+        theirs, tiles = theirs[1:], (tiles[0], tiles[1][1:])
     return [(*f[:6], False, x, y, *f[6:]) for f, (x, y) in zip(yours, tiles[0])] + [
         (*f[:6], True, x, y, *f[6:]) for f, (x, y) in zip(theirs, tiles[1])]
 
@@ -570,8 +600,8 @@ class ClassRules(Rules):
         fight.precious = 0
 
 
-def fight_of(seed, team, tough, changes=None, planner=True, **options):
-    f = ClassFight(matchup(seed, team, BOUT[team[0][0]], tough, **options), ClassRules(), seed * 7 + 1, planner)
+def fight_of(seed, team, tough, changes=None, planner=True, bout=None, **options):
+    f = ClassFight(matchup(seed, team, bout or BOUT[team[0][0]], tough, **options), ClassRules(), seed * 7 + 1, planner)
     for name, value in (changes or {}).items():
         setattr(f, name, value)
     return f
@@ -609,3 +639,52 @@ def even_out(pool, level, n=240, target=0.6):
         middle = (low + high) / 2
         low, high = (middle, high) if rate(middle) > target else (low, middle)
     return round((low + high) / 2, 2)
+
+
+def called(who):
+    """A fighter's name, such as "Blade, Swordmaster + Assassin, legend Assassin"."""
+    _, starter, first, second, legend = who
+    return starter + (f", {first}" if first else "") + (f" + {second}" if second else "") + (f", legend {legend}" if legend else "")
+
+
+def print_places(pool, whos, n, without, **options):
+    """Each fighter in the same place of the same teams, against the average of them all, and what their powers add."""
+    rows = {who: won(results) for who, results in zip(whos, play(pool, [(who, None, None, None) for who in whos], n, **options))}
+    less = {"off": (0,)} if without == "all" else {"without": without}
+    bare = dict(zip(whos, map(won, play(pool, [(who, None, None, None) for who in whos], n, **options, **less))))
+    typical = [mean(row[i] for row in rows.values()) for i in range(n)]
+    print(f"{'':48}{'won (against the average here)':>32}{'without ' + {'all': 'any powers', 'second': 'the second power', 'legend': 'the legend power'}[without]:>32}")
+    for who, row in sorted(rows.items(), key=lambda item: -sum(item[1])):
+        print(f"{called(who):48}{versus(row, typical):>32}{versus(bare[who], row):>32}")
+
+
+def print_alone(pool, n):
+    """How far someone has come: one fighter alone against the ordinary gladiators of the first circuit."""
+    print(f"{'level':>6}" + "".join(f"{f'against {k}':>12}" for k in (1, 2, 3, 4)))
+    for level in LEVELS:
+        whos = random.Random(level).choices(everyone(level), k=n)
+        rates = [mean(won(pool.map(_play, [(i, (who,), 1, None, True, {"bout": 1, "ordinary": k}) for i, who in enumerate(whos)]))) for k in (1, 2, 3, 4)]
+        print(f"{level:>6}" + "".join(f"{rate:>12.0%}" for rate in rates), flush=True)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description="Put each class in the same place of the same teams, and see who wins more.")
+    cli.add_argument("level", type=int, choices=LEVELS, nargs="?", default=1)
+    cli.add_argument("fights", nargs="?", type=fights, default=100, help="for each fighter. 100 at level 1 takes about 2 minutes on 4 cores")
+    cli.add_argument("--of", choices=PATHS, help="only what this starter becomes")
+    cli.add_argument("--without", choices=("all", "second", "legend"), default="all", help="compare with the same fighter missing this")
+    cli.add_argument("--no-ceiling", action="store_true", help="crit chances may pass 75%%")
+    cli.add_argument("--undo", type=int, default=UNDO, help="damage of a third trouble, 0 for none")
+    cli.add_argument("--tough", type=float, help="multiply the rivals' stats by this, instead of evening fights out")
+    cli.add_argument("--alone", action="store_true", help="one fighter at each level against ordinary gladiators of the first circuit")
+    cli.add_argument("--even-out", action="store_true", help="work out this level's EVEN again, about a minute and a half")
+    args = cli.parse_args()
+    with Pool() as pool:
+        if args.even_out:
+            print({args.level: even_out(pool, args.level)})
+        elif args.alone:
+            print_alone(pool, args.fights)
+        else:
+            whos = [who for who in everyone(args.level) if args.of in (None, who[1])]
+            changes = {"undo": args.undo, "ceiling": None if args.no_ceiling else CEILING}
+            print_places(pool, whos, args.fights, args.without, tough=args.tough, changes=changes)
