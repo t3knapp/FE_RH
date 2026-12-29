@@ -1,0 +1,3193 @@
+{
+"bosses": [
+{
+"character": 104,
+"name": "O'Neill",
+"cls": "Fighter",
+"level": 4,
+"stats": {
+"hp": 23,
+"pow": 6,
+"skl": 4,
+"spd": 7,
+"lck": 0,
+"def": 2,
+"res": 0,
+"con": 11
+},
+"mov": 5,
+"items": [
+"Iron Axe"
+],
+"drops_last": false,
+"chapters": [
+"prologue"
+]
+},
+{
+"character": 69,
+"name": "Valter (prologue)",
+"cls": "Wyvern Knight M",
+"level": 5,
+"stats": {
+"hp": 34,
+"pow": 13,
+"skl": 14,
+"spd": 14,
+"lck": 2,
+"def": 10,
+"res": 6,
+"con": 11
+},
+"mov": 8,
+"items": [
+"Silver Lance"
+],
+"drops_last": false,
+"chapters": [
+"prologue"
+]
+},
+{
+"character": 70,
+"name": "Breguet",
+"cls": "Knight M",
+"level": 4,
+"stats": {
+"hp": 20,
+"pow": 8,
+"skl": 2,
+"spd": 1,
+"lck": 2,
+"def": 9,
+"res": 0,
+"con": 13
+},
+"mov": 4,
+"items": [
+"Iron Lance"
+],
+"drops_last": false,
+"chapters": [
+"ch1"
+]
+},
+{
+"character": 72,
+"name": "Bazba",
+"cls": "Brigand",
+"level": 6,
+"stats": {
+"hp": 25,
+"pow": 8,
+"skl": 5,
+"spd": 7,
+"lck": 1,
+"def": 5,
+"res": 2,
+"con": 12
+},
+"mov": 5,
+"items": [
+"Steel Axe"
+],
+"drops_last": false,
+"chapters": [
+"ch2"
+]
+},
+{
+"character": 71,
+"name": "Bone",
+"cls": "Brigand",
+"level": 4,
+"stats": {
+"hp": 23,
+"pow": 6,
+"skl": 4,
+"spd": 5,
+"lck": 0,
+"def": 4,
+"res": 0,
+"con": 12
+},
+"mov": 5,
+"items": [
+"Iron Axe"
+],
+"drops_last": false,
+"chapters": [
+"ch2"
+]
+},
+{
+"character": 72,
+"name": "Bazba",
+"cls": "Brigand",
+"level": 6,
+"stats": {
+"hp": 25,
+"pow": 8,
+"skl": 5,
+"spd": 7,
+"lck": 1,
+"def": 5,
+"res": 2,
+"con": 12
+},
+"mov": 5,
+"items": [
+"Steel Axe",
+"Hand Axe"
+],
+"drops_last": false,
+"chapters": [
+"ch3"
+]
+},
+{
+"character": 73,
+"name": "Entombed (ch 4)",
+"cls": "Entombed",
+"level": 1,
+"stats": {
+"hp": 35,
+"pow": 3,
+"skl": 0,
+"spd": 1,
+"lck": 0,
+"def": 0,
+"res": 0,
+"con": 6
+},
+"mov": 5,
+"items": [
+"Fetid Claw"
+],
+"drops_last": false,
+"chapters": [
+"ch4"
+]
+},
+{
+"character": 74,
+"name": "Saar",
+"cls": "Knight M",
+"level": 8,
+"stats": {
+"hp": 30,
+"pow": 11,
+"skl": 7,
+"spd": 3,
+"lck": 4,
+"def": 11,
+"res": 3,
+"con": 13
+},
+"mov": 4,
+"items": [
+"Javelin"
+],
+"drops_last": false,
+"chapters": [
+"ch5"
+]
+},
+{
+"character": 106,
+"name": "Zonta",
+"cls": "Mercenary M",
+"level": 8,
+"stats": {
+"hp": 25,
+"pow": 9,
+"skl": 8,
+"spd": 9,
+"lck": 4,
+"def": 6,
+"res": 6,
+"con": 9
+},
+"mov": 5,
+"items": [
+"Steel Blade"
+],
+"drops_last": false,
+"chapters": [
+"ch5x"
+]
+},
+{
+"character": 75,
+"name": "Novala",
+"cls": "Shaman M",
+"level": 10,
+"stats": {
+"hp": 28,
+"pow": 10,
+"skl": 8,
+"spd": 6,
+"lck": 7,
+"def": 5,
+"res": 9,
+"con": 7
+},
+"mov": 5,
+"items": [
+"Flux"
+],
+"drops_last": false,
+"chapters": [
+"ch6"
+]
+},
+{
+"character": 76,
+"name": "Murray",
+"cls": "Cavalier M",
+"level": 12,
+"stats": {
+"hp": 32,
+"pow": 8,
+"skl": 9,
+"spd": 10,
+"lck": 7,
+"def": 7,
+"res": 6,
+"con": 9
+},
+"mov": 7,
+"items": [
+"Steel Sword",
+"Javelin",
+"Knight Crest"
+],
+"drops_last": true,
+"chapters": [
+"ch7"
+]
+},
+{
+"character": 77,
+"name": "Tirado",
+"cls": "General M",
+"level": 1,
+"stats": {
+"hp": 40,
+"pow": 13,
+"skl": 8,
+"spd": 5,
+"lck": 2,
+"def": 14,
+"res": 8,
+"con": 15
+},
+"mov": 5,
+"items": [
+"Silver Lance",
+"Javelin"
+],
+"drops_last": false,
+"chapters": [
+"ch8"
+]
+},
+{
+"character": 78,
+"name": "Binks",
+"cls": "Warrior",
+"level": 5,
+"stats": {
+"hp": 42,
+"pow": 16,
+"skl": 10,
+"spd": 8,
+"lck": 3,
+"def": 12,
+"res": 8,
+"con": 13
+},
+"mov": 6,
+"items": [
+"Steel Axe",
+"Steel Bow"
+],
+"drops_last": false,
+"chapters": [
+"ch9a"
+]
+},
+{
+"character": 90,
+"name": "Gheb",
+"cls": "Warrior",
+"level": 5,
+"stats": {
+"hp": 45,
+"pow": 18,
+"skl": 8,
+"spd": 6,
+"lck": 1,
+"def": 13,
+"res": 5,
+"con": 16
+},
+"mov": 6,
+"items": [
+"Iron Axe",
+"Killer Axe"
+],
+"drops_last": true,
+"chapters": [
+"ch9b"
+]
+},
+{
+"character": 79,
+"name": "Pablo",
+"cls": "Sage M",
+"level": 7,
+"stats": {
+"hp": 36,
+"pow": 13,
+"skl": 9,
+"spd": 12,
+"lck": 9,
+"def": 7,
+"res": 17,
+"con": 7
+},
+"mov": 6,
+"items": [
+"Divine",
+"Guiding Ring"
+],
+"drops_last": true,
+"chapters": [
+"ch10a"
+]
+},
+{
+"character": 91,
+"name": "Beran",
+"cls": "Ranger M",
+"level": 7,
+"stats": {
+"hp": 43,
+"pow": 15,
+"skl": 13,
+"spd": 14,
+"lck": 6,
+"def": 14,
+"res": 12,
+"con": 9
+},
+"mov": 7,
+"items": [
+"Lancereaver",
+"Killer Bow",
+"Longbow"
+],
+"drops_last": false,
+"chapters": [
+"ch10b"
+]
+},
+{
+"character": 93,
+"name": "Wight (ch 11)",
+"cls": "Wight",
+"level": 8,
+"stats": {
+"hp": 36,
+"pow": 12,
+"skl": 15,
+"spd": 13,
+"lck": 1,
+"def": 9,
+"res": 9,
+"con": 9
+},
+"mov": 6,
+"items": [
+"Steel Sword"
+],
+"drops_last": false,
+"chapters": [
+"ch11a"
+]
+},
+{
+"character": 94,
+"name": "Deathgoyle (ch 11)",
+"cls": "Deathgoyle",
+"level": 8,
+"stats": {
+"hp": 37,
+"pow": 13,
+"skl": 14,
+"spd": 14,
+"lck": 0,
+"def": 13,
+"res": 5,
+"con": 11
+},
+"mov": 7,
+"items": [
+"Short Spear"
+],
+"drops_last": true,
+"chapters": [
+"ch11b"
+]
+},
+{
+"character": 80,
+"name": "Maelduin (ch 12)",
+"cls": "Maelduin",
+"level": 9,
+"stats": {
+"hp": 40,
+"pow": 14,
+"skl": 10,
+"spd": 9,
+"lck": 0,
+"def": 13,
+"res": 11,
+"con": 12
+},
+"mov": 8,
+"items": [
+"Halberd",
+"Steel Bow"
+],
+"drops_last": true,
+"chapters": [
+"ch12a"
+]
+},
+{
+"character": 83,
+"name": "Caellach",
+"cls": "Hero M",
+"level": 12,
+"stats": {
+"hp": 47,
+"pow": 19,
+"skl": 14,
+"spd": 13,
+"lck": 14,
+"def": 15,
+"res": 13,
+"con": 13
+},
+"mov": 6,
+"items": [
+"Tomahawk",
+"Silver Axe",
+"Hoplon Guard"
+],
+"drops_last": true,
+"chapters": [
+"ch12b",
+"ch15a",
+"ch15b"
+]
+},
+{
+"character": 92,
+"name": "Cyclops (ch 12)",
+"cls": "Cyclops",
+"level": 9,
+"stats": {
+"hp": 58,
+"pow": 15,
+"skl": 8,
+"spd": 9,
+"lck": 0,
+"def": 15,
+"res": 10,
+"con": 16
+},
+"mov": 5,
+"items": [
+"Hand Axe",
+"Swordslayer"
+],
+"drops_last": true,
+"chapters": [
+"ch12b"
+]
+},
+{
+"character": 81,
+"name": "Aias",
+"cls": "Great Knight M",
+"level": 10,
+"stats": {
+"hp": 46,
+"pow": 18,
+"skl": 11,
+"spd": 10,
+"lck": 11,
+"def": 19,
+"res": 12,
+"con": 14
+},
+"mov": 6,
+"items": [
+"Short Spear",
+"Silver Blade",
+"Swordslayer",
+"Knight Crest"
+],
+"drops_last": true,
+"chapters": [
+"ch13a"
+]
+},
+{
+"character": 83,
+"name": "Caellach",
+"cls": "Hero M",
+"level": 12,
+"stats": {
+"hp": 47,
+"pow": 19,
+"skl": 14,
+"spd": 13,
+"lck": 14,
+"def": 15,
+"res": 13,
+"con": 13
+},
+"mov": 6,
+"items": [
+"Silver Axe"
+],
+"drops_last": false,
+"chapters": [
+"ch13a"
+]
+},
+{
+"character": 68,
+"name": "Selena",
+"cls": "Mage Knight F",
+"level": 11,
+"stats": {
+"hp": 38,
+"pow": 13,
+"skl": 13,
+"spd": 16,
+"lck": 10,
+"def": 11,
+"res": 17,
+"con": 6
+},
+"mov": 7,
+"items": [
+"Bolting",
+"Elfire"
+],
+"drops_last": false,
+"chapters": [
+"ch13b"
+]
+},
+{
+"character": 82,
+"name": "Carlyle",
+"cls": "Swordmaster M",
+"level": 11,
+"stats": {
+"hp": 41,
+"pow": 12,
+"skl": 17,
+"spd": 18,
+"lck": 8,
+"def": 9,
+"res": 10,
+"con": 9
+},
+"mov": 6,
+"items": [
+"Wind Sword"
+],
+"drops_last": false,
+"chapters": [
+"ch14a"
+]
+},
+{
+"character": 107,
+"name": "Vigarde",
+"cls": "General M",
+"level": 13,
+"stats": {
+"hp": 52,
+"pow": 21,
+"skl": 14,
+"spd": 11,
+"lck": 9,
+"def": 20,
+"res": 12,
+"con": 17
+},
+"mov": 5,
+"items": [
+"Spear",
+"Knight Crest"
+],
+"drops_last": true,
+"chapters": [
+"ch14b"
+]
+},
+{
+"character": 67,
+"name": "Valter",
+"cls": "Wyvern Knight M",
+"level": 13,
+"stats": {
+"hp": 45,
+"pow": 19,
+"skl": 17,
+"spd": 17,
+"lck": 3,
+"def": 13,
+"res": 12,
+"con": 11
+},
+"mov": 8,
+"items": [
+"Spear",
+"Killer Lance",
+"Fili Shield"
+],
+"drops_last": true,
+"chapters": [
+"ch15a",
+"ch15b"
+]
+},
+{
+"character": 109,
+"name": "Orson",
+"cls": "Paladin M",
+"level": 13,
+"stats": {
+"hp": 48,
+"pow": 18,
+"skl": 15,
+"spd": 14,
+"lck": 6,
+"def": 14,
+"res": 11,
+"con": 12
+},
+"mov": 8,
+"items": [
+"Spear",
+"Silver Sword"
+],
+"drops_last": false,
+"chapters": [
+"ch16a"
+]
+},
+{
+"character": 109,
+"name": "Orson",
+"cls": "Paladin M",
+"level": 13,
+"stats": {
+"hp": 48,
+"pow": 18,
+"skl": 15,
+"spd": 14,
+"lck": 6,
+"def": 14,
+"res": 11,
+"con": 12
+},
+"mov": 8,
+"items": [
+"Runesword",
+"Silver Lance"
+],
+"drops_last": false,
+"chapters": [
+"ch16b"
+]
+},
+{
+"character": 64,
+"name": "Lyon (ch 17)",
+"cls": "Necromancer",
+"level": 14,
+"stats": {
+"hp": 44,
+"pow": 22,
+"skl": 13,
+"spd": 11,
+"lck": 4,
+"def": 17,
+"res": 19,
+"con": 7
+},
+"mov": 6,
+"items": [
+"Fenrir",
+"Nosferatu"
+],
+"drops_last": true,
+"chapters": [
+"ch17a",
+"ch17b"
+]
+},
+{
+"character": 86,
+"name": "Gorgon (ch 18)",
+"cls": "Gorgon",
+"level": 15,
+"stats": {
+"hp": 44,
+"pow": 18,
+"skl": 14,
+"spd": 11,
+"lck": 3,
+"def": 10,
+"res": 19,
+"con": 11
+},
+"mov": 6,
+"items": [
+"Demon Surge",
+"Stone"
+],
+"drops_last": false,
+"chapters": [
+"ch18a",
+"ch18b"
+]
+},
+{
+"character": 87,
+"name": "Riev",
+"cls": "Bishop M",
+"level": 16,
+"stats": {
+"hp": 49,
+"pow": 14,
+"skl": 21,
+"spd": 19,
+"lck": 9,
+"def": 16,
+"res": 18,
+"con": 7
+},
+"mov": 6,
+"items": [
+"Aura"
+],
+"drops_last": true,
+"chapters": [
+"ch19a",
+"ch19b"
+]
+},
+{
+"character": 65,
+"name": "Morva",
+"cls": "Manakete (Morva)",
+"level": 18,
+"stats": {
+"hp": 62,
+"pow": 16,
+"skl": 10,
+"spd": 13,
+"lck": 7,
+"def": 4,
+"res": 8,
+"con": 25
+},
+"mov": 3,
+"items": [
+"Wretched Air"
+],
+"drops_last": false,
+"chapters": [
+"ch20a",
+"ch20b"
+]
+},
+{
+"character": 108,
+"name": "Lyon (ch 21)",
+"cls": "Necromancer",
+"level": 18,
+"stats": {
+"hp": 73,
+"pow": 29,
+"skl": 19,
+"spd": 15,
+"lck": 9,
+"def": 26,
+"res": 29,
+"con": 7
+},
+"mov": 6,
+"items": [
+"Naglfar"
+],
+"drops_last": false,
+"chapters": [
+"ch21a",
+"ch21b"
+]
+},
+{
+"character": 190,
+"name": "Fomortiis",
+"cls": "Demon King",
+"level": 20,
+"stats": {
+"hp": 120,
+"pow": 23,
+"skl": 20,
+"spd": 18,
+"lck": 10,
+"def": 25,
+"res": 25,
+"con": 25
+},
+"mov": 2,
+"items": [
+"Demon Light",
+"Ravager",
+"Nightmare"
+],
+"drops_last": false,
+"chapters": [
+"ch21xa"
+]
+}
+],
+"monsters_random": [
+{
+"id": 82,
+"name": "Revenant",
+"weapons": {
+"Rotten Claw": 95.0,
+"Fetid Claw": 5.0
+},
+"drops": {
+"50 Gold": 4.0,
+"10 Gold": 3.0,
+"100 Gold": 1.5,
+"5 Gold": 1.0,
+"1 Gold": 0.5
+}
+},
+{
+"id": 83,
+"name": "Entombed",
+"weapons": {
+"Fetid Claw": 70.0,
+"Rotten Claw": 25.0,
+"Poison Claw": 3.0,
+"Lethal Talon": 2.0
+},
+"drops": {
+"100 Gold": 2.8,
+"50 Gold": 2.1,
+"Vulnerary": 1.5,
+"Antitoxin": 1.5,
+"150 Gold": 1.4,
+"Elixir": 1.0,
+"Torch": 1.0,
+"200 Gold": 0.7
+}
+},
+{
+"id": 84,
+"name": "Bonewalker",
+"weapons": {
+"Iron Sword": 19.2,
+"Iron Lance": 19.2,
+"Steel Sword": 8.8,
+"Steel Lance": 8.8,
+"Javelin": 7.0,
+"Slim Sword": 4.2,
+"Slim Lance": 4.2,
+"Short Spear": 2.9,
+"Poison Sword": 2.8,
+"Toxin Lance": 2.8,
+"Killing Edge": 2.5,
+"Armorslayer": 2.5,
+"Heavy Spear": 2.5,
+"Zanbato": 2.0,
+"Killer Lance": 2.0,
+"Horseslayer": 2.0,
+"Axereaver": 2.0,
+"Wyrmslayer": 1.5,
+"Lancereaver": 1.5,
+"Dragonspear": 1.5,
+"Runesword": 0.1
+},
+"drops": {
+"50 Gold": 2.0,
+"Runesword": 1.9,
+"10 Gold": 1.5,
+"Spear": 1.1,
+"100 Gold": 0.8,
+"5 Gold": 0.5,
+"Killing Edge": 0.4,
+"Armorslayer": 0.4,
+"Wyrmslayer": 0.4,
+"Lancereaver": 0.4,
+"Zanbato": 0.4,
+"Killer Lance": 0.4,
+"Horseslayer": 0.4,
+"Axereaver": 0.4,
+"Dragonspear": 0.4,
+"Heavy Spear": 0.4,
+"1 Gold": 0.2
+}
+},
+{
+"id": 85,
+"name": "Bonewalker (bow)",
+"weapons": {
+"Iron Bow": 55.8,
+"Steel Bow": 27.0,
+"Poison Bow": 7.2,
+"Longbow": 5.0,
+"Killer Bow": 3.5,
+"Short Bow": 1.5
+},
+"drops": {
+"50 Gold": 2.1,
+"100 Gold": 1.6,
+"10 Gold": 0.9,
+"Killer Bow": 0.8,
+"Short Bow": 0.8,
+"Longbow": 0.8,
+"150 Gold": 0.6,
+"Vulnerary": 0.4,
+"Steel Bow": 0.4,
+"Iron Bow": 0.4,
+"5 Gold": 0.3,
+"200 Gold": 0.3,
+"Elixir": 0.3,
+"1 Gold": 0.1,
+"Pure Water": 0.1,
+"Antitoxin": 0.1,
+"Torch": 0.1
+}
+},
+{
+"id": 86,
+"name": "Wight",
+"weapons": {
+"Steel Lance": 27.1,
+"Steel Sword": 17.2,
+"Iron Blade": 6.6,
+"Iron Sword": 3.3,
+"Steel Blade": 3.3,
+"Iron Lance": 3.3,
+"Killing Edge": 3.0,
+"Armorslayer": 3.0,
+"Heavy Spear": 3.0,
+"Poison Sword": 2.6,
+"Toxin Lance": 2.6,
+"Runesword": 2.5,
+"Javelin": 2.5,
+"Spear": 2.5,
+"Short Spear": 2.5,
+"Zanbato": 2.4,
+"Killer Lance": 2.4,
+"Horseslayer": 2.4,
+"Axereaver": 2.4,
+"Wyrmslayer": 1.8,
+"Lancereaver": 1.8,
+"Dragonspear": 1.8
+},
+"drops": {
+"100 Gold": 2.0,
+"50 Gold": 1.5,
+"Killer Lance": 1.5,
+"150 Gold": 1.0,
+"Killing Edge": 0.9,
+"Runesword": 0.8,
+"Spear": 0.8,
+"Brave Sword": 0.8,
+"Shamshir": 0.8,
+"200 Gold": 0.5,
+"Short Spear": 0.5,
+"Secret Book": 0.3,
+"Javelin": 0.3,
+"Hero Crest": 0.3,
+"Brave Lance": 0.1
+}
+},
+{
+"id": 87,
+"name": "Wight (bow)",
+"weapons": {
+"Iron Bow": 54.6,
+"Steel Bow": 26.4,
+"Poison Bow": 7.0,
+"Longbow": 6.0,
+"Killer Bow": 4.2,
+"Short Bow": 1.8
+},
+"drops": {
+"100 Gold": 1.6,
+"50 Gold": 1.2,
+"Brave Bow": 1.2,
+"Killer Bow": 1.0,
+"Longbow": 1.0,
+"150 Gold": 0.8,
+"Short Bow": 0.8,
+"Secret Book": 0.7,
+"Elixir": 0.5,
+"Red Gem": 0.5,
+"200 Gold": 0.4,
+"Orion's Bolt": 0.3
+}
+},
+{
+"id": 88,
+"name": "Bael",
+"weapons": {
+"Sharp Claw": 70.0,
+"Poison Claw": 20.0,
+"Lethal Talon": 10.0
+},
+"drops": {}
+},
+{
+"id": 89,
+"name": "Elder Bael",
+"weapons": {
+"Sharp Claw": 50.0,
+"Poison Claw": 30.0,
+"Lethal Talon": 20.0
+},
+"drops": {
+"Elixir": 0.7,
+"Vulnerary": 0.6,
+"Angelic Robe": 0.5,
+"Energy Ring": 0.5,
+"Goddess Icon": 0.5,
+"Dragonshield": 0.5,
+"Red Gem": 0.5,
+"Pure Water": 0.4,
+"Antitoxin": 0.4,
+"Torch": 0.4
+}
+},
+{
+"id": 90,
+"name": "Cyclops",
+"weapons": {
+"Steel Axe": 35.8,
+"Battle Axe": 14.5,
+"Devil Axe": 7.5,
+"Tomahawk": 6.8,
+"Iron Axe": 6.5,
+"Swordslayer": 5.0,
+"Killer Axe": 4.5,
+"Halberd": 4.0,
+"Hammer": 4.0,
+"Swordreaver": 4.0,
+"Dragon Axe": 4.0,
+"Poison Axe": 3.2,
+"Brave Axe": 0.2
+},
+"drops": {
+"Tomahawk": 2.1,
+"Elixir": 1.7,
+"Brave Axe": 1.2,
+"Killer Axe": 1.2,
+"Vulnerary": 0.9,
+"Swordslayer": 0.8,
+"Red Gem": 0.5,
+"Pure Water": 0.3,
+"Antitoxin": 0.3,
+"Torch": 0.3,
+"Ocean Seal": 0.3,
+"Angelic Robe": 0.1,
+"Energy Ring": 0.1
+}
+},
+{
+"id": 91,
+"name": "Mauthe Doog",
+"weapons": {
+"Fiery Fang": 100.0
+},
+"drops": {}
+},
+{
+"id": 92,
+"name": "Gwyllgi",
+"weapons": {
+"Hellfang": 100.0
+},
+"drops": {}
+},
+{
+"id": 93,
+"name": "Tarvos",
+"weapons": {
+"Iron Axe": 52.5,
+"Steel Axe": 14.0,
+"Halberd": 5.0,
+"Killer Axe": 4.0,
+"Hammer": 4.0,
+"Swordreaver": 4.0,
+"Hand Axe": 4.0,
+"Swordslayer": 4.0,
+"Poison Axe": 3.5,
+"Dragon Axe": 3.0,
+"Tomahawk": 1.0,
+"Devil Axe": 0.5,
+"Battle Axe": 0.5
+},
+"drops": {
+"Hand Axe": 2.1,
+"50 Gold": 1.2,
+"10 Gold": 0.9,
+"Swordslayer": 0.6,
+"Killer Axe": 0.6,
+"Halberd": 0.6,
+"Hammer": 0.6,
+"Swordreaver": 0.6,
+"Dragon Axe": 0.6,
+"Elixir": 0.4,
+"1 Gold": 0.3,
+"5 Gold": 0.3,
+"100 Gold": 0.3,
+"Vulnerary": 0.3,
+"Devil Axe": 0.1,
+"Battle Axe": 0.1,
+"Pure Water": 0.1,
+"Antitoxin": 0.1,
+"Torch": 0.1
+}
+},
+{
+"id": 94,
+"name": "Maelduin",
+"weapons": {
+"Steel Axe": 30.2,
+"Battle Axe": 11.5,
+"Devil Axe": 6.0,
+"Steel Bow": 6.0,
+"Iron Axe": 5.5,
+"Halberd": 5.0,
+"Killer Axe": 4.0,
+"Hammer": 4.0,
+"Swordreaver": 4.0,
+"Tomahawk": 4.0,
+"Swordslayer": 4.0,
+"Dragon Axe": 3.0,
+"Killer Bow": 3.0,
+"Short Bow": 3.0,
+"Longbow": 3.0,
+"Poison Axe": 2.8,
+"Hand Axe": 1.0
+},
+"drops": {
+"Killer Bow": 0.9,
+"Tomahawk": 0.9,
+"Killer Axe": 0.8,
+"Brave Bow": 0.8,
+"Short Bow": 0.8,
+"Longbow": 0.8,
+"Brave Axe": 0.5,
+"Swordslayer": 0.4,
+"Halberd": 0.4,
+"Hammer": 0.4,
+"Swordreaver": 0.4,
+"Dragon Axe": 0.4,
+"Knight Crest": 0.3,
+"Angelic Robe": 0.1,
+"Dragonshield": 0.1
+}
+},
+{
+"id": 95,
+"name": "Mogall",
+"weapons": {
+"Evil Eye": 80.0,
+"Crimson Eye": 17.0,
+"Shadowshot": 3.0
+},
+"drops": {
+"50 Gold": 1.6,
+"10 Gold": 1.2,
+"Elixir": 0.8,
+"Vulnerary": 0.4,
+"Pure Water": 0.4,
+"Antitoxin": 0.4,
+"1 Gold": 0.4,
+"5 Gold": 0.4,
+"100 Gold": 0.4
+}
+},
+{
+"id": 96,
+"name": "Arch Mogall",
+"weapons": {
+"Crimson Eye": 85.0,
+"Evil Eye": 10.0,
+"Shadowshot": 5.0
+},
+"drops": {
+"100 Gold": 1.6,
+"50 Gold": 1.2,
+"150 Gold": 0.8,
+"Elixir": 0.4,
+"200 Gold": 0.4,
+"Speedwing": 0.3,
+"Talisman": 0.3,
+"Goddess Icon": 0.2,
+"Guiding Ring": 0.2,
+"Vulnerary": 0.2,
+"Pure Water": 0.2,
+"Antitoxin": 0.2
+}
+},
+{
+"id": 97,
+"name": "Gorgon",
+"weapons": {
+"Demon Surge": 60.0,
+"Stone": 37.0,
+"Shadowshot": 3.0
+},
+"drops": {
+"100 Gold": 2.0,
+"50 Gold": 1.5,
+"150 Gold": 1.0,
+"Elixir": 0.9,
+"200 Gold": 0.5,
+"Red Gem": 0.5,
+"Energy Ring": 0.3,
+"Talisman": 0.3,
+"Goddess Icon": 0.2,
+"Guiding Ring": 0.2,
+"Vulnerary": 0.2,
+"Pure Water": 0.2,
+"Antitoxin": 0.1,
+"Torch": 0.1
+}
+},
+{
+"id": 99,
+"name": "Gargoyle",
+"weapons": {
+"Iron Lance": 35.0,
+"Steel Lance": 17.5,
+"Javelin": 10.5,
+"Slim Lance": 8.4,
+"Toxin Lance": 5.6,
+"Killer Lance": 4.0,
+"Horseslayer": 4.0,
+"Axereaver": 4.0,
+"Dragonspear": 4.0,
+"Heavy Spear": 4.0,
+"Short Spear": 3.0
+},
+"drops": {
+"Javelin": 2.1,
+"50 Gold": 1.6,
+"10 Gold": 1.2,
+"Short Spear": 0.9,
+"Elixir": 0.8,
+"Vulnerary": 0.6,
+"Killer Lance": 0.6,
+"Horseslayer": 0.6,
+"Axereaver": 0.6,
+"Dragonspear": 0.6,
+"Heavy Spear": 0.6,
+"1 Gold": 0.4,
+"5 Gold": 0.4,
+"100 Gold": 0.4,
+"Pure Water": 0.2,
+"Antitoxin": 0.2,
+"Torch": 0.2
+}
+},
+{
+"id": 100,
+"name": "Deathgoyle",
+"weapons": {
+"Steel Lance": 45.5,
+"Iron Lance": 13.0,
+"Toxin Lance": 6.5,
+"Short Spear": 6.0,
+"Killer Lance": 5.0,
+"Horseslayer": 4.0,
+"Axereaver": 4.0,
+"Dragonspear": 4.0,
+"Heavy Spear": 4.0,
+"Javelin": 4.0,
+"Spear": 3.5,
+"Brave Lance": 0.5
+},
+"drops": {
+"Killer Lance": 1.4,
+"Spear": 1.0,
+"Brave Lance": 0.8,
+"Horseslayer": 0.6,
+"Axereaver": 0.6,
+"Dragonspear": 0.6,
+"Heavy Spear": 0.6,
+"Short Spear": 0.6,
+"Elixir": 0.5,
+"Red Gem": 0.5,
+"Elysian Whip": 0.3,
+"Javelin": 0.3,
+"Secret Book": 0.1,
+"Speedwing": 0.1
+}
+},
+{
+"id": 101,
+"name": "Draco Zombie",
+"weapons": {
+"Wretched Air": 100.0
+},
+"drops": {
+"Dragonshield": 1.0,
+"Elixir": 0.5,
+"Goddess Icon": 0.4,
+"Angelic Robe": 0.4,
+"Energy Ring": 0.4,
+"Red Gem": 0.3,
+"Secret Book": 0.3,
+"Speedwing": 0.3,
+"Talisman": 0.3,
+"Blue Gem": 0.1,
+"White Gem": 0.1
+}
+},
+{
+"id": 124,
+"name": "Cyclops (rich drops)",
+"weapons": {
+"Battle Axe": 34.6,
+"Killer Axe": 19.2,
+"Devil Axe": 15.4,
+"Tomahawk": 10.0,
+"Steel Axe": 3.9,
+"Brave Axe": 3.9,
+"Swordslayer": 3.0,
+"Halberd": 2.5,
+"Hammer": 2.5,
+"Swordreaver": 2.5,
+"Dragon Axe": 2.5
+},
+"drops": {
+"Angelic Robe": 15.0,
+"Energy Ring": 15.0,
+"Dragonshield": 15.0,
+"Knight Crest": 8.4,
+"Guiding Ring": 8.4,
+"Master Seal": 5.5,
+"Goddess Icon": 5.0,
+"Tomahawk": 4.4,
+"Hero Crest": 4.2,
+"Elysian Whip": 4.2,
+"Orion's Bolt": 3.1,
+"Ocean Seal": 2.8,
+"Wind Sword": 2.5,
+"Elixir": 2.4,
+"Killer Axe": 2.0,
+"Swordslayer": 1.2,
+"Brave Axe": 0.4,
+"Swiftsole": 0.1,
+"Body Ring": 0.1,
+"Blue Gem": 0.1
+}
+},
+{
+"id": 125,
+"name": "Elder Bael (rich drops)",
+"weapons": {
+"Sharp Claw": 90.0,
+"Lethal Talon": 10.0
+},
+"drops": {
+"Elixir": 16.8,
+"Angelic Robe": 8.7,
+"Energy Ring": 8.7,
+"Dragonshield": 8.7,
+"Secret Book": 7.2,
+"Speedwing": 7.2,
+"Talisman": 7.2,
+"Goddess Icon": 7.2,
+"Knight Crest": 6.0,
+"Guiding Ring": 6.0,
+"Master Seal": 6.0,
+"Hero Crest": 3.0,
+"Elysian Whip": 3.0,
+"Ocean Seal": 2.0,
+"Orion's Bolt": 2.0,
+"Blue Gem": 0.1,
+"Swiftsole": 0.1,
+"Body Ring": 0.1,
+"White Gem": 0.1
+}
+}
+],
+"story_generics": [
+{
+"id": 5,
+"cls": "Cavalier M",
+"count": 104,
+"levels": [
+4,
+16
+],
+"chapters": [
+"ch5x",
+"ch6",
+"ch8",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch12b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch15a",
+"ch15b",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Steel Lance",
+"Iron Lance",
+"Javelin",
+"Iron Sword",
+"Steel Sword",
+"Iron Blade"
+]
+},
+{
+"id": 7,
+"cls": "Paladin M",
+"count": 12,
+"levels": [
+4,
+6
+],
+"chapters": [
+"ch15a",
+"ch15b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Lance",
+"Steel Sword",
+"Javelin",
+"Silver Sword"
+]
+},
+{
+"id": 9,
+"cls": "Knight M",
+"count": 77,
+"levels": [
+3,
+18
+],
+"chapters": [
+"ch5x",
+"ch6",
+"ch8",
+"ch9b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch16a",
+"ch16b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Steel Lance",
+"Iron Lance",
+"Javelin",
+"Door Key",
+"Horseslayer",
+"Killer Lance"
+]
+},
+{
+"id": 11,
+"cls": "General M",
+"count": 8,
+"levels": [
+4,
+6
+],
+"chapters": [
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Lance",
+"Brave Lance",
+"Steel Lance"
+]
+},
+{
+"id": 13,
+"cls": "Thief",
+"count": 15,
+"levels": [
+3,
+20
+],
+"chapters": [
+"ch3",
+"ch8",
+"ch16a",
+"ch16b",
+"ch19a",
+"ch19b",
+"ruin"
+],
+"items": [
+"Lockpick",
+"Iron Sword",
+"Poison Sword"
+]
+},
+{
+"id": 15,
+"cls": "Mercenary M",
+"count": 82,
+"levels": [
+2,
+18
+],
+"chapters": [
+"ch3",
+"ch5",
+"ch5x",
+"ch6",
+"ch7",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch12b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch15a",
+"ch15b",
+"ch16a",
+"ch16b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Iron Sword",
+"Steel Sword",
+"Iron Blade",
+"Zanbato",
+"Steel Blade",
+"Armorslayer"
+]
+},
+{
+"id": 17,
+"cls": "Hero M",
+"count": 21,
+"levels": [
+4,
+5
+],
+"chapters": [
+"ch16a",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Sword",
+"Silver Axe",
+"Steel Blade",
+"Brave Axe",
+"Brave Sword",
+"Hero Crest"
+]
+},
+{
+"id": 19,
+"cls": "Myrmidon M",
+"count": 33,
+"levels": [
+5,
+18
+],
+"chapters": [
+"ch5",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch14a",
+"ch14b",
+"ch15a",
+"ch15b",
+"ch16b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Steel Sword",
+"Iron Sword",
+"Killing Edge",
+"Slim Sword",
+"Lancereaver",
+"Red Gem"
+]
+},
+{
+"id": 20,
+"cls": "Myrmidon F",
+"count": 2,
+"levels": [
+5,
+5
+],
+"chapters": [
+"ch10a",
+"ch12b"
+],
+"items": [
+"Shamshir",
+"Vulnerary",
+"Elixir"
+]
+},
+{
+"id": 21,
+"cls": "Swordmaster M",
+"count": 13,
+"levels": [
+3,
+5
+],
+"chapters": [
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Steel Sword",
+"Silver Sword",
+"Killing Edge"
+]
+},
+{
+"id": 25,
+"cls": "Archer M",
+"count": 70,
+"levels": [
+1,
+17
+],
+"chapters": [
+"ch2",
+"ch3",
+"ch5",
+"ch5x",
+"ch6",
+"ch7",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch12b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch15b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Iron Bow",
+"Steel Bow",
+"Longbow",
+"Goddess Icon",
+"Short Bow",
+"Killer Bow"
+]
+},
+{
+"id": 27,
+"cls": "Sniper M",
+"count": 10,
+"levels": [
+2,
+5
+],
+"chapters": [
+"ch9a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Bow",
+"Steel Bow",
+"Brave Bow",
+"Longbow"
+]
+},
+{
+"id": 29,
+"cls": "Ranger M",
+"count": 13,
+"levels": [
+1,
+5
+],
+"chapters": [
+"ch10a",
+"ch13a",
+"ch15a",
+"ch15b",
+"ch16b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Steel Sword",
+"Steel Bow",
+"Iron Bow",
+"Silver Sword",
+"Silver Bow",
+"Iron Sword"
+]
+},
+{
+"id": 31,
+"cls": "Wyvern Rider M",
+"count": 43,
+"levels": [
+8,
+17
+],
+"chapters": [
+"ch10b",
+"ch13a",
+"ch15a",
+"ch15b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Steel Lance",
+"Javelin",
+"Slim Lance",
+"Killer Lance",
+"Elysian Whip",
+"Silver Lance"
+]
+},
+{
+"id": 33,
+"cls": "Wyvern Lord M",
+"count": 2,
+"levels": [
+3,
+3
+],
+"chapters": [
+"ch17a",
+"ch17b"
+],
+"items": [
+"Silver Lance"
+]
+},
+{
+"id": 37,
+"cls": "Mage M",
+"count": 56,
+"levels": [
+4,
+17
+],
+"chapters": [
+"ch5x",
+"ch6",
+"ch7",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch12b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch15a",
+"ch15b",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Fire",
+"Thunder",
+"Elfire",
+"Chest Key",
+"Elixir",
+"Guiding Ring"
+]
+},
+{
+"id": 39,
+"cls": "Sage M",
+"count": 7,
+"levels": [
+4,
+10
+],
+"chapters": [
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Fimbulvetr",
+"Elfire",
+"Divine",
+"Purge",
+"Bolting",
+"Red Gem"
+]
+},
+{
+"id": 41,
+"cls": "Mage Knight M",
+"count": 2,
+"levels": [
+5,
+5
+],
+"chapters": [
+"ch19a",
+"ch19b"
+],
+"items": [
+"Elfire"
+]
+},
+{
+"id": 43,
+"cls": "Bishop M",
+"count": 2,
+"levels": [
+6,
+6
+],
+"chapters": [
+"ch14b"
+],
+"items": [
+"Shine",
+"Silence",
+"Sleep"
+]
+},
+{
+"id": 45,
+"cls": "Shaman M",
+"count": 64,
+"levels": [
+3,
+16
+],
+"chapters": [
+"ch5x",
+"ch6",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10b",
+"ch12b",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch15a",
+"ch15b",
+"ch16a",
+"ch16b"
+],
+"items": [
+"Flux",
+"Luna",
+"Guiding Ring",
+"Nosferatu",
+"Eclipse",
+"Chest Key"
+]
+},
+{
+"id": 47,
+"cls": "Druid M",
+"count": 31,
+"levels": [
+3,
+10
+],
+"chapters": [
+"ch14b",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Luna",
+"Nosferatu",
+"Flux",
+"Eclipse",
+"Berserk",
+"Chest Key"
+]
+},
+{
+"id": 51,
+"cls": "Rogue",
+"count": 2,
+"levels": [
+1,
+1
+],
+"chapters": [
+"ch14a",
+"ch14b"
+],
+"items": [
+"Member Card",
+"Steel Sword",
+"Vulnerary",
+"Elixir"
+]
+},
+{
+"id": 53,
+"cls": "Great Knight M",
+"count": 12,
+"levels": [
+3,
+6
+],
+"chapters": [
+"ch13b",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Axe",
+"Steel Sword",
+"Steel Axe",
+"Silver Lance",
+"Red Gem",
+"Elixir"
+]
+},
+{
+"id": 63,
+"cls": "Fighter",
+"count": 104,
+"levels": [
+1,
+17
+],
+"chapters": [
+"prologue",
+"ch1",
+"ch5",
+"ch5x",
+"ch6",
+"ch7",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch12b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch15a",
+"ch15b",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Iron Axe",
+"Steel Axe",
+"Hand Axe",
+"Hammer",
+"Poison Axe",
+"Halberd"
+]
+},
+{
+"id": 64,
+"cls": "Warrior",
+"count": 23,
+"levels": [
+2,
+8
+],
+"chapters": [
+"ch13a",
+"ch16a",
+"ch16b",
+"ch17a",
+"ch17b",
+"ch19a",
+"ch19b"
+],
+"items": [
+"Silver Axe",
+"Steel Axe",
+"Hand Axe",
+"Steel Bow",
+"Swordslayer",
+"Hero Crest"
+]
+},
+{
+"id": 65,
+"cls": "Brigand",
+"count": 29,
+"levels": [
+2,
+13
+],
+"chapters": [
+"ch2",
+"ch3",
+"ch5",
+"ch10a",
+"ch13a",
+"ch13b",
+"ch15a"
+],
+"items": [
+"Iron Axe",
+"Hand Axe",
+"Steel Axe",
+"Vulnerary",
+"Pure Water",
+"Door Key"
+]
+},
+{
+"id": 66,
+"cls": "Pirate",
+"count": 16,
+"levels": [
+9,
+11
+],
+"chapters": [
+"ch9a",
+"ch10b",
+"ch12b",
+"ch13b"
+],
+"items": [
+"Iron Axe",
+"Hand Axe",
+"Steel Axe",
+"Ocean Seal"
+]
+},
+{
+"id": 67,
+"cls": "Berserker",
+"count": 6,
+"levels": [
+3,
+6
+],
+"chapters": [
+"ch15a",
+"ch15b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Devil Axe",
+"Hand Axe",
+"Dragon Axe",
+"Dragonshield",
+"Silver Axe",
+"Battle Axe"
+]
+},
+{
+"id": 68,
+"cls": "Monk",
+"count": 7,
+"levels": [
+4,
+14
+],
+"chapters": [
+"ch5x",
+"ch14a",
+"ch16b"
+],
+"items": [
+"Lightning"
+]
+},
+{
+"id": 69,
+"cls": "Priest",
+"count": 14,
+"levels": [
+3,
+14
+],
+"chapters": [
+"ch6",
+"ch9b",
+"ch10a",
+"ch13a",
+"ch14a",
+"ch14b",
+"ch16a",
+"ch16b"
+],
+"items": [
+"Physic",
+"Mend",
+"Sleep",
+"Heal",
+"Berserk",
+"Vulnerary"
+]
+},
+{
+"id": 71,
+"cls": "Recruit",
+"count": 4,
+"levels": [
+1,
+4
+],
+"chapters": [
+"ch9a",
+"ch9b",
+"ch13a"
+],
+"items": [
+"Slim Lance",
+"Speedwing",
+"Vulnerary",
+"Goddess Icon"
+]
+},
+{
+"id": 72,
+"cls": "Pegasus Knight",
+"count": 18,
+"levels": [
+9,
+13
+],
+"chapters": [
+"ch10a",
+"ch13b",
+"ch15a",
+"ch15b"
+],
+"items": [
+"Steel Lance",
+"Javelin",
+"Slim Lance",
+"Iron Lance",
+"Talisman"
+]
+},
+{
+"id": 73,
+"cls": "Falcon Knight",
+"count": 1,
+"levels": [
+1,
+1
+],
+"chapters": [
+"ch10a"
+],
+"items": [
+"Steel Lance"
+]
+},
+{
+"id": 75,
+"cls": "Troubadour",
+"count": 7,
+"levels": [
+3,
+12
+],
+"chapters": [
+"ch6",
+"ch10b",
+"ch13b",
+"ch15a",
+"ch15b"
+],
+"items": [
+"Mend",
+"Physic",
+"Sleep",
+"Elixir",
+"Energy Ring",
+"Berserk"
+]
+},
+{
+"id": 76,
+"cls": "Valkyrie",
+"count": 5,
+"levels": [
+3,
+4
+],
+"chapters": [
+"ch16b",
+"ch17a",
+"ch17b"
+],
+"items": [
+"Lightning",
+"Elixir",
+"Divine"
+]
+},
+{
+"id": 78,
+"cls": "Soldier",
+"count": 77,
+"levels": [
+2,
+14
+],
+"chapters": [
+"ch1",
+"ch5",
+"ch5x",
+"ch6",
+"ch7",
+"ch8",
+"ch9a",
+"ch9b",
+"ch10a",
+"ch10b",
+"ch13a",
+"ch13b",
+"ch14a",
+"ch14b",
+"ch16b"
+],
+"items": [
+"Iron Lance",
+"Steel Lance",
+"Javelin",
+"Door Key",
+"Slim Lance",
+"Steel Blade"
+]
+},
+{
+"id": 80,
+"cls": "Fleet",
+"count": 2,
+"levels": [
+10,
+10
+],
+"chapters": [
+"ch10b"
+],
+"items": [
+"Ballista",
+"Secret Book"
+]
+},
+{
+"id": 82,
+"cls": "Revenant",
+"count": 30,
+"levels": [
+1,
+10
+],
+"chapters": [
+"ch4",
+"ch11a",
+"ch11b",
+"ch12a"
+],
+"items": [
+"Rotten Claw",
+"Vulnerary",
+"Fetid Claw"
+]
+},
+{
+"id": 83,
+"cls": "Entombed",
+"count": 6,
+"levels": [
+3,
+5
+],
+"chapters": [
+"ch11a",
+"ch11b",
+"ch12a",
+"ch12b",
+"tower"
+],
+"items": [
+"Fetid Claw",
+"Poison Claw"
+]
+},
+{
+"id": 84,
+"cls": "Bonewalker",
+"count": 56,
+"levels": [
+1,
+14
+],
+"chapters": [
+"ch4",
+"ch11a",
+"ch11b",
+"ch12a",
+"ch12b",
+"ruin",
+"tower"
+],
+"items": [
+"Iron Sword",
+"Iron Lance",
+"Steel Lance",
+"Chest Key",
+"Javelin",
+"Steel Sword"
+]
+},
+{
+"id": 85,
+"cls": "Bonewalker (bow)",
+"count": 18,
+"levels": [
+7,
+11
+],
+"chapters": [
+"ch11a",
+"ch11b",
+"ch12b",
+"tower"
+],
+"items": [
+"Iron Bow",
+"Longbow",
+"Poison Bow",
+"Steel Bow"
+]
+},
+{
+"id": 86,
+"cls": "Wight",
+"count": 78,
+"levels": [
+3,
+19
+],
+"chapters": [
+"ch11b",
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"ruin",
+"tower"
+],
+"items": [
+"Steel Lance",
+"Steel Sword",
+"Javelin",
+"Door Key",
+"Lancereaver",
+"Steel Blade"
+]
+},
+{
+"id": 87,
+"cls": "Wight (bow)",
+"count": 35,
+"levels": [
+3,
+19
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"MelkaenCoast",
+"ruin",
+"tower"
+],
+"items": [
+"Steel Bow",
+"Longbow",
+"Short Bow",
+"Killer Bow",
+"Door Key"
+]
+},
+{
+"id": 88,
+"cls": "Bael",
+"count": 31,
+"levels": [
+1,
+16
+],
+"chapters": [
+"ch6",
+"ch12a",
+"ch12b",
+"ch18a",
+"ch18b"
+],
+"items": [
+"Sharp Claw",
+"Poison Claw"
+]
+},
+{
+"id": 89,
+"cls": "Elder Bael",
+"count": 34,
+"levels": [
+5,
+18
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"MelkaenCoast",
+"ruin",
+"tower"
+],
+"items": [
+"Sharp Claw",
+"Lethal Talon",
+"Poison Claw"
+]
+},
+{
+"id": 90,
+"cls": "Cyclops",
+"count": 18,
+"levels": [
+4,
+20
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"MelkaenCoast",
+"ruin",
+"tower"
+],
+"items": [
+"Steel Axe",
+"Tomahawk",
+"Hand Axe",
+"Antitoxin",
+"Halberd",
+"Elixir"
+]
+},
+{
+"id": 91,
+"cls": "Mauthe Doog",
+"count": 14,
+"levels": [
+8,
+10
+],
+"chapters": [
+"ch11a",
+"ch12a",
+"ch12b"
+],
+"items": [
+"Fiery Fang"
+]
+},
+{
+"id": 92,
+"cls": "Gwyllgi",
+"count": 11,
+"levels": [
+5,
+8
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"tower"
+],
+"items": [
+"Hellfang"
+]
+},
+{
+"id": 93,
+"cls": "Tarvos",
+"count": 2,
+"levels": [
+9,
+9
+],
+"chapters": [
+"ch12a"
+],
+"items": [
+"Steel Axe"
+]
+},
+{
+"id": 94,
+"cls": "Maelduin",
+"count": 33,
+"levels": [
+4,
+20
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"ruin"
+],
+"items": [
+"Steel Axe",
+"Swordslayer",
+"Steel Bow",
+"Hand Axe",
+"Poison Axe",
+"Vulnerary"
+]
+},
+{
+"id": 95,
+"cls": "Mogall",
+"count": 45,
+"levels": [
+1,
+16
+],
+"chapters": [
+"ch4",
+"ch11a",
+"ch11b",
+"ch12a",
+"ch18a",
+"ch18b",
+"ch20a",
+"ch20b"
+],
+"items": [
+"Evil Eye"
+]
+},
+{
+"id": 96,
+"cls": "Arch Mogall",
+"count": 33,
+"levels": [
+5,
+20
+],
+"chapters": [
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"MelkaenCoast",
+"ruin",
+"tower"
+],
+"items": [
+"Crimson Eye",
+"Shadowshot"
+]
+},
+{
+"id": 97,
+"cls": "Gorgon",
+"count": 42,
+"levels": [
+5,
+19
+],
+"chapters": [
+"ch18a",
+"ch18b",
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"MelkaenCoast",
+"ruin",
+"tower"
+],
+"items": [
+"Demon Surge",
+"Stone",
+"Shadowshot"
+]
+},
+{
+"id": 98,
+"cls": "Gorgon Egg",
+"count": 48,
+"levels": [
+1,
+4
+],
+"chapters": [
+"ch18a",
+"ch18b"
+],
+"items": [
+"Demon Surge",
+"Stone",
+"Shadowshot"
+]
+},
+{
+"id": 99,
+"cls": "Gargoyle",
+"count": 70,
+"levels": [
+1,
+17
+],
+"chapters": [
+"ch11a",
+"ch11b",
+"ch12a",
+"ch12b",
+"ch18a",
+"ch18b",
+"ch20a",
+"ch20b",
+"tower"
+],
+"items": [
+"Steel Lance",
+"Iron Lance",
+"Javelin",
+"Toxin Lance",
+"Horseslayer",
+"Axereaver"
+]
+},
+{
+"id": 100,
+"cls": "Deathgoyle",
+"count": 29,
+"levels": [
+2,
+20
+],
+"chapters": [
+"ch11a",
+"ch20a",
+"ch20b",
+"ch21a",
+"ch21b",
+"ruin"
+],
+"items": [
+"Steel Lance",
+"Javelin",
+"Axereaver",
+"Horseslayer"
+]
+},
+{
+"id": 101,
+"cls": "Draco Zombie",
+"count": 8,
+"levels": [
+10,
+20
+],
+"chapters": [
+"ch21a",
+"ch21b",
+"ruin"
+],
+"items": [
+"Wretched Air"
+]
+}
+],
+"random_groups": [
+{
+"group": 0,
+"classes": {
+"Revenant": 82,
+"Entombed": 3,
+"Bonewalker": 10,
+"Bonewalker (bow)": 5
+},
+"places": [
+"ch4",
+"ch6",
+"tower"
+]
+},
+{
+"group": 1,
+"classes": {
+"Revenant": 60,
+"Entombed": 30,
+"Bonewalker": 5,
+"Bonewalker (bow)": 5
+},
+"places": [
+"ch10a",
+"ch10b",
+"ch13a",
+"ch13b",
+"ch17a",
+"ch17b",
+"ch18a",
+"ch18b",
+"ch4",
+"ch6",
+"ruin",
+"tower"
+]
+},
+{
+"group": 2,
+"classes": {
+"Bonewalker": 75,
+"Bonewalker (bow)": 10,
+"Revenant": 10,
+"Entombed": 5
+},
+"places": [
+"ch10a",
+"ch10b",
+"ch13a",
+"ch13b",
+"ch17a",
+"ch17b",
+"ch18a",
+"ch18b",
+"ch4",
+"ch6",
+"tower"
+]
+},
+{
+"group": 3,
+"classes": {
+"Wight": 80,
+"Wight (bow)": 20
+},
+"places": [
+"MelkaenCoast",
+"ch18a",
+"ch18b",
+"ch21a",
+"ch21b",
+"ruin",
+"tower"
+]
+},
+{
+"group": 4,
+"classes": {
+"Bonewalker (bow)": 80,
+"Bonewalker": 15,
+"Revenant": 5
+},
+"places": [
+"ch10a",
+"ch10b",
+"ch13b",
+"ch17a",
+"ch17b",
+"ch18a",
+"ch18b",
+"ch6",
+"tower"
+]
+},
+{
+"group": 5,
+"classes": {
+"Wight (bow)": 80,
+"Wight": 20
+},
+"places": [
+"MelkaenCoast",
+"ruin"
+]
+},
+{
+"group": 6,
+"classes": {
+"Bael": 70,
+"Mauthe Doog": 20,
+"Tarvos": 10
+},
+"places": [
+"ch10b",
+"ch13a",
+"ch13b",
+"ch17a",
+"ch17b",
+"ch6",
+"tower"
+]
+},
+{
+"group": 7,
+"classes": {
+"Elder Bael": 70,
+"Gwyllgi": 20,
+"Maelduin": 10
+},
+"places": [
+"ruin"
+]
+},
+{
+"group": 8,
+"classes": {
+"Cyclops": 95,
+"Entombed": 5
+},
+"places": [
+"MelkaenCoast",
+"ruin",
+"tower"
+]
+},
+{
+"group": 9,
+"classes": {
+"Mauthe Doog": 70,
+"Tarvos": 20,
+"Bael": 10
+},
+"places": [
+"ch10a",
+"ch10b",
+"ch13a",
+"ch13b",
+"ch17a",
+"ch17b",
+"ch18a",
+"ch18b",
+"ch4",
+"tower"
+]
+},
+{
+"group": 10,
+"classes": {
+"Gwyllgi": 70,
+"Maelduin": 20,
+"Elder Bael": 10
+},
+"places": [
+"MelkaenCoast",
+"ruin"
+]
+},
+{
+"group": 11,
+"classes": {
+"Tarvos": 70,
+"Bael": 20,
+"Mauthe Doog": 10
+},
+"places": [
+"ch10a",
+"ch13a",
+"ch13b",
+"ch6",
+"tower"
+]
+},
+{
+"group": 12,
+"classes": {
+"Maelduin": 70,
+"Elder Bael": 20,
+"Gwyllgi": 10
+},
+"places": [
+"MelkaenCoast",
+"ruin"
+]
+},
+{
+"group": 13,
+"classes": {
+"Mogall": 75,
+"Bael": 10,
+"Gargoyle": 10,
+"Mauthe Doog": 5
+},
+"places": []
+},
+{
+"group": 14,
+"classes": {
+"Mogall": 80,
+"Bael": 20
+},
+"places": [
+"ch6",
+"tower"
+]
+},
+{
+"group": 15,
+"classes": {
+"Mogall": 80,
+"Gargoyle": 20
+},
+"places": [
+"ch18a",
+"ch18b",
+"ch6"
+]
+},
+{
+"group": 16,
+"classes": {
+"Arch Mogall": 75,
+"Elder Bael": 10,
+"Deathgoyle": 10,
+"Gwyllgi": 5
+},
+"places": [
+"ruin"
+]
+},
+{
+"group": 17,
+"classes": {
+"Arch Mogall": 80,
+"Elder Bael": 20
+},
+"places": [
+"ruin"
+]
+},
+{
+"group": 18,
+"classes": {
+"Arch Mogall": 80,
+"Deathgoyle": 20
+},
+"places": [
+"ruin"
+]
+},
+{
+"group": 19,
+"classes": {
+"Gargoyle": 80,
+"Mogall": 10,
+"Bael": 10
+},
+"places": [
+"ch10a",
+"ch17a",
+"ch17b",
+"ruin"
+]
+},
+{
+"group": 20,
+"classes": {
+"Gargoyle": 80,
+"Mogall": 20
+},
+"places": [
+"ch10b",
+"ch17a",
+"ch17b"
+]
+},
+{
+"group": 21,
+"classes": {
+"Deathgoyle": 80,
+"Arch Mogall": 10,
+"Elder Bael": 10
+},
+"places": []
+},
+{
+"group": 22,
+"classes": {
+"Deathgoyle": 80,
+"Arch Mogall": 20
+},
+"places": [
+"MelkaenCoast",
+"ruin"
+]
+},
+{
+"group": 23,
+"classes": {
+"Gorgon": 100
+},
+"places": [
+"MelkaenCoast",
+"ch18a",
+"ch18b",
+"ruin"
+]
+},
+{
+"group": 24,
+"classes": {
+"Draco Zombie": 100
+},
+"places": [
+"ruin"
+]
+},
+{
+"group": 25,
+"classes": {
+"Revenant": 60,
+"Entombed": 10,
+"Mauthe Doog": 10,
+"Bael": 10,
+"Mogall": 10
+},
+"places": []
+},
+{
+"group": 26,
+"classes": {
+"Bael": 80,
+"Mogall": 20
+},
+"places": [
+"ch10a"
+]
+},
+{
+"group": 27,
+"classes": {
+"Cyclops (rich drops)": 100
+},
+"places": [
+"tower"
+]
+},
+{
+"group": 28,
+"classes": {
+"Elder Bael (rich drops)": 100
+},
+"places": [
+"MelkaenCoast"
+]
+},
+{
+"group": 29,
+"classes": {},
+"places": []
+}
+]
+}

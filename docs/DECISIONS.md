@@ -2,11 +2,44 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-28 - Classes and houses before items
+
+- **Decided by Tyler:** "before items let's talk classes and houses as I want to design items to fit the class, house and past lives mechanics for meshing". Item packs are paused with a draft saved. Artwork and the UI are their own work, later
+- **Why:** items are where the other systems should meet
+- **Alternatives rejected:** designing item packs now, as part of break time
+
+## 2026-12-28 - Levels from every fight, and you pick the class
+
+- **Decided by Tyler:** every fight gives exp, like gold in Slay the Spire, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme
+- **Leaning, not decided:** promoting automatically at a set level ("Maybe we auto promote at a certain level?")
+- **Why:** growth is steady for everyone, and extra exp means becoming a monster sooner
+- **Alternatives rejected:** training marks and class recipes, which this replaces
+
+## 2026-12-28 - You choose your reward before the fight
+
+- **Decided by Tyler:** the road shows what kind of reward each fight pays. After a win you keep one of three offers of that kind.
+- **Why:** it ties rewards to the path choice Tyler asked for, and all three offers are something you were after
+- **Alternatives rejected:** every win offering a mix of a recruit, gear and training
+
+## 2026-12-28 - A roguelike first, and a second big mechanic
+
+- **Decided by Tyler:** "this should be a good rougelike first, that borrows FE animations and mechanics." Beside the crowd there is a crew system built on what fighters have in common. Brawler is one of its groups.
+- **Why:** Tyler wants "the feeling of choice and ability for mechanics to mesh together and be bigger than the sum of their parts", with Slay the Spire as the example.
+- **Leaning, not decided:** the Core for break time. "I think the core sounds good, well noodle on that idea some more."
+- **Alternatives rejected:** team moves, stolen arts and scars as the second mechanic
+
+## 2026-12-28 - What fights keep from Fire Emblem
+
+- **Decided by Tyler:** whole-team turns and short fights. The weapon triangle, speed and special weapons stay. Everyone has a base chance to crit, some classes are built around it, and a certain crit must cost something
+- **Why:** Tyler wants fights "somewhat fresh, not just FE combat", on "good bones"
+- **Still open:** Encore, Dirty Tricks or a mix, shoving, and every price and number
+- **Alternatives rejected:** trading moves one fighter at a time, support bonds, secret stances, stamina, an arena that does the killing
+
 ## 2026-12-28 - The Warlord is settled
 
 - **Decided by Tyler:** the first two empty places each give the full bonus, the last about half, and all of it doubles once the noble is a champion. "Yeah lock it in."
-- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, one or two helpers match a full team and going alone is hard but possible.
-- **Working number, easy to change:** fight 1 rivals have 0.66 times the ordinary strength
+- **Why:** Tyler: "I don't want solo strat to dominate." In the simulator, two helpers match a full team, one helper mostly does, and going alone is hard but possible.
+- **Working number, easy to change:** fight 1 rivals have 0.65 times the ordinary strength (0.66 until the simulator was retuned the same day)
 - **Alternatives rejected:** the same bonus for every empty place all run, which was too good in bout 1 and useless by bout 6
 
 ## 2026-12-28 - Houses: strong Lord, support Lord, beastmaster, and a crowd house

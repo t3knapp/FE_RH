@@ -1,0 +1,55 @@
+# Fight simulator
+
+Compares combat rules by playing the same random fights under each one. A design tool, not hack code. Python 3.11 or newer, nothing to install.
+
+Run these from this folder:
+
+```
+python3 encore.py                    # 5,000 even fights, both sides with the same fighters
+python3 encore.py --unlike           # different random fighters on each side
+python3 encore.py --extra 1          # rivals bring one more
+python3 encore.py 1200 --planner     # your side thinks ahead, about 5 minutes on 4 cores
+python3 encore.py --crits            # the new base crits, and sure crits for 3 roar
+python3 warlord.py 100               # the Warlord house at every team size and stage of a run, about a minute
+python3 pasts.py Soldier 100 --same  # one of the Past Lives, with and without it, about a minute and a half
+python3 pasts.py Duelist+Thief       # two at once, held by two armed teammates, to see whether they and their pair effect beat the two apart
+python3 tricks.py                    # the Dirty Tricks set, every mix of tricksters and plain fighters, about 90 seconds
+python3 -m unittest                  # the checks
+```
+
+The first three encore runs take about 20 seconds each on 4 cores.
+
+- **`fight.py`**: the board, the rules in `docs/arena/COMBAT.md`, two computer players, and `compare`, which plays every matchup once per rule with the same units, tiles and dice seed.
+- **`encore.py`**: an example of testing a rule.
+- **`warlord.py`**: an example of testing a house. It has the growth numbers, rival teams by circuit, and which of those numbers are guesses (marked `*`). Rivals are made tougher or weaker so an ordinary full team wins, with the Lord alive, about 80% of fights. `--as-written` turns that off, and `--foes` picks a kind of rival team.
+- **`tricks.py`**: the Dirty Tricks set, which has its own rules and so its own small engine. 900 random fights matched its playable copy exactly, whole board, every turn. How well your side plays depends on `--looks`, so compare teams at the same number.
+- **`pasts.py`**: an example of testing bonuses that a team shares. `--same` gives the teammates the past's weapon, `--behind` makes whoever shares a past pay for it with a weaker teammate, `--save` never spends roar, and `--first` plays Duelist, Thief and Priest as first written.
+
+## Tests
+
+`python3 -m unittest` runs in about 40 seconds, and on every pull request. Besides the rules themselves:
+
+- **`test_stability.py`**: legal boards after every move, planning that changes nothing, the same results in every process, and clear errors. Add a new rule to `RULES` there and it gets all of that.
+- **`test_numbers.py`**: small fixed runs of every tool against `numbers.json`. It fails when a change moves the balance numbers, on purpose or not. Its first lines say what to do then.
+
+## Testing a new rule
+
+1. Write a `Mechanic` with `start` and `after_side`, as `Encore` does. If the rule changes what a blow does or what a fighter may do, it belongs in `Fight` itself.
+2. Give `compare` a dictionary of them. Always include the rules without it.
+3. Read `print_table`, then `difference` for the gap between two rules and its margin. A gap smaller than its margin means nothing.
+
+## Reading the table
+
+- **lost per fight**: your fighters who die for good because the roar was below 5, over all fights.
+- **lost per win**: the same, counting only fights you won.
+- **end roar**: what is left at the end, which is also your pay.
+- **unfinished**: fights that ran out of turns. They count as not won.
+- **37% (-36 ±9)**: 37%, which is 36 points below the comparison in the same fights, give or take 9. If the margin is bigger than the gap, it means nothing.
+
+## The two players
+
+The simple one takes the best-looking hit, one fighter at a time, and always plays the rivals. The planner plays out each choice through the rivals' reply. If a result holds for both, it probably isn't the computer playing badly.
+
+**Checked:** `test_mockups.py` plays the same fights in the playable mockups' own code, kept in `mockups/`, and compares how they end. It needs node, and is skipped without it. It covers the rules the mockups have. Crits, striking twice, magic and the Warlord are newer than the mockups, so only the other tests check those.
+
+**Not simulated:** hazards, shoving, nets, healing, charms, epithets, legend powers, wounds and money carried between bouts, the crowd's demands. Striking twice and magic exist, but only `warlord.py` and `pasts.py` use them. You always move first. Trust differences between rules, not the exact numbers.

@@ -1,10 +1,60 @@
 # Break time: how a team comes together
 
-**Options to react to. Nothing here is decided.** Tyler, 2026-12-28: "the break time needs fleshing out. I feel like decisions on the feel of the team happen there. Like do we start with full team or build up members? Should we be swapping teammates a bunch or growing same units in a run."
+**The Core is the leading option.** Tyler, 2026-12-28: "Yeah I think the core sounds good, well noodle on that idea some more." Its details are all still open, and the other three stay here for comparison.
+
+Where this started. Tyler, 2026-12-28: "the break time needs fleshing out. I feel like decisions on the feel of the team happen there. Like do we start with full team or build up members? Should we be swapping teammates a bunch or growing same units in a run."
 
 A run has nine fights, so **only eight breaks**. Each should change the team in a way you can feel.
 
-**The same in every version:** the noble always stays, everyone alive trains one mark and heals a third for free, and you choose your road.
+**The same in every version:** the noble always stays, everyone alive gains a level and heals a third for free, and you choose your road.
+
+## Decisions to make about the Core
+
+In this order, because each one leans on those before it. **The first is decided, the second mostly, and the rest are open.**
+
+### 1. When do you choose your reward? Decided
+
+**Before the fight.** Tyler, 2026-12-28: "Yeah let's do before a fight for reward."
+
+The road shows what kind of reward each fight pays: a recruit, training, or things to fight with (item packs and consumables are [a draft](REWARDS.md)). You choose the road, and after a win you keep one of three offers of that kind. So a tough team can be guarding exactly what you need.
+
+Most routes should reach a recruit before fight 3, and a team that passed them up can still ask for one from the big fight. See [REWARDS.md](REWARDS.md).
+
+*Turned down: every win offering a mix of all three. More surprising, but some offers would be useless and the road would matter less.*
+
+### 2. How does training work? Mostly decided
+
+**Everyone gains levels from every fight.** Tyler, 2026-12-28: "exp (levels) is a static reward, like gold in slay the spire. A reward can give more. Maybe we auto promote at a certain level? So the extra exp leads to early promote."
+
+**At a promotion you pick the class.** Tyler: "you get 2-3 options that vary in theme."
+
+This replaces training marks and class recipes. Promoting by itself at a set level was a "maybe", and we work on it as the plan. The levels, the pacing and what else this changes are in [REWARDS.md](REWARDS.md).
+
+### 3. What does someone leave behind when you let them go?
+
+| Option | Good | Bad |
+|---|---|---|
+| **One lesson (about a level) for someone who stays** (my pick) | Swapping people feeds your star | Counts toward the limit in decision 2, so a second goodbye in a circuit must teach someone else |
+| **Coins** | Simple | Selling people, and it says nothing about who they were |
+| **One of their pasts** | Could build wild teams | Pasts are fixed on purpose. Has to wait for the Past Lives step |
+
+### 4. What happens when someone in your core dies?
+
+| Option | Good | Bad |
+|---|---|---|
+| **You keep their gear, and your next offers are recruits** (my pick) | It hurts, but the run isn't over | A great fighter is still gone |
+| **They leave a lesson too, like a goodbye** | Softer | Getting people killed would be as good as letting them go |
+| **Nothing** | Harshest | With three or four people, one death can end the run in all but name |
+
+### 5. Where do shops and coins fit?
+
+| Option | Good | Bad |
+|---|---|---|
+| **One shop before each circuit's big fight, and you can turn down all three offers for a few coins** (my pick) | A way to fix bad luck, and a Warlord who wants nobody still gets something | Coins need a careful budget, since they also buy freedom |
+| **A shop at every break** | Most control | Takes the sting out of the offers, and more menus |
+| **No shops. Coins only buy freedom** | Simplest | Bad luck stays bad luck |
+
+**After these:** which items turn up. That waits for classes, houses and Past Lives, so items can mesh with them.
 
 ## The versions at a glance
 
@@ -19,25 +69,25 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 You choose the whole team on day one and keep it.
 
-**One break:** Sen is one mark from Assassin. You pick one of three: a sword for Sen, a lesson for Cael, or a charm. Nobody new is ever offered unless there is a gap.
+**One break:** Sen is one level from Assassin. You pick one of three: a sword for Sen, a lesson for Cael, or a charm. Nobody new is ever offered unless there is a gap.
 
 - **Good:** the strongest growth, and a death really hurts.
 - **Bad:** the biggest choice of the run is over before the first fight. One early death can sink you.
 - **Conflicts:** the Warlord would only choose a team size once. A run would show four or five fighters, not the eight in [TEAM.md](TEAM.md).
 
-## 2. The Core (my pick)
+## 2. The Core (leading)
 
-You start with the noble and two others. After each win you are shown three things and keep one: usually a recruit, a piece of gear and a training boost.
+You start with the noble and two others. After each win you keep one of three offers, all of the kind the road promised.
 
-**The fourth place fills by fight 3 or 4.** After that, taking a recruit means someone leaves, **and whoever leaves teaches one of their marks to someone who stays.** So swapping people feeds the ones you keep. Changing the team and growing a monster stop being opposites.
+**The fourth place fills by fight 3 or 4.** After that, taking a recruit means someone leaves, **and whoever leaves teaches a lesson to someone who stays.** So swapping people feeds the ones you keep. Changing the team and growing a monster stop being opposites.
 
-**One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You are offered:
+**One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You took the road that paid a recruit, and skipped the one that paid gear. You are offered:
 
 - **Vey,** a Blade with two pasts, one of which Orsa shares
-- **A net**
-- **A lesson,** which would bring Cael a mark closer to Bishop
+- **A Netter,** who could pin the next captain
+- **A Hexer** nobody shares a past with
 
-Take Vey and someone goes. Sen leaves, and teaches Orsa a Wind mark on the way out. That puts Orsa a step nearer Berserker, and starts a shared past with Vey. But you walk away from the net, and the next fight is a captain you wanted to pin.
+Take Vey and someone goes. Sen leaves, and teaches Orsa a lesson on the way out. That puts Orsa a level nearer champion, and starts a shared past with Vey. But you walk away from the Netter, and the next fight is a captain you wanted to pin.
 
 - **Good:** each pick touches growth, pasts and gear at once. Eight breaks might be three recruits and five other picks.
 - **Bad:** the most to explain. Letting someone go must be quick, or it becomes a chore.
@@ -51,7 +101,7 @@ You start with the noble and one other. Every win offers three fighters, some of
 
 - **Good:** the closest to a deck. Pasts would click together in new ways all the time.
 - **Bad:** nobody is yours long enough to grow. Only the noble becomes a monster.
-- **Conflicts:** Tyler's own test for growth, and most of [GROWTH.md](GROWTH.md). Marks and epithets would hardly matter for anyone but the noble.
+- **Conflicts:** Tyler's own test for growth, and most of [GROWTH.md](GROWTH.md). Levels and epithets would hardly matter for anyone but the noble.
 
 ## 4. The Stable
 
@@ -66,23 +116,25 @@ You own up to six and choose who fights each time. The others rest, heal and tra
 ## Why the Core
 
 - It answers "swap or grow" with both, each feeding the other.
-- Late recruits already fit: [GROWTH.md](GROWTH.md) has them arrive with two marks in circuit 1, four in circuit 2 and seven in circuit 3.
+- Late recruits already fit: [GROWTH.md](GROWTH.md) has them arrive partly grown, now about one level behind the fight number.
 - **Every recruit stays a real question for the Warlord.** An empty place is strength, and taking gear instead keeps it.
 - Matching pasts happens without being forced. If pasts are dealt at random from the eight, a new recruit shares at least one with a team of three (the noble's one past and two each for the others, all different) about 89% of the time. With only the noble and one other it is 64%.
 
 ## Two others or one at the start?
 
-I ran the [fight simulator](https://github.com/t3knapp/FE_RH/pull/3) for fight 1, with 400 fights each, and rivals at the weaker fight 1 strength. Each figure is how often the team wins with the noble alive, give or take 5 points.
+I ran the [fight simulator](https://github.com/t3knapp/FE_RH/pull/6) for fight 1, with 400 fights each, and rivals at the weaker fight 1 strength (0.65). Each figure is how often the team wins with the noble alive, give or take 5 points.
 
 | Rivals in fight 1 | Noble and one other | Noble and two others | Warlord alone |
 |---|---|---|---|
-| Two | 58% | 84% | 90% |
-| Three | 30% | 72% | 70% |
-| Four or five, as written now | 5% | 34% | 37% |
+| Two | 66% | 91% | 94% |
+| Three | 44% | 83% | 84% |
+| Four or five, as written now | 10% | 50% | 54% |
 
 Only the last column has the Warlord's bonus.
 
-**Any start below four needs a smaller fight 1.** With one other, it has to be two rivals, and those need to be weaker still. A Warlord then walks through it alone, which spoils "expert challenge". **So I'd start with two others against three rivals,** and go back to four by fight 3. There, three people win 65% and a full team 89%, so filling the fourth place matters.
+**Any start below four needs a smaller fight 1.** With one other, it has to be two rivals, and even then a third of runs would end or stumble at the first fight, while a Warlord walks through it alone. **So I'd still start with two others against three rivals,** and go back to four by fight 3. There, three people win 57% and a full team 83%, so filling the fourth place matters.
+
+**Fight 1 will need fine tuning.** The numbers are so small that a nudge matters: with three rivals at 0.7 instead of 0.65, both the noble with two others and the Warlord alone drop to 60%. At 0.65 the Warlord finds a three-rival fight 1 easy alone, which isn't the expert challenge we want.
 
 ## What would have to change for the Core
 
@@ -91,8 +143,8 @@ Only the last column has the Warlord's bonus.
 | TEAM.md | Two fighters picked from five | Same, two at the start |
 | TEAM.md | Buy fighters at the market | Recruits mostly come from the pick. The market is the backup, and always fills a gap |
 | CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
-| PATH.md | Each fight has one fixed prize | The road shows what kind of pick it leads to, such as better recruits or better gear |
+| PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
 | RUN.md | 40 coins a run go on new fighters | Smaller purses, or more left for freedom |
-| HOUSES.md | One extra mark per fighter per circuit | Must hold for picks and goodbyes too. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
+| HOUSES.md | One extra lesson per fighter per circuit | Must hold for picks and goodbyes too. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
 **Still to test:** a small Warlord team spends the same eight picks on fewer people, so each one gets more. That could tip the balance back toward going alone.
