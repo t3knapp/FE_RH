@@ -219,7 +219,7 @@ Working title: **The Roar**.
 - **B75:** In the Beast Pit, two beasts start, two enter on turn 3 and two on turn 5, and the fight is won when all six are down.
 - **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar.
 - **B77:** The Favorite's own meter changes as BOSSES.md says. At 4 or more the Favorite acts twice on the next rival turn, and 3 is taken off.
-- **B78:** The Old Champion has the class, powers and gear the leader of the last winning team had at the end of that run.
+- **B78:** The Old Champion has the class, powers and gear that the best fighter of the last winning team, never the noble, had at the end of that run. Without such a fighter this boss never appears.
 - **B44:** A returning champion shows the laurel on the map and on their name card, and nobody else does.
 - **B45:** A returning champion is scaled to the circuit, and is stronger than their team by the amounts in PROGRESSION.md.
 - **B46:** A patron's deal is shown in full (goal, prize, cost) before the bout, and declining it changes nothing.

@@ -30,7 +30,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 - **Why this order:** the first two punish being slow, which is the first thing to learn. The Twins and the Favorite need a team that can plan a big turn, so they wait.
 - **The first run is fixed** so that it teaches the crowd: first it throws things, then it pays for the big double turn, then it turns on you.
-- **The Old Champion** needs a run you've won. After that, about one last fight in four.
+- **The Old Champion** needs a run you've won with at least one other fighter. After that, about one last fight in four.
 
 ## 1. The Collector
 
@@ -124,7 +124,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 *You remember them. You gave them that sword.*
 
-**The bent rule: this one isn't made up. It's the leader of your last winning team,** with the class, powers and gear they had when they walked free.
+**The bent rule: this one isn't made up. It's the best fighter from your last winning team,** with the class, powers and gear they had when they walked free.
 
 - **Exactly as you left them.** No extra boost, unlike the champions you meet on the road. They finished a run, so they're strong enough.
 - They lead a team built around their class, as in [TEAMS.md](TEAMS.md).
@@ -132,14 +132,9 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **It counts as the run's one returning champion,** so nobody from the hall turns up on the road that run.
 - Beat them and they retire for good.
 
-**Open, for Tyler: who is the leader?** Tyler decided on 2026-12-28 that nobles don't come back as rivals. This fight might be the exception.
+**Who it is:** the best fighter on that team, never the noble. Chosen by Tyler, 2026-12-29, so nobles still never return as rivals. "Best" is a proposal: the highest level, then the most rivals downed in that run.
 
-| | Your old Lord | Your best other fighter |
-|---|---|---|
-| For | The one you spent the whole run on. Works after winning alone | Keeps the rule. Fits what the hall already saves |
-| Against | Breaks the rule, and house powers need a rival version, or none | A Warlord who won alone has nobody to send |
-
-**Claude's pick:** the old Lord, without the house power, and only in this fight. Road champions stay ordinary fighters.
+**If a Warlord won alone,** there is nobody to send, so the game looks back to the last winning team that had other fighters. If there is none, this boss doesn't turn up.
 
 **The danger:** a finished monster could be far too strong for an average team. If tests say so, their gear stays and their stats come down.
 
