@@ -12,6 +12,7 @@ import classes
 import encore
 import fight
 import pasts
+import stages
 import tricks
 import warlord
 from fight import H, PILLARS, W, Fight
@@ -79,6 +80,14 @@ class LegalFights(unittest.TestCase):
                 with self.subTest(who):
                     units = classes.matchup(i, (who, None, None, None), classes.BOUT[level], classes.EVEN[level] * 1.2)
                     f = watched(classes.ClassFight)(units, classes.ClassRules(), i, i % 15 == 0)
+                    f.play()
+                    f.check()
+
+    def test_every_stage(self):
+        for stage in stages.STAGES:
+            for i, case in enumerate(stages.CASES.values()):
+                with self.subTest(stage.name, case=case):
+                    f = watched(classes.ClassFight)(stages.matchup(i, stage, case, 1.3), stages.StageRules(case.spends), i, i == 0)
                     f.play()
                     f.check()
 
@@ -151,7 +160,7 @@ class ClearErrors(unittest.TestCase):
 
     def test_too_few_fights_or_an_unknown_past(self):
         for args in (["encore.py", "1"], ["encore.py", "0"], ["warlord.py", "1"], ["tricks.py", "1"], ["pasts.py", "Soldier", "1"],
-                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["classes.py", "4"], ["classes.py", "3", "1"], ["pasts.py", "Soldier+Soldier"], ["pasts.py", "Soldier+Thief+Priest"]):
+                     ["pasts.py", "Scholar"], ["pasts.py", "Soldier+Scholar"], ["classes.py", "4"], ["classes.py", "3", "1"], ["stages.py", "1"], ["pasts.py", "Soldier+Soldier"], ["pasts.py", "Soldier+Thief+Priest"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual(out.returncode, 2)
@@ -187,11 +196,21 @@ class CommandLines(unittest.TestCase):
     def test_they_run_and_show_margins(self):
         for args in (["encore.py", "4"], ["encore.py", "4", "--crits"], ["warlord.py", "2", "--simple"],
                      ["tricks.py", "2", "--looks", "8"], ["pasts.py", "Soldier", "2", "--same", "--sizes", "2"],
-                     ["classes.py", "6", "2", "--of", "Blade", "--without", "second"]):
+                     ["classes.py", "6", "2", "--of", "Blade", "--without", "second"],
+                     ["stages.py", "2", "--stage", "8", "--case", "typical", "poor gear"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual((out.returncode, out.stderr), (0, ""))
                 self.assertRegex(out.stdout, "±|margin")
+
+    def test_details_say_who_did_what(self):
+        for args in (["encore.py", "4"], ["warlord.py", "2", "--simple", "--only", "proposed"], ["tricks.py", "2", "--looks", "8"],
+                     ["pasts.py", "Soldier", "2", "--sizes", "2"], ["stages.py", "2", "--stage", "1", "--case", "typical"]):
+            with self.subTest(args):
+                out = run(*args, "--details")
+                self.assertEqual((out.returncode, out.stderr), (0, ""))
+                for words in ("clean wins", "down per fight", "of the damage", "used per fight"):
+                    self.assertIn(words, out.stdout)
 
     def test_dirty_tricks_shows_fights_that_never_ended(self):
         self.assertIn("unfinished", run("tricks.py", "2", "--looks", "8").stdout)

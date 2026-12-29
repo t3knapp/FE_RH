@@ -10,6 +10,7 @@ from statistics import mean
 
 from encore import Encore
 from fight import H, PILLARS, Crits, Fight, fights, versus
+from record import print_details
 
 #           health attack speed defense skill. Health to defense for your side are GROWTH.md's table;
 #           skill and everything marked * are guesses, because no document says.
@@ -149,13 +150,16 @@ def even_out(pool, bout, n=120, target=0.8, sure=400):
 BONUSES = {"no-bonus": NO_BONUS, "written": WRITTEN, "proposed": PROPOSED}
 
 
-def print_house(pool, name, bonus, n, tough, **options):
+def print_house(pool, name, bonus, n, tough, details=False, **options):
     print(f"\n{name}: won with the Lord alive (against a full team, in the same fights) / won at all")
     print(f"{'bout':>6}" + "".join(f"{t:>21}" for t in ("alone", "with one", "with two", "with three")))
     for bout in LORD:
         results = play(pool, bout, bonus, n, tough=tough[bout], **options)
         cells = [f"{versus(survived(v), survived(results[-1]))} /{mean(q['win'] for q in v):4.0%}" for v in results]
         print(f"{bout:>6}" + "".join(f"{c:>21}" for c in cells), flush=True)
+        if details:
+            for size, rows in enumerate(results, 1):
+                print_details(f"bout {bout}, team of {size}", rows, ["the Lord", *(f"teammate {i}" for i in range(1, size))])
 
 
 if __name__ == "__main__":
@@ -166,6 +170,7 @@ if __name__ == "__main__":
     cli.add_argument("--as-written", action="store_true", help="rivals as the documents have them, not evened out")
     cli.add_argument("--simple", action="store_true", help="your side takes the best-looking hit and never thinks ahead")
     cli.add_argument("--even-out", action="store_true", help="work out EVEN again, about 5 minutes on 4 cores")
+    cli.add_argument("--details", action="store_true", help="also who fell and when, damage and downs per fighter, and moves used")
     args = cli.parse_args()
     with Pool() as pool:
         if args.even_out:
@@ -174,4 +179,4 @@ if __name__ == "__main__":
             tough = dict.fromkeys(LORD, 1) if args.as_written else EVEN
             for name, bonus in BONUSES.items():
                 if args.only in (None, name):
-                    print_house(pool, name, bonus, args.fights, tough, simple=args.simple, foes=args.foes)
+                    print_house(pool, name, bonus, args.fights, tough, args.details, simple=args.simple, foes=args.foes)

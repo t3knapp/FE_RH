@@ -12,7 +12,8 @@ from multiprocessing import Pool
 from statistics import mean, stdev
 
 from fight import Crits, Fight, Unit, fights, versus
-from warlord import EVEN, LORD, PROPOSED, Rules, matchup
+from record import print_details
+from warlord import EVEN, LORD, PROPOSED, Rules, matchup, survived
 
 BARE = 4  # * attack a rival loses with their weapon
 
@@ -192,13 +193,12 @@ def _play(job):
     for shared in cases:
         f = PastFight(weak if behind and shared else units, Saving() if save else Rules(), seed * 7 + 1, True, shared)
         f.new = new
-        q = f.play()
-        out.append(q["win"] and not q["first lost"])
+        out.append(f.play())
     return out
 
 
 def play(pool, bout, size, cases, n, new=True, harder=1.0, behind=False, save=False, **options):
-    """Won with the Lord alive, for each case, over the same n fights."""
+    """The results of each case, over the same n fights."""
     return list(zip(*pool.map(_play, [(i, bout, size, cases, options, new, harder, behind, save) for i in range(n)], chunksize=2)))
 
 
@@ -217,16 +217,20 @@ def weapons(names, same):
     return {"lord_kind": HOLDS[names[0]], "mates": (weapon, weapon) if weapon and (same or len(names) == 2) else ()}
 
 
-def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, **options):
+def print_cases(pool, title, cases, n, sizes, new, harder, behind, save, details=False, **options):
     print(f"\n{title}")
     print(f"{'bout':>5}{'team':>5}" + "".join(f"{'+'.join(f'{k} {v if isinstance(v, int) else len(v)}' for k, v in c.items()) or 'nobody shares':>28}" for c in cases))
     total = {}
     for size in sizes:
         fit = [c for c in cases if all((v if isinstance(v, int) else max(v) + 1) <= size for v in c.values())]
         for bout in LORD:
-            rows = play(pool, bout, size, fit, n, new, harder, behind, save, **options)
+            results = play(pool, bout, size, fit, n, new, harder, behind, save, **options)
+            rows = [tuple(survived(r)) for r in results]
             total.setdefault(size, []).append(rows)
             print(f"{bout:>5}{size:>5}{mean(rows[0]):>28.0%}" + "".join(f"{versus(r, rows[0]):>28}" for r in rows[1:]), flush=True)
+            if details:
+                for case, r in zip(fit, results):
+                    print_details(f"bout {bout}, team of {size}, {' + '.join(case) or 'nobody shares'}", r, ["the Lord", *(f"teammate {i}" for i in range(1, size))])
         rows = [sum(col, ()) for col in zip(*total[size])]
         print(f"{'all':>5}{size:>5}{mean(rows[0]):>28.0%}" + "".join(f"{versus(r, rows[0]):>28}" for r in rows[1:]), flush=True)
         if len(cases) > 4 and len(rows) == len(cases):
@@ -245,6 +249,7 @@ if __name__ == "__main__":
     cli.add_argument("--save", action="store_true", help="your side never spends roar on encores and sure crits")
     cli.add_argument("--harder", type=float, default=1.06, help="rivals this much tougher than usual, so a good past has room to show")
     cli.add_argument("--sizes", type=int, nargs="+", default=[2, 3, 4])
+    cli.add_argument("--details", action="store_true", help="also who fell and when, damage and downs per fighter, and moves used")
     args = cli.parse_args()
     names = args.past.split("+")
     if len(names) > 2 or len(set(names)) < len(names) or not set(names) <= set(HOLDS):
@@ -266,4 +271,4 @@ if __name__ == "__main__":
             print(f"The two who share both hold a {HOLDS[big]}, so without the pair's effect {small} does nothing.")
             print("Its gain over the two apart then includes switching that past on.")
     with Pool() as pool:
-        print_cases(pool, f"{args.past}, {args.fights} fights a row", cases, args.fights, args.sizes, not args.first, args.harder, args.behind, args.save, **options)
+        print_cases(pool, f"{args.past}, {args.fights} fights a row", cases, args.fights, args.sizes, not args.first, args.harder, args.behind, args.save, args.details, **options)

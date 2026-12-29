@@ -19,6 +19,8 @@ python3 classes.py 6 80 --of Blade --without second   # what a second power adds
 python3 classes.py 1 60 --alone       # how many first-circuit gladiators one fighter beats alone, level by level
 python3 beasts.py 3 200               # the Beastmaster: a Lord with three beasts against a Lord with three people, about 2 minutes. Levels 1, 3, 6
 python3 beasts.py 3 200 --compare forms --claws 10   # or food, kinds, packs
+python3 stages.py 120                # eight stages of a run, with poor or good gear, weaker or stronger powers, or one fighter short, about 10 minutes
+python3 stages.py 100 --stage 8 --case typical "good gear" --details   # part of that, with who fell, when, and who did the damage
 python3 -m unittest                  # the checks
 ```
 
@@ -31,6 +33,10 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`pasts.py`**: an example of testing bonuses that a team shares. `--same` gives the teammates the past's weapon, `--behind` makes whoever shares a past pay for it with a weaker teammate, `--save` never spends roar, and `--first` plays Duelist, Thief and Priest as first written.
 - **`classes.py`**: the arena classes. Stats come straight from `docs/arena/classes/data/classes.json`, so a changed number there counts at once. The rules of tricks and powers are written out in the code, so a changed rule needs a change here. Readings and guesses are marked `*`. Rivals are evened out so a random team wins about 63%. `--ward` sets how well they resist magic, which decides much of how good casters look. `fight_of(..., shared=...)` and `play(..., shared=...)` make the first fighter a support Lord who lends those powers to teammates close by, and the switches at the top of `ClassFight` try out rule changes, for example `changes={'charges': 3}`.
 - **`beasts.py`**: the Beastmaster's beasts, food and forms, from `docs/arena/HOUSES.md`, on top of `classes.py`. The Lord, the rivals, the tiles and the dice are the same as for a team of people.
+- **`stages.py`** ([results](../../docs/devtools/STAGE_SIMS.md)): a typical team at eight stages of a run, built from `classes.py`. Gear is a stand-in until item packs are designed: more attack, fixed for each stage in `GEAR`. Rivals are evened out so the typical team wins about 80% with the noble alive, so read the gaps between cases before the totals.
+- **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
+
+`encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.
 
 ## Tests
 
@@ -49,6 +55,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 
 - **lost per fight**: your fighters who die for good because the roar was below 5, over all fights.
 - **lost per win**: the same, counting only fights you won.
+- **clean win**: won, and nobody died for good.
+- **health left**: percent of the whole team's full health at the end, in all fights, with the fallen as none.
 - **end roar**: what is left at the end, which is also your pay.
 - **unfinished**: fights that ran out of turns. They count as not won.
 - **37% (-36 ±9)**: 37%, which is 36 points below the comparison in the same fights, give or take 9. If the margin is bigger than the gap, it means nothing.

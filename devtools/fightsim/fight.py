@@ -6,6 +6,8 @@ import random
 from multiprocessing import Pool
 from statistics import mean, stdev
 
+from record import Record
+
 MAX_TURNS = 20
 LOOKS = 3  # how many times the planner rolls the dice for each choice
 W, H = 8, 7
@@ -59,6 +61,7 @@ class Fight:
         s.min_damage = 1
         s.precious = 0  # what the planner thinks that fighter's life is worth, over anyone else's
         s.first_lost = False  # did the first fighter on your side die for good?
+        s.record = Record.of(s.units)  # what happens, for the result. None in the copies planning makes
         mechanic.start(s)
 
     def live(s, foe):
@@ -129,7 +132,8 @@ class Fight:
 
     def blow(s, a, b, reply):
         """a strikes b. Returns the damage and whether it was a crit."""
-        crit, luck = s.sure(a, b, reply), s.luck(a, b)
+        before, sure, luck = b.hp, s.sure(a, b, reply), s.luck(a, b)
+        crit = sure
         dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b, reply)
         solid = s.rnd.random() * 100 < pct
         if crit and s.crits:
@@ -139,6 +143,14 @@ class Fight:
             crit, dmg = True, full * s.times(a) // (2 if b.br else 1)
         hurt = dmg if solid else graze
         b.hp -= hurt
+        if s.record:
+            s.record.blow(s.units.index(a), s.units.index(b), before, hurt)
+            if not reply:
+                s.record.struck.add(s.units.index(a))
+            if not a.foe:
+                for used, name in ((sure and s.crits, "sure crit"), (reply, "hit back")):
+                    if used:
+                        s.record.used(name)
         b.br = False
         b.off = False
         if b.hp > 0 and solid and trips:
@@ -210,20 +222,34 @@ class Fight:
         if u.spd - b.spd >= TWICE and u.hp > 0 and b.hp > 0:
             s.blow(u, b, False)
 
+    def go(s, u, move, *more, name=None):
+        """act, written down. name: what to call it, instead of brace, attack or help."""
+        if s.record:
+            s.record.look(s)
+            s.record.struck.clear()
+        b, mine = move[3], not u.foe
+        helps = b is not None and (not b.foe or b.hp <= 0)
+        s.act(u, move, *more)
+        if s.record:
+            if mine:  # a trick can take the place of the attack, or down its target first
+                s.record.used(name or ("help" if helps else "attack" if s.units.index(u) in s.record.struck else "brace"))
+            s.record.look(s, s.units.index(u))
+
     def side(s, foe):
         while s.live(not foe):
             ready = [u for u in s.live(foe) if not u.gone]
             if not ready:
                 return
             if s.planner and not foe:
-                s.act(*s.choose(ready))
+                s.go(*s.choose(ready))
                 continue
             c = [(s.best(u), i, u) for i, u in enumerate(ready)]
             m, _, u = max(c, key=lambda t: (t[0][0], -t[1]))
-            s.act(u, m)
+            s.go(u, m)
 
     def copy(s):
         f = copy.copy(s)
+        f.record = None
         f.units, f.notes = [copy.copy(u) for u in s.units], dict(s.notes)
         return f
 
@@ -274,7 +300,7 @@ class Fight:
 
     def result(s):
         won = bool(s.live(False)) and not s.live(True)
-        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "unfinished": int(not s.over()), "first lost": int(s.first_lost), **s.notes}
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "unfinished": int(not s.over()), "first lost": int(s.first_lost), **s.notes, **(s.record.results(s) if s.record else {})}
 
 
 class Mechanic:
@@ -354,12 +380,12 @@ def print_table(results, extra=()):
     n = len(next(iter(results.values())))
     width = max(map(len, results)) + 2
     print(f"{n} matchups. Margin of error on a win rate: about {98 / n ** 0.5:.1f} points\n")
-    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}{'unfinished':>12}" + "".join(f"{e:>16}" for e in extra))
+    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}{'unfinished':>12}{'clean win':>11}{'health left':>13}" + "".join(f"{e:>16}" for e in extra))
     for name, v in results.items():
         wins = [q for q in v if q["win"]]
         lost = sum(q["lost"] for q in wins) / max(1, len(wins))
         print(
-            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}{mean(q['unfinished'] for q in v):12.1%}"
+            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}{mean(q['unfinished'] for q in v):12.1%}{mean(q['clean'] for q in v):11.1%}{mean(q['health'] for q in v):12.0f}%"
             + "".join(f"{sum(q.get(e, 0) for q in v) / n:16.2f}" for e in extra)
         )
 
