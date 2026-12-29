@@ -14,7 +14,7 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 - **The whole team is at most four, noble included.** No bench. Everyone fights, everyone matters, and you know them all by name.
 - Losing someone leaves a hole. Filling it costs a rest action ([BREAK.md](BREAK.md)).
 - About 24 fighters exist, and a run shows you roughly eight. So each run is a different team, but you come to know them all.
-- **Each one has:** a name, an origin, a starting class and one quirk. Past Lives, still being designed, would add two pasts.
+- **Each one has:** a name, an origin, a starting class and one quirk. [Past Lives](PAST_LIVES.md), proposed for version 1, adds two pasts.
 
 **Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 

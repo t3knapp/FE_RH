@@ -46,7 +46,7 @@ Levels replace marks, so these need rework in their own step:
 | PATH.md, Yard and old gladiator | A mark given or taken | A lesson given, a level taken |
 | HOUSES.md, the Standard Bearer | Gives a mark to a fighter | Dropped. The Standard Bearer shares a class power instead |
 | HOUSES.md, the Beastmaster | Meals work like marks | Beasts level like people, and eat the gear you win to choose a form |
-| Past Lives, Scholar | Better level-ups, extra marks | Still works for level-ups. The extra mark needs a new version |
+| Past Lives, Scholar | Better level-ups, extra marks | Proposed: an extra level after fights 3 and 6 ([PAST_LIVES.md](PAST_LIVES.md)) |
 
 ## What the road can pay (draft)
 
