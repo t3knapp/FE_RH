@@ -40,7 +40,8 @@ class Steps(unittest.TestCase):
             hits = [fight(kind, step, ((1, 1),), ((2, 1),)) for step in (0, 1, 2)]
             plain, one, two = (f.full(f.units[0], f.units[1]) for f in hits)
             self.assertEqual((one - plain, two - plain), (2, 2), kind)
-            self.assertEqual(hits[2].full(hits[2].units[1], hits[2].units[0]), 15, "rivals learn nothing")
+            back, *others = (f.full(f.units[1], f.units[0]) for f in hits)
+            self.assertEqual(others, [back] * 2, "rivals learn nothing")
 
     def test_a_sword_crits_more_under_the_ceiling(self):
         chance = lambda kind, step: (f := fight(kind, step, ((1, 1),), ((2, 1),), luck=True)).luck(*f.units)
@@ -94,9 +95,9 @@ class Weapons(unittest.TestCase):
 
     def test_steel_is_the_floor_and_a_better_weapon_hits_harder(self):
         attack = lambda f: mastery.unit(f, 1, runs.CASES["typical"], False)[2]
+        poor = runs.member(Fighter(5), 1, runs.CASES["typical"], False)[2]
+        self.assertEqual(attack(Fighter(5)), poor + 3)
         f = Fighter(5, who=BLADE)
-        poor = runs.member(f, 1, runs.CASES["typical"], False)[2]
-        self.assertEqual(attack(f), poor + 3)
         self.assertEqual([attack(replace(f, arms=(("sword", tier, 3),))) - attack(f) for tier in (FINE, SILVER, BRAVE)], [2, 5, 6])
         self.assertEqual(attack(replace(f, arms=(("axe", SILVER, 3),))), attack(f), "can't use it")
 
@@ -169,6 +170,12 @@ class Between(unittest.TestCase):
             a, b = (runs.play_run(seed, "typical", easy, False, life=Drill(steps=steps, switch=False)) for steps in (0, 2))
             self.assertEqual((a["wins"], a["lost"], a["roar"]), (b["wins"], b["lost"], b["roar"]))
             self.assertEqual(a["reached"], 3)
+
+    def test_a_run_is_behind_once_somebody_died_before_fight_4(self):
+        row = lambda *seeds: ([(seed, "sword", 0, True, 0) for seed in seeds], [1] * len(seeds))
+        full, hurt, late = [row(1, 2, 3)] * 4, [row(1, 2, 3), row(1, 2, 3, 4), row(1, 2, 4), row(1, 2, 4, 5)], [row(1, 2, 3)] * 4 + [row(1, 2)]
+        self.assertEqual([mastery.standing({"log": log}) for log in (full, hurt, late, full[:3])], ["ahead", "behind", "ahead", None])
+        self.assertEqual(mastery.dead_by(late, 5), 1)
 
 
 if __name__ == "__main__":

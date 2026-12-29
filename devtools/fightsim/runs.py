@@ -36,6 +36,10 @@ class Fighter:
     recruit: bool = False
     bought: bool = False  # holds good gear from the shop
     shares: bool | None = None  # has the past being tested, see lives.py. None: not settled yet
+    # Only mastery.py uses these three
+    who: tuple | None = None  # (starter, first, second, legend). None: whoever the seed says
+    arms: tuple = ()  # weapons better than steel: (kind, tier, fights left)
+    practice: tuple = ()  # (kind, fights fought with it)
 
 
 # Between fights
@@ -262,8 +266,9 @@ def member(f, fight, case, noble):
     return stages.member(random.Random(f.seed), fight + f.lessons, case.powers, attack, noble and fight == 9)
 
 
-def battle(team, fight, case, tough, seed, planner=True, kind=RunFight):
-    yours = [member(f, fight, case, i == 0) for i, f in enumerate(team)]
+def battle(team, fight, case, tough, seed, planner=True, kind=RunFight, yours=None):
+    """yours: the team as the engine wants it, if not by member."""
+    yours = yours or [member(f, fight, case, i == 0) for i, f in enumerate(team)]
     f = kind(stages.board(random.Random(seed), yours, fight, tough), RunRules(case.spends), seed * 7 + 1, planner)
     f.mine, f.keeps, f.safe, f.ahead = len(team), case.keeps, case.safe, case.ahead
     for u, who in zip(f.units, team):
@@ -275,7 +280,7 @@ def play_run(seed, name, tough, planner=True, battle=None, shop=False, life=None
     """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there.
 
     shop: coins buy good gear, a set at a time. The noble gets the first, and what the dead held goes to the next in line.
-    life: a past the team shares, see lives.Life.
+    life: a past the team shares, see lives.Life, or anything else with the same methods.
     """
     play = battle or (life.battle if life else globals()["battle"])
     full = {"full": life.size} if life else {}
@@ -336,29 +341,29 @@ def play(pool, name, n, tough=TOUGH, planner=True, first=0, shop=False):
 
 
 def _arrive(job):
-    return play_run(job[0], "typical", job[1], job[2])["team"]
+    return play_run(*job[:1], "typical", *job[1:3], life=job[3])["team"]
 
 
-def arrivals(jobs, fight, planner=True, map=map):
+def arrivals(jobs, fight, planner=True, map=map, life=None):
     """The typical teams that reach this fight, as they are then. jobs: (seed, how tough each fight before it was)."""
-    return [team for team in map(_arrive, [(seed, tuple(tough[: fight - 1]), planner) for seed, tough in jobs]) if team]
+    return [team for team in map(_arrive, [(seed, tuple(tough[: fight - 1]), planner, life) for seed, tough in jobs]) if team]
 
 
 def _wins(job):
-    team, fight, tough, seed = job
-    f = battle(team, fight, CASES["typical"], tough, seed)
+    team, fight, tough, seed, life = job
+    f = (life.battle if life else battle)(team, fight, CASES["typical"], tough, seed, True)
     return bool(f.play()["win"] and f.standing()[0] is not None)
 
 
-def tune(pool, fight, target, tough, n=240):
+def tune(pool, fight, target, tough, n=240, life=None):
     """How tough this fight must be for the typical teams that reach it to win this often. tough: the fights before it."""
     jobs = [(50_000 + i, tough) for i in range(n)]
-    teams = arrivals(jobs, fight, map=lambda f, xs: pool.map(f, xs, chunksize=1))
+    teams = arrivals(jobs, fight, map=lambda f, xs: pool.map(f, xs, chunksize=1), life=life)
     low, high = .3, 2.5
     seen = {}
     for _ in range(7):
         middle = round((low + high) / 2, 2)
-        seen[middle] = mean(pool.map(_wins, [(team, fight, middle, 60_000 + i) for i, team in enumerate(teams)], chunksize=2))
+        seen[middle] = mean(pool.map(_wins, [(team, fight, middle, 60_000 + i, life) for i, team in enumerate(teams)], chunksize=2))
         low, high = (middle, high) if seen[middle] > target else (low, middle)
     best = min(reversed(seen), key=lambda t: abs(seen[t] - target))  # the last tried is the closest, if several do as well
     return best, seen[best], len(teams)
