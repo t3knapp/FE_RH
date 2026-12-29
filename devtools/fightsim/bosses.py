@@ -4,7 +4,8 @@ The rules are docs/arena/BOSSES.md. Teams are those that really reach the fight 
 no weapon mastery. The yardstick is the ordinary big fight, by the same teams. Guesses and readings are marked *.
 
 Left out: the arenas with their moving parts, gifts at 8 roar, finishing or sparing a captain, beast powers other than flying, the Crowdpleaser and
-the Beastmaster, and the Old Champion's class powers, because the engine gives those to your side only. Their stats and weapon are real.
+the Beastmaster, and the Old Champion's class powers, because the engine gives those to your side only. Their stats and weapon are real,
+but their team is any four or five. Between two pairs of beasts your side can't move or heal, and roar drains by 2 a turn.
 """
 
 import argparse
@@ -188,19 +189,17 @@ class BeastPit(BossFight):
 
 
 class Twins(BossFight):
-    paid = False
-    known = frozenset()  # those whose first down has paid
+    known = frozenset()  # those who have been down before
     pair = property(lambda s: (s.mine, s.mine + 1))
 
     def pays(s, b):
-        i = s.units.index(b)
-        first, s.known = i not in s.known, s.known | {i}
-        return int(first)
+        return int(s.units.index(b) not in s.known)
 
     def corpse(s, f):
         return s.units.index(f) not in s.pair  # * the rules don't say, and it would end the fight early
 
     def fell(s, i, u):
+        s.known |= {i}
         if i in s.pair and u.k != "fists":
             s.sand += ((*beside(s, u.x, u.y)[u.hp <= 0 and beside(s, u.x, u.y)[0] == (u.x, u.y)], i),)
 
@@ -235,6 +234,7 @@ class Twins(BossFight):
 
 class Favorite(BossFight):
     meter = 3
+    twice = False  # is there another go to come this turn?
 
     def dawn(s):
         if s.turn > 1:
@@ -250,18 +250,25 @@ class Favorite(BossFight):
         return out
 
     def side(s, foe):
-        lit = foe and s.meter >= 4
-        super().side(foe)
-        u = s.units[s.mine]
-        if lit and u.foe and u.hp > 0 and s.live(False):
+        if foe and s.meter >= 4 and s.units[s.mine].hp > 0:
             s.meter -= 3
-            s.notes["double turns"] = s.notes.get("double turns", 0) + 1
-            u.gone = False
-            super().side(True)
+            s.twice = True
+        super().side(foe)
+        s.twice = False
+
+    def act(s, u, move, trick=None):
+        super().act(u, move, trick)
+        if s.twice and u.foe and u is s.units[s.mine]:
+            s.twice = False
+            if u.hp > 0:
+                u.gone = False
+                s.notes["double turns"] = s.notes.get("double turns", 0) + 1
 
 
 class BossRules(runs.RunRules):
     def after_side(self, fight, foe):
+        if not foe and fight.turn <= fight.hide:
+            return
         if fight.live(True):  # between two pairs of beasts there is nobody to pay for
             super().after_side(fight, foe)
 
@@ -314,7 +321,7 @@ CROWD = {name: type(f"Shared{kind.__name__}", (Shared, kind), {}) for name, kind
 # Who they are
 
 def beast(r, kind, fight, tough):
-    """* A level a fight, two of them behind because their stats grow like yours, and claws as strong as steel."""
+    """* A level a fight, growing as beasts.py has it, and claws as strong as steel."""
     weapon, stats, move, growth = BEASTS[kind]
     stats = [v + (fight - 1) * g / 100 + sum(gain[i] for at, gain in GAINS.items() if fight >= at) for i, (v, g) in enumerate(zip(stats, (100, *growth)))]
     hp, pw, skl, spd, df, res = (round(v * tough) for v in stats)
