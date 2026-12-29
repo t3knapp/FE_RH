@@ -369,11 +369,19 @@ One Lord with three beasts, against the same rivals as that Lord with three peop
 | 3 | 52% | 33% (claws 5) | 49% (claws 10) |
 | 6 | 52% | 25% (claws 5) | 46 to 55% (claws 10 to 13) |
 
-The error is about 9 points, 11 at level 6. So the working claws are now 7, 10 and 13. Three things to know:
+The error is about 9 points, 11 at level 6. So the working claws are now 7, 10 and 13. Played again with those:
 
-- **People held plain weapons at every level.** If they carry better ones later, beasts need more again.
-- **The Spitter was the one obvious form,** 60% against an average of 51%. It now hits 2 softer from range, not yet tested. The other eight are 46 to 52%, too close to tell apart.
-- **The three packs were only tested with the weak claws,** so they need another go.
+- **Level 6 hangs on what people carry by then.** With steel weapons people won 51%, against 38% for beasts with claws of 13 and 28% with claws of 10. So claws wait for the item packs before they change again.
+- **The Spitter is fixed at level 3.** With 2 less damage from range it wins 53%, where all nine forms are 48 to 55%. At level 6 it leads a little, 51% against an average of 43%. Leech trails there with 35%, Venomous and Turncoat with 38%.
+- **The three packs are even at level 3 and split at level 6** (claws of 10):
+
+| Pack | Level 3 | Level 6 |
+|---|---|---|
+| Feeding Frenzy | 50% | 56% |
+| Slow Death | 50% | 46% |
+| Raid | 52% | 38% |
+
+The error is 5 points at level 3, 7 for forms and packs at level 6, and about 9 for the steel test. The Raid loses something because the simulator has no pits for its Winged to fly over.
 
 Nobody has played this in a real game. All results: `docs/devtools/CLASS_SIMS.md`, once the simulator's pull request 14 is in.
 

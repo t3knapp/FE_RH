@@ -6,7 +6,7 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** Tyler on what someone you let go leaves behind, then shops and coins. A second simulation of the Beastmaster with stronger claws, then settle the fight rules. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** Tyler on what someone you let go leaves behind, then shops and coins. Then settle the fight rules. Beast claws at level 6 wait for the item packs. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
