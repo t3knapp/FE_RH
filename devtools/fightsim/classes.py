@@ -87,6 +87,7 @@ class ClassFight(Fight):
     sturdy = 0  # how much less a General is hurt
     long_ride = False  # a Paladin rides on with their full movement, not what is left of it
     one_storm = False  # a legendary Mage Knight's three elements come only with the first hit each turn
+    storm = 3  # how many elements a legendary Mage Knight's hit carries
     either = False  # Hexers and Enchanters do a trick or attack, not both
 
     def near_lord(s, u, x=None, y=None):
@@ -259,7 +260,8 @@ class ClassFight(Fight):
         if s.has(a, "Mage Knight"):
             if "Mage Knight" in a.free and not (s.one_storm and a.stormed):
                 a.stormed = True
-                for kind in ELEMENTS:
+                jump = any(f is not b and gap(f, b) < 3 for f in s.live(True))
+                for kind in ELEMENTS if s.storm > 2 else ("fire", "spark" if jump else "frost"):
                     s.element(b, kind)
             else:  # * spark if it can jump, frost for whoever can't already reach somebody, else fire
                 close = any(s.in_range(b.k, gap(u, b)) for u in s.live(False))

@@ -71,6 +71,61 @@ One fighter alone against ordinary first-circuit gladiators, 120 fights each:
 | Spear as written | 53% |
 | **Spear with 2 more Pow** | **64%** |
 
+## Second round: the changed classes and the support Lord
+
+Played with the class thread's newer working numbers (Blade 19 HP and 5 Pow, Spear 6 Pow, Hexer and Enchanter do a trick or attack), which are not in this repo's `classes.json` yet. Tyler has not ruled on any of this.
+
+**Fixes for weak and strong powers.** They are switches on `ClassFight`, off by default.
+
+| Fix | Result |
+|---|---|
+| Warrior +3 per rival, General takes 2 less, Paladin rides its full 7 again, as the second class at level 6 | Together +3 ±3 over having only the stats, up from nothing (-1 ±3). General about +6, Paladin +3, Warrior +2, each ±4 to 6, so a small step |
+| The same three as first pick at level 3 | None becomes the best pick of its starter for certain. Paladin on a Shield comes closest at 66%, against 57% for General and Great Knight (±9) |
+| Mage Knight legend: three elements with the first hit each turn only | Barely helps, 89% on average against 91% |
+| **Mage Knight legend: two elements, first hit only** | **78%, level with the same fighters taking their other legend (80%)**, and 75% with no legend at all |
+
+**Trick or attack.** The computer curses 76% of the time as a level 1 Hexer (52 to 78% later) and enchants 45% of the time as a level 1 Enchanter (18 to 46% later). Hexers win 81% and Enchanters 70% at level 1, average 65%.
+
+**The support Lord.** One fighter is the Lord and lends the trick or power to teammates in the eight tiles around. A fight counts as won only if the Lord lives. Compared with the same Lord lending nothing.
+
+| Trick at level 1 | Lends nothing | Lends | Gain |
+|---|---|---|---|
+| Shield | 54% | 74% | +20 ±8 |
+| Trapper | 50% | 64% | +14 ±8 |
+| Hexer | 70% | 81% | +10 ±7 |
+| Crusher | 40% | 48% | +9 ±7 |
+| Surgeon | 47% | 56% | +8 ±8 |
+| Enchanter | 69% | 76% | +6 ±7 |
+| Blade | 35% | 40% | +6 ±8 |
+| Archer | 36% | 36% | 0 ±7 |
+| Spear | 51% | 51% | 0 ±7 |
+| Mage | 57% | 56% | -2 ±7 |
+
+| Class at level 3 | Lends nothing | Lends | Gain |
+|---|---|---|---|
+| General | 43% | 70% | +27 ±11 |
+| Sniper | 57% | 76% | +19 ±11 |
+| Hero | 40% | 52% | +12 ±8 |
+| Mage Knight | 75% | 86% | +11 ±7 |
+| Great Knight | 45% | 55% | +10 ±5 |
+| Sage | 65% | 74% | +9 ±6 |
+| Necromancer | 66% | 75% | +8 ±7 |
+| Bishop | 49% | 57% | +8 ±10 |
+| Rogue | 45% | 53% | +8 ±11 |
+| Berserker | 34% | 41% | +7 ±5 |
+| Warrior | 34% | 41% | +7 ±5 |
+| Paladin | 55% | 61% | +6 ±5 |
+| Wyvern Lord | 41% | 46% | +4 ±5 |
+| Ranger | 47% | 51% | +4 ±6 |
+| Swordmaster | 49% | 54% | +4 ±6 |
+| Druid | 68% | 72% | +4 ±7 |
+| Assassin | 50% | 53% | +3 ±5 |
+| Valkyrie | 55% | 56% | +1 ±5 |
+
+At level 6, over all 60 builds: lending nothing 61%, the first power 66% (+6 ±2), both powers 69% (+9 ±2). Both beat one by 3 ±2, so lending both is not too strong. Shared Necromancer and shared Assassin are not too strong either.
+
+The Lord is a target here: rivals are greedy, and the computer pulls teammates toward the Lord with a rule of thumb, so a person may get more out of it.
+
 ## What to keep in mind
 
 - Fixed trick damage (spikes 9, burning 5, undoing 14) comes from the Dirty Tricks set and does not grow.

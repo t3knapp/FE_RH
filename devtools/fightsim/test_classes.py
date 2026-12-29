@@ -490,6 +490,14 @@ class Fixes(unittest.TestCase):
         f.side(True)
         self.assertFalse(f.units[0].stormed)
 
+    def test_storm_of_two(self):
+        for other, carried in (((3, 5), "spark"), ((6, 3), "frost")):
+            f = fight(you(1, 3, ("Mage Knight",), ("Mage Knight",), k="magic"), foe(3, 3, hp=99), foe(*other, hp=99))
+            f.storm, f.undo, seen = 2, 0, []
+            f.element = lambda b, kind: seen.append(kind)
+            hit(f, 0, 1)
+            self.assertEqual(seen, ["fire", carried])
+
 
 class SupportLord(unittest.TestCase):
     """The Lord stands at 3, 3 and is always the first unit. HOUSES.md, the Banner."""
