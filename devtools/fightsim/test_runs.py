@@ -111,6 +111,16 @@ class WholeRuns(unittest.TestCase):
         q = self.outcome(*[(True, [1])] * 8, (False, [0]))
         self.assertEqual((q["finished"], q["reached"], q["ended"]), (False, 9, "lost the last fight"))
 
+    def test_tuning_meets_the_teams_that_get_that_far(self):
+        """They arrive with the wounds, lessons and recruits of the fights before, not fresh."""
+        arrived = runs.arrivals([(s, (.5, .6, .9)) for s in range(12)], 4, planner=False)
+        self.assertTrue(arrived)
+        self.assertTrue(any(f.lessons for team in arrived for f in team))
+        self.assertTrue(any(len(team) == 4 for team in arrived))
+        full = runs.play_run(0, "typical", (.5, .6, .9) + (1,) * 6, planner=False)
+        if full["reached"] > 3:
+            self.assertEqual(len(runs.arrivals([(0, (.5, .6, .9))], 4, planner=False)[0]), full["sizes"][3])
+
     def test_the_same_seed_is_the_same_run(self):
         play = lambda: runs.play_run(3, "typical", (.6,) * 9, planner=False)
         self.assertEqual(play(), play())
