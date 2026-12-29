@@ -1,6 +1,6 @@
 # Weapon mastery
 
-2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion. Tyler hasn't approved it.**
+2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion.** On 2026-12-29 Tyler answered "Kk sounds good" when asked whether a new class's weapon should start with some practice already, read as a yes to that. How much practice is open, and these results are without it.
 
 **The rule tested:** after 3 fights with a kind of weapon, +2 damage with it. After 6, a perk too: swords +10 critical chance, lances +5 damage when hitting back, axes shove the rival one tile after the exchange (or unbalance them against something solid), bows ignore up to 3 defense. The sizes of the perks are guesses. Magic gets the +2 but has no perk yet.
 
@@ -35,6 +35,21 @@ If anything the teams behind gain more, but that gap (10 ±13) is inside its mar
 - **Mastery doesn't punish the choice of class,** because a Hero can go on using a sword. Both gaps are inside the margin.
 - **It does make the new weapon itself close to worthless.** A weapon one tier better no longer tempts anyone with a practiced arm, two tiers better still does.
 - **So a new class should feel new through its power,** or the new weapon should start with some practice.
+
+## The four perks
+
+Fights 6 and 9 on their own, 200 of each, by teams where three of four hold the weapon. Points of fights won with the noble alive:
+
+| Weapon | Without | +2 adds | The perk adds | Both |
+|---|---|---|---|---|
+| Swords, +10 critical | 76% | +12 ±5 | +4 ±4 | **+15 ±5** |
+| Bows, ignore 3 defense | 74% | +6 ±5 | +10 ±4 | **+15 ±5** |
+| Axes, shove | 78% | +2 ±4 | +5 ±4 | +7 ±5 |
+| Lances, +5 hitting back | 81% | +4 ±4 | +1 ±3 | **+4 ±4** |
+
+- **The lance perk does almost nothing,** and lances gain the least. The bow perk may be a little too good.
+- All four save teammates, 0.17 to 0.34 a fight.
+- Each row has its own team and its own rivals, evened out to about the same start, and is compared with itself without mastery. The gap from swords or bows to lances is larger than the margins. Smaller gaps aren't.
 
 ## Steel as the floor
 
