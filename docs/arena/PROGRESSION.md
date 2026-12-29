@@ -53,7 +53,7 @@ Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 hous
 | Bishop | Win a bout at roar 8 with no captain finished |
 | Druid | Drain 30 health in one bout |
 
-**Legend,** the last step, opens for good the first time you win the Festival (bout 6), for every champion class you have. See [GROWTH.md](GROWTH.md).
+**Legend,** the last step, opens for good the first time you win the Festival (bout 6), for every champion class you have. Each fighter still has to earn it with level 9 and two epithets. See [GROWTH.md](GROWTH.md).
 
 ## 2. Noble houses
 

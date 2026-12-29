@@ -13,7 +13,9 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
-2026-12-29 - Brought `docs/arena/TEAM.md` and `GROWTH.md` in line with the new classes: levels and class picks, no marks. Still on the older draft: the unlock list in `PROGRESSION.md`, builds in `BUILDS.md` that use the Netter and Sellsword, and the training step in `RUN.md` and `PATH.md`. Next: Tyler on whether everyone who stays becomes a legend.
+2026-12-29 - Legends are rare (Tyler). Working rule: level 9 and two epithets. Next: check in play or the simulator that this gives one or two a run.
+
+2026-12-29 - Brought `docs/arena/TEAM.md` and `GROWTH.md` in line with the new classes: levels and class picks, no marks. Still on the older draft: the unlock list in `PROGRESSION.md`, builds in `BUILDS.md` that use the Netter and Sellsword, and the training step in `RUN.md` and `PATH.md`.
 
 2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
 

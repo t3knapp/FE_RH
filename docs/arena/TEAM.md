@@ -38,7 +38,7 @@ Everyone alive gains a level after each fight, so nobody falls behind for hittin
 | 1 | Fight 1 | Whom you recruit. Each starting class has a weapon and one trick |
 | 3 | Fight 3 | One of three classes, each with its own power |
 | 6 | Fight 6, **champion** | One of the two you turned down. Its power is added to the first |
-| 9 | Fight 9, **legend** | Which of the two powers loses its limit |
+| 9, with two epithets | Fight 9, **legend** | Which of the two powers loses its limit |
 
 **Decided by Tyler:** you pick from two or three classes with different themes, the second class is one you turned down, and a fighter visibly changes at every class pick. The levels 3, 6 and 9 and all the classes below are proposals.
 
@@ -63,7 +63,7 @@ The powers, legends, stats and exact rules are in [the class library](classes/cl
 
 ### Epithets: what they become by doing
 
-Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Whether legend should is [still open](GROWTH.md).
+Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
 
 | Deed in one bout | Epithet | Skill |
 |---|---|---|

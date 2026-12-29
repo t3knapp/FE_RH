@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Legends are rare
+
+- **Why:** Tyler: "Yeah I feel like it should be rare." On levels alone, everyone who survives to the last fight would become one.
+- **Filled in by Claude, open to change:** it takes level 9 and two epithets, aiming for one or two legends a run
+- **Alternatives rejected:** level 9 alone
+
 ## 2026-12-29 - Beasts eat the gear you win
 
 - **Decided by Tyler:** the Beastmaster's monsters eat gear, and what they eat decides what they become ("Yeah that sounds sick"). They can also eat weapons off the ground mid-fight ("Yeah beasts eating off ground is fine")
