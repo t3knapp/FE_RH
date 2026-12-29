@@ -53,9 +53,9 @@ flowchart LR
 | Rogue | Loose weapons | Sword | Once a fight, their hit or trap knocks a weapon onto the sand | Every hit and trap does | The rival fights on with 4 less attack. | Rogue | 51 |
 | Sage | Spreading it | Anima, Light, Staff | Attacks, spells and tricks also land on one neighbor of the target | They cover a whole patch of sand | The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it. | Sage M | 39 |
 | Druid | Draining | Dark, Anima, Staff | Heals for half the damage they deal | Heals for all of it, even past full health | Past full health stops at the 63 the game can store. | Druid M | 47 |
-| Mage Knight | Elements | Anima, Staff | Their own attacks always carry fire, frost or spark | Two at once with their first hit each turn | They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
+| Mage Knight | Elements | Anima, Staff | Their first hit each turn carries fire, frost or spark | That hit carries two of them | They choose which each turn, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
 | Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival | Gets one fallen teammate back up, once a fight | The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
-| Valkyrie | Encouragement | Light, Staff | After they act, one teammate beside them hits 3 harder this turn | Reaches anyone on the sand | Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate. | Valkyrie | 76 |
+| Valkyrie | Encouragement | Light, Staff | Teammates beside them hit 3 harder | So does every teammate on the sand | Always on, with no action needed. Not themselves, and two Valkyries do not add up. | Valkyrie | 76 |
 | Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. | Necromancer | 79 |
 
 ## Stats
@@ -166,14 +166,6 @@ Tyler decided that the support Lord shares their class power with teammates in t
 | Rogue | Each teammate gets their own one a fight |
 | Necromancer | Each teammate gets their own one a fight, but only one risen rival stands at a time |
 
-## Fixes to test
-
-Proposals after the simulations. They are not in the rules above.
-
-| Class | Fix |
-|---|---|
-| Valkyrie | Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it |
-
 ## Depends on something undecided, or needs watching
 
 | Class | Depends on | To watch |
@@ -187,6 +179,6 @@ Proposals after the simulations. They are not in the rules above.
 | General | - | The legend only brings a weak class up to average in the simulator |
 | Paladin | - | Adds only a little as a second class in the simulator |
 | Sage | - | Doubles every curse and enchantment |
-| Mage Knight | traps and troubles in the final fight rules | All three elements at once won about 91% in the simulator, so the legend carries two. That wins 78%, level with their other legends |
+| Mage Knight | traps and troubles in the final fight rules | Still a little ahead as an Enchanter's pick in the simulator: 78%, against about 69% for Sage and 64% for Valkyrie |
 | Bishop | - | Overlaps with the Priest past |
 | Necromancer | - | Not too strong in the simulator. Nor is sharing it with the support Lord |

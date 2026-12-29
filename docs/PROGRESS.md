@@ -6,14 +6,14 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** Tyler on the Beastmaster's details (`docs/arena/HOUSES.md`), then the crowd house. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** simulate the Beastmaster (`docs/arena/HOUSES.md`), then settle the fight rules. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
-2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. Next: simulate a new Valkyrie power, then Tyler.
+2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
 
 2026-12-29 - Retuned Bishop, Valkyrie, Sage and Ranger so no class is a useless pick on the support Lord, who shares their class power with the square around them. Next: simulate them, Necromancer first.
 
@@ -62,3 +62,5 @@
 2026-12-29 - Rebuilt the Beastmaster around beasts eating the gear you win. Nine foods, seven beasts, three example packs. Next: Tyler's reaction.
 
 2026-12-29 - The simulator played the support Lord. Sharing both powers after level 6 is fine, General and Sniper gain most, and the Valkyrie needs a new power. Results are on the houses page.
+
+2026-12-29 - Tyler decided beasts can eat weapons off the ground mid-fight. Claws are one step weaker than the real weapon. The exact rules went to the simulator thread.

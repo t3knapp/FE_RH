@@ -227,7 +227,7 @@ Working title: **The Roar**.
 - **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
-- **B64:** Eating heals a beast for a third of its health, and its attack is as strong as the best weapon it has eaten.
+- **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, one step weaker than the real one.
 - **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
 
 **Build**
