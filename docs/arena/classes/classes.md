@@ -1,6 +1,6 @@
 # Arena classes
 
-A proposal, not played, and nothing in it is approved. Full records are in `data/classes.json`, and [stats.md](stats.md) explains the numbers. It replaces the class and mark recipes in [TEAM.md](../TEAM.md) once Tyler agrees. These files are generated: edit `arena/classes/scripts/classes.py` in the project files and run `build.py` there.
+A proposal, not played, and nothing in it is approved. Full records are in `data/classes.json`, and [stats.md](stats.md) explains the numbers. It replaces the class and mark recipes in [TEAM.md](../TEAM.md) once Tyler agrees. These files are generated: edit `arena/classes/scripts/classes.py` in the project files and run `build.py` there. [looks.md](looks.md) says how fighters change with each pick.
 
 ## Promotion paths
 
@@ -49,13 +49,13 @@ flowchart LR
 | Paladin | Hit and run | Sword, Lance | Moves again after attacking | Can hit a second rival on the way out | With whatever movement is left. The second hit must be on someone else. | Paladin M | 7 |
 | Wyvern Lord | Above it all | Sword, Lance | Flies over pits and fire. Arrows hit 5 harder | Arrows are harmless, and nobody can hit back | Flying also passes over rivals and pillars. | Wyvern Lord M | 33 |
 | Sniper | Safe shots | Bow | One more tile of range, and +10 critical chance against anyone who can't hit back | Shoots anyone they can see | Range 2 to 3. Can't hit back means off balance, already used their one answer, or out of reach. | Sniper M | 27 |
-| Ranger | The hunt | Sword, Bow | +4 damage to anyone held, frozen or lured | Their first hit each turn also holds the target | Held means no movement on their next turn. They can still attack. | Ranger M | 29 |
+| Ranger | The hunt | Sword, Bow | +4 damage to anyone held, frozen, lured or already attacked by a teammate this turn | Their first hit each turn also holds the target | Held means no movement on their next turn. They can still attack. The bonus does not grow if several apply. | Ranger M | 29 |
 | Rogue | Loose weapons | Sword | Once a fight, their hit or trap knocks a weapon onto the sand | Every hit and trap does | The rival fights on with 4 less attack. | Rogue | 51 |
-| Sage | Spreading it | Anima, Light, Staff | Spells and tricks also land on one neighbor of the target | They cover a whole patch of sand | The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it. | Sage M | 39 |
+| Sage | Spreading it | Anima, Light, Staff | Attacks, spells and tricks also land on one neighbor of the target | They cover a whole patch of sand | The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it. | Sage M | 39 |
 | Druid | Draining | Dark, Anima, Staff | Heals for half the damage they deal | Heals for all of it, even past full health | Past full health stops at the 63 the game can store. | Druid M | 47 |
 | Mage Knight | Elements | Anima, Staff | Their own attacks always carry fire, frost or spark | All three at once | They choose with each attack. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
-| Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles | Gets one fallen teammate back up, once a fight | Back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
-| Valkyrie | Encouragement | Light, Staff | Anyone they heal or enchant hits 3 harder this turn | Reaches anyone on the sand | Not themselves. Does not add up on one teammate. | Valkyrie | 76 |
+| Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival | Gets one fallen teammate back up, once a fight | The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
+| Valkyrie | Encouragement | Light, Staff | After they act, one teammate beside them hits 3 harder this turn | Reaches anyone on the sand | Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate. | Valkyrie | 76 |
 | Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. | Necromancer | 79 |
 
 ## Stats
@@ -153,6 +153,19 @@ First pick at level 3, then as second pick at level 6.
 | Valkyrie | 4 | 2 | 1 | 3 | 1 | 2 | 6 | 3 | 2 | 5 | 2 | 2 |
 | Necromancer | 4 | 3 | 1 | 1 | 2 | 2 | 6 | 4 | 2 | 3 | 3 | 2 |
 
+## Shared by the support Lord
+
+Tyler decided that the support Lord shares their class power with teammates in the square around them, diagonals too. The rest is a proposal. What counts is where the teammate stands when the hit lands. "Beside" in a power still means the four tiles that touch. Until level 3 the Lord shares their trick. Legend powers are never shared. These work differently when shared, the rest work as written.
+
+| Class | Shared |
+|---|---|
+| Surgeon | Anyone in the square can give up their attack to heal 5, with no staff |
+| Assassin | One extra action a turn for the whole team |
+| Wyvern Lord | A teammate flies on any move that ends in the square around the Lord |
+| Sniper | The extra tile of range works with any weapon |
+| Rogue | Each teammate gets their own one a fight |
+| Necromancer | Each teammate gets their own one a fight, but only one risen rival stands at a time |
+
 ## Depends on something undecided, or needs watching
 
 | Class | Depends on | To watch |
@@ -163,9 +176,7 @@ First pick at level 3, then as second pick at level 6.
 | Assassin | a price that fits the encore, which is the same prize | Close to a free encore |
 | Berserker | - | Healing them makes them weaker, which should feel like a choice |
 | General | - | A legend with three teammates packed around them may never lose |
-| Ranger | traps and troubles in the final fight rules | Useless without a trickster if the fight rules drop troubles |
 | Sage | - | Doubles every curse and enchantment |
 | Mage Knight | traps and troubles in the final fight rules | All three at once is three troubles, which would undo a rival alone in Dirty Tricks |
 | Bishop | - | Overlaps with the Priest past |
-| Valkyrie | - | Someone at full health can still be healed for the bonus, on purpose |
 | Necromancer | a fifth body on your side | The one most likely to be too strong |

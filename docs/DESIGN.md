@@ -54,7 +54,8 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 ### Break time ([four versions](arena/BREAK.md))
 - **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
-- **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme. The second promotion adds a class you turned down at the first, and the fighter's look changes when you choose.
+- **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
+- **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
 - **Open:** what a leaver or a death leaves behind, and shops and coins.
 

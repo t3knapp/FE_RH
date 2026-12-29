@@ -9,11 +9,11 @@
 - **Why:** every class pick for the Lord becomes a pick for the whole team
 - **Alternatives rejected:** giving orders, and giving the Lord's training away
 
-## 2026-12-29 - The second class is one you turned down, and it shows
+## 2026-12-29 - The second class is one you turned down, and every pick shows
 
-- **Decided by Tyler:** at level 6 a fighter adds a class they turned down at level 3. "I want visual changes when chosen, even if it means new art"
-- **Why:** you can plan both picks from the start, and every pairing is one we designed
-- **Alternatives rejected:** a new set of classes at level 6
+- **Why:** Tyler: "Yeah I think we stick with turned down classes. I want visual changes when chosen, even if it means new art"
+- **Filled in by Claude, open to change:** one champion outfit per class, colored by the second class; map figures before battle scenes; the second class brings its power and stats but not its weapons (`arena/classes/looks.md`)
+- **Alternatives rejected:** new options at level 6, which means many more pairings to balance
 
 ## 2026-12-28 - Classes and houses before items
 
