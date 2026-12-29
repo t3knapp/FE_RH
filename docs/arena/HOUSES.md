@@ -93,7 +93,7 @@ Around means the eight tiles of the square, corners included. It counts where th
 | Level | What the noble shares |
 |---|---|
 | 1 | The trick of their starting class |
-| 3 | The class power they pick |
+| 3 | The class power they pick, in place of the trick |
 | 6 | A second one as well, from a class they turned down |
 | 9 | No more than that. The legend version stays their own |
 
@@ -146,7 +146,9 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
 | **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Probably too strong. Simulate it first |
 
-**Before level 3** the Lord shares only their starting trick, and nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
+**Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
+
+The class thread agreed to all of these on 2026-12-29.
 
 ### Does the square make it too easy?
 
