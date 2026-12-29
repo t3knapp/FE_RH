@@ -126,16 +126,25 @@ def member(d, level, step, gear, legend, who=None):
     return (*unit[:2], unit[2] + gear, *unit[3:])
 
 
+def rivals(r, kinds, fight, tough, captains=1):
+    """Fighters of these kinds as strong as that fight of a run has them, the captains first."""
+    rows = [between(table, fight) for table in (CAPTAIN, RIVAL)]
+    out = [list(fighter(r, [round(v * tough) for v in rows[i >= captains]], k)) for i, k in enumerate(kinds)]
+    for f in out:
+        f[-1] = round(f[3] * (1.5 if f[0] == "magic" else WARD))  # resistance as in classes.py
+    return out
+
+
 def board(r, yours, fight, tough):
     """Everyone on their tiles, against the rivals of that fight of a run."""
-    spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
     count = r.choice((4, 5))
-    kinds = pick(r, count)
-    rows = [between(table, fight) for table in (CAPTAIN, RIVAL)]
-    theirs = [list(fighter(r, [round(v * tough) for v in rows[i > 0]], k)) for i, k in enumerate(kinds)]
-    for f in theirs:
-        f[-1] = round(f[3] * (1.5 if f[0] == "magic" else WARD))  # resistance as in classes.py
-    tiles = r.sample(spots[0], 4), r.sample(spots[1], count)
+    return seat(r, yours, rivals(r, pick(r, count), fight, tough))
+
+
+def seat(r, yours, theirs):
+    """Everyone on random tiles of their own side."""
+    spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
+    tiles = r.sample(spots[0], 4), r.sample(spots[1], len(theirs))
     return [(*f[:6], foe, x, y, *f[6:]) for foe, side in ((False, yours), (True, theirs)) for f, (x, y) in zip(side, tiles[foe])]
 
 

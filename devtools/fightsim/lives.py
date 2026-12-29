@@ -321,13 +321,18 @@ class Life:
 
     def battle(self, team, fight, case, tough, seed, planner):
         f = battle(team, fight, case, tough, seed, planner, self.past, [i for i, who in enumerate(team) if who.shares])
-        if self.warlord and len(team) < runs.FULL:
-            hp, power, speed, defense = PROPOSED[min(PROPOSED, key=lambda bout: abs(bout - fight))][3 - len(team)]
-            u = f.units[0]
-            share = u.hp / u.max
-            u.max, u.pow, u.spd, u.df = u.max + hp, u.pow + power, u.spd + speed, u.df + defense
-            u.hp = max(1, round(u.max * share))
-        return f
+        return crown(f, len(team), fight) if self.warlord else f
+
+
+def crown(f, size, fight):
+    """The Warlord's bonus for empty places."""
+    if size < runs.FULL:
+        hp, power, speed, defense = PROPOSED[min(PROPOSED, key=lambda bout: abs(bout - fight))][3 - size]
+        u = f.units[0]
+        share = u.hp / u.max
+        u.max, u.pow, u.spd, u.df = u.max + hp, u.pow + power, u.spd + speed, u.df + defense
+        u.hp = max(1, round(u.max * share))
+    return f
 
 
 def _run(job):

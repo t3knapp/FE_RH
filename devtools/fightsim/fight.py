@@ -131,6 +131,10 @@ class Fight:
         """Would the crowd save this fighter of yours?"""
         return s.roar >= 5
 
+    def pays(s, b):
+        """Roar for downing this rival."""
+        return 1
+
     def blow(s, a, b, reply):
         """a strikes b. Returns the damage and whether it was a crit."""
         before, sure, luck = b.hp, s.sure(a, b, reply), s.luck(a, b)
@@ -158,7 +162,7 @@ class Fight:
         if b.hp > 0 and solid and trips:
             b.off = True
         if not a.foe:
-            gain = 0 if reply else int(crit and not s.paid) + int(b.hp <= 0)
+            gain = 0 if reply else int(crit and not s.paid) + (b.hp <= 0 and s.pays(b))
             s.roar = min(10, s.roar + gain)
             s.cheered |= gain > 0
         if b.hp <= 0 and not b.foe:
