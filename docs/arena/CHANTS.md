@@ -48,7 +48,14 @@ Saving roar looks simply better than spending it: 47% of simulated runs finish w
 
 ## What was tested
 
-A computer played Low Blows 100 times a case, with two teams. Up to 10 points of error. The other nine Chants are untested.
+Three of the twelve, in an early test. The other nine are untested.
+
+**How it was tested**
+
+- **Controls:** the same 100 starting fights for every row, same rivals, same two teams, same computer player. Only what roar can buy changes.
+- **Margin:** up to 10 points on a win rate. So Shields Up on team 2 is a real gain, and most of the smaller gaps could be luck.
+- **Left out:** a Lord, coins, wounds carried between fights, classes that grow, and a person's cleverness. These fights also still paid roar for paid crits, which has since changed.
+- **What balanced means here:** a Chant should make spending a real choice, so the spender wins more and the saver keeps more people alive. If one row is best at both, saving or spending is simply right. This shows which Chants help more than others. It can't show that the whole game is balanced. Whole runs are needed for that.
 
 | | Team 1 wins | Lost for good a fight | Team 2 wins | Lost for good a fight |
 |---|---|---|---|---|
