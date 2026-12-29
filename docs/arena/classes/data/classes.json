@@ -68,8 +68,8 @@
     "Sword"
    ],
    "base": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
@@ -99,6 +99,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -139,6 +140,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -179,6 +181,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -189,7 +192,7 @@
    ],
    "base": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -219,6 +222,7 @@
    "unlock": "Unlocks as you play",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -259,6 +263,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -299,6 +304,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -340,6 +346,7 @@
    "unlock": "Open from the first run",
    "needs": "",
    "watch": "",
+   "fix_to_test": "",
    "shared": "Anyone in the square can give up their attack to heal 5, with no staff"
   },
   {
@@ -380,6 +387,7 @@
    "unlock": "Open from the first run",
    "needs": "traps and troubles in the final fight rules",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -406,8 +414,8 @@
     "def": 20,
     "res": 80
    },
-   "trick": "Puts fire, frost or spark on a teammate's weapon, and can still attack",
-   "rule": "Lasts 2 hits, +2 damage each. Fire burns, frost stops movement for a turn, spark jumps 5 damage to a rival nearby.",
+   "trick": "Puts fire, frost or spark on a teammate's weapon, instead of attacking",
+   "rule": "The next 2 hits do 2 more damage each, so they can enchant one turn and attack the next. Fire burns, frost stops movement for a turn, spark jumps 5 damage to a rival nearby.",
    "promotes_to": [
     "Mage Knight",
     "Sage",
@@ -420,6 +428,7 @@
    "unlock": "Unlocks as you play",
    "needs": "traps and troubles in the final fight rules",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -446,8 +455,8 @@
     "def": 40,
     "res": 80
    },
-   "trick": "Curses a rival: cracked, blinded or lured, and can still attack",
-   "rule": "Lasts 2 turns. Cracked takes 5 more from every hit, blinded hits for half, lured must chase the Hexer.",
+   "trick": "Curses a rival: cracked, blinded or lured, instead of attacking",
+   "rule": "Lasts 2 turns, so they can curse one turn and hit the cracked rival the next. Cracked takes 5 more from every hit, blinded hits for half, lured must chase the Hexer.",
    "promotes_to": [
     "Druid",
     "Sage",
@@ -460,6 +469,7 @@
    "unlock": "Unlocks as you play",
    "needs": "traps and troubles in the final fight rules",
    "watch": "",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -470,8 +480,8 @@
     "Sword"
    ],
    "base": {
-    "hp": 21,
-    "pow": 6,
+    "hp": 24,
+    "pow": 8,
     "skl": 10,
     "spd": 11,
     "def": 3,
@@ -519,6 +529,7 @@
    "champion_outfit": "Long split coat and a second sheath",
    "lends_color": "white",
    "battle_frames": 196,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -529,8 +540,8 @@
     "Sword"
    ],
    "base": {
-    "hp": 21,
-    "pow": 7,
+    "hp": 22,
+    "pow": 8,
     "skl": 8,
     "spd": 11,
     "def": 3,
@@ -575,10 +586,11 @@
    "slot": 23,
    "unlock": "",
    "needs": "a price that fits the encore, which is the same prize",
-   "watch": "Close to a free encore",
+   "watch": "Close to a free encore, but about average in the simulator",
    "champion_outfit": "Mask and a torn half cape",
    "lends_color": "black",
    "battle_frames": 85,
+   "fix_to_test": "",
    "shared": "One extra action a turn for the whole team"
   },
   {
@@ -590,8 +602,8 @@
     "Axe"
    ],
    "base": {
-    "hp": 24,
-    "pow": 9,
+    "hp": 25,
+    "pow": 10,
     "skl": 6,
     "spd": 8,
     "def": 4,
@@ -640,6 +652,7 @@
    "champion_outfit": "Plumed helmet and a laurel on the shield",
    "lends_color": "gold",
    "battle_frames": 139,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -699,6 +712,7 @@
    "champion_outfit": "Beast skull and a fur mantle",
    "lends_color": "red",
    "battle_frames": 42,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -743,7 +757,7 @@
     "def": 2,
     "res": 1
    },
-   "power": "+2 damage for each rival beside them",
+   "power": "+3 damage for each rival beside them",
    "legend": "Hits everyone around them",
    "rule": "The target counts if it stands beside them. As a legend every rival beside them takes the full hit.",
    "promotes_to": [],
@@ -756,10 +770,11 @@
    "slot": 64,
    "unlock": "",
    "needs": "",
-   "watch": "",
+   "watch": "Adds only a little as a second class in the simulator",
    "champion_outfit": "Bronze shoulder guard and arm rings",
    "lends_color": "light blue",
    "battle_frames": 114,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -805,9 +820,9 @@
     "def": 4,
     "res": 1
    },
-   "power": "Teammates beside them take 3 less damage",
+   "power": "Teammates beside them take 3 less damage, and they take 2 less themselves",
    "legend": "Teammates beside them can't be hurt",
-   "rule": "Replaces the Shield's 2, does not add to it. Does not protect the General.",
+   "rule": "Replaces the Shield's 2, does not add to it. The legend does not cover the General, who still takes 2 less.",
    "promotes_to": [],
    "promotes_from": [
     "Shield"
@@ -817,10 +832,11 @@
    "slot": 11,
    "unlock": "",
    "needs": "",
-   "watch": "A legend with three teammates packed around them may never lose",
+   "watch": "The legend only brings a weak class up to average in the simulator",
    "champion_outfit": "Tower crest and a floor-length cape",
    "lends_color": "gold",
    "battle_frames": 125,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -834,7 +850,7 @@
    ],
    "base": {
     "hp": 26,
-    "pow": 10,
+    "pow": 11,
     "skl": 6,
     "spd": 5,
     "def": 8,
@@ -883,6 +899,7 @@
    "champion_outfit": "Horned helmet and armor on the horse",
    "lends_color": "brown",
    "battle_frames": 220,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -895,7 +912,7 @@
    ],
    "base": {
     "hp": 25,
-    "pow": 8,
+    "pow": 9,
     "skl": 6,
     "spd": 7,
     "def": 8,
@@ -927,9 +944,9 @@
     "def": 3,
     "res": 1
    },
-   "power": "Moves again after attacking",
+   "power": "Moves again after attacking, their full distance",
    "legend": "Can hit a second rival on the way out",
-   "rule": "With whatever movement is left. The second hit must be on someone else.",
+   "rule": "It does not matter how far they moved before. The second hit must be on someone else.",
    "promotes_to": [],
    "promotes_from": [
     "Shield",
@@ -940,10 +957,11 @@
    "slot": 7,
    "unlock": "",
    "needs": "",
-   "watch": "",
+   "watch": "Adds only a little as a second class in the simulator",
    "champion_outfit": "Banner on the back and a draped horse",
    "lends_color": "white",
    "battle_frames": 116,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -956,7 +974,7 @@
    ],
    "base": {
     "hp": 24,
-    "pow": 10,
+    "pow": 12,
     "skl": 6,
     "spd": 6,
     "def": 7,
@@ -1004,6 +1022,7 @@
    "champion_outfit": "Armored wyvern head and a rider's cape",
    "lends_color": "red",
    "battle_frames": 56,
+   "fix_to_test": "",
    "shared": "A teammate flies on any move that ends in the square around the Lord"
   },
   {
@@ -1063,6 +1082,7 @@
    "champion_outfit": "Feathered hat and a taller bow",
    "lends_color": "white",
    "battle_frames": 52,
+   "fix_to_test": "",
    "shared": "The extra tile of range works with any weapon"
   },
   {
@@ -1124,6 +1144,7 @@
    "champion_outfit": "Wolf pelt over the shoulders",
    "lends_color": "brown",
    "battle_frames": 200,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -1183,6 +1204,7 @@
    "champion_outfit": "Wide scarf and a belt of stolen blades",
    "lends_color": "violet",
    "battle_frames": 59,
+   "fix_to_test": "",
    "shared": "Each teammate gets their own one a fight"
   },
   {
@@ -1246,6 +1268,7 @@
    "champion_outfit": "High collar and a floating book",
    "lends_color": "gold",
    "battle_frames": 96,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -1308,6 +1331,7 @@
    "champion_outfit": "Antlers on the hood",
    "lends_color": "violet",
    "battle_frames": 58,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -1353,8 +1377,8 @@
     "res": 0
    },
    "power": "Their own attacks always carry fire, frost or spark",
-   "legend": "All three at once",
-   "rule": "They choose with each attack. The same effects as the Enchanter, without the +2 damage.",
+   "legend": "Two at once with their first hit each turn",
+   "rule": "They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage.",
    "promotes_to": [],
    "promotes_from": [
     "Mage",
@@ -1365,10 +1389,11 @@
    "slot": 41,
    "unlock": "",
    "needs": "traps and troubles in the final fight rules",
-   "watch": "All three at once is three troubles, which would undo a rival alone in Dirty Tricks",
+   "watch": "All three elements at once won about 91% in the simulator, so the legend carries two. That wins 78%, level with their other legends",
    "champion_outfit": "Short cape and a crest on the horse",
    "lends_color": "red",
    "battle_frames": 168,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -1429,6 +1454,7 @@
    "champion_outfit": "Tall miter and a halo staff",
    "lends_color": "white",
    "battle_frames": 29,
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
@@ -1490,6 +1516,7 @@
    "champion_outfit": "Winged helmet and a long veil",
    "lends_color": "brown",
    "battle_frames": 25,
+   "fix_to_test": "Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it",
    "shared": "As written"
   },
   {
@@ -1546,11 +1573,12 @@
    "men_women": "Only a man",
    "slot": 79,
    "unlock": "",
-   "needs": "a fifth body on your side",
-   "watch": "The one most likely to be too strong",
+   "needs": "",
+   "watch": "Not too strong in the simulator. Nor is sharing it with the support Lord",
    "champion_outfit": "Bone crown and ragged sleeves",
    "lends_color": "black",
    "battle_frames": 128,
+   "fix_to_test": "",
    "shared": "Each teammate gets their own one a fight, but only one risen rival stands at a time"
   }
  ],
@@ -1560,32 +1588,32 @@
    "first": "Swordmaster",
    "second": "Assassin",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 21,
-    "pow": 6,
+    "hp": 24,
+    "pow": 8,
     "skl": 10,
     "spd": 11,
     "def": 3,
     "res": 2
    },
    "level6": {
-    "hp": 29,
-    "pow": 13,
+    "hp": 32,
+    "pow": 15,
     "skl": 15,
     "spd": 19,
     "def": 5,
     "res": 3
    },
    "level9": {
-    "hp": 37,
-    "pow": 18,
+    "hp": 40,
+    "pow": 20,
     "skl": 19,
     "spd": 24,
     "def": 8,
@@ -1597,32 +1625,32 @@
    "first": "Swordmaster",
    "second": "Hero",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 21,
-    "pow": 6,
+    "hp": 24,
+    "pow": 8,
     "skl": 10,
     "spd": 11,
     "def": 3,
     "res": 2
    },
    "level6": {
-    "hp": 30,
-    "pow": 13,
+    "hp": 33,
+    "pow": 15,
     "skl": 14,
     "spd": 18,
     "def": 6,
     "res": 3
    },
    "level9": {
-    "hp": 38,
-    "pow": 18,
+    "hp": 41,
+    "pow": 20,
     "skl": 18,
     "spd": 23,
     "def": 9,
@@ -1634,32 +1662,32 @@
    "first": "Assassin",
    "second": "Swordmaster",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 21,
-    "pow": 7,
+    "hp": 24,
+    "pow": 9,
     "skl": 9,
     "spd": 11,
     "def": 3,
     "res": 2
    },
    "level6": {
-    "hp": 29,
-    "pow": 13,
+    "hp": 32,
+    "pow": 15,
     "skl": 15,
     "spd": 19,
     "def": 6,
     "res": 3
    },
    "level9": {
-    "hp": 37,
-    "pow": 18,
+    "hp": 40,
+    "pow": 20,
     "skl": 18,
     "spd": 24,
     "def": 8,
@@ -1671,32 +1699,32 @@
    "first": "Assassin",
    "second": "Hero",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 21,
-    "pow": 7,
+    "hp": 24,
+    "pow": 9,
     "skl": 9,
     "spd": 11,
     "def": 3,
     "res": 2
    },
    "level6": {
-    "hp": 30,
-    "pow": 14,
+    "hp": 33,
+    "pow": 16,
     "skl": 13,
     "spd": 18,
     "def": 7,
     "res": 3
    },
    "level9": {
-    "hp": 38,
-    "pow": 19,
+    "hp": 41,
+    "pow": 21,
     "skl": 16,
     "spd": 23,
     "def": 9,
@@ -1708,32 +1736,32 @@
    "first": "Hero",
    "second": "Swordmaster",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 22,
-    "pow": 7,
+    "hp": 25,
+    "pow": 9,
     "skl": 8,
     "spd": 10,
     "def": 4,
     "res": 2
    },
    "level6": {
-    "hp": 30,
-    "pow": 13,
+    "hp": 33,
+    "pow": 15,
     "skl": 14,
     "spd": 17,
     "def": 7,
     "res": 4
    },
    "level9": {
-    "hp": 38,
-    "pow": 18,
+    "hp": 41,
+    "pow": 20,
     "skl": 17,
     "spd": 21,
     "def": 11,
@@ -1745,32 +1773,32 @@
    "first": "Hero",
    "second": "Assassin",
    "level1": {
-    "hp": 16,
-    "pow": 3,
+    "hp": 19,
+    "pow": 5,
     "skl": 5,
     "spd": 6,
     "def": 1,
     "res": 0
    },
    "level3": {
-    "hp": 22,
-    "pow": 7,
+    "hp": 25,
+    "pow": 9,
     "skl": 8,
     "spd": 10,
     "def": 4,
     "res": 2
    },
    "level6": {
-    "hp": 30,
-    "pow": 14,
+    "hp": 33,
+    "pow": 16,
     "skl": 13,
     "spd": 17,
     "def": 7,
     "res": 4
    },
    "level9": {
-    "hp": 38,
-    "pow": 19,
+    "hp": 41,
+    "pow": 21,
     "skl": 16,
     "spd": 21,
     "def": 11,
@@ -2227,7 +2255,7 @@
    "second": "Great Knight",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2235,7 +2263,7 @@
    },
    "level3": {
     "hp": 23,
-    "pow": 8,
+    "pow": 10,
     "skl": 6,
     "spd": 8,
     "def": 6,
@@ -2243,7 +2271,7 @@
    },
    "level6": {
     "hp": 33,
-    "pow": 15,
+    "pow": 17,
     "skl": 10,
     "spd": 14,
     "def": 11,
@@ -2251,7 +2279,7 @@
    },
    "level9": {
     "hp": 41,
-    "pow": 20,
+    "pow": 22,
     "skl": 13,
     "spd": 18,
     "def": 14,
@@ -2264,7 +2292,7 @@
    "second": "Wyvern Lord",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2272,7 +2300,7 @@
    },
    "level3": {
     "hp": 23,
-    "pow": 8,
+    "pow": 10,
     "skl": 6,
     "spd": 8,
     "def": 6,
@@ -2280,7 +2308,7 @@
    },
    "level6": {
     "hp": 33,
-    "pow": 15,
+    "pow": 17,
     "skl": 10,
     "spd": 14,
     "def": 12,
@@ -2288,7 +2316,7 @@
    },
    "level9": {
     "hp": 41,
-    "pow": 20,
+    "pow": 22,
     "skl": 13,
     "spd": 18,
     "def": 15,
@@ -2301,7 +2329,7 @@
    "second": "Paladin",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2309,7 +2337,7 @@
    },
    "level3": {
     "hp": 24,
-    "pow": 10,
+    "pow": 12,
     "skl": 6,
     "spd": 6,
     "def": 6,
@@ -2317,7 +2345,7 @@
    },
    "level6": {
     "hp": 33,
-    "pow": 15,
+    "pow": 17,
     "skl": 9,
     "spd": 13,
     "def": 12,
@@ -2325,7 +2353,7 @@
    },
    "level9": {
     "hp": 41,
-    "pow": 21,
+    "pow": 23,
     "skl": 12,
     "spd": 16,
     "def": 17,
@@ -2338,7 +2366,7 @@
    "second": "Wyvern Lord",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2346,7 +2374,7 @@
    },
    "level3": {
     "hp": 24,
-    "pow": 10,
+    "pow": 12,
     "skl": 6,
     "spd": 6,
     "def": 6,
@@ -2354,7 +2382,7 @@
    },
    "level6": {
     "hp": 34,
-    "pow": 17,
+    "pow": 19,
     "skl": 9,
     "spd": 11,
     "def": 13,
@@ -2362,7 +2390,7 @@
    },
    "level9": {
     "hp": 42,
-    "pow": 23,
+    "pow": 25,
     "skl": 12,
     "spd": 14,
     "def": 18,
@@ -2375,7 +2403,7 @@
    "second": "Paladin",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2383,7 +2411,7 @@
    },
    "level3": {
     "hp": 24,
-    "pow": 10,
+    "pow": 12,
     "skl": 6,
     "spd": 6,
     "def": 7,
@@ -2391,7 +2419,7 @@
    },
    "level6": {
     "hp": 33,
-    "pow": 15,
+    "pow": 17,
     "skl": 10,
     "spd": 13,
     "def": 13,
@@ -2399,7 +2427,7 @@
    },
    "level9": {
     "hp": 41,
-    "pow": 21,
+    "pow": 23,
     "skl": 12,
     "spd": 17,
     "def": 17,
@@ -2412,7 +2440,7 @@
    "second": "Great Knight",
    "level1": {
     "hp": 17,
-    "pow": 4,
+    "pow": 6,
     "skl": 4,
     "spd": 4,
     "def": 3,
@@ -2420,7 +2448,7 @@
    },
    "level3": {
     "hp": 24,
-    "pow": 10,
+    "pow": 12,
     "skl": 6,
     "spd": 6,
     "def": 7,
@@ -2428,7 +2456,7 @@
    },
    "level6": {
     "hp": 34,
-    "pow": 17,
+    "pow": 19,
     "skl": 10,
     "spd": 11,
     "def": 13,
@@ -2436,7 +2464,7 @@
    },
    "level9": {
     "hp": 42,
-    "pow": 23,
+    "pow": 25,
     "skl": 12,
     "spd": 15,
     "def": 17,
