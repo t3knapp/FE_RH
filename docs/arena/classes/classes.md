@@ -32,8 +32,8 @@ flowchart LR
 | Mage | Anima | Hits also burn for 2 at the start of the next turn | Burns do not add up. A burn can down someone. | Mage M | 37 | Open from the first run |
 | Surgeon | Light, Staff | Heals a teammate beside them | Restores 5 + Pow health, instead of attacking that turn. | Monk | 68 | Open from the first run |
 | Trapper | Sword | Hides a snare or spikes nearby, and can still attack | Within 3 tiles, one a turn, three out at most. A snare does 3 and holds for a turn, spikes do 9. | Thief | 13 | Open from the first run |
-| Enchanter | Anima | Puts fire, frost or spark on a teammate's weapon, and can still attack | Lasts 2 hits, +2 damage each. Fire burns, frost stops movement for a turn, spark jumps 5 damage to a rival nearby. | Pupil (super) | 57 | Unlocks as you play |
-| Hexer | Dark | Curses a rival: cracked, blinded or lured, and can still attack | Lasts 2 turns. Cracked takes 5 more from every hit, blinded hits for half, lured must chase the Hexer. | Shaman M | 45 | Unlocks as you play |
+| Enchanter | Anima | Puts fire, frost or spark on a teammate's weapon, instead of attacking | The next 2 hits do 2 more damage each, so they can enchant one turn and attack the next. Fire burns, frost stops movement for a turn, spark jumps 5 damage to a rival nearby. | Pupil (super) | 57 | Unlocks as you play |
+| Hexer | Dark | Curses a rival: cracked, blinded or lured, instead of attacking | Lasts 2 turns, so they can curse one turn and hit the cracked rival the next. Cracked takes 5 more from every hit, blinded hits for half, lured must chase the Hexer. | Shaman M | 45 | Unlocks as you play |
 
 ## Promoted classes
 
@@ -64,25 +64,25 @@ Starters at level 1, promoted classes at level 3 (average over every way in).
 
 | Class | HP | Pow | Skl | Spd | Def | Res | Con | Mov |
 |---|---|---|---|---|---|---|---|---|
-| Blade | 16 | 3 | 5 | 6 | 1 | 0 | 8 | 5 |
+| Blade | 19 | 5 | 5 | 6 | 1 | 0 | 8 | 5 |
 | Crusher | 19 | 6 | 3 | 3 | 2 | 0 | 11 | 5 |
 | Shield | 21 | 4 | 3 | 2 | 5 | 0 | 13 | 4 |
-| Spear | 17 | 4 | 4 | 4 | 3 | 0 | 6 | 5 |
+| Spear | 17 | 6 | 4 | 4 | 3 | 0 | 6 | 5 |
 | Archer | 15 | 4 | 6 | 4 | 1 | 0 | 7 | 5 |
 | Mage | 13 | 4 | 4 | 4 | 0 | 3 | 6 | 5 |
 | Surgeon | 15 | 2 | 3 | 4 | 1 | 4 | 6 | 5 |
 | Trapper | 15 | 3 | 4 | 6 | 1 | 1 | 6 | 6 |
 | Enchanter | 14 | 3 | 3 | 4 | 1 | 3 | 5 | 5 |
 | Hexer | 15 | 4 | 3 | 3 | 1 | 3 | 7 | 5 |
-| Swordmaster | 21 | 6 | 10 | 11 | 3 | 2 | 9 | 6 |
-| Assassin | 21 | 7 | 8 | 11 | 3 | 2 | 8 | 6 |
-| Hero | 24 | 9 | 6 | 8 | 4 | 2 | 11 | 6 |
+| Swordmaster | 24 | 8 | 10 | 11 | 3 | 2 | 9 | 6 |
+| Assassin | 22 | 8 | 8 | 11 | 3 | 2 | 8 | 6 |
+| Hero | 25 | 10 | 6 | 8 | 4 | 2 | 11 | 6 |
 | Berserker | 25 | 12 | 5 | 7 | 3 | 2 | 13 | 6 |
 | Warrior | 24 | 11 | 7 | 6 | 4 | 2 | 13 | 6 |
 | General | 29 | 8 | 5 | 3 | 10 | 2 | 15 | 5 |
-| Great Knight | 26 | 10 | 6 | 5 | 8 | 1 | 13 | 6 |
-| Paladin | 25 | 8 | 6 | 7 | 8 | 2 | 11 | 7 |
-| Wyvern Lord | 24 | 10 | 6 | 6 | 7 | 1 | 11 | 7 |
+| Great Knight | 26 | 11 | 6 | 5 | 8 | 1 | 13 | 6 |
+| Paladin | 25 | 9 | 6 | 7 | 8 | 2 | 11 | 7 |
+| Wyvern Lord | 24 | 12 | 6 | 6 | 7 | 1 | 11 | 7 |
 | Sniper | 20 | 10 | 11 | 6 | 3 | 2 | 8 | 6 |
 | Ranger | 21 | 7 | 9 | 10 | 3 | 2 | 9 | 7 |
 | Rogue | 20 | 6 | 7 | 12 | 3 | 3 | 7 | 6 |
@@ -166,6 +166,17 @@ Tyler decided that the support Lord shares their class power with teammates in t
 | Rogue | Each teammate gets their own one a fight |
 | Necromancer | Each teammate gets their own one a fight, but only one risen rival stands at a time |
 
+## Fixes to test
+
+Proposals after the first simulations. They are not in the rules above.
+
+| Class | Fix |
+|---|---|
+| Mage Knight | As a legend, all three elements land only with their first hit each turn. Later hits carry one |
+| Warrior | +3 damage for each rival beside them, up from 2 |
+| General | They also take 2 less damage themselves. Shared, everyone in the square does too |
+| Paladin | After attacking they can move their full distance again, not only what is left. Shared, a teammate hits beside the Lord and gets well clear |
+
 ## Depends on something undecided, or needs watching
 
 | Class | Depends on | To watch |
@@ -173,10 +184,10 @@ Tyler decided that the support Lord shares their class power with teammates in t
 | Trapper | traps and troubles in the final fight rules | - |
 | Enchanter | traps and troubles in the final fight rules | - |
 | Hexer | traps and troubles in the final fight rules | - |
-| Assassin | a price that fits the encore, which is the same prize | Close to a free encore |
+| Assassin | a price that fits the encore, which is the same prize | Close to a free encore, but about average in the simulator |
 | Berserker | - | Healing them makes them weaker, which should feel like a choice |
-| General | - | A legend with three teammates packed around them may never lose |
+| General | - | Adds almost nothing as a second class in the simulator. The legend only brings a weak class up to average |
 | Sage | - | Doubles every curse and enchantment |
-| Mage Knight | traps and troubles in the final fight rules | All three at once is three troubles, which would undo a rival alone in Dirty Tricks |
+| Mage Knight | traps and troubles in the final fight rules | The legend is too strong: teams with one won 84 to 98% in the simulator, where 65% is average |
 | Bishop | - | Overlaps with the Priest past |
-| Necromancer | a fifth body on your side | The one most likely to be too strong |
+| Necromancer | - | Not too strong in the simulator. Sharing it with the support Lord is not tested yet |

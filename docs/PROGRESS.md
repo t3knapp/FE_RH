@@ -13,6 +13,8 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
+2026-12-29 - Put the simulator's four fixes in the classes as working numbers (Blade and Spear stronger, Hexer and Enchanter do a trick or attack). Listed fixes to test for Mage Knight, Warrior, General and Paladin. Next: simulate those and the support Lord, then Tyler.
+
 2026-12-29 - Retuned Bishop, Valkyrie, Sage and Ranger so no class is a useless pick on the support Lord, who shares their class power with the square around them. Next: simulate them, Necromancer first.
 
 2026-12-29 - Tyler settled the level 6 pick (a class turned down at level 3) and wants a visible change at every pick. Listed the art that takes in `docs/arena/classes/looks.md`. Nothing drawn. Next: Tyler on how far the champion look goes, and the simulation results.

@@ -1,6 +1,6 @@
 # How the numbers work
 
-**Nothing here has been played.** Tyler decided what is marked. The rest is a proposal.
+**Nobody has played this.** Tyler decided what is marked. The rest is a proposal. The simulator tested the classes, and the Blade, Spear, Hexer and Enchanter carry its fixes as working numbers.
 
 ## What each stat does
 
@@ -36,9 +36,9 @@ The average over all 60 ways through the paths:
 | Level | HP | Pow | Skl | Spd | Def | Res |
 |---|---|---|---|---|---|---|
 | 1 | 16 | 4 | 4 | 4 | 2 | 1 |
-| 3 | 22 | 8 | 6 | 7 | 4 | 4 |
+| 3 | 22 | 9 | 6 | 7 | 4 | 4 |
 | 6 | 31 | 15 | 11 | 13 | 8 | 6 |
-| 9 | 39 | 20 | 13 | 17 | 11 | 9 |
+| 9 | 39 | 21 | 13 | 17 | 11 | 9 |
 
 ## The fight
 
