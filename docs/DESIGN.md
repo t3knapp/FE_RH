@@ -48,7 +48,8 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 ### Fights ([rules](arena/COMBAT.md), [Dirty Tricks](arena/DIRTY_TRICKS.md))
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
 - **Two sets to choose from:** [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM) ("seems kinda fun", but too free) and [Dirty Tricks](https://claude.ai/artifact/WcC5Dw8YfpGfJUQrEAdpXo) ("seems alright", the buffer may be weak).
-- **Now: [Bad Blood](arena/BAD_BLOOD.md),** both sets combined, plus poison as a build ([play it](https://claude.ai/artifact/M6qP8bkp3oEjvdRF897vfV)). Tyler wants the Dirty Tricks part and damage over time builds, and is keeping off balance "for now, we will try it out".
+- **Now: [Low Blows](arena/LOW_BLOWS.md),** both sets combined ([play it](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)). Tyler wants the Dirty Tricks part, and is keeping off balance "for now, we will try it out".
+- **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md).
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
 - **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 

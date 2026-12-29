@@ -13,9 +13,9 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
-2026-12-29 - Drafted Bad Blood (`docs/arena/BAD_BLOOD.md`), the combined fight rules with poison as a build, and made it playable. Running away loses in the simulated fights. Next: Tyler plays it.
+2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Next: Tyler plays it.
 
-2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. Next: simulate a new Valkyrie power, then Tyler.
+2026-12-29 - Put the simulator's fixes in the classes as working numbers: Blade and Spear stronger, Hexer and Enchanter do a trick or attack, small gains for Warrior, General and Paladin, and a limit on the Mage Knight's legend. The Valkyrie then got a simpler power that also works for the support Lord. The Mage Knight's element now comes only with the first hit each turn. Next: Tyler on the working numbers.
 
 2026-12-29 - Retuned Bishop, Valkyrie, Sage and Ranger so no class is a useless pick on the support Lord, who shares their class power with the square around them. Next: simulate them, Necromancer first.
 

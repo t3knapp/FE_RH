@@ -1376,9 +1376,9 @@
     "def": 3,
     "res": 0
    },
-   "power": "Their own attacks always carry fire, frost or spark",
-   "legend": "Two at once with their first hit each turn",
-   "rule": "They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage.",
+   "power": "Their first hit each turn carries fire, frost or spark",
+   "legend": "That hit carries two of them",
+   "rule": "They choose which each turn, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage.",
    "promotes_to": [],
    "promotes_from": [
     "Mage",
@@ -1389,7 +1389,7 @@
    "slot": 41,
    "unlock": "",
    "needs": "traps and troubles in the final fight rules",
-   "watch": "All three elements at once won about 91% in the simulator, so the legend carries two. That wins 78%, level with their other legends",
+   "watch": "Still a little ahead as an Enchanter's pick in the simulator: 78%, against about 69% for Sage and 64% for Valkyrie",
    "champion_outfit": "Short cape and a crest on the horse",
    "lends_color": "red",
    "battle_frames": 168,
@@ -1499,9 +1499,9 @@
     "def": 2,
     "res": 2
    },
-   "power": "After they act, one teammate beside them hits 3 harder this turn",
-   "legend": "Reaches anyone on the sand",
-   "rule": "Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate.",
+   "power": "Teammates beside them hit 3 harder",
+   "legend": "So does every teammate on the sand",
+   "rule": "Always on, with no action needed. Not themselves, and two Valkyries do not add up.",
    "promotes_to": [],
    "promotes_from": [
     "Surgeon",
@@ -1516,7 +1516,7 @@
    "champion_outfit": "Winged helmet and a long veil",
    "lends_color": "brown",
    "battle_frames": 25,
-   "fix_to_test": "Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {

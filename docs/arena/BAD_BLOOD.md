@@ -1,14 +1,16 @@
 # Bad Blood
 
-**The combined set, first version, 2026-12-29. A proposal, not yet played by Tyler.** Play it: [Bad Blood](https://claude.ai/artifact/M6qP8bkp3oEjvdRF897vfV). Pick four of six fighters, two of them with poisoned weapons.
+**Shelved by Tyler, 2026-12-29.** After playing it: "Hmm poison seems strong", then "idk if we keep it. Shelve the idea". The rest of the set lives on as [Low Blows](LOW_BLOWS.md). This page keeps the poison rules and what the tests found, in case it comes back.
 
-It joins the good halves of [Encore](COMBAT.md) and [Dirty Tricks](DIRTY_TRICKS.md), which stay stored as they were played.
+The version Tyler played is still there: [Bad Blood](https://claude.ai/artifact/M6qP8bkp3oEjvdRF897vfV).
+
+**If it comes back, start weaker.** In the mockup the poisoned weapons gave up nothing, though the rule below says they should hit 2 softer. Ideas not finished testing: only a *teammate's* hit sets it off, or a double strike poisons once.
 
 | Part | Where it stands |
 |---|---|
 | Triangle, speed, special weapons, base criticals | Decided by Tyler |
 | Traps, enchanted weapons, curses, three troubles | "Yeah dirty tricks sounds good" |
-| Poison and damage over time as builds | Tyler asked for it. The rules below are Claude's |
+| Poison and damage over time as builds | Tyler asked for it, played it and shelved it |
 | Off balance | "Keep off balance for now, we will try it out" |
 | Encore and sure criticals for roar | Proposed, no answer yet |
 | Shoving | Left out of this set. Tyler hasn't decided |
@@ -110,7 +112,7 @@ Won with no, some and all fighters holding poison, at the working numbers above 
 | Sailor | Leftover damage carries on, but the poison doesn't |
 | Thief | Picks up a poisoned weapon nobody else in the team could use |
 
-**The Beastmaster.** The Venomous form in [HOUSES.md](HOUSES.md) can use these rules, in place of 3 damage for two turns that never adds up. **Its legend needs changing:** it makes poison last until the fight ends, and poison that never fades is the version where running away worked (68%). A replacement to try: its bites also poison everyone beside the target. The Slow Death pack then wins by pinning rivals and biting again, not by waiting.
+**The Beastmaster.** The Venomous form in [HOUSES.md](HOUSES.md) has its own simpler poison, 3 damage for two turns. If this version returns, its legend must change: poison that lasts until the fight ends is the version where running away worked (68%).
 
 ## Not known yet
 
