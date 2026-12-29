@@ -126,10 +126,10 @@ class Starters(unittest.TestCase):
 
 
 class Tricks(unittest.TestCase):
-    def trapped(self, kind, can=("Trapper",), **who):
+    def trapped(self, kind, can=("Trapper",), attacked=True, **who):
         f = fight(you(1, 3, can, mv=0), foe(5, 3, **who))
         f.act(f.units[0], (0, 1, 3, None), (kind, (3, 3)))
-        f.units[0].ans = False
+        f.units[0].ans, f.attacked = False, attacked
         f.side(True)
         return f, f.units[1]
 
@@ -142,6 +142,15 @@ class Tricks(unittest.TestCase):
         f.units[0].hp = 30
         f.side(True)
         self.assertEqual((r.x, r.still), (3, False), "held for one turn of theirs")
+
+    def test_traps_and_fire_pay_on_the_rivals_turn_only_if_you_attacked(self):
+        """CROWD.md, "The roar", version 1: hiding behind them earns nothing."""
+        self.assertEqual([self.trapped("spikes", attacked=a, hp=9)[0].roar for a in (True, False)], [5, 3])
+        for attacked, roar in ((True, 4), (False, 3)):
+            f = fight(you(1, 3), foe(6, 3, hp=5), foe(6, 6))
+            f.units[1].tr, f.attacked = {"burning": 2}, attacked
+            f.side(True)
+            self.assertEqual((f.units[1].hp, f.roar), (0, roar))
 
     def test_traps_can_down_a_rival_and_disarm_one(self):
         f, r = self.trapped("spikes", hp=9)

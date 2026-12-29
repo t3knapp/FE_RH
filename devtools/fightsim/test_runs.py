@@ -158,6 +158,22 @@ class Roar(unittest.TestCase):
             f.mechanic.after_side(f, False)
             self.assertEqual(f.notes["encores"], int(buys), far)
 
+    def test_thinking_ahead_pays_only_for_what_helps(self):
+        """It pays to win or to stay alive, and keeps 5 when that is what saves somebody."""
+        f = self.fight("thinks ahead", 4, (2, 1, 10), off=False)
+        f.mechanic.after_side(f, False)
+        self.assertEqual((f.notes["encores"], f.over()), (1, True), "an encore that ends the fight")
+        f = self.fight("thinks ahead", 5, (2, 1, 90), hp=5, off=False)
+        f.units[0].mv = 0
+        f.mechanic.after_side(f, False)
+        self.assertEqual(f.notes["encores"], 0, "they are about to fall, and 5 saves them")
+        for health, roar in ((40, 4), (90, 5)):  # a win, or a noble who falls next turn unless the crowd saves them
+            f = self.fight("thinks ahead", 5 if health > 40 else 6, (2, 1, health), hp=5)
+            f.units[0].mv = 0
+            u, move, *more = f.choose([f.units[0]])
+            f.go(u, move, *more)
+            self.assertEqual(f.roar >= 5, health > 40)
+
     def test_the_highest_roar_of_a_fight_is_kept(self):
         f = self.fight("saves roar", 6, (2, 1, 5), off=False)
         f.rnd = type("Dice", (), {"random": lambda _: 0.0})()
