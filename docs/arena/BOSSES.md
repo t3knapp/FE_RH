@@ -12,6 +12,8 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 | **The Favorite** | The crowd is theirs too, and buys them extra turns | Can you win before the crowd does it for them? |
 | **The Old Champion** | You built them | How good was your last team? |
 
+**Each boss now has [a stage of their own to try](BOSS_STAGES.md),** asked for by Tyler. If Tyler likes them, they replace the arenas named below.
+
 ## Rules for all of them
 
 - **One bent rule each,** in one sentence on the road map from the circuit's first day. Everything else works as in any fight: your roar, criticals, tricks, the verdict.

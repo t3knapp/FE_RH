@@ -1,6 +1,6 @@
 # Bad Footing: five arenas
 
-**A proposal, for Tyler to pick from: [play it](https://claude.ai/artifact/Y2NwQhQE6zkE67PCXd1nNG).** Tyler, 2026-12-29: "Pocket sand is alright, maps will need to be a bit cooler as we go on, that is super open." Read as: too little on the map to fight around.
+**Tyler, 2026-12-29: "Dude those levels are sick. I want more."** The numbers are still proposals. [Play it](https://claude.ai/artifact/Y2NwQhQE6zkE67PCXd1nNG). Tyler, 2026-12-29: "Pocket sand is alright, maps will need to be a bit cooler as we go on, that is super open." Read as: too little on the map to fight around.
 
 The fight is [Pocket Sand](POCKET_SAND.md) on a slightly bigger board, 9 by 8 tiles. Real arenas are 15 by 10, so the layouts would be stretched. None of these need shoving.
 
@@ -38,4 +38,4 @@ The fight is [Pocket Sand](POCKET_SAND.md) on a slightly bigger board, 9 by 8 ti
 
 ## Left out
 
-Rivals don't push pillars or turn winches yet. None of these is matched to a [boss](BOSSES.md) so far.
+Rivals don't push pillars or turn winches yet. The bosses have [stages of their own](BOSS_STAGES.md).

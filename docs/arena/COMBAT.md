@@ -18,7 +18,8 @@ Tyler wants several ways to fight, stored by name, to compare by playing.
 | **[Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP)** | Encore and Dirty Tricks together, without poison | "Demo is fine." [LOW_BLOWS.md](LOW_BLOWS.md) |
 | **[Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2)** | Low Blows with a Lord on your side, the version 1 roar rules, and three Chants to pick | "Seems good! Fights are hard haha." [CHANTS.md](CHANTS.md) |
 | **[Pocket Sand](https://claude.ai/artifact/FWP7XoHRzRHYgmh26bSYmw)** | Full Voice with a bag of one-use items and a Witch who curses your team | "Alright, maps will need to be a bit cooler as we go on." [POCKET_SAND.md](POCKET_SAND.md) |
-| **[Bad Footing](https://claude.ai/artifact/Y2NwQhQE6zkE67PCXd1nNG)** | Pocket Sand in five arenas, from calm to wild | New, waiting for Tyler to pick. [BAD_FOOTING.md](BAD_FOOTING.md) |
+| **[Bad Footing](https://claude.ai/artifact/Y2NwQhQE6zkE67PCXd1nNG)** | Pocket Sand in five arenas, from calm to wild | "Dude those levels are sick." [BAD_FOOTING.md](BAD_FOOTING.md) |
+| **[Main Event](https://claude.ai/artifact/DYSc5Vr9VDEC2AaV5ieJzW)** | The five bosses, each on a stage of their own | New, waiting for Tyler to play it. [BOSS_STAGES.md](BOSS_STAGES.md) |
 
 Tyler said "meh" to secret stances, stamina, and an arena that does the killing.
 
