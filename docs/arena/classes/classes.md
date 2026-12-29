@@ -55,7 +55,7 @@ flowchart LR
 | Druid | Draining | Dark, Anima, Staff | Heals for half the damage they deal | Heals for all of it, even past full health | Past full health stops at the 63 the game can store. | Druid M | 47 |
 | Mage Knight | Elements | Anima, Staff | Their own attacks always carry fire, frost or spark | Two at once with their first hit each turn | They choose with each attack, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
 | Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival | Gets one fallen teammate back up, once a fight | The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
-| Valkyrie | Encouragement | Light, Staff | After they act, one teammate beside them hits 3 harder this turn | Reaches anyone on the sand | Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate. | Valkyrie | 76 |
+| Valkyrie | Encouragement | Light, Staff | Teammates beside them hit 3 harder | So does every teammate on the sand | Always on, with no action needed. Not themselves, and two Valkyries do not add up. | Valkyrie | 76 |
 | Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. | Necromancer | 79 |
 
 ## Stats
@@ -172,7 +172,7 @@ Proposals after the simulations. They are not in the rules above.
 
 | Class | Fix |
 |---|---|
-| Valkyrie | Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it |
+| Mage Knight | Only their first hit each turn carries fire, frost or spark. The legend stays at two elements on that hit. The current power puts an Enchanter who picks it far ahead of the other choices in the simulator |
 
 ## Depends on something undecided, or needs watching
 

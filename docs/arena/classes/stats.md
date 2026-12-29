@@ -1,6 +1,6 @@
 # How the numbers work
 
-**Nobody has played this.** Tyler decided what is marked. The rest is a proposal. The simulator tested the classes, and the Blade, Spear, Hexer, Enchanter, Warrior, General, Paladin and Mage Knight carry its fixes as working numbers.
+**Nobody has played this.** Tyler decided what is marked. The rest is a proposal. The simulator tested the classes, and the Blade, Spear, Hexer, Enchanter, Warrior, General, Paladin, Mage Knight and Valkyrie carry its fixes as working numbers.
 
 ## What each stat does
 

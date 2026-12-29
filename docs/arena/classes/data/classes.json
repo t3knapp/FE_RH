@@ -1393,7 +1393,7 @@
    "champion_outfit": "Short cape and a crest on the horse",
    "lends_color": "red",
    "battle_frames": 168,
-   "fix_to_test": "",
+   "fix_to_test": "Only their first hit each turn carries fire, frost or spark. The legend stays at two elements on that hit. The current power puts an Enchanter who picks it far ahead of the other choices in the simulator",
    "shared": "As written"
   },
   {
@@ -1499,9 +1499,9 @@
     "def": 2,
     "res": 2
    },
-   "power": "After they act, one teammate beside them hits 3 harder this turn",
-   "legend": "Reaches anyone on the sand",
-   "rule": "Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate.",
+   "power": "Teammates beside them hit 3 harder",
+   "legend": "So does every teammate on the sand",
+   "rule": "Always on, with no action needed. Not themselves, and two Valkyries do not add up.",
    "promotes_to": [],
    "promotes_from": [
     "Surgeon",
@@ -1516,7 +1516,7 @@
    "champion_outfit": "Winged helmet and a long veil",
    "lends_color": "brown",
    "battle_frames": 25,
-   "fix_to_test": "Teammates beside them always hit 3 harder, with no action needed. As a legend, everyone on the sand. The current power adds nothing when the support Lord shares it",
+   "fix_to_test": "",
    "shared": "As written"
   },
   {
