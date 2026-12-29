@@ -92,6 +92,14 @@ class Each(unittest.TestCase):
         f.harm(f.units[-1], 9)  # a splash, a trap, fire or an undoing
         self.assertEqual(f.sand, ((3, 2, "sword"),))
 
+    def test_a_blow_whose_undoing_downs_its_target_drops_one_weapon(self):
+        f = fight("Thief", 2, TEAM, ((3, 2),), hp=30)
+        you, foe = f.units[3:]
+        foe.tr = {"cracked": 2, "blinded": 2}
+        you.ench, you.left = "fire", 1
+        f.blow(you, foe, False)
+        self.assertEqual((foe.hp <= 0, f.sand), (True, ((3, 2, "sword"),)))
+
     def test_soldiers_strike_along_only_with_an_attack(self):
         f = fight("Soldier", 3, ((1, 1), (1, 2), (3, 3), (2, 2)), ((3, 2),), k="lance", hp=200)
         f.units[3].can = frozenset(["Hexer"])
