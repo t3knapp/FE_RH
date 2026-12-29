@@ -258,9 +258,11 @@ The sand matters early. There may be only one pack before fight 3, which is two 
 | **Crit weapons** | Frenzied | +15 critical chance, criticals hit for triple | Criticals also strike everyone beside the target |
 | **Bows and thrown weapons** | Spitter | One more tile of reach | Two more |
 | **Reavers** | Turncoat | Always wins the triangle against swords, lances and axes | And those it beats can't hit back |
-| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Until the fight ends |
+| **Poisoned weapons** | Venomous | 3 more damage on each of the next two turns | Its bites also poison everyone beside the target |
 | **Tomes** | Runed | Hits resistance instead of defense | Magic does half damage to it |
 | **Staves** | Leech | Heals for half the damage it deals | The rest of the pack heals too |
+
+**Poison may change.** The fight rules draft has a poison that adds up and then fades. If Tyler picks it, the Venomous form uses the same one. Its legend no longer lasts until the fight ends, because poison that never fades made running away nearly as good as attacking in simulated fights (68% wins against 76%).
 
 The class thread went over these forms. They gain the same stats as any class change, and criticals stay under the same ceiling as everyone else's.
 
