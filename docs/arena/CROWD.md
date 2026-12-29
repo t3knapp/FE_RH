@@ -28,6 +28,7 @@ Good Fire Emblem play is often slow: stand in a doorway and let them come. In an
 | You spare a beaten captain | -1 |
 
 - **They add up.** A critical that downs someone gives 2.
+- **A critical you paid for earns nothing for being a critical,** only for the down. Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure."
 - **Hitting back never pays,** not even with a critical or when it downs them. That kills turtling.
 - **What traps and fire do on the rivals' turn pays only if someone of yours attacked that turn,** so hiding behind them earns nothing.
 - **Tricks alone don't count as attacking.**

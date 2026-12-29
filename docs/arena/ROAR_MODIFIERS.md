@@ -9,7 +9,10 @@ You buy them during a run and they change what the crowd does for you, a bit lik
 - **Extra turns stay at one a turn, whatever you own.** "Yeah extra turns at one for sure."
 - **Three slots to start.** "Yeah have maybe 3 slots to start."
 
-**Everything else here is a proposal,** names included. Prices belong with the shop in [RUN.md](RUN.md) and aren't set.
+- **The twelve below are the starting list.** "All sound okay for a start, grade them in the sim and tier them accordingly."
+- **Five tiers, the same as for loot:** common (white), uncommon (green), rare (blue), legendary (yellow), relic (red).
+
+**Still open:** which tier each one is in, until they are graded, and a better name than "modifiers". Prices belong with the shop in [RUN.md](RUN.md) and aren't set.
 
 ## Why the game needs them
 
@@ -66,9 +69,9 @@ A computer played Low Blows 100 times a case, with two teams. Up to 10 points of
 - **Nothing adds roar at the start of a fight,** for the same reason.
 - **Discounts don't add up.** The biggest one counts.
 - **A hit is halved only once,** so Shields Up and Boo can't cut it to a quarter.
-- **No cheaper sure crit.** One that downs someone pays 2 roar back, so at a price of 2 it would be free. Tyler wants a sure crit to cost something.
-- **Headliner is the first to test.** A lucky crit that downs someone pays its whole price back. It works once a turn.
+- **No cheaper sure crit.** Tyler wants a sure crit to cost something, and one that downs someone already pays 1 back.
+- **Headliner is the first to test.** A lucky crit that downs someone still pays its whole price back. It works once a turn.
 
-**Open, waiting for Tyler:** a sure crit costs 3, but the Hero class gets 4 back when it downs someone, even without modifiers. Suggested fix: a crit you paid for earns nothing for being a crit, only for the down.
+**A crit you paid for earns nothing for being a crit.** Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure." It still earns 1 for a down. Before that, a Hero got 4 roar back for 3.
 
 **The house where roar is the team's life** needs its own check. There, every discount and every way to earn is also healing.
