@@ -20,7 +20,7 @@ BIG = (3, 6, 9)  # the fights that end a circuit
 FULL = 4
 CASES = {name: case for name, case in stages.CASES.items() if not case.short}
 # How tough the rivals of each fight are. From --tune
-TOUGH = (1,) * 9
+TOUGH = (.51, .61, 1.15, 1.09, 1.09, 1.54, 1.23, 1.17, 1.42)
 
 
 @dataclass(frozen=True)
@@ -197,10 +197,11 @@ if __name__ == "__main__":
     cli.add_argument("--scale", type=float, default=1, help="every rival this much tougher")
     cli.add_argument("--simple", action="store_true", help="your side takes the best-looking hit and never thinks ahead")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH for these win rates, such as .95 .8")
+    cli.add_argument("--fight", type=int, choices=range(1, 10), nargs="+", default=list(range(1, 10)), help="with --tune, which fights")
     args = cli.parse_args()
     with Pool() as pool:
         if args.tune:
-            for fight in range(1, 10):
+            for fight in args.fight:
                 tough, won = tune(pool, fight, args.tune[fight in BIG])
                 print(f"fight {fight}: {tough} ({won:.0%} won)", flush=True)
         else:
