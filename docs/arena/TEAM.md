@@ -112,4 +112,4 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 
 Better weapons, and all five tiers, are in [REWARDS.md](REWARDS.md). Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
 
-Charms, trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).
+Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md). Trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).

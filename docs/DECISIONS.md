@@ -13,7 +13,7 @@
 - **Decided by Tyler:** "Yeah definitely no tests for markdown and doc changes"
 - **Why:** GitHub gives private repositories a limited number of free test minutes, and about 60% of ours went on changes to documents alone
 - **Exception:** the tests still run when `docs/arena/classes/data/` changes, because the fight simulator reads the class stats from there
-- **Not decided:** testing on one version of Python instead of two
+- **Also, not decided by Tyler:** the tests run on Python 3.13 only, not 3.11 as well. Claude's call, because both versions ran the same tests. Easy to undo
 
 ## 2026-12-29 - Steel is the floor, no poison, and a shop for basics
 

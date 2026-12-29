@@ -1,6 +1,6 @@
 # Builds, custom weapons and charms
 
-> **Older draft.** The weapons and charms that made it into gear packs are in [PACKS.md](PACKS.md), which wins where the two differ. Tempering is proposed to go ([REWARDS.md](REWARDS.md)).
+> **Older draft.** The weapons and charms that made it into gear packs are in [PACKS.md](PACKS.md), and the other charms are in [CHARMS.md](CHARMS.md). Those two win where they differ from this. Tempering is proposed to go ([REWARDS.md](REWARDS.md)).
 
 Tyler, 2026-12-28: "The builds are gonna require custom items and some new mechanics I think."
 

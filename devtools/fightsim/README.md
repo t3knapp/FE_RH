@@ -1,6 +1,6 @@
 # Fight simulator
 
-Compares combat rules by playing the same random fights under each one. A design tool, not hack code. Python 3.11 or newer, nothing to install.
+Compares combat rules by playing the same random fights under each one. A design tool, not hack code. Written for Python 3.11 or newer and tested on 3.13, nothing to install.
 
 Run these from this folder:
 
