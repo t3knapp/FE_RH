@@ -1,5 +1,6 @@
 """A small arena fight simulator for comparing rules. See README.md in this folder."""
 
+import argparse
 import copy
 import random
 from multiprocessing import Pool
@@ -44,8 +45,10 @@ class Fight:
     planner: your side plays out each choice through the rivals' reply, instead of taking the best-looking hit.
     """
 
+    unit = Unit
+
     def __init__(s, units, mechanic, seed, planner=False):
-        s.units = [Unit(*u) for u in units]
+        s.units = [s.unit(*u) for u in units]
         s.mechanic, s.rnd, s.planner = mechanic, random.Random(seed), planner
         s.plan_rnd = random.Random(seed + 1)  # apart, so planning never changes the real dice
         s.roar, s.turn, s.dead, s.saved = 3, 1, 0, 0
@@ -112,7 +115,12 @@ class Fight:
         trips = not b.off and not b.br and (BEATS.get(a.k) == b.k or s.caught(a, x, y, b))
         return dmg, graze, pct, trips
 
+    def spared(s, b):
+        """Would the crowd save this fighter of yours?"""
+        return s.roar >= 5
+
     def blow(s, a, b, reply):
+        """a strikes b. Returns the damage and whether it was a crit."""
         crit, luck = s.sure(a, b, reply), s.luck(a, b)
         dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b, reply)
         solid = s.rnd.random() * 100 < pct
@@ -121,7 +129,8 @@ class Fight:
         elif solid and not crit and luck and s.rnd.random() * 100 < luck:
             full = s.full(a, b)
             crit, dmg = True, full if b.br else full * 2
-        b.hp -= dmg if solid else graze
+        hurt = dmg if solid else graze
+        b.hp -= hurt
         b.br = False
         b.off = False
         if b.hp > 0 and solid and trips:
@@ -131,11 +140,16 @@ class Fight:
             s.roar = min(10, s.roar + gain)
             s.cheered |= gain > 0
         if b.hp <= 0 and not b.foe:
-            if s.roar >= 5:
+            if s.spared(b):
                 s.saved += 1
             else:
                 s.dead += 1
                 s.first_lost |= b is s.units[0]
+        return hurt, crit and solid
+
+    def pull(s, u, x, y):
+        """Anything that makes this tile better to stand on, for rules that need it."""
+        return 0
 
     def options(s, u):
         """The best-looking way to hit each rival in reach, and to brace: {rival or None: move}.
@@ -147,7 +161,8 @@ class Fight:
         for x, y in s.reach(u):
             d = [abs(f.x - x) + abs(f.y - y) for f in foes]
             danger = sum(g <= f.mv + RANGE.get(f.k, (1,))[-1] for g, f in zip(d, foes))
-            v = -min(d) - danger * .3
+            pull = s.pull(u, x, y)
+            v = -min(d) - danger * .3 + pull
             if None not in top or v > top[None][0]:
                 top[None] = (v, x, y, None)
             for g, b in zip(d, foes):
@@ -156,7 +171,7 @@ class Fight:
                 dmg, graze, pct, trips = s.forecast(u, x, y, b)
                 sure, luck = s.sure(u, b), s.luck(u, b) / 100
                 blows = 2 if u.spd - b.spd >= TWICE else 1
-                v = 20 + blows * (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
+                v = 20 + pull + blows * (pct * dmg + (100 - pct) * graze) / 100 - danger * .6
                 v += (15 * pct / 100 if dmg * blows >= b.hp else 0) + (5 * pct / 100 if trips else 0) + (6 if sure else 0)
                 if luck and not sure:
                     v += pct * luck * (dmg + (15 if dmg < b.hp <= dmg * 2 else 0)) / 100
@@ -251,7 +266,7 @@ class Fight:
 
     def result(s):
         won = bool(s.live(False)) and not s.live(True)
-        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "first lost": int(s.first_lost), **s.notes}
+        return {"win": won, "lost": s.dead, "saved": s.saved, "turns": s.turn, "roar": s.roar, "unfinished": int(not s.over()), "first lost": int(s.first_lost), **s.notes}
 
 
 class Mechanic:
@@ -313,17 +328,30 @@ def difference(results, a, b, key):
     return mean(d), 1.96 * stdev(d) / len(d) ** 0.5
 
 
+def versus(a, b):
+    """The average of a, and how far that is from b over the same fights, with its 95% margin, in percent."""
+    d = [x - y for x, y in zip(a, b)]
+    return f"{mean(a):.0%} ({mean(d) * 100:+.0f} ±{196 * stdev(d) / len(d) ** 0.5:.0f})"
+
+
+def fights(text):
+    """For argparse: a margin of error needs at least two fights."""
+    if not text.isdecimal() or int(text) < 2:
+        raise argparse.ArgumentTypeError("give a whole number of fights, 2 or more")
+    return int(text)
+
+
 def print_table(results, extra=()):
     """extra: names of counters from fight.notes to average in columns of their own."""
     n = len(next(iter(results.values())))
     width = max(map(len, results)) + 2
     print(f"{n} matchups. Margin of error on a win rate: about {98 / n ** 0.5:.1f} points\n")
-    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}" + "".join(f"{e:>16}" for e in extra))
+    print(f"{'':{width}}{'win':>7}{'lost per fight':>16}{'lost per win':>14}{'end roar':>10}{'turns':>7}{'unfinished':>12}" + "".join(f"{e:>16}" for e in extra))
     for name, v in results.items():
         wins = [q for q in v if q["win"]]
         lost = sum(q["lost"] for q in wins) / max(1, len(wins))
         print(
-            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}"
+            f"{name:{width}}{len(wins) / n:7.1%}{mean(q['lost'] for q in v):16.2f}{lost:14.2f}{mean(q['roar'] for q in v):10.1f}{sum(q['turns'] for q in v) / n:7.2f}{mean(q['unfinished'] for q in v):12.1%}"
             + "".join(f"{sum(q.get(e, 0) for q in v) / n:16.2f}" for e in extra)
         )
 

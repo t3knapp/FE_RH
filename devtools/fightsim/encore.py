@@ -2,7 +2,7 @@
 
 import argparse
 
-from fight import Crits, Mechanic, compare, difference, print_flips, print_table
+from fight import Crits, Mechanic, compare, difference, fights, print_flips, print_table
 
 
 class Encore(Mechanic):
@@ -15,6 +15,8 @@ class Encore(Mechanic):
     """
 
     def __init__(self, first=1, last=99, cost=3, need=3, earned=False, tired=False, answered=False, roar=3, crits=None):
+        if need < cost:
+            raise ValueError(f"an encore that costs {cost} roar cannot need only {need}")
         self.first, self.last, self.cost, self.need = first, last, cost, need
         self.earned, self.tired, self.answered = earned, tired, answered
         self.roar, self.crits = roar, crits
@@ -86,7 +88,7 @@ CRIT_VARIANTS = {
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Compare encore rules over random matchups.")
-    cli.add_argument("matchups", nargs="?", type=int, default=5000)
+    cli.add_argument("matchups", nargs="?", type=fights, default=5000)
     cli.add_argument("--unlike", action="store_true", help="the two sides get different random fighters")
     cli.add_argument("--extra", type=int, default=0, help="how many more fighters the rivals bring")
     cli.add_argument("--planner", action="store_true", help="your side thinks ahead (about 40 times slower)")
