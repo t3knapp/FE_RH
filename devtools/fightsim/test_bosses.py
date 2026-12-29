@@ -346,9 +346,10 @@ class Crowdpleaser(unittest.TestCase):
 
     def test_running_dry_between_turns_ends_it_too(self):
         f = self.make()
-        f.roar, f.turn = 0, 2
-        f.side(False)
-        self.assertTrue(f.over())
+        f.roar = 0
+        self.assertFalse(f.over())
+        f.dawn()
+        self.assertTrue(f.over(), "before anyone moves")
 
     def test_a_shield_beside_them_takes_one_off(self):
         f = self.make()
