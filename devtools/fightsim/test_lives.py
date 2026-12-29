@@ -157,6 +157,28 @@ class Each(unittest.TestCase):
         f.blow(f.units[3], f.units[-1], False)
         self.assertEqual([u.hp - 50 for u in f.units[:4]], [12, 12, 0, 0])
 
+    def test_brawler_third_round_gives_the_whole_team_attack_below_three_quarters(self):
+        for count, hp, damage in ((3, 67, [25] * 4), (3, 68, [20] * 4), (2, 44, [25, 25, 20, 20]), (2, 67, [20] * 4)):
+            f = fight("Brawler", count, TEAM, ((3, 2),), luck=True, hp=hp, old="third round")
+            self.assertEqual([f.full(u, f.units[-1]) for u in f.units[:4]], damage, (count, hp))
+            self.assertEqual(f.luck(f.units[3], f.units[-1]), 0, "no crit bonus any more")
+
+    def test_priest_third_round_also_guards_the_team_until_its_next_turn(self):
+        for count, hurt in ((3, 17), (2, 20)):
+            f = fight("Priest", count, TEAM, ((3, 2),), roar=10, hp=50, old="third round")
+            you, foe = f.units[3:]
+            self.assertEqual(f.full(foe, you), 20, "nothing paid yet")
+            foe.off = True
+            f.blow(you, foe, False)
+            self.assertEqual((f.units[0].hp, f.units[3].hp), (62, 62 if count == 3 else 50))
+            self.assertEqual([f.full(foe, u) for u in f.units[:4]], [hurt] * 4)
+            foe.hp, foe.off = 50, True
+            f.blow(you, foe, False)
+            self.assertEqual(f.full(foe, you), hurt, "spending twice doesn't add up")
+            self.assertEqual(f.full(you, foe), 20, "and it guards only your side")
+            f.side(True)
+            self.assertEqual(f.full(foe, you), 20, "your next turn")
+
     def test_performer_pays_once_each_a_fight_on_your_turn(self):
         f = fight("Performer", 2, TEAM, ((3, 2), (2, 3)), roar=0, luck=True, hp=200)
         a, b, c, d, foe, other = f.units
