@@ -8,6 +8,7 @@ import subprocess
 import sys
 import unittest
 
+import classes
 import encore
 import fight
 import pasts
@@ -30,11 +31,12 @@ def watched(kind):
     """The same fight, but it complains about anything illegal."""
 
     class Watched(kind):
-        def act(s, u, move):
+        def act(s, u, move, *more):
             _, x, y, b = move
             assert u.hp > 0, "a fallen fighter acts"
-            assert b is None or b.hp > 0 and s.in_range(u.k, abs(b.x - x) + abs(b.y - y)), "a target out of reach"
-            super().act(u, move)
+            helping = isinstance(s, classes.ClassFight) and b is not None and not u.foe and (not b.foe or b.hp <= 0)
+            assert b is None or helping or b.hp > 0 and s.in_range(u.k, abs(b.x - x) + abs(b.y - y)), "a target out of reach"
+            super().act(u, move, *more)
             s.check()
 
         def blow(s, a, b, reply):
@@ -46,7 +48,7 @@ def watched(kind):
             tiles = [(u.x, u.y) for u in s.units if u.hp > 0]
             assert len(set(tiles)) == len(tiles), "two on one tile"
             assert all(0 <= x < W and 0 <= y < H and (x, y) not in PILLARS for x, y in tiles), "off the board"
-            down = sum(u.hp <= 0 for u in s.units if not u.foe)
+            down = sum(u.hp <= 0 and not getattr(u, "raised", False) for u in s.units if not u.foe)
             assert down == s.dead + s.saved - getattr(s, "rose", False), "a fallen fighter nobody counted"
 
     return Watched
@@ -71,6 +73,15 @@ class LegalFights(unittest.TestCase):
                     f.play()
                     f.check()
 
+    def test_every_class(self):
+        for level in classes.LEVELS:
+            for i, who in enumerate(classes.everyone(level)):
+                with self.subTest(who):
+                    units = classes.matchup(i, (who, None, None, None), classes.BOUT[level], classes.EVEN[level] * 1.2)
+                    f = watched(classes.ClassFight)(units, classes.ClassRules(), i, i % 15 == 0)
+                    f.play()
+                    f.check()
+
 
 class Planning(unittest.TestCase):
     def test_thinking_ahead_changes_nothing(self):
@@ -88,6 +99,21 @@ class Planning(unittest.TestCase):
                 before = shown()
                 f.choose(f.live(False))
                 self.assertEqual(shown(), before)
+
+    def test_nor_do_the_classes(self):
+        """Every trick and power on one team, some of the way into a fight."""
+        everything = tuple(classes.PATHS) + tuple({c for three in classes.PATHS.values() for c in three})
+        units = [(*u[:11], everything, ()) if not u[6] else u for u in classes.matchup(3, (classes.build("Hexer"),) + (None,) * 3, 1, 2)]
+        f = classes.ClassFight(units, classes.ClassRules(), 1, True)
+        f.side(False)
+        f.side(True)
+        for u in f.units:
+            u.gone, u.ans = False, True
+        kept = lambda: ([[getattr(u, a) for a in fight.Unit.__slots__ + classes.Gladiator.__slots__] for u in f.units],
+                        f.rnd.getstate(), f.roar, f.traps, dict(f.notes), f.dead, f.saved)
+        before = kept()
+        f.choose(f.live(False))
+        self.assertEqual(kept(), before)
 
 
 class Repeatable(unittest.TestCase):

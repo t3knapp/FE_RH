@@ -1,0 +1,398 @@
+"""The arena classes, by the rules in classes.json. Each test names the class whose rule it checks."""
+
+import unittest
+
+import classes
+from classes import ClassFight
+from fight import Crits, Mechanic
+
+
+class Dice(Mechanic):
+    def __init__(self, luck=None):
+        self.luck = luck
+
+    def start(self, fight):
+        fight.crits, fight.min_damage = self.luck, 0
+
+
+def you(x, y, can=(), free=(), k="sword", hp=30, pw=10, skl=12, mv=5, df=2, spd=5, res=0):
+    return (k, hp, pw, df, skl, mv, False, x, y, spd, res, can, free)
+
+
+def foe(x, y, k="sword", hp=30, pw=12, skl=2, mv=4, df=2, spd=5, res=0):
+    return (k, hp, pw, df, skl, mv, True, x, y, spd, res)
+
+
+def fight(*units, luck=None, roar=3):
+    """Skill 12 against 2 never grazes, and without luck nobody crits, so damage is certain."""
+    f = ClassFight(units, Dice(luck), 1)
+    f.roar = roar
+    return f
+
+
+def hit(f, a=0, b=1, trick="stay"):
+    """Fighter a hits b from where they stand. Returns the damage. "stay" is no trick at all."""
+    u, t = f.units[a], f.units[b]
+    before = t.hp
+    f.act(u, (0, u.x, u.y, t), trick)
+    return before - t.hp
+
+
+class Starters(unittest.TestCase):
+    def test_blade_archer_swordmaster_and_sniper_raise_the_chance_to_crit(self):
+        luck = Crits(off=30)
+        chance = lambda can, mine="sword", x=2, k="sword": (lambda f: f.luck(*f.units))(fight(you(1, 3, can, k=mine), foe(x, 3, k), luck=luck))
+        self.assertEqual(chance(()), 12)
+        self.assertEqual(chance(("Blade",)), 22)
+        self.assertEqual(chance(("Blade", "Swordmaster")), 37)
+        self.assertEqual(chance(("Archer",), "bow", 3), 12)
+        self.assertEqual(chance(("Archer", "Sniper"), "bow", 3), 22, "a sword cannot hit back from two tiles")
+        self.assertEqual(chance(("Archer", "Sniper"), "bow", 3, k="bow"), 12)
+        f = fight(you(1, 3, ("Archer",), k="bow"), foe(3, 3), luck=luck)
+        f.units[1].hp -= 1
+        self.assertEqual(f.luck(*f.units), 22)
+
+    def test_no_crit_chance_passes_the_ceiling(self):
+        f = fight(you(1, 3, ("Blade", "Swordmaster"), skl=40), foe(2, 3), luck=Crits(off=30))
+        f.units[1].off = True
+        self.assertEqual(f.luck(*f.units), 75)
+        f.ceiling = None
+        self.assertEqual(f.luck(*f.units), 95)
+
+    def test_crusher_hits_the_untouched_harder(self):
+        f = fight(you(1, 3, ("Crusher",)), foe(2, 3), you(3, 3))
+        self.assertEqual(hit(f), 8 + 3)
+        g = fight(you(1, 3, ("Crusher",)), foe(2, 3, df=1), you(2, 2))
+        hit(g, 2)
+        self.assertEqual(g.full(g.units[0], g.units[1]), 9)
+
+    def test_shield_and_general_cover_whoever_stands_beside_them(self):
+        def hurt(can=(), free=(), y=4, more=()):
+            f = fight(you(1, 3), foe(2, 3), you(1, y, can, free), *more)
+            return f.full(f.units[1], f.units[0])
+
+        self.assertEqual(hurt(), 10)
+        self.assertEqual(hurt(("Shield",)), 8)
+        self.assertEqual(hurt(("Shield",), y=5), 10)
+        self.assertEqual(hurt(("Shield",), more=[you(1, 2, ("Shield",))]), 8, "two don't add up")
+        self.assertEqual(hurt(("Shield", "General")), 7)
+        self.assertEqual(hurt(("Shield", "General"), ("General",)), 0)
+        f = fight(you(1, 3, ("Shield", "General"), ("General",)), foe(2, 3))
+        self.assertEqual(f.full(f.units[1], f.units[0]), 10, "nobody covers the General")
+
+    def test_spear_wants_a_teammate_on_the_other_side(self):
+        for x, y, more in ((3, 3, 3), (2, 2, 0)):
+            f = fight(you(1, 3, ("Spear",)), foe(2, 3), you(x, y))
+            self.assertEqual(f.full(f.units[0], f.units[1]), 8 + more)
+
+    def test_mage_burns_for_two_once(self):
+        f = fight(you(1, 3, ("Mage",), k="magic"), foe(3, 3, mv=0), foe(6, 3, mv=0))
+        self.assertEqual(hit(f), 10)
+        f.side(True)
+        self.assertEqual(f.units[1].hp, 18)
+        f.side(True)
+        self.assertEqual(f.units[1].hp, 18)
+
+    def test_surgeon_heals_instead_of_attacking(self):
+        f = fight(you(1, 3, ("Surgeon",), k="magic", pw=9), foe(6, 3), you(1, 4))
+        f.units[2].hp = 10
+        self.assertIn(f.units[2], f.options(f.units[0]))
+        f.act(f.units[0], (0, 1, 3, f.units[2]))
+        self.assertEqual((f.units[2].hp, f.units[0].gone, f.attacked), (19, True, False))
+        _, x, y, _ = f.options(f.units[0])[f.units[2]]
+        self.assertEqual(abs(x - 1) + abs(y - 4), 1, "from beside them")
+        f.units[2].hp = 28
+        f.act(f.units[0], (0, 1, 3, f.units[2]))
+        self.assertEqual(f.units[2].hp, 30)
+
+
+class Tricks(unittest.TestCase):
+    def trapped(self, kind, can=("Trapper",), **who):
+        f = fight(you(1, 3, can, mv=0), foe(5, 3, **who))
+        f.act(f.units[0], (0, 1, 3, None), (kind, (3, 3)))
+        f.units[0].ans = False
+        f.side(True)
+        return f, f.units[1]
+
+    def test_trapper_spikes_hurt_and_a_snare_stops(self):
+        f, r = self.trapped("spikes", mv=3)
+        self.assertEqual((r.hp, r.x, f.roar, f.traps), (21, 2, 4, ()))
+        f, r = self.trapped("snare", mv=3)
+        self.assertEqual((r.hp, r.x), (27, 3))
+        self.assertTrue(r.still)
+        f.units[0].hp = 30
+        f.side(True)
+        self.assertEqual((r.x, r.still), (3, False), "held for one turn of theirs")
+
+    def test_traps_can_down_a_rival_and_disarm_one(self):
+        f, r = self.trapped("spikes", hp=9)
+        self.assertEqual((r.hp, f.roar), (0, 5))
+        f, r = self.trapped("spikes", ("Trapper", "Rogue"))
+        self.assertEqual(r.pow, 8)
+
+    def test_three_traps_at_most_and_all_within_three_tiles(self):
+        f = fight(you(1, 3, ("Trapper",)), foe(6, 3), foe(6, 4))
+        for _ in range(5):
+            f.units[0].gone = False
+            f.act(f.units[0], (0, 1, 3, None))
+        self.assertEqual(len(f.traps), 3)
+        self.assertTrue(all(abs(x - 1) + abs(y - 3) <= 3 for x, y, *_ in f.traps))
+
+    def test_enchanted_weapon(self):
+        """Two hits, two harder, and each brings its trouble."""
+        f = fight(you(1, 1, ("Enchanter",)), foe(3, 3, hp=60, mv=0), you(2, 3))
+        f.do_trick(f.units[0], ("fire", 2))
+        self.assertEqual([hit(f, 2, 1) for _ in range(3)], [10, 10, 8])
+        self.assertIn("burning", f.units[1].tr)
+        before, f.units[2].ans = f.units[1].hp, False
+        f.side(True)
+        self.assertEqual(before - f.units[1].hp, 5)
+
+    def test_frost_stops_a_rival_for_a_turn_and_spark_jumps(self):
+        f = fight(you(1, 1, ("Enchanter",)), foe(3, 3, hp=60, mv=4), you(2, 3, mv=0), foe(4, 4, hp=60, mv=0))
+        f.do_trick(f.units[0], ("frost", 2))
+        hit(f, 2, 1)
+        self.assertEqual(f.reach(f.units[1]), [(3, 3)])
+        f.units[2].ans = False
+        f.side(True)
+        self.assertGreater(len(f.reach(f.units[1])), 1)
+        f.do_trick(f.units[0], ("spark", 2))
+        f.units[2].left = 1
+        hit(f, 2, 1)
+        self.assertEqual(f.units[3].hp, 55)
+
+    def test_curses(self):
+        f = fight(you(1, 3, ("Hexer",), k="magic"), foe(2, 3), you(5, 5))
+        hexer, r, friend = f.units
+        f.do_trick(hexer, ("cracked", 1))
+        self.assertEqual(f.full(friend, r), 13)
+        f.do_trick(hexer, ("blinded", 1))
+        self.assertEqual(f.full(r, friend), 5)
+        g = fight(you(1, 3, ("Hexer",), k="magic", hp=99, df=9), foe(5, 5), you(5, 4, hp=1, mv=0))
+        self.assertIs(g.best(g.units[1])[3], g.units[2])
+        g.do_trick(g.units[0], ("lured", 1))
+        self.assertIs(g.best(g.units[1])[3], None)
+        _, x, y, _ = g.best(g.units[1])
+        self.assertEqual(abs(x - 1) + abs(y - 3), 4, "walks its four tiles toward the Hexer")
+
+    def test_a_curse_lasts_two_turns_and_the_third_trouble_undoes(self):
+        f = fight(you(1, 3, ("Hexer",), k="magic", hp=99), foe(6, 3, mv=0))
+        r = f.units[1]
+        f.do_trick(f.units[0], ("cracked", 1))
+        f.side(True)
+        self.assertIn("cracked", r.tr)
+        f.side(True)
+        self.assertEqual(r.tr, {})
+        for kind in classes.HEXES:
+            f.do_trick(f.units[0], (kind, 1))
+        self.assertEqual((r.hp, r.tr, f.roar), (16, {}, 5))
+
+
+class Powers(unittest.TestCase):
+    def test_swordmaster_crits_for_triple(self):
+        for can, times in (((), 2), (("Swordmaster",), 3)):
+            f = fight(you(1, 3, can), foe(2, 3, hp=60))
+            f.units[1].off = True  # a sure crit under the stored rules
+            self.assertEqual(hit(f), 8 * times)
+
+    def test_swordmaster_legend_splashes_the_plain_hit(self):
+        f = fight(you(1, 3, ("Swordmaster",), ("Swordmaster",)), foe(2, 3, hp=60), foe(2, 2), foe(4, 3))
+        f.units[1].off = True
+        hit(f)
+        self.assertEqual([u.hp for u in f.units[1:]], [60 - 24, 22, 30])
+
+    def test_assassin_goes_again_once_and_a_legend_every_time(self):
+        for free, goes in ((), [True, False]), (("Assassin",), [True, True]):
+            f = fight(you(1, 3, ("Assassin",), free), foe(2, 3, hp=1), foe(1, 2, hp=1), foe(6, 3))
+            again = []
+            for b in (1, 2):
+                hit(f, 0, b)
+                again.append(not f.units[0].gone)
+            self.assertEqual(again, goes)
+
+    def test_assassin_gains_nothing_from_hitting_back(self):
+        f = fight(you(1, 3, ("Assassin",)), foe(2, 3, hp=1))
+        f.act(f.units[1], (0, 2, 3, f.units[0]))
+        self.assertLessEqual(f.units[1].hp, 0)
+        f.units[1].hp = 30
+        hit(f)
+        self.assertTrue(f.units[0].gone)
+
+    def test_hero_feeds_the_crowd_and_a_legend_feeds_on_it(self):
+        f = fight(you(1, 3, ("Hero",)), foe(2, 3, hp=1), foe(6, 6))
+        f.units[1].off = True
+        hit(f)
+        self.assertEqual(f.roar, 3 + 4, "a crit and a finish, each worth one more")
+        f = fight(you(1, 3, ("Hero",), ("Hero",)), foe(2, 3), roar=8)
+        self.assertEqual(f.full(*f.units), 8 + 3)
+
+    def test_berserker(self):
+        f = fight(you(1, 3, ("Berserker",)), foe(2, 3))
+        f.units[0].hp -= 9
+        self.assertEqual(f.full(*f.units), 8 + 2)
+        for roar, left in ((8, 1), (7, 0)):
+            f = fight(you(1, 3, ("Berserker",), ("Berserker",), hp=1), foe(2, 3, skl=30), roar=roar)
+            f.act(f.units[1], (0, 2, 3, f.units[0]))
+            self.assertEqual(max(0, f.units[0].hp), left)
+            self.assertEqual(f.dead + f.saved, 1 - left)
+
+    def test_warrior(self):
+        f = fight(you(1, 3, ("Warrior",)), foe(2, 3), foe(1, 2), foe(6, 6))
+        self.assertEqual(f.full(f.units[0], f.units[1]), 8 + 4)
+        f = fight(you(1, 3, ("Warrior",), ("Warrior",)), foe(2, 3), foe(1, 2), foe(6, 6))
+        hit(f)
+        self.assertEqual([u.hp for u in f.units[1:]], [18, 18, 30])
+
+    def test_great_knight(self):
+        f = fight(you(1, 3, ("Great Knight",)), foe(5, 3), foe(6, 3))
+        f.act(f.units[0], (0, 4, 3, f.units[1]), "stay")
+        self.assertEqual([u.hp for u in f.units[1:]], [30 - 8 - 3, 30])
+        f = fight(you(1, 3, ("Great Knight",), ("Great Knight",)), foe(5, 3), foe(6, 3), foe(5, 4))
+        f.act(f.units[0], (0, 4, 3, f.units[1]), "stay")
+        self.assertEqual([u.hp for u in f.units[1:]], [19, 19, 30])
+
+    def test_paladin_rides_on_with_what_is_left(self):
+        f = fight(you(1, 3, ("Paladin",), mv=6), foe(4, 3, mv=1, hp=60))
+        f.act(f.units[0], (0, 3, 3, f.units[1]))
+        u = f.units[0]
+        self.assertGreater(abs(u.x - 4) + abs(u.y - 3), 2, "out of reach")
+        self.assertLessEqual(abs(u.x - 3) + abs(u.y - 3), 4)
+        f = fight(you(1, 3, ("Paladin",), ("Paladin",), mv=6), foe(4, 3, hp=60), foe(4, 5, hp=60))
+        f.act(f.units[0], (0, 3, 3, f.units[1]))
+        self.assertEqual([u.hp for u in f.units[1:]], [52, 52])
+
+    def test_wyvern_lord(self):
+        wall = [foe(3, y) for y in range(7) if (3, y) not in classes.PILLARS]
+        f = fight(you(2, 3, ("Wyvern Lord",)), *wall)
+        self.assertIn((5, 3), f.reach(f.units[0]))
+        for free, hurt in ((), 15), (("Wyvern Lord",), 0):
+            f = fight(you(1, 3, ("Wyvern Lord",), free), foe(3, 3, "bow"))
+            self.assertEqual(f.full(f.units[1], f.units[0]), hurt)
+        f = fight(you(1, 3, ("Wyvern Lord",), ("Wyvern Lord",)), foe(2, 3, skl=30))
+        hit(f)
+        self.assertEqual(f.units[0].hp, 30)
+        self.assertTrue(f.units[1].ans, "still able to answer somebody else")
+
+    def test_sniper_and_ranger(self):
+        far = lambda k, x: ClassFight.in_range(fight(you(1, 1), foe(2, 2)), k, x)
+        self.assertEqual([far("longbow", d) for d in (1, 2, 3, 4)], [False, True, True, False])
+        self.assertEqual([far("farbow", d) for d in (1, 2, 9)], [False, True, True])
+        f = fight(you(1, 3, ("Ranger",)), foe(2, 3))
+        f.trouble(f.units[1], "held")
+        self.assertEqual(f.full(*f.units), 12)
+        f = fight(you(1, 3, ("Ranger",), ("Ranger",)), foe(2, 3), foe(1, 2))
+        hit(f, 0, 1)
+        hit(f, 0, 2)
+        self.assertEqual([u.still for u in f.units[1:]], [True, False])
+
+    def test_rogue_disarms_once_a_fight_and_a_legend_every_time(self):
+        for free, second in ((), 12), (("Rogue",), 8):
+            f = fight(you(1, 3, ("Rogue",), free), foe(2, 3), foe(1, 2))
+            hit(f, 0, 1)
+            hit(f, 0, 1)
+            hit(f, 0, 2)
+            self.assertEqual([u.pow for u in f.units[1:]], [8, second])
+
+    def test_sage_spreads_half_the_hit_and_the_whole_trick(self):
+        for free, others in ((), [25, 30]), (("Sage",), [25, 25]):
+            f = fight(you(1, 3, ("Mage", "Sage"), free, k="magic"), foe(3, 3), foe(3, 2, hp=30), foe(3, 4, hp=30), foe(6, 3))
+            hit(f)
+            self.assertEqual([u.hp for u in f.units[1:]], [20, *others, 30])
+            self.assertEqual(f.units[2].ember, 2)
+        f = fight(you(1, 3, ("Hexer", "Sage"), k="magic"), foe(3, 3), foe(3, 2))
+        f.do_trick(f.units[0], ("cracked", 1))
+        self.assertTrue(all("cracked" in u.tr for u in f.units[1:]))
+
+    def test_druid_drains(self):
+        for free, hp in ((), 15), (("Druid",), 20):
+            f = fight(you(1, 3, ("Druid",), free, k="magic"), foe(3, 3))
+            f.units[0].hp = 10
+            hit(f)
+            self.assertEqual(f.units[0].hp, hp)
+        f = fight(you(1, 3, ("Druid",), ("Druid",), k="magic"), foe(3, 3))
+        hit(f)
+        self.assertEqual(f.units[0].hp, 40)
+
+    def test_mage_knight(self):
+        f = fight(you(1, 3, ("Mage Knight",), k="magic"), foe(3, 3))
+        self.assertEqual(hit(f), 10)
+        self.assertEqual(len(f.units[1].tr), 1)
+        f = fight(you(1, 3, ("Mage Knight",), ("Mage Knight",), k="magic"), foe(3, 3))
+        self.assertEqual(hit(f), 24, "three troubles at once undo a rival")
+        f.undo = 0
+        f.units[1].hp = 30
+        hit(f)
+        self.assertEqual(len(f.units[1].tr), 3)
+
+    def test_bishop(self):
+        f = fight(you(1, 3, ("Surgeon", "Bishop"), k="magic"), foe(6, 3), you(1, 5), you(2, 2), you(1, 6))
+        for u in f.units[2:]:
+            u.hp = 10
+        f.act(f.units[0], (0, 1, 3, f.units[2]))
+        self.assertEqual([u.hp for u in f.units[2:]], [20, 20, 10])
+
+    def test_bishop_legend_gets_one_teammate_up(self):
+        f = fight(you(1, 3, ("Surgeon", "Bishop"), ("Bishop",), k="magic"), foe(6, 3, skl=30), you(5, 3, hp=1), you(5, 4, hp=1))
+        for b in (2, 3):
+            f.act(f.units[1], (0, 6, b + 1, f.units[b]))
+        self.assertEqual(f.dead, 2)
+        up = f.units[2]
+        f.act(f.units[0], (0, 3, 3, up))
+        self.assertEqual((up.hp, f.dead, f.dead + f.saved), (1, 1, 1))
+        self.assertNotIn(f.units[3], f.options(f.units[0]))
+
+    def test_valkyrie(self):
+        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), k="magic"), foe(6, 3), you(1, 4))
+        f.act(f.units[0], (0, 1, 3, f.units[2]))
+        self.assertEqual(f.full(f.units[2], f.units[1]), 11)
+        f.side(True)
+        self.assertEqual(f.full(f.units[2], f.units[1]), 8)
+        f = fight(you(1, 3, ("Surgeon", "Valkyrie"), ("Valkyrie",), k="magic"), foe(6, 3), you(6, 5))
+        self.assertIn(f.units[2], f.options(f.units[0]))
+
+    def test_necromancer(self):
+        f = fight(you(4, 3, ("Necromancer",), k="magic", mv=0), foe(5, 3), foe(5, 4), foe(1, 1, hp=99))
+        for u in f.units[1:3]:
+            u.hp = 0
+        f.act(f.units[0], (0, 4, 3, f.units[1]))
+        up = f.units[1]
+        self.assertEqual((up.hp, up.foe, up.gone), (15, False, True))
+        self.assertEqual(len(f.live(True)), 1)
+        up.hp = 1
+        f.units[3].x, f.units[3].y, f.units[3].skl = 6, 3, 30
+        f.act(f.units[3], (0, 6, 3, up))
+        self.assertLessEqual(up.hp, 0)
+        self.assertEqual((f.dead, f.saved), (0, 0), "nobody mourns the raised")
+        self.assertTrue(all(b is None or b.hp > 0 for b in f.options(f.units[0])), "once a fight")
+
+    def test_necromancer_legend_raises_one_at_a_time(self):
+        f = fight(you(4, 3, ("Necromancer",), ("Necromancer",), k="magic", mv=0), foe(5, 3), foe(5, 4), foe(1, 1, hp=99))
+        dead = f.units[1:3]
+        for u in dead:
+            u.hp = 0
+        raising = lambda: any(b is not None and b.hp <= 0 for b in f.options(f.units[0]))
+        f.act(f.units[0], (0, 4, 3, dead[0]))
+        self.assertFalse(raising())
+        dead[0].hp = 0
+        self.assertTrue(raising())
+
+
+class Library(unittest.TestCase):
+    def test_every_fighter_has_the_librarys_stats_and_powers(self):
+        import random
+        self.assertEqual([len(classes.everyone(n)) for n in classes.LEVELS], [10, 30, 60, 120])
+        u = classes.recruit(random.Random(1), classes.build("Blade", "Swordmaster", "Assassin", "Assassin"))
+        stats = classes.BUILDS["Blade", "Swordmaster", "Assassin"]["level9"]
+        self.assertAlmostEqual(u[2], stats["pow"] + 5, delta=1)
+        self.assertEqual((u[0], u[3], u[4], *u[-2:]), ("sword", stats["def"], stats["skl"], ("Blade", "Swordmaster", "Assassin"), ("Assassin",)))
+        bare = classes.recruit(random.Random(1), classes.build("Blade", "Swordmaster"), False)
+        self.assertEqual(bare[-2:], ((), ()))
+
+    def test_changing_one_fighter_changes_nothing_else(self):
+        teams = [classes.matchup(5, (classes.build(s), None, None, None), 1, 1) for s in ("Blade", "Hexer")]
+        self.assertNotEqual(teams[0][0], teams[1][0])
+        self.assertEqual(teams[0][1:], teams[1][1:])
+
+
+if __name__ == "__main__":
+    unittest.main()
