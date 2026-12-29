@@ -12,7 +12,7 @@ from multiprocessing import Pool
 from statistics import mean
 
 import classes
-from classes import BOUT, EVEN, ClassFight, ClassRules, Gladiator, gap
+from classes import BOUT, EVEN, PLAIN, ClassFight, ClassRules, Gladiator, gap
 from fight import BEATS, RANGE, fights, versus
 
 #              fights as, level 1 health attack skill speed defense resistance, movement, growths in percent without health
@@ -28,7 +28,8 @@ BEASTS = {
 FORMS = ("Brute", "Shellcracker", "Pinner", "Frenzied", "Spitter", "Turncoat", "Venomous", "Runed", "Leech")
 SAME = {"Winged": "Wyvern Lord", "Horned": "Great Knight", "Frenzied": "Swordmaster"}  # what already has a class's power
 GAINS = {3: (4, 3, 1, 2, 2, 1), 6: (6, 4, 2, 4, 3, 1), 9: (5, 3, 1, 2, 2, 1)}  # health first
-CLAWS = {1: 3, 3: 5, 6: 5, 9: 8}  # damage of claws that ate nothing or common, uncommon, uncommon and rare weapons
+CLAWS = {1: 7, 3: 10, 6: 10, 9: 13}  # damage of claws that ate nothing or common, uncommon, uncommon and rare weapons
+FAR = 2  # damage a Spitter loses on tiles only the form reaches
 PACKS = {
     "Feeding Frenzy": (("Hound", "Bones", "Dead one"), "Frenzied", "Leech"),
     "Slow Death": (("Spider", "Dead one", "Eye"), "Pinner", "Venomous"),
@@ -72,7 +73,8 @@ class BeastFight(ClassFight):
         return b.df if "Shellcracker" not in a.can else 0 if "Shellcracker" in a.free else b.df - b.df // 2
 
     def extra(s, a, b):
-        return 3 * ("Brute" in a.can) + 3 * ("Hound" in a.can and not s.theirs and bool(b.hit - {s.units.index(a)}))
+        spat = "+" in a.k and gap(a, b) not in RANGE.get(a.k.split("+")[0], (1,))
+        return -FAR * spat + 3 * ("Brute" in a.can) + 3 * ("Hound" in a.can and not s.theirs and bool(b.hit - {s.units.index(a)}))
 
     def full(s, a, b):
         d = super().full(a, b)
@@ -85,12 +87,13 @@ class BeastFight(ClassFight):
 
     def touch(s, a, b):
         super().touch(a, b)
+        if "Venomous" in a.can:
+            for f in [b] + [f for f in s.live(True) if "Venomous" in a.free and f is not b and gap(f, b) == 1]:
+                f.poison = 2
         if b.hp <= 0:
             return
         if "Pinner" in a.can:
             b.slow, b.slowed = 1 + s.theirs, ROOTED if "Pinner" in a.free else 2
-        if "Venomous" in a.can:
-            b.poison = ROOTED if "Venomous" in a.free else 2
 
     def spread(s, a, b, hurt, crit, reply):
         out = super().spread(a, b, hurt, crit, reply)
@@ -172,7 +175,7 @@ class BeastFight(ClassFight):
         if foe:
             for f in s.live(True):
                 if f.poison:
-                    f.poison -= f.poison < ROOTED
+                    f.poison -= 1
                     s.harm(f, VENOM)
         super().side(foe)
         if foe:
@@ -203,9 +206,9 @@ def grown(r, level, kind=None, first=None, second=None):
     return level, kind, (first or a) if level >= 3 else None, (second or b) if level >= 6 else None, None
 
 
-def matchup(seed, level, tough, pack=None, claws=None):
+def matchup(seed, level, tough, pack=None, claws=None, arms=PLAIN):
     """A random Lord with three random people, or in the same fight with a pack of three: each a (kind, first form, second form)
-    with None for a random one. An empty pack is people."""
+    with None for a random one. An empty pack is people. arms: damage of the weapon every person of yours holds, the Lord too."""
     r = random.Random(seed * 17 + level)
     lord = r.choice(classes.everyone(level))
     units = classes.matchup(seed, (lord, None, None, None), BOUT[level], tough)
@@ -213,11 +216,12 @@ def matchup(seed, level, tough, pack=None, claws=None):
         dice = random.Random(seed * 53 + i)
         b = beast(dice, grown(dice, level, *want), CLAWS[level] if claws is None else claws)
         units[i] = (*b[:6], *units[i][6:9], *b[6:])
+    units = [u if u[6] or "beast" in u[11] else (*u[:2], u[2] + arms - PLAIN, *u[3:]) for u in units]
     return units
 
 
-def fight_of(seed, level, tough=None, pack=None, claws=None, meal=None, planner=True):
-    f = BeastFight(matchup(seed, level, tough or EVEN[level], pack, claws), ClassRules(), seed * 7 + 1, planner)
+def fight_of(seed, level, tough=None, pack=None, claws=None, arms=PLAIN, meal=None, planner=True):
+    f = BeastFight(matchup(seed, level, tough or EVEN[level], pack, claws, arms), ClassRules(), seed * 7 + 1, planner)
     f.precious = 40  # the run ends with the Lord
     if meal is not None:
         f.meal = meal
@@ -251,7 +255,7 @@ def sweeps(level, what):
         return {f: {"pack": ((None, f, None), *ANY[1:])} for f in FORMS}
     if what == "packs":
         return {name: {"pack": tuple((k, a, b) for k in kinds)} for name, (kinds, a, b) in PACKS.items()}
-    return {"three people": {}, f"claws {CLAWS[level]}": {"pack": ANY}, "claws 8": {"pack": ANY, "claws": 8}}
+    return {"three people": {}, "three beasts": {"pack": ANY}, "with rare claws": {"pack": ANY, "claws": 13}}
 
 
 if __name__ == "__main__":
@@ -260,11 +264,13 @@ if __name__ == "__main__":
     cli.add_argument("fights", nargs="?", type=fights, default=100, help="for each row")
     cli.add_argument("--compare", choices=("people", "food", "kinds", "forms", "packs"), default="people", help="what the rows are")
     cli.add_argument("--claws", type=int, help="damage of the beasts' claws, instead of what the level gives them")
+    cli.add_argument("--arms", type=int, default=PLAIN, help="damage of the weapons your people hold, 5 for plain ones")
+    cli.add_argument("--tough", type=float, help="multiply the rivals' stats by this, instead of the usual for the level")
     args = cli.parse_args()
     if args.level == 1 and args.compare == "forms":
         cli.error("beasts have no form before level 3")
     with Pool() as pool:
-        rows = {name: play(pool, args.level, args.fights, **{"claws": args.claws, **options}) for name, options in sweeps(args.level, args.compare).items()}
+        rows = {name: play(pool, args.level, args.fights, **{"claws": args.claws, "arms": args.arms, "tough": args.tough, **options}) for name, options in sweeps(args.level, args.compare).items()}
     typical = [mean(row[i] for row in map(won, rows.values())) for i in range(args.fights)]
     base = typical if args.compare in ("kinds", "forms", "packs") else won(next(iter(rows.values())))
     print(f"{'':20}{'won, against ' + ('the average here' if base is typical else 'the first row'):>40}{'lost':>7}{'turns':>7}{'eaten':>7}")
