@@ -26,11 +26,13 @@ from warlord import PROPOSED, survived
 
 PASTS = ("Soldier", "Sailor", "Duelist", "Thief", "Brawler", "Priest", "Performer")
 CHANGED = ("Duelist", "Priest")  # those with an earlier version still worth comparing: old=True
-RETUNED = ("Duelist", "Brawler", "Priest")  # see share
+RETUNED = {"retuned": ("Duelist", "Brawler", "Priest"), "third round": ("Brawler", "Priest")}  # see share
 
 
 class LifeFight(runs.RunFight):
     past, old = None, False
+    third = False  # the third round: another bonus at three for Brawler and Priest
+    guarded = False  # has a Priest's team paid roar since its turn began?
     keen, rage, heal = 20, 3, 2  # crit for each Duelist, damage for each hurt Brawler, health a Priest gives for each roar
     two = frozenset()  # the places of those who share it
     three = False  # do three or more share it?
@@ -52,7 +54,8 @@ class LifeFight(runs.RunFight):
 
     def extra(s, a, b):
         i = s.units.index(a)
-        more = s.rage * (s.small(a, "Brawler") and s.hurting(a)) + 5 * (i in s.grabbed)
+        rages = a.hp * 4 < a.max * 3 if s.third and s.three else s.small(a, "Brawler") and s.hurting(a)
+        more = s.rage * (s.past == "Brawler" and rages) + 5 * (i in s.grabbed)
         return super().extra(a, b) + more + 2 * (s.small(a, "Soldier") and a.k == "lance" and bool(b.hit - {i}))
 
     def luck(s, a, b):
@@ -60,10 +63,14 @@ class LifeFight(runs.RunFight):
             return super().luck(a, b)
         sword = a.k == "sword"
         s.extra_luck = (s.keen * (s.small(a, "Duelist") and sword) + 10 * (s.big(a, "Duelist") and sword) + 20 * (s.units.index(a) in s.grabbed)
-                        + 20 * (s.big(a, "Brawler") and s.hurting(a)))
+                        + 20 * (s.big(a, "Brawler") and s.hurting(a) and not s.third))
         luck = super().luck(a, b)
         s.extra_luck = 0
         return luck
+
+    def full(s, a, b):
+        d = super().full(a, b)
+        return max(s.min_damage, d - 3) if a.foe and s.guarded else d
 
     def spared(s, b):
         return s.roar >= 5 - (s.old and s.big(b, "Priest"))
@@ -169,6 +176,7 @@ class LifeFight(runs.RunFight):
     def tithe(s, spent):
         if s.past != "Priest" or s.old:
             return
+        s.guarded = s.third and s.three
         for i, u in enumerate(s.units):
             if not u.foe and u.hp > 0 and (s.three or i in s.two):
                 u.hp = max(u.hp, min(u.max, u.hp + s.heal * spent))
@@ -180,7 +188,7 @@ class LifeFight(runs.RunFight):
     def side(s, foe):
         super().side(foe)
         if foe:
-            s.lent = frozenset()
+            s.lent, s.guarded = frozenset(), False
 
 
 class LifeRules(runs.RunRules):
@@ -194,10 +202,11 @@ class LifeRules(runs.RunRules):
 
 
 def share(f, past, sharers, old=False):
-    """old: True for the earlier version of a past, "retuned" for the one tried after the first results."""
+    """old: True for the earlier version of a past, "retuned" and "third round" for those tried after the first results."""
     f.past, f.two, f.old = past, frozenset(sharers) if len(sharers) > 1 else frozenset(), old is True
-    if old == "retuned":
+    if old in ("retuned", "third round"):
         f.keen, f.rage, f.heal = 10, 5, 4
+    f.third = old == "third round"
     f.three = len(sharers) > 2
     return f
 
@@ -247,11 +256,11 @@ def play(pool, place, kind, past, count, old, plan, n):
     return pool.map(_play, [(i, place, kind, past, count, old, plan) for i in range(n)], chunksize=1)
 
 
-def print_pasts(pool, names, kinds, n, plans, retuned=False):
-    print(f"{'':16}{'plan':14}{'team':10}{'stage':>6}{'won':>6}{'two':>14}{'three':>14}{'lost for good':>15}{'two':>14}{'three':>14}")
+def print_pasts(pool, names, kinds, n, plans, version=None):
+    print(f"{'':20}{'plan':14}{'team':10}{'stage':>6}{'won':>6}{'two':>14}{'three':>14}{'lost for good':>15}{'two':>14}{'three':>14}")
     plain = {}
     for past in names:
-        for old in ("retuned",) if retuned else (False, True) if past in CHANGED else (False,):
+        for old in (version,) if version else (False, True) if past in CHANGED else (False,):
             for plan in plans:
                 for kind in (WANTS[past] if k == "fit" else k for k in kinds):
                     cells = []
@@ -264,7 +273,7 @@ def print_pasts(pool, names, kinds, n, plans, retuned=False):
                         won = [change(survived(o), survived(base)) for o in others] + [None] * (2 - len(others))
                         lost = [change([q["lost"] for q in o], [q["lost"] for q in base]) for o in others] + [None] * (2 - len(others))
                         show = lambda d, scale, digits: "-" if d is None else f"{d[0] * scale:+.{digits}f} ±{d[1] * scale:.{digits}f}"
-                        print(f"{past + (' as before' if old is True else ' retuned' if old else ''):16}{plan:14}{kind:10}{stage:>6}{mean(survived(base)):6.0%}" + "".join(f"{show(d, 100, 1):>14}" for d in won)
+                        print(f"{past + (' as before' if old is True else f' {old}' if old else ''):20}{plan:14}{kind:10}{stage:>6}{mean(survived(base)):6.0%}" + "".join(f"{show(d, 100, 1):>14}" for d in won)
                               + f"{mean(q['lost'] for q in base):15.2f}" + "".join(f"{show(d, 1, 2):>14}" for d in lost), flush=True)
 
 
@@ -358,17 +367,17 @@ if __name__ == "__main__":
     cli.add_argument("--only", choices=PASTS, nargs="+", default=PASTS)
     cli.add_argument("--teams", choices=("anyone", "fit"), nargs="+", default=("anyone", "fit"))
     cli.add_argument("--plan", choices=runs.CASES, nargs="+", default=("thinks ahead",), help="how your side pays roar")
-    cli.add_argument("--retuned", action="store_true", help=f"the numbers tried after the first results, for {', '.join(RETUNED)}")
+    cli.add_argument("--version", choices=RETUNED, help="a version tried after the first results")
     cli.add_argument("--runs", action="store_true", help="whole runs instead, for Scholar and a few others")
     cli.add_argument("--arm", choices=ARMS, nargs="+", default=list(ARMS), help="with --runs. The first of each team size is what the others are compared with")
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again")
     args = cli.parse_args()
-    if args.retuned:
-        args.only = [past for past in args.only if past in RETUNED]
+    if args.version:
+        args.only = [past for past in args.only if past in RETUNED[args.version]]
     with Pool() as pool:
         if args.even_out:
             chants.print_tough(pool, TEAMS)
         elif args.runs:
             print_runs(pool, args.arm, args.fights)
         else:
-            print_pasts(pool, args.only, args.teams, args.fights, args.plan, args.retuned)
+            print_pasts(pool, args.only, args.teams, args.fights, args.plan, args.version)
