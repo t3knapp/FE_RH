@@ -98,7 +98,8 @@
    "slot": 19,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Crusher",
@@ -137,7 +138,8 @@
    "slot": 63,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Shield",
@@ -176,7 +178,8 @@
    "slot": 9,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Spear",
@@ -215,7 +218,8 @@
    "slot": 78,
    "unlock": "Unlocks as you play",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Archer",
@@ -254,7 +258,8 @@
    "slot": 25,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Mage",
@@ -293,7 +298,8 @@
    "slot": 37,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Surgeon",
@@ -333,7 +339,8 @@
    "slot": 68,
    "unlock": "Open from the first run",
    "needs": "",
-   "watch": ""
+   "watch": "",
+   "shared": "Anyone in the square can give up their attack to heal 5, with no staff"
   },
   {
    "name": "Trapper",
@@ -372,7 +379,8 @@
    "slot": 13,
    "unlock": "Open from the first run",
    "needs": "traps and troubles in the final fight rules",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Enchanter",
@@ -411,7 +419,8 @@
    "slot": 57,
    "unlock": "Unlocks as you play",
    "needs": "traps and troubles in the final fight rules",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Hexer",
@@ -450,7 +459,8 @@
    "slot": 45,
    "unlock": "Unlocks as you play",
    "needs": "traps and troubles in the final fight rules",
-   "watch": ""
+   "watch": "",
+   "shared": "As written"
   },
   {
    "name": "Swordmaster",
@@ -508,7 +518,8 @@
    "watch": "",
    "champion_outfit": "Long split coat and a second sheath",
    "lends_color": "white",
-   "battle_frames": 196
+   "battle_frames": 196,
+   "shared": "As written"
   },
   {
    "name": "Assassin",
@@ -567,7 +578,8 @@
    "watch": "Close to a free encore",
    "champion_outfit": "Mask and a torn half cape",
    "lends_color": "black",
-   "battle_frames": 85
+   "battle_frames": 85,
+   "shared": "One extra action a turn for the whole team"
   },
   {
    "name": "Hero",
@@ -627,7 +639,8 @@
    "watch": "",
    "champion_outfit": "Plumed helmet and a laurel on the shield",
    "lends_color": "gold",
-   "battle_frames": 139
+   "battle_frames": 139,
+   "shared": "As written"
   },
   {
    "name": "Berserker",
@@ -685,7 +698,8 @@
    "watch": "Healing them makes them weaker, which should feel like a choice",
    "champion_outfit": "Beast skull and a fur mantle",
    "lends_color": "red",
-   "battle_frames": 42
+   "battle_frames": 42,
+   "shared": "As written"
   },
   {
    "name": "Warrior",
@@ -745,7 +759,8 @@
    "watch": "",
    "champion_outfit": "Bronze shoulder guard and arm rings",
    "lends_color": "light blue",
-   "battle_frames": 114
+   "battle_frames": 114,
+   "shared": "As written"
   },
   {
    "name": "General",
@@ -805,7 +820,8 @@
    "watch": "A legend with three teammates packed around them may never lose",
    "champion_outfit": "Tower crest and a floor-length cape",
    "lends_color": "gold",
-   "battle_frames": 125
+   "battle_frames": 125,
+   "shared": "As written"
   },
   {
    "name": "Great Knight",
@@ -866,7 +882,8 @@
    "watch": "",
    "champion_outfit": "Horned helmet and armor on the horse",
    "lends_color": "brown",
-   "battle_frames": 220
+   "battle_frames": 220,
+   "shared": "As written"
   },
   {
    "name": "Paladin",
@@ -926,7 +943,8 @@
    "watch": "",
    "champion_outfit": "Banner on the back and a draped horse",
    "lends_color": "white",
-   "battle_frames": 116
+   "battle_frames": 116,
+   "shared": "As written"
   },
   {
    "name": "Wyvern Lord",
@@ -985,7 +1003,8 @@
    "watch": "",
    "champion_outfit": "Armored wyvern head and a rider's cape",
    "lends_color": "red",
-   "battle_frames": 56
+   "battle_frames": 56,
+   "shared": "A teammate flies on any move that ends in the square around the Lord"
   },
   {
    "name": "Sniper",
@@ -1043,7 +1062,8 @@
    "watch": "",
    "champion_outfit": "Feathered hat and a taller bow",
    "lends_color": "white",
-   "battle_frames": 52
+   "battle_frames": 52,
+   "shared": "The extra tile of range works with any weapon"
   },
   {
    "name": "Ranger",
@@ -1087,9 +1107,9 @@
     "def": 2,
     "res": 1
    },
-   "power": "+4 damage to anyone held, frozen or lured",
+   "power": "+4 damage to anyone held, frozen, lured or already attacked by a teammate this turn",
    "legend": "Their first hit each turn also holds the target",
-   "rule": "Held means no movement on their next turn. They can still attack.",
+   "rule": "Held means no movement on their next turn. They can still attack. The bonus does not grow if several apply.",
    "promotes_to": [],
    "promotes_from": [
     "Archer",
@@ -1099,11 +1119,12 @@
    "men_women": "Separate drawings",
    "slot": 29,
    "unlock": "",
-   "needs": "traps and troubles in the final fight rules",
-   "watch": "Useless without a trickster if the fight rules drop troubles",
+   "needs": "",
+   "watch": "",
    "champion_outfit": "Wolf pelt over the shoulders",
    "lends_color": "brown",
-   "battle_frames": 200
+   "battle_frames": 200,
+   "shared": "As written"
   },
   {
    "name": "Rogue",
@@ -1161,7 +1182,8 @@
    "watch": "",
    "champion_outfit": "Wide scarf and a belt of stolen blades",
    "lends_color": "violet",
-   "battle_frames": 59
+   "battle_frames": 59,
+   "shared": "Each teammate gets their own one a fight"
   },
   {
    "name": "Sage",
@@ -1206,7 +1228,7 @@
     "def": 2,
     "res": 2
    },
-   "power": "Spells and tricks also land on one neighbor of the target",
+   "power": "Attacks, spells and tricks also land on one neighbor of the target",
    "legend": "They cover a whole patch of sand",
    "rule": "The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it.",
    "promotes_to": [],
@@ -1223,7 +1245,8 @@
    "watch": "Doubles every curse and enchantment",
    "champion_outfit": "High collar and a floating book",
    "lends_color": "gold",
-   "battle_frames": 96
+   "battle_frames": 96,
+   "shared": "As written"
   },
   {
    "name": "Druid",
@@ -1284,7 +1307,8 @@
    "watch": "",
    "champion_outfit": "Antlers on the hood",
    "lends_color": "violet",
-   "battle_frames": 58
+   "battle_frames": 58,
+   "shared": "As written"
   },
   {
    "name": "Mage Knight",
@@ -1344,7 +1368,8 @@
    "watch": "All three at once is three troubles, which would undo a rival alone in Dirty Tricks",
    "champion_outfit": "Short cape and a crest on the horse",
    "lends_color": "red",
-   "battle_frames": 168
+   "battle_frames": 168,
+   "shared": "As written"
   },
   {
    "name": "Bishop",
@@ -1388,9 +1413,9 @@
     "def": 3,
     "res": 3
    },
-   "power": "Healing reaches every teammate within 2 tiles",
+   "power": "Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival",
    "legend": "Gets one fallen teammate back up, once a fight",
-   "rule": "Back up at half health, on the tile where they fell or beside it.",
+   "rule": "The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it.",
    "promotes_to": [],
    "promotes_from": [
     "Surgeon"
@@ -1403,7 +1428,8 @@
    "watch": "Overlaps with the Priest past",
    "champion_outfit": "Tall miter and a halo staff",
    "lends_color": "white",
-   "battle_frames": 29
+   "battle_frames": 29,
+   "shared": "As written"
   },
   {
    "name": "Valkyrie",
@@ -1447,9 +1473,9 @@
     "def": 2,
     "res": 2
    },
-   "power": "Anyone they heal or enchant hits 3 harder this turn",
+   "power": "After they act, one teammate beside them hits 3 harder this turn",
    "legend": "Reaches anyone on the sand",
-   "rule": "Not themselves. Does not add up on one teammate.",
+   "rule": "Any action counts, attacking too. They choose who. Not themselves, and it does not add up on one teammate.",
    "promotes_to": [],
    "promotes_from": [
     "Surgeon",
@@ -1460,10 +1486,11 @@
    "slot": 76,
    "unlock": "",
    "needs": "",
-   "watch": "Someone at full health can still be healed for the bonus, on purpose",
+   "watch": "",
    "champion_outfit": "Winged helmet and a long veil",
    "lends_color": "brown",
-   "battle_frames": 25
+   "battle_frames": 25,
+   "shared": "As written"
   },
   {
    "name": "Necromancer",
@@ -1523,7 +1550,8 @@
    "watch": "The one most likely to be too strong",
    "champion_outfit": "Bone crown and ragged sleeves",
    "lends_color": "black",
-   "battle_frames": 128
+   "battle_frames": 128,
+   "shared": "Each teammate gets their own one a fight, but only one risen rival stands at a time"
   }
  ],
  "builds": [
