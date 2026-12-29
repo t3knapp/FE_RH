@@ -10,7 +10,7 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. **The first is decided, the second mostly, and the rest are open.**
+In this order, because each one leans on those before it. **The first is decided, the second mostly, the fourth and fifth except for their details, and the rest are open.**
 
 ### 1. When do you choose your reward? Decided
 
@@ -38,15 +38,61 @@ This replaces training marks and class recipes. Promoting by itself at a set lev
 | **Coins** | Simple | Selling people, and it says nothing about who they were |
 | **One of their pasts** | Could build wild teams | Pasts are fixed on purpose. Has to wait for the Past Lives step |
 
-### 4. What happens when someone in your core dies?
+### 4. What happens when a fighter goes down? Decided, details proposed
 
-| Option | Good | Bad |
+**In a fight you win, the crowd decides.** Tyler, 2026-12-29: "Yeah I like that balance, leave roar as is." The rule in [CROWD.md](CROWD.md) stays as written: at roar 5 or more they live and come back hurt, below that they die for good. Roar spent on attacks is roar you don't have when someone falls, and nothing is added to make saving easier.
+
+**What "hurt" means (proposed):**
+
+- They start the next fight at **half health**. The free healing between fights doesn't help, but Patch up at a rest clears it. Healing in the fight works as usual.
+- If they go down again in that fight, they die whatever the roar.
+- After that one fight they are fine again.
+- They can sit the fight out instead. **Their place doesn't count as empty for the Warlord,** or getting hurt would pay.
+
+The dead fighter's gear stays with you. Replacing them is the next decision.
+
+*Turned down: nobody dies in a win. A free replacement at every break was drafted and dropped the same day, because it made a death too cheap.*
+
+### 5. What do you do at a rest? Tyler's idea, details proposed
+
+Tyler, 2026-12-29: "I would penalize there and make it between 3 choices. So death costs a rest "action" and you may lose your cool synergy if you don't roll well."
+
+**After every win you get two things:** the reward the road promised, and one rest action. Everyone also heals a third for free, as before. The three actions are Claude's suggestion:
+
+| Action | What it does |
+|---|---|
+| **Recruit** | Three random fighters are offered and you keep one. They fill an empty place, or swap with someone |
+| **Train** | One extra lesson for one fighter, still at most one per fighter per circuit |
+| **Patch up** | Everyone is back to full health and nobody is hurt any more |
+
+**So a death costs you twice.** Replacing them uses the action you'd have spent on training or healing, and the three on offer may not fit your team. You can also leave the place empty, which a Warlord may want.
+
+**How it fits the rest**
+
+- **The road** can still pay a recruit. That is the only way to gain two people in one break, or to fill a gap and still train.
+- **The fourth place** needs no rule of its own. You start with the noble and two others, and either a rest or the road fills it from the first break on.
+- **The old stops on the road** overlap with this: the yard is Train, the surgeon is Patch up, and hiring is Recruit. I'd drop those three. Whether a market and a smith stay is decision 6.
+
+**Can a run recover when two die in one fight?** Yes, usually. A small script played whole runs of nine fights at the simulator's rates, 0.6 to 0.9 lost a win in easier fights and about 1.2 in closer ones, always recruiting when short. The road pays a recruit in a third of its fights and at every big one:
+
+| | Easier fights | Closer fights |
 |---|---|---|
-| **You keep their gear, and your next offers are recruits** (my pick) | It hurts, but the run isn't over | A great fighter is still gone |
-| **They leave a lesson too, like a goodbye** | Softer | Getting people killed would be as good as letting them go |
-| **Nothing** | Harshest | With three or four people, one death can end the run in all but name |
+| Two or more die in one fight | about 0.7 times a run | about 1.5 times a run |
+| Back to four within two fights, rest and road together | 74 to 80% | 63 to 73% |
+| Back to four within two fights, rest action only | 34 to 46% | 15 to 28% |
+| Rest actions spent on recruits, of 8 | 3 | 4 to 5 |
+| Fights with only the noble and one other | 1% | 2 to 4% |
 
-### 5. Where do shops and coins fit?
+You are back to at least three for the next fight after losing two. So one person per action is enough **as long as the road keeps paying recruits too.** Without them, a team in closer fights rarely gets back to four.
+
+The script counts bodies, not strength. It assumes every fight is won and the noble lives, so it can't say how many runs end because a short team loses. It also gives everyone the same odds of dying.
+
+**Watch for**
+
+- **Close runs lose their training.** Five of eight actions on recruits leaves three. If that spirals, the first thing to try is recruits who arrive closer to the team's level.
+- **A Warlord alone** can train only once a circuit and never recruits, so two rests in three offer only Patch up. They may need a better use for it.
+
+### 6. Where do shops and coins fit?
 
 | Option | Good | Bad |
 |---|---|---|

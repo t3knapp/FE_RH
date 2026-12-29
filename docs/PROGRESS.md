@@ -6,7 +6,7 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** simulate the Beastmaster (`docs/arena/HOUSES.md`), then settle the fight rules. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** Tyler on what level new fighters join at, a second simulation of the Beastmaster with stronger claws, then settle the fight rules. The crowd house waits for those. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
@@ -64,3 +64,5 @@
 2026-12-29 - The simulator played the support Lord. Sharing both powers after level 6 is fine, General and Sniper gain most, and the Valkyrie needs a new power. Results are on the houses page.
 
 2026-12-29 - Tyler decided beasts can eat weapons off the ground mid-fight. Claws are one step weaker than the real weapon. The exact rules went to the simulator thread.
+
+2026-12-29 - Tyler settled that the crowd decides who lives in a won fight, with roar unchanged. Drafted what hurt means, and Tyler's rest choice: one of three actions, where replacing the dead costs one. The simulator found beasts far too weak, so claws went up to 7, 10 and 13. Next: Tyler on what level new fighters join at.

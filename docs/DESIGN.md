@@ -150,7 +150,7 @@ Working title: **The Roar**.
 - **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
-- **B10:** A fighter who fell and lived is wounded for the next bout: they rest, or fight at half health. A wounded fighter who falls dies whatever the roar.
+- **B10:** A fighter who fell and lived is wounded for the next bout: they rest, or start it at half health, which only patching up at a rest clears early. A wounded fighter who falls dies whatever the roar. A resting fighter's place does not count as empty.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
 
@@ -181,6 +181,8 @@ Working title: **The Roar**.
 - **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
 
 - **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. At least four of a circuit's six routes reach a recruit before its big bout, and the player names the reward kind for a big bout before it starts.
+
+- **B70:** After each won bout the player takes one rest action on top of the reward: recruit (keep one of three random fighters), train (one lesson for one fighter) or patch up (everyone at full health, no wounds). Each action adds at most one person.
 
 **Freedom**
 
@@ -227,7 +229,7 @@ Working title: **The Roar**.
 - **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
-- **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, one step weaker than the real one.
+- **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, by the table in HOUSES.md.
 - **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
 
 **Build**

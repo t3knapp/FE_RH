@@ -44,7 +44,7 @@ Each bout shows one demand up front. You may ignore it. Examples:
 
 When **your** fighter falls, everything stops and the crowd votes. There is no dice roll. The meter shows a raised or lowered thumb at all times, so you know the answer before you take the risk.
 
-- **Roar 5 or more:** they live, but wounded. A wounded fighter can rest for the next bout, or fight it at half health. If they fall again while wounded, they die whatever the roar.
+- **Roar 5 or more:** they live, but wounded. A wounded fighter can rest for the next bout, or start it at half health. If they fall again while wounded, they die whatever the roar.
 - **Below 5:** they die, for good.
 
 If your noble dies, the run ends. If your noble falls and lives, the bout goes on.
