@@ -49,6 +49,12 @@
 - **Proposed by Claude:** one free pick of three at the start, two more from the first two shops, a swap at the last (`arena/RUN.md`)
 - **Why:** with only three shops, slots filled there alone would come too late to matter
 
+## 2026-12-29 - Five bosses that each bend one rule
+
+- **Why:** Tyler: "Yeah those sound okay for now, make the crowd throw more weapons than usual for collector". The Favorite, the Twins, the Collector, the Beast Pit and the Old Champion, two or three possible for each big fight, shown on the map. Tyler also chose that the Old Champion is your best other fighter, not your old Lord.
+- **Filled in by Claude, open to change:** every rule detail and number in `arena/BOSSES.md`, which boss can appear where, and dropping the school twists
+- **Alternatives rejected:** the old Lord returning as the Old Champion
+
 ## 2026-12-29 - Five loot tiers
 
 - **Decided by Tyler:** "common, uncommon, rare, legendary, relic. White, green, blue, yellow, red." Chants use the same five

@@ -172,7 +172,7 @@ For 3 roar the archer could finish the brute too. Roar drops to 4, the critical 
 | Iron Wall | Grazes barely scratch them. Unbalance, then double damage gets through |
 | The Pack | Always trying to catch someone between two of them |
 | The Killers | **Any** solid hit from them unbalances, so the second one is a critical. Strike first, or Brace |
-| The Twins, the Giant | Two sides of you around one of them is easy, so they shake off the first unbalance each turn |
+| The Two Captains, the Giant | Two sides of you around one of them is easy, so they shake off the first unbalance each turn |
 
 ## What a quick test showed
 
