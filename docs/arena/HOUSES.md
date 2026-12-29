@@ -9,7 +9,7 @@ The Warlord is settled. **Everything else here is a proposal:** names, the other
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
 | **The Warlord** | A one-person army, or an ordinary Lord with a full team | Anything from nobody to three others | Stronger for each empty place | Every helper costs you strength |
-| **The Banner** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates beside the noble have the noble's class power too | The noble has to be up front |
+| **The Banner** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates in the square around the noble have the noble's class power too | The noble has to be up front |
 | **The Beastmaster** | Leads the hunt from the front | You and three monsters | Beasts rush whoever you hit | Beasts eat, and can't use gear |
 | **The crowd house** | Open | Open | Plays with the roar | Being brainstormed on its own |
 
@@ -82,17 +82,19 @@ Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. 
 
 *They don't fight for you. They fight like you.*
 
-**A proposal, reworked 2026-12-29** for the new classes and levels. Tyler hasn't reacted yet.
+**Tyler likes it,** 2026-12-29: "Yeah that sounds fun! Maybe make the area of effect a square around them so it includes diagonal to them. I'm okay retuning some specs so that nothing is a useless choice on this lord." The square is our working rule. The details are proposals.
 
-**Follow Me.** Teammates beside the noble have the noble's class power too. That is the whole power.
+**Follow Me.** Teammates around the noble have the noble's class power too. That is the whole power.
 
-It counts where they stand when they attack or get attacked, and beside means the four tiles that touch. The noble is an ordinary fighter otherwise, from any starting class.
+Around means the eight tiles of the square, corners included. It counts where they stand when a hit lands, theirs or a rival's. The noble is an ordinary fighter otherwise, from any starting class.
+
+(Class powers that say "beside" still mean the four tiles that touch.)
 
 | Level | What the noble shares |
 |---|---|
 | 1 | The trick of their starting class |
 | 3 | The class power they pick |
-| 6 | A second one, from a class they turned down |
+| 6 | A second one as well, from a class they turned down |
 | 9 | No more than that. The legend version stays their own |
 
 **Every class pick is a pick for the whole team.** Swordmaster on anyone else makes one person better at criticals. On this noble, it does that for whoever stands beside them. The Warlord asks "is this person worth a place?" The Banner asks "who would be deadly with my power?"
@@ -102,7 +104,7 @@ It counts where they stand when they attack or get attacked, and beside means th
 **How it reads with the other classes**
 
 - **Having the same power twice does nothing.** So you want teammates of other classes, and each pairing is a new combination.
-- **A power with a limit shares that limit across the team.** An Assassin's extra action is still once a turn, no matter who takes it. Otherwise four people could each act twice.
+- **"Once a turn" is once for the whole team.** An Assassin's extra action goes to whoever earns it first. Otherwise four people could each act twice. **"Once a fight" is once each,** or sharing it would give nothing.
 - **The legend version isn't shared,** because of the General: "teammates beside them can't be hurt" would make the noble and everyone around them unkillable.
 
 **You should see it.** The noble carries a banner with their class's emblem, and adds a second emblem at level 6. Teammates in reach show the same emblem. That sits on top of the change of looks every promotion gets, and belongs to the artwork step.
@@ -113,11 +115,60 @@ None of this is a rule, and all three use the same recruits as any house.
 
 | Team | The noble shares | Who they'd want | A turn looks like | What beats it |
 |---|---|---|---|---|
-| **The Raiders** | Spear, then **Paladin** (move again after attacking), then **Great Knight** (+1 damage per tile moved before the hit) | People who hit hard and can't take a hit: a Blade, a Crusher, a Mage | Run in, hit from beside the noble, and leave. Rivals find only the noble in reach | Long Reach and Netters |
+| **The Raiders** | Spear, then **Paladin** (move again after attacking), then **Great Knight** (+1 damage per tile moved before the hit) | People who hit hard and can't take a hit: a Blade, a Crusher, a Mage | Run in, hit from the noble's square, and leave. Rivals find only the noble in reach | Long Reach and Netters |
 | **The Showstoppers** | Blade, then **Swordmaster** (+15 critical chance, triple damage), then **Hero** (extra roar) | Slow, heavy hitters whose triple is huge: a Crusher, an Archer, a Hexer to crack armor first | Everyone attacks around the noble, hoping for the big one. The crowd loves it, and roar pays | The Pack. Nobody here can take a beating |
 | **The Living Wall** | Shield, then **General** (whoever is beside you takes 3 less) | People who like being in the thick of it: a Warrior, a Berserker, a Surgeon | March as one block. Teammates now protect the noble back, which no other team can do | Casters who burn, and a bored crowd: it is slow |
 
 The same recruit changes jobs. A Crusher rides with the Raiders, gambles with the Showstoppers and holds the line in the Wall.
+
+### What each class gives the team
+
+Every class has to be worth picking on this Lord, and still be good in the other houses. **Bold is a change** to make that true. The class thread owns the powers, and none of this is simulated.
+
+| The Lord picks | Everyone around them | Worth it? |
+|---|---|---|
+| **Swordmaster** | +15 critical chance, criticals hit for triple | Strong, best with heavy hitters |
+| **Assassin** | One of you acts again after downing someone, once a turn | Strong. Watch it |
+| **Hero** | Criticals and finishes give 1 extra roar | Good. The whole team works the crowd |
+| **Berserker** | +1 attack for every 4 health they've lost | Good, and risky |
+| **Warrior** | +2 damage for each rival beside them | Good when surrounded |
+| **General** | Teammates beside them take 3 less damage | Strong. The Lord gets covered back |
+| **Great Knight** | +1 damage for each tile moved before the hit | Good. Charge in to the Lord's side |
+| **Paladin** | Move again after attacking | Strong |
+| **Wyvern Lord** | **They fly on any move that ends around the Lord.** Arrows hurt them more | Depends on the arena: great over pits and past front lines |
+| **Sniper** | **One more tile of range with any weapon,** and more criticals against anyone who can't hit back | Was useless for swords and axes. Now a lance hits from two tiles |
+| **Ranger** | +4 damage to anyone held, frozen, lured, **or already attacked by a teammate this turn** | Was useless without a trickster. Now it rewards ganging up |
+| **Rogue** | Knock a weapon loose, **once a fight each** | Was one for the whole team, so nothing gained |
+| **Sage** | **Any attack** also lands on one neighbor, for half | Was spells only |
+| **Druid** | Heal for half the damage they deal | Strong for everyone |
+| **Mage Knight** | Their attacks carry fire, frost or spark | Strong. Waits for the fight rules |
+| **Bishop** | Healing reaches every teammate within 2 tiles, **and downing a rival heals them for 5** | Was useless without a staff |
+| **Valkyrie** | **After they act, one teammate beside them** hits 3 harder this turn | Was useless without a staff. Now each hit sets up the next |
+| **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Probably too strong. Simulate it first |
+
+**Before level 3** the Lord shares only their starting trick, and nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
+
+### Does the square make it too easy?
+
+**A little easier, and mostly in a good way.** I checked every position around one rival:
+
+| | Four tiles | The square |
+|---|---|---|
+| The Lord attacks a rival up close. How many teammates can hit the same one with the power? | None | Two |
+| The Lord stays two tiles back. How many can hit up close with it? | Two | Two |
+| How far from the rival can the Lord stay and still share with someone up close? | Two tiles | Three tiles, for one teammate |
+
+The first row is the big one. With four tiles, a Lord who fought up close could never share against the rival they were fighting. The square fixes that.
+
+Eight tiles sounds like a lot, but there are only ever three teammates to fill them. The Lord is still within three tiles of the fight, and most rivals can walk that.
+
+**It has to count when the hit lands.** If it counted from where someone starts, the Lord could sit at the back and send everyone off with the power.
+
+### One power or both after level 6?
+
+**Both, is my pick.** The second pick should be the moment the whole team turns into monsters, the way the Warlord's bonus doubles at the same point. Sharing one at a time would need a menu every turn, and level 6 would only add a choice.
+
+It could be too much. Check these pairs first: Swordmaster with Assassin, Sage with Mage Knight, and anything with Necromancer. **If the simulator says so, fall back to one at a time,** chosen at the start of your turn.
 
 ### What about giving their levels away?
 
@@ -133,8 +184,7 @@ The old orders go too: that was three rules, and "press" is what the Valkyrie do
 
 ### Where it could go wrong
 
-- **Healer nobles are weak here.** Sharing a Surgeon's or Bishop's power does nothing for someone without a staff. That is awkward for a support Lord, and the biggest hole. A Valkyrie barely shares anything either.
-- **Archers have it easier.** A melee fighter beside the noble drags the noble next to the enemy. An archer can shoot from two tiles back.
+- **Archers have it easier.** With an archer around them the noble can stay up to four tiles from the target. Up close it is three at most.
 - **Too strong, to check first:** Assassin, Mage Knight and Sage. Too much at once is likelier here than in any other house.
 - **Standing still.** The Living Wall must not become the best way to play. The crowd's drain for waiting has to bite.
 - **Some powers wait for the fight rules:** Trapper, Enchanter, Hexer, Ranger and Mage Knight.

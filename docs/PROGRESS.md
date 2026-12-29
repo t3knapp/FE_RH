@@ -6,7 +6,7 @@
 
 - **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
 - **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** Tyler on the support Lord (the Banner in `docs/arena/HOUSES.md`), then the next house. Item packs are paused (`docs/arena/REWARDS.md`)
+- **Next:** settle the shared class powers for the support Lord (`docs/arena/HOUSES.md`), then the Beastmaster. Item packs are paused (`docs/arena/REWARDS.md`)
 - **Blocked:** -
 
 ## Log
@@ -50,3 +50,5 @@
 2026-12-28 - Added a lookup library of what already exists in Sacred Stones (`docs/library/`): classes, stats and fight rules, items, enemies. Facts only, read from the game file. Next: the class system thread builds on it.
 
 2026-12-29 - Class structure settled. Reworked the support Lord to one rule: teammates beside the noble have the noble's class power too. Giving levels away is dropped. Next: Tyler's reaction.
+
+2026-12-29 - Tyler likes the support Lord's rule. Sharing now reaches the full square, and every class power was checked for whether it is worth sharing. Next: agree the changed powers with the class thread.

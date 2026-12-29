@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - The support Lord shares their class
+
+- **Decided by Tyler:** teammates around the Lord have the Lord's class power too ("Yeah that sounds fun!"). No class should be a useless pick on this Lord, and powers can be retuned for it
+- **Working rule, a "maybe":** the area is the full square, corners included
+- **Why:** every class pick for the Lord becomes a pick for the whole team
+- **Alternatives rejected:** giving orders, and giving the Lord's training away
+
 ## 2026-12-29 - The second class is one you turned down, and it shows
 
 - **Decided by Tyler:** at level 6 a fighter adds a class they turned down at level 3. "I want visual changes when chosen, even if it means new art"
