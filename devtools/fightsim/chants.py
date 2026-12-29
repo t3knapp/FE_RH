@@ -38,7 +38,17 @@ TEAMS = {
 WANTS = {"Boo": "alone", "Switch": "wall", "Stagehands": "tricksters", "Showstopper": "heavy", "Headliner": "pair", "Trap Gallery": "trappers",
          "Underdogs": "pair", "Scars": "berserkers"}  # the rest suit no team in particular
 PLACES = (2, 5, 7)  # the big fights that end each circuit, 3, 6 and 9, in STAGES
-TOUGH = {}
+# How tough rivals are for each kind of team, so that it wins about 65% without a Chant. From --even-out, which is rough: give or take 13 points
+TOUGH = {
+    "anyone": (1.27, 1.65, 1.46),
+    "alone": (1.02, 1.4, 1.33),
+    "pair": (1.21, 1.46, 1.4),
+    "wall": (1.27, 1.58, 1.46),
+    "tricksters": (1.33, 1.71, 1.46),
+    "heavy": (1.21, 1.58, 1.4),
+    "trappers": (1.21, 1.65, 1.46),
+    "berserkers": (1.15, 1.46, 1.33),
+}
 
 
 class ChantFight(runs.RunFight):

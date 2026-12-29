@@ -216,7 +216,13 @@ TEAMS = {
     "thieves": (("Blade", "Assassin", "Hero", "Assassin"), ("Trapper", "Assassin", "Rogue", "Assassin"), ("Spear", "Wyvern Lord", "Paladin", "Wyvern Lord"), None),
     "stage": (("Blade", "Swordmaster", "Hero", "Hero"), ("Hexer", "Sage", "Druid", "Sage"), ("Enchanter", "Mage Knight", "Sage", "Mage Knight"), None),
 }
-TOUGH = {}
+TOUGH = {
+    "swords": (1.33, 1.71, 1.52),
+    "lances": (1.21, 1.52, 1.4),
+    "axes": (1.15, 1.46, 1.33),
+    "thieves": (1.27, 1.65, 1.46),
+    "stage": (1.27, 1.77, 1.52),
+}
 chants.TEAMS |= TEAMS
 chants.TOUGH |= TOUGH
 WANTS = {"Soldier": "lances", "Sailor": "axes", "Duelist": "swords", "Thief": "thieves", "Brawler": "axes", "Priest": "axes", "Performer": "stage"}
