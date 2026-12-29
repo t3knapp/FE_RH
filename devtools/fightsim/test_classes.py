@@ -1,4 +1,4 @@
-"""The arena classes, by the rules in classes.json. Each test names the class whose rule it checks."""
+"""The arena classes, by the rules in the class library, docs/arena/classes. Each test names the class whose rule it checks."""
 
 import unittest
 
@@ -388,6 +388,81 @@ class Powers(unittest.TestCase):
         self.assertTrue(raising())
 
 
+class Edges(unittest.TestCase):
+    """Where each rule stops. All of these were rules that could be broken without another test noticing."""
+
+    def test_hitting_back_earns_none_of_the_bonuses_of_your_turn(self):
+        everything = ("Crusher", "Hero", "Warrior", "Great Knight")
+        f = fight(you(1, 3, everything, ("Warrior", "Great Knight"), hp=99), foe(2, 3, hp=60), foe(3, 3), foe(1, 2), you(6, 6))
+        for u in f.units[1:]:
+            u.mv = 0
+        f.side(True)
+        self.assertEqual((f.units[1].hp, f.units[2].hp, f.units[3].hp, f.roar), (60 - 8 - 4, 30, 30, 3))
+
+    def test_a_charge_reaches_two_tiles_past_its_target(self):
+        f = fight(you(1, 3, ("Great Knight",), ("Great Knight",)), foe(2, 3), foe(3, 3), foe(4, 3), foe(5, 3))
+        hit(f)
+        self.assertEqual([u.hp for u in f.units[1:]], [22, 22, 22, 30])
+
+    def test_raising_and_reviving_have_a_reach(self):
+        for x, near in ((5, True), (6, False)):
+            f = fight(you(2, 3, ("Necromancer",), k="magic", mv=0), foe(x, 3), foe(7, 5))
+            f.units[1].hp = 0
+            self.assertEqual(f.units[1] in f.options(f.units[0]), near)
+        for x, near in ((4, True), (5, False)):
+            f = fight(you(2, 3, ("Bishop",), ("Bishop",), k="magic", mv=0), foe(7, 5), you(x, 3))
+            f.units[2].hp = 0
+            self.assertEqual(f.units[2] in f.options(f.units[0]), near)
+
+    def test_nobody_gets_up_where_someone_stands(self):
+        f = fight(you(2, 3, ("Necromancer",), k="magic", mv=0), foe(4, 3), foe(4, 3))
+        f.units[1].hp = 0
+        self.assertNotIn(f.units[1], f.options(f.units[0]))
+
+    def test_healing_has_a_reach(self):
+        for can, x, near in ((("Surgeon",), 3, True), (("Surgeon",), 4, False), (("Surgeon", "Bishop"), 4, True), (("Surgeon", "Bishop"), 5, False)):
+            f = fight(you(2, 3, can, k="magic", mv=0), foe(7, 5), you(x, 3))
+            f.units[2].hp = 5
+            self.assertEqual(f.units[2] in f.options(f.units[0]), near, (can, x))
+
+    def test_fire_burns_twice_and_a_rangers_hold_lasts_once(self):
+        f = fight(you(1, 3, ("Ranger",), ("Ranger",), mv=0), foe(6, 3, mv=0))
+        f.element(f.units[1], "fire")
+        for hp in (25, 20, 20):
+            f.side(True)
+            self.assertEqual(f.units[1].hp, hp)
+        f.touch(*f.units)
+        f.side(True)
+        self.assertFalse(f.units[1].still)
+
+    def test_draining_stops_at_what_the_rival_had_left(self):
+        f = fight(you(1, 3, ("Druid",), ("Druid",), k="magic"), foe(3, 3, hp=4), foe(7, 5))
+        f.units[0].hp = 10
+        hit(f)
+        self.assertEqual(f.units[0].hp, 14)
+        f = fight(you(1, 3, ("Druid", "Sage"), ("Druid",), k="magic"), foe(3, 3), foe(3, 2, hp=3), foe(7, 5))
+        f.units[0].hp = 10
+        hit(f)
+        self.assertEqual(f.units[0].hp, 23)
+
+    def test_the_sage_reaches_the_weakest_neighbor(self):
+        f = fight(you(1, 3, ("Sage",), k="magic"), foe(3, 3), foe(3, 2), foe(3, 4, hp=20))
+        hit(f)
+        self.assertEqual([u.hp for u in f.units[1:]], [20, 30, 15])
+
+    def test_a_general_beside_a_shield_counts_as_the_general(self):
+        f = fight(you(1, 3), foe(6, 3), you(1, 4, ("Shield",)), you(1, 2, ("Shield", "General")))
+        self.assertEqual(f.full(f.units[1], f.units[0]), 7)
+
+    def test_the_roar_stops_at_ten_and_a_level_nine_team_meets_the_last_circuit(self):
+        f = fight(you(1, 3, ("Hero",)), foe(2, 3, hp=1), foe(6, 6), roar=9)
+        hit(f)
+        self.assertEqual(f.roar, 10)
+        legend = classes.build("Blade", "Hero", "Assassin", "Hero")
+        self.assertEqual(classes.fight_of(3, (legend,), 1).units[1].max, classes.matchup(3, (legend,), 8, 1)[1][1])
+        self.assertEqual({sum(u[6] for u in classes.matchup(i, (legend, None, None, None), 8, 1)) for i in range(20)}, {4, 5})
+
+
 class Steps(unittest.TestCase):
     def test_what_a_step_added_can_be_left_out(self):
         import random
@@ -400,6 +475,12 @@ class Steps(unittest.TestCase):
         self.assertEqual(sum(u[6] for u in classes.matchup(2, (who,), 1, 1, ordinary=3)), 3)
         plain, lord = (classes.matchup(2, (who, None), 1, 1, bonus=b)[0] for b in (False, True))
         self.assertEqual([b - a for a, b in zip(plain[1:5], lord[1:5])], [6, 4, 2, 0])
+
+
+    def test_rivals_resist_magic_in_proportion(self):
+        for ward in (0.4, 1):
+            rivals = [u for i in range(9) for u in classes.matchup(i, (classes.build("Mage"),), 6, 1, ward=ward) if u[6]]
+            self.assertEqual({u[10] - round(u[3] * (1.5 if u[0] == "magic" else ward)) for u in rivals}, {0})
 
 
 class Library(unittest.TestCase):

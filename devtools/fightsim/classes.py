@@ -1,6 +1,6 @@
 """The arena classes: does any starter, promotion or pair of powers win too much or fall flat? Run: python3 classes.py --help
 
-Stats and rules come from classes.json, a copy of the class library's own file. One fighter changes class while
+Stats come from the class library, docs/arena/classes/data/classes.json. Its rules are written out here. One fighter changes class while
 the teammates, rivals, tiles and dice stay the same. Everything marked * is a reading of a rule or a guess.
 
 Left out: weapons a promotion adds, staves other than healing, pits and fire, gear, pasts, houses, more than
@@ -18,7 +18,7 @@ from fight import H, PILLARS, RANGE, W, Crits, Fight, Unit, fights, versus
 from pasts import BARE
 from warlord import CAPTAIN, PROPOSED, RIVAL, Rules, fighter, pick
 
-DATA = json.loads((pathlib.Path(__file__).parent / "classes.json").read_text())
+DATA = json.loads((pathlib.Path(__file__).parents[2] / "docs/arena/classes/data/classes.json").read_text())
 PATHS = DATA["paths"]
 BUILDS = {(b["starter"], b["first"], b["second"]): b for b in DATA["builds"]}
 MOVE = {c["name"]: c["base"]["mov"] - 1 for c in DATA["classes"]}  # * a tile less, for a board this small
@@ -26,8 +26,10 @@ WEAPON = {"Blade": "sword", "Trapper": "sword", "Crusher": "axe", "Shield": "lan
 PLAIN = 5  # damage of a plain weapon
 LEVELS = (1, 3, 6, 9)
 BOUT = {1: 1, 3: 3, 6: 6, 9: 8}  # whose rivals a level meets, in warlord.py's tables
-# How much tougher rivals are, so that a team of random classes wins about 60%. From --even-out
-EVEN = {1: 0.87, 3: 1.5, 6: 1.69, 9: 1.65}
+# How much tougher rivals are, so that a team of random classes wins about 63%. From --even-out, then adjusted
+EVEN = {1: 0.87, 3: 1.46, 6: 1.63, 9: 1.65}
+# Rivals resist magic as your own classes do in the library: about 0.4 of defense with a weapon, 1.5 times it with magic
+WARD = 0.4
 
 CEILING = 75  # crit chance nobody passes without paying roar
 CRACK, FIRE, SPARK, UNDO = 5, 5, 5, 14  # from the Dirty Tricks set
@@ -564,11 +566,12 @@ def recruit(r, who, powers=True, without=None):
     return person(r, stats, WEAPON.get(starter, "magic"), move, can, (legend,) if legend and without != "legend" else (), powers)
 
 
-def matchup(seed, team, bout, tough, off=(), without=None, ordinary=None, bonus=False):
+def matchup(seed, team, bout, tough, off=(), without=None, ordinary=None, bonus=False, ward=WARD):
     """team: who fights on your side, None for a random fighter of the same level as the first. One to four of them.
 
     off: places in the team whose tricks and powers are switched off, leaving only their stats.
     without: what the first fighter lacks, see recruit. bonus: the first is a Warlord, stronger for each empty place.
+    ward: the resistance of rivals who hold weapons, as a share of their defense.
     ordinary: meet this many ordinary gladiators, not a captain with three or four.
     """
     r = random.Random(seed)
@@ -585,6 +588,7 @@ def matchup(seed, team, bout, tough, off=(), without=None, ordinary=None, bonus=
     count = ordinary + 1 if ordinary else r.choice((4, 5))
     kinds = pick(r, count)
     theirs = [fighter(r, [round(v * tough) for v in (RIVAL if i else CAPTAIN)[bout]], k) for i, k in enumerate(kinds)]
+    theirs = [(*f[:-1], round(f[3] * (1.5 if f[0] == "magic" else ward))) for f in theirs]
     tiles = r.sample(spots[0], 4), r.sample(spots[1], count)
     if ordinary:
         theirs, tiles = theirs[1:], (tiles[0], tiles[1][1:])
@@ -675,6 +679,7 @@ if __name__ == "__main__":
     cli.add_argument("--without", choices=("all", "second", "legend"), default="all", help="compare with the same fighter missing this")
     cli.add_argument("--no-ceiling", action="store_true", help="crit chances may pass 75%%")
     cli.add_argument("--undo", type=int, default=UNDO, help="damage of a third trouble, 0 for none")
+    cli.add_argument("--ward", type=float, default=WARD, help="resistance of rivals who hold weapons, as a share of their defense")
     cli.add_argument("--tough", type=float, help="multiply the rivals' stats by this, instead of evening fights out")
     cli.add_argument("--alone", action="store_true", help="one fighter at each level against ordinary gladiators of the first circuit")
     cli.add_argument("--even-out", action="store_true", help="work out this level's EVEN again, about a minute and a half")
@@ -687,4 +692,4 @@ if __name__ == "__main__":
         else:
             whos = [who for who in everyone(args.level) if args.of in (None, who[1])]
             changes = {"undo": args.undo, "ceiling": None if args.no_ceiling else CEILING}
-            print_places(pool, whos, args.fights, args.without, tough=args.tough, changes=changes)
+            print_places(pool, whos, args.fights, args.without, tough=args.tough, changes=changes, ward=args.ward)
