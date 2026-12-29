@@ -155,7 +155,7 @@ First pick at level 3, then as second pick at level 6.
 
 ## Shared by the support Lord
 
-Tyler decided that the support Lord shares their class power with teammates in the square around them, diagonals too. What counts is where the teammate stands when the hit lands. "Beside" in a power still means the four tiles that touch. Until level 3 the Lord shares their trick. Legend powers are never shared. These work differently when shared, the rest work as written.
+Tyler decided that the support Lord shares their class power with teammates in the square around them, diagonals too. The rest is a proposal. What counts is where the teammate stands when the hit lands. "Beside" in a power still means the four tiles that touch. Until level 3 the Lord shares their trick. Legend powers are never shared. These work differently when shared, the rest work as written.
 
 | Class | Shared |
 |---|---|
