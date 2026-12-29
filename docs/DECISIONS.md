@@ -4,7 +4,8 @@
 
 ## 2026-12-29 - Beasts eat the gear you win
 
-- **Decided by Tyler:** the Beastmaster's monsters eat gear, and what they eat decides what they become ("Yeah that sounds sick")
+- **Decided by Tyler:** the Beastmaster's monsters eat gear, and what they eat decides what they become ("Yeah that sounds sick"). They can also eat weapons off the ground mid-fight ("Yeah beasts eating off ground is fine")
+- **Working rule:** claws are one step weaker than the best weapon eaten, because they never wear out
 - **Why:** beasts can't use weapons, so half the rewards were useless to this house. Now every weapon is a choice
 - **Alternatives rejected:** meat, bone and blood as a separate daily meal
 
