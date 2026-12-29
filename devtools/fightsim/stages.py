@@ -50,12 +50,20 @@ GROWTH = {c["name"]: c["growth"] for c in DATA["classes"]}
 
 
 class Case(NamedTuple):
-    """powers: -1 lacks the newest one, 1 has the next one early. short: how many are missing from the team."""
+    """powers: -1 lacks the newest one, 1 has the next one early. short: how many are missing from the team.
+
+    keeps: roar that must be left after paying, unless paying ends the fight. safe: or unless nobody could fall next turn.
+    ahead: pays for an encore or a sure crit only when that looks better after the rivals' reply, counting each roar left as
+    worth this much (a healthy fighter is worth 20). Only runs.py and chants.py play by these three.
+    """
 
     gear: str = "mid"
     powers: int = 0
     spends: bool = True
     short: int = 0
+    keeps: int = 0
+    safe: bool = False
+    ahead: float | None = None
 
 
 CASES = {
@@ -109,9 +117,10 @@ def someone(d):
     return starter, first, second, d.choice((first, second))
 
 
-def member(d, level, step, gear, legend):
-    """A random fighter of yours at this level, the same one for the same dice d. gear: attack on top."""
-    who = someone(d)
+def member(d, level, step, gear, legend, who=None):
+    """A random fighter of yours at this level, the same one for the same dice d. gear: attack on top. who: someone particular instead."""
+    rolled = someone(d)
+    who = who or rolled
     can, free = powers(who, level, step, legend)
     unit = person(d, stats(who[:3], level, legend), WEAPON.get(who[0], "magic"), MOVE[who[1] if level >= 3 else who[0]], can, free)
     return (*unit[:2], unit[2] + gear, *unit[3:])

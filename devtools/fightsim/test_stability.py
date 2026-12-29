@@ -8,10 +8,13 @@ import subprocess
 import sys
 import unittest
 
+import chants
 import classes
 import encore
 import fight
+import lives
 import pasts
+import runs
 import stages
 import tricks
 import warlord
@@ -73,6 +76,23 @@ class LegalFights(unittest.TestCase):
                     f = watched(pasts.PastFight)(units, warlord.Rules(), seed, seed == 0, shared)
                     f.play()
                     f.check()
+
+    def test_every_chant_and_past_on_todays_classes(self):
+        team, case = [runs.Fighter(i) for i in range(4)], runs.CASES["thinks ahead"]
+        for name in chants.NAMES:
+            with self.subTest(name):
+                f = watched(chants.ChantFight)(chants.matchup(3, 5, chants.WANTS.get(name, "anyone"), 1.4), runs.RunRules(True), 3, True)
+                f.mine, f.ahead, f.owned = sum(not u.foe for u in f.units), case.ahead, frozenset([name])
+                f.play()
+                f.check()
+        for past in lives.PASTS:
+            for old in (False, True):
+                for seed in range(3):
+                    with self.subTest(past, old=old, seed=seed):
+                        f = watched(lives.LifeFight)(chants.matchup(seed, 5, lives.WANTS[past], 1.4), lives.LifeRules(True), seed, seed == 0)
+                        f.mine = 4
+                        lives.share(f, past, range(3), old).play()
+                        f.check()
 
     def test_every_class(self):
         for level in classes.LEVELS:
@@ -197,7 +217,8 @@ class CommandLines(unittest.TestCase):
         for args in (["encore.py", "4"], ["encore.py", "4", "--crits"], ["warlord.py", "2", "--simple"],
                      ["tricks.py", "2", "--looks", "8"], ["pasts.py", "Soldier", "2", "--same", "--sizes", "2"],
                      ["classes.py", "6", "2", "--of", "Blade", "--without", "second"],
-                     ["stages.py", "2", "--stage", "8", "--case", "typical", "poor gear"], ["runs.py", "2", "--case", "typical", "--simple"]):
+                     ["stages.py", "2", "--stage", "8", "--case", "typical", "poor gear"], ["runs.py", "2", "--case", "typical", "--simple"],
+                     ["chants.py", "2", "--only", "Boo", "--teams", "fit"], ["lives.py", "2", "--only", "Performer", "--teams", "fit"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual((out.returncode, out.stderr), (0, ""))

@@ -2,12 +2,46 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Consumables version 1
+
+- **Decided by Tyler:** the twelve consumables and what each one does: "Yeah let's try those out, they seem fine"
+- **Still proposals:** their prices, which are in the first run, and the rules that keep them in line ([CONSUMABLES.md](arena/CONSUMABLES.md)). Nothing is simulated yet
+- **Alternatives rejected:** none
+
+## 2026-12-29 - No tests for document changes
+
+- **Decided by Tyler:** "Yeah definitely no tests for markdown and doc changes"
+- **Why:** GitHub gives private repositories a limited number of free test minutes, and about 60% of ours went on changes to documents alone
+- **Exception:** the tests still run when `docs/arena/classes/data/` changes, because the fight simulator reads the class stats from there
+- **Not decided:** testing on one version of Python instead of two
+
+## 2026-12-29 - Steel is the floor, no poison, and a shop for basics
+
+- **Decided by Tyler:** "Relics are in a good spot." "Take poison weapons out." Packs shouldn't be useless: "Once in a while is okay but not consistently." The shop has vulneraries and basic weapons, "so that you don't go to a fight bare handed". "In shop offer steel as 5 and no iron. Make steel the floor." "We don't need to ensure an upgrade, I think we ramp rarity weighting as the rounds get further along."
+- **Proposed by Claude:** the new odds and Fine weapons between steel and silver ([REWARDS.md](arena/REWARDS.md)), a weak training weapon only as a safety net, basics at every rest with their prices ([RUN.md](arena/RUN.md)), and trick weapons replacing poison as a beast food
+- **Alternatives rejected:** a rule that packs must hold an upgrade (Tyler), and iron as the common tier (Tyler)
+
+## 2026-12-29 - Gear packs version 1, and what relics are
+
+- **Decided by Tyler:** the pack themes ("Those look fine for v1"), and putting tomes in most packs ("Spread magic")
+- **Why:** with one magic pack, a Mage had one thing to hope for where a sword fighter had eleven
+- **Also decided, on relics:** "They should be strong but not trivialize the run. Strong is augmenting house mechanics or backgrounds for some. Maybe include a fat stat stick in there for one."
+- **Alternatives rejected:** keeping magic in a pack of its own
+- **Proposed by Claude:** the eleven relics in `arena/RELICS.md`, every item, number and tier in `arena/PACKS.md`, and killer weapons at +20 critical
+
 ## 2026-12-29 - A simple first run, and more unlocks later
 
 - **Decided by Tyler:** the first run shows the crowd and other core features, with maybe a few pasts and how to buy things. Some Chants, loot, houses and characters unlock later. The full progression design comes after weapons and items
 - **Why:** "I want the game to feel simple to start"
 - **Order of the houses, from Tyler:** the Warlord first, then the Beastmaster, the Standard Bearer (the Banner until now) and the Crowdpleaser (the crowd house)
 - **Replaces:** all four houses open from the first run
+
+## 2026-12-29 - A bar and challenges open things
+
+- **Decided by Tyler:** "Yeah mix, lock some of the relics behind challenges". A bar that fills every run opens houses and packs, and challenges open extras. On strength: "unlocks will give options and it's okay if some are stronger naturally"
+- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`)
+- **Why:** a lost run still gets you somewhere, and challenges are a reason to try a strange build
+- **Alternatives rejected:** only a bar, which can feel like a grind, and only challenges, where you can get stuck
 
 ## 2026-12-29 - Chants
 

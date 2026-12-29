@@ -38,6 +38,25 @@ def hit(f, a=0, b=1, trick="stay"):
     return before - t.hp
 
 
+class PaidCrits(unittest.TestCase):
+    """Tyler: "paid crits gen no roar for sure". A down still pays, and so does a crit nobody paid for."""
+
+    def left(self, can, hp):
+        f = fight(you(1, 3, can), foe(2, 3, hp=hp), foe(6, 6), roar=6)
+        f.crits = Crits()
+        f.units[1].off = True
+        f.blow(f.units[0], f.units[1], False)
+        return f.roar
+
+    def test_only_the_down_pays(self):
+        self.assertEqual(self.left((), 60), 3)
+        self.assertEqual(self.left((), 5), 3 + 1)
+
+    def test_a_hero_gets_one_more_for_the_down_only(self):
+        self.assertEqual(self.left(("Hero",), 60), 3)
+        self.assertEqual(self.left(("Hero",), 5), 3 + 2)
+
+
 class Starters(unittest.TestCase):
     def test_blade_archer_swordmaster_and_sniper_raise_the_chance_to_crit(self):
         luck = Crits(off=30)
@@ -107,10 +126,10 @@ class Starters(unittest.TestCase):
 
 
 class Tricks(unittest.TestCase):
-    def trapped(self, kind, can=("Trapper",), **who):
+    def trapped(self, kind, can=("Trapper",), attacked=True, **who):
         f = fight(you(1, 3, can, mv=0), foe(5, 3, **who))
         f.act(f.units[0], (0, 1, 3, None), (kind, (3, 3)))
-        f.units[0].ans = False
+        f.units[0].ans, f.attacked = False, attacked
         f.side(True)
         return f, f.units[1]
 
@@ -123,6 +142,22 @@ class Tricks(unittest.TestCase):
         f.units[0].hp = 30
         f.side(True)
         self.assertEqual((r.x, r.still), (3, False), "held for one turn of theirs")
+
+    def test_traps_and_fire_pay_on_the_rivals_turn_only_if_you_attacked(self):
+        """CROWD.md, "The roar", version 1: hiding behind them earns nothing."""
+        self.assertEqual([self.trapped("spikes", attacked=a, hp=9)[0].roar for a in (True, False)], [5, 3])
+        for attacked, roar in ((True, 4), (False, 3)):
+            f = fight(you(1, 3), foe(6, 3, hp=5), foe(6, 6))
+            f.units[1].tr, f.attacked = {"burning": 2}, attacked
+            f.side(True)
+            self.assertEqual((f.units[1].hp, f.roar), (0, roar))
+
+    def test_a_splash_from_hitting_back_never_pays(self):
+        for reply, roar in ((False, 4), (True, 3)):
+            f = fight(you(1, 3, ("Mage", "Sage"), k="magic"), foe(2, 3, hp=60), foe(3, 3, hp=1), foe(6, 6))
+            f.theirs = f.attacked = True
+            f.blow(f.units[0], f.units[1], reply)
+            self.assertEqual((f.units[2].hp <= 0, f.roar), (True, roar))
 
     def test_traps_can_down_a_rival_and_disarm_one(self):
         f, r = self.trapped("spikes", hp=9)

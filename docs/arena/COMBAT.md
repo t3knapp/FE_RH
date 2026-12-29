@@ -75,7 +75,7 @@ The simulator is in `devtools/fightsim`, in [PR 3](https://github.com/t3knapp/FE
 Questions the simulator raised. Tyler answered the first two on 2026-12-29.
 
 - **A disarmed archer can't shoot.** Other disarmed fighters still fight on with 4 less attack. Not decided: whether a disarmed archer can still hit someone right next to them.
-- **A Priest who gets back up can hit back straight away.** This is the Priest from Past Lives.
+- **A Priest who gets back up can hit back straight away.** This was the first Priest from Past Lives. The [version now proposed](PAST_LIVES.md) heals instead, so nobody gets back up.
 - **Still open:** may a fighter who strikes twice knock a rival off balance and then finish them alone, or does finishing take a teammate?
 
 ### Fits the growth curve

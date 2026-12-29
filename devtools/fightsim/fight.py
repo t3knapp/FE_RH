@@ -58,6 +58,7 @@ class Fight:
         s.cheered = False  # has your team earned roar this turn?
         s.notes = {}  # anything a mechanic wants to count
         s.crits = None  # see Crits
+        s.paid = False  # was the last blow a crit bought with roar? That earns nothing for being a crit
         s.min_damage = 1
         s.precious = 0  # what the planner thinks that fighter's life is worth, over anyone else's
         s.first_lost = False  # did the first fighter on your side die for good?
@@ -136,7 +137,8 @@ class Fight:
         crit = sure
         dmg, graze, pct, trips = s.forecast(a, a.x, a.y, b, reply)
         solid = s.rnd.random() * 100 < pct
-        if crit and s.crits:
+        s.paid = bool(sure and s.crits)
+        if s.paid:
             s.roar -= s.crits.sure_cost
         elif solid and not crit and luck and s.rnd.random() * 100 < luck:
             full = s.full(a, b)
@@ -156,7 +158,7 @@ class Fight:
         if b.hp > 0 and solid and trips:
             b.off = True
         if not a.foe:
-            gain = 0 if reply else int(crit) + int(b.hp <= 0)
+            gain = 0 if reply else int(crit and not s.paid) + int(b.hp <= 0)
             s.roar = min(10, s.roar + gain)
             s.cheered |= gain > 0
         if b.hp <= 0 and not b.foe:

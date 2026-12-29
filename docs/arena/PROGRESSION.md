@@ -1,82 +1,133 @@
 # What carries over between runs
 
-Tyler, 2026-12-28: "I think we lock some classes and evolving to higher tier classes behind progression. Let's think of other things we can add to progression."
-
-Then, on a first list of ideas: "Yeah all sound awesome. Let's start with 4 houses. Hall of champions show up as rare rivals [...] Patrons are maybe optional side goals you can complete for a bonus but they either add difficulty or negativity on failure."
-
-## Tyler's direction: a simple first run
-
-Tyler, 2026-12-29:
-
-> For chants and loot, houses and some characters we should lock them behind progression.
->
-> I want the game to feel simple to start, showcasing the crowd mechanics and other core features. Maybe a few backgrounds and how to buy things in a first run.
->
-> As you unlock you get weird houses, more specific weapons and characters to round it out. Once we finish designing weapons and items we should think about how progression works
-
-- **The first run** is simple. It shows the crowd and the other core features, with maybe a few pasts ("backgrounds", as Claude reads it) and how to buy things.
-- **The first house** is the Warlord. Then come the Beastmaster, the Standard Bearer and the Crowdpleaser.
-- **Unlocked later:** the weird houses, more specific weapons, more characters and more Chants.
-- **When we design it:** after weapons and items, as step 8 in [DESIGN.md](../DESIGN.md).
-
-**Everything below is an older draft.** Where it disagrees with this, this wins. The full unlock list waits for step 8.
+**You start simple, and every run opens something, even a loss.** A bar opens the big things in a fixed order. Challenges open the odd ones.
 
 **Decided by Tyler**
 
-- Some classes and the higher tier are locked behind progression.
-- Four noble houses. Tyler first said "let's start with 4 houses", and now wants some locked at first.
+- **A mix of the two,** 2026-12-29: "Yeah mix, lock some of the relics behind challenges". The bar opens houses and packs. Challenges open extras: characters, some relics and strange Chants.
+- **Unlocks are options, and some may be stronger:** "I think unlocks will give options and it's okay if some are stronger naturally".
+- **The first run is simple:** "I want the game to feel simple to start, showcasing the crowd mechanics and other core features. Maybe a few backgrounds and how to buy things in a first run. As you unlock you get weird houses, more specific weapons and characters to round it out."
+- **The order of the houses:** Warlord, Beastmaster, Standard Bearer, Crowdpleaser.
+- Some classes and the higher tier are locked. Vows, new arenas and twists, and small upgrades are in.
 - Champions from winning teams return as rare rivals leading a team, with a symbol on their name card and a small boost in stats and items over their team.
 - Patrons are optional side goals, with extra difficulty or a penalty for failing. They live in [RUN.md](RUN.md).
-- Vows, new arenas and twists, and small upgrades are in.
 
-**Still proposals:** every detail below that is not in that list.
+**Everything else here is a proposal:** what is in the first run, the steps, the points and every challenge.
 
-## Rules I'd hold to
+## Rules
 
-1. **New options, not bigger numbers.** Run 10 should be more interesting than run 1, not easier. No permanent +2 strength for your side.
-2. **You can aim for it.** Every lock shows what opens it, so a losing run still has a goal.
-3. **It opens on the spot.** Unlock Warrior in bout 3 and you can use it later in the same run.
-4. **Every run gives something.** Even a bad one.
+1. **You can aim for it.** Every lock shows what opens it.
+2. **It opens on the spot.** Something opened after fight 3 can turn up in fight 4. A house or a noble's past waits for the next run, because you pick those at the start.
+3. **Every run moves the bar.**
+4. **No flat bonuses.** Nothing says "+2 strength forever". Some options will be better than others, and that is fine.
+5. **A challenge asks for something bold or odd.** Never for waiting, and never for losing people on purpose.
 
-## 1. Classes
+## The first run
 
-> **Being reworked.** This list is from the older draft. Sellsword, Netter and Rider are gone, and the classes under "champion" are now picked at level 3, so locking them would leave nothing to choose from. The new proposal is in [the class library](classes/classes.md): seven starting classes are open from the first run, and Spear, Enchanter, Hexer and the legend step unlock later.
+| | In | Later |
+|---|---|---|
+| **Houses** | Warlord | Beastmaster, Standard Bearer, Crowdpleaser |
+| **Starting classes** | Blade, Crusher, Shield, Archer, Mage, Surgeon, Trapper | Spear, Hexer, Enchanter |
+| **Promotions** | Both class picks, at levels 3 and 6 | Legends |
+| **Pasts** | Soldier, Sailor, Duelist, Performer | Thief, Brawler, Scholar, Priest |
+| **Fighters** | 12, whose two pasts are both from those four | 12 more |
+| **[Packs](PACKS.md)** | Fine Steel, Blood Show, Armor Buster, Long Arm, Field Medic, Show-Offs | Seven more |
+| **[Consumables](CONSUMABLES.md)** | Vulnerary, Smelling Salts, Elixir, Caltrops, Whetstone, Bouquet, Pure Water | Six more |
+| **[Relics](RELICS.md)** | Garm, Siegmund, Audhulma, Nidhogg, Excalibur | Six more, each behind a challenge |
+| **[Chants](CHANTS.md)** | Boo, Showstopper, Headliner, Switch, Loyal Crowd, Underdogs | Six more |
 
-**Open from the start:** Blade, Shield, Crusher, Archer, Mage, Surgeon.
+- **The crowd is all there from fight 1:** the roar, the verdict, encores and sure criticals.
+- **Buying things:** the free Chant comes after fight 1 in your very first run, so there is less to pick before anyone has swung a sword. Every rest sells basics, and the first big shop comes before fight 3.
+- **Patrons wait for the second run.** Vows, quarters, champions and twists wait for your first win.
+- **Three pasts are about weapons and one is about the crowd,** so you meet both kinds. With only four, sharing one comes easily: a player looking for it could always get three of a kind, against about 81% with all eight.
+- **All the promoted classes stay open,** as in [the class library](classes/classes.md), except the Wyvern Lord, which only a Spear can become. Locking more would leave too few to pick from at level 3.
 
-**First classes to unlock:** spare a captain who fights that way, and they teach it.
+## The bar
 
-| Class | Spare |
+**One point for each fight you win, and two more when the run ends,** won or lost. You need at least one finished fight for those two.
+
+Each step has one headline, and brings the small things that suit it.
+
+| Step | Points | Headline | Comes with it |
+|---|---|---|---|
+| 1 | 3 | **Spear**, a class, and through it the Wyvern Lord | Stand Fast pack |
+| 2 | 5 | **The Beastmaster**, a house | Raw Steak |
+| 3 | 6 | **Thief**, a past | Two fighters who have it, Junk Heap pack |
+| 4 | 7 | **Hexer**, a class | Troublemakers pack, Firebomb, the Chant Stagehands |
+| 5 | 8 | **The Standard Bearer**, a house | Hoplon Shield, Standards fights |
+| 6 | 8 | **Brawler**, a past | Two fighters who have it, Death Wish pack, Firewater, the Chant Scars |
+| 7 | 8 | **No Escape**, a pack | Smoke Bomb, the Chant Trap Gallery |
+| 8 | 8 | **Enchanter**, a class | Powder Keg, Endurance fights |
+| 9 | 9 | **The Crowdpleaser**, a house | Re-enactment fights |
+| 10 | 9 | **Scholar**, a past | Two fighters who have it, Turncoats pack |
+| 11 | 9 | **Priest**, a past | Two fighters who have it, Grave Goods pack |
+
+**Why this order**
+
+- **Something small and easy first.** The Spear is a plain class with a plain trick, and Stand Fast suits the class.
+- **A house, then things that suit it.** Junk Heap is a feast for the Beastmaster. The Standard Bearer needs someone tough up front, and Stand Fast is already there.
+- **Tricks spread out.** The first run has only the Trapper. The Hexer and Enchanter come one at a time.
+- **The weirdest house is last of the four,** once you know the crowd well enough to have it turned on its head.
+
+**How long it takes:** a run on this table means one that ends at the first lost fight.
+
+| Player | Runs won | Beastmaster | Standard Bearer | Crowdpleaser | Whole bar |
+|---|---|---|---|---|---|
+| Struggling | 4% | Run 2 | Run 7 | Run 14 | Run 18 |
+| On target | 37% | Run 1 | Run 4 | Run 8 | Run 11 |
+| Strong | 69% | Run 1 | Run 3 | Run 7 | Run 9 |
+
+*Method: 4,000 players a row, median shown. The only thing that differs is the chance to win a fight: 80% on the road and 55% in big fights, 95 and 80, or 98 and 92. Those are assumptions, the middle one being the target in [RUN.md](RUN.md). This is arithmetic on points, not simulated fights, and says nothing about whether the pace feels right. The script is `arena/progression/count.py` in the project files.*
+
+## The challenges
+
+Open from the start, in any order, except the two that need a house. Progress counts even if you lose the run.
+
+### Relics
+
+| Relic | Challenge | Why this one |
+|---|---|---|
+| **Vidofnir** (you count as two people for your pasts) | Win a fight with three different pasts shared at once | Shows how far pasts can stretch |
+| **Gleipnir** (chains two rivals together) | Down two rivals with one attack | A Sailor's axe can do it in a first run |
+| **Ivaldi** (spend all your roar on one spell) | Win a fight with the roar at 10 | You know what a full pot is worth |
+| **Latona** (saves someone the crowd condemned) | Have the crowd save three of your people in one run | You kept the roar up when it counted |
+| **Sieglinde** (neighbors share your power) | As the Standard Bearer: in one fight, three teammates each down a rival while standing around your noble | Its rule is that house's rule |
+| **The Dragonstone** (food) | As the Beastmaster: one beast eats four different foods in a run | Only that house can find it |
+
+Opening a relic means it can turn up. You still have to win it from an elite.
+
+### Chants
+
+| Chant | Challenge |
 |---|---|
-| Sellsword | Any captain from the Varr school |
-| Netter | A netter from the Oline school |
-| Hexer | A hexer from the Sable school |
-| Rider | A mounted captain from the Imperial School |
+| **Shields Up** | Win a big fight where nobody on your team falls |
+| **Arm Me** | Win a fight whose last blow comes from a weapon picked up off the sand |
+| **Season Tickets** | Win a big fight without spending any roar |
 
-**The champion tier** opens for good the first time you win the Governor's Games (bout 3), with Warrior as the first. Each other champion has a feat:
+### Characters
 
-| Champion | Feat |
+Four special fighters. Names and faces come with the list of fighters.
+
+| Who | Challenge |
 |---|---|
-| Warrior | Win the Governor's Games |
-| Swordmaster | Win a duel without being hit |
-| Assassin | One fighter downs three in one bout |
-| General | Win a bout where a Shield took five hits and stayed up |
-| Hero | Win a bout where everyone you brought downed someone |
-| Berserker | Win with the fighter who ends it under a third health |
-| Sniper | One archer downs three without being attacked |
-| Ranger | Win the Crossing without anyone using a bridge |
-| Great Knight | Win a bout with a Rider and a Shield both down to a third health or less |
-| Sage | Down a captain with magic in a single turn |
-| Bishop | Win a bout at roar 8 with no captain finished |
-| Druid | Drain 30 health in one bout |
+| **Dunmar,** who won freedom once and came back | Win your first run |
+| **A captain** who switched sides | Spare five captains, over any number of runs |
+| **The last one standing** | Start a fight with three or more people, and win it with one left on their feet |
+| **The crowd's darling** | Meet the crowd's demand in three fights of one run |
 
-**Legend,** the last step, opens for good the first time you win the Festival (bout 6), for every champion class you have. Each fighter still has to earn it with level 9 and two epithets. See [GROWTH.md](GROWTH.md).
+**Beasts:** the Beastmaster starts with the Hound, Spider, Dead one, Bones and Eye. Win a fight against a **Winged** or a **Horned** one and it joins the list.
 
-## 2. Noble houses
+### Milestones
 
-Four in all ([HOUSES.md](HOUSES.md)). The Warlord is there from the first run, because it's simple. Then the Beastmaster, the Standard Bearer and the Crowdpleaser unlock, in that order (Tyler, 2026-12-29). What opens each one waits for step 8. The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
+| What | Opens |
+|---|---|
+| Win fight 6 for the first time | **Legends,** for good. They need level 9 and two epithets, so nobody is likely to miss out before that |
+| Win your first run | The hall of champions, vows, quarters, twists and that noble's testimony |
+| Win with each other noble | Their testimony |
 
-## 3. The hall of champions
+Arenas aren't locked. You meet them as you reach the city and the capital ([ARENAS.md](ARENAS.md)).
+
+## The hall of champions
 
 When you win, **the fighters on your team** go into the hall. Not the noble. Later, now and then, one of them comes back **as a rival captain leading their own team.**
 
@@ -89,23 +140,19 @@ When you win, **the fighters on your team** go into the hall. Not the noble. Lat
 
 The hall holds twelve. When it is full, the oldest name fades.
 
-## 4. Arenas, bouts and twists
-
-Eight arenas are open from the start. The Shifting Walls open when you first reach the city, and the Sea Battle when you first reach the capital. Endurance, Standards and Re-enactments open by winning a second, fourth and sixth bout against the same school, counted across runs. Twists, such as night or fire that burns twice, arrive after your first freedom.
-
-## 5. Vows
+## Vows
 
 Chosen at the start of a run, after your first freedom. Harder rules, and a mark beside your win for keeping one.
 
 - **Vow of Silence:** no demands are shown
 - **Vow of Mercy:** you may never finish a captain
-- **Vow of Iron:** no steel, no showpieces
+- **Vow of Steel:** nothing better than plain steel
 - **Vow of the Few:** never more than three on the team
 - **Vow of the Unloved:** thumbs up needs 7, not 5
 
-## 6. Quarters
+## Quarters
 
-Small upgrades to where your team sleeps, opened by winning main events. **You choose one per run**, so they add a choice instead of stacking into easy wins.
+Small upgrades to where your team sleeps. **You choose one per run**, so they don't stack into easy wins.
 
 - **Extra bunk:** a fifth person on the team. Still only four fight
 - **Whetstone:** the first mend at each shop is free
@@ -113,13 +160,16 @@ Small upgrades to where your team sleeps, opened by winning main events. **You c
 - **Practice posts:** one free lesson per run, anywhere
 - **A friend at the gate:** once a run, take a road that isn't connected
 
-## 7. Testimony
+## Testimony
 
 Each noble knows one piece of why their house fell. Winning with a noble gives their testimony. Together the four tell the real story. Tyler's story outlines would go here, a page at a time, without long scenes in the way of a run.
 
-## How it might feel
+## What to watch
 
-Guesses: run 1 opens the champion tier or dies trying. First freedom around run 3 to 5. Every class by run 12 or so. Vows, twists and the testimonies carry it after that.
+- **Too many pasts at once.** Each new one makes any single one rarer. Every later past needs at least five of the 24 fighters, which is a job for the list of fighters.
+- **The strongest unlocks:** Shields Up is the best Chant in the simulator, and Scholar took runs finished from 51% to 65%. Tyler is fine with some being stronger. If a first run is much harder to win than a later one, start there.
+- **New packs widen the pool.** They don't make offers worse: with everything open, 2 to 8% of packs are useless to a team of four, against 3 to 9% in a first run ([PACKS.md](PACKS.md)).
+- **Not tested:** any of this in simulated or real fights. The whole-run simulator doesn't know packs or challenges yet.
 
 ## Does it fit in the save?
 
@@ -127,7 +177,7 @@ Yes, with room to spare. Read from the game's source, not yet tried:
 
 | What | Bytes |
 |---|---|
-| Classes, houses, arenas, bouts, twists, vows, quarters, testimonies | 24 |
+| Everything that can be locked, the bar, and progress on challenges | 24 |
 | Fighters met, charms seen | 12 |
 | Hall of champions: 12 entries of 48 (the game saves a fighter in 36) | 576 |
 | Counters, version, checksum | 32 |

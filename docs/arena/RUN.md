@@ -73,7 +73,18 @@ The rest of this section is a proposal.
 
 A loss with your noble alive pays nothing, and the run goes on. The last fight pays in freedom. A harder fight on the road pays with a better reward, not with more coins.
 
-**Spending: one shop before each circuit's big fight.** It sells three weapons, one consumable and two Chants, and mends what you have. It doesn't sell people, healing or lessons, because rests cover those. Charms are never for sale.
+**The basics are for sale at every rest.** Tyler, 2026-12-29: the shop "should have vulnery, some basic weapons (steel) so that you don't go to a fight bare handed," and "In shop offer steel as 5 and no iron. Make steel the floor." Reading that as every rest, not only before big fights, is ours, and so are the Vulnerary's price and the tomes:
+
+| Always there | Coins |
+|---|---|
+| Steel sword, lance, axe or bow | 5 |
+| Fire, Lightning or Flux, as strong as steel. A Heal staff | 5 |
+| Vulnerary | 3 |
+
+- **It never runs out and costs no rest action.** Even a quiet win early on pays 5 coins, which is one steel weapon.
+- **With no coins at all** there is still a free training weapon. It hits 3 softer than steel and never breaks. It is only a safety net: nobody starts with one, and it is never a reward.
+
+**The bigger shop comes before each circuit's big fight.** On top of the basics it sells three weapons, one consumable and two Chants, and mends what you have. It doesn't sell people, healing or lessons, because rests cover those. Charms are never for sale.
 
 | Coins since the last shop | Quiet | Good | Great |
 |---|---|---|---|
@@ -128,10 +139,10 @@ Everyone on a winning team enters the hall of champions, and may come back one d
 
 ## A sample first run
 
-1. **Day 0.** You pick the Standard Bearer, and take Orsa (Might) and Brother Cael (Lore).
+1. **Day 0.** You are the Warlord, the only house open yet, and take Orsa (Might) and Brother Cael (Lore).
 2. **Bouts 1 and 2.** The Pit and the Well. Orsa shoves a captain's archer into the spikes. You spare the captain.
-3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That unlocks the champion tier for good, with Warrior first.
+3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That fills the bar far enough to open the Spear, a new class.
 4. **Bout 5.** You get greedy in the Cistern. Cael falls at roar 4. Thumbs down.
 5. **Bout 6.** Orsa the Ox becomes a Warrior.
 6. **Before the last bout.** The shop has a killer axe for all your coins, or you can mend everything you own. You buy the axe.
-7. You lose. But you unlocked Warrior, a new class and a new arena, and next time you will know what the Cistern does on turn 3.
+7. You lose. But the Beastmaster is open now, and next time you will know what the Cistern does on turn 3.
