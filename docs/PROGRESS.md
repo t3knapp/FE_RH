@@ -13,6 +13,8 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
+2026-12-29 - Six nicknames in `docs/arena/TEAM.md` changed to fit the current fight rules: the Ox, Ghost, Reaper, Executioner, Kind and Closer. All twelve are still proposals. Next: Tyler on which to keep.
+
 2026-12-29 - Legends are rare (Tyler). Working rule: level 9 and two epithets. Next: check in play or the simulator that this gives one or two a run.
 
 2026-12-29 - Tyler played Bad Blood, the combined fight rules with poison, and shelved poison. Built Low Blows (`docs/arena/LOW_BLOWS.md`), the same fight without it and with fairer teams. Tyler: "Demo is fine." Next: whether off balance matters, and a Lord on the player's side in the next demo.

@@ -68,17 +68,27 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 | Deed in one bout | Epithet | Skill |
 |---|---|---|
 | Down someone while under a third health | the Undying | Once a bout, survive a killing blow with 1 health |
-| Shove two enemies into hazards | the Ox | Shoves go two tiles |
+| Down an unhurt rival in a single attack | the Ox | Armor can't bring their damage below 5 |
 | Down someone two levels higher | Giantslayer | +4 damage to anyone with more health |
 | Win a duel | the Peerless | +15 critical with no ally within two tiles |
-| Attack three times and never be hit | the Ghost | +20 avoid |
+| Attack three times and take no damage | the Ghost | Hits on them are 20 points likelier to be a graze |
 | Take five hits and stay up | the Wall | -3 damage from each hit after the first in a turn |
-| Down two in one turn, counting counterattacks | the Reaper | Move again after downing someone on your turn |
-| Finish a captain | the Executioner | Captains and anyone kneeling fear you: -15 to their hit |
+| Down two in one turn, counting counterattacks | the Reaper | After downing someone on your turn, hit back at every attacker until your next turn, not only once |
+| Finish a captain | the Executioner | Captains fear you: their hits on you are 15 points likelier to be a graze |
 | Pick up a weapon and win the fight with it | the Scavenger | Weapons from the sand hit for +3 |
-| Heal three different allies | the Kind | Healing also gives +2 defense for a turn |
-| Strike the last blow in three bouts running | the Closer | +1 roar when you end a bout |
+| Heal two teammates who are under a third health | the Kind | Healing also gives +2 defense for a turn |
+| Strike the last blow in three bouts running | the Closer | +3 damage while two or fewer rivals are standing |
 | Be saved by the crowd's verdict | the Beloved | Bouts you fight in start at +1 roar |
+
+**All twelve are proposals.** Six changed on 2026-12-29 to fit the [current fight rules](LOW_BLOWS.md):
+
+- **The Ox** needed shoving, which is undecided. If shoving comes in, the old version can come back: shove two rivals into hazards, and shoves go two tiles.
+- **The Ghost and the Executioner** made rivals miss. Nobody misses now, a bad roll is a graze for half damage.
+- **The Reaper** moved again after downing someone, which is nearly the Assassin's power.
+- **The Kind** needed a full team of four with all three teammates hurt.
+- **The Closer** gave roar at the moment the fight ended, too late to use.
+
+None of the numbers are tested. Watch how often each deed happens too, because two epithets make a [legend](GROWTH.md) and legends should be rare.
 
 So a plan reads: *"Sen is a Trapper who will go Assassin, then add Rogue. The Ghost would suit that, so I'll send Sen into the Shifting Walls, where they can hit and vanish."* The bout you pick, the arena and the class goal all pull on each other.
 
