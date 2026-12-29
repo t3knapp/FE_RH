@@ -164,5 +164,23 @@ class Planning(unittest.TestCase):
         self.assertEqual(chants.battle(team, 3, case, 1.2, 5, ()).play(), runs.battle(team, 3, case, 1.2, 5).play())
 
 
+class Fair(unittest.TestCase):
+    """With and without must differ in the Chant alone, and the team that wants it must hold what it wants."""
+
+    def test_the_same_seed_is_the_same_fight_and_the_team_that_wants_it_has_the_class(self):
+        for name, kind in chants.WANTS.items():
+            for place in chants.PLACES:
+                units = chants.matchup(5, place, kind, 1)
+                self.assertEqual(units, chants.matchup(5, place, kind, 1), name)
+        has = lambda kind, power: sum(power in u[11] for u in chants.matchup(5, 7, kind, 1) if not u[6])
+        self.assertGreaterEqual(has("berserkers", "Berserker"), 3)
+        self.assertGreaterEqual(has("trappers", "Trapper"), 2)
+
+    def test_a_small_team_gets_the_warlords_bonus(self):
+        lord = lambda kind: chants.matchup(5, 4, kind, 1)[0]
+        self.assertGreater(lord("alone")[1], lord("pair")[1])
+        self.assertGreater(lord("pair")[1], lord("anyone")[1])
+
+
 if __name__ == "__main__":
     unittest.main()

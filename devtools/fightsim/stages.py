@@ -117,9 +117,10 @@ def someone(d):
     return starter, first, second, d.choice((first, second))
 
 
-def member(d, level, step, gear, legend):
-    """A random fighter of yours at this level, the same one for the same dice d. gear: attack on top."""
-    who = someone(d)
+def member(d, level, step, gear, legend, who=None):
+    """A random fighter of yours at this level, the same one for the same dice d. gear: attack on top. who: someone particular instead."""
+    rolled = someone(d)
+    who = who or rolled
     can, free = powers(who, level, step, legend)
     unit = person(d, stats(who[:3], level, legend), WEAPON.get(who[0], "magic"), MOVE[who[1] if level >= 3 else who[0]], can, free)
     return (*unit[:2], unit[2] + gear, *unit[3:])
