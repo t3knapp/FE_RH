@@ -197,7 +197,7 @@ class CommandLines(unittest.TestCase):
         for args in (["encore.py", "4"], ["encore.py", "4", "--crits"], ["warlord.py", "2", "--simple"],
                      ["tricks.py", "2", "--looks", "8"], ["pasts.py", "Soldier", "2", "--same", "--sizes", "2"],
                      ["classes.py", "6", "2", "--of", "Blade", "--without", "second"],
-                     ["stages.py", "2", "--stage", "8", "--case", "typical", "poor gear"]):
+                     ["stages.py", "2", "--stage", "8", "--case", "typical", "poor gear"], ["runs.py", "2", "--case", "typical", "--simple"]):
             with self.subTest(args):
                 out = run(*args)
                 self.assertEqual((out.returncode, out.stderr), (0, ""))

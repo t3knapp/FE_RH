@@ -869,6 +869,20 @@
   "win": 21,
   "won, first alive": 18
  },
+ "runs, typical": {
+  "finished": 5,
+  "won": 76,
+  "reached": 83,
+  "lost": 52,
+  "saved": 7
+ },
+ "runs, saves roar": {
+  "finished": 7,
+  "won": 79,
+  "reached": 87,
+  "lost": 33,
+  "saved": 81
+ },
  "tricks, bruiser plain plain plain": {
   "clean": 0,
   "health": 0,

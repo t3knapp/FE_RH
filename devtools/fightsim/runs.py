@@ -20,7 +20,7 @@ BIG = (3, 6, 9)  # the fights that end a circuit
 FULL = 4
 CASES = {name: case for name, case in stages.CASES.items() if not case.short}
 # How tough the rivals of each fight are. From --tune
-TOUGH = (.51, .61, 1.15, 1.09, 1.09, 1.54, 1.23, 1.17, 1.42)
+TOUGH = (.57, .81, 1.36, 1.1, 1.36, 1.6, 1.31, 1.27, 1.53)
 
 
 @dataclass(frozen=True)
@@ -116,11 +116,11 @@ def battle(team, fight, case, tough, seed, planner=True):
 
 
 def play_run(seed, name, tough, planner=True, battle=battle):
-    """tough: for each of the nine fights."""
+    """tough: for each of the nine fights. With fewer, the run stops before the next one, and team says who got there."""
     r = random.Random(seed)
     team = [Fighter(r.randrange(10**9)) for _ in range(3)]
-    out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter()}
-    for fight in range(1, 10):
+    out = {"finished": False, "won": 0, "reached": 0, "ended": "free", "sizes": [], "wins": [], "lost": 0, "saved": 0, "health": [], "rests": Counter(), "team": None}
+    for fight in range(1, len(tough) + 1):
         out["reached"] = fight
         out["sizes"].append(len(team))
         out["health"].append(mean(f.health for f in team))
@@ -141,6 +141,7 @@ def play_run(seed, name, tough, planner=True, battle=battle):
             team = road(team, fight, r)
             team, did = rest(team, fight, r)
             out["rests"][did] += 1
+    out["team"] = team
     return out
 
 
@@ -154,27 +155,33 @@ def play(pool, name, n, tough=TOUGH, planner=True, first=0):
     return pool.map(_run, [(first + i, name, tough, planner) for i in range(n)], chunksize=1)
 
 
-def _fresh(job):
-    seed, fight, tough = job
-    r = random.Random(seed)
-    team = [Fighter(r.randrange(10**9)) for _ in range(3 if fight < 4 else FULL)]
+def _arrive(job):
+    return play_run(job[0], "typical", job[1], job[2])["team"]
+
+
+def arrivals(jobs, fight, planner=True, map=map):
+    """The typical teams that reach this fight, as they are then. jobs: (seed, how tough each fight before it was)."""
+    return [team for team in map(_arrive, [(seed, tuple(tough[: fight - 1]), planner) for seed, tough in jobs]) if team]
+
+
+def _wins(job):
+    team, fight, tough, seed = job
     f = battle(team, fight, CASES["typical"], tough, seed)
     return bool(f.play()["win"] and f.standing()[0] is not None)
 
 
-def tune(pool, fight, target, n=100):
-    """How tough the rivals of one fight must be for a typical team at full health to win this often."""
-    low, high = .3, 2
+def tune(pool, fight, target, tough, n=240):
+    """How tough this fight must be for the typical teams that reach it to win this often. tough: the fights before it."""
+    jobs = [(50_000 + i, tough) for i in range(n)]
+    teams = arrivals(jobs, fight, map=lambda f, xs: pool.map(f, xs, chunksize=1))
+    low, high = .3, 2.5
     seen = {}
-    rate = lambda tough, n, first: mean(pool.map(_fresh, [(first + i, fight, tough) for i in range(n)], chunksize=2))
-    for _ in range(6):
+    for _ in range(7):
         middle = round((low + high) / 2, 2)
-        seen[middle] = rate(middle, n, 10_000)
+        seen[middle] = mean(pool.map(_wins, [(team, fight, middle, 60_000 + i) for i, team in enumerate(teams)], chunksize=2))
         low, high = (middle, high) if seen[middle] > target else (low, middle)
-    near = sorted(seen, key=lambda t: abs(seen[t] - target))[:3]
-    more = {t: (seen[t] + 2 * rate(t, 2 * n, 20_000)) / 3 for t in near}
-    best = min(near, key=lambda t: abs(more[t] - target))
-    return best, more[best]
+    best = min(seen, key=lambda t: abs(seen[t] - target))
+    return best, seen[best], len(teams)
 
 
 def print_builds(pool, names, n, tough, planner):
@@ -197,12 +204,14 @@ if __name__ == "__main__":
     cli.add_argument("--scale", type=float, default=1, help="every rival this much tougher")
     cli.add_argument("--simple", action="store_true", help="your side takes the best-looking hit and never thinks ahead")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH for these win rates, such as .95 .8")
-    cli.add_argument("--fight", type=int, choices=range(1, 10), nargs="+", default=list(range(1, 10)), help="with --tune, which fights")
+    cli.add_argument("--after", type=int, choices=range(9), default=0, help="with --tune, keep TOUGH up to this fight")
     args = cli.parse_args()
     with Pool() as pool:
         if args.tune:
-            for fight in args.fight:
-                tough, won = tune(pool, fight, args.tune[fight in BIG])
-                print(f"fight {fight}: {tough} ({won:.0%} won)", flush=True)
+            tough = list(TOUGH[: args.after])
+            for fight in range(args.after + 1, 10):
+                best, won, teams = tune(pool, fight, args.tune[fight in BIG], tough)
+                tough.append(best)
+                print(f"fight {fight}: {best} ({won:.0%} of the {teams} teams that got there)", flush=True)
         else:
             print_builds(pool, args.case, args.runs, tuple(t * args.scale for t in TOUGH), not args.simple)

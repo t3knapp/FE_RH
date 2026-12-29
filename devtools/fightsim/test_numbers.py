@@ -15,6 +15,7 @@ import classes
 import encore
 import fight
 import pasts
+import runs
 import stages
 import tricks
 import warlord
@@ -57,6 +58,9 @@ def measure():
         ])
     for name in stages.CASES:
         out[f"stages, {name}"] = total([stages.play_one((i, place, name, None, i == 0)) for place in range(8) for i in range(6)])
+    for name in ("typical", "saves roar"):
+        rows = [runs.play_run(i, name, runs.TOUGH, i == 0) for i in range(12)]
+        out[f"runs, {name}"] = {k: sum(q[k] for q in rows) for k in ("finished", "won", "reached", "lost", "saved")}
     for team in (("bruiser", "plain", "plain", "plain"), ("bruiser", *tricks.KIT)):
         out["tricks, " + " ".join(team)] = total([tricks.play(tricks.matchup(i, team, 1.4), tricks.Rules(), i, 40) for i in range(12)])
     return out

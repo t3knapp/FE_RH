@@ -21,6 +21,7 @@ python3 beasts.py 3 200               # the Beastmaster: a Lord with three beast
 python3 beasts.py 3 200 --compare forms --claws 10   # or food, kinds, packs
 python3 stages.py 120                # eight stages of a run, with poor or good gear, weaker or stronger powers, or one fighter short, about 10 minutes
 python3 stages.py 100 --stage 8 --case typical "good gear" --details   # part of that, with who fell, when, and who did the damage
+python3 runs.py 200                  # whole runs of nine fights, and how many finish, for eight builds, about 15 minutes
 python3 -m unittest                  # the checks
 ```
 
@@ -34,6 +35,7 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`classes.py`**: the arena classes. Stats come straight from `docs/arena/classes/data/classes.json`, so a changed number there counts at once. The rules of tricks and powers are written out in the code, so a changed rule needs a change here. Readings and guesses are marked `*`. Rivals are evened out so a random team wins about 63%. `--ward` sets how well they resist magic, which decides much of how good casters look. `fight_of(..., shared=...)` and `play(..., shared=...)` make the first fighter a support Lord who lends those powers to teammates close by, and the switches at the top of `ClassFight` try out rule changes, for example `changes={'charges': 3}`.
 - **`beasts.py`**: the Beastmaster's beasts, food and forms, from `docs/arena/HOUSES.md`, on top of `classes.py`. The Lord, the rivals, the tiles and the dice are the same as for a team of people.
 - **`stages.py`** ([results](../../docs/devtools/STAGE_SIMS.md)): a typical team at eight stages of a run, built from `classes.py`. Gear is a stand-in until item packs are designed: more attack, fixed for each stage in `GEAR`. Rivals are evened out so the typical team wins about 80% with the noble alive, so read the gaps between cases before the totals.
+- **`runs.py`**: whole runs, with wounds, deaths, recruits, lessons and the rest action carried over, as `docs/arena/BREAK.md` and `RUN.md` have them. `TOUGH` is how strong the rivals of each fight are. `--tune .95 .8` works it out again, for the typical teams that really reach each fight, in about 20 minutes. `stages.py` keeps its own rivals, because it compares cases at full health.
 - **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
 
 `encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.
