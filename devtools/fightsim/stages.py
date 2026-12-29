@@ -40,11 +40,11 @@ STAGES = tuple(Stage(*row, {kind: steps[i] for kind, steps in GEAR.items()}) for
     ("5  before the second class", 5, 5, 4),
     ("6  the Festival, second class", 6, 6, 4),
     ("7  the capital, fights 7 and 8", 7, 7, 4),
-    ("8  the last fight, legends", 9, 9, 4),
+    ("8  the last fight, one legend", 9, 9, 4),
 )))
 # * Rivals between two bouts of warlord.py are on a straight line between them, and the last fight uses bout 8.
 # How much tougher the rivals are at each stage, so that the typical team wins about 80%. From --even-out
-EVEN = (.65, .75, 1.16, 1.25, 1.19, 1.5, 1.38, 1.53)
+EVEN = (.65, .75, 1.16, 1.25, 1.19, 1.5, 1.38, 1.41)
 
 GROWTH = {c["name"]: c["growth"] for c in DATA["classes"]}
 
@@ -79,12 +79,12 @@ def between(table, x):
     return [round(a + (b - a) * part) for a, b in zip(table[low], table[high])]
 
 
-def stats(build, level):
+def stats(build, level, legend=True):
     """A build's average stats at any level. The library has 1, 3, 6 and 9, each with the gains of its promotion.
 
     A level after that gives 1 health and three points, shared out by the growths of the class they are now.
     """
-    at = max(k for k in (1, 3, 6, 9) if k <= level)
+    at = max(k for k in (1, 3, 6, 9)[: 3 + legend] if k <= level)
     out, up = dict(BUILDS[build][f"level{at}"]), level - at
     out["hp"] += up
     share = {k: v * up / 100 for k, v in GROWTH[build[0 if at == 1 else 1 if at == 3 else 2]].items() if k != "hp"}
@@ -94,16 +94,17 @@ def stats(build, level):
     return {k: v + points.get(k, 0) for k, v in out.items()}
 
 
-def powers(who, level, step=0):
-    """(tricks and class powers, those without limits), step promotions ahead of the level."""
-    starter, first, second, legend = who
+def powers(who, level, step=0, legend=True):
+    """(tricks and class powers, those without limits), step promotions ahead of the level. legend: whether they earned that one."""
+    starter, first, second, best = who
     ladder = [((), ()), ((starter,), ()), ((starter, first), ()), ((starter, first, second), ()),
-              ((starter, first, second), (legend,)), ((starter, first, second), (first, second))]
-    return ladder[1 + (level >= 3) + (level >= 6) + (level >= 9) + step]
+              ((starter, first, second), (best,)), ((starter, first, second), (first, second))]
+    return ladder[1 + (level >= 3) + (level >= 6) + (level >= 9 and legend) + step]
 
 
 def matchup(seed, stage, case, tough):
-    """The noble is always the first unit, and is of a random class like everyone else."""
+    """The noble is always the first unit, and is of a random class like everyone else. * At level 9 only the noble is a legend,
+    because that takes two epithets and REWARDS.md aims for one or two a run."""
     r = random.Random(seed)
     spots = [[(x, y) for x in cols for y in range(H) if (x, y) not in PILLARS] for cols in ((1, 2), (5, 6))]
     yours = []
@@ -112,8 +113,8 @@ def matchup(seed, stage, case, tough):
         starter = d.choice(list(PATHS))
         first, second = d.sample(PATHS[starter], 2)
         who = (starter, first, second, d.choice((first, second)))
-        can, free = powers(who, stage.level, case.powers)
-        unit = list(person(d, stats(who[:3], stage.level), WEAPON.get(starter, "magic"), MOVE[first if stage.level >= 3 else starter], can, free))
+        can, free = powers(who, stage.level, case.powers, legend=i == 0)
+        unit = list(person(d, stats(who[:3], stage.level, legend=i == 0), WEAPON.get(starter, "magic"), MOVE[first if stage.level >= 3 else starter], can, free))
         unit[2] += stage.gear[case.gear]
         yours.append(unit)
     count = r.choice((4, 5))

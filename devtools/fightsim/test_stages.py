@@ -43,6 +43,17 @@ class Stages(unittest.TestCase):
         self.assertEqual([at(7, s)[1] for s in (-1, 0, 1)], [(), (), ("Assassin",)])
         self.assertEqual([sorted(at(9, s)[1]) for s in (-1, 0, 1)], [[], ["Assassin"], ["Assassin", "Swordmaster"]])
 
+    def test_only_the_noble_is_a_legend(self):
+        """REWARDS.md: level 9 and two epithets, so one or two a run. The rest are champions who kept gaining levels."""
+        key = ("Blade", "Swordmaster", "Assassin")
+        champion = stages.stats(key, 9, legend=False)
+        self.assertEqual(champion["hp"], stages.stats(key, 6)["hp"] + 3)
+        self.assertEqual(sum(champion.values()), sum(stages.stats(key, 6).values()) + 12)
+        self.assertEqual(stages.powers((*key, "Assassin"), 9, legend=False), stages.powers((*key, "Assassin"), 8))
+        for seed in range(8):
+            team = sides(stages.matchup(seed, stages.STAGES[7], stages.CASES["typical"], 1.2))[0]
+            self.assertEqual([bool(u[-1]) for u in team], [True, False, False, False])
+
 
 class Cases(unittest.TestCase):
     def units(self, seed, stage, case):
