@@ -2,6 +2,7 @@
 
 import unittest
 
+import classes
 import encore
 import fight
 import pasts
@@ -67,6 +68,24 @@ class Results(unittest.TestCase):
         self.assertEqual(f.record.results(f)["moves"]["encore"], 1)
         f.go(f.units[0], (0, 1, 1, None))
         self.assertEqual(f.record.results(f)["moves"]["brace"], 1)
+
+
+class ClassFights(unittest.TestCase):
+    def fight(self, can, *foes):
+        return solid(classes.ClassFight([(*you(x=1, y=3), 5, 0, can, can), *foes], Mechanic(), 1))
+
+    def test_a_paladins_second_attack_is_counted(self):
+        f = self.fight(("Paladin",), rival(x=4, y=3, hp=60), rival(x=4, y=5, hp=60))
+        f.units[0].mv = 6
+        f.go(f.units[0], (0, 3, 3, f.units[1]))
+        q = f.record.results(f)
+        self.assertEqual(q["moves"], {"attack": 1, "ride on": 1})
+        self.assertEqual(q["team"][0]["damage"], sum(u.max - u.hp for u in f.units[1:]))
+
+    def test_a_trick_is_counted(self):
+        f = self.fight(("Enchanter",), rival(x=2, y=3, hp=60))
+        f.go(f.units[0], (0, 1, 3, None), ("fire", 0))
+        self.assertEqual(f.record.results(f)["moves"], {"fire": 1, "brace": 1})
 
 
 class WholeFights(unittest.TestCase):

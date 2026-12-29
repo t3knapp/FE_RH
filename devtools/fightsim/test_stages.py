@@ -48,10 +48,10 @@ class Cases(unittest.TestCase):
                     self.assertEqual(foes, theirs)
                     self.assertEqual(len(other), stage.team - case.short)
                     for a, b in zip(mine, other):
-                        self.assertEqual((*a[:2], *a[3:11]), (*b[:2], *b[3:11]), "who they are, stats but attack, and tiles")
+                        self.assertEqual((a[1], *a[3:11]), (b[1], *b[3:11]), "stats but attack, and tiles")
                         self.assertEqual(b[2] - a[2], stage.gear[case.gear] - stage.gear["mid"])
                         if not case.powers:
-                            self.assertEqual(a[11:], b[11:])
+                            self.assertEqual((a[0], a[11:]), (b[0], b[11:]), "weapon and powers, as a power can bring its own weapon")
 
     def test_gear_is_fixed_for_a_stage_with_mid_between_poor_and_good(self):
         for stage in stages.STAGES[1:]:

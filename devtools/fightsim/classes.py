@@ -545,6 +545,8 @@ class ClassFight(Fight):
             others = [m for t, m in s.options(u).items() if t is not None and t is not b and t.foe and t.hp > 0]
             if others:
                 _, x, y, t = max(others, key=lambda m: m[0])
+                if s.record:
+                    s.record.used("ride on")
                 s.strike(u, x, y, t)
                 u.mv = speed
                 return
