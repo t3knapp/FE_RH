@@ -4,20 +4,22 @@
 
 Tyler also chose the Warlord's power (stronger for each empty place, an ordinary Lord with a full team) and that players pick the noble's weapon. **Powers should be simple, and builds are what players drift to, never rules.**
 
-The Warlord is settled. **Everything else here is a proposal:** names, the other powers, burdens, builds and numbers.
+**The order you get them in,** from Tyler, 2026-12-29: "I think warlord is a simple first house yeah. Then the beastmaster, standard bearer and crowdpleaser." Claude reads the last two as names for the support Lord's house, called the Banner until now, and the house that plays with the crowd.
+
+The Warlord is settled. **Everything else here is a proposal:** the other powers, burdens, builds and numbers.
 
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
 | **The Warlord** | A one-person army, or an ordinary Lord with a full team | Anything from nobody to three others | Stronger for each empty place | Every helper costs you strength |
-| **The Banner** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates in the square around the noble have the noble's class power too | The noble has to be up front |
+| **The Standard Bearer** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates in the square around the noble have the noble's class power too | The noble has to be up front |
 | **The Beastmaster** | The keeper, and the only one with hands | You and up to three monsters | Beasts eat the gear you win and become it | What they eat is gone |
-| **The crowd house** | Open | Open | Plays with the roar | Being brainstormed on its own |
+| **The Crowdpleaser** | Open | Open | Plays with the roar | Being brainstormed on its own |
 
 ## The same fighters, wanted for different reasons
 
-The Warlord and the Banner see the same 24 fighters, classes, weapons and charms, at the same prices. Nothing is reserved for a house. What changes is what each one is worth to you:
+The Warlord and the Standard Bearer see the same 24 fighters, classes, weapons and charms, at the same prices. Nothing is reserved for a house. What changes is what each one is worth to you:
 
-| You find | The Warlord thinks | The Banner thinks |
+| You find | The Warlord thinks | The Standard Bearer thinks |
 |---|---|---|
 | A surgeon | Maybe the one helper worth a place | Keeps the noble standing up front |
 | A netter | Is holding one rival worth what I lose? | Stops them reaching my noble. Do they gain from my power? |
@@ -78,7 +80,7 @@ Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. 
 | **The Throne** | A Shield and a Surgeon | Tanks and healers don't need to be strong themselves, so the noble keeps the kills and the glory | Casters, who ignore armor |
 | **The Late Court** | Alone early, a full team by circuit 3 | The noble carries early, then one Recruit fills the team with people at your level | The blood bouts in between |
 
-## 2. The Banner
+## 2. The Standard Bearer
 
 *They don't fight for you. They fight like you.*
 
@@ -97,7 +99,7 @@ Around means the eight tiles of the square, corners included. It counts where th
 | 6 | A second one as well, from a class they turned down |
 | 9 | No more than that. The legend version stays their own |
 
-**Every class pick is a pick for the whole team.** Swordmaster on anyone else makes one person better at criticals. On this noble, it does that for whoever stands beside them. The Warlord asks "is this person worth a place?" The Banner asks "who would be deadly with my power?"
+**Every class pick is a pick for the whole team.** Swordmaster on anyone else makes one person better at criticals. On this noble, it does that for whoever stands beside them. The Warlord asks "is this person worth a place?" The Standard Bearer asks "who would be deadly with my power?"
 
 **What it costs.** To share, the noble has to be up front, and if they die the run ends. There is no added weakness, and rivals don't need a special reason to go for them.
 
@@ -192,7 +194,7 @@ Eight tiles sounds like a lot, but there are only ever three teammates to fill t
 
 ### What about giving their levels away?
 
-The old Banner gave their own training to a teammate. **With levels it doesn't hold up, so I'd drop it.**
+The old Standard Bearer gave their own training to a teammate. **With levels it doesn't hold up, so I'd drop it.**
 
 - **It moves levels around without adding any.** Three gifts a circuit put three teammates a level ahead and leave the noble at level 1.
 - **The noble would never promote.** No new class and no new look, on the one person who is there all run.
@@ -309,7 +311,7 @@ You start with two of five. All seven have map figures and battle animations in 
 
 **The keeper.** The Lord is an ordinary fighter of any starting class, and the only one with hands. They use weapons and medicine, and they feed the pack. A spare weapon in their second slot is a heal waiting to be thrown.
 
-That is a different kind of support from the Banner. **The Banner's Lord makes the team strong by where they stand. This one does it by what they give up.**
+That is a different kind of support from the Standard Bearer. **The Standard Bearer's Lord makes the team strong by where they stand. This one does it by what they give up.**
 
 The old "Sic 'em" order is out, to keep it to one rule. If the Lord feels idle in play, it is the first thing to bring back.
 
@@ -405,12 +407,12 @@ Rules to hold every house to. The teams above are first guesses at passing them,
 
 **How we'd check:** play every team against every enemy type in the fight simulator. No team should win most against all ten, and no house should have one team far ahead of its others.
 
-**Where I expect trouble:** The Warlord puts everything in one fighter, which this game's growth rewards. If that comes out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power. The Banner's danger is the opposite: one class power so good to share that every run picks it.
+**Where I expect trouble:** The Warlord puts everything in one fighter, which this game's growth rewards. If that comes out on top everywhere, the fix is enemies that punish a single star (Netters, casters), before touching the power. The Standard Bearer's danger is the opposite: one class power so good to share that every run picks it.
 
-**Keeping those two apart:** the Warlord's star is always the noble, and gets stronger the fewer people there are. The Banner has no star. The noble's power is worth more the more people can use it.
+**Keeping those two apart:** the Warlord's star is always the noble, and gets stronger the fewer people there are. The Standard Bearer has no star. The noble's power is worth more the more people can use it.
 
 ## Things I'd test first
 
 1. **The Warlord alone:** does it feel like an expert challenge, or just unfair?
-2. **Staying beside the Banner's noble:** a fun puzzle on every map, or a leash?
+2. **Staying beside the Standard Bearer's noble:** a fun puzzle on every map, or a leash?
 3. **Wear it or feed it:** a real choice every time, or is feeding always right?
