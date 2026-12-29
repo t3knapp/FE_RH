@@ -88,5 +88,5 @@ Powers that make criticals certain are left out on purpose. Tyler wants those to
 
 - **You can't make four.** Two epithets each and one lesson a circuit should mean one legend in a normal run, two in a great one. The others carry them.
 - **Monsters are expensive to free:** +20 coins for champion, +20 more for legend. The one you most want to take with you is the one you can least afford.
-- **Losing them hurts, but doesn't end you.** New fighters arrive with marks: two in circuit 1, four in circuit 2, seven in circuit 3. A late recruit is one good deed from champion, but will not reach legend.
+- **Losing them hurts, but doesn't end you.** New fighters arrive at about the team's level, with middling gear and no epithets ([table](BREAK.md)).
 - **The first run still gets there.** Legend is locked until you win the Festival (bout 6), and opens on the spot, two bouts before the end.

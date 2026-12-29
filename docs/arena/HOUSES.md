@@ -47,7 +47,7 @@ I read Tyler's "only monsters" as still true for the Beastmaster, who picks from
 | Alone | +7 health, +5 attack, +2 speed, +2 defense | +15, +10, +5, +5 |
 
 - **You can start with two, one or no fighters,** and hire or let people go as the run changes.
-- **Places are counted when a bout begins.** Losing someone mid-fight doesn't make the noble stronger until the next one. A wounded fighter who rests still fills their place.
+- **Places are counted when a bout begins.** Losing someone mid-fight doesn't make the noble stronger until the next one.
 - **There is no cap and no other rule.** The cost is built in: fewer hands, fewer bodies to hide behind, and if the noble dies the run ends.
 
 Otherwise the noble trains, changes class and becomes a legend like anyone else, so they still grow from weakish to monster. They just get there sooner when they stand alone.
@@ -298,7 +298,7 @@ You start with two of five. All seven have map figures and battle animations in 
 
 | Reward | For the Beastmaster |
 |---|---|
-| **Recruit** | Three beasts, about one level behind you, **already fed.** You see what is in their bellies, and a later one arrives in a form |
+| **Recruit** | One roll of three beasts at about your level, **already fed.** You see what is in their bellies, and a later one arrives in a form |
 | **Training** | Works the same |
 | **Item pack** | The best reward in this house. The Lord keeps one, the beasts eat the rest |
 | **Legendary pack** | One of you gets a relic. Which one? |

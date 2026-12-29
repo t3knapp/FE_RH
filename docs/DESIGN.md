@@ -52,12 +52,13 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Proposed:** an encore needs 4 roar and costs 3. A sure crit costs 3.
 
 ### Break time ([four versions](arena/BREAK.md))
-- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4. Whoever leaves teaches something to someone who stays.
+- **Leaning:** the Core. Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
 - **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
-- **Open:** what a leaver or a death leaves behind, and shops and coins.
+- **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
+- **Open:** what a leaver leaves behind, and shops and coins.
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. You steer growth and classes, with scarce weapons and items.
@@ -150,7 +151,7 @@ Working title: **The Roar**.
 - **B7:** The roar changes exactly as the table in CROWD.md says. An enemy downed on the enemy's turn adds nothing.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
-- **B10:** A fighter who fell and lived is wounded for the next bout: they rest, or start it at half health, which only patching up at a rest clears early. A wounded fighter who falls dies whatever the roar. A resting fighter's place does not count as empty.
+- **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
 
@@ -182,7 +183,7 @@ Working title: **The Roar**.
 
 - **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. At least four of a circuit's six routes reach a recruit before its big bout, and the player names the reward kind for a big bout before it starts.
 
-- **B70:** After each won bout the player takes one rest action on top of the reward: recruit (keep one of three random fighters), train (one lesson for one fighter) or patch up (everyone at full health, no wounds). Each action adds at most one person.
+- **B70:** After each won bout the player takes one rest action on top of the reward: recruit, train (one lesson for one fighter) or patch up (everyone at full health, no wounds). Recruit offers one roll of three random fighters, and the player takes up to as many as there are empty places. A recruit's level and gear come from a fixed table by stage.
 
 **Freedom**
 

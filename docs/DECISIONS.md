@@ -4,17 +4,19 @@
 
 ## 2026-12-29 - A death costs a rest action
 
-- **Tyler's idea:** at a rest you pick one of three actions, and replacing the dead uses it. The recruits are random, so "you may lose your cool synergy if you don't roll well"
+- **Decided by Tyler:** at a rest you pick one of three actions, and replacing the dead uses it. The recruits are random, so "you may lose your cool synergy if you don't roll well"
+- **Also Tyler:** one Recruit can fill every empty place, but from a single roll of three. Recruits are "same levelish", with level and "mid gear" fixed for each stage
 - **Suggested by Claude, open:** the three are Recruit, Train and Patch up, on top of the road's reward
 - **Why:** losing someone should cost more than the person
-- **Alternatives rejected:** a free replacement at every break
+- **Alternatives rejected:** a free replacement at every break, one person per action, recruits a level or two behind
 
 ## 2026-12-29 - The crowd decides who lives in a fight you win
 
 - **Decided by Tyler:** a fighter who goes down lives or dies by the roar rule as written, with no change to roar ("Yeah I like that balance, leave roar as is"). Saved fighters come back hurt, the rest die
+- **Also Tyler:** a hurt fighter who falls again can be saved again ("that is good crowd management")
 - **Proposed by Claude:** hurt means starting the next fight at half health (`arena/BREAK.md`)
 - **Why:** roar spent on attacks is roar you can't save people with, so it is a real choice
-- **Alternatives rejected:** making saving easier, and nobody dying in a win
+- **Alternatives rejected:** making saving easier, nobody dying in a win, and certain death on a second fall
 
 ## 2026-12-29 - Beasts eat the gear you win
 

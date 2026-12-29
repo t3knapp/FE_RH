@@ -10,7 +10,7 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. **The first is decided, the second mostly, the fourth and fifth except for their details, and the rest are open.**
+In this order, because each one leans on those before it. **The first is decided, the second mostly, the fourth and fifth except for some details, and the rest are open.**
 
 ### 1. When do you choose your reward? Decided
 
@@ -34,7 +34,8 @@ This replaces training marks and class recipes. Promoting by itself at a set lev
 
 | Option | Good | Bad |
 |---|---|---|
-| **One lesson (about a level) for someone who stays** (my pick) | Swapping people feeds your star | Counts toward the limit in decision 2, so a second goodbye in a circuit must teach someone else |
+| **Nothing. They keep the gear they carry** (my pick now) | Simple, and Train stays worth picking | A goodbye is only a cost |
+| **One lesson (about a level) for someone who stays** (my old pick) | Swapping people feeds your star | Recruits now join at about the team's level, so swapping someone would give you all of Train plus a new face |
 | **Coins** | Simple | Selling people, and it says nothing about who they were |
 | **One of their pasts** | Could build wild teams | Pasts are fixed on purpose. Has to wait for the Past Lives step |
 
@@ -42,55 +43,80 @@ This replaces training marks and class recipes. Promoting by itself at a set lev
 
 **In a fight you win, the crowd decides.** Tyler, 2026-12-29: "Yeah I like that balance, leave roar as is." The rule in [CROWD.md](CROWD.md) stays as written: at roar 5 or more they live and come back hurt, below that they die for good. Roar spent on attacks is roar you don't have when someone falls, and nothing is added to make saving easier.
 
-**What "hurt" means (proposed):**
+**What "hurt" means:**
 
-- They start the next fight at **half health**. The free healing between fights doesn't help, but Patch up at a rest clears it. Healing in the fight works as usual.
-- If they go down again in that fight, they die whatever the roar.
-- After that one fight they are fine again.
-- They can sit the fight out instead. **Their place doesn't count as empty for the Warlord,** or getting hurt would pay.
+- They start the next fight at **half health** (Claude's draft, no objection from Tyler). The free healing between fights doesn't help, but Patch up at a rest does. Healing in the fight works as usual.
+- **If they go down again, the crowd can save them again.** Tyler, 2026-12-29: "Nah let them bes saved by crowd again, that is good crowd management". So it is the same roar rule every time.
+- After that one fight they are fine again, unless they went down in it.
+
+They always fight. Sitting out was in the draft, but a hurt fighter is worth far more than an empty place (numbers below).
 
 The dead fighter's gear stays with you. Replacing them is the next decision.
 
-*Turned down: nobody dies in a win. A free replacement at every break was drafted and dropped the same day, because it made a death too cheap.*
+*Turned down: nobody dies in a win. Falling twice in a row means death whatever the roar.*
 
-### 5. What do you do at a rest? Tyler's idea, details proposed
+### 5. What do you do at a rest? Decided, details proposed
 
 Tyler, 2026-12-29: "I would penalize there and make it between 3 choices. So death costs a rest "action" and you may lose your cool synergy if you don't roll well."
 
-**After every win you get two things:** the reward the road promised, and one rest action. Everyone also heals a third for free, as before. The three actions are Claude's suggestion:
+**After every win you get two things:** the reward the road promised, and one rest action. Everyone also heals a third for free, as before.
 
 | Action | What it does |
 |---|---|
-| **Recruit** | Three random fighters are offered and you keep one. They fill an empty place, or swap with someone |
+| **Recruit** | One roll of three random fighters. Take as many as you have empty places |
 | **Train** | One extra lesson for one fighter, still at most one per fighter per circuit |
 | **Patch up** | Everyone is back to full health and nobody is hurt any more |
 
-**So a death costs you twice.** Replacing them uses the action you'd have spent on training or healing, and the three on offer may not fit your team. You can also leave the place empty, which a Warlord may want.
+The three actions are Claude's suggestion. How recruiting works is Tyler's, 2026-12-29: "But I'd go same levelish I think. And make recruit fill multiple slots but you don't get two rolls only one roll of 3 to choose from. We'd hard bake in level and gear offered per stage. Mid gear, not horrible but not sick".
+
+**What a recruit brings, by stage (numbers proposed).** Their level is that of a teammate who never had an extra lesson:
+
+| After fight | Level | Classes | Weapon |
+|---|---|---|---|
+| 1 | 2 | Starting class | Common |
+| 2, 3, 4 | 3, 4, 5 | First class | Common, uncommon from fight 4 |
+| 5, 6, 7 | 6, 7, 8 | Both classes | Uncommon |
+| 8 | 9 | Both, one as a legend | Uncommon, and a common item |
+
+They never bring rare gear, a charm or an epithet. Their classes are already picked, so you get what you roll. If legend ends up needing epithets, the last row changes.
 
 **How it fits the rest**
 
-- **The road** can still pay a recruit. That is the only way to gain two people in one break, or to fill a gap and still train.
-- **The fourth place** needs no rule of its own. You start with the noble and two others, and either a rest or the road fills it from the first break on.
+- **A recruit from the road** works the same way: one roll of three, fill what's empty. It saves you the rest action.
+- **The fourth place** needs no rule of its own. You start with the noble and two others, and the first Recruit fills it.
+- **With a full team** you can still recruit by letting someone go first.
+- **A Warlord** can leave places empty.
 - **The old stops on the road** overlap with this: the yard is Train, the surgeon is Patch up, and hiring is Recruit. I'd drop those three. Whether a market and a smith stay is decision 6.
 
-**Can a run recover when two die in one fight?** Yes, usually. A small script played whole runs of nine fights at the simulator's rates, 0.6 to 0.9 lost a win in easier fights and about 1.2 in closer ones, always recruiting when short. The road pays a recruit in a third of its fights and at every big one:
+**Can a run recover?** Yes, now always. However many people die in a fight you win, one rest makes you four again. A script played whole runs at the simulator's death rates. The road paid a recruit in a third of its fights and at every big one:
 
-| | Easier fights | Closer fights |
+| Rest actions spent on Recruit, of 8 | Easier fights | Closer fights |
 |---|---|---|
-| Two or more die in one fight | about 0.7 times a run | about 1.5 times a run |
-| Back to four within two fights, rest and road together | 74 to 80% | 63 to 73% |
-| Back to four within two fights, rest action only | 34 to 46% | 15 to 28% |
-| Rest actions spent on recruits, of 8 | 3 | 4 to 5 |
-| Fights with only the noble and one other | 1% | 2 to 4% |
+| Road pays recruits too | 2 | 3 |
+| Road never does | 4 | 6 |
 
-You are back to at least three for the next fight after losing two. So one person per action is enough **as long as the road keeps paying recruits too.** Without them, a team in closer fights rarely gets back to four.
+That counts filling the fourth place, and assumes you win every fight.
 
-The script counts bodies, not strength. It assumes every fight is won and the noble lives, so it can't say how many runs end because a short team loses. It also gives everyone the same odds of dying.
+**Does a death still cost enough?** I think so. In the fight simulator, 300 fights a row against rivals a random team of four beats 71% (level 3) and 64% (level 6) of the time:
 
-**Watch for**
+| Change to a team of four | Level 3 | Level 6 |
+|---|---|---|
+| One fighter has a level's worth of extra stats | +13 | +10 |
+| One fighter is hurt | -12 | -8 |
+| Two are hurt | -23 | -18 |
+| One place is empty | -54 | -40 |
 
-- **Close runs lose their training.** Five of eight actions on recruits leaves three. If that spirals, the first thing to try is recruits who arrive closer to the team's level.
-- **A Warlord alone** can train only once a circuit and never recruits, so two rests in three offer only Patch up. They may need a better use for it.
+The error is 5 to 7 points. Reading it:
+
+- **Going in short is close to losing,** so after a death you will nearly always recruit. The price is the training or healing you gave up, about 10 points either way. Training lasts, healing covers one fight.
+- **You also lose their extra lessons and epithets,** and the classes you chose for them.
+- **The roll may not fit.** If pasts are dealt at random, one past you want shows up among the three about 58% of the time, and the exact pair about 10%.
+- **A second death in the same fight costs no extra action.** It only costs what those people had, and a worse pick from the same three.
+- **Someone you never invested in is cheap to lose.** That seems right, but watch whether players start throwing people away.
+
+Not tested: a run of fights in a row, epithets, gear, or how much a matching team is worth.
+
+**Watch for:** a Warlord alone can train only once a circuit and never recruits, so most of their rests offer only Patch up. They may need a better use for it.
 
 ### 6. Where do shops and coins fit?
 
@@ -125,7 +151,7 @@ You choose the whole team on day one and keep it.
 
 You start with the noble and two others. After each win you keep one of three offers, all of the kind the road promised.
 
-**The fourth place fills by fight 3 or 4.** After that, taking a recruit means someone leaves, **and whoever leaves teaches a lesson to someone who stays.** So swapping people feeds the ones you keep. Changing the team and growing a monster stop being opposites.
+**The fourth place fills early.** After that, taking a recruit means someone leaves. *The older draft below has whoever leaves teach a lesson to someone who stays. Decision 3 now leans against that.*
 
 **One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You took the road that paid a recruit, and skipped the one that paid gear. You are offered:
 
@@ -162,7 +188,7 @@ You own up to six and choose who fights each time. The others rest, heal and tra
 ## Why the Core
 
 - It answers "swap or grow" with both, each feeding the other.
-- Late recruits already fit: [GROWTH.md](GROWTH.md) has them arrive partly grown, now about one level behind the fight number.
+- Late recruits already fit: [GROWTH.md](GROWTH.md) has them arrive partly grown, now at about the team's level.
 - **Every recruit stays a real question for the Warlord.** An empty place is strength, and taking gear instead keeps it.
 - Matching pasts happens without being forced. If pasts are dealt at random from the eight, a new recruit shares at least one with a team of three (the noble's one past and two each for the others, all different) about 89% of the time. With only the noble and one other it is 64%.
 
@@ -191,6 +217,6 @@ Only the last column has the Warlord's bonus.
 | CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
 | PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
 | RUN.md | 40 coins a run go on new fighters | Smaller purses, or more left for freedom |
-| HOUSES.md | One extra lesson per fighter per circuit | Must hold for picks and goodbyes too. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
+| HOUSES.md | One extra lesson per fighter per circuit | Must hold for every source of lessons. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
 **Still to test:** a small Warlord team spends the same eight picks on fewer people, so each one gets more. That could tip the balance back toward going alone.
