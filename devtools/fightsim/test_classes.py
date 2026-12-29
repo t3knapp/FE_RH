@@ -78,7 +78,7 @@ class Starters(unittest.TestCase):
         self.assertEqual(hurt(("Shield", "General")), 7)
         self.assertEqual(hurt(("Shield", "General"), ("General",)), 0)
         f = fight(you(1, 3, ("Shield", "General"), ("General",)), foe(2, 3))
-        self.assertEqual(f.full(f.units[1], f.units[0]), 10, "nobody covers the General")
+        self.assertEqual(f.full(f.units[1], f.units[0]), 8, "nobody covers the General, who takes 2 less anyway")
 
     def test_spear_wants_a_teammate_on_the_other_side(self):
         for x, y, more in ((3, 3, 3), (2, 2, 0)):
@@ -238,10 +238,10 @@ class Powers(unittest.TestCase):
 
     def test_warrior(self):
         f = fight(you(1, 3, ("Warrior",)), foe(2, 3), foe(1, 2), foe(6, 6))
-        self.assertEqual(f.full(f.units[0], f.units[1]), 8 + 4)
+        self.assertEqual(f.full(f.units[0], f.units[1]), 8 + 6)
         f = fight(you(1, 3, ("Warrior",), ("Warrior",)), foe(2, 3), foe(1, 2), foe(6, 6))
         hit(f)
-        self.assertEqual([u.hp for u in f.units[1:]], [18, 18, 30])
+        self.assertEqual([u.hp for u in f.units[1:]], [16, 16, 30])
 
     def test_great_knight(self):
         f = fight(you(1, 3, ("Great Knight",)), foe(5, 3), foe(6, 3))
@@ -321,11 +321,12 @@ class Powers(unittest.TestCase):
         self.assertEqual(hit(f), 10)
         self.assertEqual(len(f.units[1].tr), 1)
         f = fight(you(1, 3, ("Mage Knight",), ("Mage Knight",), k="magic"), foe(3, 3))
-        self.assertEqual(hit(f), 24, "three troubles at once undo a rival")
+        f.units[1].tr = {"cracked": 1}
+        self.assertEqual(hit(f), 15 + 14, "two more troubles at once undo a cracked rival")
         f.undo = 0
-        f.units[1].hp = 30
+        f.units[0].stormed, f.units[1].hp, f.units[1].tr = False, 30, {}
         hit(f)
-        self.assertEqual(len(f.units[1].tr), 3)
+        self.assertEqual(len(f.units[1].tr), 2)
 
     def test_bishop(self):
         f = fight(you(1, 3, ("Surgeon", "Bishop"), k="magic"), foe(6, 3), you(1, 5), you(2, 2), you(1, 6))
@@ -397,7 +398,7 @@ class Edges(unittest.TestCase):
         for u in f.units[1:]:
             u.mv = 0
         f.side(True)
-        self.assertEqual((f.units[1].hp, f.units[2].hp, f.units[3].hp, f.roar), (60 - 8 - 4, 30, 30, 3))
+        self.assertEqual((f.units[1].hp, f.units[2].hp, f.units[3].hp, f.roar), (60 - 8 - 6, 30, 30, 3))
 
     def test_a_charge_reaches_two_tiles_past_its_target(self):
         f = fight(you(1, 3, ("Great Knight",), ("Great Knight",)), foe(2, 3), foe(3, 3), foe(4, 3), foe(5, 3))
@@ -464,13 +465,13 @@ class Edges(unittest.TestCase):
 
 
 class Fixes(unittest.TestCase):
-    """Changes being tried, off unless asked for."""
+    """Rules that can be switched to try others. All but the Valkyrie's and the longer enchantment are the library's now."""
 
     def test_warrior_and_general(self):
         f = fight(you(1, 3, ("Warrior", "General")), foe(2, 3), foe(1, 2), you(1, 4, ("Shield",)))
-        self.assertEqual((f.full(f.units[0], f.units[1]), f.full(f.units[1], f.units[0])), (12, 8))
-        f.swarm, f.sturdy = 3, 2
         self.assertEqual((f.full(f.units[0], f.units[1]), f.full(f.units[1], f.units[0])), (14, 6))
+        f.swarm, f.sturdy = 2, 0
+        self.assertEqual((f.full(f.units[0], f.units[1]), f.full(f.units[1], f.units[0])), (12, 8))
 
     def test_paladin_rides_all_the_way_again(self):
         for long in (False, True):
@@ -529,17 +530,17 @@ class SupportLord(unittest.TestCase):
         return f
 
     def test_the_square_has_corners_and_moves_with_the_blow(self):
-        for x, y, more in ((4, 4, 2), (3, 4, 2), (5, 3, 0), (4, 5, 0)):
+        for x, y, more in ((4, 4, 3), (3, 4, 3), (5, 3, 0), (4, 5, 0)):
             f = self.led("Warrior", you(x, y), foe(x + 1, y))
             self.assertEqual(f.full(f.units[1], f.units[2]), 8 + more, (x, y))
         f = self.led("Warrior", you(1, 5), foe(5, 4))
-        self.assertEqual(f.forecast(f.units[1], 4, 4, f.units[2])[0], 10, "counted from where they will stand")
+        self.assertEqual(f.forecast(f.units[1], 4, 4, f.units[2])[0], 11, "counted from where they will stand")
         f.units[0].hp = 0
         self.assertEqual(f.forecast(f.units[1], 4, 4, f.units[2])[0], 8, "gone with the Lord")
 
     def test_the_general_is_covered_back(self):
         f = self.led("General", you(3, 4), foe(4, 3))
-        self.assertEqual([f.full(f.units[2], u) for u in f.units[:2]], [7, 7])
+        self.assertEqual([f.full(f.units[2], u) for u in f.units[:2]], [5, 5], "3 less from each other, 2 less from themselves")
 
     def test_one_extra_go_a_turn_for_the_whole_team(self):
         f = self.led("Assassin", you(3, 4), foe(4, 3, hp=1), foe(4, 4, hp=1), foe(7, 5))

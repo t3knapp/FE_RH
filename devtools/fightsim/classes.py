@@ -82,15 +82,15 @@ class ClassFight(Fight):
         return Gladiator(*u[:11], can=u[11] if len(u) > 11 else (), free=u[12] if len(u) > 12 else ())
 
     shared = frozenset()  # what a support Lord, always the first fighter, shares with the square around them
-    # Fixes being tried. None is in the class library yet
-    swarm = 2  # damage a Warrior adds for each rival beside them
-    sturdy = 0  # how much less a General is hurt
-    long_ride = False  # a Paladin rides on with their full movement, not what is left of it
-    one_storm = False  # a legendary Mage Knight's three elements come only with the first hit each turn
-    storm = 3  # how many elements a legendary Mage Knight's hit carries
-    banner = 0  # damage a Valkyrie adds for whoever is beside them, always. 0: the written rule, one teammate after acting
+    # Working numbers of the class library. Change them here or with `changes` to try others
+    either = True  # Hexers and Enchanters do a trick or attack, not both
     charges = 2  # hits an enchantment lasts
-    either = False  # Hexers and Enchanters do a trick or attack, not both
+    swarm = 3  # damage a Warrior adds for each rival beside them
+    sturdy = 2  # how much less a General is hurt
+    long_ride = True  # a Paladin rides on with their full movement, not what is left of it
+    one_storm = True  # a legendary Mage Knight carries more than one element only with the first hit each turn
+    storm = 2  # how many elements that hit carries
+    banner = 0  # * being tried: damage a Valkyrie adds for whoever is beside them, always. 0 is the written rule, one teammate after acting
 
     def near_lord(s, u, x=None, y=None):
         lord = s.units[0]
@@ -155,6 +155,14 @@ class ClassFight(Fight):
         own = s.sturdy * s.has(b, "General")
         return own + max((3 if s.has(u, "General") else 2 if s.has(u, "Shield") else 0 for u in beside), default=0)
 
+    def guard(s, a, b):
+        """What b's defense or resistance takes off a hit by a."""
+        return b.res if a.k == "magic" else b.df
+
+    def extra(s, a, b):
+        """More damage for one of yours, for whoever builds on these rules."""
+        return 0
+
     def full(s, a, b):
         cover = s.cover(b)
         arrow = a.k.endswith("bow")
@@ -162,6 +170,7 @@ class ClassFight(Fight):
             return 0
         more = a.boost + EDGE * (a.left > 0)
         if not a.foe:
+            more += s.extra(a, b)
             if s.banner:
                 more += s.banner * any("Valkyrie" in u.free or s.has(u, "Valkyrie") and gap(u, a) == 1 for u in s.live(False) if u is not a)
             more += 3 * (s.has(a, "Crusher") and not b.hit and not s.theirs)
@@ -178,7 +187,7 @@ class ClassFight(Fight):
             if "Hero" in a.free:
                 more += max(0, s.roar - 5)
         more += CRACK * ("cracked" in b.tr) + 5 * (arrow and s.has(b, "Wyvern Lord")) - cover
-        d = max(s.min_damage, a.pow + more - (b.res if a.k == "magic" else b.df))
+        d = max(s.min_damage, a.pow + more - s.guard(a, b))
         return (d + 1) // 2 if "blinded" in a.tr else d
 
     def luck(s, a, b):
