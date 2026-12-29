@@ -13,6 +13,8 @@
 
 <!-- YYYY-MM-DD - what happened, what's next -->
 
+2026-12-29 - Drafted 28 arena classes with stats, powers and promotion paths (`docs/arena/classes/`). The simulator thread is testing them. Next: Tyler on the level 6 pick, then tweak the paths.
+
 2026-12-28 - Tyler shelved The Long Siege and pitched a gladiator arena roguelike. Drafted the whole design on paper. Checked arena layouts, class pacing and the coin budget with throwaway scripts. Next: Tyler's reactions.
 
 2026-12-28 - Tyler wants shorter runs, teams of 3 or 4, small arenas and custom items. Second draft: nine bouts, four people, `docs/arena/BUILDS.md`. Money and pacing rechecked. Next: Tyler on the crowd, then deeper into builds.
