@@ -1,6 +1,6 @@
 # Rewards: levels, item packs and consumables
 
-The packs are in [PACKS.md](PACKS.md), version 1. The [relics](RELICS.md) and [consumables](CONSUMABLES.md) are drafts. This page holds the levels, the tiers and how rewards roll.
+The packs are in [PACKS.md](PACKS.md), version 1. So are the [consumables](CONSUMABLES.md), and the [relics](RELICS.md) are "in a good spot". This page holds the levels, the tiers and how rewards roll.
 
 ## What Tyler said
 

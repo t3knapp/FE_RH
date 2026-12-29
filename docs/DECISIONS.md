@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Consumables version 1
+
+- **Decided by Tyler:** the twelve consumables and what each one does: "Yeah let's try those out, they seem fine"
+- **Still proposals:** their prices, which are in the first run, and the rules that keep them in line ([CONSUMABLES.md](arena/CONSUMABLES.md)). Nothing is simulated yet
+- **Alternatives rejected:** none
+
 ## 2026-12-29 - No tests for document changes
 
 - **Decided by Tyler:** "Yeah definitely no tests for markdown and doc changes"

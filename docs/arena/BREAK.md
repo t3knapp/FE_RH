@@ -16,7 +16,7 @@ In this order, because each one leans on those before it. **The first and third 
 
 **Before the fight.** Tyler, 2026-12-28: "Yeah let's do before a fight for reward."
 
-The road shows what kind of reward each fight pays: a recruit, training, or things to fight with (item packs and consumables are [a draft](REWARDS.md)). You choose the road, and after a win you keep one of three offers of that kind. So a tough team can be guarding exactly what you need.
+The road shows what kind of reward each fight pays: a recruit, training, or things to fight with (how often each comes up is [a draft](REWARDS.md)). You choose the road, and after a win you keep one of three offers of that kind. So a tough team can be guarding exactly what you need.
 
 Most routes should reach a recruit before fight 3, and a team that passed them up can still ask for one from the big fight. See [REWARDS.md](REWARDS.md).
 

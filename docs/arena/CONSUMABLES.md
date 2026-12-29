@@ -1,6 +1,8 @@
 # Consumables
 
-**A proposal.** Tyler's own words, 2026-12-28: "Consumables (healing, antitoxin, firebombs, etc) as another reward with vulnary always included." They roll rarer as the run goes on.
+**Version 1.** Tyler accepted the twelve items and what they do on 2026-12-29: "Yeah let's try those out, they seem fine". The prices, the first run list and the rules that keep them in line are still proposals.
+
+Where they came from, Tyler, 2026-12-28: "Consumables (healing, antitoxin, firebombs, etc) as another reward with vulnary always included." They roll rarer as the run goes on.
 
 **Twelve items in four kits, and a Vulnerary in every one.** Each does something no weapon does.
 
@@ -45,7 +47,7 @@
 | Uncommon | **Smoke Bomb** | For a turn, nobody can shoot or cast into or out of the nine tiles around you | Crossing open sand against Long Reach |
 | Rare | **Hoplon Shield** | Nobody can land a critical on you this fight | The Standard Bearer, against the Killers |
 
-**First run:** Smelling Salts, Elixir, Caltrops, Whetstone, Bouquet, Pure Water. The rest unlock.
+**First run (a proposal):** Smelling Salts, Elixir, Caltrops, Whetstone, Bouquet, Pure Water. The rest unlock.
 
 ## Favorite combinations
 
@@ -54,6 +56,8 @@
 - **One More Swing:** a Whetstone on a nearly broken Brave Axe from the Junk Heap.
 
 ## Rules that keep them in line
+
+Proposals. Tyler hasn't seen these.
 
 - **A Bouquet pays nothing on a critical you paid for,** and doesn't stack with a Show-Off. Otherwise it buys an encore and pays for it.
 - **Fire and spikes only earn roar the normal way:** on the rivals' turn, only if someone of yours attacked that turn.
