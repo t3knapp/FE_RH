@@ -185,5 +185,27 @@ class Fair(unittest.TestCase):
         self.assertGreater(lord("pair")[1], lord("anyone")[1])
 
 
+class WholeRuns(unittest.TestCase):
+    def test_a_chant_is_owned_from_fight_three_on(self):
+        team, case = [Fighter(1), Fighter(2)], runs.CASES["thinks ahead"]
+        own = chants.Own("Boo")
+        self.assertEqual([set(own(team, fight, case, 1, 1, True).owned) for fight in (2, 3, 9)], [set(), {"Boo"}, {"Boo"}])
+
+    def test_season_tickets_double_the_coins_for_roar(self):
+        class Told:
+            def __init__(self, **more):
+                self.more = more
+
+            def play(self):
+                return {"win": True, "roar": 6, **self.more}
+
+            def standing(self):
+                return [1, 1, 1]
+
+        coins = lambda **more: runs.play_run(1, "typical", (1, 1), battle=lambda *_: Told(**more))["coins"]
+        self.assertEqual([coins(), coins(ticket=2)], [2 * (3 + 6), 2 * (3 + 12)])
+        self.assertEqual([fight(*owned).result().get("ticket", 1) for owned in ((), ("Season Tickets",))], [1, 2])
+
+
 if __name__ == "__main__":
     unittest.main()
