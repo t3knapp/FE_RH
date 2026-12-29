@@ -15,7 +15,18 @@ You buy them during a run and they change what the crowd does for you, a bit lik
 
 ## Why the game needs them
 
-Saving roar looks simply better than spending it: 47% of simulated runs finish when you save, 35% when you spend ([RUN_SIMS.md](../devtools/RUN_SIMS.md)). Both things you can buy cost 3, so keeping 5 for your fallen means having 8 first, which is rare. Cheap things to buy make spending a real choice. They also give coins something to buy besides weapons.
+Without Chants, saving beats careless spending, and a thoughtful spender does at least as well as a saver. Simulated runs finished, with paid crits earning no crit roar:
+
+| Plan | Runs finished |
+|---|---|
+| Spends whenever it can | 37% |
+| Keeps 5 or ends the fight | 45% |
+| Never spends | 46% |
+| Spends only when the fight looks better after the rivals' reply | 52% |
+
+*Method: 300 runs a plan with the same seeds, starting teams and rivals, so only the spending differs. Margin 5 to 6 points, so the lead of 52 over 46 could be luck. Balanced here means the best plan both spends and saves. Left out: Chants, items, and a person's longer plans.*
+
+Still, both things you can buy cost 3, so keeping 5 for your fallen means having 8 first. Cheap things to buy make spending a real choice. They also give coins something to buy besides weapons.
 
 ## Twelve to start from
 
@@ -80,4 +91,4 @@ Three of the twelve, in an early test. The other nine are untested.
 
 **A crit you paid for earns nothing for being a crit.** Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure." It still earns 1 for a down. Before that, a Hero got 4 roar back for 3.
 
-**The house where roar is the team's life** needs its own check. There, every discount and every way to earn is also healing.
+**The house where roar is the team's life** is stricter, because every discount and every way to earn is also healing. From its own rough tests: no encore may cost under 2 there. Arm Me gives weapons only, and Loyal Crowd, Scars and Season Tickets are left out (all three reasoned, not tested).
