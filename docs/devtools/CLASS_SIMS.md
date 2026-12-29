@@ -164,6 +164,27 @@ Error about 9 points, 11 at level 6. People hold a plain weapon, worth 5, at eve
 
 Readings: a weapon that heals is any fallen rival's, and is gone once eaten. The Dead one gets up at once, where it fell. The Eye reaches one or two tiles. Slowing and poison don't count as troubles that undo a rival. Not simulated: feeding from the Lord's hand, claws growing in a fight, gear, pasts, pits.
 
+### Replayed with stronger claws
+
+Claws are now 7, 10 and 13 for common, uncommon and rare, and a Spitter does 2 less damage on the tiles only it reaches. These are the defaults in `beasts.py`. The runs above used the older numbers.
+
+| Pack | Level 3 | Level 6 |
+|---|---|---|
+| Feeding Frenzy | 50% | 56% |
+| Slow Death | 50% | 46% |
+| Raid | 52% | **38%** |
+
+Error 5 points at level 3 and 7 at level 6, against the average of the three. At level 6 the Frenzy pulls ahead and the Raid falls behind.
+
+**Forms at level 3** are now even: 48 to 55%, all within the error, the Spitter at 53%. **At level 6,** with a random second form, the Spitter leads by a little (51%, +8 ±7), and Leech (35%), Venomous (38%) and Turncoat (38%) trail. The average is 43%.
+
+**Level 6 against people** depends on what people carry:
+
+| People's weapons | Three people | Beasts, claws 10 | Beasts, claws 13 |
+|---|---|---|---|
+| Plain, 5 | 57% | 46% (-11 ±10) | 60% (+3 ±10) |
+| Steel, 8, against rivals made 6% tougher to match | 51% | 28% (-24 ±9) | 38% (-14 ±9) |
+
 ## What to keep in mind
 
 - Fixed trick damage (spikes 9, burning 5, undoing 14) comes from the Dirty Tricks set and does not grow.

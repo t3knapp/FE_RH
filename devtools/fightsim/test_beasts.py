@@ -100,7 +100,9 @@ class Forms(unittest.TestCase):
             f = fight(beast(1, 3, ("Spitter",), k=k), foe(3, 3, k="axe", res=2))
             self.assertEqual(tuple(g for g in range(6) if f.in_range(k, g)), reach)
             self.assertEqual(f.beats(*f.units), kind == "Hound", "still in the triangle")
-            self.assertEqual(f.full(*f.units), 10 if kind == "Eye" else 8)
+            self.assertEqual(f.full(*f.units), 10 if kind == "Eye" else 8 - 2, "weaker on the extra tile")
+            f.units[1].x = 4 if kind == "Eye" else 2
+            self.assertEqual(f.full(*f.units), 10 - 2 if kind == "Eye" else 8)
 
     def test_turncoat(self):
         for k in ("sword", "axe", "lance"):
@@ -126,12 +128,12 @@ class Forms(unittest.TestCase):
             f.units[1].gone = False
             left.append(f.units[1].hp)
         self.assertEqual(left, [27, 24, 24])
-        f.units[0].free = frozenset({"Venomous"})
-        f.touch(*f.units)
-        for _ in range(4):
-            f.side(True)
-            f.units[1].gone = False
-        self.assertEqual(f.units[1].hp, 12)
+
+    def test_legendary_venom_spreads(self):
+        for free, poison in (((), [2, 0, 0]), (("Venomous",), [2, 2, 0])):
+            f = fight(beast(1, 3, ("Venomous",), free), foe(2, 3), foe(3, 3), foe(5, 3))
+            hit(f)
+            self.assertEqual([u.poison for u in f.units[1:]], poison)
 
     def test_runed(self):
         f = fight(beast(1, 3, ("Runed",)), foe(2, 3, df=9, res=1), foe(3, 3, k="magic"))
@@ -203,6 +205,10 @@ class Packs(unittest.TestCase):
         self.assertEqual([i for i, (a, b) in enumerate(zip(people, pack)) if a != b], [1, 2, 3])
         self.assertTrue(all("beast" in u[11] for u in pack[1:4]))
         self.assertEqual([u[7:9] for u in people], [u[7:9] for u in pack])
+
+    def test_better_weapons_are_for_people(self):
+        plain, silver = (beasts.matchup(5, 6, 1.6, beasts.ANY[:2], arms=arms) for arms in (5, 13))
+        self.assertEqual([b[2] - a[2] for a, b in zip(plain, silver)][:5], [8, 0, 0, 8, 0], "the Lord and the last person")
 
     def test_the_forms_asked_for(self):
         for seed in range(10):
