@@ -82,7 +82,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **The Warlord: finished.** Stronger for each empty place on the team, doubled once the Lord is a champion. An ordinary Lord with a full team.
 - **The support Lord:** decided as a house. Teammates in the square around the noble have the noble's class power too ("that sounds fun!"), and no class should be a useless pick for them. The details are proposals.
 - **The beastmaster:** decided as a house with only monsters. They eat the gear you win and become what they ate ("that sounds sick"). The details are proposals.
-- **The crowd house:** decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
+- **The Crowdpleaser,** the house that plays with the crowd: decided that there is one, and that stalling must not win. There are [nine ideas](https://claude.ai/artifact/Kiy3T4yzYMWYg2jCMLkJXe) to pick from.
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
 - **Decided, for now:** about 1 decent run in 3 succeeds ([how](arena/RUN.md)).
@@ -95,7 +95,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Proposed:** ten team types, four rival schools, ten arenas. Fight 1 rivals are a third weaker, as a working number.
 
 ### Between runs ([details](arena/PROGRESSION.md))
-- **Decided:** the first run is simple. It shows the crowd and the other core features, with maybe a few pasts and how to buy things. Some Chants, loot, houses and characters unlock later, along with some classes and higher tiers. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
+- **Decided:** the first run is simple. It shows the crowd and the other core features, with maybe a few pasts and how to buy things. The Warlord is the first house, then the Beastmaster, the Standard Bearer and the Crowdpleaser. Some Chants, loot and characters unlock later too, along with some classes and higher tiers. Fighters from a winning team return as rare rivals. Small upgrades, new arenas and vows.
 - **Proposed:** what unlocks each thing, and by how much.
 
 ### Tools
@@ -236,7 +236,7 @@ Working title: **The Roar**.
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
 - **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
-- **B62:** A teammate in the eight tiles around the Banner's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
+- **B62:** A teammate in the eight tiles around the Standard Bearer's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
 - **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, by the table in HOUSES.md.
@@ -297,7 +297,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 - **Step 2:** the shop's details in [RUN.md](arena/RUN.md).
 - **Step 3:** the class list.
-- **Step 4:** the Beastmaster's details, and which crowd house ideas you like.
+- **Step 4:** the Beastmaster's details, and which ideas you like for the Crowdpleaser.
 - **Step 5:** the reworked pasts, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** item packs, once classes, houses and pasts are there to mesh with.

@@ -128,7 +128,7 @@ Everyone on a winning team enters the hall of champions, and may come back one d
 
 ## A sample first run
 
-1. **Day 0.** You pick the Banner, and take Orsa (Might) and Brother Cael (Lore).
+1. **Day 0.** You pick the Standard Bearer, and take Orsa (Might) and Brother Cael (Lore).
 2. **Bouts 1 and 2.** The Pit and the Well. Orsa shoves a captain's archer into the spikes. You spare the captain.
 3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That unlocks the champion tier for good, with Warrior first.
 4. **Bout 5.** You get greedy in the Cistern. Cael falls at roar 4. Thumbs down.

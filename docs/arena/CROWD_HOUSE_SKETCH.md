@@ -1,4 +1,6 @@
-# Crowd house: one early sketch
+# The Crowdpleaser: one early sketch
+
+This is the house that plays with the crowd, called "the crowd house" in older notes.
 
 **Not chosen.** Tyler, 2026-12-28: "Don't get too locked into an idea with the crowd house yet. [...] I want a breadth of ideas that interact with the crowd mechanic for sure." The house is being brainstormed separately. This is one candidate, kept for its stalling test, which any crowd house should pass.
 

@@ -15,6 +15,7 @@ Tyler, 2026-12-29:
 > As you unlock you get weird houses, more specific weapons and characters to round it out. Once we finish designing weapons and items we should think about how progression works
 
 - **The first run** is simple. It shows the crowd and the other core features, with maybe a few pasts ("backgrounds", as Claude reads it) and how to buy things.
+- **The first house** is the Warlord. Then come the Beastmaster, the Standard Bearer and the Crowdpleaser.
 - **Unlocked later:** the weird houses, more specific weapons, more characters and more Chants.
 - **When we design it:** after weapons and items, as step 8 in [DESIGN.md](../DESIGN.md).
 
@@ -73,7 +74,7 @@ Tyler, 2026-12-29:
 
 ## 2. Noble houses
 
-Four in all ([HOUSES.md](HOUSES.md)). Some unlock later, and which ones is open. The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
+Four in all ([HOUSES.md](HOUSES.md)). The Warlord is there from the first run, because it's simple. Then the Beastmaster, the Standard Bearer and the Crowdpleaser unlock, in that order (Tyler, 2026-12-29). What opens each one waits for step 8. The Beastmaster unlocks more kinds of beast by beating them in a beast hunt.
 
 ## 3. The hall of champions
 

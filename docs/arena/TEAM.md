@@ -4,7 +4,7 @@ Names, prices and numbers are placeholders to react to.
 
 ## Your noble and their house
 
-You pick one of **four houses** at the start of a run: the Warlord, the Banner, the Beastmaster, or a crowd house still being brainstormed. Each has a power and a burden that make you want a different team from the same recruits. Some unlock later ([PROGRESSION.md](PROGRESSION.md)). See [HOUSES.md](HOUSES.md).
+You pick one of **four houses** at the start of a run: the Warlord, the Standard Bearer, the Beastmaster, or the Crowdpleaser, which is still being brainstormed. Each has a power and a burden that make you want a different team from the same recruits. The Warlord is there from the start, and the others unlock later ([PROGRESSION.md](PROGRESSION.md)). See [HOUSES.md](HOUSES.md).
 
 A human team trains, dresses and buys as described below. The Beastmaster's monsters are fed instead, and use no gear.
 

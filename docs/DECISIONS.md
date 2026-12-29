@@ -6,6 +6,7 @@
 
 - **Decided by Tyler:** the first run shows the crowd and other core features, with maybe a few pasts and how to buy things. Some Chants, loot, houses and characters unlock later. The full progression design comes after weapons and items
 - **Why:** "I want the game to feel simple to start"
+- **Order of the houses, from Tyler:** the Warlord first, then the Beastmaster, the Standard Bearer (the Banner until now) and the Crowdpleaser (the crowd house)
 - **Replaces:** all four houses open from the first run
 
 ## 2026-12-29 - Chants
