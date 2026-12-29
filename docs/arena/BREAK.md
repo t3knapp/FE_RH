@@ -10,7 +10,7 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. **The first and third are decided, the second mostly, the fourth and fifth except for some details. Shops and coins are open.**
+In this order, because each one leans on those before it. **The first and third are decided, the second mostly, the fourth and fifth except for some details. Coins only buy gear, and the shop is a proposal.**
 
 ### 1. When do you choose your reward? Decided
 
@@ -83,7 +83,7 @@ They never bring rare gear, a charm or an epithet. Their classes are already pic
 - **The fourth place** needs no rule of its own. You start with the noble and two others, and the first Recruit fills it.
 - **With a full team** you can still recruit by letting someone go first.
 - **A Warlord** can leave places empty.
-- **The old stops on the road** overlap with this: the yard is Train, the surgeon is Patch up, and hiring is Recruit. I'd drop those three. Whether a market and a smith stay is decision 6.
+- **The old stops on the road** overlap with this: the yard is Train, the surgeon is Patch up, and hiring is Recruit. I'd drop those three. The market becomes the one shop in decision 6, which mends too, so the smith can go as well.
 
 **Can a run recover?** Yes, now always. However many people die in a fight you win, one rest makes you four again. A script played whole runs at the simulator's death rates. The road paid a recruit in a third of its fights and at every big one:
 
@@ -115,13 +115,13 @@ Not tested: a run of fights in a row, epithets, gear, or how much a matching tea
 
 **Watch for:** a Warlord alone can train only once a circuit and never recruits, so most of their rests offer only Patch up. They may need a better use for it.
 
-### 6. Where do shops and coins fit?
+### 6. Where do shops and coins fit? Partly decided
 
-| Option | Good | Bad |
-|---|---|---|
-| **One shop before each circuit's big fight, and you can turn down all three offers for a few coins** (my pick) | A way to fix bad luck, and a Warlord who wants nobody still gets something | Coins need a careful budget, since they also buy freedom |
-| **A shop at every break** | Most control | Takes the sting out of the offers, and more menus |
-| **No shops. Coins only buy freedom** | Simplest | Bad luck stays bad luck |
+**Coins only buy gear, never freedom** (Tyler, 2026-12-29). The details are in [RUN.md](RUN.md).
+
+**Leaning: one shop before each circuit's big fight.** A way to fix bad luck, with few menus. You can't pay to turn down three offers, because a bad roll should sting.
+
+*Not picked: a shop at every break, or no shops.*
 
 **After these:** which items turn up. That waits for classes, houses and Past Lives, so items can mesh with them.
 
@@ -210,10 +210,10 @@ Only the last column has the Warlord's bonus.
 | Document | Now | Would become |
 |---|---|---|
 | TEAM.md | Two fighters picked from five | Same, two at the start |
-| TEAM.md | Buy fighters at the market | Recruits mostly come from the pick. The market is the backup, and always fills a gap |
+| TEAM.md | Buy fighters at the market | Done. Recruits come from the road or a rest |
 | CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
 | PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
-| RUN.md | 40 coins a run go on new fighters | Smaller purses, or more left for freedom |
+| RUN.md | 40 coins a run go on new fighters | Done. Smaller purses, and coins only buy gear |
 | HOUSES.md | One extra lesson per fighter per circuit | Must hold for every source of lessons. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
 **Still to test:** a small Warlord team spends the same eight picks on fewer people, so each one gets more. That could tip the balance back toward going alone.

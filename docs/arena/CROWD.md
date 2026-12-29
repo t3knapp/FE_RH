@@ -58,8 +58,7 @@ Each rival **captain** you down kneels, and the crowd looks to you.
 | | Finish them | Spare them |
 |---|---|---|
 | Now | +2 roar, and you take their weapon | -1 roar |
-| Later | Their school sends someone fresh | You can hire them cheaply, or they return later, stronger, owing you |
-| At the end | - | Spared captains are who rises with you, if you choose an uprising |
+| Later | Their school sends someone fresh | They can turn up when you recruit, or return later, stronger, owing you |
 
 A captain who owes you will not hurt the first of your fighters they bring down: that one lives whatever the roar.
 
@@ -100,6 +99,6 @@ The first four are in from the start. The rest unlock.
 
 Turn 3 in the Fire Lanes. Roar is 4, so if anyone falls now they die. Bram, your heavy, is next to their archer, who stands beside a lane about to burn. The safe play is to pull hurt Kesh back behind Bram.
 
-Instead Bram shoves the archer into the lane: a shove into a hazard, roar 5. The thumb flips up. Now Kesh, on 6 health, can go for the captain, because if it fails Kesh lives. Kesh lands it: roar 6, captain on their knees. The crowd wants blood. Two more roar is eight coins in the capital, and Kesh would get that steel sword. But you're one spared captain short.
+Instead Bram shoves the archer into the lane: a shove into a hazard, roar 5. The thumb flips up. Now Kesh, on 6 health, can go for the captain, because if it fails Kesh lives. Kesh lands it: roar 6, captain on their knees. The crowd wants blood. Two more roar is two more coins, and Kesh would get that steel sword. But you're one spared captain short.
 
 That is the game.

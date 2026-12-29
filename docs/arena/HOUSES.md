@@ -73,10 +73,10 @@ Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. 
 
 | Build | Who | Why it's tempting | What beats it |
 |---|---|---|---|
-| **The Lone Wolf** | Nobody | The full bonus, one upkeep, one set of gear. Freedom gets affordable | Casters. Probably Netters too: pinned with nobody to help |
+| **The Lone Wolf** | Nobody | The full bonus, and every coin and lesson goes to one fighter | Casters. Probably Netters too: pinned with nobody to help |
 | **The Shadow** | A Surgeon, or a Shield | Most of the bonus, and one person who fixes your worst weakness | The Pack, who go for the helper |
 | **The Throne** | A Shield and a Surgeon | Tanks and healers don't need to be strong themselves, so the noble keeps the kills and the glory | Casters, who ignore armor |
-| **The Late Court** | Alone early, a full team by circuit 3 | Save coins while the noble carries, then hire strong late recruits and become an ordinary Lord with money | The blood bouts in between |
+| **The Late Court** | Alone early, a full team by circuit 3 | The noble carries early, then one Recruit fills the team with people at your level | The blood bouts in between |
 
 ## 2. The Banner
 

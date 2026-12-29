@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Win the tournament and go free, and coins only buy gear
+
+- **Decided by Tyler:** "Yeah let's keep it simple. The winner of the tournament goes free." Survivors go free with the noble. Coins no longer buy freedom
+- **Proposed by Claude:** smaller purses, one coin per point of roar left, one shop before each big fight, no upkeep, no coins carried between runs, and the uprising parked (`arena/RUN.md`)
+- **Why:** Tyler asked what happens if you never reach 100 coins, and why you would keep fighting once you have them
+- **Alternatives rejected:** buying freedom with coins, for the noble or for others
+
 ## 2026-12-29 - About 1 run in 3 succeeds
 
 - **Decided by Tyler, for now:** "Yeah 1/3 sounds okay for now", for a decent run

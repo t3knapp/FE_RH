@@ -36,9 +36,8 @@ Ten team types, random scratch teams, and four rival schools who own the big fig
 
 1. **Train,** free: pick a mark for each fighter. The day after a big bout is a festival, and everyone gets two. It remembers your last choice, or follows a class goal you set.
 2. **Recover,** free: everyone gets back a third of their health.
-3. **The ledger:** the price of each person's freedom, yours on top.
-4. **Choose your road:** a stop, such as the market or the surgeon, and the fight after it.
-5. **Use the stop,** then place your team.
+3. **Choose your road:** a stop, such as the tavern, and the fight after it.
+4. **Use the stop,** then place your team.
 
 ## Patrons
 
@@ -48,51 +47,53 @@ They are not the crowd's demand. A demand costs nothing to ignore. A patron's de
 
 | Patron | Asks | Harder, or worse on failure | Prize |
 |---|---|---|---|
-| **The Wine Merchant** | "Win in five turns" | Fail: pay 15 coins, or they take a weapon | 25 coins |
+| **The Wine Merchant** | "Win in five turns" | Fail: pay 8 coins, or they take a weapon | 12 coins |
 | **The Old General** | "Leave one behind" | Harder: you field one less | A charm |
 | **The Widow** | "Finish the captain. No mercy" | Fail: the crowd starts 1 lower next bout | A showpiece weapon |
-| **The Physician** | "Nobody falls" | Fail: the surgeon is closed to you for two days | Everyone healed, every wound cleared |
+| **The Physician** | "Nobody falls" | Fail: you can't patch up at the next rest | Everyone healed, and nobody is hurt |
 | **The Gambler** | "Double or nothing" | Harder: one extra enemy, a strong one. Lose and owe your next purse | Double purse |
-| **The Animal Trader** | "Let my beast in on turn 3" | Harder: a beast that attacks both sides | A fighter at half price |
-| **The Censor** | "Spare no one, praise no one": end under roar 5 | Harder: your fallen die | 10 off your noble's freedom |
+| **The Animal Trader** | "Let my beast in on turn 3" | Harder: a beast that attacks both sides | Your next recruit roll shows four, not three |
+| **The Censor** | "Spare no one, praise no one": end under roar 5 | Harder: your fallen die | A charm |
 
 Patrons remember. Keep two promises to one and their third offer is better. Break one and they are gone for the run.
 
 ## Money
 
-One currency, coins. It never stretches.
+**Coins only buy gear.** Decided by Tyler, 2026-12-29. They used to buy freedom too, and Tyler's two questions ended that: "what if you dont have 100 by the end of a run?" and "Why keep fighting if you get 100?"
 
-| Circuit | Purse per win | Per point of roar | Quiet win (2) | Good win (6) | Great win (9) |
-|---|---|---|---|---|---|
-| 1 | 8 | 1 | 10 | 14 | 17 |
-| 2 | 14 | 3 | 20 | 32 | 41 |
-| 3 | 20 | 4 | 28 | 44 | 56 |
-| **All 8 paid bouts** | | | **146** | **226** | **286** |
+The rest of this section is a proposal.
 
-A loss with your noble alive pays nothing, and the run goes on. The final bout pays in freedom.
+**Earning.** A win pays a purse, plus one coin for each point of roar left at the end. So roar you spend in a fight is pay you give up.
 
-**Where it goes:** about 30 on upkeep (1 a day each for four people), 60 on weapons and mending, 40 on new fighters, 20 on healing. That is roughly 150 without lessons or tempering.
+| Circuit | Purse per win | Quiet win (roar 2) | Good win (6) | Great win (9) |
+|---|---|---|---|---|
+| 1 | 3 | 5 | 9 | 12 |
+| 2 | 5 | 7 | 11 | 14 |
+| 3 | 7 | 9 | 13 | 16 |
 
-**The price of freedom**
+A loss with your noble alive pays nothing, and the run goes on. The last fight pays in freedom. A harder fight on the road pays with a better reward, not with more coins.
 
-- Your noble: **100**
-- A fighter: **20**, plus 10 for each epithet, 20 for a champion class and 20 more for a legend. The better you make them, the more they cost to free.
+**Spending: one shop before each circuit's big fight.** It sells three weapons and one consumable, and mends what you have. It doesn't sell people, healing or lessons, because rests cover those. Charms are never for sale.
 
-A quiet run cannot pay for its own needs. A good run leaves about 76, so you must go without something to buy your noble out. A great run leaves about 136: yourself and one friend, but not if that friend became a legend.
+| Coins since the last shop | Quiet | Good | Great |
+|---|---|---|---|
+| Before fight 3 | 10 | 18 | 24 |
+| Before fight 6 | 19 | 31 | 40 |
+| Before fight 9 | 25 | 37 | 46 |
 
-**Every coin is a weapon now or a person later.** Money you spend on winning is money you don't spend on leaving.
+An iron weapon costs 5, steel 10 and a showpiece 20, and mending costs half ([TEAM.md](TEAM.md)). So a quiet run buys about one good thing at each shop. A great one can afford a showpiece at every shop.
 
-## Three ways out
+- **Coins last one run.** Nothing carries over, so spend it all at the last shop.
+- **No upkeep.** It was a daily chore, and with less to spend it would only punish a bad start.
+- **If the shop feels thin** once item packs are designed, drop coins altogether.
 
-| | How | What it asks of you |
-|---|---|---|
-| **Buy it** | Pay your noble's price any day in the third circuit | Coins. You can walk away that day and leave the rest behind, or stay and fight free |
-| **Win it** | Win the Emperor's Games | The Emperor grants **one** freedom, and you choose whose. At roar 8 or more, the crowd demands it for everyone standing on the sand |
-| **Take it** | An uprising, instead of the last bout | At least four captains you spared. They open the gates, and the final map is a breakout, everyone at once |
+## The way out
 
-The uprising route is hidden until you have won freedom once.
+**Win the tournament and you go free.** Tyler, 2026-12-29: "Yeah let's keep it simple. The winner of the tournament goes free." Everyone on your team who survives the last fight goes free with you. The crowd still decides who lives if someone falls in it.
 
-You can free a fighter on any day. They leave your team at once, which hurts. If you go on to win, they enter the hall of champions with everyone else.
+**Dropped:** buying your freedom or anyone else's, freeing one person of your choice, and roar 8 at the end freeing everyone.
+
+**Parked:** the uprising, where four captains you spared turn the last fight into a breakout. It would be a second way out, and Tyler wants one simple one. It could come back as a rare version of the last fight.
 
 ## Losing
 
@@ -106,8 +107,8 @@ Everyone on a winning team enters the hall of champions, and may come back one d
 
 1. **Day 0.** You pick the Banner, and take Orsa (Might) and Brother Cael (Lore).
 2. **Bouts 1 and 2.** The Pit and the Well. Orsa shoves a captain's archer into the spikes. You spare the captain.
-3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. You hired the captain you spared for 5 coins, so you are four. You win. That unlocks the champion tier for good, with Warrior first.
+3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That unlocks the champion tier for good, with Warrior first.
 4. **Bout 5.** You get greedy in the Cistern. Cael falls at roar 4. Thumbs down.
-5. **Bout 6.** Orsa the Ox becomes a Warrior. Now 50 coins to free.
-6. **Before the last bout.** You have gone without steel for a whole circuit, so you have 104 coins. Buy yourself out and leave Orsa? Or spend it on a real chance at winning?
-7. You stay. You lose. But you unlocked Warrior, a new class and a new arena, and next time you will know what the Cistern does on turn 3.
+5. **Bout 6.** Orsa the Ox becomes a Warrior.
+6. **Before the last bout.** The shop has a killer axe for all your coins, or you can mend everything you own. You buy the axe.
+7. You lose. But you unlocked Warrior, a new class and a new arena, and next time you will know what the Cistern does on turn 3.

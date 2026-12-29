@@ -4,7 +4,7 @@
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
-**In one breath:** you are a lesser noble enslaved by an empire. Build a small team of gladiators, win a run of short fights in front of a crowd that decides who lives, and buy or fight your way free. Lose, and start again with more unlocked.
+**In one breath:** you are a lesser noble enslaved by an empire. Build a small team of gladiators, win a run of short fights in front of a crowd that decides who lives, and go free if you win the last one. Lose, and start again with more unlocked.
 
 **The tiebreaker** (Tyler, 2026-12-28): "this should be a good rougelike first, that borrows FE animations and mechanics."
 
@@ -61,7 +61,7 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 - **Tyler's ideas, not settled:** promoting automatically at set levels, so extra exp means promoting early. Item packs, legendary packs and consumables as rewards ([draft](arena/REWARDS.md)).
 - **Decided:** the crowd decides who lives in a won fight, even twice in a row. After a win you also take one of three rest actions, and replacing the dead uses it. Recruits come from one roll of three, at about the team's level with middling gear ([details](arena/BREAK.md)).
 - **Decided:** someone you let go leaves nothing behind.
-- **Open:** shops and coins.
+- **Leaning:** one shop before each circuit's big fight ([prices and purses](arena/RUN.md)).
 
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
@@ -82,8 +82,9 @@ Tyler named classes, houses, Past Lives and items. Where the fight rules sit amo
 
 ### A run ([the run and money](arena/RUN.md), [choosing your path](arena/PATH.md))
 - **Decided, for now:** about 1 decent run in 3 succeeds ([how](arena/RUN.md)).
+- **Decided:** win the tournament and you go free, with everyone on your team who survives it. Coins only buy gear.
 - **Decided:** on the shorter side, and you choose your path. Patrons offer optional side goals with a catch.
-- **Proposed:** nine fights in three circuits, about an hour, six routes in each. One currency, and three ways to win freedom.
+- **Proposed:** nine fights in three circuits, about an hour, six routes in each. Coins from purses and roar, spent at one shop before each big fight.
 
 ### Rivals and arenas ([enemy teams](arena/TEAMS.md), [arenas](arena/ARENAS.md))
 - **Decided:** team types such as long range, big armor, mobility and all crit, mixed with random teams. Several small arenas with interesting features.
@@ -105,7 +106,7 @@ Everything from here down is for step 8. It is a draft that follows the proposal
 
 ## 1. Goal
 
-A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of three or four gladiators and fights for freedom, theirs or just yours. A run takes about an hour. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
+A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of three or four gladiators and fights for freedom. A run takes about an hour. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
 
 Working title: **The Roar**.
 
@@ -114,7 +115,7 @@ Working title: **The Roar**.
 1. **The crowd is the third player.** Careful play is poor and deadly, so you attack.
 2. **The arena is a weapon.** One screen, with hazards that move. Shoving people into them is an idea Tyler hasn't decided on.
 3. **Weak people become monsters, and you made them.** You pick their class at each promotion. Epithets are earned by what a fighter does on the sand.
-4. **Freedom has a price.** The coins that would free someone are the coins that would arm them. Heroes from a winning run can return to face you.
+4. **One prize: freedom.** Win the last fight and everyone still standing walks out with you. Heroes from a winning run can return to face you.
 
 **What makes it different:** Sacred Stones already has roguelites, such as [Hetja's Quest](https://feuniverse.us/t/fe8-hetjas-quest-v0-8-03-000-10-31-2025/20622) and [Illusory Dungeon](https://feuniverse.us/t/fire-emblem-illusory-dungeon-a-fire-emblem-rogue-like-fe8/20754). They play normal Fire Emblem on random maps. Two searches found no gladiator one, which is not proof there is none. From gladiator games: a [Mortal Glory review](https://medium.com/p/233498db71dc) praises agonizing over small winnings and complains that walking toward the enemy is boring, which is why our arenas are one screen.
 
@@ -126,7 +127,7 @@ Working title: **The Roar**.
 | Choosing your path | A road map each circuit: six routes, each a mix of stops, fights and prizes |
 | Builds that click | Classes, epithets and charms |
 | Scarcity | One currency, worn weapons, wounded fighters |
-| Consequences | The verdict, and who you leave behind |
+| Consequences | The verdict, and who doesn't make it out |
 | Rising stakes | A big fixed bout ends each circuit |
 | One more go | One-screen fights, unlocks that work at once, champions who return |
 
@@ -147,7 +148,7 @@ Working title: **The Roar**.
 - **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
 - **B3:** The map shows arena, team type, danger and prize for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
 - **B4:** No arena appears twice in one circuit.
-- **B5:** The same run seed gives the same roads, teams, fighters and markets.
+- **B5:** The same run seed gives the same roads, teams, fighters and shops.
 
 **The crowd**
 
@@ -180,10 +181,10 @@ Working title: **The Roar**.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
 - **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
-- **B27:** Upkeep is taken each day. If it cannot be paid, everyone starts the next bout at two thirds health.
+- **B27:** *Dropped with upkeep.*
 - **B28:** Each fighter carries at most two weapons, one item and one charm, and a training weapon is always available.
-- **B29:** After a won bout, coins equal purse plus roar times the circuit's rate. A lost bout pays nothing.
-- **B30:** Everyone recovers a third of their health each day. The surgeon can do more for coins.
+- **B29:** After a won bout, coins equal the circuit's purse plus one for each point of roar left. A lost bout pays nothing. Coins do not carry over to the next run.
+- **B30:** Everyone recovers a third of their health each day.
 
 - **B68:** The road map shows the kind of reward for every fight. After a win the player is offered three of that kind and keeps one. At least four of a circuit's six routes reach a recruit before its big bout, and the player names the reward kind for a big bout before it starts.
 
@@ -191,11 +192,11 @@ Working title: **The Roar**.
 
 **Freedom**
 
-- **B31:** The ledger shows everyone's current price. Paying a fighter's price frees them and removes them from the team.
-- **B32:** In the third circuit, paying the noble's price ends the run in freedom, or lets them stay.
-- **B33:** Winning the last bout frees one person of the player's choice, or everyone standing if the roar is 8 or more.
-- **B34:** With four spared captains and freedom won once before, the uprising is offered in place of the last bout.
-- **B35:** If the noble bought only their own freedom, the strongest fighter left behind is the final opponent of the next run.
+- **B31:** *Dropped. Freedom can't be bought.*
+- **B32:** *Dropped, for the same reason.*
+- **B33:** Winning the last bout ends the run in freedom for the noble and every teammate still alive.
+- **B34:** *Parked: the uprising ([why](arena/RUN.md)).*
+- **B35:** *Dropped. Nobody is left behind any more.*
 
 **Between runs**
 
@@ -215,7 +216,7 @@ Working title: **The Roar**.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
-- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A market and a surgeon come before bouts 3, 6 and 9.
+- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables and mending.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
@@ -261,7 +262,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 | **Arena machinery** | Fire, crumbling, bridges, flooding, gates | Likely. The game has timed fire, arrow and gas traps and tile changes. The prototype changed tiles mid-battle |
 | **Shove** | A command, and enemies who use it | The command is likely: the prototype added Patch and Topple. **Enemies who shove well is the hard part** |
 | **Roar and verdict** | Meter on screen, a stop when someone falls | New. The choke point is the game's one function that kills a unit (`UnitKill`) |
-| **The day screen** | Rewards, market, smith, surgeon, ledger | Likely. The prototype's evening menu is the same kind of screen |
+| **The day screen** | Rewards, rest action, shop | Likely. The prototype's evening menu is the same kind of screen |
 | **Epithets and lessons** | A few bytes per fighter. Levels and exp use the game's own | Sure. The game's support counters are saved with each unit, and the prototype already stores training there |
 | **Permanent record** | 644 bytes | Likely. Room checked in the source, see PROGRESSION.md |
 
@@ -280,29 +281,29 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M0: Setup** - hooks, pre-commit, CI, docs skeletons, one passing test
 - **M1: Build and one empty arena** - B41
 - **M2: One bout that is fun** - B6, B7, B9, B11, B13 to B16, B19. The Pit and the Fire Lanes, fixed teams, roar, verdict, shove. **Stop and decide here:** if this fight isn't fun, nothing around it matters. This is step 6 at the top, with an ordinary Lord or the Warlord. It could also be a spike, if Tyler declares one.
-- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67, B68. Three bouts, the road map, the day screen, the market
-- **M4: Builds** - B20 to B27, B49, B51, B52, B57, B58, B60, B69. Levels, classes, epithets, charms, trick weapons, tempering
-- **M5: A whole run** - B31 to B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, two ways out
-- **M6: Progression** - B35 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
-- **M7: The rest** - B34, the last arenas, bout types, vows and testimonies
+- **M3: One circuit** - B1 to B5, B8, B10, B12, B17, B18, B28 to B30, B40, B50, B53, B54, B67, B68. Three bouts, the road map, the day screen, the shop
+- **M4: Builds** - B20 to B26, B49, B51, B52, B57, B58, B60, B69. Levels, classes, epithets, charms, trick weapons, tempering
+- **M5: A whole run** - B33, B46, B47, B55, B56, B59, B61 to B66. Nine bouts, team types and scratch teams, eight arenas, patrons, the houses finished by then, the way out
+- **M6: Progression** - B36 to B39, B42 to B45, B48. Unlocks, the hall, returning champions, quarters
+- **M7: The rest** - the last arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks
 
 **Waiting for Tyler, by step**
 
-- **Step 2:** the three decisions left in [BREAK.md](arena/BREAK.md).
+- **Step 2:** the shop's details in [RUN.md](arena/RUN.md).
 - **Step 3:** the class list.
 - **Step 4:** the Beastmaster's details, and which crowd house ideas you like.
 - **Step 5:** the reworked pasts, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
 - **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
-- **Any time:** tone (grim, or a bit of swagger), who the empire is and why your house fell, and whether someone you left behind always returns as the final opponent.
+- **Any time:** tone (grim, or a bit of swagger) and who the empire is and why your house fell.
 
 **Risks**
 
 - **Enemies must handle hazards.** If they stroll into pits, shoving is a joke. If they never risk it, it is dead. Test this in M2.
 - **The roar could be a chore.** It must follow from playing boldly, not from ticking boxes. Few rules, all visible.
-- **Snowballing, and its opposite.** Good runs earn double, and with four people one death is a quarter of the team. Rising freedom prices push back on the first, a cheap fighter always on the market on the second. It may not be enough.
+- **Snowballing, and its opposite.** Good runs earn about double, and with four people one death is a quarter of the team. Middling recruits at the team's level push back on the second. Nothing pushes back on the first yet, except that coins buy little. It may not be enough.
 - **Too much for one screen.** Roar, verdict, demand and next hazard have to fit on 240 by 160 pixels beside a full map.
 - **Repetition.** Ten arenas and nine bouts a run. Types, schools, flips and twists must carry the variety.
 - **Scope.** Big for a hobby hack. M2, M3 and M5 are each a playable place to stop.
