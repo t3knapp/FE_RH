@@ -24,6 +24,17 @@ class Stages(unittest.TestCase):
                 climb = [stages.stats(key, level)[stat] for level in range(1, 10)]
                 self.assertEqual(climb, sorted(climb))
 
+    def test_a_level_between_promotions_gives_one_health_and_three_points(self):
+        """As stats.md says. What a promotion adds must wait for the promotion."""
+        for key in classes.BUILDS:
+            for low, levels in ((1, (2,)), (3, (4, 5)), (6, (7, 8))):
+                start = stages.stats(key, low)
+                for level in levels:
+                    now, up = stages.stats(key, level), level - low
+                    self.assertEqual(now["hp"], start["hp"] + up)
+                    points = sum(now[k] - start[k] for k in now if k != "hp")
+                    self.assertEqual(points, 3 * up)
+
     def test_powers_a_step_behind_and_ahead(self):
         who = ("Blade", "Swordmaster", "Assassin", "Assassin")
         at = lambda level, step: stages.powers(who, level, step)

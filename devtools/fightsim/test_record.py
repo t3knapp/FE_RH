@@ -87,6 +87,35 @@ class ClassFights(unittest.TestCase):
         f.go(f.units[0], (0, 1, 3, None), ("fire", 0))
         self.assertEqual(f.record.results(f)["moves"], {"fire": 1, "brace": 1})
 
+    def test_a_trick_instead_of_an_attack_is_no_attack(self):
+        f = self.fight(("Hexer",), rival(x=2, y=3, hp=60))
+        f.go(f.units[0], (0, 1, 3, f.units[1]), ("cracked", 1))
+        self.assertEqual(f.record.results(f)["moves"], {"cracked": 1, "brace": 1})
+        self.assertEqual(f.units[1].hp, 60)
+
+    def test_a_hit_back_downs_someone_spikes_had_hurt(self):
+        f = self.fight((), rival(x=5, y=3, hp=19, move=4))
+        f.traps = ((3, 3, "spikes", 0),)
+        f.go(f.units[1], (0, 2, 3, f.units[0]))
+        q = f.record.results(f)
+        self.assertEqual((q["team"][0]["damage"], q["team"][0]["downs"], q["other damage"]), (10, 1, 9))
+
+    def test_what_a_hit_back_spreads_is_the_hitters(self):
+        f = self.fight(("Sage",), rival(x=2, y=3, hp=60), rival(x=3, y=3, hp=60))
+        f.go(f.units[1], (0, 2, 3, f.units[0]))
+        q = f.record.results(f)
+        self.assertLess(f.units[2].hp, 60)
+        self.assertEqual((q["team"][0]["damage"], q["other damage"]), (sum(u.max - u.hp for u in f.units[1:]), 0))
+
+    def test_every_point_is_counted_once(self):
+        for seed in range(24):
+            f = classes.fight_of(seed, (None,) * 4, 1.3, bout=(1, 3, 6, 8)[seed % 4], planner=False)
+            began = [u for u in f.units if u.foe]
+            q = f.play()
+            if all(u.foe for u in began):  # nobody raised one of them
+                self.assertEqual(sum(p["damage"] for p in q["team"]) + q["other damage"], sum(u.max - max(0, u.hp) for u in began), seed)
+                self.assertLessEqual(sum(p["downs"] for p in q["team"]), len(began))
+
 
 class WholeFights(unittest.TestCase):
     def fights(self):
@@ -120,12 +149,14 @@ class WholeFights(unittest.TestCase):
 class DirtyTricks(unittest.TestCase):
     def test_the_same_facts(self):
         for seed in range(6):
-            q = tricks.play(tricks.matchup(seed, ("bruiser", *tricks.KIT), 1.2), tricks.Rules(), seed, 40)
+            units = tricks.matchup(seed, ("bruiser", *tricks.KIT), 1)
+            q = tricks.play(units, tricks.Rules(), seed, 40)
             self.assertEqual(q["clean"], int(q["win"] and not q["lost"]))
             self.assertTrue(0 <= q["health"] <= 100)
             self.assertEqual([p["weapon"] for p in q["team"]], ["bruiser", *tricks.KIT])
             self.assertEqual(sum(q["moves"].values()), len(q["used"]))
             if q["win"]:
+                self.assertEqual(sum(p["damage"] for p in q["team"]), sum(u.max for u in units if u.foe), "not what was prevented")
                 self.assertEqual(sum(p["downs"] for p in q["team"]), 4)
 
     def test_who_fell_and_when(self):
