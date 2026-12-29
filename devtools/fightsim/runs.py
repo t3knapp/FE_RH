@@ -308,7 +308,7 @@ def play_run(seed, name, tough, planner=True, battle=None, shop=False, life=None
         out["won"] += won
         if won:
             out["roar"].append(q.get("roar", 0))
-            out["coins"] += (PURSE[(fight - 1) // 3] + q.get("roar", 0)) * (fight < 9)  # the last one pays in freedom
+            out["coins"] += (PURSE[(fight - 1) // 3] + q.get("roar", 0) * q.get("ticket", 1)) * (fight < 9)  # the last one pays in freedom
         team = settle(team, left)
         if life:
             team = life.study(team, fight, luck)

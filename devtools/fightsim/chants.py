@@ -154,6 +154,10 @@ class ChantFight(runs.RunFight):
         return out
 
 
+    def result(s):
+        return {**super().result(), **({"ticket": 2} if "Season Tickets" in s.owned else {})}  # coins for each roar left
+
+
 def battle(team, fight, case, tough, seed, owned):
     f = runs.battle(team, fight, case, tough, seed, kind=ChantFight)
     f.owned = frozenset(owned)
@@ -236,15 +240,47 @@ def print_chants(pool, names, kinds, n):
                       f"{mean(q['roar'] for q in b):11.1f}{f'{roar[0]:+.1f} ±{roar[1]:.1f}':>14}{bought(a, name):14.2f}", flush=True)
 
 
+# Whole runs
+
+class Own:
+    """Plays every fight of a run, with this Chant (None: nothing) from fight 3 on. * It is free, because no Chant has a price yet."""
+
+    def __init__(self, name):
+        self.name = name
+
+    def __call__(self, team, fight, case, tough, seed, planner):
+        return battle(team, fight, case, tough, seed, (self.name,) if self.name and fight >= 3 else ())
+
+
+def _run(job):
+    seed, name, shop = job
+    return runs.play_run(seed, "thinks ahead", runs.TOUGH, battle=Own(name), shop=shop)
+
+
+def print_runs(pool, names, n, shop):
+    print(f"{'':16}{'finished':>10}{'change':>12}{'fights won':>12}{'change':>14}{'lost':>7}{'change':>14}{'roar left':>11}{'coins':>7}")
+    base = None
+    for name in (None, *names):
+        rows = pool.map(_run, [(i, name, shop) for i in range(n)], chunksize=1)
+        base = base or rows
+        done, won, lost = (change([q[k] for q in rows], [q[k] for q in base]) for k in ("finished", "won", "lost"))
+        print(f"{name or 'no Chant':16}{mean(q['finished'] for q in rows):10.0%}{f'{done[0] * 100:+.0f} ±{done[1] * 100:.0f}':>12}{mean(q['won'] for q in rows):12.1f}{f'{won[0]:+.1f} ±{won[1]:.1f}':>14}"
+              f"{mean(q['lost'] for q in rows):7.1f}{f'{lost[0]:+.1f} ±{lost[1]:.1f}':>14}{mean([r for q in rows for r in q['roar']] or [0]):11.1f}{mean(q['coins'] for q in rows):7.0f}", flush=True)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description="Play each Chant against the same fights without it, at an early, a middle and a late stage.")
     cli.add_argument("fights", nargs="?", type=fights, default=100, help="for each Chant and team at each stage")
     cli.add_argument("--only", choices=NAMES, nargs="+", default=NAMES)
     cli.add_argument("--teams", choices=("anyone", "fit"), nargs="+", default=("anyone", "fit"))
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again")
+    cli.add_argument("--runs", action="store_true", help="whole runs instead, owning the Chant from fight 3 on")
+    cli.add_argument("--shop", action="store_true", help="with --runs, coins buy good gear")
     args = cli.parse_args()
     with Pool() as pool:
         if args.even_out:
             print_tough(pool, TEAMS)
+        elif args.runs:
+            print_runs(pool, args.only, args.fights, args.shop)
         else:
             print_chants(pool, args.only, args.teams, args.fights)
