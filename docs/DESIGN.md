@@ -20,7 +20,7 @@
 | **4. Houses, one at a time** | The Warlord is finished. Tyler likes the support Lord. **Now: the Beastmaster** | Tyler, on [the details](arena/HOUSES.md) |
 | **5. Past Lives** | The idea is decided. [Eight pasts](arena/PAST_LIVES.md) are proposed for version 1 | Tyler, on the eight and the name |
 | **6. Fight rules** | Basics decided, the rest open | Step 1. Then Tyler: Encore, Dirty Tricks or a mix, and shoving |
-| **7. Items:** packs, consumables, charms | [A draft is saved](arena/REWARDS.md), paused | Steps 3, 4 and 5 |
+| **7. Items:** packs, consumables, charms | [Pack themes are accepted for version 1](arena/PACKS.md). [Relics](arena/RELICS.md) are "in a good spot". [Consumables](arena/CONSUMABLES.md) are accepted for version 1. The other charms are next | Tyler, on killer weapons |
 | **8. Progression:** what is there in the first run, and what unlocks | [Tyler's direction is set](arena/PROGRESSION.md). The unlock list isn't designed yet | Step 7: "Once we finish designing weapons and items" (Tyler) |
 | **9. Approve the design, then build one real fight** | Not started | All of the above, and Tyler's approval |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler) | Knowing what the features are |
@@ -220,7 +220,7 @@ Working title: **The Roar**.
 - **B48:** One quarters upgrade can be chosen per run, from those unlocked.
 - **B49:** A charm has its effect only while a fighter carries it.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
-- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. A shop comes before bouts 3, 6 and 9, and sells only weapons, consumables, Chants and mending.
+- **B53:** Only the stop on the chosen road is open, plus what PATH.md lists as always free. Every rest sells vulneraries and basic weapons for every weapon type. The bigger shop comes before bouts 3, 6 and 9, and adds other weapons, consumables, Chants and mending.
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
@@ -300,7 +300,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **Step 4:** the Beastmaster's details, and which ideas you like for the Crowdpleaser.
 - **Step 5:** the eight pasts proposed for version 1, and the name.
 - **Step 6:** Encore, Dirty Tricks or a mix. Shoving for everyone, for some, or nobody.
-- **Step 7:** item packs, once classes, houses and pasts are there to mesh with.
+- **Step 7:** the charms that aren't in packs, and the prices and limits of the consumables.
 - **Step 8:** what the first run holds, and what unlocks after it.
 - **Any time:** tone (grim, or a bit of swagger) and who the empire is and why your house fell.
 

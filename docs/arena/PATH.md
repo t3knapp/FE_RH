@@ -39,7 +39,7 @@ You don't get to do everything any more. You get the stop on the road you took. 
 
 **Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price. You also get one rest action: recruit, train or patch up ([draft](BREAK.md)). It would replace the yard, the surgeon and hiring here.
 
-**Before each big fight** there is always a shop for gear and mending ([RUN.md](RUN.md)).
+**At every rest** you can buy a vulnerary or a basic weapon. **Before each big fight** there is always a bigger shop for gear and mending ([RUN.md](RUN.md)).
 
 ## What you know
 
