@@ -11,7 +11,7 @@
 - [ ] Tests written before implementation
 - [ ] Full check suite passes (output pasted below or visible in CI)
 - [ ] Files touched match the approved plan, or differences are explained
-- [ ] `docs/PROGRESS.md` updated
+- [ ] Entry added to `docs/log/`, and `docs/PROGRESS.md` updated if the overall state changed
 
 ## Review
 

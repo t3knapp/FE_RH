@@ -50,7 +50,7 @@ For each milestone, in order:
 4. **Verify** - run the full check suite in section 7. All of it must pass.
 5. **Review** - run the review pass below.
 6. **Commit and PR** - small, focused commits with clear messages.
-7. **Log** - update `docs/PROGRESS.md` (see section 5).
+7. **Log** - add a file to `docs/log/` (see section 5).
 
 ### Review pass
 
@@ -99,7 +99,8 @@ Rules that keep this from looping:
 I switch between phone and PC, and sessions start fresh. Keep state in the repo, not in the conversation.
 
 - **Start of session:** read `docs/DESIGN.md` and `docs/PROGRESS.md` before acting.
-- **End of session or milestone:** update `docs/PROGRESS.md` with what is done, what is in progress, what is next, and anything blocked.
+- **End of session or milestone:** add one small file to `docs/log/`, named by date and topic (`YYYY-MM-DD-topic.md`), with what happened and what is next. Never add to someone else's file, so pull requests don't clash.
+- **When the overall state changes:** update `docs/PROGRESS.md`, which holds only what is done, what is in progress, what is next, and anything blocked.
 - One task per session where possible.
 
 ## 6. Git and safety
