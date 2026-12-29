@@ -16,6 +16,18 @@ Every number is a starting guess.
 
 You pick your road through each circuit on a map that shows every fight in it: see [PATH.md](PATH.md). The last bout of each circuit is fixed and announced from its first day, so you can build toward it.
 
+## How often a run should succeed
+
+**About 1 in 3 for a decent run.** Tyler, 2026-12-29: "Yeah 1/3 sounds okay for now".
+
+The rest is Claude's proposal:
+
+- **Easier road fights, hard big ones.** If a typical team wins 95% of the six road fights and 80% of the three big ones, about 38% of runs succeed. Every fight at about 80%, as first simulated, gives about 18%.
+- **A strong build should do better than half.** In the first simulation good gear and strong powers came to about 52%, before making any fight easier.
+- **In reserve: one second chance per run.** The first time the noble falls and the crowd says no, they live and come back hurt. Only if the first playable fights still feel unfair.
+
+These multiply the win rates of single simulated fights, each starting at full health. The teams have random classes, and the computer barely protects anyone. Real rates have to come from playing.
+
 ## Who you fight
 
 Ten team types, random scratch teams, and four rival schools who own the big fights. See [TEAMS.md](TEAMS.md).

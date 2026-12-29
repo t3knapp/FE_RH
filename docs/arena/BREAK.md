@@ -10,7 +10,7 @@ A run has nine fights, so **only eight breaks**. Each should change the team in 
 
 ## Decisions to make about the Core
 
-In this order, because each one leans on those before it. **The first is decided, the second mostly, the fourth and fifth except for some details, and the rest are open.**
+In this order, because each one leans on those before it. **The first and third are decided, the second mostly, the fourth and fifth except for some details. Shops and coins are open.**
 
 ### 1. When do you choose your reward? Decided
 
@@ -30,14 +30,11 @@ Most routes should reach a recruit before fight 3, and a team that passed them u
 
 This replaces training marks and class recipes. Promoting by itself at a set level was a "maybe", and we work on it as the plan. The levels, the pacing and what else this changes are in [REWARDS.md](REWARDS.md).
 
-### 3. What does someone leave behind when you let them go?
+### 3. What does someone leave behind when you let them go? Decided
 
-| Option | Good | Bad |
-|---|---|---|
-| **Nothing. They keep the gear they carry** (my pick now) | Simple, and Train stays worth picking | A goodbye is only a cost |
-| **One lesson (about a level) for someone who stays** (my old pick) | Swapping people feeds your star | Recruits now join at about the team's level, so swapping someone would give you all of Train plus a new face |
-| **Coins** | Simple | Selling people, and it says nothing about who they were |
-| **One of their pasts** | Could build wild teams | Pasts are fixed on purpose. Has to wait for the Past Lives step |
+**Nothing.** Tyler, 2026-12-29: "No to the lesson". Recruits join at about the team's level, so a goodbye lesson would make swapping people better than Train. They keep the gear they carry (Claude's reading).
+
+*Turned down: a lesson for someone who stays. Also not picked: coins, or one of their pasts.*
 
 ### 4. What happens when a fighter goes down? Decided, details proposed
 
@@ -151,7 +148,7 @@ You choose the whole team on day one and keep it.
 
 You start with the noble and two others. After each win you keep one of three offers, all of the kind the road promised.
 
-**The fourth place fills early.** After that, taking a recruit means someone leaves. *The older draft below has whoever leaves teach a lesson to someone who stays. Decision 3 now leans against that.*
+**The fourth place fills early.** After that, taking a recruit means someone leaves. They leave nothing behind.
 
 **One break, after fight 4:** the team is the noble, Orsa the Crusher, Brother Cael and little Sen. You took the road that paid a recruit, and skipped the one that paid gear. You are offered:
 
@@ -159,7 +156,7 @@ You start with the noble and two others. After each win you keep one of three of
 - **A Netter,** who could pin the next captain
 - **A Hexer** nobody shares a past with
 
-Take Vey and someone goes. Sen leaves, and teaches Orsa a lesson on the way out. That puts Orsa a level nearer champion, and starts a shared past with Vey. But you walk away from the Netter, and the next fight is a captain you wanted to pin.
+Take Vey and someone goes. Sen leaves for good, with every lesson you gave them. In return Orsa and Vey start a shared past. But you walk away from the Netter, and the next fight is a captain you wanted to pin.
 
 - **Good:** each pick touches growth, pasts and gear at once. Eight breaks might be three recruits and five other picks.
 - **Bad:** the most to explain. Letting someone go must be quick, or it becomes a chore.
