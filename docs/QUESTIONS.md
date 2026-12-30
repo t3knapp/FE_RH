@@ -187,7 +187,6 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | A legendary Warrior or Great Knight strikes twice. Do the extra hits come twice? | Yes, with every strike that lands | Being fast should count | Easy |
 | Does a Sage's splash work when hitting back? | Yes, as in the simulator | It was tested that way | Easy |
 | Which element does a Mage Knight start with? | Fire, and frost second for a legend. "Element" in the menu changes it | Fire is the plainest one | Easy |
-| Can a flyer land on a pillar? | No, only pass over it. The tile still shows blue | Blue tiles are drawn before we can ask. The game refuses the step | Some work |
 | Do falling stones hurt flyers? | Yes. The traps on the ground don't | They come from above | Easy |
 | Does a Sniper's longer reach count for other weapons? | Only for bows | It is an archer's skill | Easy |
 | Where do you read the classes that lie ahead? | Start, on any screen between fights, or "Classes" in the map's menu. From there you reach everyone's deeds, pasts and Chants | It fits beside "Team", which has the deeds | Easy |

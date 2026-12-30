@@ -21,6 +21,9 @@
    rivals, and for ours in the fixed fights of the tables. Ask with the game's unit or with a battle unit's. */
 bool Power_Has(struct Unit * unit, int job);
 
+/* Whose power it is: unit, or whoever shares it with them. NULL if they do not have it. */
+struct Unit * Power_Keeper(struct Unit * unit, int job);
+
 /* Only their own. Ask this while listening to power_shared. */
 bool Power_Own(struct Unit * unit, int job);
 
@@ -36,6 +39,7 @@ struct PowerAsk
     struct Unit * unit; /* xPos and yPos are where they would stand */
     u8 job;
     u8 has;
+    struct Unit * giver; /* who shares it. Once a turn is then once for them and everyone around them */
 };
 
 /* TRUE for one of our people, FALSE for a rival and for one of the dead who fights for us. Only our people have a
@@ -48,7 +52,7 @@ bool Is_Risen(struct Unit * unit);
 /* ---------------------------------------------------------------- where the game's own functions ask */
 
 /* Whether they fly: over rivals, pillars, pits and fire. They can still only land where others could stand. */
-bool Power_Flies(struct Unit * unit);
+bool Power_Flies(struct Unit * unit); /* while the ways they can go are worked out */
 
 /* Whoever they attack can't hit back. */
 bool Power_IsNeverHitBack(struct Unit * unit);

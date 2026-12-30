@@ -37,21 +37,27 @@ bool Power_Own(struct Unit * unit, int job)
     return job == Class_Start(unit, mate) || job == mate->second || job == Class_First(unit);
 }
 
-bool Power_Has(struct Unit * unit, int job)
+struct Unit * Power_Keeper(struct Unit * unit, int job)
 {
     struct PowerAsk ask;
 
     if (Power_Own(unit, job))
-        return TRUE;
+        return unit;
     if (!Is_OurPerson(unit))
-        return FALSE;
+        return NULL;
 
     ask.unit = unit;
     ask.job = job;
     ask.has = FALSE;
+    ask.giver = NULL;
     Tell_power_shared(&ask);
 
-    return ask.has;
+    return ask.has ? ask.giver : NULL;
+}
+
+bool Power_Has(struct Unit * unit, int job)
+{
+    return Power_Keeper(unit, job) != NULL;
 }
 
 bool Power_IsLegend(struct Unit * unit, int job)

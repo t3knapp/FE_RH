@@ -3,6 +3,7 @@
 
 #include "powers.h"
 #include "floor.h"
+#include "relics.h"
 #include "bm.h"
 #include "bmarena.h"
 #include "bmidoten.h"
@@ -22,23 +23,57 @@
 
 #define WHOLE_ARENA 40
 #define MOST_TARGETS 0x40
+#define WIDEST 16 /* no arena is larger, the build checks it */
 
 SCRATCH_DATA static struct Unit * sReacher = 0;
 SCRATCH_DATA static s8 sFlight[TERRAIN_COUNT] = { 0 };
+SCRATCH_DATA static u8 sWalk[WIDEST * WIDEST] = { 0 };
+SCRATCH_DATA static u8 sOnFoot = 0;
 
-bool Old_CanMoveActiveUnitTo(int x, int y);
+void Old_GenerateUnitMovementMapExt(struct Unit * unit, s8 movement);
 void Old_GenerateUnitCompleteAttackRange(struct Unit * unit);
 void Old_GenerateUnitStandingReachRange(struct Unit * unit, int reach);
 u8 Old_AttackCommandUsability(const struct MenuItemDef * def, int number);
 
 /* ----------------------------------------------------------------------------------------------- flying */
 
-bool Power_Flies(struct Unit * unit)
+/* Whoever of the team can let unit fly to a tile beside them, from this number on, or NULL. RELICS.md */
+static struct Unit * NextGiver(struct Unit * unit, int number)
 {
-    return Power_Has(unit, JOB_WYVERN_LORD);
+    int i;
+
+    for (i = number; Is_OurPerson(unit) && i <= TEAM_MOST; i++)
+    {
+        struct Unit * giver = GetUnit(i);
+
+        if (Is_OnSand(giver) && giver->index != unit->index && Relic_Shares(giver) && Power_Newest(giver) == JOB_WYVERN_LORD)
+            return giver;
+    }
+
+    return NULL;
 }
 
-/* The original's flight stops at pillars. */
+static bool FliesTo(struct Unit * unit, int x, int y)
+{
+    struct Unit * giver;
+
+    if (Power_Own(unit, JOB_WYVERN_LORD))
+        return TRUE;
+
+    for (giver = NextGiver(unit, FACTION_BLUE + 1); giver != NULL; giver = NextGiver(unit, giver->index + 1))
+        if (ABS(giver->xPos - x) <= 1 && ABS(giver->yPos - y) <= 1)
+            return TRUE;
+
+    return FALSE;
+}
+
+bool Power_Flies(struct Unit * unit)
+{
+    return !sOnFoot && (Power_Own(unit, JOB_WYVERN_LORD) || NextGiver(unit, FACTION_BLUE + 1) != NULL);
+}
+
+/* The original's flight stops at pillars. The wall around the arena is of the same kind, but there is nothing behind
+   it, and nobody lands on either. */
 const s8 * Flight_Costs(struct Unit * unit)
 {
     int i;
@@ -49,17 +84,41 @@ const s8 * Flight_Costs(struct Unit * unit)
     for (i = 0; i < TERRAIN_COUNT; i++)
         sFlight[i] = 1;
 
-    sFlight[0] = sFlight[TERRAIN_WALL_REGULAR] = sFlight[TERRAIN_WALL_DAMAGED] = -1;
+    sFlight[0] = -1;
 
     return sFlight;
 }
 
-bool Flight_CanLand(int x, int y)
+/* Where the player can send them. The game draws the blue tiles from it and works out the way there by itself. */
+void Flight_Shows(struct Unit * unit, s8 movement)
 {
-    if (Power_Flies(gActiveUnit) && GetClassData(JOB_BLADE)->pMovCostTable[0][gBmMapTerrain[y][x]] < 0)
-        return FALSE;
+    const s8 * lands = GetClassData(JOB_BLADE)->pMovCostTable[0];
+    int x, y;
 
-    return Old_CanMoveActiveUnitTo(x, y);
+    if (!Power_Flies(unit))
+    {
+        Old_GenerateUnitMovementMapExt(unit, movement);
+        return;
+    }
+
+    sOnFoot = TRUE;
+    Old_GenerateUnitMovementMapExt(unit, movement);
+    sOnFoot = FALSE;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+            sWalk[y * WIDEST + x] = gBmMapMovement[y][x];
+
+    Old_GenerateUnitMovementMapExt(unit, movement);
+
+    for (y = 0; y < gBmMapSize.y; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+        {
+            if (!FliesTo(unit, x, y))
+                gBmMapMovement[y][x] = sWalk[y * WIDEST + x];
+            else if (lands[gBmMapTerrain[y][x]] < 0)
+                gBmMapMovement[y][x] = 0xFF;
+        }
 }
 
 /* ---------------------------------------------------------------------------------------------- shooting */

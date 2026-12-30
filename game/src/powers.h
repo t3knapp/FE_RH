@@ -48,6 +48,9 @@ bool Is_Beside(struct Unit * helper, int x, int y);
 /* TRUE if an Assassin's action was not their last. The game has to be done with it. */
 bool Power_GoesAgain(void);
 
+/* This one only strikes as if from another tile, for the weapon's reach, and stands where they stand. NULL ends it. */
+void Powers_Stays(struct Unit * unit);
+
 /* Shown once whoever is acting is done. Tells healed, if it is for someone else. */
 void Power_Heals(struct Unit * by, struct Unit * unit, int amount);
 

@@ -25,7 +25,7 @@ listen bout_end Powers_BoutEnds 10
 
 # power_moves.c. crowd_crit.c, collector.c, relics.c and traps.c ask it where they hold the hook
 replace GetUnitMovementCost Flight_Costs
-wrap CanMoveActiveUnitTo Flight_CanLand
+wrap GenerateUnitMovementMapExt Flight_Shows
 replace GetItemMaxRange Reach_Most
 replace IsItemCoveringRange Reach_Covers
 replace GetUnitWeaponReachBits Reach_Bits

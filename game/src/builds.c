@@ -1,6 +1,7 @@
 /* What pasts, epithets, mastery and Chants share. */
 
 #include "builds.h"
+#include "classes.h"
 #include "bm.h"
 #include "fontgrp.h"
 #include "popup.h"
@@ -10,7 +11,7 @@ int Build_Place(struct Unit * unit)
 {
     int place;
 
-    if (unit == NULL || UNIT_FACTION(unit) != FACTION_BLUE)
+    if (unit == NULL || UNIT_FACTION(unit) != FACTION_BLUE || Is_Risen(unit))
         return -1;
 
     place = unit->index - 1;
@@ -21,7 +22,7 @@ struct Unit * Build_At(int place)
 {
     struct Unit * unit = GetUnit(FACTION_BLUE + 1 + place);
 
-    return UNIT_IS_VALID(unit) ? unit : NULL;
+    return UNIT_IS_VALID(unit) && !Is_Risen(unit) ? unit : NULL;
 }
 
 bool Build_IsUp(struct Unit * unit)

@@ -850,7 +850,7 @@ class Care(Powers):
         game.stand("rival_brute", (4, 5))
         game.carry("rival_brute", constant("ITEM_AXE_STEEL"))
         game.pass_turn("hit", "hit")
-        self.assertEqual(self.ours()[0][2], 0)
+        self.assertEqual(self.ours(), [])
         self.assertEqual(game.state("rival_brute", "owes"), 1)
 
     def test_b22_the_crowd_gives_the_raised_no_names(self) -> None:

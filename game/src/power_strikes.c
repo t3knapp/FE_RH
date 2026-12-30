@@ -84,11 +84,12 @@ static void LeaveElement(struct Unit * from, struct Unit * to)
     int first = feats->element != ELEMENT_NONE ? feats->element : ELEMENT_FIRE;
     int second = feats->second != ELEMENT_NONE && feats->second != first ? feats->second
         : first == ELEMENT_FROST ? ELEMENT_FIRE : ELEMENT_FROST;
+    struct Unit * keeper = Power_Keeper(from, JOB_MAGE_KNIGHT);
 
-    if (feats->stormed || !Power_Has(from, JOB_MAGE_KNIGHT))
+    if (keeper == NULL || FEATS(keeper)->stormed)
         return;
 
-    feats->stormed = TRUE;
+    FEATS(keeper)->stormed = TRUE;
     Trouble_Give(to, Trouble_OfElement(first), from);
 
     if (Power_IsLegend(from, JOB_MAGE_KNIGHT))
@@ -119,7 +120,9 @@ static void AlsoHits(struct Unit * from, struct Unit * to, struct Unit * rival)
         return;
 
     STRUCK(rival) |= BIT_OF(from) | WAS_HIT;
+    Powers_Stays(from);
     Extra_PlainHit(from, rival, from->xPos + rival->xPos - to->xPos, from->yPos + rival->yPos - to->yPos);
+    Powers_Stays(NULL);
 }
 
 /* Half the damage, and all that the hit leaves */
@@ -178,7 +181,7 @@ static void Spread(struct Strike * strike)
             struct Unit * rival = RivalAt(from->xPos + sBeside[i][0], from->yPos + sBeside[i][1]);
 
             if (rival != to)
-                AlsoHits(from, rival, rival);
+                AlsoHits(from, to, rival);
         }
 
     if (!strike->hittingBack && Power_IsLegend(from, JOB_GREAT_KNIGHT)
@@ -340,6 +343,7 @@ void Powers_SeeFall(struct Fall * fall)
 void Powers_ActionOver(ProcPtr proc)
 {
     struct Unit * unit = gActiveUnit;
+    struct Unit * keeper;
     int i;
 
     sDrained = 0;
@@ -349,11 +353,15 @@ void Powers_ActionOver(ProcPtr proc)
         if (Is_OurPerson(GetUnit(i)))
             ForgetExtra(GetUnit(i));
 
-    if (sDowned != 0 && sDowned == (u8) unit->index && Is_OurPerson(unit) && Is_OnSand(unit)
-        && Power_Has(unit, JOB_ASSASSIN) && (!FEATS(unit)->again || Power_IsLegend(unit, JOB_ASSASSIN)))
+    if (sDowned != 0 && sDowned == (u8) unit->index && Is_OurPerson(unit) && Is_OnSand(unit))
     {
-        FEATS(unit)->again = TRUE;
-        sAgain = TRUE;
+        keeper = Power_Keeper(unit, JOB_ASSASSIN);
+
+        if (keeper != NULL && (!FEATS(keeper)->again || Power_IsLegend(unit, JOB_ASSASSIN)))
+        {
+            FEATS(keeper)->again = TRUE;
+            sAgain = TRUE;
+        }
     }
 
     sDowned = 0;

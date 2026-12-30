@@ -1,6 +1,7 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
 #include "bb.h"
@@ -181,7 +182,7 @@ void Captain_SeesFall(struct Fall * fall)
 /* A captain who owes the player holds back once. The crowd's own answer comes after this, and lets it stand. */
 void Captain_PaysBack(struct Fall * fall)
 {
-    if (fall->by == NULL || UNIT_FACTION(fall->unit) != FACTION_BLUE || UNIT_FACTION(fall->by) != FACTION_RED)
+    if (fall->by == NULL || Is_Risen(fall->unit) || UNIT_FACTION(fall->unit) != FACTION_BLUE || UNIT_FACTION(fall->by) != FACTION_RED)
         return;
 
     if (Fighter_Of(fall->by)->owes)

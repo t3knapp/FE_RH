@@ -473,7 +473,7 @@ static u8 PickSecond(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 CanChooseElement(const struct MenuItemDef * def, int number)
 {
-    return IsFree() && Power_Has(gActiveUnit, JOB_MAGE_KNIGHT) && !FEATS(gActiveUnit)->stormed ? MENU_ENABLED
+    return IsFree() && Power_Has(gActiveUnit, JOB_MAGE_KNIGHT) && !FEATS(Power_Keeper(gActiveUnit, JOB_MAGE_KNIGHT))->stormed ? MENU_ENABLED
         : MENU_NOTSHOWN;
 }
 

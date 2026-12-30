@@ -222,7 +222,7 @@ static struct OnSand * InReach(void)
 
 static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
 {
-    if (InReach() == NULL || (gActiveUnit->state & US_CANTOING))
+    if (InReach() == NULL || Is_Risen(gActiveUnit) || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
     return GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT ? MENU_ENABLED : MENU_DISABLED;
@@ -297,6 +297,9 @@ void Sand_SeesMoveEnd(ProcPtr proc)
     int item;
 
     if (!UNIT_IS_VALID(unit) || unit->curHP == 0 || (unit->state & (US_DEAD | US_NOT_DEPLOYED | US_RESCUED)))
+        return;
+
+    if (Is_Risen(unit)) /* they are gone with the bout, and it would be too */
         return;
 
     end.thing = Sand_At(unit->xPos, unit->yPos);

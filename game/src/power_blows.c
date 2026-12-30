@@ -205,8 +205,21 @@ static void Theirs(struct Blow * blow)
         blow->endures = ENDURES_ALWAYS;
 }
 
+SCRATCH_DATA static u8 sStays = 0;
+
+void Powers_Stays(struct Unit * unit)
+{
+    sStays = unit != NULL ? unit->index : 0;
+}
+
 void Powers_ChangeBlow(struct Blow * blow)
 {
+    if (sStays != 0 && sStays == (u8) blow->from->unit.index)
+    {
+        blow->from->unit.xPos = GetUnit(sStays)->xPos;
+        blow->from->unit.yPos = GetUnit(sStays)->yPos;
+    }
+
     if (UNIT_FACTION(&blow->from->unit) == FACTION_BLUE)
         Ours(blow);
     else if (UNIT_FACTION(&blow->to->unit) == FACTION_BLUE)
@@ -270,7 +283,10 @@ void Powers_AskSieglinde(struct PowerAsk * ask)
         dy = giver->yPos - ask->unit->yPos;
 
         if (ABS(dx) <= 1 && ABS(dy) <= 1 && Relic_Shares(giver) && Power_Newest(giver) == ask->job)
+        {
             ask->has = TRUE;
+            ask->giver = giver;
+        }
     }
 }
 
