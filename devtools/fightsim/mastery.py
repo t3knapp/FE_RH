@@ -20,7 +20,7 @@ import runs
 import stages
 from chants import change
 from classes import DATA, PATHS, WEAPON, gap
-from fight import H, PILLARS, W, fights
+from fight import H, PILLARS, W, Fight, Misses, fights
 from warlord import survived
 
 STEPS = (3, 6)  # fights with a kind before each step
@@ -38,6 +38,17 @@ MAGIC = ("anima", "light", "dark")
 BRINGS = {c["name"]: tuple(w.lower() for w in c["weapons"] if w != "Staff") for c in DATA["classes"]}
 # How tough the rivals of each fight are now that everyone has steel. From --tune
 TOUGH = (.62, .76, 1.42, 1.17, 1.48, 1.67, 1.4, 1.29, 1.58)
+
+GRAZES, MISSES = TOUGH, (.62, .76, 1.42, 1.17, 1.48, 1.67, 1.4, 1.29, 1.58)  # the same for hits that can miss
+RULES = {"grazes": None, "misses": Misses(), "misses, always possible": Misses(sure=False)}
+
+
+def use(rule):
+    """Play by this rule from now on, against rivals tuned for it. A pool needs this as its initializer."""
+    global TOUGH
+    Fight.misses = RULES[rule]
+    TOUGH = GRAZES if rule == "grazes" else MISSES
+    chants.TOUGH.update(PERKS[rule != "grazes"])
 
 
 def step(fights):
@@ -60,6 +71,7 @@ def new_weapon(starter, first):
 class MasterFight(runs.RunFight):
     trained = ()  # for each of yours, their weapon and its step
     lance = "back"  # a lance's perk, see LANCES
+    landed = False  # has the one who is attacking hit?
     line = None  # look only at the tiles from which a lance runs through this rival
 
     def skill(s, u, kind=None):
@@ -82,8 +94,9 @@ class MasterFight(runs.RunFight):
         return luck
 
     def strike(s, u, x, y, b):
+        s.landed = False
         super().strike(u, x, y, b)
-        if b is not None and u.hp > 0 and b.hp > 0 and s.skill(u, "axe") > 1 and gap(u, b) == 1:
+        if s.landed and b is not None and u.hp > 0 and b.hp > 0 and s.skill(u, "axe") > 1 and gap(u, b) == 1:
             s.shove(u, b)
 
     # What a lance could do instead of hitting back harder
@@ -131,7 +144,9 @@ class MasterFight(runs.RunFight):
             s.blow(b, a, True)
             if a.hp <= 0:
                 return 0, False
-        return super().blow(a, b, reply)
+        out = super().blow(a, b, reply)
+        s.landed |= not a.foe and not reply and not s.missed
+        return out
 
     def shove(s, u, b):
         """* One tile straight away, after the exchange. Against something solid they lose their balance instead, as COMBAT.md suggests."""
@@ -360,6 +375,7 @@ def print_runs(pool, names, n, harder, first=0):
 chants.TEAMS |= {"bows": (("Archer", "Sniper", "Ranger", "Sniper"), ("Archer", "Ranger", "Sniper", "Ranger"), ("Archer", "Warrior", "Sniper", "Warrior"), None)}
 TEAMS = {"sword": "swords", "lance": "lances", "axe": "axes", "bow": "bows"}  # three who hold the weapon, and one of any kind
 chants.TOUGH["bows"] = (1.21, 1.65, 1.52)  # from chants.even_out
+PERKS = [{kind: chants.TOUGH[kind] for kind in TEAMS.values()} for _ in range(2)]  # with grazes, and with misses
 PLACES = (5, 7)  # fights 6 and 9. The stand-in gear there is about steel already
 
 
@@ -389,8 +405,10 @@ if __name__ == "__main__":
     cli.add_argument("--perks", action="store_true", help="fights 6 and 9 on their own, with three who hold each weapon")
     cli.add_argument("--lances", action="store_true", help="with --perks, only lances, with each perk they could have")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH without mastery, for these win rates")
+    cli.add_argument("--rule", choices=RULES, default="grazes", help="what a bad roll does")
     args = cli.parse_args()
-    with Pool() as pool:
+    use(args.rule)
+    with Pool(initializer=use, initargs=(args.rule,)) as pool:
         if args.tune:
             tough = []
             for fight in range(1, 10):
