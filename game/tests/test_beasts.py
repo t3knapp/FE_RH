@@ -90,6 +90,20 @@ class Tricks(BeastFight):
                     self.assertEqual(self.health("wick"), health)
                 game.close()
 
+    def test_b63_it_can_be_seen_and_moved_once_it_got_up(self) -> None:
+        for animations in (False, True):
+            with self.subTest(animations=animations):
+                game = self.begin(animations, wick=AT, rival=NEXT)
+                self.beast("wick", "Dead one")
+                game.set("wick", health=3)
+                game.set("rival", power=30, skill=31, speed=20)
+                game.pass_turn()
+                self.assertEqual(self.health("wick"), 10, "it was struck down, and got up")
+                game.screenshot(f"dead_one_after_{animations}")
+                self.assertFalse(game.unit("wick").state & 1, "hidden")
+                self.assertIn("Wait", self.commands("wick"))
+                game.close()
+
     def test_b63_it_gets_up_from_harm_that_is_no_blow_too(self) -> None:
         game = self.begin(wick=AT, rival=(12, 2))
         self.beast("wick", "Dead one")

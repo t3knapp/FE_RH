@@ -91,6 +91,35 @@ class Choosing(House):
             game.close()
         self.assertEqual(*met)
 
+    def test_b1_b61_only_a_warlord_may_start_with_less_than_two(self) -> None:
+        for house, title, fewer in (
+            ("Warlord", "up to two", True),
+            ("Beastmaster", "Take two", False),
+            ("Standard Bearer", "Take two", False),
+        ):
+            for taken in (0, 1, 2):
+                with self.subTest(house, taken=taken):
+                    game = super().begin(seed=7)
+                    wait_page(game, "house")
+                    pick(game, house)
+                    for page in ("weapon", ""):
+                        wait_page(game, page)
+                        game.press("A", 6)
+                    self.wait_for("FIGHTERS")
+                    wait_page(game, title)
+                    for _ in range(taken):
+                        game.press("A", 6)
+                    go_to(game, "alone" if fewer and not taken else "my team")
+                    game.screenshot(f"start_{house}_{taken}")
+                    game.press("A", 20)
+                    if fewer or taken == 2:
+                        self.leave("FIGHTERS")
+                        self.assertEqual(len(list(game.units("blue"))), 1 + taken)
+                    else:
+                        self.assertEqual(game.step, "FIGHTERS")
+                        self.assertTrue(wait_page(game, title))
+                    game.close()
+
 
 class AloneAtTheTop(House):
     def test_b61_the_bonus_goes_by_the_empty_places(self) -> None:
@@ -141,6 +170,27 @@ class AloneAtTheTop(House):
                 for now, name in ((power, "attack"), (speed, "speed"), (defense, "defense")):
                     self.assertIn(now - BASE[name], (0, 1), name)
                 self.assertLessEqual(game.unit("lord").health, health)
+                game.close()
+
+    def test_b61_wounds_stay_wounds(self) -> None:
+        """The noble has 17, and 3 more with a team of three. A win heals a third, and the level gives one."""
+        won = {
+            "unhurt": (5, 8, 5),
+            "hurt less than the bonus": (10, 11, 10),
+            "hurt more than the bonus": (10, 8, 8),
+            "healed": (5, 12, 9),
+        }
+        for name, (before, after, left) in won.items():
+            with self.subTest(name):
+                game = self.begin(step="ROAD")
+                self.wait_for("ROAD")
+                game.set("lord", health=before)
+                self.to_fight()
+                self.assertEqual(game.unit("lord").health, before + 3)
+                game.set("lord", health=after)
+                self.win()
+                self.wait_for("LEVEL")
+                self.assertEqual(game.unit("lord").health, left + 6 + 1)
                 game.close()
 
     def test_b61_it_stops_at_what_the_game_can_count(self) -> None:
