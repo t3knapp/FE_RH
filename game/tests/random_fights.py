@@ -229,6 +229,9 @@ class Player:
             else:
                 return
             offered = self.game.menu()
+            if not offered:  # caught while it is still being put together
+                self.game.wait(5)
+                continue
             liked = [c for c in LIKED if c in offered]
             command = self.dice.choice(liked if liked and self.dice.random() < 0.8 else offered)
             self.seen[command if command.isprintable() and command.isascii() else "another"] += 1
