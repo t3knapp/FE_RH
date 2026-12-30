@@ -195,6 +195,23 @@ class Pillars(Floor):
         self.push("orsa", (5, 3))
         self.game.end_turn()
 
+    def test_b16_whoever_falls_lets_go_of_the_one_they_carry(self) -> None:
+        self.only("lord", "orsa", "kesh", "captain")
+        self.game.stand("captain", (13, 8))
+        self.hold("captain")
+        self.game.stand("lord", (7, 2))
+        self.game.walk("orsa", 7, 3)
+        self.game.choose("Rescue")
+        self.game.press("A", 90)
+        self.assertTrue(self.game.unit("lord").state & 0x20, "carried")
+        self.game.set("orsa", health=5)
+        self.push("kesh", (5, 3))
+        self.game.end_turn()
+        self.assertIsNone(self.here("orsa"))
+        lord = self.game.unit("lord")
+        self.assertFalse(lord.state & 0x21, "neither hidden nor carried")
+        self.game.walk("lord", *lord.at)
+
     def test_rubble_takes_two_steps_to_cross(self) -> None:
         self.rubble_in_the_first_row()
         self.game.stand("orsa", (1, 1))
@@ -268,6 +285,41 @@ class Traps(Floor):
         self.game.end_turn()
         self.assertEqual(self.game.unit("rival").at, (7, 2))
         self.assertLess(self.game.unit("kesh").health, 60)
+
+    def test_b91_a_rival_who_was_stopped_still_acts_after_switching_off(self) -> None:
+        self.game.set("rival", skill=31)
+        self.game.stand("kesh", (7, 1))
+        self.game.set("kesh", max_health=60, health=60, power=0, speed=0)
+        self.game.walk("wick", 5, 2)
+        self.hide("Snare", (7, 2))
+        self.game.choose("Wait")
+        self.game.point(*self.game._empty_spot())
+        self.game.press("A", 40)
+        self.game.choose("End")
+        for _ in range(200):
+            if self.is_held("rival"):
+                break
+            self.game.wait(2)
+        self.game.wait(20)
+        self.assertEqual(self.game.unit("kesh").health, 60, "not struck yet")
+        self.game.power_cycle()
+        self.game.leave_title()
+        self.game.wait_for_turn()
+        self.assertEqual(self.game.unit("rival").at, (7, 2))
+        self.assertLess(self.game.unit("kesh").health, 60)
+
+    def test_b91_a_rival_walks_into_a_trap_with_a_way_around_it(self) -> None:
+        self.game.stand("rival", (11, 3))
+        self.game.stand("wick", (9, 4))
+        self.game.walk("wick", 9, 4)
+        self.hide("Snare", (11, 5))
+        self.game.choose("Wait")
+        self.game.wait(30)
+        self.game.stand("wick", (1, 1))
+        self.game.stand("lord", (11, 8))
+        self.game.end_turn()
+        self.assertEqual(self.game.unit("rival").at, (11, 5))
+        self.assertTrue(self.is_held("rival"))
 
     def test_b91_spikes_hurt_more_and_a_rival_walks_on(self) -> None:
         self.game.walk("wick", 5, 2)

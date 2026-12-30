@@ -7,6 +7,7 @@
 #include "bmitemuse.h"
 #include "bmmap.h"
 #include "bmmind.h"
+#include "bmsave.h"
 #include "bmtrap.h"
 #include "bmudisp.h"
 #include "cp_common.h"
@@ -35,7 +36,8 @@ RUN_DATA static struct Hidden sTraps[MOST_TRAPS] = { 0 };
 RUN_DATA static u8 sWalker = 0;
 RUN_DATA static u8 sStepsTaken = 0;
 
-SCRATCH_DATA static u8 sHiding = 0; /* TRAP_KIND_ that is being placed */
+SCRATCH_DATA static u8 sHiding = 0;    /* TRAP_KIND_ that is being placed */
+SCRATCH_DATA static u8 sGoesAgain = 0; /* the rival who just sprang one */
 
 void Old_GenerateMovementMap(int x, int y, int movement, int unitId);
 void Old_UnitApplyWorkingMovementScript(struct Unit * unit, int x, int y);
@@ -81,6 +83,7 @@ void Traps_Forget(void)
 {
     CpuFill16(0, sTraps, sizeof(sTraps));
     sWalker = 0;
+    sGoesAgain = 0;
 }
 
 /* ---------------------------------------------------------------------------------------------- hiding */
@@ -349,7 +352,7 @@ static void Spring_Hurt(struct SpringProc * proc)
     sprung.by = Floor_Whose(proc->by);
     Tell_trap_sprung(&sprung);
 
-    if (Floor_Hurts(gActiveUnit, sprung.by, DamageOf(proc->kind), HARM_TRAP))
+    if (Floor_Hurts(proc, gActiveUnit, sprung.by, DamageOf(proc->kind), HARM_TRAP))
     {
         Tell_fallen(proc);
         return;
@@ -362,6 +365,7 @@ static void Spring_Hurt(struct SpringProc * proc)
        someone's turn is skipped. */
     gActiveUnit->state &= ~US_HIDDEN;
     gAiState.unitIt--;
+    sGoesAgain = gActiveUnitId;
     Proc_Goto(proc->proc_parent, 1);
 }
 
@@ -384,6 +388,28 @@ bool Traps_Spring(ProcPtr proc)
 
     Proc_StartBlocking(sSpring, proc);
     return FALSE;
+}
+
+/* The game saves after each rival. A resumed turn skips whoever is noted as having gone, so whoever goes again is
+   saved without that note. They keep it here, for the rivals' plans: it says that they go on. */
+void Traps_SaveBetweenRivals(ProcPtr proc)
+{
+    struct Unit * unit = sGoesAgain != 0 ? GetUnit(sGoesAgain) : NULL;
+
+    if (unit != NULL)
+        unit->state &= ~US_HAS_MOVED_AI;
+
+    if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
+        gActionData.suspendPointType = SUSPEND_POINT_BSKPHASE;
+    else
+        gActionData.suspendPointType = SUSPEND_POINT_CPPHASE;
+
+    WriteSuspendSave(SAVE_ID_SUSPEND);
+
+    if (unit != NULL)
+        unit->state |= US_HAS_MOVED_AI;
+
+    sGoesAgain = 0;
 }
 
 /* The other side's turn is over, and with it one of the turns that they were held for. */

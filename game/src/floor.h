@@ -19,8 +19,9 @@ s8 Floor_IsOpen(int x, int y);
 /* Redraw one tile, once what is on it changed. RenderBmMap shows it. */
 void Floor_Draw(int x, int y);
 
-/* Takes the health off and lets them fall if none is left. TRUE if they did. */
-s8 Floor_Hurts(struct Unit * unit, struct Unit * by, int damage, int how);
+/* Takes the health off and lets them fall if none is left. TRUE if they did. Whoever they carried jumps off, and
+   proc waits for that. */
+s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, int how);
 
 /* Start showing someone get hurt. Wait a frame, then Floor_HurtShown. */
 void Floor_ShowHurt(struct Unit * unit, int damage);

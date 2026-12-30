@@ -62,6 +62,7 @@ SCRATCH_DATA static u8 sHurtCount = 0;
 
 void ClearBg0Bg1(void);
 void FinishDamageDisplay(void);
+void DropRescueOnDeath(ProcPtr proc, struct Unit * unit);
 
 /* ------------------------------------------------------------------------------------------- the tiles */
 
@@ -288,7 +289,7 @@ void Floor_HurtShown(void)
     FinishDamageDisplay();
 }
 
-s8 Floor_Hurts(struct Unit * unit, struct Unit * by, int damage, int how)
+s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, int how)
 {
     int left = unit->curHP - damage;
 
@@ -301,6 +302,8 @@ s8 Floor_Hurts(struct Unit * unit, struct Unit * by, int damage, int how)
     unit->curHP = 0;
     Fighter_Falls(unit, by, how);
     RefreshEntityBmMaps();
+    DropRescueOnDeath(proc, unit);
+    RefreshEntityBmMaps();
     RefreshUnitSprites();
 
     return TRUE;
@@ -310,6 +313,7 @@ struct FallProc
 {
     PROC_HEADER;
     s16 next;
+    s16 fell;
 };
 
 static struct Unit * NextHurt(struct FallProc * proc)
@@ -391,7 +395,12 @@ static void Fall_Hurt(struct FallProc * proc)
 
     proc->next++;
 
-    if (Floor_Hurts(unit, by, PILLAR_DAMAGE, HARM_FLOOR))
+    proc->fell = Floor_Hurts(proc, unit, by, PILLAR_DAMAGE, HARM_FLOOR);
+}
+
+static void Fall_Told(struct FallProc * proc)
+{
+    if (proc->fell)
         Tell_fallen(proc);
 }
 
@@ -420,6 +429,8 @@ PROC_LABEL(0),
     PROC_SLEEP(0),
     PROC_CALL(Floor_HurtShown),
     PROC_CALL(Fall_Hurt),
+    PROC_SLEEP(0),
+    PROC_CALL(Fall_Told),
     PROC_SLEEP(0),
     PROC_GOTO(0),
 
