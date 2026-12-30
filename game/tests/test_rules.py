@@ -202,6 +202,27 @@ class Brace(Rules):
         self.assertEqual(fight.state("kesh", "braced"), 0)
 
 
+class Shown(Rules):
+    """The second strike has a line of its own when its numbers differ from the first."""
+
+    def second(self, fight: Fight) -> tuple[int, ...]:
+        return tuple(fight.read(fight.place("gSecondStrike"), 4))
+
+    def test_b84_the_forecast_tells_the_second_strike_apart(self) -> None:
+        fight = self.duel(kesh={"speed": 9})
+        fight.set_state("rival", "braced")
+        first = fight.aim("kesh", (3, 7), "rival")[0]
+        self.assertEqual((first.damage, first.hit, first.crit), (4, 90, 5))
+        self.assertEqual(self.second(fight), (2, 8, 90, 5))
+
+    def test_b86_the_second_strike_is_an_ordinary_one(self) -> None:
+        fight = self.duel(kesh={"speed": 12, "skill": 0}, rival={"speed": 8})
+        fight.set_state("rival", "offBalance")
+        first = fight.aim("kesh", (3, 7), "rival")[0]
+        self.assertEqual((first.damage, first.hit, first.crit), (8, 100, 30))
+        self.assertEqual(self.second(fight), (2, 8, 74, 0))
+
+
 class Triangle(Rules):
     def test_b85_who_beats_whom(self) -> None:
         def aim(ours: int, theirs: int) -> int:
