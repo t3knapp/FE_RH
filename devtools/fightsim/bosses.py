@@ -105,8 +105,9 @@ class BossFight(runs.RunFight):
         return [w for w in s.sand if w[:2] == (x, y)]
 
     def pull(s, u, x, y):
-        return super().pull(u, x, y) + (0 if u.foe or s.careless else DROP * bool(s.loose(x, y)))
+        return super().pull(u, x, y) + (0 if u.foe or s.careless else s.dear * bool(s.loose(x, y)))
 
+    dear = DROP  # what your side thinks a weapon is worth to deny, more if it counts for more
     careless = False  # does your side ignore loose weapons?
 
 
@@ -183,7 +184,7 @@ class Collector(BossFight):
         return hurt, crit
 
     def worth(s):
-        return super().worth() - (0 if s.careless else DROP * len(s.held))
+        return super().worth() - (0 if s.careless else s.dear * len(s.held))
 
 
 class BeastPit(BossFight):
@@ -367,9 +368,9 @@ def their_team(r, name, fight, tough, champion=None):
     return theirs
 
 
-def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None, drops="as written", health=1):
+def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None, drops="as written", grip=None, health=1, attack=0):
     """name: a boss, or "ordinary" for the usual big fight. bar: the life a Crowdpleaser's team walks in with, instead of health.
-    drops: how the Collector's weapons land, see DROPS. health: how many times their own the Old Champion has."""
+    drops: how the Collector's weapons land, see DROPS. grip: what each adds to their damage. health, attack: how many times their own health the Old Champion has, and how much more attack."""
     case = runs.CASES[case]._replace(ahead=runs.CASES["thinks ahead"].ahead)
     yours = [mastery.unit(f, fight, case, i == 0) for i, f in enumerate(team)]
     if bar:
@@ -379,8 +380,9 @@ def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, h
         units = stages.board(r, yours, fight, tough)
     else:
         theirs = their_team(r, name, fight, tough, champion)
-        if health != 1:
-            theirs[0] = (theirs[0][0], round(theirs[0][1] * health), *theirs[0][2:])
+        if name == "Old Champion":
+            kind, hp, power, *rest = theirs[0]
+            theirs[0] = (kind, round(hp * health), power + attack, *rest)
         units = stages.seat(r, yours, theirs)
     f = (CROWD if bar else FIGHTS)[name](units, BossRules(True), seed * 7 + 1, planner)
     runs.ready(f, team, case)
@@ -391,10 +393,11 @@ def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, h
         f.waiting = tuple(tuple(beast(r, kind, fight, tough) for kind in kinds) for kinds in ((r.choice(some), r.choice(some)), ("Winged", "Horned")))
     if bar:
         f.roar, f.crits = bar, Crits(sure_cost=Shared.COST)
-    f.grip = GRIP.get(fight, 2)
+    f.grip = grip or GRIP.get(fight, 2)
     f.hide, f.careless = hide, careless
     if name == "Collector":
         f.first, f.each = DROPS[drops]
+        f.dear = DROP * f.grip // GRIP.get(fight, 2)
     return lives.crown(f, len(team), fight) if warlord else f
 
 
@@ -508,8 +511,10 @@ if __name__ == "__main__":
     cli.add_argument("--hide", type=int, default=0, help="turns your side only keeps away")
     cli.add_argument("--careless", action="store_true", help="your side ignores loose weapons")
     cli.add_argument("--drops", choices=DROPS, default="as written", help="how the Collector's weapons land")
+    cli.add_argument("--grip", type=int, help="damage each weapon gives the Collector")
+    cli.add_argument("--attack", type=int, default=0, help="how much more attack the Old Champion has")
     cli.add_argument("--health", type=float, default=1, help="how many times their own health the Old Champion has")
-    cli.add_argument("--even-out", action="store_true", help="work out TOUGH again")
+    cli.add_argument("--even-out", action="store_true", help="work out TOUGH again, for the rules as written")
     args = cli.parse_args()
     with Pool() as pool:
         teams = {}
@@ -520,4 +525,4 @@ if __name__ == "__main__":
         if args.even_out:
             print_match(pool, teams)
         else:
-            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, health=args.health)
+            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, grip=args.grip, health=args.health, attack=args.attack)

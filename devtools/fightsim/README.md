@@ -44,7 +44,7 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`chants.py`** ([results](../../docs/devtools/CHANT_SIMS.md)): what roar can buy with each Chant. `offers` lists it and `pay` does it, so a new purchase goes there. Your side buys only what looks better after the rivals' reply.
 - **`lives.py`** ([results](../../docs/devtools/PAST_SIMS.md)): Past Lives on the class rules and today's roar rules. `pasts.py` keeps the earlier version with plain fighters.
 - **`mastery.py`** ([results](../../docs/devtools/MASTERY_SIMS.md)): weapon mastery, and runs where steel is the floor and weapons come from packs. Its `TOUGH` belongs to those runs only.
-- **`bosses.py`** ([results](../../docs/devtools/BOSS_SIMS.md)): the five bosses of `docs/arena/BOSSES.md`. Each is a kind of fight with one bent rule. `--even-out` works out how strong each must be, in about 40 minutes.
+- **`bosses.py`** ([results](../../docs/devtools/BOSS_SIMS.md)): the five bosses of `docs/arena/BOSSES.md`. Each is a kind of fight with one bent rule. `--drops`, `--grip`, `--health` and `--attack` try out changes. `--even-out` works out how strong each must be, in about 40 minutes.
 - **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
 
 `encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.
