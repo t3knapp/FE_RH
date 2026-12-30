@@ -6,7 +6,7 @@ from typing import Any
 from building import AXE_STEEL, LANCE_STEEL, PASTS, SWORD_STEEL, BuildFight, BuildTest
 from resting import Rest, all_rows, pick, wait_page, wait_past
 
-from game import TITLE
+from game import TITLE, UNIT, constant, symbol
 
 FIRST_BLOOD, ALL_BLOOD = 1, 3  # DEMAND_, road.h
 
@@ -37,6 +37,53 @@ class Counting(unittest.TestCase):
 
     def test_b94_nobody_shares_what_only_one_was(self) -> None:
         self.assertEqual(self.shared(self.run_with("PRIEST")), set())
+
+
+class HowMany(BuildTest):
+    def team_of(self, noble: str, *people: str) -> BuildFight:
+        """The noble, and these in the places of Orsa, Kesh and Wick, as a bout begins"""
+        fight = self.duel()
+        for who, person in zip(("orsa", "kesh", "wick"), people, strict=True):
+            character = symbol("gCharacterData") + (constant(f"PID_{person.upper()}") - 1) * 0x34
+            fight.write(fight.unit_address(who), character.to_bytes(4, "little"))
+        fight.noble_was(noble)
+        fight.call("Pasts_BoutBegins")
+        return fight
+
+    def bits(self, fight: BuildFight) -> tuple[bool, bool]:
+        shared, big = fight.read(fight.place("gPasts") + 1, 2)
+        bit = 1 << (PASTS.index("THIEF") - 1)
+        return bool(shared & bit), bool(big & bit)
+
+    def test_b95_two_share_and_three_have_the_big_one(self) -> None:
+        for noble, people, expected in (
+            ("PRIEST", ("orsa", "kesh", "wick"), (False, False)),
+            ("THIEF", ("orsa", "kesh", "wick"), (True, False)),
+            ("THIEF", ("orsa", "sen", "wick"), (True, True)),
+            ("THIEF", ("vey", "sen", "wick"), (True, True)),
+        ):
+            with self.subTest(noble, people=people):
+                self.assertEqual(self.bits(self.team_of(noble, *people)), expected)
+
+    def test_b95_a_fall_changes_nothing(self) -> None:
+        fight = self.team_of("THIEF", "orsa", "sen", "wick")
+        lord = fight.unit_address("lord")
+        self.assertEqual(fight.call("Past_Reach", lord), 2)
+        slot = 3
+        fight.write(symbol("gUnitArrayBlue") + (slot - 1) * UNIT + 12, b"\5\0\0\0")
+        fight.pass_turn("miss", "miss")
+        self.assertEqual((self.bits(fight), fight.call("Past_Reach", lord)), ((True, True), 2))
+
+    def test_b95_three_scholars_teach_everyone(self) -> None:
+        for people, expected in (
+            (("orsa", "kesh", "wick"), (100, 0, 100, 0)),
+            (("cael", "kesh", "wick"), (100, 100, 100, 100)),
+        ):
+            with self.subTest(people):
+                fight = self.team_of("SCHOLAR", *people)
+                fight.write(fight.place("gRun") + 5, b"\3")  # the third bout is won
+                team = [symbol("gUnitArrayBlue") + place * UNIT for place in range(4)]
+                self.assertEqual(tuple(fight.call("Past_ExtraExp", unit) for unit in team), expected)
 
 
 class Choosing(unittest.TestCase):
@@ -81,6 +128,15 @@ class Soldiers(BuildTest):
         fight.aim("kesh", (3, 7), "rival")
         fight.strike("hit", "miss", "hit")
         self.assertEqual(fight.health("rival"), 40 - 11 - (5 + 10 - 2))
+
+    def test_b95_a_lance_that_joins_in_is_never_a_critical(self) -> None:
+        fight = self.duel(more=())
+        fight.past("SOLDIER", big=True)
+        fight.plain("orsa", LANCE_STEEL, skill=30)
+        fight.stand("orsa", (4, 6))
+        damage = fight.aim("kesh", (3, 7), "rival")[0].damage
+        fight.strike("hit", "miss", "hit crit")
+        self.assertEqual(fight.health("rival"), 40 - damage - (5 + 10 - 2))
 
 
 class Sailors(BuildTest):
@@ -271,6 +327,21 @@ class Performers(BuildTest):
     def test_b94_the_first_down_pays_one_more(self) -> None:
         self.assertEqual(self.cheer(self.stage(health=1), "lord", "hit"), 2)
 
+    def test_b95_a_performers_first_undoing_pays(self) -> None:
+        for who, pays in (("wick", [1, 0]), ("orsa", [0, 0])):
+            with self.subTest(who):
+                fight = self.duel()
+                fight.past("PERFORMER")
+                fight.roar = 3
+                units = fight.unit_address("rival"), fight.unit_address(who)
+                fight.write(0x0203FF80, b"".join(unit.to_bytes(4, "little") for unit in units))
+                seen = []
+                for _ in range(2):
+                    before = fight.roar
+                    fight.call("Pasts_SeeUndone", 0x0203FF80)
+                    seen.append(fight.roar - before)
+                self.assertEqual(seen, pays)
+
     def test_b94_only_for_a_performer(self) -> None:
         self.assertEqual(self.cheer(self.stage(health=1), "orsa", "hit"), 1)
 
@@ -300,6 +371,26 @@ class SecondDemand(BuildTest):
     def test_b94_with_three_performers_the_crowd_wants_more(self) -> None:
         self.assertEqual(self.demands(big=False), (0, 3))
         self.assertEqual(self.demands(big=True), (ALL_BLOOD, 3))
+
+
+class OneAtATime(BuildTest):
+    def test_b95_the_second_demand_waits_for_the_gift(self) -> None:
+        fight = self.duel(more=("rival_blade",), rival={"health": 1})
+        fight.stand("rival_blade", (12, 8))
+        fight.write(fight.place("gDemand"), bytes([FIRST_BLOOD, 0]))
+        fight.past("PERFORMER", big=True)
+        fight.roar = 6
+        fight.aim("kesh", (3, 7), "rival")
+        fight.dice("hit")
+        fight.press("A", 5)
+        start, size, popup = symbol("sProcArray"), 0x6C, symbol("ProcScr_Popup").to_bytes(4, "little")
+        most = total = last = 0
+        for _ in range(250):
+            data = fight.read(start, 64 * size)
+            up = sum(data[i : i + 4] == popup for i in range(0, len(data), size))
+            most, total, last = max(most, up), total + (up > last), up
+            fight.wait(3)
+        self.assertEqual((most, total), (1, 2))
 
 
 if __name__ == "__main__":

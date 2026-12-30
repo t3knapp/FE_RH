@@ -95,9 +95,9 @@ class Moves(BuildTest):
 
 
 class Cheaper(BuildTest):
-    def encore(self, who: str, chant: str, roar: int = 8) -> BuildFight:
+    def encore(self, who: str, *chants: str, roar: int = 8) -> BuildFight:
         fight = self.duel()
-        fight.chants(chant)
+        fight.chants(*chants)
         fight.act(who, fight.unit(who).at)
         fight.roar = roar
         fight.point(*fight.unit(who).at)
@@ -127,6 +127,14 @@ class Cheaper(BuildTest):
         fight = self.encore("kesh", "STAGEHANDS")
         self.attack(fight, "miss", "miss")
         self.assertEqual(fight.roar, 8 - 3)
+
+    def test_b94_only_the_bigger_discount_counts(self) -> None:
+        for who, first, at in (("lord", 8 - 2, (11, 2)), ("kesh", 8 - 4, (2, 6))):
+            with self.subTest(who):
+                fight = self.encore(who, "HEADLINER", "STAGEHANDS")
+                self.assertEqual(fight.roar, first)
+                fight.act(who, at)
+                self.assertEqual(fight.roar, 8 - 2)
 
     def test_b94_showstopper_makes_a_sure_critical_three_times_as_hard(self) -> None:
         fight = self.duel()
@@ -266,11 +274,16 @@ class Getting(unittest.TestCase):
     def test_b94_the_shop_never_sells_what_is_owned(self) -> None:
         for seed in range(1, 6):
             game = self.rest("SHOP", 2, seed)
-            pick(game, "Chants")
-            offered = all_rows(game)
-            game.press("B", 10)
+            chants = game.place("gChants")
             wait_page(game)
-            self.assertEqual(len({row.split("  ")[0] for row in offered}), 2)
+            offered = game.read(chants + 3, 2)
+            self.assertEqual(len(set(offered)), 2)
+            game.write(chants, bytes([*offered, 0, 0, 0, 0]))  # they have these two, and the same dice roll again
+            pick(game, "Chants")
+            wait_page(game, "Chants")
+            again = game.read(chants + 3, 2)
+            self.assertTrue(all(again))
+            self.assertFalse(set(offered) & set(again))
 
     def test_b94_not_enough_coins(self) -> None:
         game = self.rest("SHOP", 2)

@@ -45,7 +45,7 @@ void Extra_Splash(struct Unit * by, int x, int y, int damage)
    broke a weapon. */
 struct Forecast
 {
-    int hit, damage, crit;
+    int hit, damage;
 };
 
 static void Foresee(struct Forecast * forecast, struct Unit * by, struct Unit * unit, int x, int y)
@@ -57,7 +57,6 @@ static void Foresee(struct Forecast * forecast, struct Unit * by, struct Unit * 
     BattleGenerateSimulation(by, unit, x, y, -1);
     forecast->hit = gBattleActor.battleEffectiveHitRate;
     forecast->damage = gBattleActor.battleAttack - gBattleTarget.battleDefense;
-    forecast->crit = gBattleActor.battleEffectiveCritRate;
 
     gBattleActor = actor;
     gBattleTarget = target;
@@ -88,9 +87,6 @@ void Extra_Strike(struct Unit * by, struct Unit * unit)
 
     if (!Roll2RN(forecast.hit) || forecast.damage <= 0)
         return;
-
-    if (Roll1RN(forecast.crit))
-        forecast.damage *= 2;
 
     Harm_Later(unit, by, forecast.damage, HARM_SPLASH);
 }

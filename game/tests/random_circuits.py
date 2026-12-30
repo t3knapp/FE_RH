@@ -23,8 +23,7 @@ from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSE = 3
-ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir
-CHARMS = range(0xDE, 0xEC)  # everything else that can be had so far is a weapon or a staff
+ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir. Everything else that can be had so far is a weapon or a staff
 MOST_PRESSES = 1500  # on all screens between two bouts
 LAST_WORDS = ("Go on", "That's everyone")
 
@@ -57,6 +56,9 @@ class Journey(Fight):
         """Two rivals can be of one kind. Then the one who still stands."""
         first = super().unit(who)
         return next((u for u in self.units() if u.person == first.person and u.alive), first)
+
+    def unit_address_of(self, slot: int) -> int:
+        return symbol("gUnitArrayBlue") + (slot - 1) * UNIT
 
     def level(self, slot: int) -> int:
         return self.read(symbol("gUnitArrayBlue") + (slot - 1) * UNIT + 8, 1)[0]
@@ -140,8 +142,7 @@ class Traveller(Player):
             raise Oddity(f"a team of {team}")
         for u in team:
             tools = sum(item in ITEMS for item, _ in u.items)
-            charms = sum(item in CHARMS for item, _ in u.items)
-            if tools > 1 or charms > 1 or len(u.items) - tools - charms > 2 or not u.items:
+            if tools > 1 or len(u.items) - tools > 2 or not u.items:
                 raise Oddity(f"{u} carries {u.items}")
 
     def weaken(self) -> None:
@@ -152,10 +153,6 @@ class Traveller(Player):
             self.game.write(at + 0x14, bytes([0, u.stats[1] // 3]))
         for u in list(self.game.units("blue")):
             self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([15, 15]))  # defenses
-
-    def learns_faster(self, slot: int) -> bool:
-        """A Scholar's exp beyond that of the bout can fill a second level at once."""
-        return self.game.call("Past_ExtraExp", self.game.unit_address_of(slot)) > 0
 
     def names(self) -> list[str]:
         """What was earned in the bout that was just won"""
@@ -182,11 +179,11 @@ class Traveller(Player):
         for person, (old, level) in before.items():
             new = after[person]
             half = (new.max_health + 1) // 2
-            rested = min(new.max_health, old.health + 1 + (new.max_health + 2) // 3)
+            gains = 1 + game.call("Past_ExtraExp", game.unit_address_of(new.slot)) // 100  # Scholars learn more
+            rested = min(new.max_health, old.health + gains + (new.max_health + 2) // 3)
             if new.health != (rested if old.health else half) or game.fell_and_lives(new.slot) != (old.health == 0):
                 raise Oddity(f"{old} rested and is {new}")
-            gained = game.level(new.slot) - level
-            if gained != 1 and not (gained == 2 and self.learns_faster(new.slot)):
+            if game.level(new.slot) != level + gains:
                 raise Oddity(f"{new} went from level {level} to {game.level(new.slot)}")
 
     def play(self) -> str:
