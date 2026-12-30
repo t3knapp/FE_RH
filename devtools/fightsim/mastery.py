@@ -27,6 +27,7 @@ STEPS = (3, 6)  # fights with a kind before each step
 HIT, KEEN, BACK, PIERCE = 2, 10, 5, 3  # * the first step's damage, then the perks: a sword's crit, a lance hitting back, defense a bow ignores
 PERK = 2  # * what a fighter thinks a perk is worth, in damage, when picking a weapon
 # What a lance's perk could be. "through" also hits the rival right behind, "first" strikes an attacker before they do
+AXES = {"shove": 0, "+10 hit": 10, "+15 hit": 15, "+20 hit": 20}  # and an axe's: a shove, or more hit, which only counts when hits can miss
 LANCES = ("back", "through, half", "through", "first")
 STEEL = 3  # attack over the plain weapon that classes.py assumes
 TIERS = (0, 2, 5, 6)  # attack over steel: steel, fine, silver, brave (* a second blow isn't played)
@@ -70,7 +71,7 @@ def new_weapon(starter, first):
 
 class MasterFight(runs.RunFight):
     trained = ()  # for each of yours, their weapon and its step
-    lance = "back"  # a lance's perk, see LANCES
+    lance, axe = "back", "shove"  # their perks, see LANCES and AXES
     landed = False  # has the one who is attacking hit?
     line = None  # look only at the tiles from which a lance runs through this rival
 
@@ -87,6 +88,10 @@ class MasterFight(runs.RunFight):
         guard = super().guard(a, b)
         return guard - min(guard, PIERCE) * (s.skill(a, "bow") > 1)
 
+    def chance(s, a, b):
+        shown = super().chance(a, b)
+        return min(100, shown + AXES[s.axe]) if s.skill(a, "axe") > 1 else shown
+
     def luck(s, a, b):
         s.extra_luck = KEEN * (s.skill(a, "sword") > 1)
         luck = super().luck(a, b)
@@ -96,7 +101,7 @@ class MasterFight(runs.RunFight):
     def strike(s, u, x, y, b):
         s.landed = False
         super().strike(u, x, y, b)
-        if s.landed and b is not None and u.hp > 0 and b.hp > 0 and s.skill(u, "axe") > 1 and gap(u, b) == 1:
+        if s.landed and b is not None and u.hp > 0 and b.hp > 0 and s.axe == "shove" and s.skill(u, "axe") > 1 and gap(u, b) == 1:
             s.shove(u, b)
 
     # What a lance could do instead of hitting back harder
@@ -383,20 +388,25 @@ PLACES = (5, 7)  # fights 6 and 9. The stand-in gear there is about steel alread
 
 
 def _fight(job):
-    seed, place, kind, at, lance = job
+    seed, place, kind, at, perk = job
     units = chants.matchup(seed, place, TEAMS[kind], chants.TOUGH[TEAMS[kind]][chants.PLACES.index(place)])
     f = MasterFight(units, runs.RunRules(True), seed * 7 + 1, True)
     f.mine, f.ahead, f.trained = sum(not u.foe for u in f.units), runs.CASES["thinks ahead"].ahead, ((kind, at),) * 3
-    f.lance = lance
+    if perk in LANCES:
+        f.lance = perk
+    else:
+        f.axe = perk
     return f.play()
 
 
-def print_perks(pool, names, n, lances=LANCES[:1]):
+def print_perks(pool, names, n, every=False):
+    """every: with each perk a lance or an axe could have, not only the usual one."""
+    could = {"lance": LANCES, "axe": tuple(AXES)}
     print(f"{'':16}{'won':>5}{'+2 adds':>12}{'the perk adds':>15}{'both':>12}{'lost for good':>15}{'both':>14}")
-    for kind, lance in ((kind, lance) for kind in names for lance in (lances if kind == "lance" else LANCES[:1])):
-        none, one, two = (pool.map(_fight, [(i, place, kind, at, lance) for place in PLACES for i in range(n)], chunksize=1) for at in (0, 1, 2))
+    for kind, perk in ((kind, perk) for kind in names for perk in (could.get(kind, LANCES[:1])[: None if every else 1])):
+        none, one, two = (pool.map(_fight, [(i, place, kind, at, perk) for place in PLACES for i in range(n)], chunksize=1) for at in (0, 1, 2))
         won = [list(survived(rows)) for rows in (none, one, two)]
-        print(f"{kind if lance == 'back' else lance:16}{mean(won[0]):5.0%}{show(change(won[1], won[0])):>12}{show(change(won[2], won[1])):>15}{show(change(won[2], won[0])):>12}"
+        print(f"{perk if every else kind:16}{mean(won[0]):5.0%}{show(change(won[1], won[0])):>12}{show(change(won[2], won[1])):>15}{show(change(won[2], won[0])):>12}"
               f"{mean(q['lost'] for q in none):15.2f}{show(change([q['lost'] for q in two], [q['lost'] for q in none]), 1, 2):>14}", flush=True)
 
 
@@ -406,7 +416,7 @@ if __name__ == "__main__":
     cli.add_argument("--arm", choices=ARMS, nargs="+", default=list(ARMS), help="the first one is what the others are compared with")
     cli.add_argument("--harder", type=float, default=1, help="rivals from fight 4 on this much tougher, for every arm but the first")
     cli.add_argument("--perks", action="store_true", help="fights 6 and 9 on their own, with three who hold each weapon")
-    cli.add_argument("--lances", action="store_true", help="with --perks, only lances, with each perk they could have")
+    cli.add_argument("--choices", action="store_true", help="with --perks, lances and axes only, with each perk they could have")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH without mastery, for these win rates")
     cli.add_argument("--rule", choices=RULES, default="grazes", help="what a bad roll does")
     args = cli.parse_args()
@@ -419,6 +429,6 @@ if __name__ == "__main__":
                 tough.append(best)
                 print(f"fight {fight}: {best} ({won:.0%} of the {teams} teams that got there)", flush=True)
         elif args.perks:
-            print_perks(pool, ["lance"] if args.lances else TEAMS, args.runs, LANCES if args.lances else LANCES[:1])
+            print_perks(pool, ["lance", "axe"] if args.choices else TEAMS, args.runs, args.choices)
         else:
             print_runs(pool, args.arm, args.runs, args.harder)
