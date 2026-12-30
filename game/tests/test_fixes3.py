@@ -99,6 +99,30 @@ class Names(BuildTest):
                 self.assertEqual(fight.read(fight.place("gNamedLast"), 1)[0], 1 - named_last)
 
 
+    def test_b25_a_missed_closer_comes_with_the_next_last_blow(self) -> None:
+        """Three running, but the third fell in a bout without names"""
+        fight = self.run_bout()
+        x, y = fight.unit("kesh").at
+        taken = {u.at for u in fight.units()}
+        spots = ((x, y + 1), (x, y - 1), (x - 1, y), (x + 1, y))
+        fight.stand("orsa", next(s for s in spots if s not in taken and fight.terrain(*s) == fight.terrain(x, y)))
+        fight.write(fight.mate("kesh") + 7, b"\3")
+        self.win(fight)
+        self.assertEqual(self.names(fight), {"kesh": ["CLOSER"]})
+
+    def test_b25_a_spoiled_ghost_gives_back_the_deed_it_pushed_out(self) -> None:
+        fight = self.duel(kesh={"health": 60, "max_health": 60}, rival={"health": 60, "max_health": 60, "power": 1})
+        fight.write(fight.mate("kesh") + 2, bytes([10, 2 | SOON]))  # the Kind for good, and the Ox in this bout
+        for _ in range(3):
+            fight.stand("kesh", (2, 7))
+            self.attack(fight, "hit", "miss")
+            if "GHOST" not in fight.earned("kesh"):
+                fight.pass_turn("miss", "miss")
+        self.assertEqual(fight.earned("kesh"), ["GHOST"])
+        fight.pass_turn("hit", "miss")
+        self.assertEqual(fight.earned("kesh"), ["OX"])
+
+
 class Roar(Powers):
     def crowded(self, health: int = 1) -> Fight:
         """Wick's next critical that downs someone pays for being both, for a Hero, a Show-Off and two firsts."""
@@ -122,6 +146,20 @@ class Roar(Powers):
         game.stand("moth", (12, 5))
         game.attack("moth", (12, 5), "rival_blade", "hit crit")
         self.assertGreaterEqual(self.roar, 7)
+
+    def test_b7_a_trap_after_an_attack_still_pays_when_switched_off_between(self) -> None:
+        """What one attack may pay ends with it, and nothing of it is left after power comes back."""
+        for off in (False, True):
+            with self.subTest(off):
+                game = self.crowded()
+                game.attack("wick", (3, 4), "rival", "hit crit")
+                if off:
+                    game.power_cycle()
+                    game.leave_title()
+                    game.wait_for_turn()
+                before = self.roar
+                game.call("Crowd_Cheer", 1)
+                self.assertEqual(self.roar, before + 1)
 
     def test_b7_your_thumb_comes_on_top(self) -> None:
         game = self.crowded()
