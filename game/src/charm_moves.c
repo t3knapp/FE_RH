@@ -259,7 +259,8 @@ static void Hop_Land(struct HopProc * proc)
     RefreshUnitSprites();
 }
 
-static CONST_DATA struct ProcCmd sHop[] = {
+static CONST_DATA struct ProcCmd sHopSteps[] = {
+    PROC_YIELD, /* a routine runs right as it is started, before anyone told it who hops */
     PROC_CALL(Hop_Start),
     PROC_SLEEP(1),
     PROC_REPEAT(Hop_Wait),
@@ -286,7 +287,7 @@ void Hop_Goes(ProcPtr parent)
         return;
 
     *Charm_NotesOf(unit) |= HAS_HOPPED;
-    proc = Proc_StartBlocking(sHop, parent);
+    proc = Proc_StartBlocking(sHopSteps, parent);
     proc->unit = unit;
     proc->way = way;
 }

@@ -7,6 +7,7 @@ the charm.
 import struct
 import unittest
 from typing import cast
+from unittest import mock
 
 from fighting import Fight
 from resting import Rest, hold, item, rack, wait_page
@@ -222,6 +223,24 @@ class Hopping(Bout):
         x, y = beside(FRONT, -1)
         fight.pass_turn("hit", "miss")
         self.assertEqual(fight.unit("lord").at, (x, y))
+
+    def test_it_is_the_one_who_was_hit_who_hops(self) -> None:
+        """What walks on the screen, not only where they end up"""
+        fight = self.begin({"lord": beside(FRONT, -1), "rival": FRONT})
+        self.give("lord", "RABBITS_FOOT")
+        walkers, wait = set(), fight.wait
+
+        def watch(frames: int) -> None:
+            for _ in range(frames):
+                wait(1)
+                if hop := fight.find_proc("sHopSteps"):
+                    unit, mover = fight.u32(hop + 0x2C), fight.u32(hop + 0x30)
+                    walkers.add((unit, fight.u32(mover + 0x2C)))
+
+        with mock.patch.object(fight, "wait", watch):
+            fight.pass_turn("hit", "miss")
+        lord = fight.unit_address("lord")
+        self.assertEqual(walkers, {(lord, lord)})
 
     def test_no_room_no_hop(self) -> None:
         """In a corner, with a friend on the one side and the rival, who walked there, on the other"""
