@@ -75,8 +75,8 @@ class Gleipnir(Weapons):
 
 
 class Ivaldi(Weapons):
-    def all_in(self, *dice: str) -> Fight:
-        fight = self.use("LIGHT_IVALDI", rival=STURDY)
+    def all_in(self, *dice: str, speed: int = 5) -> Fight:
+        fight = self.use("LIGHT_IVALDI", rival=STURDY, kesh={"speed": speed})
         fight.write(fight.place("gCrowd"), b"\5")
         fight.walk("kesh", 3, 7)
         fight.choose("All roar")
@@ -98,6 +98,13 @@ class Ivaldi(Weapons):
 
     def test_a_miss_costs_nothing(self) -> None:
         self.assertEqual(self.roar(self.all_in("miss", "miss")), 5)
+
+    def test_a_second_strike_never_takes_the_roar(self) -> None:
+        plain = self.damage(self.use("LIGHT_IVALDI", rival=STURDY))
+        fight = self.all_in("miss", "miss", "hit", speed=15)
+        self.assertEqual((self.lost(fight, "rival"), self.roar(fight)), (plain, 5))
+        fight = self.all_in("hit", "miss", "hit", speed=15)
+        self.assertEqual((self.lost(fight, "rival"), self.roar(fight)), (plain + 15 + plain, 0))
 
 
 class Excalibur(Weapons):
