@@ -523,7 +523,7 @@ class Recruits(Resting):
             game = self.rest("REST", seed=seed)
             pick(game, "Recruit")
             seen = wait_page(game, "Who joins")
-            jobs = [self.job_of(game, person) for person in game.read(game.place("gRest") + RECRUITS, 3)]
+            jobs = [row.split(maxsplit=1)[1] for row in seen.rows[:3]]  # "Orsa Blade": who, and what they are
             with self.subTest(seed=seed, rows=seen.rows):
                 self.assertEqual(len(set(jobs)), 3)
             game.close()

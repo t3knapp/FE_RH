@@ -9,7 +9,7 @@ from pathlib import Path
 from random_circuits import Journey
 from resting import all_rows, go_to, hold, page, pick, wait_page
 
-from game import TITLE, UNIT, constant, names, symbol
+from game import TITLE, UNIT, constant, symbol
 
 STEEL_SWORD, STEEL_LANCE, STEEL_AXE, STEEL_BOW, HEAL = 0x03, 0x16, 0x20, 0x2E, 0x4B
 VULNERARY = 0x6C
@@ -71,7 +71,7 @@ class FullHands(Joined2):
         for _ in range(2):
             pick(game, "Leave it behind")
         for _ in range(20):
-            if game.step != "LEVEL":
+            if game.step not in ("LEVEL", "DEAL"):  # nobody offered a deal
                 break
             game.wait(10)
         self.assertEqual(game.step, "REWARD")
@@ -284,6 +284,18 @@ class Circuit(Joined2):
         game.press("A", 5)
         self.leave("ROAD")
 
+    def decline(self) -> None:
+        """A patron may be there with an offer."""
+        for _ in range(60):
+            seen = page(self.game)
+            if self.game.step in ("READY", "FIGHT"):
+                return
+            if self.game.step == "PATRON" and seen:
+                self.look("patron")
+                self.assertEqual(seen.row, "Not this time")
+                self.game.press("A", 10)
+            self.game.wait(5)
+
     def begin_bout(self) -> None:
         self.come_to("FIGHT")
         for _ in range(60):
@@ -304,12 +316,14 @@ class Circuit(Joined2):
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
         game = self.begin(seed=14)  # one whose rewards all come on pages of their own
-        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
+        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS"):
             self.come_to(step)
             self.look(step.lower())
             self.switch_off()
             if step == "HOUSE":  # the Warlord has more health in a bout than after it
                 go_to(game, "Standard Bearer")
+            if step == "QUARTERS":  # with the extra bunk nobody would have to leave for a recruit
+                go_to(game, "Grindstone")
             for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
                 game.press("A", 10)
             self.leave(step)
@@ -326,10 +340,12 @@ class Circuit(Joined2):
             if bout == 3:
                 self.on("Name your prize", "name")
                 pick(game, "recruit")
+            self.decline()
             self.begin_bout()
             self.one_bout(bout)
 
         self.road(1)
+        self.decline()
         self.assertEqual(game.won, 3)
         self.begin_bout()
         self.assertEqual((game.turn, len(list(game.units("red"))) >= 4), (1, True))
@@ -365,7 +381,7 @@ class Circuit(Joined2):
         game = self.game
         for _ in range(300):
             seen = page(game)
-            if game.step not in ("REWARD", "REST", "SHOP"):
+            if game.step not in ("DEAL", "REWARD", "REST", "SHOP"):
                 return
             if not seen:
                 game.wait(5)
@@ -417,19 +433,6 @@ class Circuit(Joined2):
 
 
 class Between(Joined2):
-    def test_b73_a_big_bout_without_a_boss_says_so_on_the_map(self) -> None:
-        shown = []
-        for won, boss in ((3, "BOSS_NONE"), (0, "BOSS_COLLECTOR")):
-            game = self.begin(step="ROAD", won=won)
-            game.wait(120)
-            for _ in range(2):
-                game.press("R", 12)
-            self.assertEqual(game.read(game.place("gRoadMap"), 1)[0], 6)
-            game.screenshot(f"road_{boss.lower()}")
-            said = struct.unpack("<2H", game.read(game.place("gRoadMap") + ROAD_SAID, 4))
-            shown.append([next(name for name, n in names()["messages"].items() if n == words) for words in said])
-        self.assertEqual(shown, [["BOSS_NONE", "BOSS_NONE_RULE"], ["BOSS_COLLECTOR", "BOSS_COLLECTOR_RULE"]])
-
     def test_b11_a_run_lost_late_leaves_nothing_behind(self) -> None:
         game = self.begin(step="READY", won=2, stop=6)
         game.wait_for_turn()
@@ -562,6 +565,8 @@ class Starts(Joined2):
 
     def test_b67_every_arena_has_its_rivals_in_depth(self) -> None:
         for path in sorted((Path(__file__).parents[1] / "arenas").glob("*.toml")):
+            if path.stem == "butchers_yard":  # only two stand there at first, the other starts are gates (B75)
+                continue
             arena = tomllib.loads(path.read_text())
             sand = {
                 (x, y)

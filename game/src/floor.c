@@ -5,7 +5,10 @@
    and every tile can be drawn from them. */
 
 #include "floor.h"
+#include "bosses.h"
+#include "crowdpleaser.h"
 #include "moving.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmmap.h"
@@ -33,6 +36,9 @@
     { TILE_##name, TILE_##name##_SNARE, TILE_##name##_SPIKES, \
       TILE_##name##_MARKED, TILE_##name##_MARKED_SNARE, TILE_##name##_MARKED_SPIKES }
 
+/* No trap can be hidden there, and nothing comes down on it */
+#define PLAIN(name) { TILE_##name, TILE_##name, TILE_##name, TILE_##name, TILE_##name, TILE_##name }
+
 static CONST_DATA u16 sTiles[GROUND_OTHER][6] = {
     DRAWN(SAND),
     DRAWN(RUBBLE),
@@ -42,6 +48,17 @@ static CONST_DATA u16 sTiles[GROUND_OTHER][6] = {
     DRAWN(LANE_2),
     DRAWN(LOW),
     DRAWN(WATER),
+    { TILE_STATUE, TILE_STATUE, TILE_STATUE,
+      TILE_STATUE_MARKED, TILE_STATUE_MARKED, TILE_STATUE_MARKED },
+    PLAIN(GATE),
+    PLAIN(MIRROR_1),
+    PLAIN(MIRROR_2),
+};
+
+/* The same in the light of the Big Stage */
+static CONST_DATA u16 sLitTiles[][6] = {
+    [GROUND_SAND] = DRAWN(SAND_LIT),
+    [GROUND_RUBBLE] = DRAWN(RUBBLE_LIT),
 };
 
 /* The other way around, one more than the ground, by tile: this is asked for the whole map at once, and searching
@@ -62,6 +79,14 @@ static CONST_DATA u8 sGrounds[] = {
     [TILE_LANE_2_FIRE / 4] = GROUND_LANE_2 + 1,
     IS_GROUND(LOW, GROUND_LOW),
     IS_GROUND(WATER, GROUND_WATER),
+    [TILE_STATUE / 4] = GROUND_STATUE + 1,
+    [TILE_STATUE_MARKED / 4] = GROUND_STATUE + 1,
+    [TILE_GATE / 4] = GROUND_GATE + 1,
+    [TILE_GATE_RATTLES / 4] = GROUND_GATE + 1,
+    [TILE_MIRROR_1 / 4] = GROUND_MIRROR_1 + 1,
+    [TILE_MIRROR_2 / 4] = GROUND_MIRROR_2 + 1,
+    IS_GROUND(SAND_LIT, GROUND_SAND),
+    IS_GROUND(RUBBLE_LIT, GROUND_RUBBLE),
 };
 
 #define SPOT(x, y) ((y) << 4 | (x))
@@ -100,21 +125,51 @@ s8 Floor_IsOpen(int x, int y)
 {
     int ground = Floor_GroundAt(x, y);
 
-    return ground != GROUND_PILLAR && ground != GROUND_OTHER;
+    return ground != GROUND_PILLAR && ground != GROUND_STATUE && ground != GROUND_OTHER;
+}
+
+s8 Floor_FreeNear(int * x, int * y)
+{
+    int tileX, tileY, nearest = 0;
+    int fromX = *x, fromY = *y;
+
+    for (tileY = 0; tileY < gBmMapSize.y; tileY++)
+    {
+        for (tileX = 0; tileX < gBmMapSize.x; tileX++)
+        {
+            int distance = RECT_DISTANCE(fromX, fromY, tileX, tileY) + 1;
+
+            if (gBmMapUnit[tileY][tileX] != 0 || !Floor_IsOpen(tileX, tileY) || (nearest != 0 && distance >= nearest))
+                continue;
+
+            nearest = distance;
+            *x = tileX;
+            *y = tileY;
+        }
+    }
+
+    return nearest != 0;
 }
 
 void Floor_Draw(int x, int y)
 {
     int ground = Floor_GroundAt(x, y);
     int striped = IS_MARKED(x, y) || (sPreview[y] & BIT(x));
+    int look;
 
     if (ground == GROUND_OTHER)
         return;
 
+    look = Trap_At(x, y) + (striped ? 3 : 0);
+
     if (striped && Moving_IsAflame())
         gBmMapBaseTiles[y][x] = ground == GROUND_LANE_1 ? TILE_LANE_1_FIRE : TILE_LANE_2_FIRE;
+    else if (ground == GROUND_GATE && Gate_Rattles(x, y))
+        gBmMapBaseTiles[y][x] = TILE_GATE_RATTLES;
+    else if (ground <= GROUND_RUBBLE && Light_IsOn(x, y))
+        gBmMapBaseTiles[y][x] = sLitTiles[ground][look];
     else
-        gBmMapBaseTiles[y][x] = sTiles[ground][Trap_At(x, y) + (striped ? 3 : 0)];
+        gBmMapBaseTiles[y][x] = sTiles[ground][look];
 
     gBmMapTerrain[y][x] = GetTrueTerrainAt(x, y);
 }
@@ -149,6 +204,11 @@ void Floor_Breaks(int x, int y)
     Floor_Draw(x, y);
 }
 
+void Floor_Sweep(void)
+{
+    CpuFill16(0, sRubble, sizeof(sRubble));
+}
+
 void Floor_Forget(void)
 {
     CpuFill16(0, gMarkedRows, sizeof(gMarkedRows));
@@ -161,7 +221,9 @@ void Floor_Forget(void)
 
 static s8 IsUpright(int x, int y)
 {
-    return Floor_GroundAt(x, y) == GROUND_PILLAR && !IS_MARKED(x, y);
+    int ground = Floor_GroundAt(x, y);
+
+    return (ground == GROUND_PILLAR || ground == GROUND_STATUE) && !IS_MARKED(x, y);
 }
 
 /* Stripe everything that comes down if this pillar goes this way. */
@@ -248,6 +310,9 @@ static u8 Choosing_Push(ProcPtr proc, struct SelectTarget * target)
     {
         for (x = 0; x < gBmMapSize.x; x++)
         {
+            if ((sPreview[y] & BIT(x)) && !IS_MARKED(x, y) && Floor_GroundAt(x, y) == GROUND_STATUE)
+                Favorite_LosesStatue();
+
             /* where two pillars land, the first to be pushed counts */
             if (!(sPreview[y] & BIT(x)) || IS_MARKED(x, y) || sPushedCount == MOST_MARKS)
                 continue;
@@ -306,11 +371,11 @@ struct Unit * Floor_Whose(int index)
     return unit != NULL && UNIT_IS_VALID(unit) ? unit : NULL;
 }
 
-void Floor_ShowHurt(struct Unit * unit, int damage)
+void Floor_ShowHurt(struct Unit * unit, int damage, int how)
 {
     gActionData.subjectIndex = unit->index;
     HideUnitSprite(unit);
-    BeginUnitCritDamageAnim(unit, damage);
+    BeginUnitCritDamageAnim(unit, Bar_ShowsHarm(unit, damage, how));
 }
 
 void Floor_HurtShown(void)
@@ -321,6 +386,7 @@ void Floor_HurtShown(void)
 static void LetFall(ProcPtr proc, struct Unit * unit, struct Unit * by, int how)
 {
     unit->curHP = 0;
+    Bar_Follows(unit);
     Fighter_Falls(unit, by, how);
     RefreshEntityBmMaps();
     DropRescueOnDeath(proc, unit);
@@ -338,6 +404,10 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
     harm.damage = damage;
     harm.how = how;
     Tell_harm(&harm);
+
+    if (Bar_Covers(unit))
+        harm.damage = damage = Bar_TakesHarm(unit, harm.damage, how);
+
     left = unit->curHP - harm.damage;
 
     if (damage > 0)
@@ -346,6 +416,7 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
     if (left > 0)
     {
         unit->curHP = left;
+        Bar_Follows(unit);
         return FALSE;
     }
 
@@ -387,7 +458,7 @@ static void Fall_KeepWeakest(void)
     int i;
 
     for (i = 1; i < sHurtCount; i++)
-        if (GetUnit(sHurt[i])->curHP < GetUnit(sHurt[0])->curHP)
+        if (Bar_HealthOf(GetUnit(sHurt[i])) < Bar_HealthOf(GetUnit(sHurt[0])))
             sHurt[0] = sHurt[i];
 
     if (sHurtCount > 1)
@@ -442,7 +513,8 @@ static void Fall_Begin(struct FallProc * proc)
 
     if (kind == MOVES_NOT)
         Fall_Pillars();
-    else
+
+    if (Moving_IsAlive())
         Moving_Acts();
 
     Floor_DrawAll();
@@ -464,12 +536,12 @@ static void Fall_LookAt(struct FallProc * proc)
 
 static int Fall_Damage(struct FallProc * proc)
 {
-    return Moving_Kind() == MOVES_NOT ? PILLAR_DAMAGE : Moving_Damage(NextHurt(proc));
+    return Moving_Kind() == MOVES_NOT ? Harm_Now(PILLAR_DAMAGE) : Moving_Damage(NextHurt(proc));
 }
 
 static void Fall_Show(struct FallProc * proc)
 {
-    Floor_ShowHurt(NextHurt(proc), Fall_Damage(proc));
+    Floor_ShowHurt(NextHurt(proc), Fall_Damage(proc), HARM_FLOOR);
 }
 
 static void Fall_Hurt(struct FallProc * proc)
@@ -485,7 +557,17 @@ static void Fall_Hurt(struct FallProc * proc)
     if (Moving_Kind() == MOVES_EDGE)
     {
         /* gone, whatever would keep them from losing health */
-        LetFall(proc, unit, NULL, HARM_FLOOR);
+        if (Bar_Covers(unit))
+        {
+            Bar_FallsOut(unit);
+            RefreshEntityBmMaps();
+            DropRescueOnDeath(proc, unit);
+            RefreshEntityBmMaps();
+            RefreshUnitSprites();
+        }
+        else
+            LetFall(proc, unit, NULL, HARM_FLOOR);
+
         proc->fell = TRUE;
     }
     else
@@ -505,7 +587,7 @@ static void Fall_End(struct FallProc * proc)
 {
     sPushedCount = 0;
 
-    if (Moving_Kind() != MOVES_NOT)
+    if (Moving_IsAlive())
     {
         Moving_Next();
         Floor_DrawAll();
@@ -562,7 +644,7 @@ void Floor_Falls(ProcPtr proc)
     }
 
     /* Nothing to see, but a turn has gone by */
-    if (Moving_Kind() != MOVES_NOT)
+    if (Moving_IsAlive())
     {
         Moving_Acts();
         Moving_Next();

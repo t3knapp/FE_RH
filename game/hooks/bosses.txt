@@ -1,0 +1,46 @@
+# The four bosses beside the Collector, and their stages: src/bosses.h says which file has what
+moment more_rivals  # u8: set it while somebody is still to come, or to get up. Then the bout goes on
+
+# beast_pit.c
+listen bout_begin Pit_BoutBegins
+listen floor_laid Pit_IsLaid
+listen side_begin Pit_SideBegins 40 # before the crowd asks whether we attacked
+listen more_rivals Pit_HasMore
+listen errand Pit_Tempts 20
+listen rivals_done Pit_RivalsDone 30
+listen muster Pit_Musters
+unit_command gCutCommand 23
+
+# twins.c
+listen bout_begin Twins_BoutBegins
+listen fall Twins_SeeFall 5 # before anyone else
+listen fall Twins_CountFall 95
+listen side_begin Twins_SideBegins 60
+listen more_rivals Twins_HaveMore
+listen muster Twins_Muster
+
+# mirrors.c
+listen goes_on Mirrors_GoOn 31 # right behind the Assassin, who may have earned another turn
+listen steps Mirrors_ShortenSteps 90
+listen side_begin Mirrors_Forget
+listen bout_begin Mirrors_Forget
+listen errand Mirrors_Tempt 90 # only if they want nothing else
+listen acted Mirrors_SeeMoveEnd 70
+listen rival_stays Mirrors_SeeStay
+unit_command gStepCommand 24
+
+# favorite.c
+listen bout_begin Favorite_BoutBegins
+listen side_begin Favorite_SideBegins
+listen fall Favorite_SeesFall
+listen strike Favorite_SeesStrike
+listen acted Favorite_Acted 70
+listen rivals_done Light_RivalsDone 40 # before the floor falls
+listen muster Favorite_Musters
+
+# old_champion.c
+listen blow Champion_ChangesBlow 60
+listen muster Champion_Musters
+
+# stages.c
+listen side_begin Stages_SideBegins 95 # behind everyone with news

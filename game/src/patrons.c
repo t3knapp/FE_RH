@@ -6,6 +6,7 @@
 #include "classes.h"
 #include "consumables.h"
 #include "crowd.h"
+#include "crowdpleaser.h"
 #include "floor.h"
 #include "gear.h"
 #include "moving.h"
@@ -66,12 +67,18 @@ static CONST_DATA struct Patron sPatrons[PATRONS] = {
 
 /* ---------------------------------------------------------------- who comes */
 
+/* Where nobody falls and the roar is everyone's health, two of them have nothing to ask for. */
+static bool FitsTheHouse(int patron)
+{
+    return !Bar_IsHouse() || (patron != PATRON_PHYSICIAN && patron != PATRON_CENSOR);
+}
+
 /* The run's three, in an order that never changes */
 static void RunsPatrons(u8 * patrons)
 {
     struct Dice dice;
     u8 all[PATRONS - 1];
-    int i;
+    int i, count = 0;
 
     for (i = 0; i < PATRONS - 1; i++)
         all[i] = PATRON_NONE + 1 + i;
@@ -79,8 +86,9 @@ static void RunsPatrons(u8 * patrons)
     Dice_Start(&dice, ROLL_PATRON, 0);
     Dice_Shuffle(&dice, all, PATRONS - 1);
 
-    for (i = 0; i < PATRONS_A_RUN; i++)
-        patrons[i] = all[i];
+    for (i = 0; count < PATRONS_A_RUN; i++)
+        if (FitsTheHouse(all[i]))
+            patrons[count++] = all[i];
 }
 
 /* Where a patron stands in gDeal.known */
@@ -394,7 +402,9 @@ void Patron_BoutBegins(void)
         return;
 
     gDeal.later &= ~LATER_COLD_CROWD;
-    Crowd_Cheer(-1);
+
+    if (!Bar_IsOn() || gCrowd.roar > 1) /* the last one is their life */
+        Crowd_Cheer(-1);
 }
 
 void Patron_SeesFall(struct Fall * fall)

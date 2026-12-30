@@ -1,6 +1,8 @@
 /* What class powers do once a strike is over or someone has fallen of it. docs/arena/classes/classes.md has the rules. */
 
 #include "powers.h"
+#include "bosses.h"
+#include "crowdpleaser.h"
 #include "crowd.h"
 #include "deeds.h"
 #include "extra.h"
@@ -60,6 +62,13 @@ static void Drain(struct Unit * unit, int dealt)
 
     if (dealt <= 0)
         return;
+
+    if (Bar_Covers(unit)) /* guarded, for an attack of their own. A legend for hitting back too */
+    {
+        if (legend || gPlaySt.faction == FACTION_BLUE)
+            Bar_Guard(unit);
+        return;
+    }
 
     sDrained += dealt;
     most = unit->curHP + sDrained;
@@ -287,7 +296,7 @@ void Power_Heals(struct Unit * by, struct Unit * unit, int amount)
 {
     struct Heal heal;
 
-    if (unit->curHP == unit->maxHP)
+    if (!Can_BeMended(unit))
         return;
 
     heal.by = by;
@@ -334,7 +343,7 @@ void Powers_SeeFall(struct Fall * fall)
     if (gPlaySt.faction != FACTION_BLUE)
         return;
 
-    if (Power_Has(by, JOB_HERO))
+    if (Power_Has(by, JOB_HERO) && Twins_DownPays(fall->unit))
         Crowd_Cheer(1);
 
     sDowned = by->index;

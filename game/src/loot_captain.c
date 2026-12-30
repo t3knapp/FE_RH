@@ -1,11 +1,13 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "bosses.h"
 #include "beasts.h"
 #include "teams.h"
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
+#include "crowdpleaser.h"
 #include "gear.h"
 #include "bb.h"
 #include "bm.h"
@@ -76,7 +78,13 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     int i;
 
-    Crowd_Pay(SPARE_COSTS);
+    if (item->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, MSG_BAR_CANT_SPARE);
+        return MENU_ACT_SND6B;
+    }
+
+    Crowd_Pay(Crowd_Price(SPARE_COSTS));
     Tell_captain_spared(0);
 
     for (i = 0; i < gSparedCount && gSpared[i].person != sKneeling.person; i++)
@@ -92,6 +100,12 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
 
+/* Always, but for a house that lives off the roar */
+static u8 Spare_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    return !Bar_IsOn() || Crowd_Affords(SPARE_COSTS) ? MENU_ENABLED : MENU_DISABLED;
+}
+
 static CONST_DATA struct MenuItemDef sChoices[] = {
     {
         .name = "Finish them",
@@ -102,7 +116,7 @@ static CONST_DATA struct MenuItemDef sChoices[] = {
     {
         .name = "Spare them",
         .helpMsgId = MSG_SPARE_HELP,
-        .isAvailable = MenuAlwaysEnabled,
+        .isAvailable = Spare_IsAvailable,
         .onSelected = Spare_Chosen,
     },
     { 0 },
@@ -121,7 +135,7 @@ static void Kneel_Ask(ProcPtr proc)
     LoadUiFrameGraphics();
     ResetTextFont();
     ClearBg0Bg1();
-    StartSubtitleHelp(proc, GetStringFromIndex(MSG_CAPTAIN_KNEELS));
+    StartSubtitleHelp(proc, GetStringFromIndex(Twin_Is(sKneeling.person) ? MSG_TWINS_KNEEL : MSG_CAPTAIN_KNEELS));
     StartMenu(&sThumb, proc);
 }
 
@@ -171,7 +185,7 @@ void Captain_SeesFall(struct Fall * fall)
     struct Unit * unit = fall->unit;
     int i;
 
-    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit))
+    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit) || fall->spared)
         return;
 
     sKneeling.waits = 1;
@@ -182,7 +196,7 @@ void Captain_SeesFall(struct Fall * fall)
     sKneeling.y = unit->yPos;
     sKneeling.item = 0;
 
-    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0; i++)
+    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0 && !Fighter_Of(unit)->disarmed; i++)
         if (GetItemAttributes(unit->items[i]) & IA_WEAPON)
             sKneeling.item = Weapon_AsLoot(unit->items[i]);
 

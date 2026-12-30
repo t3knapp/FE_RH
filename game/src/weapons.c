@@ -1,6 +1,8 @@
 /* What weapons do beyond their numbers. docs/arena/PACKS.md has the rules, trouble.h what a trouble does. */
 
 #include "weapons.h"
+#include "bosses.h"
+#include "crowdpleaser.h"
 #include "builds.h"
 #include "relics.h"
 #include "quirks.h"
@@ -20,6 +22,7 @@
 #include "mapanim.h"
 
 #define DEVIL_COSTS 3
+#define DEVIL_COSTS_ROAR 1 /* for the Crowdpleaser */
 #define FALLEN_ADDS 2 /* to Headstone and Dirge, for each who fell, */
 #define FALLEN_MOST 3 /* up to so many */
 #define SLOWED_TURNS 1
@@ -66,7 +69,7 @@ void Weapons_Hit(struct BattleUnit * from, struct BattleUnit * to)
 
         to->unit.curHP -= gBattleStats.damage;
 
-        if (GetItemWeaponEffect(from->weapon) == WPN_EFFECT_HPDRAIN)
+        if (GetItemWeaponEffect(from->weapon) == WPN_EFFECT_HPDRAIN && !Bar_Covers(&from->unit))
         {
             from->unit.curHP += HALF_OF(gBattleStats.damage);
 
@@ -195,7 +198,7 @@ static s8 Slows(int item)
 void Weapons_SeeSwing(struct Strike * strike)
 {
     u8 * owed = &sOwed[UNIT_FACTION(strike->from) == FACTION_RED];
-    int costs = DEVIL_COSTS;
+    int costs = Bar_Covers(strike->from) ? DEVIL_COSTS_ROAR : DEVIL_COSTS;
 
     if (GetItemWeaponEffect(strike->item) != WPN_EFFECT_DEVIL)
         return;
@@ -206,7 +209,7 @@ void Weapons_SeeSwing(struct Strike * strike)
     if (costs > 0)
     {
         *owed += costs;
-        Harm_Later(strike->from, NULL, costs, HARM_TROUBLE);
+        Harm_Later(strike->from, NULL, costs, HARM_PRICE);
     }
 }
 
@@ -220,7 +223,7 @@ void Weapons_Paid(ProcPtr proc)
 s8 Weapon_ShowsOff(struct Strike * strike)
 {
     return IsShowOff(strike->item) && strike->felled && !strike->hittingBack && !strike->paidCrit && !gArms.showedOff
-        && UNIT_FACTION(strike->from) == FACTION_BLUE;
+        && UNIT_FACTION(strike->from) == FACTION_BLUE && Twins_DownPays(strike->to);
 }
 
 void Weapons_SeeStrike(struct Strike * strike)

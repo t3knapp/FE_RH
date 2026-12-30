@@ -1,6 +1,7 @@
 /* The rest action: recruit, train or patch up. And what a rest remembers. */
 
 #include "rest.h"
+#include "crowdpleaser.h"
 #include "page.h"
 #include "run.h"
 #include "chants.h"
@@ -45,7 +46,7 @@ static int Purse(void)
 
 static int RoarPays(void)
 {
-    return gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    return Bar_IsHouse() ? 0 : gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
 }
 
 int Rest_WinPays(void)
@@ -53,7 +54,8 @@ int Rest_WinPays(void)
     return Purse() + RoarPays();
 }
 
-/* A win pays the circuit's purse, and a coin for each point of roar left. The last one pays in freedom. */
+/* A win pays the circuit's purse, and a coin for each point of roar left, but for whoever lives off it and keeps it.
+   The last one pays in freedom. */
 void Rest_Purse(void)
 {
     int purse, roar;
@@ -114,6 +116,9 @@ static bool IsRefused(int action)
 static bool SomeoneIsHurt(void)
 {
     int i;
+
+    if (Bar_IsHouse())
+        return Bar_Left() < BAR_FULL;
 
     for (i = 0; i < Team_Size(); i++)
         if (Team_Get(i)->curHP < Team_Get(i)->maxHP || Team_Mate(Team_Get(i))->hurt)
@@ -176,6 +181,16 @@ static void Rest_Beside(int row)
 {
     int i;
 
+    if (Bar_IsHouse())
+    {
+        Say(MSG_BAR_ROAR);
+        SayAt(44);
+        if (Bar_Left() < BAR_FULL)
+            SayColor(TEXT_COLOR_SYSTEM_GOLD);
+        SayNumber(Bar_Left());
+        return;
+    }
+
     for (i = 0; i < Team_Size(); i++)
     {
         struct Unit * unit = Team_Get(i);
@@ -194,6 +209,9 @@ static CONST_DATA struct Page sPageHealth;
 void Rest_PatchUp(void)
 {
     int i;
+
+    if (Bar_IsHouse())
+        Bar_PatchUp();
 
     for (i = 0; i < Team_Size(); i++)
     {
@@ -262,16 +280,25 @@ static CONST_DATA struct Page sPageRest = {
 
 /* ---------------------------------------------------------------- everyone is patched up */
 
+static int Health_Count(void)
+{
+    return Bar_IsHouse() ? 1 : Team_Size();
+}
+
 static void Health_Row(int row)
 {
     struct Unit * unit = Team_Get(row);
 
-    SayName(unit);
+    if (Bar_IsHouse())
+        Say(MSG_BAR_ROAR);
+    else
+        SayName(unit);
+
     SayAt(72);
     SayColor(TEXT_COLOR_SYSTEM_GREEN);
-    SayNumber(unit->curHP);
+    SayNumber(Bar_IsHouse() ? Bar_Left() : unit->curHP);
     Say(MSG_REST_SLASH);
-    SayNumber(unit->maxHP);
+    SayNumber(Bar_IsHouse() ? BAR_FULL : unit->maxHP);
 }
 
 static void Health_About(int row)
@@ -286,7 +313,7 @@ static int Health_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageHealth = {
     .title = MSG_HEALTH_TITLE,
-    .count = Team_Size,
+    .count = Health_Count,
     .row = Health_Row,
     .about = Health_About,
     .pick = Health_Pick,

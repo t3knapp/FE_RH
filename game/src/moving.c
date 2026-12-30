@@ -5,7 +5,9 @@
    burning, flooded or gone follows from that, after switching off too. */
 
 #include "moving.h"
+#include "crowdpleaser.h"
 #include "floor.h"
+#include "bosses.h"
 #include "loot.h"
 #include "trouble.h"
 #include "powers.h"
@@ -26,9 +28,27 @@ RUN_DATA static u8 sActed = 0; /* so it is turn sActed + 1, as long as the floor
 RUN_DATA static u8 sChain = 0;
 
 SCRATCH_DATA static u8 sAflame = FALSE;
+SCRATCH_DATA static u8 sActing = FALSE; /* until it is over, the floor is still what it was */
 
 /* A ring of the edge, from outside in, falls when the floor acts for the so-many-th time. */
 static CONST_DATA u8 sFallsAt[RINGS] = { 2, 3, 5 };
+
+/* Memory Lane is three arenas, one after the other. Its edge falls as the Sinking Floor's does, from its turn 5 on. */
+#define MEMORY_BURNS 2 /* once the floor has acted so often */
+#define MEMORY_SINKS 4
+#define MEMORY_LATER 3 /* that much later each ring falls */
+#define MEMORY_LANES 5 /* the first lane, and the last */
+#define MEMORY_LANES_END 9
+
+static int MemoryAt(int acted)
+{
+    return acted < MEMORY_BURNS ? MOVES_NOT : acted < MEMORY_SINKS ? MOVES_FIRE : MOVES_EDGE;
+}
+
+static int FallsAt(int ring)
+{
+    return sFallsAt[ring] + (gPlaySt.chapterIndex == ARENA_MEMORY_LANE ? MEMORY_LATER : 0);
+}
 
 int Moving_Kind(void)
 {
@@ -42,9 +62,16 @@ int Moving_Kind(void)
         return MOVES_LION;
     case ARENA_SINKING_FLOOR:
         return MOVES_EDGE;
+    case ARENA_MEMORY_LANE:
+        return MemoryAt(sActing ? sActed - 1 : sActed);
     default:
         return MOVES_NOT;
     }
+}
+
+s8 Moving_IsAlive(void)
+{
+    return gPlaySt.chapterIndex == ARENA_MEMORY_LANE || Moving_Kind() != MOVES_NOT;
 }
 
 s8 Moving_IsAflame(void)
@@ -84,7 +111,7 @@ static s8 IsNext(int kind, int x, int y)
 
     case MOVES_EDGE:
         ring = RingOf(x, y);
-        return ring >= 0 && ring < RINGS && sFallsAt[ring] == sActed + 1 && Floor_IsOpen(x, y);
+        return ring >= 0 && ring < RINGS && FallsAt(ring) == sActed + 1 && Floor_IsOpen(x, y);
 
     default:
         return FALSE;
@@ -107,12 +134,50 @@ static void StripeReach(void)
                 gMarkedRows[y] |= 1 << x;
 }
 
-void Moving_Next(void)
+/* All of it from the wall in, whatever stood there */
+static void LayMemory(int kind)
 {
-    int kind = Moving_Kind();
     int x, y;
 
+    if (kind == MOVES_NOT) /* as it is on the cartridge */
+        return;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+    {
+        for (x = 0; x < gBmMapSize.x; x++)
+        {
+            int ring = RingOf(x, y);
+            int tile = TILE_SAND;
+
+            if (ring < 0)
+                continue;
+
+            if (kind == MOVES_FIRE && x >= MEMORY_LANES && x <= MEMORY_LANES_END)
+                tile = (x - MEMORY_LANES) % 2 == 0 ? TILE_LANE_1 : TILE_LANE_2;
+
+            if (kind == MOVES_EDGE && ring < RINGS && sActed >= FallsAt(ring))
+                tile = TILE_HOLE;
+
+            Floor_Becomes(x, y, tile);
+        }
+    }
+}
+
+void Moving_Next(void)
+{
+    int before = Moving_Kind();
+    int kind, x, y;
+
     sAflame = FALSE;
+    sActing = FALSE;
+    kind = Moving_Kind();
+
+    if (kind != before) /* Memory Lane is another place now */
+    {
+        CpuFill16(0, gMarkedRows, sizeof(gMarkedRows));
+        Floor_Sweep();
+        LayMemory(kind);
+    }
 
     if (kind == MOVES_NOT)
         return;
@@ -136,6 +201,12 @@ static void Lay(void)
     int kind = Moving_Kind();
     int x, y;
 
+    if (gPlaySt.chapterIndex == ARENA_MEMORY_LANE)
+    {
+        LayMemory(kind);
+        return;
+    }
+
     for (y = 0; y < gBmMapSize.y; y++)
     {
         for (x = 0; x < gBmMapSize.x; x++)
@@ -150,7 +221,7 @@ static void Lay(void)
                 int ring = RingOf(x, y);
 
                 if (ring >= 0 && ring < RINGS && (ground == GROUND_SAND || gBmMapBaseTiles[y][x] == TILE_HOLE))
-                    Floor_Becomes(x, y, sActed >= sFallsAt[ring] ? TILE_HOLE : TILE_SAND);
+                    Floor_Becomes(x, y, sActed >= FallsAt(ring) ? TILE_HOLE : TILE_SAND);
             }
         }
     }
@@ -184,6 +255,7 @@ void Moving_Acts(void)
                     Trap_Remove(x, y);
 
     sActed++;
+    sActing = TRUE;
     sAflame = kind == MOVES_FIRE;
     Lay();
 
@@ -205,8 +277,8 @@ int Moving_Damage(struct Unit * unit)
         return Harm_Now(FIRE_DAMAGE);
     case MOVES_LION:
         return Harm_Now(BITE_DAMAGE);
-    default:
-        return unit->curHP;
+    default: /* all of it */
+        return Bar_Covers(unit) ? ALL_OF_IT : unit->curHP;
     }
 }
 
@@ -215,6 +287,7 @@ int Moving_Damage(struct Unit * unit)
 void Moving_BoutBegins(void * nothing)
 {
     sActed = 0;
+    sActing = FALSE;
     sChain = LION_REACH;
 
     if (Moving_Kind() == MOVES_NOT)
@@ -229,8 +302,9 @@ void Moving_BoutBegins(void * nothing)
 void Moving_IsLaid(void * nothing)
 {
     sAflame = FALSE;
+    sActing = FALSE;
 
-    if (Moving_Kind() == MOVES_NOT)
+    if (!Moving_IsAlive())
         return;
 
     Lay();
@@ -344,6 +418,11 @@ int Floor_Danger(int x, int y)
     }
 }
 
+s8 Floor_IsGone(int x, int y)
+{
+    return gBmMapBaseTiles[y][x] == TILE_HOLE;
+}
+
 int Moving_GroundName(int x, int y)
 {
     int kind = Moving_Kind();
@@ -385,5 +464,7 @@ int Moving_Rule(void)
         [MOVES_EDGE] = MSG_RULE_SINKING_FLOOR,
     };
 
-    return sRules[Moving_Kind()];
+    int rule = Stage_Rule();
+
+    return rule != 0 ? rule : sRules[Moving_Kind()];
 }

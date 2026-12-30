@@ -182,6 +182,26 @@ class Offer(PatronTest):
         self.assertEqual(met, set(NAMES))
         self.assertTrue(3.5 <= sum(offers) / len(offers) <= 5.5, offers)
 
+    def test_b46_b100_the_crowdpleaser_meets_nobody_who_asks_for_what_they_dont_have(self) -> None:
+        game = self.start("ROAD", house="CROWDPLEASER")
+        game.wait(60)
+        met = {game.comes(seed, won, (0, 3, BIG)[won % 3]) for seed in range(1, 25) for won in range(9)}
+        self.assertEqual(met - {"NONE"}, set(NAMES) - {"PHYSICIAN", "CENSOR"})
+
+    def test_b47_b100_the_cold_crowd_never_takes_their_last_point(self) -> None:
+        for left, expected in ((5, 4), (1, 1)):
+            with self.subTest(left):
+                game = self.start("ROAD", house="CROWDPLEASER")
+                game.wait(60)
+                game.write(game.place("gDeal") + 3, b"\1")
+                game.write(game.place("gBar") + 1, bytes([left]))
+                game.call("Run_Save")
+                game.power_cycle()
+                game.leave_title()
+                game.wait_for_turn()
+                self.assertEqual(game.roar, expected)
+                self.assertEqual({u.health for u in game.units("blue")}, {expected})
+
     def test_b46_none_in_the_very_first_run(self) -> None:
         seed = self.seed_of("MERCHANT", 1, 3)
         game = Bargain()

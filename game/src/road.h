@@ -48,8 +48,8 @@ struct RoadWords
 {
     u16 types[TEAM_KINDS];
     u16 prizes[PRIZE_KINDS];
-    u16 bosses[2];
-    u16 bossRules[2];
+    u16 bosses[BOSS_KINDS];
+    u16 bossRules[BOSS_KINDS];
     u16 demands[4];
     u16 traits[TRAITS];
 };
@@ -80,6 +80,11 @@ bool Road_NeedsFriend(int place);
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
 #define STURDY_ATTACK(n) (((n) * RIVAL_ATTACK + 50) / 100)
+#define RESISTANCE(defense) ((defense) * 2 / 3) /* of a rival. Any less, and magic hits them for twice what a blade does */
+/* For whoever listens to muster: makes a rival a boss, with the numbers of a captain of that bout and what their
+   weapon does taken off. Without dice. */
+void Road_FillBoss(struct Muster * muster, int place, int person, int job, int item, int might);
+
 #define RIVAL_HEALTH_MOST 99 /* as many as the map shows. The battle screen says ?? above 80. Ours stop at 63, for the save */
 
 #endif

@@ -1,6 +1,7 @@
 /* What the crowd names people for, and what the name is good for. deeds.h, and the table in docs/arena/TEAM.md. */
 
 #include "deeds.h"
+#include "crowdpleaser.h"
 #include "builds.h"
 #include "crowd.h"
 #include "loot.h"
@@ -435,7 +436,7 @@ static void ChangeOurs(struct Blow * blow, struct Unit * from, struct Unit * to)
     if (Epithet_Has(from, EPITHET_OX) && blow->damage < OX_LEAST) /* the armor. What comes after may still add */
         blow->damage = OX_LEAST;
 
-    if (Epithet_Has(from, EPITHET_GIANTSLAYER) && to->curHP > from->curHP)
+    if (Epithet_Has(from, EPITHET_GIANTSLAYER) && to->curHP > Bar_HealthOf(from))
         blow->damage += GIANTSLAYER_DAMAGE;
 
     if (Epithet_Has(from, EPITHET_PEERLESS) && !HasCompany(from))

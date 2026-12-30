@@ -1,0 +1,36 @@
+id = 10 # never reuse one: a suspended fight remembers it
+title = "ARENA_HALL_OF_MIRRORS"
+backdrop = 0
+# A wall between the Twins. Each mirror leads to the one with the same frame.
+also = [
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+]
+map = """
+1-------------2
+|.............|
+|....m....n...|
+|.............|
+|......#####..|
+|......#####..|
+|.............|
+|....n...m....|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"m" = "mirror_1"
+"n" = "mirror_2"
+"#" = "wall"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+# Castor and Pol are the first and the fifth
+red = [[13, 3], [13, 6], [13, 1], [13, 8], [9, 6], [12, 2], [12, 7], [12, 5]]

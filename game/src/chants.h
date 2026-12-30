@@ -39,6 +39,9 @@ int Chants_EncoreCosts(struct Unit * unit);
 
 int Chant_Tier(int chant); /* TIER_, gear.h */
 int Chant_Count(void);     /* how many are owned */
+/* Whether it does anything for the house that is on. For whatever offers one */
+bool Chant_Fits(int chant);
+
 int Chant_Owned(int slot); /* CHANT_NONE past the last */
 
 /* Takes the first free slot, or that one, whose Chant is gone then */

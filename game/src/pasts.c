@@ -1,6 +1,7 @@
 /* Who everyone was before the chains. docs/arena/PAST_LIVES.md has the rules, pasts.h what others can ask. */
 
 #include "pasts.h"
+#include "crowdpleaser.h"
 #include "weapons.h"
 #include "builds.h"
 #include "crowd.h"
@@ -371,11 +372,14 @@ void Pasts_SeeUndone(struct Undone * undone)
 /* Roar that the player chose to spend */
 void Pasts_SeePaid(const int * points)
 {
-    int i;
+    int i, left = !Bar_IsOn() ? TEAM_MOST : Past_IsBig(PAST_PRIEST) ? 2 : 1;
 
-    for (i = 0; i < TEAM_MOST; i++)
-        if (Build_IsUp(Build_At(i)) && IsFor(Build_At(i), PAST_PRIEST))
+    for (i = 0; i < TEAM_MOST && left != 0; i++)
+        if (Build_IsUp(Build_At(i)) && IsFor(Build_At(i), PAST_PRIEST) && Can_BeMended(Build_At(i)))
+        {
             Heal_Later(Build_At(i), *points * PRIEST_HEALS);
+            left--;
+        }
 
     if (Past_IsBig(PAST_PRIEST))
         gPasts.guarded = TRUE;

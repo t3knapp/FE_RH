@@ -1,5 +1,6 @@
 /* What the crowd throws. It blinks where it lands until our next turn begins, so everyone can see it coming. */
 
+#include "crowdpleaser.h"
 #include "loot.h"
 #include "collector.h"
 #include "crowd.h"
@@ -104,6 +105,9 @@ static int PickGift(void)
         }
     }
 
+    if (Bar_IsOn()) /* an Elixir would be health for everyone */
+        return (count != 0 ? fitting[NextRN_N(count)] : weapons[0]) | GIFT_WEAPON_USES << 8;
+
     if (count == 0 || NextRN_N(3) == 0)
         return ITEM_ELIXIR | GIFT_ELIXIR_USES << 8;
 
@@ -114,7 +118,7 @@ void Throw_SeesRoar(const u8 * roar)
 {
     int x, y, count = 0, pick;
 
-    if (*roar < ROAR_GIFT || sGiftGiven || !Throw_HasRoom())
+    if (*roar < ROAR_GIFT || sGiftGiven || !Throw_HasRoom() || !Bar_GiftIsDue())
         return;
 
     for (y = 0; y < gBmMapSize.y; y++)

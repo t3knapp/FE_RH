@@ -59,5 +59,5 @@ The points above are win rate gained with three sharing, against the same team w
 - **The name.** Others: Origins, Old Trades, Brands.
 - **Which fighter has which pasts.** That comes with the list of fighters.
 - **Pasts that click together.** Tyler wants mechanics "bigger than the sum of their parts". So far pasts mostly add up. One hidden extra for a fighter with two matching pasts clearly beat its parts in older tests: a Duelist and Thief whose sword critical takes the weapon and strikes again. It needs a new test with these numbers.
-- **The Crowdpleaser.** If that house has no personal health, Brawler and Priest do nothing there, and Performer's extra roar becomes healing. They would need their own versions.
+- **The Crowdpleaser** has no personal health, so Brawler and Priest have their own versions there ([CROWDPLEASER.md](CROWDPLEASER.md)).
 - **Beasts.** Which beast has which pasts is in [the first draft](https://claude.ai/artifact/KPkkrefKZDr2Sb3uaSNfQd). This page replaces the bonuses in that draft.

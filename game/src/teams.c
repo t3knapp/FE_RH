@@ -5,6 +5,7 @@
 #include "builds.h"
 #include "captains.h"
 #include "crowd.h"
+#include "crowdpleaser.h"
 #include "deeds.h"
 #include "gear.h"
 #include "quirks.h"
@@ -55,6 +56,11 @@ static struct Unit * FindCaptain(int which)
             return GetUnit(i);
 
     return NULL;
+}
+
+bool Teams_AreShowmen(void)
+{
+    return sTeam.trait == TRAIT_SHOWMEN;
 }
 
 void Teams_BoutBegins(void)
@@ -163,7 +169,7 @@ void Teams_ChangeBlow(struct Blow * blow)
 
         if (which >= 0 && sTeam.epithets[which] == EPITHET_OX && blow->damage < OX_LEAST)
             blow->damage = OX_LEAST;
-        if (which >= 0 && sTeam.epithets[which] == EPITHET_GIANTSLAYER && to->curHP > from->curHP)
+        if (which >= 0 && sTeam.epithets[which] == EPITHET_GIANTSLAYER && Bar_HealthOf(to) > from->curHP)
             blow->damage += GIANTSLAYER_DAMAGE;
         if (sTeam.trait == TRAIT_DESPERATE && from->curHP * 2 < from->maxHP)
             blow->damage += DESPERATE_DAMAGE;

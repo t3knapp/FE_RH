@@ -48,7 +48,9 @@ def swapped_rivals(source: str) -> str:
         ("#include \"cp_common.h\"\n",
          "#include \"cp_common.h\"\n#include \"crowd.h\"\n#include \"bm.h\"\n#include \"floor.h\"\n"
          "#define FACTION_BLUE 0x80\n#undef FACTION_RED\n#define FACTION_RED 0\n"
-         "static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced);\n"),
+         "static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced);\n"
+         "bool8 Pilot_Leaves(struct Unit * target);\n"),
+        ("if (!OnTheSand(target) || (lured", "if (!OnTheSand(target) || Pilot_Leaves(target) || (lured"),
         ("#define BEING_FELLED 1200", "#define BEING_FELLED 2500"),
         ("#define HURT_PERCENT 60", "#define HURT_PERCENT 100"),
         ("Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))",
@@ -58,6 +60,8 @@ def swapped_rivals(source: str) -> str:
         ("static int Danger(", "int Pilot_NotUsed("),
         ("    return gBmMapMovement[y][x] <=", "    if (!Floor_IsOpen(x, y)) /* wings carry them over it */\n"
          "        return FALSE;\n\n    return gBmMapMovement[y][x] <="),
+        ("        GenerateUnitMovementMap(rival);",   # as the player is shown it: some only fly beside a friend
+         "        GenerateUnitMovementMapExt(rival, UNIT_MOV(rival));"),
     )  # fmt: skip
     for old, new in changes:
         assert old in source, f"rivals.c has changed: no {old!r}"
@@ -174,7 +178,7 @@ class Pilot(Journey):
         """With a staff, whoever has lost the most and can be reached"""
         if not any(item in STAVES for item, _ in unit.items):
             return False
-        hurt = [u for u in self.standing("blue") if u.slot != unit.slot and u.max_health - u.health >= 8]
+        hurt = [u for u in self.standing("blue") if u.slot != unit.slot and self.needs_healing(u)]
         taken = {u.at for u in self.standing("blue red") if u.slot != unit.slot}
         reach = self.reach(unit)
         for friend in sorted(hurt, key=lambda u: u.health - u.max_health):
@@ -198,6 +202,9 @@ class Pilot(Journey):
             return True
         return False
 
+    def needs_healing(self, unit: Unit) -> bool:
+        return unit.max_health - unit.health >= 8
+
     def reach(self, unit: Unit) -> set[tuple[int, int]]:
         self.point(*unit.at)
         self.press("A", 25)
@@ -212,6 +219,10 @@ class Pilot(Journey):
 
     def stay(self) -> None:
         """Riders may go on after an attack, and so may a few powers. They stop where they are."""
+        for _ in range(3):  # an A meant for something else may have shown how far a rival goes
+            if not any(u.health and u.state & 0xF == PICKED_UP for u in self.units("red")):
+                break
+            self.press("B", 20)
         others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED))
         rider = next((u for u in others if u.state & (PICKED_UP | CANTOING)), None)
         if (
@@ -446,7 +457,7 @@ class Days:
             game.press("A", 8)
         elif title.startswith("Without a weapon"):
             self.pick(seen, 1)
-        elif game.step in ("HOUSE", "WEAPON", "PAST", "CHANT", "REWARD", "NAME") or "class" in title:
+        elif game.step in ("HOUSE", "WEAPON", "PAST", "CHANT", "QUARTERS", "REWARD", "NAME") or "class" in title:
             self.pick(seen, dice.randrange(seen.count))
         else:
             game.press("A", 8)

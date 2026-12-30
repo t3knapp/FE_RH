@@ -1,6 +1,7 @@
 /* The Chants that work by themselves. chants_moves.c has the four that the player calls for, chants_page.c how they are
    had. The rules are in docs/arena/CHANTS.md. */
 
+#include "crowdpleaser.h"
 #include "chants.h"
 #include "chants_own.h"
 #include "builds.h"
@@ -32,6 +33,17 @@ static CONST_DATA u8 sTiers[CHANTS] = {
 int Chant_Tier(int chant)
 {
     return sTiers[chant];
+}
+
+/* Three are about the fallen, a fighter's own health or the coins for roar, and two make an encore cheaper than it can
+   be there. */
+bool Chant_Fits(int chant)
+{
+    if (!Bar_IsHouse())
+        return TRUE;
+
+    return chant != CHANT_LOYAL_CROWD && chant != CHANT_SCARS && chant != CHANT_SEASON_TICKETS && chant != CHANT_HEADLINER
+        && chant != CHANT_STAGEHANDS;
 }
 
 int Chant_Owned(int slot)
@@ -113,6 +125,9 @@ void Chants_ChangeBlow(struct Blow * blow)
 int Chants_EncoreCosts(struct Unit * unit)
 {
     int costs = ROAR_ENCORE_COSTS;
+
+    if (Bar_IsOn())
+        return BAR_PRICE;
 
     if (Chant_Has(CHANT_HEADLINER))
         costs = unit->pCharacterData->number == PID_LORD ? ENCORE_CHEAP : ENCORE_DEAR;

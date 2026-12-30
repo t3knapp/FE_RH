@@ -18,6 +18,9 @@ enum
 /* What kind the arena that is on is. The one place that says so: a stage that borrows a floor is one more line. */
 int Moving_Kind(void);
 
+/* Whether it does anything by itself at all. Memory Lane does, even while it is still MOVES_NOT. */
+s8 Moving_IsAlive(void);
+
 /* The floor acts: what was striped is as it was announced. Draw the arena afterwards. */
 void Moving_Acts(void);
 
@@ -45,6 +48,8 @@ enum
 };
 
 int Floor_Danger(int x, int y);
+
+s8 Floor_IsGone(int x, int y); /* it has fallen away */
 
 /* In the water, now or when the floor has acted. Someone who flies stays dry. */
 s8 Floor_IsSoaked(struct Unit * unit);

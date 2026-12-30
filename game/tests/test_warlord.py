@@ -54,20 +54,20 @@ class House(RunTest):
 
 
 class Choosing(House):
-    def test_b1_a_run_offers_three_houses_each_with_a_power_and_a_burden(self) -> None:
+    def test_b1_a_run_offers_four_houses_each_with_a_power_and_a_burden(self) -> None:
         game = super().begin()
         seen = wait_page(game, "house")
-        self.assertEqual(seen.rows, ["The Warlord", "The Beastmaster", "The Standard Bearer"])
+        self.assertEqual(seen.rows, ["The Warlord", "The Beastmaster", "The Standard Bearer", "The Crowdpleaser"])
         words = []
         for _ in seen.rows:
             now = wait_page(game)
             self.assertTrue(all(now.about), "a power and a burden")
             words += now.about
             game.press("D", 4)
-        self.assertEqual(len(set(words)), 6)
+        self.assertEqual(len(set(words)), 8)
 
     def test_b1_b66_every_house_goes_on_to_the_weapon(self) -> None:
-        for house, name in enumerate(("Warlord", "Beastmaster", "Standard Bearer"), 1):
+        for house, name in enumerate(("Warlord", "Beastmaster", "Standard Bearer", "Crowdpleaser"), 1):
             with self.subTest(name):
                 game = super().begin()
                 wait_page(game, "house")

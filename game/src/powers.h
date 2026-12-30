@@ -39,6 +39,26 @@ struct Powers
 
 extern struct Powers gPowers;
 
+/* What the powers are worth. old_champion.c has them for a rival too */
+#define BLADE_CRIT 10
+#define CRUSHER_DAMAGE 3
+#define SHIELD_TAKES 2
+#define SPEAR_DAMAGE 3
+#define ARCHER_CRIT 10
+#define SWORDMASTER_CRIT 15
+#define SWORDMASTER_TIMES 3
+#define HERO_ROAR 5 /* a legend hits harder for each point above */
+#define BERSERKER_HEALTH 4
+#define BERSERKER_ROAR 8
+#define WARRIOR_DAMAGE 3
+#define GENERAL_TAKES 3
+#define BAR_COVERS 2 /* times as much for the Crowdpleaser, where a hit costs the same unless it gets really small */
+#define GENERAL_OWN 2
+#define ARROWS_HURT 5
+#define SNIPER_CRIT 10
+#define RANGER_DAMAGE 4
+#define VALKYRIE_DAMAGE 3
+
 /* Someone who can still fight, on the sand */
 bool Is_OnSand(struct Unit * unit);
 

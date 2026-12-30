@@ -23,4 +23,7 @@ s8 Relic_AlwaysHitsBack(struct BattleUnit * bu);
 /* Latona: once a circuit, someone the crowd condemned lives. TRUE if this one does, and then it is used up. */
 s8 Relic_Saves(struct Unit * unit);
 
+/* The same for the Crowdpleaser's whole team. now: use it up, and not only ask */
+s8 Relic_SavesTeam(s8 now);
+
 #endif

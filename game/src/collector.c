@@ -643,5 +643,5 @@ void Collector_Musters(struct Muster * muster)
     boss->stats[2] = n[4];
     boss->stats[3] = n[2];
     boss->stats[4] = n[3];
-    boss->stats[5] = n[3] / 3;
+    boss->stats[5] = RESISTANCE(n[3]);
 }

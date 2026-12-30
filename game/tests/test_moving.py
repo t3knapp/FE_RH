@@ -623,23 +623,24 @@ class CaptainsBouts(RunTest):
         self.assertEqual(self.won, 4)
 
     def test_b3_everyone_has_a_place_of_their_own_however_many_there_are(self) -> None:
-        for seed in range(1, 20):
-            stop = self.captains_stop(3, seed)
-            danger, kind = self.danger_and_type(stop, seed)
-            if danger > 1 and kind != 0:  # a scratch team has five at most
-                break
+        seed, stop = self.stop_with_six()
         game = self.begin(seed=seed, step="READY", won=3, stop=stop)
         game.wait_for_turn()
         places = [unit.at for unit in game.units("red")]
         self.assertEqual(len(places), 6)
         self.assertEqual(len({*places}), 6)
 
-    def danger_and_type(self, stop: int, seed: int) -> tuple[int, int]:
-        self.begin(seed=seed, step="ROAD", won=3)
-        self.wait_for("ROAD")
-        danger, kind = self.road().dangers[stop], self.road().types[stop]
-        self.game.close()
-        return danger, kind
+    def stop_with_six(self) -> tuple[int, int]:
+        """A captain's bout that is dangerous too: one more rival for each. A scratch team has five at most."""
+        for seed in range(1, 30):
+            self.begin(seed=seed, step="ROAD", won=3)
+            self.wait_for("ROAD")
+            stop = self.kinds().index(1)
+            danger, kind = self.road().dangers[stop], self.road().types[stop]
+            self.game.close()
+            if danger == 2 and kind != 0:
+                return seed, stop
+        raise AssertionError("no such stop")
 
     def test_b19_everyone_but_the_captain_is_not_enough(self) -> None:
         game = self.begin(seed=1, step="READY", won=3, stop=self.captains_stop(3))

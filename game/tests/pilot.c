@@ -5,10 +5,12 @@
    a person looks at who could hit them back on the other side's turn, and minds losing someone for good. */
 
 #include "crowd.h"
+#include "bosses.h"
 
 #define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
 #define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
-#define LOSING_THE_NOBLE 4500
+#define LOSING_THE_NOBLE 12000 /* and with them the run */
+#define DRINKING 1500        /* to be ready for more, if they are hurt and have something for it */
 #define PATIENCE 6           /* turns of keeping out of reach */
 #define A_STEP_AWAY 25       /* for whoever waits: don't lose touch */
 
@@ -78,6 +80,9 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
         if (Floor_WillSoak(x, y))
             damage += SOAKED_DAMAGE;
 
+        if (Bar_Covers(unit)) /* the Crowdpleaser's: what it costs the bar, which is both their health and the run */
+            damage = Bar_Shows(unit, damage, FALSE);
+
         if (hit > 100)
             hit = 100;
         if (rival->spd - unit->spd >= 4)
@@ -98,19 +103,27 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
     {
         int harm = Moving_Kind() == MOVES_FIRE ? FIRE_DAMAGE : BITE_DAMAGE;
 
+        if (Bar_Covers(unit))
+            harm = Bar_ShowsHarm(unit, harm, HARM_FLOOR);
+
         sum += harm * 100;
         worst += harm;
     }
 
-    risk = sum * RISK_PERCENT / 100;
+    risk = sum * RISK_PERCENT / 100 * (Bar_Covers(unit) ? BAR_WORTH : 1);
 
     if (worst >= unit->curHP)
     {
-        int dear = unit->pCharacterData->number == PID_LORD ? LOSING_THE_NOBLE
+        int dear = unit->pCharacterData->number == PID_LORD || Bar_Covers(unit) ? LOSING_THE_NOBLE
             : gCrowd.roar - 1 >= Crowd_LivesAt() ? LOSING_SOMEONE / 2 : LOSING_SOMEONE;
 
-        /* from just possible to as good as sure */
-        int sure = sum / 100 >= unit->curHP ? 100 : 40;
+        /* from just possible to as good as sure, by how much of their health it takes away on average */
+        int sure = sum / unit->curHP;
+
+        if (sure < 20)
+            sure = 20;
+        if (sure > 100)
+            sure = 100;
 
         risk += dear * sure / 100;
     }
@@ -123,12 +136,15 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
 {
     int x, y, i, best = -0x7FFFFFFF;
 
+    plan->x = unit->xPos;
+    plan->y = unit->yPos;
+
     for (y = 0; y < gBmMapSize.y; y++)
         for (x = 0; x < gBmMapSize.x; x++)
         {
             int worth, nearest = 0xFF;
 
-            if (!Rival_CanStopAt(unit, x, y) || IS_MARKED(x, y))
+            if (!Rival_CanStopAt(unit, x, y))
                 continue;
 
             for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
@@ -136,6 +152,8 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
                     nearest = RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y);
 
             worth = -Pilot_Risk(unit, x, y, TRUE) - nearest * A_STEP_AWAY;
+            if (IS_MARKED(x, y)) /* only if there is nowhere else */
+                worth -= 4 * LOSING_THE_NOBLE;
 
             if (worth > best)
             {
@@ -146,6 +164,39 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
         }
 
     return best;
+}
+
+/* The road says it before anyone fights them: a Twin gets up again unless both are down. So whoever is worn down waits
+   until the other one is, too. */
+bool8 Pilot_Leaves(struct Unit * target)
+{
+    int i;
+
+    if (!Twin_Is(target->pCharacterData->number) || target->curHP * 3 > target->maxHP)
+        return FALSE;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+    {
+        struct Unit * other = GetUnit(i);
+
+        if (OnTheSand(other) && other->index != target->index && Twin_Is(other->pCharacterData->number)
+            && other->curHP * 3 > other->maxHP)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+/* measure.py's drink() asks the same */
+static bool8 CanDrink(struct Unit * unit)
+{
+    int i;
+
+    for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        if (ITEM_INDEX(unit->items[i]) == ITEM_VULNERARY && unit->curHP * 100 <= unit->maxHP * 55 && !Bar_Covers(unit))
+            return TRUE;
+
+    return FALSE;
 }
 
 static bool8 HasGone(struct Unit * unit)
@@ -181,7 +232,11 @@ void Pilot_Think(int again)
 
         gActiveUnit = unit;
         ShowReach(unit);
-        waits = Pilot_Hold(unit, &hold);
+        waits = Pilot_Hold(unit, &hold) + (CanDrink(unit) ? DRINKING : 0);
+
+        if (Bar_Covers(unit)) /* a turn without an attack costs one more, and at 2 it is the last one */
+            waits -= gCrowd.roar <= 2 ? LOSING_THE_NOBLE : 100 * BAR_WORTH;
+
         BestAttack(unit, &attack);
         gain = attack.target != 0 ? attack.worth - ATTACKING - waits : -1;
 

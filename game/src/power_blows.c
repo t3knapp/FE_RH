@@ -1,6 +1,7 @@
 /* What class powers do to the numbers of a blow. docs/arena/classes/classes.md has the rules. */
 
 #include "powers.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "crowd.h"
 #include "trouble.h"
@@ -10,24 +11,6 @@
 #include "relics.h"
 
 s8 Old_IsItemEffectiveAgainst(u16 item, struct Unit * unit);
-
-#define BLADE_CRIT 10
-#define CRUSHER_DAMAGE 3
-#define SHIELD_TAKES 2
-#define SPEAR_DAMAGE 3
-#define ARCHER_CRIT 10
-#define SWORDMASTER_CRIT 15
-#define SWORDMASTER_TIMES 3
-#define HERO_ROAR 5 /* a legend hits harder for each point above */
-#define BERSERKER_HEALTH 4
-#define BERSERKER_ROAR 8
-#define WARRIOR_DAMAGE 3
-#define GENERAL_TAKES 3
-#define GENERAL_OWN 2
-#define ARROWS_HURT 5
-#define SNIPER_CRIT 10
-#define RANGER_DAMAGE 4
-#define VALKYRIE_DAMAGE 3
 
 RUN_DATA struct Powers gPowers = { 0 };
 
@@ -164,7 +147,7 @@ static void Ours(struct Blow * blow)
         blow->damage += gCrowd.roar - HERO_ROAR;
 
     if (from->curHP < from->maxHP && Power_Has(from, JOB_BERSERKER))
-        blow->damage += (from->maxHP - from->curHP) / BERSERKER_HEALTH;
+        blow->damage += Bar_Missing(from) / BERSERKER_HEALTH;
 
     if (Power_Has(from, JOB_WARRIOR))
         blow->damage += WARRIOR_DAMAGE * CountBeside(blow, FACTION_RED, from->xPos, from->yPos);
@@ -184,20 +167,21 @@ static void Theirs(struct Blow * blow)
 {
     struct Unit * to = &blow->to->unit;
     int cover = Cover(to);
+    int times = Bar_Covers(to) ? BAR_COVERS : 1;
 
     if (cover != 0xFF)
-        blow->damage -= cover;
+        blow->damage -= cover * times;
 
     if (!Is_OurPerson(to))
         return;
 
     if (Power_Has(to, JOB_GENERAL))
-        blow->damage -= GENERAL_OWN;
+        blow->damage -= GENERAL_OWN * times;
 
     if (blow->from->weaponType == ITYPE_BOW && Power_Has(to, JOB_WYVERN_LORD))
         blow->damage += ARROWS_HURT;
 
-    if (gCrowd.roar >= BERSERKER_ROAR && Power_IsLegend(to, JOB_BERSERKER))
+    if (gCrowd.roar >= BERSERKER_ROAR && !Bar_IsOn() && Power_IsLegend(to, JOB_BERSERKER))
         blow->endures = ENDURES_ALWAYS;
 }
 
@@ -244,7 +228,7 @@ void Powers_StopHarm(struct Harm * harm)
 
     if (Cover(unit) == 0xFF)
         harm->damage = 0;
-    else if (harm->damage >= unit->curHP && gCrowd.roar >= BERSERKER_ROAR && Power_IsLegend(unit, JOB_BERSERKER))
+    else if (harm->damage >= unit->curHP && gCrowd.roar >= BERSERKER_ROAR && !Bar_IsOn() && Power_IsLegend(unit, JOB_BERSERKER))
         harm->damage = unit->curHP - 1;
 }
 

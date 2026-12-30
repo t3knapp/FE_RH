@@ -130,7 +130,7 @@ void Start_Chant(ProcPtr proc)
     int i, count = 0;
 
     for (i = CHANT_NONE + 1; i < CHANTS; i++)
-        if (Chant_Tier(i) <= TIER_UNCOMMON && Unlock_IsOpen(LOCK_CHANT, i))
+        if (Chant_Tier(i) <= TIER_UNCOMMON && Unlock_IsOpen(LOCK_CHANT, i) && Chant_Fits(i))
             left[count++] = i;
 
     Dice_Start(&dice, ROLL_CHANT, 0);
@@ -150,7 +150,7 @@ void Start_Chant(ProcPtr proc)
 
 static bool CanTurnUp(int chant, int tier)
 {
-    return Chant_Tier(chant) == tier && Unlock_IsOpen(LOCK_CHANT, chant) && !Chant_Has(chant) && chant != gChants.offers[0] && chant != gChants.offers[1];
+    return Chant_Tier(chant) == tier && Unlock_IsOpen(LOCK_CHANT, chant) && Chant_Fits(chant) && !Chant_Has(chant) && chant != gChants.offers[0] && chant != gChants.offers[1];
 }
 
 /* One of that tier, or CHANT_NONE */

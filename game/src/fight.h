@@ -54,7 +54,7 @@ struct Fighter * Fighter_Of(struct Unit * unit);
 extern u32 gMarkedRows[ARENA_ROWS];
 #define IS_MARKED(x, y) ((gMarkedRows[y] >> (x)) & 1)
 
-#define ENDURES_ALWAYS 2
+#define ENDURES_ALWAYS 2 /* crowdpleaser.h has two more */
 
 /* moment blow: one side's numbers against the other, for the forecast, for the rivals' choices and for the
    real thing alike, so all three agree. Listeners change the numbers. 1a tells it. */
@@ -77,6 +77,9 @@ struct Blow
    or while listening to blow. */
 s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to);
 
+/* TRUE if this Blow.endures kept them up already in this exchange. Only while listening to blow */
+s8 Rules_HasEndured(struct BattleUnit * who, int how);
+
 /* moment strike: one strike is over, landed or not. It is told again for each strike. 1a tells it. */
 struct Strike
 {
@@ -89,7 +92,7 @@ struct Strike
     u8 hittingBack;
     u8 felled;
     u8 element;    /* 3b: ELEMENT_ that was on the weapon and landed */
-    u8 endured;    /* it would have felled them, but for Blow.endures */
+    u8 endured;    /* it would have felled them, but for this Blow.endures */
     u8 item;       /* the weapon, without its uses. It may have broken since */
     u8 full;       /* the damage, also what went beyond their health */
     u8 fromHealth; /* as it was when the strike fell */
@@ -116,6 +119,7 @@ enum
     HARM_FLOOR,
     HARM_SPLASH,  /* a blow at someone else that reached them too */
     HARM_TROUBLE, /* burning, a spark or coming undone */
+    HARM_PRICE,   /* what someone's own weapon or drink costs them */
 };
 
 /* moment fall: someone's health is 0, before they leave the sand. 1a tells it for strikes, 1c for the rest.
@@ -147,7 +151,16 @@ struct Errand
     struct Unit * unit;
     u8 found;
     u8 first;
+    u8 busy; /* with first: they only go there, and attack nobody */
     u8 x, y;
+};
+
+/* moment rival_stays: a rival finds nothing better than the tile they are on. If that is where their errand sent them, do
+   what they came for. The game would skip them: it never performs a move to the same tile. */
+struct Stays
+{
+    struct Unit * unit;
+    u8 moved; /* set it if they are somewhere else now. Then they look around once more */
 };
 
 /* Whether a rival can end a move there. Only while listening to errand. */

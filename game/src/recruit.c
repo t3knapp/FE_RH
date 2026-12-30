@@ -81,12 +81,18 @@ static int StartJob(int person)
 SCRATCH_DATA static struct Unit sRecruit = { 0 };
 SCRATCH_DATA static struct Mate sRecruitMate = { 0 };
 
+SCRATCH_DATA static u8 sMet = 0; /* one more than the row they are from. What they learned takes long to work out */
+
 static struct Unit * Meet(int row)
 {
     struct Unit * unit = &sRecruit;
     const struct ClassData * job;
     int i;
 
+    if (sMet == row + 1)
+        return unit;
+
+    sMet = row + 1;
     CpuFill16(0, unit, sizeof(*unit));
     unit->pCharacterData = GetCharacterData(*RolledAt(row));
     unit->pClassData = job = GetClassData(StartJob(*RolledAt(row)));
@@ -413,6 +419,7 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 
 void Recruit_OpenAgain(ProcPtr parent)
 {
+    sMet = 0;
     Page_Open(&sPageRecruit, parent);
 }
 

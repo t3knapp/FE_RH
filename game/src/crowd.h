@@ -39,6 +39,11 @@ void Crowd_Pay(int points);
 /* The same from the map's menu: call it behind what was bought. Shows what follows from paying, and saves. */
 void Crowd_AfterPaying(void);
 
+/* What something costs that is this much in most houses, and whether there is enough for something that needs so much.
+   crowdpleaser.h */
+int Crowd_Price(int costs);
+bool Crowd_Affords(int needs);
+
 /* From how much roar on whoever of ours falls lives */
 int Crowd_LivesAt(void);
 

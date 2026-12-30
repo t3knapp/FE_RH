@@ -2,6 +2,7 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "trouble.h"
 #include "moving.h"
@@ -37,6 +38,7 @@ struct Plan
     u8 x, y;
     u8 target; /* 0: only walk */
     u8 slot;
+    u8 busy; /* with something other than the fight */
 };
 
 #define OURS 16 /* the most there can be, as in fight.h */
@@ -115,6 +117,7 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     errand->unit = rival;
     errand->found = FALSE;
     errand->first = FALSE;
+    errand->busy = FALSE;
 
     if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
         Tell_errand(errand);
@@ -122,7 +125,7 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     /* Only an attack is worth getting hurt for, or what they want above all: that is how the Collector is lured */
     if (errand->found
         && Floor_Danger(errand->x, errand->y) > (errand->first ? WorstDanger(rival) : SafestDanger(rival)))
-        errand->found = errand->first = FALSE;
+        errand->found = errand->first = errand->busy = FALSE;
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -131,6 +134,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     struct BattleHit * strike;
     int damage, hit, crit, dealt, fell, worth;
     int strikes = 0, answers = 0;
+    int health = target->curHP; /* what felling them takes */
 
     BattleGenerateSimulation(rival, target, x, y, slot);
 
@@ -152,19 +156,25 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     if (damage < 0)
         damage = 0;
 
-    fell = ChanceToFell(hit, crit, damage, strikes, target->curHP);
+    if (Bar_Covers(target)) /* a hit costs them points of the roar, which are worth more than health */
+    {
+        damage *= BAR_WORTH;
+        health *= BAR_WORTH;
+    }
+
+    fell = ChanceToFell(hit, crit, damage, strikes, health);
     dealt = strikes * hit * damage * (100 + crit) / 100;
 
-    if (dealt > target->curHP * 100)
-        dealt = target->curHP * 100;
+    if (dealt > health * 100)
+        dealt = health * 100;
 
     worth = ATTACKING + dealt + fell * FELLING / 100;
 
-    if (target->pCharacterData->number == PID_LORD)
+    if (target->pCharacterData->number == PID_LORD || Bar_Covers(target)) /* anyone's end is the run's */
         worth += fell * FELLING_LORD / 100;
 
     /* The practice battle stops when someone falls, but the blow that fells them can still miss. */
-    if (answers == 0 && target->curHP <= damage && gBattleTarget.weapon != 0)
+    if (answers == 0 && health <= damage && gBattleTarget.weapon != 0)
         answers = 1;
 
     if (answers != 0)
@@ -344,6 +354,9 @@ static void BestAttack(struct Unit * rival, struct Plan * best)
     best->worth = 0;
     best->soon = SOONEST_SPARE;
 
+    if (errand.busy)
+        return;
+
     for (danger = DANGER_NONE; danger <= worst && best->target == 0; danger++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
@@ -432,6 +445,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
 
     plan->x = rival->xPos;
     plan->y = rival->yPos;
+    plan->busy = FALSE;
 
     GenerateExtendedMovementMapOnRange(rival->xPos, rival->yPos, GetUnitMovementCost(rival));
 
@@ -462,6 +476,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     {
         plan->x = errand.x;
         plan->y = errand.y;
+        plan->busy = errand.busy;
         return;
     }
 
@@ -554,6 +569,14 @@ static void PickNext(struct Plan * best)
 
 void Old_AiDecideMain(void);
 
+/* For someone who goes on: nobody else's plan counts */
+static void LookAround(struct Plan * best)
+{
+    ShowReach(gActiveUnit);
+    CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
+    BestAttack(gActiveUnit, best);
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
@@ -565,11 +588,7 @@ void Rivals_Decide(void)
     }
 
     if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
-    {
-        ShowReach(gActiveUnit);
-        CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
-        BestAttack(gActiveUnit, &plan);
-    }
+        LookAround(&plan);
     else
         PickNext(&plan);
 
@@ -591,7 +610,31 @@ void Rivals_Decide(void)
             return;
     }
 
-    Walk(gActiveUnit, &plan);
-    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid;
+    for (;;)
+    {
+        struct Stays stays;
+
+        Walk(gActiveUnit, &plan);
+
+        if (plan.x != gActiveUnit->xPos || plan.y != gActiveUnit->yPos)
+            break;
+
+        stays.unit = gActiveUnit;
+        stays.moved = FALSE;
+        Tell_rival_stays(&stays);
+
+        if (!stays.moved)
+            break;
+
+        LookAround(&plan);
+
+        if (plan.target != 0)
+        {
+            AiSetDecision(plan.x, plan.y, AI_ACTION_COMBAT, plan.target, plan.slot, 0, 0);
+            return;
+        }
+    }
+
+    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid && !plan.busy;
     AiSetDecision(plan.x, plan.y, AI_ACTION_NONE, 0, 0, 0, 0);
 }

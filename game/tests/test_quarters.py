@@ -7,7 +7,7 @@ from resting import coins, hold, item, page, pick, set_coins, too_long, wait_pag
 from saving import Record, bits
 from test_patrons import Bargain
 
-from game import STEPS, TITLE, UNIT, Game, constant, symbol
+from game import HOUSES, STEPS, TITLE, UNIT, Game, constant, symbol
 
 QUARTERS = ("NONE", "BUNK", "GRINDSTONE", "COT", "POSTS", "FRIEND")  # as in quarters.h
 ROWS = ("Extra bunk", "Grindstone", "Infirmary cot", "Practice posts", "A friend at the gate")
@@ -63,6 +63,17 @@ class Choice(QuartersTest):
                 pick(game, row)
                 wait_past(game, "QUARTERS")
                 self.assertEqual(game.read(game.place("gQuarters"), 1)[0], number)
+
+    def test_b48_b100_a_cot_is_no_use_to_the_crowdpleaser(self) -> None:
+        game = self.at("CHANT", 0)
+        game.write(game.place("gRun") + 7, bytes([HOUSES.index("CROWDPLEASER")]))
+        wait_page(game, "Chant")
+        game.press("A", 10)
+        seen = wait_page(game, "quarters")
+        pick(game, "Infirmary cot")
+        self.assertEqual(wait_page(game).title, seen.title, "refused")
+        self.assertIn("No use", wait_page(game).about[0])
+        self.assertEqual(too_long(game), [])
 
     def test_b48_before_that_nothing_is_asked(self) -> None:
         game = self.new_run(Record(ended=3))

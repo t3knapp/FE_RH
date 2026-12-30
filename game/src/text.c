@@ -2,6 +2,7 @@
    of ours takes the place of the game's (GAME_ in text/), its number stands in the game's table. */
 
 #include "roar.h"
+#include "crowdpleaser.h"
 #include "rest.h"
 #include "teams.h"
 #include "trouble.h"
@@ -29,7 +30,7 @@ static int OfBout(int index)
 
 char * Words_GetInBuffer(int index, char * buffer)
 {
-    index = OfBout(index);
+    index = Bar_Words(OfBout(index));
 
     if (index < MSG_FIRST && (u32) gMsgTable[index] < ROM_START)
         index = (int) gMsgTable[index];
@@ -61,7 +62,7 @@ char * Words_GetInBuffer(int index, char * buffer)
 
 char * Words_Get(int index)
 {
-    index = OfBout(index);
+    index = Bar_Words(OfBout(index));
 
     if (index != sActiveMsg)
     {

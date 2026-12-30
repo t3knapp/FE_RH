@@ -2,6 +2,7 @@
    gets a teammate back up, and the Mage Knight picks an element. */
 
 #include "powers.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "deeds.h"
 #include "hardware.h"
@@ -52,7 +53,7 @@ void ClearBg0Bg1(void);
 
 static bool ReachesWithHeal(struct Unit * by, struct Unit * unit)
 {
-    if (unit == by || unit->curHP == unit->maxHP)
+    if (unit == by || !Can_BeMended(unit))
         return FALSE;
 
     if (Power_Has(by, JOB_BISHOP))

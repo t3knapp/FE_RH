@@ -340,6 +340,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Can rivals turn a winch? | No | The design page leaves it out for now | Some work |
 | Do rivals step into fire to pick something up? | No, only to attack. The Collector does, for what he wants to show | Greed is his weakness, and theirs is only a sword on the sand | Easy: one line |
 | How do rivals treat water? | They wade in if it is worth it, and count 3 more damage for each of yours who could reach them there | Water hurts nobody by itself. Avoiding it at any price would lock half the arena | Easy |
+| May the moving arenas make the second bout harder? | Yes, nothing was tuned. The computer player won 80% of ordinary second bouts, and all of them before | The second playtest found the road fights easy, and 20 fights are few. It never uses the floor against rivals, and you will. See [CIRCUIT_1_REAL.md](devtools/CIRCUIT_1_REAL.md) | Easy: fire and bite damage are two numbers |
 | How often is a bout won by downing the captain alone? | One stop in each round of three. Never a blood bout, never in a run's first round | Often enough to plan the road by, and the first bouts stay plain | Easy |
 | Isn't that much easier? | They bring one more rival | You don't need to down them all, so there is one more in the way. Not simulated | Easy: one line |
 | Where do you see what wins? | At the top right of the road map, for the stop under the hand | The box below was full | Easy |
@@ -350,8 +351,17 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | May a Warlord alone meet the Twins in the second big fight? | No, only the Collector or the Favorite | They win 45% there, against 59% for an ordinary big fight, and 1 in 5 of those fights never ends | Easy |
-| How strong is the Old Champion? | Twice the health and 6 more attack than they left with | As they left, a typical team beats them 95% of the time | Easy: two numbers |
+| How strong is the Old Champion? | Twice the health and 2 more attack than they left with. The design had 6 more | In the simulator 6 was right. In the real game they downed someone with nearly every blow, and a simple player won 46% | Easy: two numbers |
 | Racing the Collector for weapons doesn't pay in the tests. Change it? | No, it stays as written | Sooner, more or stronger weapons didn't help. They work as bait instead, and a person may race better than the computer | Some work |
+| Where does the Favorite's meter say that they go twice? | A plate beside your roar turns red and says "x2" | The design lights up their name, but no name is on screen during a fight. The plate always is | Easy |
+| When is the Beast Pit? | Only in the first big fight, as in [BOSSES.md](arena/BOSSES.md) | The last pair, a Winged and a Horned one, belongs to it. So the first big fight is this or the Collector | Easy: one number to let it come later |
+| When does cut meat stop working? | When a beast has eaten it. Beasts that eat do nothing else that turn | The demo's rule. It is the one way to win a turn there | Easy |
+| Twins: whose weapon falls if someone down gets up and goes down again? | Only what they hold. A weapon nobody took goes back to their hand as they get up | Otherwise one Twin could arm your whole team | Easy |
+| Beat the Twins and they kneel. One choice or two? | One choice for the pair | [BOSSES.md](arena/BOSSES.md) says "as a pair" | Easy |
+| Who goes through a mirror? | Anyone, as a command. You may walk on after it, if you have steps left | Walking through by itself would surprise people | Some work |
+| Does the Old Champion bring every power they had? | Not yet. Ten second classes fight as you knew them. Shields, healing, Valkyrie and everything legendary don't | Each power needs rules for the rival's side. The gear, the class and the numbers are always theirs | Some work for each |
+| The Old Champion has no name in the box on screen | It says "Champion", with their class | Names are fixed when the game is built | Some work |
+| Who is the Old Champion until a run can be won and remembered? | Nobody. The boss never comes | The next piece remembers the last winning team | Comes with that piece |
 
 ## 4c Fighters and teams
 
@@ -400,6 +410,23 @@ The Warlord is in here too.
 | What has a recruit eaten? | Up to three foods by chance, and its forms are made from them. The page shows those in green | You see what you get | Easy |
 
 ## 4e Crowdpleaser
+
+The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built".
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What does healing do, when nobody has health? | It guards: the next hit on that person costs nothing. One guard at a time | The page says healers guard and never refill the bar. Items and staves now do the same, so that a Vulnerary isn't dead weight | Some work |
+| Can you spend the last of the bar? | No. Everything costs 2, and you need at least 3 | Pressing Encore should not be able to end a run | Easy: one line |
+| Does a Chant for 1 roar cost 1? | No, 2 | "Nothing may cost less than 2 here", from the simulations | Easy |
+| What ends the run? | The empty bar, whoever was hit, and the turn drain too | B100 | Decided |
+| What about the noble falling? | Doesn't matter here. Only the bar does | "The Lord is as safe as anyone" | Decided |
+| Do Shield and General help at all? | They take off twice as much as in other houses | A hit costs 2 however hard it is, so 2 less damage would nearly never change anything | Easy, one number |
+| What does burning cost? | 2 a turn for someone with 15 health or less, and nothing for the rest | The same share as for a hit. It does 5 a turn in the first circuit, and more later | Easy. Not simulated |
+| When does the crowd throw its gift? | When the bar comes back to 8 after being lower | The run starts with 10, so the gift would come for free in each bout | Easy |
+| Does patching up fill it? | 4, up to 10. Nothing else fills it between bouts | The page's number | Easy, one number |
+| Do you get coins for leftover roar? | No | You keep the roar itself | Easy: one line |
+| Slow, armored teams never finished a run in the simulations. Is that solved? | No. The experiment that helped them isn't built | You haven't seen it, and it changes how armor works | Some work |
+| Show-Offs, the Bouquet and a legendary Hero | Work as in any house | Nothing says otherwise. They are the first suspects for too strong | Easy |
 
 ## Join 4
 

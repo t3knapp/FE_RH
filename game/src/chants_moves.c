@@ -3,6 +3,7 @@
 
 #include "chants_own.h"
 #include "builds.h"
+#include "crowdpleaser.h"
 #include "loot.h"
 #include "page.h"
 #include "trouble.h"
@@ -31,7 +32,7 @@ extern void SubtitleMapSelect_End(ProcPtr proc);
 static void Pay(int costs)
 {
     PlaySoundEffect(SONG_5A);
-    Crowd_Pay(costs);
+    Crowd_Pay(Crowd_Price(costs));
     Crowd_AfterPaying();
 }
 
@@ -214,7 +215,7 @@ static u8 Arm_IsAvailable(const struct MenuItemDef * def, int number)
     int i;
 
     if (sArms[number] == ITEM_ELIXIR)
-        return MENU_ENABLED;
+        return Bar_IsOn() ? MENU_NOTSHOWN : MENU_ENABLED;
 
     for (i = 0; i < TEAM_MOST; i++)
         if (Build_At(i) != NULL && Build_IsUp(Build_At(i)) && CanUnitUseWeapon(Build_At(i), ArmOf(number)))
@@ -313,7 +314,7 @@ static int Refusal(const struct Move * move)
         return MSG_CHANT_USED;
     if (move->used == 0 && gChants.armed)
         return MSG_ARM_ME_USED;
-    if (gCrowd.roar < move->costs)
+    if (!Crowd_Affords(move->costs))
         return MSG_CHANT_POOR;
 
     if (move->fits == NULL)

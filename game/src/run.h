@@ -188,6 +188,11 @@ enum
 {
     BOSS_NONE,
     BOSS_COLLECTOR,
+    BOSS_BEAST_PIT,
+    BOSS_TWINS,
+    BOSS_FAVORITE,
+    BOSS_OLD_CHAMPION,
+    BOSS_KINDS,
 };
 
 /* A stop of a circuit, 1 to 3, as the map shows it. Always the same for the same run. */
@@ -205,6 +210,7 @@ struct Muster
     u8 bout; /* 1 to 9 */
     u8 place;
     u8 count;
+    u8 strength; /* in hundredths of the tables */
     struct Stop stop;
     struct Spawn rivals[MUSTER_MOST]; /* x and y are filled in later, from the arena */
     u8 name;    /* who the captain is: the person PID_ENZO + name */

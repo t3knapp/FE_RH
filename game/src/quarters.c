@@ -2,6 +2,7 @@
    road.c ask here. */
 
 #include "quarters.h"
+#include "crowdpleaser.h"
 #include "page.h"
 #include "unlocks.h"
 #include "fontgrp.h"
@@ -44,8 +45,17 @@ static int Quarters_Count(void)
     return QUARTERS_KINDS - 1;
 }
 
+/* The Crowdpleaser's people have no health to get back. */
+static bool IsUseless(int row)
+{
+    return row + 1 == QUARTERS_COT && Bar_IsHouse();
+}
+
 static void Quarters_Row(int row)
 {
+    if (IsUseless(row))
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+
     Say(sWords[row + 1].name);
 }
 
@@ -58,6 +68,9 @@ static void Quarters_About(int row)
 
 static int Quarters_Pick(ProcPtr proc, int row)
 {
+    if (IsUseless(row))
+        return PAGE_REFUSES;
+
     gQuarters.kind = row + 1;
     return PAGE_CLOSES;
 }
@@ -129,6 +142,10 @@ static void Bench_Row(int row)
     SayName(unit);
     SayAt(48);
     Say(unit->pClassData->nameTextId);
+
+    if (Bar_IsHouse())
+        return;
+
     SayAt(120);
     Say(MSG_BENCH_HEALTH);
     SayNumber(unit->curHP);

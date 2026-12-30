@@ -3,6 +3,7 @@
 
 #include "classes.h"
 #include "collector.h"
+#include "crowdpleaser.h"
 #include "loot.h"
 #include "page.h"
 #include "road.h"
@@ -43,7 +44,7 @@ static char * AddNumber(char * to, int number)
 /* The closing words of a run's bout, with a number for each # in them. FALSE if nothing was paid. */
 bool Pay_Say(char * to)
 {
-    const char * from = gOurText[MSG_BOUT_PAYS - MSG_FIRST];
+    const char * from = gOurText[Bar_Words(MSG_BOUT_PAYS) - MSG_FIRST];
     int i = 0;
 
     if (gBout.fight != FIGHT_OF_RUN || sPaid[2] == 0)
@@ -60,6 +61,8 @@ bool Pay_Say(char * to)
 }
 
 /* ---------------------------------------------------------------- the end of a run */
+
+void Fate_Say(struct Unit * unit);
 
 static int End_Count(void)
 {
@@ -98,6 +101,8 @@ static void End_About(int row)
     SayLine(1);
     Say(MSG_END_SPARED);
     SayNumber(gSparedCount);
+    SayLine(2);
+    Fate_Say(Team_Get(row));
 }
 
 static int End_Pick(ProcPtr proc, int row)
@@ -107,6 +112,7 @@ static int End_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageEnd = {
     .sayTitle = End_Title,
+    .tall = TRUE,
     .count = End_Count,
     .row = End_Row,
     .about = End_About,

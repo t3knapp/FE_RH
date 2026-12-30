@@ -2,6 +2,10 @@
 
 #include "run.h"
 #include "unlocks.h"
+#include "beasts.h"
+#include "bosses.h"
+#include "gear.h"
+#include "crowdpleaser.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -65,11 +69,19 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn)
     unit->def = spawn->stats[4];
     unit->res = spawn->stats[5];
 
+    if (Beast_KindOf(unit) != BEAST_NONE)
+        Beast_Arm(unit, TIER_COMMON);
+
     return unit;
 }
 
 /* As this rival was when the bout began. By the place among the game's red units, which they fill in order. */
 bool Bout_RivalAt(int place, struct Spawn * spawn)
+{
+    return Bout_Rival(Pit_WhoIsAt(place), spawn);
+}
+
+bool Bout_Rival(int place, struct Spawn * spawn)
 {
     const struct Fight * fight = &gFights[gBout.fight];
     int i;
@@ -115,16 +127,21 @@ void Bout_Load(void)
     else
     {
         const struct Fight * fight = &gFights[gBout.fight];
-        int i;
+        int i, rivals = 0;
 
         gBout.kind = fight->kind;
 
         for (i = 0; i < fight->count; i++)
         {
-            Bout_Spawn(&fight->spawns[i]);
-
             if (fight->spawns[i].faction == FACTION_RED)
+            {
                 gBout.hadRivals = TRUE;
+
+                if (Pit_Waits(rivals++))
+                    continue;
+            }
+
+            Bout_Spawn(&fight->spawns[i]);
         }
     }
 
@@ -154,6 +171,7 @@ s8 Bout_IsLost(struct EventInfo * info);
 s8 Bout_IsWon(struct EventInfo * info)
 {
     int i;
+    u8 more = FALSE;
 
     /* The game plays the scene of every check that says yes. Losing comes first: when both fall at once,
        the bout is lost. */
@@ -171,14 +189,15 @@ s8 Bout_IsWon(struct EventInfo * info)
             return FALSE;
     }
 
-    return TRUE;
+    Tell_more_rivals(&more);
+    return !more;
 }
 
 s8 Bout_IsLost(struct EventInfo * info)
 {
     struct Unit * lord = GetUnitFromCharId(PID_LORD);
 
-    return lord != NULL && (lord->state & US_DEAD) != 0;
+    return Bar_IsEmpty() || (lord != NULL && (lord->state & US_DEAD) != 0);
 }
 
 s8 Bout_IsWonInRun(struct EventInfo * info)
@@ -267,6 +286,7 @@ static CONST_DATA EventListScr Scene_Free[] = {
 };
 
 static CONST_DATA EventListScr Scene_Lost[] = {
+    ASMC(Bar_SaysLost)
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
     FADI(16)
