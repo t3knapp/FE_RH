@@ -58,6 +58,7 @@ struct Blow
     u8 times;    /* what a critical multiplies the damage by. 2, unless someone raises it */
     u8 endures;  /* set it if a blow that would fell them leaves them at 1. Once an exchange */
     u8 already;  /* strikes of from's that landed earlier in this exchange. Only to read */
+    u8 sharer;   /* the number of whoever takes the half that halved spares them, or 0. Only with halved */
 };
 
 /* TRUE if a hit now would knock them off balance. It goes by the tile in the battle unit, not by the map, so
@@ -82,6 +83,17 @@ struct Strike
     u8 full;       /* the damage, also what went beyond their health */
     u8 fromHealth; /* as it was when the strike fell */
     u8 toHealth;
+    u8 sharer;     /* who took the other half, or 0 */
+    u8 shared;     /* and how much that was */
+};
+
+/* moment answer: is there a reason why unit can't hit back at by? Whoever knows one sets no. Told for the forecast, the
+   rivals' choices and the real thing alike. */
+struct Answer
+{
+    struct BattleUnit * unit;
+    struct BattleUnit * by;
+    u8 no;
 };
 
 enum

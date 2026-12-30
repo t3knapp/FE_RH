@@ -184,6 +184,7 @@ static void GoAgain(struct Unit * unit)
 {
     Crowd_Cheer(-ROAR_ENCORE_COSTS);
     gCrowd.encoreUsed = TRUE;
+    Tell_encore(unit);
 
     unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED | US_HAS_MOVED_AI);
     RefreshUnitSprites();
