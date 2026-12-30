@@ -116,7 +116,7 @@ class Traveller(Player):
         self.left = 0  # of the roar, after a win
         self.game = Journey()
         if seed % 4 != 3:  # what earlier runs opened. Every fourth has everything
-            points = self.dice.choice((0, 7, 20, 44, 79))
+            points = self.dice.choice((44, 79) if whole else (0, 7, 20, 44, 79))  # each house has to be open
             self.game.record = Record(points=points, done=self.dice.getrandbits(17), ended=seed % 4)
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
@@ -273,7 +273,10 @@ class Traveller(Player):
             game.wait(3) if tries % 8 else game.press("A", 1)  # seldom, or the page is gone before it was seen
         else:
             raise Oddity("free, and nothing is said")
-        if "free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game):
+        if seen.title in BEFORE_LEVELS:  # a press of the fight went on to here, past the page before
+            self.seen["the closing page went by"] += 1
+            seen = None
+        if seen and ("free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game)):
             raise Oddity(f"the last page is {seen}")
         game.wait(60)
         game.screenshot(f"free_{self.seed}")

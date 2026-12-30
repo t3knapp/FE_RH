@@ -6,6 +6,7 @@ import unittest
 from building import BuildFight
 from resting import Rest, coins, go_to, hold, item, page, pick, rack, set_coins, too_long, wait_page, wait_past
 from saving import Record
+from test_boss_road import BOSSES
 
 from game import DEAD, STEPS, TITLE, UNIT, Game, constant, symbol
 
@@ -243,6 +244,33 @@ class Merchant(PatronTest):
     def turn(self, game: Bargain, number: int) -> None:
         game.write(symbol("gPlaySt") + 0x10, struct.pack("<H", number))
 
+    def test_b47_the_falling_floor_ends_turn_five_in_time(self) -> None:
+        for falls, state in ((True, "KEPT"), (False, "BROKEN")):
+            with self.subTest(falls=falls):
+                game = self.take("MERCHANT")
+                for who in ("lord", "orsa", "kesh"):
+                    game.set(who, health=60, max_health=60, defense=30, resistance=30, power=0)
+                self.turn(game, 5)
+                *others, last = game.units("red")
+                for unit in others:
+                    game.write(game.unit_address_of(unit.slot) + 12, b"\5\0\0\0")
+                rival = game.unit_address_of(last.slot)
+                game.write(rival + 0x13, b"\1")
+                game.write(rival + 0x30, bytes([0x52]))  # asleep, so they stay
+                if falls:
+                    x, y = last.at
+                    game.write(game.place("gMarkedRows") + 4 * y, struct.pack("<I", 1 << x))
+                game.point(*game._empty_spot())
+                game.press("A", 40)
+                game.choose("End")
+                for _ in range(300):
+                    if game.day_is_on() or game.turn == 6:
+                        break
+                    game.press("A", 10)
+                game.wait(30)
+                self.assertEqual(game.day_is_on(), falls)
+                self.assertEqual(game.deal(), ("MERCHANT", state))
+
     def test_b47_too_late_costs_eight(self) -> None:
         game = self.take("MERCHANT")
         self.turn(game, 6)
@@ -360,6 +388,19 @@ class Widow(PatronTest):
         game.screenshot("patron_promise_broken")
         game.settle()
 
+    def test_b47_she_stays_away_where_nobody_could_be_spared(self) -> None:
+        game = self.start("ROAD", 2, BIG)
+        game.wait(60)
+        game.write(game.place("gRecord"), struct.pack("<I", 9))  # other bosses than those of a first run
+        met = {"BEAST_PIT": 0, "COLLECTOR": 0}
+        for seed in SEEDS:
+            widow = game.comes(seed, 2, BIG) == "WIDOW"
+            game.call("Road_StopAt", SCRAP, 1, BIG)
+            boss = BOSSES[game.read(SCRAP + 4, 1)[0]]
+            met[boss] += widow
+        self.assertEqual(met["BEAST_PIT"], 0)
+        self.assertGreater(met["COLLECTOR"], 0)
+
 
 class Physician(PatronTest):
     def test_b47_nobody_fell_and_everyone_is_healed(self) -> None:
@@ -452,6 +493,22 @@ class Trader(PatronTest):
         game.screenshot("patron_four_recruits")
         pick(game, fourth)
         self.assertIn(fourth, [name(game, u.person) for u in game.units("blue")])
+
+    def test_b47_the_beast_starts_afresh_in_the_place_of_a_fallen_rival(self) -> None:
+        game = self.take("TRADER")
+        for who in ("lord", "orsa", "kesh"):
+            game.set(who, health=60, max_health=60, defense=30, power=0, resistance=30)
+        first, second = [game.unit_address_of(u.slot) for u in list(game.units("red"))[:2]]
+        record = game.call("Fighter_Of", first)
+        size = game.call("Fighter_Of", second) - record
+        game.set("captain", health=0)
+        game.call("Fighter_Falls", first, game.unit_address("orsa"), 0)
+        game.write(record, b"\1" * size)  # all that can trouble someone
+        game.pass_turn()
+        game.pass_turn()
+        beast = next(u for u in game.units("red") if u.person == constant("PID_RIVAL_BEAST"))
+        self.assertEqual(game.unit_address_of(beast.slot), first)
+        self.assertEqual(game.read(record, size), bytes(size))
 
 
 def name(game: Game, person: int) -> str:

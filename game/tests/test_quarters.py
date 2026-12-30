@@ -220,7 +220,7 @@ class Posts(QuartersTest):
         self.assertNotIn("Practice posts", seen.rows)
         self.assertEqual(game.read(game.place("gRun") + 4, 1)[0], STEPS.index("REST"))
         pick(game, "Patch up")
-        wait_page(game).title.index("")
+        self.assertIn("patched up", wait_page(game, "patched up").title)
         game.press("A", 8)
         wait_past(game, "REST")
 
