@@ -59,6 +59,53 @@ class Steps(unittest.TestCase):
             f.blow(you, foe, True)
             self.assertEqual(foe.hp, 90 - 17 - back)
 
+    def test_a_lance_can_run_through_to_the_rival_right_behind(self):
+        """17 damage to the one in front, and half or all of a hit to the one behind. Not to anyone beside, and not when hitting back."""
+        for perk, behind in (("back", 0), ("through, half", 8), ("through", 17)):
+            f = fight("lance", 2, ((1, 2),), ((2, 2), (3, 2), (2, 3)))
+            f.lance = perk
+            you, front, back, beside = f.units
+            f.blow(you, front, False)
+            self.assertEqual([90 - u.hp for u in (front, back, beside)], [17, behind, 0], perk)
+            f.blow(you, front, True)
+            self.assertEqual(90 - back.hp, behind, perk)
+
+    def test_a_lance_needs_the_second_step_to_run_through(self):
+        f = fight("lance", 1, ((1, 2),), ((2, 2), (3, 2)))
+        f.lance = "through"
+        f.blow(f.units[0], f.units[1], False)
+        self.assertEqual(f.units[2].hp, 90)
+
+    def test_a_lance_that_runs_through_looks_for_a_line(self):
+        """Only from (2, 2) are both rivals in a line."""
+        f = fight("lance", 2, ((1, 4),), ((3, 2), (4, 2)))
+        f.lance = "through"
+        f.units[0].mv = 5
+        self.assertEqual(f.options(f.units[0])[f.units[1]][1:3], (2, 2))
+
+    def test_a_lance_can_strike_an_attacker_first_once(self):
+        for perk, first in (("back", False), ("first", True)):
+            f = fight("lance", 2, ((1, 2),), ((2, 2),))
+            f.lance = perk
+            you, foe = f.units
+            foe.hp = 5
+            f.act(foe, (0, 2, 2, you))
+            self.assertEqual((foe.hp <= 0, you.hp == 90), (True, first), perk)
+        f = fight("lance", 2, ((1, 2),), ((2, 2),))
+        f.lance = "first"
+        you, foe = f.units
+        f.act(foe, (0, 2, 2, you))
+        self.assertEqual((90 - foe.hp, 90 - you.hp), (17, 15), "one hit each, not two back")
+
+    def test_nobody_strikes_first_from_out_of_reach_or_off_balance(self):
+        for off, x in ((True, 2), (False, 3)):
+            f = fight("lance", 2, ((1, 2),), ((x, 2),))
+            f.lance = "first"
+            you, foe = f.units
+            foe.k, you.off, foe.hp = "bow" if x == 3 else "sword", off, 5
+            f.act(foe, (0, x, 2, you))
+            self.assertLess(you.hp, 90)
+
     def test_a_bow_ignores_up_to_three_defense(self):
         for step, defense, damage in ((1, 5, 17), (2, 5, 20), (2, 2, 22), (2, 0, 22)):
             f = fight("bow", step, ((1, 1),), ((3, 1),))
@@ -108,6 +155,23 @@ class Weapons(unittest.TestCase):
         self.assertEqual([kind(0, FINE), kind(3, FINE), kind(6, FINE), kind(6, SILVER)], ["axe", "sword", "sword", "axe"])
         self.assertEqual(kind(6, FINE, Drill(steps=0)), "axe")
         self.assertEqual(kind(0, BRAVE, Drill(switch=False)), "sword")
+
+    def test_a_new_class_can_come_with_practice_in_its_weapon(self):
+        """A head start of 3 is the first step at once, and the second after three more fights. The first weapon gets none."""
+        f = lambda fights: Fighter(1, who=HERO, practice=(("axe", fights),))
+        self.assertEqual([Drill(head=3).step(f(n), "axe") for n in (0, 2, 3)], [1, 1, 2])
+        self.assertEqual(Drill(head=3).step(f(0), "sword"), 0)
+        self.assertEqual(Drill().step(f(0), "axe"), 0)
+
+    def test_a_head_start_makes_a_better_new_weapon_worth_it(self):
+        kind = lambda head: Drill(head=head).pick(Fighter(1, who=HERO, practice=(("sword", 3),), arms=(("axe", FINE, 3),)), 4)
+        self.assertEqual((kind(0), kind(3)), ("sword", "axe"))
+
+    def test_the_log_says_who_had_a_choice(self):
+        for who, choice in ((HERO, True), (BLADE, False)):
+            drill = Drill()
+            drill.battle([Fighter(1, who=who)], 4, runs.CASES["typical"], 1, 1, False)
+            self.assertEqual(drill.log[0][0][0][5], choice)
 
     def test_a_ranger_with_a_sword_hits_from_beside(self):
         who = ("Archer", "Ranger", "Sniper", "Ranger")
