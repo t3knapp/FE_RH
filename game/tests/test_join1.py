@@ -326,7 +326,8 @@ class TheOpening(Joined):
         self.game = Fight()
         self.addCleanup(self.game.close)
         self.game.wait(400)
-        self.game.leave_title()
+        self.game.write(self.game.place("gWantedFight"), bytes([constant("FIGHT_FIRST") + 1]))
+        self.game.leave_title("s")
         for i in range(60):
             self.game.wait(3)
             with Image.open(self.game.screenshot("join1_opening")) as picture:
