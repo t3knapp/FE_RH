@@ -58,7 +58,7 @@ struct PageSeen
 
 SCRATCH_DATA struct PageSeen gPageSeen = { 0 };
 SCRATCH_DATA static struct Text sTexts[LINES] = { 0 };
-SCRATCH_DATA static u8 sLine = 0, sFirstLine = 0, sColor = 0, sStartAt = 0;
+SCRATCH_DATA static u8 sLine = 0, sFirstLine = 0, sColor = 0, sStartAt = 0, sGoTo = 0;
 
 struct PageProc
 {
@@ -362,7 +362,11 @@ static void Page_Waits(struct PageProc * proc)
         Move(proc, 1);
 
     if (gKeyStatusPtr->newKeys & A_BUTTON)
+    {
+        sGoTo = proc->at;
         answer = proc->page->pick(proc, proc->at);
+        proc->at = sGoTo;
+    }
     else if ((gKeyStatusPtr->newKeys & B_BUTTON) && proc->page->back != NULL)
         answer = proc->page->back(proc);
     else
@@ -422,6 +426,11 @@ void Page_Open(const struct Page * page, ProcPtr parent)
 void Page_StartAt(int row)
 {
     sStartAt = row;
+}
+
+void Page_GoTo(int row)
+{
+    sGoTo = row;
 }
 
 int Page_CloseAlways(ProcPtr proc)

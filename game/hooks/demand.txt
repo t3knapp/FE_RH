@@ -1,0 +1,3 @@
+listen bout_begin Demand_Begins
+listen fall Demand_SeesFall
+listen strike Demand_SeesStrike

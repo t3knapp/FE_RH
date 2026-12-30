@@ -40,17 +40,16 @@ Supplies
 The Collector
 
 ## BOSS_COLLECTOR_RULE
-Each weapon they grab
-makes them stronger.
+Each weapon they grab feeds them.
 
 ## DEMAND_FIRST_BLOOD
-Down someone by turn 2
+Crowd: down someone by turn 2
 
 ## DEMAND_LAST_BLOW
-Your noble strikes the last blow
+Crowd: the noble ends it
 
 ## DEMAND_ALL_BLOOD
-Everyone standing draws blood
+Crowd: everyone draws blood
 
 ## FREE
 The crowd is on its feet.
@@ -70,3 +69,21 @@ The Sinking Floor
 
 ## ARENA_TROPHY_HALL
 The Trophy Hall
+
+## CIRCUIT
+Circuit
+
+## DANGER_1
+Danger 1
+
+## DANGER_2
+Danger 2
+
+## DANGER_3
+Blood bout
+
+## ROAD_LATER
+Too far off to see who is there.
+
+## ROAD_SHUT
+The road doesn't lead there.

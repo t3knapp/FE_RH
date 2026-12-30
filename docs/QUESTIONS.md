@@ -81,6 +81,23 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 2a Run and road
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| **We changed a test. Is that fine?** Your rules say to stop and tell you first | A test of losing, `test_the_run_ends_when_the_noble_falls_last`, counted 9 people after pressing Start again. Now it checks that a fresh bout is on: turn 1, everyone alive and at full health | Start used to open one fixed fight of 9 people. It now opens a new run, with 6 or 7 | Easy |
+| What does a noble with a lance, axe or bow look like? | The class that carries that weapon, with the noble's own numbers | The original can only draw a Lord with a sword. The next step is art, or the noble's classes in 3a | Needs art |
+| Which arenas can turn up where? | Any of the five in any circuit. The big bout is always in the Trophy Hall | Only the Colonnade works fully so far. 4a makes the others' floors move | Easy |
+| Which teams can turn up? | Four team types and two scratch teams a circuit: Long Reach, Iron Wall, the Pack, the Killers | The other types need classes and tricks of wave 3 and 4 | 4c does it |
+| How gentle is the very first round? | No blood bout, no danger 2 and no Killers | A run shouldn't end on its first choice | Easy |
+| How many rivals? | Three in bouts 1 and 2, four from bout 3. One more for danger 2 or 3. A blood bout's captain is 15% stronger too | Your sign-off list says three, then four. PATH.md says "one more enemy" | Easy |
+| Rivals' weapons | Iron while they are weak, steel once their numbers allow it | With steel, the first rivals would hit harder than the simulator's | Easy |
+| Who is the boss of circuits 2 and 3? | The Collector too, for now | 4b builds the others | 4b does it |
+| Someone spared at the end of a bout | Half health at the start of the next, for that bout only. Nothing changes if they are patched up | BREAK.md | Easy |
+| A dead fighter's gear | Goes to the rack of four. What doesn't fit is lost | The rack has four places, and a full one can't ask during the closing words | Some work |
+| The crowd's demand | One a bout: someone down by turn 2, the noble strikes the last blow, or everyone standing draws blood. It pays 2 roar, once | The three of Full Voice, which you liked. No piece had it, and the map must show it | Easy |
+| Do we ask before a bout starts? | Yes, a small menu: Fight, or Trade places | You wanted to place the team. One press goes past it | Easy |
+| Does switching off while placing the team keep the places? | No, it comes back to that menu with everyone at their usual places | Nothing is lost but a few presses | Some work |
+| The Warlord's power | Not in yet, and the screen says so | It is listed for the fourth join (B61) | Join 4 does it |
+
 ## 2b Rests, rewards and shop
 
 | Question | What we chose | Why | To change it |

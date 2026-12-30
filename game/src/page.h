@@ -36,6 +36,9 @@ void Page_Open(const struct Page * page, ProcPtr parent);
 /* The hand of the page opened next starts on this row. */
 void Page_StartAt(int row);
 
+/* Call it in pick: the hand of this page goes to this row. */
+void Page_GoTo(int row);
+
 int Page_CloseAlways(ProcPtr proc);
 
 void SayLine(int line);

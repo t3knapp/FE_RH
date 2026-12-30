@@ -5,4 +5,6 @@ moment muster       # struct Muster: who waits at a stop, for the map and for th
 # day.c
 replace GameControl_ChapterSwitch Day_KeepTeam
 replace GameControl_CallPostChapterSaveMenu Day_AfterBout
+replace ChapterChangeUnitCleanup Day_ClearSand
+replace ResetAllPlayerUnitState Day_KeepWounds
 replace GetBattleMapKind Day_MapKind
