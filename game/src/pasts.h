@@ -25,6 +25,13 @@ int Past_Of(int person, int which);
 
 void Past_OfNoble(int past);
 
+/* moment past_counts: something may make this one count for more than one person in both of their pasts. */
+struct PastCounts
+{
+    struct Unit * unit;
+    int people; /* 1, until someone who listens says more */
+};
+
 /* How many of the team have it now, between bouts. */
 int Past_Count(int past);
 

@@ -43,7 +43,18 @@ static CONST_DATA u16 sPastAbout[PASTS][2] = {
     { MSG_PAST_SCHOLAR_TWO, MSG_PAST_SCHOLAR_THREE },
 };
 
-/* Green for those that somebody on the team has too. */
+static bool IsWithUs(int person)
+{
+    int i;
+
+    for (i = 0; i < TEAM_MOST; i++)
+        if (Build_At(i) != NULL && Build_At(i)->pCharacterData->number == person)
+            return TRUE;
+
+    return FALSE;
+}
+
+/* Green for those that somebody else on the team has too. */
 void SayPasts(int person)
 {
     int i;
@@ -61,8 +72,7 @@ void SayPasts(int person)
             Say(MSG_PAST_AND);
         }
 
-        SayColor(Past_Count(past) > 1 || (Past_Count(past) == 1 && !Team_Has(person)) ? TEXT_COLOR_SYSTEM_GREEN
-                                                                                    : TEXT_COLOR_SYSTEM_WHITE);
+        SayColor(Past_Count(past) > IsWithUs(person) ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
         Say(sPastNames[past]);
     }
 
@@ -197,7 +207,7 @@ static void Deeds_About(int row)
 {
     Say(Epithet_Deed(row + 1));
     SayLine(1);
-    SayColor(TEXT_COLOR_SYSTEM_BLUE);
+    SayColor(TEXT_COLOR_SYSTEM_GOLD);
     Say(Epithet_Skill(row + 1));
 }
 
@@ -392,8 +402,28 @@ static CONST_DATA struct ProcCmd sFromMap[] = {
 
 static u8 Team_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
-    Proc_StartBlocking(sFromMap, Proc_Find(gProcScr_PlayerPhase));
+    Proc_Start(sFromMap, PROC_TREE_3); /* the lock stops everything that is under the map */
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+#define MOST_ROWS 8 /* that fit under the two empty rows above the map's menu */
+
+/* With everything we put in it, the map's menu is taller than the room it has. Then it begins at the top. */
+struct MenuProc * Pages_OpenMenu(const struct MenuDef * def, int subject, int left, int right)
+{
+    struct MenuRect rect = def->rect;
+    int i, rows = 0;
+
+    rect.x = subject < DISPLAY_WIDTH / 2 ? right : left;
+
+    if (def == &gMapMenuDef)
+        for (i = 0; def->menuItems[i].isAvailable != NULL; i++)
+            rows += def->menuItems[i].isAvailable(&def->menuItems[i], i) != MENU_NOTSHOWN;
+
+    if (rows > MOST_ROWS)
+        rect.y = 0;
+
+    return StartMenuAt(def, rect, NULL);
 }
 
 CONST_DATA struct MenuItemDef gTeamCommand = {

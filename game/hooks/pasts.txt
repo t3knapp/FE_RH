@@ -1,4 +1,5 @@
 # Who everyone was: src/pasts.c. src/battle_look.c for weapons that a class has no pose for
+moment past_counts # struct PastCounts: as how many people someone counts
 listen bout_begin Pasts_BoutBegins 60
 listen bout_end Pasts_BoutEnds
 listen side_begin Pasts_SideBegins 40 # before anyone acts on the new turn

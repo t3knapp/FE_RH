@@ -117,6 +117,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 3e Pasts, Chants, epithets, mastery
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| A rival who is booed | The crowd's own thumb, pointing down, over their head | A mark that isn't the meter's |
+| Getting a name | A line in a box and a short sound | A moment of its own: the name on a banner, the crowd calling it |
+| The pages of deeds, pasts and Chants | Words only | A small picture for each of the 12 names, 8 pasts and 12 Chants |
+| A teammate's lance that joins in | The rival flashes and loses health, and the teammate stands still | The teammate steps in and strikes |
+| Classes with a weapon they have no pose for, such as a Thief's find | The fight is shown on the map, not in the battle picture | Poses, or leave it |
+
 ## 4a Arenas
 
 ## 4b Bosses

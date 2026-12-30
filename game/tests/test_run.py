@@ -153,6 +153,8 @@ class Start(RunTest):
         self.wait_for("WEAPON")
         game.press("D")
         game.press("A", 5)
+        self.wait_for("PAST")
+        game.press("A", 5)
         self.wait_for("FIGHTERS")
         offers = self.offers()
         self.assertEqual(len(set(offers)), 5)
@@ -176,6 +178,8 @@ class Start(RunTest):
                 for _ in range(number):
                     game.press("D")
                 game.press("A", 5)
+                self.wait_for("PAST")
+                game.press("A", 5)
                 self.wait_for("FIGHTERS")
                 self.assertEqual(game.unit("lord").items[0][0], STEEL[weapon])
                 self.assertEqual(game.unit("lord").max_health, 17)
@@ -186,11 +190,15 @@ class Start(RunTest):
         game.press("A", 5)
         self.wait_for("WEAPON")
         game.press("A", 5)
+        self.wait_for("PAST")
+        game.press("A", 5)
         self.wait_for("FIGHTERS")
         game.press("U")  # from the first one round to the last line
         game.press("A")
         self.leave("FIGHTERS")
         self.assertEqual(self.team(), ["lord"])
+        self.wait_for("CHANT")
+        game.press("A", 5)
         self.to_fight()
         self.assertEqual(self.team(), ["lord"])
 
@@ -199,6 +207,8 @@ class Start(RunTest):
         self.wait_for("HOUSE")
         game.press("A", 5)
         self.wait_for("WEAPON")
+        game.press("A", 5)
+        self.wait_for("PAST")
         game.press("A", 5)
         self.wait_for("FIGHTERS")
         offers = self.offers()
@@ -318,6 +328,8 @@ class Map(RunTest):
             self.wait_for("HOUSE")
             self.game.press("A", 5)
             self.wait_for("WEAPON")
+            self.game.press("A", 5)
+            self.wait_for("PAST")
             self.game.press("A", 5)
             self.wait_for("FIGHTERS")
             found = self.offers()
@@ -486,7 +498,7 @@ class SwitchingOff(RunTest):
 
     def test_b40_on_every_screen_of_the_start(self) -> None:
         game = self.begin(seed=9)
-        for step in ("HOUSE", "WEAPON", "FIGHTERS", "ROAD"):
+        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "ROAD"):
             with self.subTest(step):
                 self.wait_for(step)
                 before, team = self.run_bytes(), list(game.units("blue"))

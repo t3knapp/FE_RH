@@ -438,6 +438,7 @@ class Enchantments(Tricks):
 class Undone(Tricks):
     def test_b92_the_third_different_one_undoes_a_rival(self) -> None:
         game = self.begin("lord", "moth", "rival")
+        game.write(game.place("gPasts") + 1, b"\0")  # two Performers would get one more roar
         game.stand("rival", (8, 2))
         game.trouble("rival", "cracked", "blinded", "cracked")
         self.assertEqual(game.troubles("rival"), {"cracked", "blinded"}, "the same twice counts once")

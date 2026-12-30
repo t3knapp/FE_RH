@@ -16,7 +16,8 @@ enum
     KINDS,
 };
 
-RUN_DATA static u8 sFought[TEAM_MOST] = { 0 }; /* the kinds each has attacked with in this bout, a bit each */
+/* The kinds each has attacked with in this bout, a bit each. One more than are needed, for an even size to clear. */
+RUN_DATA static u8 sFought[TEAM_MOST + 1] = { 0 };
 
 static int KindOf(int type)
 {
@@ -76,7 +77,7 @@ void Mastery_ClassChanged(struct Unit * unit, const struct ClassData * before)
 
 void Mastery_BoutBegins(void)
 {
-    CpuFill16(0, sFought, sizeof(sFought) + sizeof(sFought) % 2);
+    CpuFill16(0, sFought, sizeof(sFought));
 }
 
 void Mastery_ChangesBlow(struct Blow * blow)

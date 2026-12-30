@@ -50,7 +50,7 @@ class Steps(BuildTest):
                 damage = fight.aim("kesh", (3, 7), "rival")[0].damage
                 fight.strike(dice, "miss")
                 self.assertEqual(fight.health("rival"), 40 - damage * (dice == "hit"))
-                self.assertEqual(40 - fight.health("rival_blade"), (damage - 2 + 1) * hurt)  # better with it than sword
+                self.assertEqual(40 - fight.health("rival_blade"), damage * hurt)  # it is as good against either
 
 
 class Learning(BuildTest):

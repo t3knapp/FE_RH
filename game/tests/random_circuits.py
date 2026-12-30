@@ -14,6 +14,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+from building import EPITHETS, dress_up
 from fighting import Fight
 from random_fights import Oddity, Player
 from resting import page
@@ -152,6 +153,11 @@ class Traveller(Player):
         for u in list(self.game.units("blue")):
             self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([15, 15]))  # defenses
 
+    def names(self) -> list[str]:
+        """What was earned in the bout that was just won"""
+        run = self.game.read(self.game.place("gRun") + 24, 48)
+        return [EPITHETS[n] for mate in range(4) for n in run[mate * 12 + 2 :][:2] if n]
+
     def rest(self) -> None:
         """The bout is won and the words are up. On to the first page, and add up what it says."""
         game = self.game
@@ -189,13 +195,20 @@ class Traveller(Player):
                 return f"through, with {len(list(game.units('blue')))} of ours"
             if self.seed % 5:
                 self.weaken()
+            if self.seed % 3 == 0:
+                dress_up(game, self.dice)
+            names = self.names()
             coins, number = game.coins, game.won + 1
             ending = self.bout()
             if ending != "BOUT_WON":
                 break
-            if (game.won, game.coins) != (number, coins + PURSE + game.roar):
+            tickets = 12 in game.read(game.place("gChants"), 3)  # Season Tickets
+            if (game.won, game.coins) != (number, coins + PURSE + game.roar * (1 + tickets)):
                 raise Oddity(f"bout {number} with {coins} coins and {game.roar} roar: {game.won}, {game.coins}")
             self.rest()
+            self.seen["bouts with everyone's deeds counted"] += 1
+            for name in (Counter(self.names()) - Counter(names)).elements():
+                self.seen[f"named {name}"] += 1
         if ending == "BOUT_LOST":
             for _ in range(60):
                 if not game.map_is_up():

@@ -76,7 +76,7 @@ class Deeds(BuildTest):
             self.assertEqual("WALL" in fight.earned("kesh"), 2 * n >= 5)
 
     def test_b25_the_reaper_downs_two_in_one_turn(self) -> None:
-        fight = self.duel(more=("rival_blade",), rival={"health": 1})
+        fight = self.duel(more=("rival_blade", "rival_brute"), rival={"health": 1})
         fight.stand("rival_blade", (2, 5))
         fight.plain("rival_blade", SWORD_STEEL, health=1)
         self.attack(fight, "hit")
@@ -246,7 +246,8 @@ class Skills(BuildTest):
     def test_b25_the_reaper_hits_back_at_everyone(self) -> None:
         for name, hits in (("REAPER", 2), ("NONE", 1)):
             with self.subTest(name):
-                fight = self.duel(more=("rival_blade", "rival_brute"), rival={"health": 1}, kesh=HARD_TO_DROP)
+                sure = {**HARD_TO_DROP, "skill": 60}
+                fight = self.duel(more=("rival_blade", "rival_brute"), rival={"health": 1}, kesh=sure)
                 fight.epithet("kesh", name)
                 for who, at in (("rival_blade", (3, 5)), ("rival_brute", (1, 7))):
                     fight.stand(who, at)
