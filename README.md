@@ -1,26 +1,52 @@
-# Project template
+# The Roar
 
-Starting point for new projects. Click **Use this template** to create a new repo, then open a Claude Code session on it.
+*Working title.* A gladiator roguelike, being designed as a hack of Fire Emblem: The Sacred Stones (GBA).
 
-## How it works
+You are a lesser noble enslaved by an empire. Build a small team of gladiators and win a run of short fights in front of a crowd that decides who lives. Win the last fight and you go free. Lose, and start again with more unlocked.
 
-1. **Design session.** Claude reads `CLAUDE.md`, sees `docs/DESIGN.md` is `DRAFT`, and runs a design session. No code until you set the status to `APPROVED`.
-2. **Milestone 0.** Claude proposes the setup for the chosen stack: format hook, pre-commit, GitHub Actions CI, and one passing test.
-3. **Milestones.** Each one goes plan, your approval, tests first, implement, verify, fresh-session review, PR.
+> **Status: in design. There is nothing to play yet.** The hack itself has no code. What is here is the design and a simulator for testing its balance.
 
-## Two manual steps per project
+## What makes it different
 
-- Run `pre-commit install` on each machine after Milestone 0.
-- Add a branch protection rule on `main` that requires the CI check to pass.
+- **The crowd is a third player.** Bold play makes it roar and waiting makes it go quiet. You can spend the roar on an extra move or a sure critical, or save it, because it takes a loud crowd to spare your fallen.
+- **Short fights, small teams.** Three or four fighters on an arena that fits one screen. Your whole team moves, then theirs.
+- **Weak recruits grow into monsters.** You steer them through class choices, scarce weapons and the pasts they share.
+- **Every run is a new road.** You pick the next fight by its arena, its rivals and its reward, and a rule-bending boss waits at the end of each stretch.
 
-## What's here
+It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, speed and critical hits. All of this can still change.
 
-- `CLAUDE.md` - the rules every session follows
-- `docs/DESIGN.md` - design doc skeleton, starts as `DRAFT`
-- `docs/PROGRESS.md` - where things stand now
-- `docs/log/` - what happened, one file per entry
-- `docs/DECISIONS.md` - decision log
-- `docs/BACKLOG.md` - things noticed but not in scope
-- `.github/pull_request_template.md` - PR checklist with blockers and review notes
+![Top-down sketches of ten small arenas, with pits, fire lanes, bridges, flooding floors and moving walls](docs/arena/arenas.png)
 
-Replace this README during the design session.
+*Early arena sketches. Some rules in the key, such as shoving, may not make the first version.*
+
+## Where to look
+
+| | |
+|---|---|
+| [Design](docs/DESIGN.md) | The whole game, and where each part stands |
+| [Arena pages](docs/arena/) | One page per system: the crowd, fights, houses, classes, items, bosses |
+| [Progress](docs/PROGRESS.md) | What is done and what comes next |
+| [Decisions](docs/DECISIONS.md) | What was decided, when and why |
+| [Fight simulator](devtools/fightsim/) | Plays thousands of fights to test balance, with [reports](docs/devtools/) |
+| [Sacred Stones library](docs/library/) | Stats and rules of the original game, for reference |
+
+## Try the simulator
+
+It needs Python 3.11 or newer and nothing else.
+
+```
+cd devtools/fightsim
+python3 encore.py
+```
+
+This plays 5,000 random fights under a few versions of one rule and compares them. The [simulator's readme](devtools/fightsim/README.md) lists everything else it can do.
+
+## No game files
+
+There is no ROM, patch or game art here, so please don't add any. Once there is a build, playing it will take your own copy of the US version.
+
+This is a personal fan project, not connected to or endorsed by Nintendo or Intelligent Systems.
+
+## How it is made
+
+The design and code are made with [Claude Code](https://claude.com/claude-code), an AI coding tool. The working rules are in [CLAUDE.md](CLAUDE.md): design first, then small milestones, each with a plan, tests before code, and a review.
