@@ -301,6 +301,8 @@ class Hands(Bout):
                         fight.wait(10)
                     fight.wait(20)
                     self.assertNotIn("Staff", fight.menu(), "not twice")
+                    sprite = fight.call("GetUnitSpriteHideFlag", fight.unit_address("wick"))
+                    self.assertEqual(sprite, 0, "the one healed is still to be seen")
                     fight.choose("Attack")
                     fight.press("A", 30)
                     fight.strike("hit", "miss")

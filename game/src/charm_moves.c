@@ -325,5 +325,11 @@ bool Someone_GoesOn(ProcPtr proc)
     if (!ShouldCallEndEvent())
         Tell_goes_on(&ask);
 
-    return ask.goesOn || (!ask.isOver && Old_TryMakeCantoUnit(proc));
+    if (!ask.goesOn && !ask.isOver)
+        ask.goesOn = Old_TryMakeCantoUnit(proc);
+
+    if (ask.goesOn)
+        RefreshUnitSprites(); /* whoever they helped was hidden while it showed */
+
+    return ask.goesOn;
 }
