@@ -1,5 +1,6 @@
 """What only shows once the pieces of wave 4 are in one game: moving floors under each of the houses."""
 
+import random
 import unittest
 
 from fighting import Fight
@@ -9,6 +10,7 @@ from test_floor import Floor
 from test_moving import Moving, ring
 from test_run import RunTest
 from test_teams import SPAWN, RoadTest
+from whole_runs import WholeDays, WholePilot
 
 from game import CHARACTER, HOUSES, TITLE, UNIT, constant, names, symbol
 
@@ -205,6 +207,69 @@ class WayOut(RunTest):
             self.assertEqual(too_long(self.game), [])
             said[person] = now.about[2]
         self.assertEqual(len(set(said.values())), len(roster))
+
+
+class NineBouts(unittest.TestCase):
+    """B33, B2: a whole run with each house, from its first screen to the last page. The rivals of every bout are simply
+    gone, so this is about what lies between. random_circuits.py and whole_runs.py really fight."""
+
+    def run_of(self, house: str) -> None:
+        game = WholePilot()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(3)
+        days = WholeDays(game, random.Random(3), house)
+        arenas = []
+        for bout in range(1, 10):
+            days.pass_by()
+            game.wait_for_turn()
+            game.animations_off()
+            run = game.run()
+            self.assertEqual((run[5], HOUSES[run[HOUSE]]), (bout - 1, house))
+            self.assertLessEqual(3, len(list(game.units("blue"))))
+            arenas.append(game.read(symbol("gPlaySt") + 0x0E, 1)[0])
+            if bout % 4 == 1:  # nothing is lost on the way, whichever circuit it is
+                before = game.belongings(), game.roar, [u.at for u in game.units()]
+                game.power_cycle()
+                game.leave_title()
+                game.wait_for_turn()
+                self.assertEqual((game.belongings(), game.roar, [u.at for u in game.units()]), before)
+                game.animations_off()
+            game.screenshot(f"join4_{house}_{bout}")
+            self.win(game)
+        seen = page(game)
+        assert seen
+        self.assertIn("free", seen.title)
+        self.assertEqual(seen.count, len(list(game.units("blue"))))
+        self.assertEqual(len({arenas[2], arenas[5], arenas[8]}), 3, "another boss each time")
+        self.assertEqual(too_long(game), [])
+        for _ in range(60):
+            game.press("A", 10)
+            if game.step == "HOUSE" and page(game):
+                break
+        self.assertEqual((game.step, game.won, game.coins, game.things()), ("HOUSE", 0, 0, {}), "and the next begins")
+
+    def win(self, game: WholePilot) -> None:
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+        game.act("lord", game.unit("lord").at)
+        for _ in range(100):
+            if game.day_is_on() or page(game):
+                return
+            game.press("A", 10)
+        self.fail("the bout never ended")
+
+    def test_b33_as_a_warlord(self) -> None:
+        self.run_of("WARLORD")
+
+    def test_b33_as_a_standard_bearer(self) -> None:
+        self.run_of("STANDARD_BEARER")
+
+    def test_b33_as_a_beastmaster(self) -> None:
+        self.run_of("BEASTMASTER")
+
+    def test_b33_as_a_crowdpleaser(self) -> None:
+        self.run_of("CROWDPLEASER")
 
 
 class CaptainsAndTheBar(RoadTest):

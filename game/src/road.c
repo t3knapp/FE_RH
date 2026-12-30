@@ -21,7 +21,7 @@ static CONST_DATA u8 sArenas[] = {
 /* How strong the rivals of each bout are, in hundredths of the tables below. The simulator's, tuned for a typical
    team to win 95% on the road and 80% of the big ones, with hits that can miss: docs/devtools/MISS_SIMS.md. The first is also B67's setting. */
 static CONST_DATA u8 sStrength[BOUTS] = {
-    FIGHT_1_STRENGTH, 83, 144, 123, 148, 167, 133, 126, 160,
+    FIGHT_1_STRENGTH, 83, 144, 105, 138, 167, 122, 126, 160,
 };
 
 /* The same with a boss, whose rule counts for something too */

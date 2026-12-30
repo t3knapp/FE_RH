@@ -86,7 +86,7 @@ class WholeDays(Days):
         if 3 not in dangers:  # not drawn yet
             game.wait(6)
             return
-        open_now = [i for i in range(6) if game.call("Road_IsOpen", i) & 0xFF]
+        open_now = [i for i in range(7) if game.call("Road_IsOpen", i) & 0xFF]
         if shown[0] not in open_now or dangers[shown[0]] > min(dangers[i] for i in open_now):
             game.press("D", 8)
             return
