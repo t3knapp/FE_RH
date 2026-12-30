@@ -1,0 +1,21 @@
+# Tricks and troubles: src/trouble.c, src/tricks.c. src/trouble.h explains the moments
+moment trouble  # struct Affliction: someone is about to be given a trouble. Can be refused
+moment undone   # struct Undone: someone has a third different one
+moment trick    # struct Trick: an enchantment or a curse has just been cast
+moment steps    # struct Steps: how far someone can walk
+moment trick_cost # struct TrickCost: a trick was chosen. It can be made free
+
+listen side_begin Trouble_NextSide 45
+wrap TickActiveFactionTurn Trouble_TurnBegins
+listen bout_begin Trouble_Forget
+listen bout_end Trouble_BoutEnds
+listen blow Trouble_ChangesBlow
+listen strike Trouble_SeesStrike 40
+listen fall Trouble_SeesFall 95 # behind whoever wants to know what they suffered from
+wrap GetUnitStatusName Trouble_Name
+wrap HbPopulate_SSStatus Trouble_Help
+
+# tricks.c
+listen bout_begin Tricks_Forget
+unit_command gEnchantCommand 32
+unit_command gCurseCommand 34
