@@ -67,6 +67,7 @@ extern CONST_DATA struct Fight gFights[];
 /* Where teams stand at first in each arena, as arenas/ has it */
 #define STARTS_BLUE 5
 #define STARTS_RED 8
+#define START_IN_FRONT 4 /* of red: the one who is in reach on turn 1 */
 
 struct Starts
 {

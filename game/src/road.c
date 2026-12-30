@@ -303,8 +303,6 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
     for (i = 0; i < 5; i++)
         n[i] = (row[i] * strength + 50) / 100 + kind->shape[i];
 
-    n[0] += Dice_Roll(dice, 3) - 1;
-    n[1] += Dice_Roll(dice, 3) - 1;
     n[5] = (row[3] * strength + 50) / 100 / 3 + kind->shape[5];
 
     if (type == TEAM_KILLERS) /* thin, and out for a critical, which goes by skill */
@@ -312,6 +310,10 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
         n[0] -= KILLERS_LESS_HEALTH;
         n[4] += KILLERS_MORE_SKILL;
     }
+
+    /* Someone set up must still stand, and whoever steps forward must live. docs/devtools/STURDY_SIMS.md */
+    n[0] = (n[0] * RIVAL_HEALTH + 50) / 100 + Dice_Roll(dice, 3) - 1;
+    n[1] = (n[1] * RIVAL_ATTACK + 50) / 100 + Dice_Roll(dice, 3) - 1;
 
     CpuFill16(0, spawn, sizeof(*spawn));
     spawn->faction = FACTION_RED;

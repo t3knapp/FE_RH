@@ -69,8 +69,11 @@ void Run_FillArena(void)
 
     for (i = 0; i < muster.count; i++)
     {
-        muster.rivals[i].x = starts->red[i][0];
-        muster.rivals[i].y = starts->red[i][1];
+        /* The last of them stands in front, however many there are. The others wait further back */
+        const u8 * at = starts->red[i == muster.count - 1 ? START_IN_FRONT : i];
+
+        muster.rivals[i].x = at[0];
+        muster.rivals[i].y = at[1];
         Bout_Spawn(&muster.rivals[i]);
     }
 }

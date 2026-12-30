@@ -5,6 +5,7 @@ wrap SetGameOption Options_Set
 
 # menus.c
 replace RescueUsability Menus_NotOurs
+replace SupplyUsability Menus_NotOurs
 replace ItemSubMenu_IsTradeAvailable Menus_NotOurs
 replace ItemSubMenu_IsDiscardAvailable Menus_Discard
 replace MapMenu_SuspendCommand Menus_Suspend

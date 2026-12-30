@@ -10,6 +10,7 @@
 void Bout_Forget(void);
 void WriteSuspendPlayerIdle(void);
 
+/* Carrying, trading, and the original's store of gear, which knows nothing of the rack. */
 u8 Menus_NotOurs(const struct MenuItemDef * def, int number)
 {
     return MENU_NOTSHOWN;
