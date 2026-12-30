@@ -97,6 +97,7 @@ int Bar_PointsFor(int step); /* 1 to BAR_STEPS */
 int Challenge_Progress(int challenge, int * of);
 
 /* Start was pressed with Select held: the run that was suspended ends here. */
+void Trials_SeePaid(void); /* roar was spent */
 void Trials_GiveUp(void);
 
 /* ---------------------------------------------------------------- unlocks_page.c */

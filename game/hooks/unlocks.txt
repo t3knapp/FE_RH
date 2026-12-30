@@ -1,7 +1,7 @@
 # trials.c watches the fights of a run
 listen run_begin Trials_RunBegins
 listen bout_begin Trials_BoutBegins
-listen bout_end Trials_BoutEnds 5 # before anyone forgets what was so in the bout
+listen bout_end Trials_BoutEnds 4 # before anyone forgets what was so in the bout, the Crowdpleaser first
 listen bout_won Trials_BoutWon 90 # once everyone else has done what a win brings
 listen strike Trials_SeeStrike 10
 listen fall Trials_SeeFall 45     # before the crowd says who lives

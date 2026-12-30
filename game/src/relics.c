@@ -7,6 +7,7 @@
 #include "pasts.h"
 #include "weapons.h"
 #include "trouble.h"
+#include "unlocks.h"
 #include "crowd.h"
 #include "rules.h"
 #include "eventinfo.h"
@@ -239,6 +240,7 @@ void Relics_SeeStrike(struct Strike * strike)
         {
             gArms.gaveAll = TRUE;
             Crowd_Cheer(-AllOfIt());
+            Trials_SeePaid(); /* not Crowd_Pay: what a payment brings to others is not for this */
         }
         break;
     }

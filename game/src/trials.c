@@ -157,8 +157,12 @@ void Trials_BoutEnds(void)
     if (Bout_IsLost(NULL))
         RunEnds(FALSE);
     else if (Bout_IsWon(NULL))
+    {
         gTrials.manyPasts = ArePastsShared();
-    else if (gRun.won != 0) /* given up in the middle */
+        if (Standing() < gRun.size) /* some leave the sand without a fall, when its edge goes */
+            gTrials.fell = TRUE;
+    }
+    else if (gRun.won != 0 || Standing() == 0) /* given up in the middle, or the crowd let all of them live */
         RunEnds(FALSE);
 }
 

@@ -31,7 +31,7 @@ struct Record
     u32 optionsKept; /* 0 until they have changed any */
 
     /* unlocks.c */
-    u32 open[4]; /* a bit for each row of sLocks */
+    u32 open[4]; /* a bit for each row of gLocks */
     u32 told[4]; /* the same, once the player has read that it opened */
     u32 done;    /* a bit for each CHALLENGE_ */
     u16 points;  /* on the bar (B71) */
