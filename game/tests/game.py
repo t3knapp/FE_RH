@@ -73,7 +73,7 @@ class Unit:
         return not self.state & DEAD
 
 
-HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER")  # HOUSE_ in src/houses.h
+HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER", "CROWDPLEASER")  # HOUSE_ in src/houses.h
 
 
 class Game:
