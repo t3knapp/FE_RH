@@ -11,7 +11,7 @@ from game import TITLE, UNIT, Unit, constant, symbol
 
 STEEL_SWORD, STEEL_AXE = 0x03, 0x20
 VULNERARY = 0x6C
-HURT, HEALTH = 0, 0x13
+HURT, HEALTH, RANKS = 0, 0x13, 0x28
 NAMED, BIG_BOUT = 9, 6  # its place in struct Run, and the stop
 DEAD_AND_GONE = b"\x05\0\0\0"
 MATES, MATE = 24, 12  # in struct Run
@@ -191,6 +191,20 @@ class Rewards(Resting):
                     found += [bool(rare.search(half)) for row in wait_page(game).rows for half in row.split(", ")]
         self.assertLess(sum(early), len(early) // 5)
         self.assertGreater(sum(late), len(late) // 2)
+
+    def test_b97_a_team_with_one_kind_of_weapon_gets_no_better_ones(self) -> None:
+        """There are only four plain swords for six places. Something twice is better than something too good."""
+        rare = re.compile("Silver|Kill|Brave")
+        found: list[bool] = []
+        for seed in range(1, 5):
+            with Rest.at("LEVEL", seed=seed, prize="PACK") as game:
+                wait_page(game, "Growing")
+                game.write(game.unit_address("orsa") + RANKS, bytes([181, 0, 0, 0, 0, 0, 0, 0]))
+                game.press("A", 6)
+                wait_past(game, "LEVEL")
+                found += [bool(rare.search(half)) for row in wait_page(game).rows for half in row.split(", ")]
+        self.assertEqual(len(found), 24)
+        self.assertLess(sum(found), len(found) // 5)
 
     def test_b5_the_same_seed_offers_the_same(self) -> None:
         one, two = (all_rows(self.rest("REWARD", won=5, seed=7, prize="PACK")) for _ in range(2))

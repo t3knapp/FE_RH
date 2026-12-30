@@ -43,6 +43,13 @@ class Buying(Shopping):
                 self.assertEqual(rows[3], "Elixir 10")
                 self.assertTrue(all(int(row.split()[-1]) in CHEAPER for row in rows[:3]))
 
+    def test_b53_what_the_bigger_shop_adds_is_no_basic(self) -> None:
+        for won in (2, 5, 8):
+            for seed in range(1, 7):
+                with self.subTest(won=won, seed=seed), Rest.at("SHOP", won, seed) as game:
+                    pick(game, "Buy")
+                    self.assertFalse(set(wait_page(game, "Buy").rows[:3]) & set(BASICS))
+
     def test_b53_costs_no_action_and_never_runs_out(self) -> None:
         game = self.shop(money=6, page="Buy")
         for _ in range(2):
@@ -190,6 +197,16 @@ class Carrying(Shopping):
         pick(game, "Kesh")
         wait_page(game, "Hands and rack")
         self.assertEqual((rack(game), len(game.unit("kesh").items)), ([], 2))
+
+    def test_with_nothing_at_all_there_is_nothing_to_move(self) -> None:
+        game = self.shop()
+        for who in ("lord", "orsa", "kesh"):
+            hold(game, who)
+        before = [(u.person, u.job, u.stats, u.items) for u in game.units("blue")]
+        pick(game, "Hands and rack")
+        game.wait(20)
+        self.assertEqual(wait_page(game).title, "The shop")
+        self.assertEqual([(u.person, u.job, u.stats, u.items) for u in game.units("blue")], before)
 
     def test_two_full_hands_swap(self) -> None:
         game = self.shop()
