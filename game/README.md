@@ -21,7 +21,8 @@ The last one fetches the headers and source of the [decomp](https://github.com/F
 | Build | `python3 game/build.py path/to/game.gba` writes `game/build/the-roar.gba` and `the-roar.ups` |
 | Check everything | `python3 game/check.py path/to/game.gba` |
 | Play 20 fights by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py`, after a build. It looks for freezes |
-| Play 20 whole circuits by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py`, after a build. It also adds up money, gear, wounds and levels. About two and a half minutes |
+| Play 20 whole circuits by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py`, after a build. It also adds up money, gear, wounds and levels. About two and a half minutes. `random_circuits.py 12 0 late` plays 12 from fight 4 or 7 on, with strong builds, relics and charms |
+| Try 600 strong builds by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_builds.py`, after a build. Does each first strike do what the forecast said? About half a minute |
 | Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
 | Check without the game | `python3 game/check.py --no-game`, as GitHub does |
 
