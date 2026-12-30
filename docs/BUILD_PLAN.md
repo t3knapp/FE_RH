@@ -77,6 +77,15 @@ Each wave ends with a game Tyler can play. Pieces inside a wave run side by side
 
 Shared files (`game/build.py`, `game/src/roar.h`, `game/tests/game.py`) belong to the foundation. A piece that needs a change there keeps it small and says so in its PR. The join thread sorts out clashes.
 
+### How the pieces of a fight talk
+
+The four pieces of wave 1 run side by side, so what they tell each other is fixed first, in [game/src/fight.h](../game/src/fight.h) and `game/hooks/fight.txt`.
+
+- **1a owns the exchange:** every sum, every strike and the turn's start and end. It tells the others through moments. It puts those calls in and pushes them before its rules are finished, because 1b, 1c and 1d merge its branch as soon as they are there.
+- **1b owns the roar,** the encore, the sure critical and the verdict. **1c owns traps and the floor. 1d owns what rivals choose.**
+- Rivals weigh their attacks with the game's own practice battle, which goes through the same sums as the forecast. So 1d never copies a rule.
+- Until 1a's calls are there, start with what doesn't need them: the meter (1b), pillars and stripes (1c), stepping off marked tiles (1d).
+
 ## Branches and PRs
 
 - **Nothing is rebased, force-pushed or deleted.** Tyler's rules on the repository forbid it. Branches move forward by merging.

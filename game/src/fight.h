@@ -1,0 +1,77 @@
+#ifndef FIGHT_H
+#define FIGHT_H
+
+/* What the pieces of a fight tell each other, so that each can be built on its own. The moments are in
+   hooks/fight.txt. "Fills in" names the piece that keeps a value true. Everyone else only reads it. */
+
+#include "roar.h"
+#include "bmbattle.h"
+
+/* What our rules remember about someone on the sand. The game's own unit has no room for it. */
+struct Fighter
+{
+    u8 offBalance; /* 1a fills in */
+    u8 braced;     /* 1a */
+    u8 hasHitBack; /* 1a. During the other side's turn that is on */
+    u8 disarmed;   /* 1a. Their weapon was knocked loose */
+    u8 held;       /* 1c. Turns of their own that they still can't move */
+    u8 wounded;    /* 1b. Fell, and the crowd let them live */
+    u8 spare[2];
+};
+
+/* Never NULL. A unit past the 16th of its side shares the last place, so no fight may have more. */
+struct Fighter * Fighter_Of(struct Unit * unit);
+
+/* Tiles that the floor changes next. 1c fills in. One bit a tile, x from the lowest bit. */
+extern u32 gMarkedRows[24];
+#define IS_MARKED(x, y) ((gMarkedRows[y] >> (x)) & 1)
+
+/* moment blow: one side's numbers against the other, for the forecast, for the rivals' choices and for the
+   real thing alike, so all three agree. Listeners change the numbers. 1a tells it. */
+struct Blow
+{
+    struct BattleUnit * from;
+    struct BattleUnit * to;
+    s16 hit, damage, crit;
+    u8 alwaysHits;
+    u8 paidCrit; /* 1b sets it, with crit at 100 and alwaysHits */
+};
+
+/* moment strike: one strike is over, landed or not. It is told again for each strike. 1a tells it. */
+struct Strike
+{
+    struct Unit * from;
+    struct Unit * to;
+    u8 damage;
+    u8 landed;
+    u8 crit;
+    u8 paidCrit;
+    u8 hittingBack;
+    u8 felled;
+};
+
+enum
+{
+    HARM_STRIKE,
+    HARM_TRAP,
+    HARM_FLOOR,
+};
+
+/* moment fall: someone's health is 0, before they leave the sand. 1a tells it for strikes, 1c for the rest.
+   1b answers for our side: spared means that they live, and leave this fight. */
+struct Fall
+{
+    struct Unit * unit;
+    struct Unit * by; /* whose strike or trap, or NULL */
+    u8 how;           /* HARM_ */
+    u8 spared;
+};
+
+/* moment trap_sprung: a unit stepped on a hidden trap. 1c tells it. */
+struct Sprung
+{
+    struct Unit * unit;
+    struct Unit * by;
+};
+
+#endif
