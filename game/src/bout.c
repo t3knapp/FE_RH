@@ -18,6 +18,8 @@ RUN_DATA struct Bout gBout = { 0 };
 void Run_FillArena(void);
 void Run_Won(void);
 bool Run_IsLast(void);
+void Place_Draw(void);
+void Place_Open(ProcPtr scene);
 
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_WonInRun[];
@@ -189,8 +191,11 @@ void Bout_NobodyLeft(void)
     _EvtParams2(EVT_LIST_CMD_E, (flag)), (EventListScr)(scene), (EventListScr)(func),
 
 static CONST_DATA EventListScr Scene_Opening[] = {
-    FADI(4) /* the screen is black already, but figures would stand on it. The game fades in by itself */
+    FADI(4) /* the screen is black already, but figures would stand on it */
     ASMC(Bout_Load)
+    ASMC(Place_Draw)
+    FADU(4)
+    ASMC(Place_Open)
     ENDA
 };
 

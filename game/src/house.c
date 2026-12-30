@@ -1,0 +1,329 @@
+/* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
+
+#include "page.h"
+#include "road.h"
+#include "bmitem.h"
+
+/* ---------------------------------------------------------------- the house. Only the Warlord has moved in so far */
+
+static int House_Count(void)
+{
+    return 1;
+}
+
+static void House_Row(int row)
+{
+    Say(MSG_HOUSE_WARLORD);
+}
+
+static void House_About(int row)
+{
+    Say(MSG_HOUSE_WARLORD_POWER);
+    SayLine(1);
+    SayColor(TEXT_COLOR_SYSTEM_GRAY);
+    Say(MSG_HOUSE_NO_POWER_YET);
+}
+
+static int House_Pick(ProcPtr proc, int row)
+{
+    gRun.house = row;
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageHouse = {
+    .title = MSG_HOUSE_TITLE,
+    .count = House_Count,
+    .row = House_Row,
+    .about = House_About,
+    .pick = House_Pick,
+};
+
+void Start_House(ProcPtr proc)
+{
+    Page_Open(&sPageHouse, proc);
+}
+
+/* ---------------------------------------------------------------- the weapon */
+
+/* The noble is an ordinary Lord with any weapon. But the original can only draw a Lord with a sword, so with
+   another one they look like the class that carries it. */
+static CONST_DATA struct
+{
+    u8 item;
+    u8 job;
+    u16 about;
+} sWeapons[] = {
+    { ITEM_SWORD_STEEL, JOB_LORD, MSG_WEAPON_SWORD },
+    { ITEM_LANCE_STEEL, JOB_SPEAR, MSG_WEAPON_LANCE },
+    { ITEM_AXE_STEEL, JOB_CRUSHER, MSG_WEAPON_AXE },
+    { ITEM_BOW_STEEL, JOB_ARCHER, MSG_WEAPON_BOW },
+};
+
+static int Weapon_Count(void)
+{
+    return ARRAY_COUNT(sWeapons);
+}
+
+static void Weapon_Row(int row)
+{
+    SayItem(MakeNewItem(sWeapons[row].item));
+}
+
+static void SayNumbers(int item)
+{
+    Say(MSG_WEAPON_MIGHT);
+    SayNumber(GetItemMight(item));
+    SayAt(56);
+    Say(MSG_WEAPON_HIT);
+    SayNumber(GetItemHit(item));
+    SayAt(104);
+    Say(MSG_WEAPON_USES);
+    SayNumber(GetItemUses(item));
+}
+
+static void Weapon_About(int row)
+{
+    SayNumbers(MakeNewItem(sWeapons[row].item));
+    SayLine(1);
+    Say(sWeapons[row].about);
+}
+
+static int Weapon_Pick(ProcPtr proc, int row)
+{
+    const struct ClassData * lord = GetClassData(JOB_LORD);
+    struct Unit * unit = Team_Add(PID_LORD, sWeapons[row].job);
+
+    unit->maxHP = unit->curHP = lord->baseHP;
+    unit->pow = lord->basePow;
+    unit->skl = lord->baseSkl;
+    unit->spd = lord->baseSpd;
+    unit->def = lord->baseDef;
+    unit->res = lord->baseRes;
+    UnitAddItem(unit, MakeNewItem(sWeapons[row].item));
+
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageWeapon = {
+    .title = MSG_WEAPON_TITLE,
+    .count = Weapon_Count,
+    .row = Weapon_Row,
+    .about = Weapon_About,
+    .pick = Weapon_Pick,
+};
+
+void Start_Weapon(ProcPtr proc)
+{
+    Page_Open(&sPageWeapon, proc);
+}
+
+/* ---------------------------------------------------------------- the fighters */
+
+#define OFFERS 5
+#define TAKES 2
+
+struct Offers
+{
+    u8 people[OFFERS]; /* PID_ */
+    u8 taken[TAKES];   /* rows, in the order they were taken */
+    u8 count;          /* of taken */
+};
+
+/* Tests read it. */
+SCRATCH_DATA struct Offers gOffers = { 0 };
+
+static const struct Recruit * Offered(int row)
+{
+    int i = 0;
+
+    while (gRoster[i].person != gOffers.people[row])
+        i++;
+
+    return &gRoster[i];
+}
+
+static bool IsTaken(int row)
+{
+    int i;
+
+    for (i = 0; i < gOffers.count; i++)
+        if (gOffers.taken[i] == row)
+            return TRUE;
+
+    return FALSE;
+}
+
+static int Fighters_Count(void)
+{
+    return OFFERS + 1;
+}
+
+static void Fighters_Row(int row)
+{
+    if (row == OFFERS)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GOLD);
+        Say(gOffers.count == 0 ? MSG_FIGHTERS_ALONE : MSG_FIGHTERS_GO);
+        return;
+    }
+
+    SayColor(IsTaken(row) ? TEXT_COLOR_SYSTEM_GREEN : gOffers.count == TAKES ? TEXT_COLOR_SYSTEM_GRAY : TEXT_COLOR_SYSTEM_WHITE);
+    Say(GetCharacterData(gOffers.people[row])->nameTextId);
+    SayAt(48);
+    Say(GetClassData(Offered(row)->job)->nameTextId);
+}
+
+static void Fighters_About(int row)
+{
+    const struct ClassData * job;
+
+    if (row == OFFERS)
+    {
+        Say(MSG_FIGHTERS_GO_HELP);
+        SayLine(1);
+        Say(MSG_FIGHTERS_BACK_HELP);
+        return;
+    }
+
+    job = GetClassData(Offered(row)->job);
+    Say(MSG_STATS_POWER);
+    SayNumber(job->basePow);
+    SayAt(72);
+    Say(MSG_STATS_SKILL);
+    SayNumber(job->baseSkl);
+    SayAt(144);
+    Say(MSG_STATS_SPEED);
+    SayNumber(job->baseSpd);
+    SayLine(1);
+    Say(MSG_STATS_DEFENSE);
+    SayNumber(job->baseDef);
+    SayAt(72);
+    Say(MSG_STATS_RESISTANCE);
+    SayNumber(job->baseRes);
+    SayAt(144);
+    Say(MSG_STATS_MOVE);
+    SayNumber(job->baseMov);
+}
+
+/* Somebody to draw a face of. They are on no team. */
+static struct Unit * Meet(int row)
+{
+    SCRATCH_DATA static struct Unit sGuest = { 0 };
+
+    ClearUnit(&sGuest);
+    sGuest.pCharacterData = GetCharacterData(gOffers.people[row]);
+    sGuest.pClassData = GetClassData(Offered(row)->job);
+
+    return &sGuest;
+}
+
+static void Fighters_Beside(int row)
+{
+    int i;
+
+    if (row == OFFERS)
+        return;
+
+    SayFace(Meet(row));
+    Say(MSG_STATS_HEALTH);
+    SayNumber(GetClassData(Offered(row)->job)->baseHP);
+
+    for (i = 0; i < 2; i++)
+        if (Offered(row)->items[i] != 0)
+        {
+            SayLine(3 + i);
+            SayItem(MakeNewItem(Offered(row)->items[i]));
+        }
+}
+
+static void GiveBack(int row)
+{
+    if (gOffers.taken[0] == row)
+        gOffers.taken[0] = gOffers.taken[1];
+
+    gOffers.count--;
+}
+
+static int Fighters_Pick(ProcPtr proc, int row)
+{
+    if (row == OFFERS)
+        return PAGE_CLOSES;
+
+    if (IsTaken(row))
+    {
+        GiveBack(row);
+        return PAGE_STAYS;
+    }
+
+    if (gOffers.count == TAKES)
+        return PAGE_REFUSES;
+
+    gOffers.taken[gOffers.count++] = row;
+
+    while (row < OFFERS && (IsTaken(row) || gOffers.count == TAKES))
+        row++;
+
+    Page_GoTo(row);
+
+    return PAGE_STAYS;
+}
+
+static CONST_DATA struct Page sPageFighters = {
+    .title = MSG_FIGHTERS_TITLE,
+    .side = TRUE,
+    .count = Fighters_Count,
+    .row = Fighters_Row,
+    .about = Fighters_About,
+    .beside = Fighters_Beside,
+    .pick = Fighters_Pick,
+};
+
+static void Fighters_Meet(ProcPtr proc)
+{
+    struct Dice dice;
+    u8 left[ROSTER_MOST];
+    int i, count = gRosterSize;
+
+    CpuFill16(0, &gOffers, sizeof(gOffers));
+    Dice_Start(&dice, ROLL_FIGHTERS, 0);
+
+    for (i = 0; i < count; i++)
+        left[i] = gRoster[i].person;
+
+    for (i = 0; i < OFFERS; i++)
+    {
+        int which = Dice_Roll(&dice, count);
+
+        gOffers.people[i] = left[which];
+        left[which] = left[--count];
+    }
+
+    Page_Open(&sPageFighters, proc);
+}
+
+static void Fighters_Join(ProcPtr proc)
+{
+    int i, j;
+
+    for (i = 0; i < gOffers.count; i++)
+    {
+        const struct Recruit * recruit = Offered(gOffers.taken[i]);
+        struct Unit * unit = Team_Add(recruit->person, recruit->job);
+
+        for (j = 0; j < 2; j++)
+            if (recruit->items[j] != 0)
+                UnitAddItem(unit, MakeNewItem(recruit->items[j]));
+    }
+}
+
+static CONST_DATA struct ProcCmd sProc_Fighters[] = {
+    PROC_CALL(Fighters_Meet),
+    PROC_YIELD,
+    PROC_CALL(Fighters_Join),
+    PROC_END
+};
+
+void Start_Fighters(ProcPtr proc)
+{
+    Proc_StartBlocking(sProc_Fighters, proc);
+}

@@ -1,0 +1,15 @@
+# place.c
+
+## PLACE_WHO
+Choose who moves.
+
+## PLACE_WHERE
+Choose where they stand.
+
+## PLACE_FIGHT_HELP
+Begin the bout as you
+stand now.
+
+## PLACE_TRADE_HELP
+Move someone to another of
+your starting places.

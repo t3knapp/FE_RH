@@ -52,6 +52,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 2a Run and road
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The road map | The original's stone wall, figures of the class a team is known for, item pictures for prizes and dotted ways | A map of its own, with pictures for the six kinds of prize and the seven kinds of team |
+| Prizes on the map | Crest: recruit. Book: training. Key: pack. Red gem: elite pack. Bottle: supplies. Gold gem: your choice | See above |
+| Fire Lanes, the Cistern, the Lion's Chain, the Sinking Floor, the Trophy Hall | The Colonnade's sand and walls, with plain blocks of wall | A look for each, with the moving floors of 4a |
+| A noble with a lance, axe or bow | The figure and moves of the Spear, Crusher or Archer | A noble who can hold each weapon |
+| Teval, Ystra, Cael, Moth, Sen, Vey, Dunmar | Faces of the original cast | Faces of their own |
+
 ## 2b Rests, rewards and shop
 
 ## 2c Loot, captains, the Collector

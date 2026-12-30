@@ -1,0 +1,439 @@
+/* A full screen with a list to pick from. page.h tells how to make one. */
+
+#include "page.h"
+#include "run.h"
+#include "bm.h"
+#include "bmio.h"
+#include "bmitem.h"
+#include "bmlib.h"
+#include "bmshop.h"
+#include "ctc.h"
+#include "face.h"
+#include "fontgrp.h"
+#include "hardware.h"
+#include "icon.h"
+#include "soundwrapper.h"
+#include "prepscreen.h"
+#include "sysutil.h"
+#include "uiutils.h"
+#include "constants/songs.h"
+
+#define ROWS 5
+#define ABOUT_LINES 2
+#define SIDE_LINES 5
+
+/* Everything in tiles of 8 dots */
+#define LIST_TOP 2
+#define LIST_HIGH 12
+#define LIST_WIDE 30
+#define LIST_NARROW 20
+#define ABOUT_TOP 14
+#define ABOUT_HIGH 6
+
+#define ICON_WIDE 2
+#define ROW_LEFT (2 + ICON_WIDE)
+#define TITLE_WIDE 16
+#define ABOUT_WIDE 27
+#define SIDE_WIDE 8
+
+#define FACE_TILE 0x270
+#define FACE_COLORS 2
+#define ARROW_TILE 0x240
+#define ARROW_COLORS 3
+
+/* Each line is kept as letters too, for tests to read */
+#define LINES (1 + ROWS + ABOUT_LINES + SIDE_LINES)
+#define LINE_TITLE 0
+#define LINE_ROWS 1
+#define LINE_ABOUT (LINE_ROWS + ROWS)
+#define LINE_SIDE (LINE_ABOUT + ABOUT_LINES)
+#define LETTERS 48
+
+struct PageSeen
+{
+    u8 at, top, count;
+    u8 ready; /* waits for a button */
+    char lines[LINES][LETTERS];
+};
+
+SCRATCH_DATA struct PageSeen gPageSeen = { 0 };
+SCRATCH_DATA static struct Text sTexts[LINES] = { 0 };
+SCRATCH_DATA static u8 sLine = 0, sFirstLine = 0, sColor = 0, sStartAt = 0, sGoTo = 0;
+
+struct PageProc
+{
+    /* 00 */ PROC_HEADER;
+    /* 2C */ const struct Page * page;
+    /* 30 */ int at, top;
+};
+
+/* ---------------------------------------------------------------- saying things */
+
+static u16 * LinePlace(int line)
+{
+    if (line == LINE_TITLE)
+        return TILEMAP_LOCATED(gBG0TilemapBuffer, 1, 0);
+    if (line < LINE_ABOUT)
+        return TILEMAP_LOCATED(gBG0TilemapBuffer, ROW_LEFT, LIST_TOP + 1 + (line - LINE_ROWS) * 2);
+    if (line < LINE_SIDE)
+        return TILEMAP_LOCATED(gBG0TilemapBuffer, 2, ABOUT_TOP + 1 + (line - LINE_ABOUT) * 2);
+
+    return TILEMAP_LOCATED(gBG0TilemapBuffer, LIST_NARROW + 1, LIST_TOP + 1 + (line - LINE_SIDE) * 2);
+}
+
+static void Record(const char * words)
+{
+    char * line = gPageSeen.lines[sLine];
+    int i = 0;
+
+    while (i < LETTERS - 1 && line[i] != 0)
+        i++;
+    while (i < LETTERS - 1 && *words != 0 && *words != 1)
+        line[i++] = *words++;
+
+    line[i] = 0;
+}
+
+static void StartLine(int line)
+{
+    sLine = line;
+    sColor = TEXT_COLOR_SYSTEM_WHITE;
+    Text_SetCursor(&sTexts[line], 0);
+}
+
+static void SayWords(const char * words)
+{
+    Text_SetColor(&sTexts[sLine], sColor);
+    Text_DrawString(&sTexts[sLine], words);
+    Record(words);
+}
+
+void SayLine(int line)
+{
+    StartLine(sFirstLine + line);
+}
+
+void SayColor(int color)
+{
+    sColor = color;
+}
+
+void SayAt(int x)
+{
+    Text_SetCursor(&sTexts[sLine], x);
+    Record(" ");
+}
+
+void Say(int message)
+{
+    SayWords(GetStringFromIndex(message));
+}
+
+static char * Digits(int number, char * end)
+{
+    *--end = 0;
+
+    do
+        *--end = '0' + number % 10;
+    while ((number /= 10) != 0);
+
+    return end;
+}
+
+void SayNumber(int number)
+{
+    char digits[8];
+
+    SayWords(Digits(number, digits + sizeof(digits)));
+}
+
+void SayItem(int item)
+{
+    if (sLine >= LINE_ROWS && sLine < LINE_ABOUT && Text_GetCursor(&sTexts[sLine]) == 0)
+        DrawIcon(LinePlace(sLine) - ICON_WIDE, GetItemIconId(item), 0x4000);
+
+    SayWords(GetItemName(item));
+}
+
+/* The list's last column. The box at the side makes it narrower. */
+SCRATCH_DATA static u8 sListWide = 0;
+
+void SayPrice(int coins)
+{
+    char digits[8];
+
+    PutNumber(LinePlace(sLine) - ROW_LEFT + sListWide - 3,
+        sColor == TEXT_COLOR_SYSTEM_GRAY ? TEXT_COLOR_SYSTEM_GRAY : TEXT_COLOR_SYSTEM_BLUE, coins);
+    Record(" ");
+    Record(Digits(coins, digits + sizeof(digits)));
+}
+
+void SayName(struct Unit * unit)
+{
+    SayWords(GetStringFromIndex(unit->pCharacterData->nameTextId));
+}
+
+void SayFace(struct Unit * unit)
+{
+    PutFaceChibi(GetUnitPortraitId(unit), LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
+    SayLine(2);
+}
+
+/* ---------------------------------------------------------------- the screen */
+
+static void SetUpScreen(void)
+{
+    SetupBackgrounds(0);
+    SetWinEnable(0, 0, 0);
+    SetBlendConfig(0, 0, 0, 0);
+
+    gLCDControlBuffer.bg0cnt.priority = 0;
+    gLCDControlBuffer.bg1cnt.priority = 1;
+    gLCDControlBuffer.bg2cnt.priority = 2;
+    gLCDControlBuffer.bg3cnt.priority = 3;
+
+    ResetFaces();
+    LoadUiFrameGraphics();
+    LoadObjUIGfx();
+    LoadIconPalettes(4);
+    UnpackUiVArrowGfx(ARROW_TILE, ARROW_COLORS);
+}
+
+static void MakeTexts(void)
+{
+    int i;
+
+    ResetText();
+    ResetIconGraphics_();
+
+    InitText(&sTexts[LINE_TITLE], TITLE_WIDE);
+    for (i = 0; i < ROWS; i++)
+        InitText(&sTexts[LINE_ROWS + i], sListWide - ROW_LEFT - 1);
+    for (i = 0; i < ABOUT_LINES; i++)
+        InitText(&sTexts[LINE_ABOUT + i], ABOUT_WIDE);
+    for (i = 0; i < SIDE_LINES; i++)
+        InitText(&sTexts[LINE_SIDE + i], SIDE_WIDE);
+}
+
+static void DrawAll(struct PageProc * proc)
+{
+    const struct Page * page = proc->page;
+    int i, coins;
+
+    sListWide = page->side ? LIST_NARROW : LIST_WIDE;
+    gPageSeen.count = page->count();
+
+    if (proc->at >= gPageSeen.count)
+        proc->at = gPageSeen.count - 1;
+    if (proc->top > proc->at)
+        proc->top = proc->at;
+    if (proc->top < proc->at - (ROWS - 1))
+        proc->top = proc->at - (ROWS - 1);
+    if (proc->top > 0 && proc->top > gPageSeen.count - ROWS)
+        proc->top = gPageSeen.count > ROWS ? gPageSeen.count - ROWS : 0;
+
+    CpuFill16(0, gPageSeen.lines, sizeof(gPageSeen.lines));
+    gPageSeen.at = proc->at;
+    gPageSeen.top = proc->top;
+
+    BG_Fill(gBG0TilemapBuffer, 0);
+    BG_Fill(gBG1TilemapBuffer, 0);
+    MakeTexts();
+
+    DrawUiFrame2(0, LIST_TOP, sListWide, LIST_HIGH, 0);
+    if (page->side)
+        DrawUiFrame2(LIST_NARROW, LIST_TOP, LIST_WIDE - LIST_NARROW, LIST_HIGH, 0);
+    DrawUiFrame2(0, ABOUT_TOP, LIST_WIDE, ABOUT_HIGH, 0);
+
+    StartLine(LINE_TITLE);
+    Say(page->title);
+    PutText(&sTexts[LINE_TITLE], LinePlace(LINE_TITLE));
+
+    coins = gRun.coins;
+    PutNumber(TILEMAP_LOCATED(gBG0TilemapBuffer, 27, 0), TEXT_COLOR_SYSTEM_BLUE, coins);
+    PutSpecialChar(TILEMAP_LOCATED(gBG0TilemapBuffer, 28, 0), TEXT_COLOR_SYSTEM_GOLD, TEXT_SPECIAL_G);
+
+    for (i = 0; i < ROWS && proc->top + i < gPageSeen.count; i++)
+    {
+        StartLine(LINE_ROWS + i);
+        PutText(&sTexts[LINE_ROWS + i], LinePlace(LINE_ROWS + i)); /* first, for prices go on top */
+        page->row(proc->top + i);
+    }
+
+    sFirstLine = LINE_ABOUT;
+    SayLine(0);
+    page->about(proc->at);
+    for (i = 0; i < ABOUT_LINES; i++)
+        PutText(&sTexts[LINE_ABOUT + i], LinePlace(LINE_ABOUT + i));
+
+    if (page->side)
+    {
+        for (i = 0; i < SIDE_LINES; i++)
+            PutText(&sTexts[LINE_SIDE + i], LinePlace(LINE_SIDE + i));
+        sFirstLine = LINE_SIDE;
+        SayLine(0);
+        page->beside(proc->at);
+    }
+
+    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
+}
+
+/* ---------------------------------------------------------------- opening, moving, closing */
+
+static CONST_DATA struct ProcCmd sProc_Page[];
+
+/* Opened by another page, which has made the screen already */
+static bool IsOnPage(struct PageProc * proc)
+{
+    struct Proc * parent = proc->proc_parent;
+
+    return !PROC_IS_ROOT(parent) && parent->proc_script == sProc_Page;
+}
+
+static void Page_Begins(struct PageProc * proc)
+{
+    proc->at = sStartAt;
+    proc->top = 0;
+    sStartAt = 0;
+
+    if (IsOnPage(proc))
+        return;
+
+    SetUpScreen();
+    StartMuralBackground(proc, 0, -1);
+    DrawAll(proc);
+    NewFadeIn(16, proc);
+}
+
+enum
+{
+    AGAIN,
+    CLOSING,
+};
+
+static void Page_Draws(struct PageProc * proc)
+{
+    if (proc->page->isOver != NULL && proc->page->isOver())
+        Proc_Goto(proc, CLOSING);
+    else
+        DrawAll(proc);
+}
+
+static bool Page_IsFading(struct PageProc * proc)
+{
+    return FadeInExists();
+}
+
+static void Move(struct PageProc * proc, int by)
+{
+    int at = proc->at + by;
+
+    /* From end to end only with a fresh press, so that holding the button stops there */
+    if (at < 0 || at >= gPageSeen.count)
+    {
+        if (!(gKeyStatusPtr->newKeys & (DPAD_UP | DPAD_DOWN)))
+            return;
+        at = at < 0 ? gPageSeen.count - 1 : 0;
+    }
+
+    if (at == proc->at)
+        return;
+
+    proc->at = at;
+    PlaySoundEffect(SONG_SE_SYS_CURSOR_UD1);
+    DrawAll(proc);
+}
+
+static void Page_Waits(struct PageProc * proc)
+{
+    int answer;
+
+    gPageSeen.ready = TRUE;
+    DisplayUiHand(12, (LIST_TOP + 1 + (proc->at - proc->top) * 2) * 8);
+
+    if (proc->top > 0)
+        DisplayUiVArrow(sListWide * 4 - 8, LIST_TOP * 8 - 2, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, TRUE);
+    if (proc->top + ROWS < gPageSeen.count)
+        DisplayUiVArrow(sListWide * 4 - 8, ABOUT_TOP * 8 - 6, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, FALSE);
+
+    if (gKeyStatusPtr->repeatedKeys & DPAD_UP)
+        Move(proc, -1);
+    else if (gKeyStatusPtr->repeatedKeys & DPAD_DOWN)
+        Move(proc, 1);
+
+    if (gKeyStatusPtr->newKeys & A_BUTTON)
+    {
+        sGoTo = proc->at;
+        answer = proc->page->pick(proc, proc->at);
+        proc->at = sGoTo;
+    }
+    else if ((gKeyStatusPtr->newKeys & B_BUTTON) && proc->page->back != NULL)
+        answer = proc->page->back(proc);
+    else
+        return;
+
+    gPageSeen.ready = FALSE;
+    PlaySoundEffect(answer == PAGE_REFUSES || !(gKeyStatusPtr->newKeys & A_BUTTON)
+        ? SONG_SE_SYS_WINDOW_CANSEL1 : SONG_SE_SYS_WINDOW_SELECT1);
+    Proc_Goto(proc, answer == PAGE_CLOSES ? CLOSING : AGAIN);
+}
+
+static void Page_Closes(struct PageProc * proc)
+{
+    if (!IsOnPage(proc))
+        NewFadeOut(16, proc);
+}
+
+static bool Page_IsFadingOut(struct PageProc * proc)
+{
+    return FadeOutExists();
+}
+
+static void Page_Ends(struct PageProc * proc)
+{
+    if (IsOnPage(proc))
+        return;
+
+    EndMuralBackground();
+    BG_Fill(gBG0TilemapBuffer, 0);
+    BG_Fill(gBG1TilemapBuffer, 0);
+    BG_Fill(gBG3TilemapBuffer, 0);
+    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT | BG3_SYNC_BIT);
+}
+
+static CONST_DATA struct ProcCmd sProc_Page[] = {
+    PROC_YIELD, /* Page_Open says which page it is after this starts */
+    PROC_CALL(Page_Begins),
+    PROC_WHILE(Page_IsFading),
+PROC_LABEL(AGAIN),
+    PROC_CALL(Page_Draws),
+    PROC_YIELD, /* or the press that opened it would pick its first row too */
+    PROC_REPEAT(Page_Waits),
+PROC_LABEL(CLOSING),
+    PROC_CALL(Page_Closes),
+    PROC_WHILE(Page_IsFadingOut),
+    PROC_CALL(Page_Ends),
+    PROC_END
+};
+
+void Page_Open(const struct Page * page, ProcPtr parent)
+{
+    struct PageProc * proc = Proc_StartBlocking(sProc_Page, parent);
+
+    proc->page = page;
+}
+
+void Page_StartAt(int row)
+{
+    sStartAt = row;
+}
+
+void Page_GoTo(int row)
+{
+    sGoTo = row;
+}
+
+int Page_CloseAlways(ProcPtr proc)
+{
+    return PAGE_CLOSES;
+}
