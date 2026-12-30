@@ -39,6 +39,8 @@ Still, both things you can buy cost 3, so keeping 5 for your fallen means having
 | Switch | 1 roar: two neighbors trade places | Tanks with archers or mages |
 | Arm Me | 2 roar, once a fight: pick a weapon or healing, and it lands next turn | Special weapons, the Beastmaster |
 
+*In the game, the last row of the Chant menu, "What they do", opens a page with all you own. Each move shows its price in the menu.*
+
 **Cheaper or stronger**
 
 | Chant | Effect | Who wants it |

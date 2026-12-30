@@ -23,8 +23,15 @@ struct Crowd
 
 extern struct Crowd gCrowd;
 
-/* Changes the roar, within its limits. */
-void Crowd_Cheer(int change);
+/* Changes the roar, within its limits. One attack of ours never pays more than ATTACK_PAYS in all (B7). */
+int Crowd_Cheer(int change); /* by how much it did change */
+
+/* The same, on top of what the attack may pay: a finished captain */
+int Crowd_CheerOnTop(int change);
+
+/* Someone is about to do what the player or the rival chose. */
+void Crowd_ActionBegins(void);
+void Crowd_ActionEnds(ProcPtr proc);
 
 /* Spend roar, because the player chose to. moment roar_paid follows. */
 void Crowd_Pay(int points);

@@ -10,6 +10,7 @@
 #include "beasts.h"
 #include "classes.h"
 #include "crowdpleaser.h"
+#include "crowd.h"
 #include "pasts.h"
 #include "quirks.h"
 #include "relics.h"
@@ -25,7 +26,6 @@
 
 #define TWICE 4             /* this much faster strikes twice */
 #define EASY_CRIT 30        /* more chance of a critical against someone off balance */
-#define MOST_CRIT 75        /* nobody gets a better chance than this for free */
 #define DISARMED_ATTACK 4   /* what a loose weapon costs */
 
 SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
@@ -183,8 +183,8 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
     if (blow->hit < 0)
         blow->hit = 0;
 
-    if (blow->crit > MOST_CRIT && !blow->paidCrit)
-        blow->crit = MOST_CRIT;
+    if (!blow->paidCrit && blow->crit > Crit_Most(&from->unit))
+        blow->crit = Crit_Most(&from->unit);
 
     if (blow->crit < 0)
         blow->crit = 0;
@@ -516,6 +516,7 @@ u32 Rules_Act(ProcPtr proc)
 {
     struct Fighter * fighter = Fighter_Of(GetUnit(gActionData.subjectIndex));
 
+    Crowd_ActionBegins();
     fighter->offBalance = FALSE;
 
     if (gActionData.unitActionType != UNIT_ACTION_WAIT)

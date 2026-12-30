@@ -90,6 +90,13 @@ s8 Trouble_PutMarks(struct Unit * unit)
         count++;
     }
 
+    /* A Mage's own burn is no trouble, but it is a small fire all the same. Someone who burns has that mark already */
+    if (fighter->singed && !fighter->burning)
+    {
+        PutPicture(unit->xPos, unit->yPos, 9 - count / 2 * 8, count % 2 * 8 - 2, PICTURE_FIRE);
+        count++;
+    }
+
     if (fighter->elementHits != 0)
     {
         PutPicture(unit->xPos, unit->yPos, -2, 7, PICTURE_FIRE + fighter->element - ELEMENT_FIRE);
@@ -120,6 +127,11 @@ void Trouble_PutRest(s8 any)
 }
 
 /* ------------------------------------------------------------------------------------------------ words */
+
+int Element_Name(int element)
+{
+    return element == ELEMENT_FIRE ? MSG_FIRE : element == ELEMENT_FROST ? MSG_FROST : MSG_SPARK;
+}
 
 /* The stat screen's line, and the small window's while choosing someone. */
 char * Trouble_Name(struct Unit * unit)

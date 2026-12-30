@@ -49,6 +49,7 @@ int Gear_TierOf(int item);
 int Gear_Price(int item);
 int Gear_MendPrice(int item); /* 0 if nothing is worn */
 u16 * Gear_Worn(int row);
+struct Unit * Gear_WornBy(int row); /* who carries it, or NULL for the rack */
 int Gear_WornCount(void);
 
 /* A tier for a reward from this fight, 1 to 8, by the table in docs/arena/REWARDS.md. */

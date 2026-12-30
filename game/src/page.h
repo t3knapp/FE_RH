@@ -43,6 +43,10 @@ void Page_GoTo(int row);
 
 int Page_CloseAlways(ProcPtr proc);
 
+/* From a menu over the map: the arena goes dark, open opens a page on proc, and once it is closed the map is back.
+   Answer the menu with what this answers. */
+u8 Page_FromMap(void (*open)(ProcPtr proc));
+
 void SayLine(int line);
 /* TEXT_COLOR_SYSTEM_, or red for relics. A line with red can't have green in it too: they share their place. */
 #define COLOR_RELIC 0x80

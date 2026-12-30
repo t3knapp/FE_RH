@@ -21,7 +21,7 @@
 #include "variables.h"
 #include "constants/songs.h"
 
-#define SOLID 5 /* a hit counts from a fifth of somebody's health on */
+#define SOLID 3 /* a hit counts from a third of somebody's health on */
 #define HIT_COSTS 2
 #define CRIT_COSTS 3
 #define BERSERKER_ROAR 8

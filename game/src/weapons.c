@@ -3,6 +3,7 @@
 #include "weapons.h"
 #include "bosses.h"
 #include "crowdpleaser.h"
+#include "builds.h"
 #include "relics.h"
 #include "quirks.h"
 #include "charms.h"
@@ -331,6 +332,7 @@ s8 Weapon_KnockLoose(struct Unit * unit)
 
     EquipUnitItemSlot(unit, slot);
     Fighter_Of(unit)->disarmed = TRUE;
+    News_Say(unit, MSG_KNOCKED_LOOSE, 0);
     return TRUE;
 }
 

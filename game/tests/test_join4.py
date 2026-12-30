@@ -5,7 +5,8 @@ import unittest
 
 from fighting import Fight
 from keeping import BeastFight
-from resting import Page, page, too_long
+from resting import Page, page, too_long, wait_page
+from test_crowdpleaser import Bar
 from test_floor import Floor
 from test_moving import Moving, ring
 from test_run import RunTest
@@ -333,6 +334,38 @@ class Resistance(RoadTest):
                                 self.assertLessEqual(resistance, defense / 2)
                         met.add(rival.who)
         self.assertLessEqual({"rival", "rival_guard"}, met)
+
+
+class CrowdGuide(Bar):
+    """What the guide of the map's menu says in the house that lives off the roar"""
+
+    def test_b100_the_guide_tells_this_houses_rules(self) -> None:
+        self.bout()
+        self.game.map_menu()
+        self.game.choose("Guide")
+        self.game.choose("Rules")
+        told = ""
+        for _ in range(wait_page(self.game, "Rules").count):
+            name = wait_page(self.game, "Rules").row
+            self.assertEqual(too_long(self.game), [], name)
+            self.game.press("A", 30)
+            for _ in range(wait_page(self.game, name).count):
+                self.assertEqual(too_long(self.game), [], name)
+                seen = wait_page(self.game, name)
+                told += f"{name}: {seen.row}: {' '.join(seen.about)}\n"
+                self.game.press("D", 6)
+            self.game.press("B", 30)
+            self.game.press("D", 6)
+        for line in (
+            "It is one for all: Whoever is hit",
+            "What it loses: 2 a hit, 3 a critical",
+            "Encore, 2:",
+            "Sure critical, 2:",
+            "less than a third of",
+            "Spare them: Costs 2 roar",
+        ):
+            self.assertIn(line, told)
+        self.assertNotIn("With 5 roar", told)
 
 
 if __name__ == "__main__":

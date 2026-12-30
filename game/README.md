@@ -26,6 +26,7 @@ The last one fetches the headers and source of the [decomp](https://github.com/F
 | Try 600 strong builds by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_builds.py`, after a build. Does each first strike do what the forecast said? About half a minute |
 | Measure how often fights are won | `python3 game/tests/measure.py path/to/game.gba runs 48`, then the same with `big 2`. A computer player plays whole first circuits in a build of its own. See [CIRCUIT_1_REAL.md](../docs/devtools/CIRCUIT_1_REAL.md) |
 | Measure how often each boss is beaten | `python3 bosses.py 24 --kind typical --rule misses --save teams.json` in `devtools/fightsim`, then `FE8_ROM=path/to/game.gba python3 game/tests/measure_bosses.py teams.json 24`, after a build. About a quarter of an hour. See [BOSS_FIGHTS.md](../docs/devtools/BOSS_FIGHTS.md) |
+| Compare a strong team with an ordinary one | `FE8_ROM=path/to/game.gba python3 game/tests/strong_team.py 24 3 5 8`, after `measure.py path/to/game.gba runs 1`. About a minute and a half for each bout number. See [STRONG_TEAMS_REAL.md](../docs/devtools/STRONG_TEAMS_REAL.md) |
 | Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
 | Check without the game | `python3 game/check.py --no-game`, as GitHub does |
 

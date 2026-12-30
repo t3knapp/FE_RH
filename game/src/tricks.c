@@ -4,6 +4,7 @@
 #include "tricks.h"
 #include "consumables.h"
 #include "trouble.h"
+#include "builds.h"
 #include "classes.h"
 #include "floor.h"
 #include "bm.h"
@@ -69,9 +70,15 @@ void Tricks_Do(void)
     if (trick.element == ELEMENT_NONE)
         Trouble_Give(trick.to, trick.trouble, trick.from);
     else if (trick.to != NULL)
+    {
         Weapon_Enchant(trick.to, trick.element, trick.from);
+        News_Say(trick.to, MSG_ENCHANTED, Element_Name(trick.element));
+    }
     else
+    {
         Trap_Enchant(sChosen.x, sChosen.y, trick.element, trick.from);
+        News_Say(NULL, MSG_TRAP_ENCHANTED, Element_Name(trick.element));
+    }
 
     Tell_trick(&trick);
 }

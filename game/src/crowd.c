@@ -12,6 +12,7 @@
 #include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
+#include "bmmind.h"
 #include "bmudisp.h"
 #include "playerphase.h"
 #include "popup.h"
@@ -36,12 +37,43 @@ enum
 
 SCRATCH_DATA static u8 sVerdict = 0;
 
-void Crowd_Cheer(int change)
+/* An attack of ours is on, and so much it may still pay. No attack is on after the game was switched off. */
+#define ATTACK_PAYS 4
+
+SCRATCH_DATA static bool8 sAttackIsOn = FALSE;
+SCRATCH_DATA static u8 sMayPay = 0;
+
+void Crowd_ActionBegins(void)
 {
-    int roar = gCrowd.roar + change;
+    sAttackIsOn = gPlaySt.faction == FACTION_BLUE && gActionData.unitActionType == UNIT_ACTION_COMBAT;
+    sMayPay = ATTACK_PAYS;
+}
+
+void Crowd_ActionEnds(ProcPtr proc)
+{
+    sAttackIsOn = FALSE;
+}
+
+int Crowd_Cheer(int change)
+{
+    if (change > 0 && sAttackIsOn)
+    {
+        if (change > sMayPay)
+            change = sMayPay;
+
+        sMayPay -= change;
+    }
+
+    return Crowd_CheerOnTop(change);
+}
+
+int Crowd_CheerOnTop(int change)
+{
+    int before = gCrowd.roar;
+    int roar = before + change;
 
     if (Bar_IsEmpty()) /* the run is over, and no cheer brings it back */
-        return;
+        return 0;
 
     if (roar < 0)
         roar = 0;
@@ -50,6 +82,8 @@ void Crowd_Cheer(int change)
 
     gCrowd.roar = roar;
     Tell_cheered(&gCrowd.roar);
+
+    return roar - before;
 }
 
 void Crowd_Pay(int points)
@@ -115,12 +149,14 @@ void Crowd_BoutBegins(void)
     gCrowd.encoreUsed = FALSE;
     gCrowd.sureCrit = FALSE;
     gCrowd.watching = TRUE;
+    sAttackIsOn = FALSE;
     sVerdict = VERDICT_NONE;
 }
 
 void Crowd_SideBegins(const u8 * side)
 {
     gCrowd.sureCrit = FALSE;
+    sAttackIsOn = FALSE;
 
     if (*side != FACTION_BLUE)
         return;

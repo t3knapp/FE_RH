@@ -235,3 +235,80 @@ This is what the next fight has.
 ## BAR_BOUT_PAYS
 The bout is yours.
 Purse #. The roar stays.[A]
+
+## BAR_RULE_ROAR_ABOUT
+What the crowd thinks of you, and
+all the health you have: 0 to 10.
+
+## BAR_RULE_ROAR_1
+It is one for all
+
+## BAR_RULE_ROAR_1_ABOUT
+Whoever is hit, it goes down. What
+is left stays for the next fight.
+
+## BAR_RULE_ROAR_6_ABOUT
+2 a hit, 3 a critical, 1 each new
+turn, and 2 if nobody attacked.
+
+## BAR_RULE_ROAR_7_ABOUT
+A weapon for you, if the roar was
+lower and comes back to 8.
+
+## BAR_RULE_SPEND_1
+Encore, 2
+
+## BAR_RULE_SPEND_1_ABOUT
+Someone who has gone goes again.
+Once a turn, and you need 3.
+
+## BAR_RULE_SPEND_2
+Sure critical, 2
+
+## BAR_RULE_FALL
+When the roar is gone
+
+## BAR_RULE_FALL_ABOUT
+Nobody falls alone. All of you do,
+and the run is over.
+
+## BAR_RULE_FALL_1
+A light hit
+
+## BAR_RULE_FALL_1_ABOUT
+Costs nothing if it does less than
+a third of that fighter's health.
+
+## BAR_RULE_FALL_2
+A guard
+
+## BAR_RULE_FALL_2_ABOUT
+Healing gives one. The next hit on
+them costs nothing.
+
+## BAR_RULE_FALL_3
+Getting roar back
+
+## BAR_RULE_FALL_3_ABOUT
+Patching up at a rest gives 4. In
+a fight, only the crowd does.
+
+## BAR_RULE_TROUBLES_4_ABOUT
+Costs what a hit costs, as each of
+their next two turns begins.
+
+## BAR_RULE_TROUBLES_9_ABOUT
+The small flame: 2 damage as their
+next turn begins. Often nothing.
+
+## BAR_RULE_SAND_3_ABOUT
+Leaves their weapon. Yours fall
+only over an edge.
+
+## BAR_RULE_CAPTAINS_2_ABOUT
+Costs 2 roar. They may join you
+later, or come back owing you.
+
+## BAR_RULE_CAPTAINS_3_ABOUT
+The first hit that would take the
+last roar costs nothing.

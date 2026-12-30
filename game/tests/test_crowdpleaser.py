@@ -1,6 +1,6 @@
 """The Crowdpleaser, whose team lives off the roar: B100. docs/arena/CROWDPLEASER.md has the numbers.
 
-Every bout here is one of a run. The noble, Orsa and Kesh have 20 health each, so a hit has to do 4 to count.
+Every bout here is one of a run. The noble, Orsa and Kesh have 20 health each, so a hit has to do 7 to count.
 """
 
 import unittest
@@ -190,8 +190,8 @@ class OneBar(Bar):
         self.pass_turn("crit", "miss")
         self.assertEqual(self.bar, FULL - 3 - 1)
 
-    def test_b100_less_than_a_fifth_of_their_health_is_nothing(self) -> None:
-        for damage, costs in ((3, 0), (4, 2)):
+    def test_b100_less_than_a_third_of_their_health_is_nothing(self) -> None:
+        for damage, costs in ((6, 0), (7, 2)):
             with self.subTest(damage=damage):
                 game = self.bout()
                 game.set("kesh", defense=2 + SOLID - damage)
@@ -200,14 +200,14 @@ class OneBar(Bar):
                 self.assertEqual(self.bar, FULL - costs)
                 game.close()
 
-    def test_b100_the_fifth_goes_by_that_fighters_own_health(self) -> None:
+    def test_b100_the_third_goes_by_that_fighters_own_health(self) -> None:
         game = self.run_from("ROAD")
         self.wait_for("ROAD")
         for who in OURS:
             game.set(who, health=41, max_health=41)
         game.wait_for_turn()
         self.front()
-        self.assertEqual(self.aim()[1].damage, 0, "8 is less than a fifth of 41")
+        self.assertEqual(self.aim()[1].damage, 0, "8 is less than a third of 41")
 
     def test_b100_the_forecast_shows_what_it_costs(self) -> None:
         self.bout()
@@ -437,7 +437,7 @@ class OtherHarm(Bar):
         self.assertEqual(self.bar, FULL - 2 - 2)
 
     def test_b100_a_small_burn_costs_nothing(self) -> None:
-        for health, costs in ((30, 0), (20, 2)):  # a turn of it does 5 in the first circuit
+        for health, costs in ((20, 0), (15, 2)):  # a turn of it does 5 in the first circuit
             with self.subTest(health=health):
                 game = self.bout(health=health)
                 game.trouble("orsa", "burning", by="captain")
@@ -613,7 +613,7 @@ class Builds(Bar):
 
     def test_b100_a_shield_and_a_general_take_off_twice_as_much(self) -> None:
         for name, second, whose, off in (("Shield", "", "orsa", 4), ("Blade", "General", "kesh", 4)):
-            for damage, costs in ((3 + off, 0), (4 + off, 2)):
+            for damage, costs in ((6 + off, 0), (7 + off, 2)):
                 with self.subTest(name, second=second, damage=damage):
                     game = self.bout()
                     self.make(whose, name, second)
@@ -624,7 +624,7 @@ class Builds(Bar):
 
     @staticmethod
     def costs_of(damage: int) -> int:
-        return 2 if damage * 5 >= HEALTH else 0
+        return 2 if damage * 3 >= HEALTH else 0
 
     def test_b100_brawlers_go_by_the_bar(self) -> None:
         game = self.bout()

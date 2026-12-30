@@ -22,5 +22,15 @@ The report is in pull request 52, and these are its numbers.
 
 - **The noble's menu offers Supply,** the original's store of spare items. In our game that is the rack, which should open between bouts only (piece 2b).
 - **A pillar of the Colonnade may fall without a word.** The circuit playtest found rubble it hadn't made on turn 3 and saw no notice. A rival can push pillars too. Not reproduced: worth a look when 4a makes the floors move.
-- **The mark "x2" covers part of a two-digit might** in the forecast. Probably the original's own look.
 - **A weapon can be lost with a Big Belt.** Its wearer dies and drops one, a legendary Bishop gets them up, and they fill all five places again. After the bout there is no room for the one they dropped, and it is gone (`Sand_BoutEnds` in `loot.c`). It takes all of that in one bout.
+- **Found by the builds playtest and left alone:**
+  - The Devil Sword's price in health is not in the forecast.
+  - The captain's weapon goes to whoever finished them, even if they can't use it.
+  - With one person who could go again, the encore is spent at once, with no question. The map's menu has no room for its price.
+  - On the stat screen, R still visits the places of the numbers we blanked.
+  - "Affin" and "Peacock" are cut off in the box about an item during a fight.
+  - Rivals don't know our hidden traps and step on them only by chance. The guide says so.
+  - The forecast doesn't say why a number is what it is.
+- **When our weapon breaks in the rivals' turn,** we have not seen whether the game says so. In our own turn it does.
+- **A Dead One that falls over the sunken edge gets up over the hole** and stands there (`Beast_GetsUp` in `beast_blows.c` doesn't ask what killed them). Found by a fight by chance, `random_fights.py 1 6`. It would do better to stay down there, or to get up on the nearest ground.
+- **From the review of fixes 3:** the guide says everyone gets the same for a win, and training and lessons differ. "Whole again" goes by full health and not by the candle. These have no test of their own, only pictures: the "x2", the numbers left out of the stat screen, the hand when you choose who goes again, and the element shown in green.

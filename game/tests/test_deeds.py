@@ -22,6 +22,12 @@ class Deeds(BuildTest):
         self.assertTrue(self.is_down(fight, "rival"))
         return set(fight.earned("kesh"))
 
+    def common(self, fight: BuildFight) -> None:
+        """Nobody is alone or outgrown. Only two deeds a bout are kept for each, and rarer ones push out the common."""
+        fight.stand("orsa", (3, 5))
+        for who in ("kesh", "rival"):
+            fight.write(fight.unit_address(who) + LEVEL, b"\1")
+
     def test_b25_the_undying_downs_someone_while_nearly_dead(self) -> None:
         for health, named in ((13, True), (14, False)):
             with self.subTest(health):
@@ -31,13 +37,15 @@ class Deeds(BuildTest):
     def test_b25_the_ox_downs_an_unhurt_rival_in_one_attack(self) -> None:
         for health, named in ((11, True), (10, False)):
             with self.subTest(health):
-                self.assertEqual("OX" in self.beats(rival={"health": health, "max_health": 11}), named)
+                earned = self.beats(change=self.common, rival={"health": health, "max_health": 11})
+                self.assertEqual("OX" in earned, named)
 
     def test_b25_giantslayer_downs_someone_two_levels_higher(self) -> None:
         for level, named in ((3, True), (2, False)):
             with self.subTest(level):
 
                 def grow(fight: BuildFight, level: int = level) -> None:
+                    self.common(fight)
                     fight.write(fight.unit_address("kesh") + LEVEL, b"\1")
                     fight.write(fight.unit_address("rival") + LEVEL, bytes([level]))
 
@@ -323,7 +331,7 @@ class Pages(BuildTest):
         fight.epithet("kesh", "OX")
         fight.practice("kesh", "SWORD", 4)
         fight.chants("BOO")
-        fight.order("Team")
+        fight.order("Guide", "Team")
         seen = wait_page(fight, "team")
         self.assertTrue(any("Kesh" in row for row in seen.rows), seen)
         self.assertTrue(any("Chants" in row for row in seen.rows), seen)
@@ -349,7 +357,7 @@ class Pages(BuildTest):
         fight.write(heal, b"".join(unit.to_bytes(4, "little") for unit in units) + b"\1")
         fight.call("Tell_healed", heal)
         fight.write(fight.place("sFeats") + 2 * 4, bytes([fight.read(fight.place("sFeats") + 2 * 4, 1)[0] | 3 << 2]))
-        fight.order("Team")
+        fight.order("Guide", "Team")
         wait_page(fight, "team")
         pick(fight, "Kesh")
         wait_page(fight, "Deeds")

@@ -139,7 +139,7 @@ static void Ours(struct Blow * blow)
     {
         blow->crit += SWORDMASTER_CRIT;
 
-        if (blow->times < SWORDMASTER_TIMES)
+        if (blow->times < SWORDMASTER_TIMES && !Power_IsSmall(from, JOB_SWORDMASTER))
             blow->times = SWORDMASTER_TIMES;
     }
 
@@ -288,5 +288,12 @@ void Powers_SideBegins(u8 * side)
         gPowers.struck[i] = 0;
 
     for (i = 0; i < TEAM_MOST; i++)
-        gPowers.feats[i].again = gPowers.feats[i].stormed = gPowers.feats[i].held = FALSE;
+    {
+        struct Unit * unit = GetUnit(FACTION_BLUE + 1 + i);
+
+        gPowers.feats[i].stormed = gPowers.feats[i].held = FALSE;
+
+        if (!UNIT_IS_VALID(unit) || !Power_IsSmall(unit, JOB_ASSASSIN)) /* that one is for the whole fight */
+            gPowers.feats[i].again = FALSE;
+    }
 }

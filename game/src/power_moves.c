@@ -24,7 +24,7 @@
 #include "uiselecttarget.h"
 #include "constants/terrains.h"
 
-#define WHOLE_ARENA 40
+#define LEGEND_REACH 5 /* tiles, with any bow */
 #define MOST_TARGETS 0x40
 #define WIDEST 16 /* no arena is larger, the build checks it */
 
@@ -153,7 +153,10 @@ static int Further(struct Unit * unit, int item)
     if (GetItemType(item) != ITYPE_BOW)
         return Power_Own(unit, JOB_SNIPER) ? 0 : 1;
 
-    return Power_IsLegend(unit, JOB_SNIPER) ? WHOLE_ARENA : 1;
+    if (!Power_IsLegend(unit, JOB_SNIPER))
+        return 1;
+
+    return LEGEND_REACH - (GetItemData(ITEM_INDEX(item))->encodedRange & 0xF);
 }
 
 int Reach_Most(int item)
@@ -166,7 +169,8 @@ s8 Reach_Covers(int item, int range)
     return GetItemMinRange(item) <= range && range <= Reach_Most(item);
 }
 
-static bool SeesAll(struct Unit * unit)
+/* A legendary Sniper with a bow at hand */
+static bool ShootsFar(struct Unit * unit)
 {
     int i;
 
@@ -212,16 +216,22 @@ int Reach_Bits(struct Unit * unit, int slot)
 
 void Reach_FromEverywhere(struct Unit * unit)
 {
-    if (SeesAll(unit))
-        BmMapFill(gBmMapRange, 1);
-    else
-        Old_GenerateUnitCompleteAttackRange(unit);
+    bool far = ShootsFar(unit);
+    int x, y;
+
+    /* Before the original, which leaves with another map to work on */
+    for (y = 0; y < gBmMapSize.y && far; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+            if (gBmMapMovement[y][x] <= MAP_MOVEMENT_MAX && gBmMapUnit[y][x] == 0 && gBmMapOther[y][x] == 0)
+                MapAddInBoundedRange(x, y, 2, LEGEND_REACH);
+
+    Old_GenerateUnitCompleteAttackRange(unit);
 }
 
 void Reach_FromHere(struct Unit * unit, int reach)
 {
-    if (SeesAll(unit) && (reach & REACH_RANGE2))
-        MapAddInBoundedRange(unit->xPos, unit->yPos, reach & REACH_RANGE1 ? 1 : 2, WHOLE_ARENA);
+    if (ShootsFar(unit) && (reach & REACH_RANGE2))
+        MapAddInBoundedRange(unit->xPos, unit->yPos, reach & REACH_RANGE1 ? 1 : 2, LEGEND_REACH);
     else
         Old_GenerateUnitStandingReachRange(unit, reach);
 }
@@ -244,7 +254,8 @@ void Ride_GoesOn(struct GoesOn * ask)
         || (gActiveUnit->state & (US_HAS_MOVED | US_BIT16)) || !Power_Has(gActiveUnit, JOB_PALADIN))
         return;
 
-    gActionData.moveCount = 0; /* their full distance, however far they came */
+    /* Their full distance, however far they came. Half of it for whoever added the class later */
+    gActionData.moveCount = Power_IsSmall(gActiveUnit, JOB_PALADIN) ? (UNIT_MOV(gActiveUnit) + 1) / 2 : 0;
 
     if (!CanUnitMove())
         return;

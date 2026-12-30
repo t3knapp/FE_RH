@@ -10,6 +10,7 @@
    go and shoot, power_commands.c the commands, and promote.c the picks. */
 
 #include "run.h"
+#include "uimenu.h"
 
 #define FIRST_LEVEL 3
 #define SECOND_LEVEL 6
@@ -29,6 +30,10 @@ bool Power_Own(struct Unit * unit, int job);
 
 /* Whether that power of theirs is a legend's. Legends are never shared. */
 bool Power_IsLegend(struct Unit * unit, int job);
+
+/* Whether that power counts for less, because its keeper added it as a second class. A legend's is whole again.
+   Only four powers care: Swordmaster, Assassin, Paladin and Necromancer. classes.md has what is left of each. */
+bool Power_IsSmall(struct Unit * unit, int job);
 
 /* What they picked last: JOB_ of the second class, or the first, or the one they started as. 0 for a rival. */
 int Power_Newest(struct Unit * unit);
@@ -78,7 +83,9 @@ struct Gains
     s8 second[6];
 };
 
-extern CONST_DATA struct Path gPaths[];
+#define STARTING_JOBS 10
+
+extern CONST_DATA struct Path gPaths[]; /* that many, and an empty one */
 extern CONST_DATA struct Gains gGains[];
 extern CONST_DATA s8 gLegendGains[6];
 
@@ -108,5 +115,7 @@ bool Class_IsOpen(int job);
 /* Everyone's level, classes, and what lies ahead. Opens on any other page with Start, and from the menu in a fight. */
 void Ahead_Open(ProcPtr parent);
 bool Ahead_IsOpen(void);
+u8 Ahead_IsAvailable(const struct MenuItemDef * def, int number);
+u8 Ahead_Chosen(struct MenuProc * menu, struct MenuItemProc * item);
 
 #endif

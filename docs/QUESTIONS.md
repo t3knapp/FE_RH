@@ -111,6 +111,20 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Two fights to choose from in the same arena? | Not any more in a round. No road leads through one arena twice either | With five arenas, one of the second round's is always one you could have had in the first | Easy |
 | Left as they are | Thunder and Fire have the same uses since 3c, no reward is weaker than steel, and mending goes by the weapon's price. Encore isn't in the menu while nobody has gone yet. The gift that comes with the last blow stays lost | The first three were settled by piece 3c. The others are the rules as written | |
 
+## Fixes 3, after the builds playtest
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How high can critical go? | 40% before level 6, then 75%. Only our side has the lower ceiling | At level 3 the playtest had 75%, and a critical triples. Strong builds should bloom from the second circuit on | Easy, two numbers |
+| How many names can someone earn? | One a bout for the whole team, the rarest that was earned, and none in the bout right after. Each keeps two, and a rarer one takes the place of a commoner | There were so many that none meant anything. A won run ends with about four | Easy |
+| How much roar can one attack bring? | Four at most, whatever comes together. What a captain's end pays comes on top | One attack took it from 3 to 10 | Easy, one number |
+| What is a second class worth? | Its power in a smaller form where the whole breaks the game: Swordmaster, Assassin, Paladin and Necromancer. All others are whole | Two whole powers at once beat everything | Easy for each. The pick page says what is smaller |
+| How far does a legendary Sniper shoot? | Five tiles. It was the whole arena | They could stand in a corner and nobody reached them | Easy, one number |
+| Where are the rules in the game? | "Guide" in the map's menu, with Rules, Classes and Team in it | That menu was full, and "End" fell off the screen | Easy |
+| How much health does Raise give? | Always half. With a Grave Candle all of it, and then the game says so | The playtest saw someone get up whole, and nothing told why | Easy |
+| Which numbers does the stat screen leave out? | Luck, body size, aid, travel and affinity | Our rules don't have them | Easy |
+| **We changed older tests again** | Those that knew the old rules or titles: how far the legendary Sniper shoots, that the page for a class now names who picks, the Chants menu with one more row, and Team and Classes behind the guide. In two about names nobody is alone or outgrown any more, because a rarer name would push out the one they look at | The design changed first. Nothing else they check is weaker | Say so if you want to be asked |
+
 ## 2a Run and road
 
 | Question | What we chose | Why | To change it |
@@ -407,7 +421,7 @@ The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built"
 | What ends the run? | The empty bar, whoever was hit, and the turn drain too | B100 | Decided |
 | What about the noble falling? | Doesn't matter here. Only the bar does | "The Lord is as safe as anyone" | Decided |
 | Do Shield and General help at all? | They take off twice as much as in other houses | A hit costs 2 however hard it is, so 2 less damage would nearly never change anything | Easy, one number |
-| What does burning cost? | 2 a turn for someone with 25 health or less, and nothing for the rest | The same fifth as for a hit. It does 5 a turn in the first circuit, and more later | Easy. Not simulated |
+| What does burning cost? | 2 a turn for someone with 15 health or less, and nothing for the rest | The same share as for a hit. It does 5 a turn in the first circuit, and more later | Easy. Not simulated |
 | When does the crowd throw its gift? | When the bar comes back to 8 after being lower | The run starts with 10, so the gift would come for free in each bout | Easy |
 | Does patching up fill it? | 4, up to 10. Nothing else fills it between bouts | The page's number | Easy, one number |
 | Do you get coins for leftover roar? | No | You keep the roar itself | Easy: one line |

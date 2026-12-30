@@ -39,6 +39,8 @@ struct Feats
 };
 
 RUN_DATA static struct Feats sFeats[TEAM_MOST] = { 0 };
+RUN_DATA static u8 sNoRoom[TEAM_MOST] = { 0 }; /* the rarest deed of this bout that had no room, should a Ghost be spoiled */
+RUN_DATA u8 gNamedLast = 0; /* the last bout gave a name, so this one gives none */
 
 SCRATCH_DATA static struct Unit * sUnhurt = NULL; /* the rival who is attacked had all their health */
 SCRATCH_DATA static s8 sLastBlow = 0;             /* the place of whoever brought the last rival down */
@@ -131,12 +133,30 @@ int Epithet_Progress(struct Unit * unit, int epithet, int * of)
     }
 }
 
+/* The rarest first. TEAM.md, "Epithets" */
+static CONST_DATA u8 sByRarity[] = {
+    EPITHET_UNDYING, EPITHET_KIND, EPITHET_WALL, EPITHET_SCAVENGER, EPITHET_CLOSER, EPITHET_BELOVED, EPITHET_GHOST,
+    EPITHET_REAPER, EPITHET_PEERLESS, EPITHET_EXECUTIONER, EPITHET_GIANTSLAYER, EPITHET_OX, EPITHET_NONE,
+};
+
+/* Its place in that row, 0 for the rarest */
+static int Rarity(int epithet)
+{
+    int i;
+
+    for (i = 0; sByRarity[i] != EPITHET_NONE && sByRarity[i] != (epithet & ~SOON); i++)
+        ;
+
+    return i;
+}
+
+/* Written down until the bout is won. With no room left, it takes the place of a commoner deed of this bout. */
 static void Earn(struct Unit * unit, int epithet)
 {
-    int i, place = Build_Place(unit);
+    int i, place = Build_Place(unit), worst = -1;
     u8 * have;
 
-    if (place < 0)
+    if (place < 0 || gNamedLast)
         return;
 
     have = gRun.mates[place].epithets;
@@ -151,28 +171,52 @@ static void Earn(struct Unit * unit, int epithet)
             have[i] = epithet | SOON;
             return;
         }
+
+    for (i = 0; i < EPITHETS_MOST; i++)
+        if ((have[i] & SOON) && Rarity(have[i]) > Rarity(epithet) && (worst < 0 || Rarity(have[i]) > Rarity(have[worst])))
+            worst = i;
+
+    if (worst >= 0)
+    {
+        int commoner = have[worst] & ~SOON;
+
+        have[worst] = epithet | SOON;
+        epithet = commoner;
+    }
+
+    if (sNoRoom[place] == EPITHET_NONE || Rarity(epithet) < Rarity(sNoRoom[place]))
+        sNoRoom[place] = epithet;
 }
 
 /* Not so after all */
 static void Spoil(struct Unit * unit, int epithet)
 {
-    u8 * have = gRun.mates[Build_Place(unit)].epithets;
+    int place = Build_Place(unit), waiting = sNoRoom[place];
+    u8 * have = gRun.mates[place].epithets;
 
-    if (have[1] == (epithet | SOON))
-        have[1] = EPITHET_NONE;
+    if (!Epithet_IsSoon(unit, epithet))
+        return;
 
     if (have[0] == (epithet | SOON))
-    {
         have[0] = have[1];
-        have[1] = EPITHET_NONE;
-    }
+
+    have[1] = EPITHET_NONE;
+    sNoRoom[place] = EPITHET_NONE;
+
+    if (waiting != EPITHET_NONE)
+        Earn(unit, waiting);
 }
 
 /* ---------------------------------------------------------------- the deeds */
 
 void Deeds_BoutBegins(void)
 {
+    int i;
+
     CpuFill16(0, sFeats, sizeof(sFeats));
+    for (i = 0; i < TEAM_MOST; i++)
+        sNoRoom[i] = EPITHET_NONE;
+
     sUnhurt = NULL;
     sLastBlow = -1;
 }
@@ -440,7 +484,47 @@ void Deeds_ChangeBlow(struct Blow * blow)
 
 /* ---------------------------------------------------------------- the end of a bout */
 
-/* Won, and the map is still up: the last deeds, and then the crowd says the names. */
+/* The crowd says one name a bout: that for the rarest deed, and none in the bout after one. Of two who did the same,
+   whoever has fewer names. What nobody is named for is forgotten. */
+static void KeepTheRarest(void)
+{
+    int i, j, who = -1, which = 0;
+
+    for (i = 0; i < TEAM_MOST && !gNamedLast; i++)
+        for (j = 0; j < EPITHETS_MOST; j++)
+        {
+            u8 epithet = gRun.mates[i].epithets[j];
+            int better;
+
+            if (!(epithet & SOON) || Build_At(i) == NULL || (Build_At(i)->state & US_DEAD))
+                continue;
+
+            better = who < 0 ? 1 : Rarity(gRun.mates[who].epithets[which]) - Rarity(epithet);
+
+            if (better > 0 || (better == 0 && Epithet_Count(Build_At(i)) < Epithet_Count(Build_At(who))))
+            {
+                who = i;
+                which = j;
+            }
+        }
+
+    for (i = 0; i < TEAM_MOST; i++)
+    {
+        u8 * have = gRun.mates[i].epithets;
+
+        for (j = EPITHETS_MOST - 1; j >= 0; j--)
+            if ((have[j] & SOON) && (i != who || j != which))
+                have[j] = EPITHET_NONE;
+
+        if (have[0] == EPITHET_NONE)
+        {
+            have[0] = have[1];
+            have[1] = EPITHET_NONE;
+        }
+    }
+}
+
+/* Won, and the map is still up: the last deeds, and then the crowd says the name. */
 void Deeds_Names(ProcPtr proc)
 {
     int i, j;
@@ -455,16 +539,24 @@ void Deeds_Names(ProcPtr proc)
 
         if (i != sLastBlow)
             mate->lastBlows = 0;
-        else if (mate->lastBlows < CLOSER_BOUTS && ++mate->lastBlows == CLOSER_BOUTS)
-            Earn(unit, EPITHET_CLOSER);
+        else
+        {
+            if (mate->lastBlows < CLOSER_BOUTS)
+                mate->lastBlows++;
+            if (mate->lastBlows == CLOSER_BOUTS) /* and once more after a bout that gave them no name */
+                Earn(unit, EPITHET_CLOSER);
+        }
 
         if (sFeats[i].scavenged)
             Earn(unit, EPITHET_SCAVENGER);
-
-        for (j = 0; j < EPITHETS_MOST; j++)
-            if (mate->epithets[j] & SOON)
-                News_Say(unit, MSG_EPITHET_EARNED, Epithet_Name(mate->epithets[j] & ~SOON));
     }
+
+    KeepTheRarest();
+
+    for (i = 0; i < TEAM_MOST; i++)
+        for (j = 0; j < EPITHETS_MOST; j++)
+            if (gRun.mates[i].epithets[j] & SOON)
+                News_Say(Build_At(i), MSG_EPITHET_EARNED, Epithet_Name(gRun.mates[i].epithets[j] & ~SOON));
 
     News_Show(proc);
 }
@@ -472,8 +564,14 @@ void Deeds_Names(ProcPtr proc)
 void Deeds_BoutWon(void)
 {
     int i, j;
+    bool named = FALSE;
 
     for (i = 0; i < TEAM_MOST; i++)
         for (j = 0; j < EPITHETS_MOST; j++)
+        {
+            named |= (gRun.mates[i].epithets[j] & SOON) != 0;
             gRun.mates[i].epithets[j] &= ~SOON;
+        }
+
+    gNamedLast = named;
 }

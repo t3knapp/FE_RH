@@ -58,8 +58,9 @@ s8 Trouble_PutMarks(struct Unit * unit);
 void Trouble_PutRest(s8 any);
 void Trouble_About(char * to);
 
-/* The trouble that an element leaves */
+/* The trouble that an element leaves, and its word */
 int Trouble_OfElement(int element);
+int Element_Name(int element); /* MSG_ */
 
 /* An element that lands by any other way is Trouble_Give(unit, Trouble_OfElement(element), by).
 

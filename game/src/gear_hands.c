@@ -108,7 +108,11 @@ static void SayNumbers(int item)
     else if (ITEM_INDEX(item) == ITEM_VULNERARY)
         Say(MSG_GEAR_VULNERARY);
     else
+    {
         Say(GetItemUseDescId(item));
+        Say(MSG_GEAR_SPACE);
+        SaySecond(GetItemUseDescId(item));
+    }
 }
 
 void Gear_SayUses(int item)
@@ -574,7 +578,8 @@ static void Room_About(int row)
     SayNumbers(item);
     SayLine(1);
     Gear_SayUses(item);
-    SayAt(96);
+    SayAt(100);
+    SayColor(Room_Goes(item) == TO_NOBODY ? COLOR_RELIC : TEXT_COLOR_SYSTEM_WHITE); /* the red one */
     Say(sGoesTo[Room_Goes(item)]);
 }
 
