@@ -1,10 +1,14 @@
-# The Roar
+# The Colosseum
 
-*Working title.* A gladiator roguelike, being designed as a hack of Fire Emblem: The Sacred Stones (GBA).
+*Working title.* A gladiator roguelike, made as a romhack of Fire Emblem: The Sacred Stones (GBA).
 
-You are a lesser noble enslaved by an empire. Build a small team of gladiators and win a run of short fights in front of a crowd that decides who lives. Win the last fight and you go free. Lose, and start again with more unlocked.
+You are a lesser noble enslaved by an empire, and the only way out is through the arena. Build a small team of gladiators and fight nine short bouts in front of a crowd that decides who lives. Between bouts you choose your road, your gear and what your fighters become, and every third bout is against a boss who bends the rules. Win the last one and you go free. Lose, and start again with more unlocked.
 
-> **Status: being built.** The first real fight can be played, from your own copy of the original game ([how](game/README.md)). Everything around it is still design, plus a simulator for testing its balance.
+| ![A captain kneels between two burning lanes, and a menu asks whether to finish or spare them](docs/pictures/captain-kneels.png) | ![A map of the road ahead, with three first fights to choose from and a boss at the end](docs/pictures/road.png) |
+|:---:|:---:|
+| *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
+
+> **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. The name, the art and the balance can still change.
 
 ## What makes it different
 
@@ -13,11 +17,11 @@ You are a lesser noble enslaved by an empire. Build a small team of gladiators a
 - **Weak recruits grow into monsters.** You steer them through class choices, scarce weapons and the pasts they share.
 - **Every run is a new road.** You pick the next fight by its arena, its rivals and its reward, and a rule-bending boss waits at the end of each stretch.
 
-It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, speed and critical hits. All of this can still change.
+It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, speed and critical hits.
 
 ![Top-down sketches of ten small arenas, with pits, fire lanes, bridges, flooding floors and moving walls](docs/arena/arenas.png)
 
-*Early arena sketches. Some rules in the key, such as shoving, may not make the first version.*
+*Early arena sketches. Not every arena or rule in them is in version 1.*
 
 ## Where to look
 
@@ -43,7 +47,7 @@ This plays 5,000 random fights under a few versions of one rule and compares the
 
 ## No game files
 
-There is no ROM, patch or game art here, so please don't add any. Once there is a build, playing it will take your own copy of the US version.
+There is no ROM or patch here, so please don't add any. The two screenshots above are the only pictures of the game.
 
 This is a personal fan project, not connected to or endorsed by Nintendo or Intelligent Systems.
 

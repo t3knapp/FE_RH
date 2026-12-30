@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - The working title is The Colosseum, and what the readme holds
+
+- **Decided by Tyler:** "For now change the working title to the colosseum." It was The Roar
+- **The readme gives no steps for installing or patching.** It only says that this is a romhack of Sacred Stones. Tyler: "I want to avoid getting the repo taken down"
+- **Two screenshots are in the readme,** because Tyler asked for "a couple of cool screenshots". No other picture of the game goes into the repository
+- Files that the build makes keep the old name, because this changes no game code
+
 ## 2026-12-30 - How unlocks are kept
 
 - **Decided by Claude,** under Tyler's "Go with your gut for now"
