@@ -376,6 +376,25 @@ class Keep(Hall):
         self.assertEqual([item for item, _ in self.game.unit("kesh").items], [STEEL_SWORD])
         self.assertEqual([item for item, _ in self.game.unit("wick").items], [STEEL_SWORD, STEEL_AXE])
 
+    def test_b25_a_new_name_waits_until_a_weapon_was_kept(self) -> None:
+        self.ready()
+        self.take("kesh", STEEL_LANCE, (4, 6))
+        self.take("wick", STEEL_AXE, (3, 5))
+        self.game.write(self.game.place("gRun") + 24 + 2, b"\x82")  # the noble earned a name in this bout: the Ox
+        self.win()
+        asked = 0
+        for _ in range(100):
+            if self.game.find_proc("sProc_Menu"):
+                asked += 1
+                self.assertFalse(self.game.find_proc("ProcScr_Popup"), "both at once")
+            if asked == 30:
+                break
+            self.game.wait(5)
+        self.game.choose("Steel Axe")
+        self.watch("name_after_menu")
+        self.game.settle()
+        self.assertEqual(self.game.message, "BOUT_WON")
+
     def kill(self, who: str, roar: int) -> None:
         """The Collector fells one of ours on their turn."""
         self.game.stand("lord", (1, 1))

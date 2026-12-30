@@ -48,6 +48,7 @@ int Build_Distance(struct Unit * one, struct Unit * other)
 
 #define MOST_NEWS 6
 #define NEWS_FRAMES 100
+#define STARTED_BLOCKING 2 /* in proc_flags: the parent waits for it */
 
 struct News
 {
@@ -122,7 +123,23 @@ static void News_Next(ProcPtr proc)
     NewPopup_Simple(sBox, NEWS_FRAMES, 0, proc);
 }
 
+/* Others that listen to the same moment may have opened something on the same proc, such as the crowd's gift or a menu.
+   All of them run at once, so ours waits until it is the only one. */
+static bool News_IsNotAlone(struct Proc * proc)
+{
+    struct Proc * parent = proc->proc_parent;
+    struct Proc * other;
+
+    for (other = parent->proc_child; other != NULL; other = other->proc_prev)
+        if (other != proc && other->proc_script != proc->proc_script && (other->proc_flags & STARTED_BLOCKING))
+            return TRUE;
+
+    return FALSE;
+}
+
 static CONST_DATA struct ProcCmd sNewsProc[] = {
+    PROC_SLEEP(1), /* whoever listens behind us opens theirs first */
+    PROC_WHILE(News_IsNotAlone),
     PROC_WHILE_EXISTS(ProcScr_Popup), /* someone else's comes first */
 PROC_LABEL(0),
     PROC_SLEEP(4),

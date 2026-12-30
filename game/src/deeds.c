@@ -19,6 +19,7 @@
 #define WALL_HITS 5
 #define REAPER_DOWNS 2
 #define CLOSER_BOUTS 3
+#define KIND_HEALS 2
 
 /* What each has done in this bout */
 struct Feats
@@ -103,7 +104,7 @@ bool Epithet_IsSoon(struct Unit * unit, int epithet)
 /* Of the deeds that are done bit by bit */
 int Epithet_Progress(struct Unit * unit, int epithet, int * of)
 {
-    int place = Build_Place(unit);
+    int i, count = 0, place = Build_Place(unit);
 
     switch (epithet)
     {
@@ -113,6 +114,14 @@ int Epithet_Progress(struct Unit * unit, int epithet, int * of)
     case EPITHET_WALL:
         *of = WALL_HITS;
         return sFeats[place].hits;
+    case EPITHET_REAPER:
+        *of = REAPER_DOWNS;
+        return sFeats[place].downs;
+    case EPITHET_KIND:
+        *of = KIND_HEALS;
+        for (i = 0; i < TEAM_MOST; i++)
+            count += sFeats[place].healed >> i & 1;
+        return count;
     case EPITHET_CLOSER:
         *of = CLOSER_BOUTS;
         return gRun.mates[place].lastBlows;
