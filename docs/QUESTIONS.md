@@ -190,6 +190,39 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 3c Weapons, packs and relics
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Do rivals still carry iron, though steel is your floor? | Yes, in circuit 1. So the Fine weapons take four unused places, and iron keeps its own | Rivals with steel in the first fights would hit too hard | Easy, but fight 1 needs new numbers |
+| Iron from a rival had 45 uses, and your steel has 15 | What you take from the sand has at most 10 uses left | Otherwise iron would be better than the floor | Easy: one number |
+| How strong is each weapon? | Steel 8 to 11, Fine 2 more, silver 13 or so. All of them are in [ITEMS.md](arena/ITEMS.md) and `game/tables/weapons.toml` | Built from the packs page. Not simulated since | Easy: one table |
+| Tomes | Fire, Lightning and Flux have as much might as steel, which made rivals' and your casters stronger than in wave 2 | "Plain tomes hit as hard as steel" is in the design | Easy: one table |
+| Killer weapons | +20 critical | You haven't answered this one. +30 did more damage than silver and got the roar on top | Easy |
+| Weapon ranks | Anyone who can use a kind of weapon can use every weapon of it | You liked mastery better than ranks that lock weapons | Some work |
+| How often does a pack hold a third item? | One in four | The design says "sometimes" | Easy: one number |
+| Can you look into a pack before you take it? | Yes. It shows every item, who can use it, and the uses if it is worn | A name alone says too little | Easy |
+| No pack fits, for example a team with only staves | "Odds and ends" takes its place: two weapons somebody can use | You always see three packs | Easy |
+| A pack has nothing as high as the roll | You get the next one down, as the design says. So fewer blue and yellow items turn up late than the table of odds promises | Several packs stop at green or blue | Easy: roll again, or fill the gaps with more items |
+| How often is the Junk Heap's rare roll the Beggar's Bowl? | Half the time | The design names no number | Easy: one number |
+| Mending a nearly broken weapon from the Junk Heap costs little | Left alone | It is the best trick of that pack, and a rest has only so much coin | Easy, if it is too good |
+| Which packs are open in a first run? | All thirteen for now | Unlocks come with 5a | 5a does it |
+| Can the same relic turn up twice in a run? | Not while someone has it, or it lies in the rack | Two of one would add up | Easy |
+| A relic pack with nobody who can use any relic | You see a normal pack | The design says someone must be able to use it | Easy |
+| Ivaldi: what if the spell misses? | You keep your roar. If you strike twice, only the first strike has the roar in it | Losing eight roar to one bad roll would feel awful | Easy: one line |
+| Siegmund, off balance | You don't hit back | Off balance always means that | Easy, but it would make Siegmund nearly safe |
+| Nidhogg and Duelists knock weapons loose. Can it happen to yours? | No, only to rivals | Nobody of theirs has such a weapon yet | Some work |
+| Gleipnir: do several rivals hang on one chain? | It is always one pair, and only a hit from a weapon pulls it. Fire and traps don't | One pair can be shown and planned. More would add up fast | Some work |
+| Audhulma on a captain | A captain can't move but still attacks, as the design says. Everyone else loses the turn | Captains should stay a threat | Easy |
+| Can the Sleep staff miss? | Yes, as in the original | It holds someone from far away | Easy |
+| Light Brand and Runesword | The Light Brand has half the strength and no critical from two tiles. The Runesword is magic at any distance, always with half the strength and no critical | Both as in the original | Easy |
+| Yours falls, and a rival who lost their own weapon walks by. Can they take it? | No. They only take what rivals dropped or the crowd threw. The Collector leaves relics alone too, but still shows off your other weapons | A relic was lost for good that way, and it "has to stay" | Easy |
+| Do elite packs still roll two fights later, now that relics exist? | Yes, for the colors. The chance of a relic goes by the circuit you are in | An elite should pay well even without a relic | Easy: one number |
+| Can you keep the training tome of a caster in circuit 1? | Yes, and it never breaks. It has 5 might, against 8 for Fire | It is a safety net, not a prize | Easy |
+| When do you see what a Devil weapon cost you? | After the exchange, on the map | The battle picture has no room for a second number | Some work |
+| "Peacock Sword" and "Parade Lance" | They are "Peacock" and "Parade" | The box in battle cuts off longer names | Easy |
+| Checks of earlier pieces that this changed | Six numbers: a killer weapon's critical, the might of Fire (twice) and iron's uses (three times). And three checks of the packs, which were a list and are pages now. "Better things later" counts two in five, not half, because of the packs that stop early | The old numbers were stand-ins | Say so if you want to go through them |
+
+**Not here yet:** Vidofnir can turn up, but does nothing beyond a good lance until 3e brings the pasts. the Dragonstone comes with the beasts (4d). Sieglinde's rule comes with the class powers (3a). The charms are in the packs, and 3d makes them work.
+
 ## 3d Consumables and charms
 
 ## 3e Pasts, Chants, epithets, mastery

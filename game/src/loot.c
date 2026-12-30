@@ -282,10 +282,10 @@ void Sand_SaysGot(ProcPtr proc, int item)
     NewPopup_Simple(PopupScr_GotItem, POPUP_FRAMES, 0, proc);
 }
 
-/* Whoever lost their weapon goes for any that they can fight with. */
+/* Whoever lost their weapon goes for any that they can fight with. But what is the team's stays there for the team. */
 static s8 IsMissed(struct Unit * unit, struct OnSand * thing)
 {
-    return UNIT_FACTION(unit) == FACTION_RED && Fighter_Of(unit)->disarmed
+    return UNIT_FACTION(unit) == FACTION_RED && Fighter_Of(unit)->disarmed && thing->owner == 0
         && (GetItemAttributes(thing->item) & IA_WEAPON) && Gear_CanUse(unit, thing->item);
 }
 

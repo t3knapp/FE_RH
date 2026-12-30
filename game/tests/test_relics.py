@@ -1,9 +1,12 @@
 """The famous weapons and their rules, in the real game: B96 and docs/arena/RELICS.md."""
 
 from fighting import Fight
-from resting import item
+from random_circuits import MATE, MATES, Journey
+from resting import item, wait_page
+from test_join2 import Joined2
 from test_weapons import Weapons
 
+FLOOR, DEAD = 2, 1 << 2
 STURDY = {"health": 60, "max_health": 60}
 
 
@@ -72,13 +75,14 @@ class Gleipnir(Weapons):
 
 
 class Ivaldi(Weapons):
-    def all_in(self, *dice: str) -> Fight:
-        fight = self.use("LIGHT_IVALDI", rival=STURDY)
+    def all_in(self, *dice: str, speed: int = 5) -> Fight:
+        fight = self.use("LIGHT_IVALDI", rival=STURDY, kesh={"speed": speed})
         fight.write(fight.place("gCrowd"), b"\5")
         fight.walk("kesh", 3, 7)
         fight.choose("All roar")
         fight.press("A", 30)
         self.forecast = fight.forecast()[0].damage
+        fight.screenshot("relic_all_roar_forecast")
         fight.strike(*dice)
         return fight
 
@@ -94,6 +98,13 @@ class Ivaldi(Weapons):
 
     def test_a_miss_costs_nothing(self) -> None:
         self.assertEqual(self.roar(self.all_in("miss", "miss")), 5)
+
+    def test_a_second_strike_never_takes_the_roar(self) -> None:
+        plain = self.damage(self.use("LIGHT_IVALDI", rival=STURDY))
+        fight = self.all_in("miss", "miss", "hit", speed=15)
+        self.assertEqual((self.lost(fight, "rival"), self.roar(fight)), (plain, 5))
+        fight = self.all_in("hit", "miss", "hit", speed=15)
+        self.assertEqual((self.lost(fight, "rival"), self.roar(fight)), (plain + 15 + plain, 0))
 
 
 class Excalibur(Weapons):
@@ -112,6 +123,7 @@ class Excalibur(Weapons):
         else:
             self.fail("nobody asked whom the wind carries")
         fight.wait(10)
+        fight.screenshot("relic_wind")
         return fight
 
     def test_a_teammate_who_has_gone_walks_again(self) -> None:
@@ -157,6 +169,46 @@ class Latona(Weapons):
         fight.press("A", 40)
         fight.settle()
         self.assertEqual(sorted(fight.unit(w).health for w in ("wick", "orsa")), [5, 5 + 20 + 5])
+
+
+class LatonaSaves(Joined2):
+    def fall(self, game: Journey, who: str, roar: int = 0) -> bool:
+        """Someone's health is gone, with so little roar. TRUE if they live."""
+        game.write(game.place("gCrowd"), bytes([roar]))
+        game.set(who, health=0)
+        game.call("Fighter_Falls", game.unit_address(who), game.unit_address("captain"), FLOOR)
+        game.wait(120)
+        return not game.u32(game.unit_address(who) + 12) & DEAD
+
+    def with_staff(self, who: str) -> Journey:
+        game = self.begin(step="READY")
+        game.wait_for_turn()
+        game.animations_off()
+        game.write(game.unit_address(who) + 30, bytes([item("STAFF_LATONA"), 0xFF]))
+        return game
+
+    def test_whoever_the_crowd_lets_down_is_up_again_in_full_health(self) -> None:
+        game = self.with_staff("lord")
+        self.assertTrue(self.fall(game, "kesh"))
+        self.win()
+        wait_page(game, "Growing")
+        kesh = game.unit("kesh")
+        self.assertEqual(kesh.health, kesh.max_health)
+        hurt = [game.read(game.place("gRun") + MATES + i * MATE, 1)[0] for i in range(3)]
+        self.assertEqual(hurt, [0, 0, 0])
+
+    def test_only_once_a_circuit(self) -> None:
+        game = self.with_staff("lord")
+        self.assertTrue(self.fall(game, "kesh"))
+        self.assertFalse(self.fall(game, "orsa"))
+
+    def test_not_whoever_holds_it(self) -> None:
+        self.assertFalse(self.fall(self.with_staff("kesh"), "kesh"))
+
+    def test_it_is_not_used_up_when_the_crowd_spares_them(self) -> None:
+        game = self.with_staff("lord")
+        self.assertTrue(self.fall(game, "kesh", roar=5))
+        self.assertTrue(self.fall(game, "orsa"))
 
 
 class Restore(Weapons):

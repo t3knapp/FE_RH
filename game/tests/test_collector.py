@@ -9,7 +9,7 @@ from test_loot import FALLEN, IRON_LANCE, STEEL_AXE, STEEL_SWORD, Loot
 
 from game import constant, symbol
 
-STEEL_LANCE = 0x16
+STEEL_LANCE, GARM = 0x16, 0x93
 CROWD = 2  # FROM_COLLECTORS_CROWD
 KINDS = (STEEL_SWORD, STEEL_LANCE, STEEL_AXE)
 CASES = 5
@@ -153,6 +153,15 @@ class Greed(Hall):
         self.assertEqual([thing[2] for thing in self.sand()], [(13, 6)])
         self.assertEqual(len(self.game.unit("collector").items), 3, "not in their own hands")
         self.game.screenshot("collector_on_show")
+
+    def test_b96_leaves_a_relic_where_it_lies(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.put(GARM, (9, 5), kind=FALLEN)
+        self.game.write(self.game.place("gSand"), bytes([STEEL_SWORD, 20, 9, 7, CROWD, 0]))
+        self.game.end_turn()
+        self.assertEqual(self.cases(), [STEEL_SWORD, 0, 0, 0, 0])
+        self.assertEqual([thing[0] for thing in self.sand()], [GARM])
 
     def test_b74_even_with_someone_to_strike_elsewhere(self) -> None:
         self.alone()

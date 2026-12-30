@@ -18,8 +18,8 @@ An item is one number, its slot. FF is never used. Numbers and places are set in
 
 | Slot | Item | Kind | Might | Hit | Critical | Range | Uses | Rule | Looks like |
 |---|---|---|---|---|---|---|---|---|---|
-| CE | Peacock Sword | Sword | 8 | 80 | 0 | 1 | 20 | Fell someone: 1 more roar a turn. | SWORD_SHAMSIR |
-| CF | Parade Lance | Lance | 10 | 75 | 0 | 1 | 20 | Fell someone: 1 more roar a turn. | LANCE_SLIM |
+| CE | Peacock | Sword | 8 | 80 | 0 | 1 | 20 | Fell someone: 1 more roar a turn. | SWORD_SHAMSIR |
+| CF | Parade | Lance | 10 | 75 | 0 | 1 | 20 | Fell someone: 1 more roar a turn. | LANCE_SLIM |
 | D0 | Gilded Axe | Axe | 11 | 70 | 0 | 1 | 20 | Fell someone: 1 more roar a turn. | AXE_STEEL |
 | D1 | Ribbon Bow | Bow | 9 | 75 | 0 | 2 | 20 | Fell someone: 1 more roar a turn. | BOW_KILLER |
 | D2 | Fireworks | Anima | 8 | 85 | 0 | 1 to 2 | 20 | Fell someone: 1 more roar a turn. | ANIMA_ELFIRE |

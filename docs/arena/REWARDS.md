@@ -77,7 +77,7 @@ What sits in each tier, and the prices, are proposals:
 - **Steel is the floor.** Tyler, 2026-12-29: "Make steel the floor." Everyone starts with it, and there is no iron. Plain tomes hit as hard as steel.
 - **Consumables** use the same tiers, at half the price, rounded up. None is legendary or a relic yet.
 - **Charms** are all rare, and never sold.
-- **Red text needs a new color.** Sacred Stones' menus already have white, green, blue and gold text, but no red.
+- **Red text** needed a color of its own, because Sacred Stones' menus have white, green, blue and gold text, but no red. It is built.
 
 ## Item packs
 
@@ -104,7 +104,7 @@ The same odds are used for packs, consumables and the shop. Relics are not on th
 
 ## Does it fit in the game?
 
-**Yes.** The game knows 206 kinds of item and has room for 49 more. Rarity costs nothing, because each step is its own kind of sword already. Nobody uses iron any more, so its four kinds become the Fine weapons.
+**Yes.** The game knows 206 kinds of item and has room for 49 more. Rarity costs nothing, because each step is its own kind of sword already. Rivals in circuit 1 still carry iron, so the four Fine weapons take places that the original never used.
 
 | New kinds we would add | |
 |---|---|

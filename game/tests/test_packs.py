@@ -87,8 +87,10 @@ class Pack(NamedTuple):
 class Offers(Rest, Fight):
     """At a won bout's reward, where our own dice can be thrown again and again"""
 
-    def roll(self, seed: int, fight: int, elite: bool = False) -> list[Pack]:
+    def roll(self, seed: int, fight: int, elite: bool = False, bout: int = 0) -> list[Pack]:
+        """After this bout, rolled as if it were a later fight. Without a bout, the two are the same."""
         self.write(self.place("gRun"), struct.pack("<I", seed))
+        self.write(self.place("gRest") + 39, bytes([bout or fight]))
         self.call("Packs_Roll", fight, elite)
         return self.offered()
 
@@ -219,10 +221,10 @@ class Rolling(Packs):
 
 
 class Relics(Packs):
-    def relics(self, game: Offers, fight: int, rolls: int, elite: bool = True) -> list[int]:
+    def relics(self, game: Offers, fight: int, rolls: int, elite: bool = True, bout: int = 0) -> list[int]:
         found = []
         for seed in range(rolls):
-            for i, pack in enumerate(game.roll(seed, fight, elite)):
+            for i, pack in enumerate(game.roll(seed, fight, elite, bout)):
                 if pack.name == "Relic":
                     self.assertEqual((i, len(pack.things)), (2, 1), "alone, in place of the last")
                     self.assertIn(pack.things[0][0], RELICS)
@@ -239,6 +241,21 @@ class Relics(Packs):
                 found = self.relics(game, fight, 250)
                 self.assertGreater(len(found) / 250, low)
                 self.assertLess(len(found) / 250, high)
+
+    def test_b96_the_circuit_counts_not_the_better_roll(self) -> None:
+        """An elite's packs roll two fights later. The second bout of a circuit would be in the next one."""
+        game = self.offers((SWORD, LANCE), (AXE, BOW), (ANIMA, LIGHT, DARK, STAFF))
+        for bout, high in ((2, 0.10), (5, 0.22)):
+            with self.subTest(bout):
+                self.assertLess(len(self.relics(game, bout + 2, 250, bout=bout)) / 250, high)
+
+    def test_b96_never_sold_and_nobody_brings_one(self) -> None:
+        game = self.offers((SWORD, LANCE), (AXE, BOW), (ANIMA, LIGHT, DARK, STAFF))
+        for roll in ("Gear_RollStock", "Gear_RollWeapon"):
+            args = (3,) if roll == "Gear_RollStock" else (3, game.unit_address("lord"))
+            found = {game.call(roll, *args) & 0xFF for _ in range(80)}
+            self.assertGreater(len(found), 2)
+            self.assertFalse(found & RELICS)
 
     def test_b96_one_somebody_can_use_and_nobody_has(self) -> None:
         game = self.offers((LANCE,), (LANCE,), (LANCE,))

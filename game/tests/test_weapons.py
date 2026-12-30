@@ -106,8 +106,14 @@ class Blood(Weapons):
                 fight = self.use(weapon, kesh={"health": 10})
                 if scene:
                     fight.write(symbol("gPlaySt") + 0x42, b"\0")
+                    for who, job, kind in (("kesh", "HEXER", 7), ("rival", "BLADE", 0)):  # who have pictures for it
+                        self.job(fight, who, job)
+                        fight.write(fight.unit_address(who) + RANKS, bytes(181 * (k == kind) for k in range(8)))
                 fight.aim("kesh", (3, 7), "rival")
-                fight.strike("hit", "miss")
+                fight.dice("hit", "miss")
+                fight.press("A", 100)
+                self.assertEqual(fight.find_proc("gProc_ekrBattle") != 0, scene)
+                fight.settle()
                 damage = self.lost(fight, "rival")
                 self.assertGreater(damage, 0)
                 self.assertEqual(fight.unit("kesh").health, 10 + (damage + 1) // 2)
@@ -218,6 +224,20 @@ class KnockedLoose(Weapons):
         self.assertEqual(fight.state("rival", "disarmed"), 0)
         self.assertEqual(self.sand(fight), [])
         self.assertEqual([i for i, _ in fight.unit("rival").items], [item("BOW_STEEL")])
+
+    def test_b28_they_leave_what_ours_dropped(self) -> None:
+        """It comes back to the team after the bout."""
+        fight = self.nidhogg("BOW_STEEL")
+        fight.write(fight.place("gSand") + 5, b"\1")  # the noble's
+        fight.stand("kesh", (1, 1))
+        fight.pass_turn("miss")
+        self.assertEqual(fight.state("rival", "disarmed"), 1)
+        self.assertEqual(len(self.sand(fight)), 1)
+
+    def test_b96_a_relic_stays_in_their_hand(self) -> None:
+        fight = self.nidhogg("AXE_GARM")
+        self.assertEqual((fight.state("rival", "disarmed"), self.sand(fight)), (0, []))
+        self.assertEqual([i for i, _ in fight.unit("rival").items], [item("AXE_GARM")])
 
     def test_a_captain_holds_on(self) -> None:
         fight = self.use("BOW_NIDHOGG", rival={"health": 60, "max_health": 60})
