@@ -71,7 +71,7 @@ void Rules_PutMarks(void)
 
         if (fighter->held)
         {
-            PutMark(unit, 0, 9, gObject_16x8, HELD_TILE);
+            PutMark(unit, 0, 9, gObject_16x8, OAM2_CHR(HELD_TILE) | OAM2_LAYER(2));
             anyoneHeld = TRUE;
         }
     }

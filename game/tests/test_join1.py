@@ -348,6 +348,15 @@ class Marks(Joined):
         self.game.wait(8)
         self.assertEqual(self.sprites_at("rival"), before + 1)
 
+    def test_b91_the_mark_stays_behind_windows(self) -> None:
+        """Menus and boxes are on layers 0 and 1, the arena and the roar on 2 and below."""
+        self.hold("rival")
+        self.game.wait(8)
+        found = self.game.read(0x07000000, 1024)
+        looks = [int.from_bytes(found[i + 4 : i + 6], "little") for i in range(0, 1024, 8)]
+        layers = {look >> 10 & 3 for look in looks if look & 0x3FF == constant("HELD_TILE")}
+        self.assertEqual(layers, {2})
+
     def sprites_at(self, who: str) -> int:
         """How many of the held marks are on the screen, at their feet."""
         x, y = self.game.unit(who).at
