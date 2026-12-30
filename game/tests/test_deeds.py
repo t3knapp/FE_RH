@@ -4,7 +4,7 @@ import unittest
 from typing import Any
 
 from building import AXE_STEEL, HEAL, SWORD_STEEL, BuildFight, BuildTest
-from resting import wait_page
+from resting import all_rows, pick, wait_page
 
 LEVEL = 8  # in the game's own unit
 HARD_TO_DROP = {"health": 60, "max_health": 60}
@@ -338,6 +338,24 @@ class Pages(BuildTest):
         for _ in range(3):
             fight.press("B", 60)
         self.assertTrue(fight.is_our_turn())
+
+    def test_b24_deeds_that_build_up_say_how_far_they_are(self) -> None:
+        fight = self.duel(more=("rival_blade",), rival={"health": 1})
+        fight.stand("rival_blade", (12, 8))
+        self.attack(fight, "hit")
+        fight.write(fight.mate("kesh") + 7, b"\2")
+        units = fight.unit_address("kesh"), fight.unit_address("lord")
+        heal = 0x0203FF80
+        fight.write(heal, b"".join(unit.to_bytes(4, "little") for unit in units) + b"\1")
+        fight.call("Tell_healed", heal)
+        fight.write(fight.place("sFeats") + 2 * 4, bytes([fight.read(fight.place("sFeats") + 2 * 4, 1)[0] | 3 << 2]))
+        fight.order("Team")
+        wait_page(fight, "team")
+        pick(fight, "Kesh")
+        wait_page(fight, "Deeds")
+        rows = {" ".join(row.split()) for row in all_rows(fight)}
+        for row in ("the Ghost 1 of 3", "the Wall 3 of 5", "the Closer 2 of 3", "the Kind 1 of 2", "the Reaper 1 of 2"):
+            self.assertIn(row, rows)
 
 
 if __name__ == "__main__":
