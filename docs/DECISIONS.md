@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - How hard a whole run is
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now", toward Tyler's "Yeah 1/3 sounds okay for now"
+- **Rivals are tuned first, a house's own numbers last.** Otherwise a wall in the middle of the run looks like a weak house. Only the Crowdpleaser's own number changed: a hit costs roar from a third of someone's health on
+- **The Beastmaster stays as it is,** though the computer player wins least with it. That player never feeds a beast on purpose. Rejected: making the house stronger for a player who doesn't use it
+- **Measured with a computer player in the real game,** and checked on seeds the tuning never saw ([WHOLE_RUNS.md](devtools/WHOLE_RUNS.md)). Rejected: going by the simulator alone, which has smaller boards and no stages
+
 ## 2026-12-30 - How unlocks are kept
 
 - **Decided by Claude,** under Tyler's "Go with your gut for now"

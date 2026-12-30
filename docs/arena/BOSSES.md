@@ -65,7 +65,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **After a win you keep one of the thrown weapons you're holding.** The crowd wants the rest back. Otherwise this fight would hand you five weapons in a game where they're scarce.
 
-**Their team:** two or three ordinary fighters with different weapons. **Arena:** the Pit, or any with open sand. **Softer since the playtest** (a proposal): their numbers are 1.35 times an ordinary gladiator's in the first circuit, where they were 1.55, measured in the real game in [CIRCUIT_1_REAL.md](../devtools/CIRCUIT_1_REAL.md). In a later circuit 1.51, where it was 1.73, and nobody has measured that.
+**Their team:** two or three ordinary fighters with different weapons. **Arena:** the Pit, or any with open sand. **Softer since the playtest** (a proposal): their numbers are 1.27 times an ordinary gladiator's in the first circuit and 1.37 in a later one. They began at 1.55 and 1.73. Measured in the real game in [WHOLE_RUNS.md](../devtools/WHOLE_RUNS.md).
 
 ## 2. The Beast Pit
 
