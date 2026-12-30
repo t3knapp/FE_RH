@@ -490,22 +490,47 @@ class Between(Joined2):
                 game.wait(3)
 
     def test_b67_later_bouts_have_sturdier_rivals_too(self) -> None:
-        """Bout 5: the simulator's 148 hundredths, then half again the health and three quarters of the attack."""
-        kinds = {"rival_blade": (-1, -1), "rival_brute": (2, 2), "rival": (0, 0), "rival_guard": (4, 0)}
-        kinds |= {"rival_archer": (-3, 0), "rival_caster": (-4, -1), "rival_runner": (-3, -2)}
+        """The simulator's numbers times its strength, then half again the health and three quarters of the attack."""
+        kinds = {"BLADE": (-1, -1), "CRUSHER": (2, 2), "SPEAR": (0, 0), "SHIELD": (4, 0)}
+        kinds |= {"ARCHER": (-3, 0), "MAGE": (-4, -1), "TRAPPER": (-3, -2)}
         might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 5}  # iron, steel, Fire
-        for stop in range(3, 6):
-            game = self.begin(step="READY", won=4, stop=stop)
-            game.wait_for_turn()
-            killers = min(u.max_health for u in game.units("red"))
-            for u in list(game.units("red"))[1:]:
-                kind = next(k for k in kinds if constant(f"PID_{k.upper()}") == u.person)
-                health, attack = kinds[kind]
-                with self.subTest(stop=stop, who=kind, thinnest=killers):
-                    health = int((int(24 * 1.48 + 0.5) + health) * 1.5 + 0.5)
-                    attack = int((int(13 * 1.48 + 0.5) + attack) * 0.75 + 0.5)
-                    self.assertIn(u.max_health - health, (-7, -6, -5, -1, 0, 1), "the Killers are 6 thinner")
-                    self.assertLessEqual(abs(u.stats[0] + might[u.items[0][0]] - attack), 1)
+        rows = {5: (1.48, (24, 13), (33, 16)), 8: (1.26, (30, 19), (45, 23))}  # strength, ordinary, captain
+        for bout, (strength, ordinary, captain) in rows.items():
+            for stop in range(3, 6):
+                game = self.begin(step="READY", won=bout - 1, stop=stop)
+                game.wait_for_turn()
+                thinner = []  # than an ordinary one. All the Killers are, by 6
+                for i, u in enumerate(game.units("red")):
+                    kind = next(k for k in kinds if constant(f"JOB_{k}") == u.job)
+                    health, attack = (
+                        int(n * strength + 0.5) + more
+                        for n, more in zip(ordinary if i else captain, kinds[kind], strict=True)
+                    )
+                    with self.subTest(bout=bout, stop=stop, who=kind, captain=i == 0):
+                        if i:  # a captain can be better still, where there will be blood
+                            thinner.append(int(health * 1.5 + 0.5) - u.max_health)
+                            self.assertLessEqual(abs(u.stats[0] + might[u.items[0][0]] - int(attack * 0.75 + 0.5)), 1)
+                        else:
+                            self.assertGreaterEqual(u.max_health, health * 1.5 - 7.5)
+                with self.subTest(bout=bout, stop=stop):
+                    self.assertTrue(max(thinner) <= 1 and min(thinner) >= -1 or 5 <= min(thinner) <= max(thinner) <= 7)
+
+    def test_b67_the_collector_is_sturdier_too(self) -> None:
+        """40 health and 20 attack with the lance, until the rule."""
+        game = self.begin(step="READY", won=2, stop=6)
+        game.wait_for_turn()
+        boss = game.unit("collector")
+        self.assertEqual((boss.max_health, boss.stats[0] + 10), (60, 15))
+
+    def test_b40_a_captain_with_much_health_keeps_it_when_the_power_goes(self) -> None:
+        game = self.begin(step="READY", won=7, stop=4)
+        game.wait_for_turn()
+        health = game.unit("captain").health
+        self.assertGreater(health, 63)
+        game.power_cycle()
+        game.leave_title()
+        game.wait_for_turn()
+        self.assertEqual(game.unit("captain").health, health)
 
 
 class Starts(Joined2):
