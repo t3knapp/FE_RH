@@ -1,0 +1,310 @@
+/* Recruiting: one roll of three fighters. As many join as there are empty places, and with a full team
+   someone can go first. The level and gear they bring go by the fight, as in docs/arena/BREAK.md. */
+
+#include "rest.h"
+#include "gear.h"
+#include "page.h"
+#include "run.h"
+#include "bmitem.h"
+#include "fontgrp.h"
+
+#define ROLLED ARRAY_COUNT(gRest.recruits)
+
+/* Everyone who was on the team in some bout, a bit for each place in gRoster. Someone who died or left does not
+   turn up again while there are others. */
+RUN_DATA static u16 sKnown = 0;
+
+void Recruit_KnowTheTeam(void)
+{
+    int i;
+
+    for (i = 0; i < gRosterSize; i++)
+        if (Team_Has(gRoster[i].person))
+            sKnown |= 1 << i;
+}
+
+/* What they learned before, and what they bring. Always the same for the same person after the same bout. */
+static void Prepare(struct Unit * unit)
+{
+    Rest_Dice(ROLL_RECRUIT, unit->pCharacterData->number);
+    Level_Reach(unit, gRest.after + 1);
+
+    unit->items[0] = Gear_RollWeapon(gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON, unit, NULL, 0);
+    unit->items[1] = 0;
+
+    if (unit->ranks[ITYPE_STAFF] != 0)
+        unit->items[1] = MakeNewItem(ITEM_STAFF_HEAL);
+
+    if (gRest.after >= 8)
+        unit->items[unit->items[1] == 0 ? 1 : 2] = MakeNewItem(ITEM_VULNERARY);
+}
+
+/* One of the rolled as they would join. */
+SCRATCH_DATA static struct Unit sRecruit = { 0 };
+
+static struct Unit * Meet(int row)
+{
+    struct Unit * unit = &sRecruit;
+    const struct ClassData * job;
+    int i;
+
+    CpuFill16(0, unit, sizeof(*unit));
+    unit->pCharacterData = GetCharacterData(gRest.recruits[row]);
+    unit->pClassData = job = GetClassData(unit->pCharacterData->defaultClass);
+    unit->level = 1;
+    unit->maxHP = job->baseHP;
+    unit->pow = job->basePow;
+    unit->skl = job->baseSkl;
+    unit->spd = job->baseSpd;
+    unit->def = job->baseDef;
+    unit->res = job->baseRes;
+    for (i = 0; i < 8; i++)
+        unit->ranks[i] = job->baseRanks[i];
+
+    Prepare(unit);
+    return unit;
+}
+
+static bool HasJoined(int row)
+{
+    return gRest.recruits[row] == 0;
+}
+
+static bool IsRecruit(int row)
+{
+    return row < ROLLED;
+}
+
+static int Recruit_Count(void)
+{
+    return ROLLED + 1;
+}
+
+static void Recruit_Row(int row)
+{
+    struct Unit * unit;
+
+    if (!IsRecruit(row))
+        Say(MSG_RECRUIT_ENOUGH);
+    else if (HasJoined(row))
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(MSG_RECRUIT_JOINED);
+    }
+    else
+    {
+        unit = Meet(row);
+        SayName(unit);
+        SayAt(48);
+        Say(unit->pClassData->nameTextId);
+    }
+}
+
+static void Recruit_About(int row)
+{
+    struct Unit * unit;
+
+    if (!IsRecruit(row))
+    {
+        Say(MSG_RECRUIT_ENOUGH_HELP);
+        return;
+    }
+
+    if (HasJoined(row))
+        return;
+
+    unit = Meet(row);
+    Level_SayStats(unit);
+    SayLine(1);
+    Say(Team_Size() < FIGHT_MOST ? MSG_RECRUIT_ROOM : MSG_RECRUIT_FULL);
+}
+
+static void Recruit_Beside(int row)
+{
+    struct Unit * unit;
+
+    if (!IsRecruit(row) || HasJoined(row))
+        return;
+
+    unit = Meet(row);
+    SayFace(unit);
+    SayLine(2);
+    Say(MSG_LEVEL);
+    SayNumber(unit->level);
+    SayLine(3);
+    Say(MSG_LEVEL_HEALTH);
+    SayNumber(unit->maxHP);
+    SayLine(4);
+    SayItem(unit->items[0]);
+}
+
+SCRATCH_DATA static u8 sPicked = 0;
+
+static void Joins(int row)
+{
+    int person = gRest.recruits[row];
+
+    Prepare(Team_Add(person, GetCharacterData(person)->defaultClass));
+    gRest.recruits[row] = 0;
+    Run_Save();
+}
+
+/* ---------------------------------------------------------------- who goes */
+
+/* The noble is always the first, and always stays. */
+static int Leave_Count(void)
+{
+    return Team_Size() - 1;
+}
+
+static void Leave_Row(int row)
+{
+    struct Unit * unit = Team_Get(row + 1);
+
+    SayName(unit);
+    SayAt(48);
+    Say(unit->pClassData->nameTextId);
+}
+
+static void Leave_About(int row)
+{
+    Level_SayStats(Team_Get(row + 1));
+    SayLine(1);
+    Say(MSG_LEAVE_HELP);
+}
+
+static void Leave_Beside(int row)
+{
+    struct Unit * unit = Team_Get(row + 1);
+    int i;
+
+    SayFace(unit);
+    for (i = 0; i < 3; i++)
+    {
+        SayLine(2 + i);
+        if (unit->items[i] != 0)
+            SayItem(unit->items[i]);
+    }
+}
+
+static int Leave_Pick(ProcPtr proc, int row)
+{
+    Team_Remove(Team_Get(row + 1));
+    Joins(sPicked);
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageLeave = {
+    .title = MSG_LEAVE_TITLE,
+    .side = TRUE,
+    .count = Leave_Count,
+    .row = Leave_Row,
+    .about = Leave_About,
+    .beside = Leave_Beside,
+    .pick = Leave_Pick,
+    .back = Page_CloseAlways,
+};
+
+/* ---------------------------------------------------------------- the roll */
+
+static int Recruit_Pick(ProcPtr proc, int row)
+{
+    if (!IsRecruit(row))
+    {
+        gRest.madeFor = FOR_NONE;
+        Run_Save();
+        return PAGE_CLOSES;
+    }
+
+    if (HasJoined(row))
+        return PAGE_REFUSES;
+
+    if (Team_Size() < FIGHT_MOST)
+        Joins(row);
+    else
+    {
+        sPicked = row;
+        Page_Open(&sPageLeave, proc);
+    }
+
+    return PAGE_STAYS;
+}
+
+static int Recruit_Back(ProcPtr proc)
+{
+    return PAGE_REFUSES;
+}
+
+static CONST_DATA struct Page sPageRecruit = {
+    .title = MSG_RECRUIT_TITLE,
+    .side = TRUE,
+    .count = Recruit_Count,
+    .row = Recruit_Row,
+    .about = Recruit_About,
+    .beside = Recruit_Beside,
+    .pick = Recruit_Pick,
+    .back = Recruit_Back,
+};
+
+static bool IsRolled(int person)
+{
+    int i;
+
+    for (i = 0; i < ROLLED; i++)
+        if (gRest.recruits[i] == person)
+            return TRUE;
+
+    return FALSE;
+}
+
+/* Someone who could still turn up. known: from among those who were here before. */
+static bool CanTurnUp(int i, bool known)
+{
+    return !Team_Has(gRoster[i].person) && !IsRolled(gRoster[i].person) && (sKnown >> i & 1) == known;
+}
+
+static int RollPerson(bool known)
+{
+    int i, count = 0;
+
+    for (i = 0; i < gRosterSize; i++)
+        if (CanTurnUp(i, known))
+            count++;
+
+    if (count == 0)
+        return 0;
+
+    count = Rest_Roll(count);
+
+    for (i = 0; !CanTurnUp(i, known) || count-- != 0; i++)
+        ;
+
+    return gRoster[i].person;
+}
+
+void Recruit_Open(int madeFor, ProcPtr parent)
+{
+    int i;
+
+    for (i = 0; i < ROLLED; i++)
+        gRest.recruits[i] = 0;
+
+    Recruit_KnowTheTeam();
+    Rest_Dice(ROLL_RECRUIT, madeFor << 8);
+
+    for (i = 0; i < ROLLED; i++)
+    {
+        int person = RollPerson(FALSE);
+
+        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE);
+    }
+
+    gRest.madeFor = madeFor;
+    Run_Save();
+    Recruit_OpenAgain(parent);
+}
+
+void Recruit_OpenAgain(ProcPtr parent)
+{
+    Page_Open(&sPageRecruit, parent);
+}

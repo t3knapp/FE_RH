@@ -1,0 +1,131 @@
+# Levels after a fight. Spaces at the end of a line are part of it.
+## LEVEL
+Lv 
+## LEVEL_TO
+ to 
+## LEVEL_HURT
+Hurt
+## LEVEL_TITLE
+Growing stronger
+## LEVEL_POWER
+Pow 
+## LEVEL_SKILL
+  Skl 
+## LEVEL_SPEED
+  Spd 
+## LEVEL_DEFENSE
+  Def 
+## LEVEL_RESISTANCE
+  Res 
+## LEVEL_HEALTH
+Health 
+## LEVEL_EXP
+   Exp 
+
+# An extra lesson
+## TRAIN_WHO
+Who gets a lesson?
+## TRAIN_EXP
+Gains 
+## TRAIN_ON_TOP
+ exp, and has 
+## TRAIN_FULL
+ of 100.
+## TRAIN_DONE
+Had a lesson this circuit.
+
+# The rest action
+## REST_TITLE
+Time for one thing
+## REST_RECRUIT
+Recruit
+## REST_TRAIN
+Train
+## REST_PATCH
+Patch up
+## REST_RECRUIT_HELP
+See three fighters. Keep some.
+## REST_RECRUIT_ROOM
+You have room.
+## REST_RECRUIT_FULL
+Full team: someone must leave.
+## REST_TRAIN_HELP
+A whole level for one fighter.
+## REST_TRAIN_DONE
+Everyone had their lesson.
+## REST_TRAIN_LIMIT
+One lesson each per circuit.
+## REST_PATCH_HELP
+Full health, and nobody is hurt.
+## REST_PATCH_HURT
+Someone needs it.
+## REST_PATCH_FINE
+Everyone is fine already.
+## REST_SLASH
+/
+## HEALTH_TITLE
+All patched up
+## HEALTH_ABOUT
+Everyone is at full health.
+
+# Recruiting
+## RECRUIT_TITLE
+Who joins you?
+## RECRUIT_ENOUGH
+That's everyone
+## RECRUIT_ENOUGH_HELP
+The others go home.
+## RECRUIT_JOINED
+Joined you
+## RECRUIT_ROOM
+There is room for them.
+## RECRUIT_FULL
+Someone has to leave for them.
+## LEAVE_TITLE
+Who leaves?
+## LEAVE_HELP
+Gone for good, with their gear.
+
+# The reward
+## REWARD_TITLE
+Choose your reward
+## REWARD_AND
+, 
+## REWARD_FOR
+ for 
+## REWARD_MIGHT
+, might 
+## REWARD_ANYONE
+ for anyone
+## REWARD_ONE
+A long lesson for one
+## REWARD_ONE_HELP
+100 exp. That is a whole level.
+## REWARD_TWO
+A lesson for two
+## REWARD_TWO_HELP
+60 exp each.
+## REWARD_ALL
+A short lesson for everyone
+## REWARD_ALL_HELP
+40 exp each.
+
+# Naming the reward of a big bout
+## NAME_PRIZE_TITLE
+Name your prize
+## NAME_PRIZE_RECRUIT
+A recruit
+## NAME_PRIZE_RECRUIT_HELP
+Three fighters to choose from.
+## NAME_PRIZE_TRAINING
+Training
+## NAME_PRIZE_TRAINING_HELP
+Lessons for one, two or all.
+## NAME_PRIZE_PACK
+A gear pack
+## NAME_PRIZE_PACK_HELP
+One of three pairs of weapons.
+## NAME_PRIZE_KIT
+Consumables
+## NAME_PRIZE_KIT_HELP
+A Vulnerary, and more with it.

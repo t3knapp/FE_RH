@@ -1,0 +1,64 @@
+#ifndef GEAR_H
+#define GEAR_H
+
+/* Who may carry what, what it costs, and which weapons rewards and the shop can roll. */
+
+#include "roar.h"
+
+enum
+{
+    GEAR_WEAPON, /* staves too */
+    GEAR_ITEM,
+    GEAR_CHARM,
+    GEAR_KINDS,
+};
+
+enum
+{
+    TIER_NONE, /* training weapons, which are never sold */
+    TIER_COMMON,
+    TIER_UNCOMMON,
+    TIER_RARE,
+    TIER_LEGENDARY,
+};
+
+int Gear_KindOf(int item);
+int Gear_Room(int kind); /* how many of a kind one person carries */
+int Gear_Held(struct Unit * unit, int kind);
+void Gear_Tidy(void);
+bool Gear_CanUse(struct Unit * unit, int item);
+bool Gear_TeamCanUse(int item);
+
+int Gear_TierOf(int item);
+int Gear_Price(int item);
+int Gear_MendPrice(int item); /* 0 if nothing is worn */
+u16 * Gear_Worn(int row);
+int Gear_WornCount(void);
+
+/* A tier for a reward from this fight, 1 to 8, by the table in docs/arena/REWARDS.md. */
+int Gear_RollTier(int fight);
+
+/* A weapon somebody can use (or that unit can fight with, if not NULL): of that tier if there is one, or else the nearest below,
+   or else above. Never one of the count in taken. 0 if nothing is left. */
+int Gear_RollWeapon(int tier, struct Unit * unit, const u16 * taken, int count);
+
+/* Asks who takes something. It is paid for as it changes hands. B goes back without buying. */
+void Gear_Buy(int item, int price, ProcPtr parent);
+bool Gear_WasBought(void); /* the last time that was asked */
+
+/* Hands out what gRest.pending holds, one after another. Any of it can be left behind. */
+void Gear_GivePending(ProcPtr parent);
+
+/* Everything the team has, to move it around. */
+void Gear_Sort(ProcPtr parent);
+
+/* What a weapon or an item does, in up to two lines. */
+void Gear_Describe(int item);
+
+/* Whoever has no weapon they can use, and cannot buy one, gets a training weapon. */
+void Gear_ArmTheBareHanded(void);
+
+/* Someone who can use none of what they hold, or NULL */
+struct Unit * Gear_BareHanded(void);
+
+#endif

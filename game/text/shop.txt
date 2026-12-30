@@ -1,0 +1,58 @@
+## SHOP_TITLE
+The shop
+## SHOP_BUY
+Buy
+## SHOP_BUY_HELP
+Basic weapons and Vulneraries.
+## SHOP_BUY_BIGGER
+The big shop: better things too.
+## SHOP_SORT_HELP
+Move things around the team.
+## SHOP_MEND
+Mend
+## SHOP_MEND_HELP
+As good as new, at half price.
+## SHOP_MEND_NONE
+Nothing is worn.
+## SHOP_GO_ON
+Go on
+## SHOP_GO_ON_HELP
+Leave the shop.
+## SHOP_FOR
+For:
+## SHOP_NOBODY
+Nobody
+
+# Somebody has nothing to fight with
+## BARE_TITLE
+Without a weapon?
+## BARE_BACK
+Back to the shop
+## BARE_BACK_HELP
+You can pay for a weapon.
+## BARE_GO
+Go on
+## BARE_GO_HELP
+They get a training weapon.
+## BARE_HELP
+ has nothing to fight with.
+
+## TRAINING_SWORD
+Wood Sword
+## TRAINING_LANCE
+Wood Lance
+## TRAINING_AXE
+Wood Axe
+## TRAINING_BOW
+Wood Bow
+## TRAINING_ANIMA
+Spark
+## TRAINING_LIGHT
+Glow
+## TRAINING_DARK
+Gloom
+## HELP_TRAINING
+For training. Never breaks.
+## HELP_VULNERARY
+Heals a third of
+your health.

@@ -58,6 +58,7 @@ def = 2
 res = 1
 con = 8
 mov = 5
+growth = { hp = 100, pow = 80, skl = 60, spd = 60, def = 60, res = 40 } # a guess, see docs/QUESTIONS.md
 
 # Faces are borrowed from the original cast until we have our own.
 [person.lord]

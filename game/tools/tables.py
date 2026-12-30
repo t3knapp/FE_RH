@@ -3,7 +3,7 @@
 Every file can hold any of these, and a name may be used only once over all files:
 
     [numbers]            NAME = 3          a number the C code knows by that name
-    [class.Name]         slot, stats       on top of docs/arena/classes/data/classes.json
+    [class.Name]         slot, stats, growth  on top of docs/arena/classes/data/classes.json
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, and help for a message name
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
     [set.name]           tile set numbers  where tiles are cut from
@@ -66,6 +66,7 @@ def read(paths: list[Path], classes: Path) -> Table:
             "slot": made["slot"],
             "weapons": made["weapons"],
             **made["base"],
+            "growth": made["growth"],
             **tables["class"].get(made["name"], {}),
         }
         tables["class"][made["name"]] = entry
@@ -167,6 +168,7 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at, struct.pack("<H", message[f"CLASS_{constant(name)}"]))
         rom.write(at + 0x0B, struct.pack("8b", *(entry[stat] for stat in STATS)))
         rom.write(at + 0x13, bytes([63, 31, 31, 31, 31, 31, 25]))  # the most the game can store
+        rom.write(at + 0x1B, bytes(entry["growth"][stat] for stat in STATS[:6]))  # which stats a level favors
         rom.write(at + 0x2C, bytes(EVERY_WEAPON if kind in entry["weapons"] else 0 for kind in KINDS))
     for name, person in tables["person"].items():
         at = symbols["gCharacterData"].address + (person["id"] - 1) * CHARACTER
