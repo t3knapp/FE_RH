@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 from fighting import Fight
-from game import TITLE, symbol
 from resting import Rest, all_rows, find_stop, item, pick, rack, wait_page, wait_past
+
+from game import TITLE, symbol
 
 HERE = Path(__file__).parent
 RANKS = 0x28

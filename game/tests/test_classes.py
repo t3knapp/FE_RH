@@ -26,6 +26,7 @@ WEAPONS = {
     "Light": "LIGHT_LIGHTNING",
     "Dark": "DARK_FLUX",
 }
+TRAINING = {kind: f"TRAINING_{kind.upper()}" for kind in WEAPONS}
 MATES, MATE = 24, 12  # in struct Run
 START, SECOND, LEGEND = 8, 9, 10  # in struct Mate
 HEALTH = 40
@@ -291,20 +292,17 @@ class Swords(Powers):
         self.assertTrue(self.has_gone("wick"))
 
     def test_b22_a_heros_criticals_and_finishes_give_1_more_roar(self) -> None:
-        roars = []
-        for classes in (("Blade",), ("Blade", "Hero")):  # Wick is a Performer, whose first critical pays too
-            game = self.begin(wick=(3, 4), rival=(4, 4), rival_blade=(12, 2))
-            self.make("wick", *classes)
-            self.roar = 2
-            game.attack("wick", (3, 4), "rival", "hit crit", "miss")
-            roars.append(self.roar)
-        self.assertEqual(roars[1], roars[0] + 1)
-        self.pass_quietly()
-        self.roar = 2
-        game.stand("rival", (4, 4))
-        game.set("rival", health=1)
-        game.attack("wick", (3, 4), "rival", "hit")
-        self.assertEqual(self.roar, 4)
+        paid: dict[str, list[int]] = {}
+        for classes in (("Blade",), ("Blade", "Hero")):  # Wick is a Performer, who is paid for firsts of their own
+            for case, health, dice in (("critical", HEALTH, "hit crit"), ("finish", 1, "hit")):
+                game = self.begin(wick=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+                self.make("wick", *classes)
+                self.roar = 2
+                game.set("rival", health=health)
+                game.attack("wick", (3, 4), "rival", dice, "miss")
+                paid.setdefault(case, []).append(self.roar)
+        for case, (plain, hero) in paid.items():
+            self.assertEqual(hero, plain + 1, case)
 
     def test_b57_a_legendary_hero_fights_with_the_roar(self) -> None:
         self.begin(wick=(3, 4), rival=(4, 4))
@@ -805,6 +803,49 @@ class Care(Powers):
         game.stand("lord", (1, 7))
         game.pass_turn("hit", "hit", "hit")
         self.assertEqual(self.ours(), [])
+
+
+class FromNobody(Powers):
+    """Against an ordinary gladiator of circuit 1: 20 health, 10 attack, 4 speed, 3 defense in GROWTH.md, and then
+    what road.h makes of every rival's health and attack."""
+
+    HEALTH, ATTACK = 30, 8
+
+    def gladiator(self, kind: str = "Axe") -> None:
+        """With a weapon of the same kind, so that neither has the better of it."""
+        might = 5  # of every training weapon
+        self.game.carry("rival", constant("ITEM_" + TRAINING[kind]))
+        self.game.set(
+            "rival", max_health=self.HEALTH, health=self.HEALTH, power=self.ATTACK - might, speed=4, defense=3, skill=4
+        )
+
+    def test_b58_an_untrained_fighter_loses_one_on_one(self) -> None:
+        """Six of the ten. A Hexer is even with them, and the Crusher, Shield and Spear get by since rivals hit softer
+        than GROWTH.md was written for: docs/QUESTIONS.md."""
+        lost = []
+        for name in (made for made in CLASSES if CLASSES[made]["kind"] == "starter"):
+            base = CLASSES[name]["base"]
+            game = self.begin(wick=(2, 4), rival=(12, 2))
+            kind = CLASSES[name]["weapons"][0]
+            self.make("wick", name, weapon=TRAINING[kind])
+            self.gladiator(kind)
+            game.set("wick", max_health=base["hp"], health=base["hp"], power=base["pow"], speed=base["spd"])
+            game.set("wick", defense=base["def"], skill=base["skl"])
+            game.stand("rival", (4 if kind == "Bow" else 3, 4))
+            ours, _ = self.look("wick", (2, 4), "rival")
+            hits = -(-self.HEALTH // ours.damage)
+            taken = -(-base["hp"] // (self.ATTACK - base["def"]))
+            if hits > taken:
+                lost.append(name)
+        self.assertGreater(len(lost), 5, lost)
+
+    def test_b58_a_legend_downs_them_in_one_hit(self) -> None:
+        game = self.begin(wick=(2, 4), rival=(3, 4), rival_blade=(12, 2))
+        self.make("wick", "Crusher", "Warrior", "Berserker", "Warrior", weapon="AXE_STEEL")
+        self.gladiator()
+        game.set("wick", max_health=43, health=43, power=26, speed=15, defense=11)
+        game.attack("wick", (2, 4), "rival", "hit", "miss")
+        self.assertEqual(self.health("rival"), 0)
 
 
 class Shared(Powers):
