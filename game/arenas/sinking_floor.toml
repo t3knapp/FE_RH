@@ -1,0 +1,35 @@
+id = 7 # never reuse one: a suspended fight remembers it
+title = "ARENA_SINKING_FLOOR"
+backdrop = 0
+# The edge falls away, one ring at a time: after turns 2, 3 and 5.
+also = [
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "hole",
+]
+map = """
+1-------------2
+|.............|
+|.............|
+|.............|
+|.............|
+|.............|
+|.............|
+|.............|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"#" = "wall"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+# In depth: the fifth is in reach on turn 1, and only one or two of the others can answer whoever steps forward to them
+red = [[13, 6], [13, 4], [11, 7], [12, 8], [10, 2], [13, 8], [13, 2], [12, 5]]

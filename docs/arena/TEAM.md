@@ -18,16 +18,16 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 
 **Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 
-Six examples:
+**All 24, with their pasts, are in [FIGHTERS.md](FIGHTERS.md).** Six of them:
 
 | Fighter | Origin | Starts as | Quirk |
 |---|---|---|---|
-| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier (waits for shoving, and needs a new quirk if that is dropped) |
+| Orsa | Dockworker, sold for debt | Crusher | Never knocked off balance (it was about shoving, which version 1 doesn't have) |
 | Teval | Deserter from the legion | Shield | Fights better beside nobody |
-| Little Sen | Street acrobat | Trapper | Can walk through enemies |
-| Ystra | Poacher | Archer | Picks up weapons without stopping |
-| Brother Cael | Defrocked priest | Surgeon | Healing also raises roar the first time |
-| Dunmar | Won their freedom once, came back | Your choice | Never hurt: starts every bout at full health |
+| Sen | Tightrope walker | Trapper | Can walk through enemies |
+| Ystra | Trick shot from the army's show | Archer | Takes weapons from two tiles away (anyone who ends a move on one takes it, so not stopping meant little) |
+| Cael | Priest who asked too many questions | Surgeon | Healing also raises roar the first time |
+| Dunmar | Won their freedom once, came back | Crusher | Never hurt: starts every bout at full health |
 
 ## Growing a fighter
 
@@ -64,6 +64,8 @@ The powers, legends, stats and exact rules are in [the class library](classes/cl
 ### Epithets: what they become by doing
 
 Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
+
+**The crowd gives one name a bout at most, for the rarest deed done in it, and none in the bout right after.** In the playtest the first bout alone gave three or four names. Now a won run ends with about four. From the rarest down: the Undying, the Kind, the Wall, the Scavenger, the Closer, the Beloved, the Ghost, the Reaper, the Peerless, the Executioner, Giantslayer, the Ox. If two did the same deed, the one with fewer names gets it.
 
 | Deed in one bout | Epithet | Skill |
 |---|---|---|
@@ -121,7 +123,16 @@ Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md).
 **A fighter gets better with a kind of weapon by using it.** This is Claude's suggestion, made when Tyler asked about weapon proficiency. It is not approved. Any fighter can use any tier, and nothing is locked behind a rank.
 
 - **After 3 fights with a kind of weapon:** +2 damage with it.
-- **After 6:** a perk for that kind as well.
+- **After 6:** a perk for that kind as well. The sizes are Claude's working numbers:
+
+| Weapon | Perk |
+|---|---|
+| Sword | +10 critical chance |
+| Lance | Attacking someone beside you also hits the rival right behind them, for a plain hit's damage. Not when hitting back, never a critical, and only if the attack lands |
+| Axe | +10 hit |
+| Bow | Ignores up to 3 defense |
+| Magic | None yet, only the +2 |
+
 - **A new class's weapon starts with 2 fights of practice.** Asked whether it should start with some, Tyler said "Kk sounds good" (2026-12-29). With 3, about three in four fighters switch weapon. With 2 it is about half, so it stays a choice.
 
-In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. The first lance perk did almost nothing. The new one also hits the rival right behind your target, and adds about 7 points of fights won. These were played with grazes and are being run again with misses. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md).
+In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. With hits that can miss it adds the same 9 points. Both steps together are worth 9 to 11 points of fights won with any of the four weapons. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md) and [MISS_SIMS.md](../devtools/MISS_SIMS.md).

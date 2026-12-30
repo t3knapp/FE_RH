@@ -1,0 +1,34 @@
+## PUSH
+Push
+
+## HELP_PUSH
+Tip a pillar over. It falls on
+the striped tiles once the
+rivals have moved.
+
+## PUSH_WHICH
+Which one? It hits the stripes.
+
+## TRAP
+Trap
+
+## HELP_TRAP
+Hide a trap up to three tiles
+away. You can still act.
+
+## SNARE
+Snare
+
+## HELP_SNARE
+Holds a rival where they are,
+for this turn and the next.
+
+## SPIKES
+Spikes
+
+## HELP_SPIKES
+Hurts a rival more, but they
+walk on.
+
+## TRAP_WHERE
+Hide it where?

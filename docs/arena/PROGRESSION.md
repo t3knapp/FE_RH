@@ -50,21 +50,21 @@
 
 **One point for each fight you win, and two more when the run ends,** won or lost. You need at least one finished fight for those two.
 
-Each step has one headline, and brings the small things that suit it.
+Each step has one headline, and brings the small things that suit it. **Fighters follow by themselves:** one can turn up once both pasts and the starting class are open. So a class brings people too, and by [the list](FIGHTERS.md) that is one or two a step.
 
 | Step | Points | Headline | Comes with it |
 |---|---|---|---|
 | 1 | 3 | **Spear**, a class, and through it the Wyvern Lord | Stand Fast pack |
 | 2 | 5 | **The Beastmaster**, a house | Raw Steak |
-| 3 | 6 | **Thief**, a past | Two fighters who have it, Junk Heap pack |
+| 3 | 6 | **Thief**, a past | Fighters who have it, Junk Heap pack |
 | 4 | 7 | **Hexer**, a class | Troublemakers pack, Firebomb, the Chant Stagehands |
 | 5 | 8 | **The Standard Bearer**, a house | Hoplon Shield, the charm Tall Plume, Standards fights |
-| 6 | 8 | **Brawler**, a past | Two fighters who have it, Death Wish pack, Firewater, the Chant Scars, the charm the Yoke |
+| 6 | 8 | **Brawler**, a past | Fighters who have it, Death Wish pack, Firewater, the Chant Scars, the charm the Yoke |
 | 7 | 8 | **No Escape**, a pack | Smoke Bomb, the Chant Trap Gallery |
 | 8 | 8 | **Enchanter**, a class | Powder Keg, Endurance fights |
 | 9 | 9 | **The Crowdpleaser**, a house | Re-enactment fights |
-| 10 | 9 | **Scholar**, a past | Two fighters who have it, Turncoats pack, the charm Unfinished Book |
-| 11 | 9 | **Priest**, a past | Two fighters who have it, Grave Goods pack |
+| 10 | 9 | **Scholar**, a past | Fighters who have it, Turncoats pack, the charm Unfinished Book |
+| 11 | 9 | **Priest**, a past | Fighters who have it, Grave Goods pack |
 
 **Why this order**
 
@@ -121,14 +121,14 @@ Opening a relic means it can turn up. You still have to win it from an elite.
 
 ### Characters
 
-Four special fighters. Names and faces come with the list of fighters.
+Four special fighters. Everyone's name is in [FIGHTERS.md](FIGHTERS.md).
 
 | Who | Challenge |
 |---|---|
 | **Dunmar,** who won freedom once and came back | Win your first run |
-| **A captain** who switched sides | Spare five captains, over any number of runs |
-| **The last one standing** | Start a fight with three or more people, and win it with one left on their feet |
-| **The crowd's darling** | Meet the crowd's demand in three fights of one run |
+| **Marrek,** a captain who switched sides | Spare five captains, over any number of runs |
+| **Ash,** the last one standing | Start a fight with three or more people, and win it with one left on their feet |
+| **Lark,** the crowd's darling | Meet the crowd's demand in three fights of one run |
 
 **Beasts:** the Beastmaster starts with the Hound, Spider, Dead one, Bones and Eye. Win a fight against a **Winged** or a **Horned** one and it joins the list.
 
@@ -155,6 +155,16 @@ When you win, **the fighters on your team** go into the hall. Not the noble. Lat
 
 The hall holds twelve. When it is full, the oldest name fades.
 
+**As built (piece 5b):**
+
+- "One run in three" counts only runs without the Old Champion, who is the run's one returning champion.
+- The better weapon is always an uncommon one: theirs, if they had one.
+- The charm takes the place of the better pack that blood bouts pay.
+- Second classes work from level 6 and legends from level 9, as for you.
+- They don't turn up as recruits until you have beaten and spared them.
+- You can look at the hall on the team page.
+- The choices behind this are in [QUESTIONS.md](../QUESTIONS.md) under 5b.
+
 ## Vows
 
 Chosen at the start of a run, after your first freedom. Harder rules, and a mark beside your win for keeping one.
@@ -170,7 +180,7 @@ Chosen at the start of a run, after your first freedom. Harder rules, and a mark
 Small upgrades to where your team sleeps. **You choose one per run**, so they don't stack into easy wins.
 
 - **Extra bunk:** a fifth person on the team. Still only four fight
-- **Whetstone:** the first mend at each shop is free
+- **Grindstone:** the first mend at each shop is free
 - **Infirmary cot:** wounded fighters fight at full health
 - **Practice posts:** one free lesson per run, anywhere
 - **A friend at the gate:** once a run, take a road that isn't connected
@@ -194,7 +204,7 @@ Yes, with room to spare. Read from the game's source, not yet tried:
 |---|---|
 | Everything that can be locked, the bar, and progress on challenges | 24 |
 | Fighters met, charms seen | 12 |
-| Hall of champions: 12 entries of 48 (the game saves a fighter in 36) | 576 |
+| Hall of champions: 12 entries of 48 (the game saves a fighter in 36). As built, 20 each, 240 in all | 576 |
 | Counters, version, checksum | 32 |
 | **Total** | **644** |
 | **Available:** the block for Link Arena teams, which this game has no use for | **2,164** |

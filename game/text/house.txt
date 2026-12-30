@@ -1,0 +1,113 @@
+# The first screens of a run
+
+## HOUSE_TITLE
+Choose your house
+
+## HOUSE_WARLORD
+The Warlord
+
+## HOUSE_WARLORD_POWER
+Stronger for each empty place.
+
+## HOUSE_WARLORD_BURDEN
+Every helper costs you strength.
+
+## HOUSE_BEASTS
+The Beastmaster
+
+## HOUSE_BEASTS_POWER
+Beasts eat gear and become it.
+
+## HOUSE_BEASTS_BURDEN
+What they eat is gone.
+
+## HOUSE_BEARER
+The Standard Bearer
+
+## HOUSE_BEARER_POWER
+All around you fight like you.
+
+## HOUSE_BEARER_BURDEN
+You have to be up front.
+
+# What the Warlord gains. The numbers go in between
+## WARLORD_NOTHING
+A full team: nothing extra.
+
+## WARLORD_PLUS
+You: +
+
+## WARLORD_HEALTH
+ health, +
+
+## WARLORD_ATTACK
+ attack, +
+
+## WARLORD_SPEED
+ speed & def
+
+## WEAPON_TITLE
+Your weapon
+
+## WEAPON_SWORD
+Sure of hand. Beats axes.
+
+## WEAPON_LANCE
+Strong and steady. Beats swords.
+
+## WEAPON_AXE
+Hits hardest. Beats lances.
+
+## WEAPON_BOW
+Strikes from two tiles away only.
+
+## WEAPON_MIGHT
+Might 
+
+## WEAPON_HIT
+Hit 
+
+## WEAPON_USES
+Uses 
+
+## FIGHTERS_TITLE
+Take two
+
+## FIGHTERS_UP_TO_TWO
+Take up to two
+
+## FIGHTERS_TOO_FEW
+You start with two of them.
+
+## FIGHTERS_ALONE
+Go alone
+
+## FIGHTERS_GO
+That's my team
+
+## FIGHTERS_GO_HELP
+On to the road.
+
+## FIGHTERS_BACK_HELP
+Pick someone again to undo it.
+
+## STATS_HEALTH
+Health 
+
+## STATS_POWER
+Power 
+
+## STATS_SKILL
+Skill 
+
+## STATS_SPEED
+Speed 
+
+## STATS_DEFENSE
+Defense 
+
+## STATS_RESISTANCE
+Resistance 
+
+## STATS_MOVE
+Moves 

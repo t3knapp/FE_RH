@@ -1,0 +1,65 @@
+# Where the team lives, and who sits out: src/quarters.c. Two lines of 34 letters at most
+
+## QUARTERS_TITLE
+Choose your quarters
+
+## QUARTERS_BUNK
+Extra bunk
+
+## QUARTERS_BUNK_ABOUT
+A fifth can join the team. Four
+fight, and you say who sits out.
+
+## QUARTERS_GRINDSTONE
+Grindstone
+
+## QUARTERS_GRINDSTONE_ABOUT
+The first weapon you mend at each
+shop costs nothing.
+
+## QUARTERS_COT
+Infirmary cot
+
+## QUARTERS_COT_ABOUT
+Whoever fell and lived starts the
+next bout at full health.
+
+## QUARTERS_POSTS
+Practice posts
+
+## QUARTERS_POSTS_ABOUT
+One lesson a run on top of what
+you do at a rest.
+
+## QUARTERS_POSTS_HERE
+One gains a level. You still rest.
+
+## QUARTERS_FRIEND
+A friend at the gate
+
+## QUARTERS_FRIEND_ABOUT
+Once a run, take a second bout
+that no road leads to.
+
+## ROAD_FRIEND
+Friend's way
+
+## BENCH_TITLE
+Who sits out?
+
+## BENCH_ABOUT
+They watch the next bout, and
+learn as much as the others.
+
+## BENCH_HEALTH
+HP 
+
+## BENCH_OF
+/
+
+# Among what earlier runs opened
+## UNLOCKS_QUARTERS
+Quarters
+
+## UNLOCKED_QUARTERS
+Choose them as a run begins.

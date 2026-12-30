@@ -1,0 +1,24 @@
+# text.c
+replace GetStringFromIndex Words_Get
+replace GetStringFromIndexInBuffer Words_GetInBuffer
+
+# save.c
+wrap WriteSuspendSave Save_WriteSuspend
+wrap ReadSuspendSave Save_ReadSuspend
+wrap IsValidSuspendSave Save_IsValidSuspend
+
+# start.c
+replace StartSaveMenu Start_FromTitle
+replace GameCtrlStartIntroMonologue Start_SkipStory
+replace BmMain_StartIntroFx Start_NoChapterTitle
+
+# bout.c
+replace sub_80837B0 Bout_NobodyLeft # nobody of ours is left after someone acted
+replace CallGameOverEvent Bout_NobodyLeft # the same, after a trap
+
+# Our own moments. Others listen to them.
+moment run_begin    # a new run, before anything is on the map
+moment bout_begin   # everyone stands on the sand, and nothing has happened yet
+moment bout_prizes  # ProcPtr: won, and the map is still up. The scene waits for whatever is started with
+                    # Proc_StartBlocking on what it is given. Told before bout_end
+moment bout_end     # won or lost, before the closing words

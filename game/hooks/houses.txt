@@ -1,0 +1,8 @@
+# The houses: src/warlord.c, bearer.c and beasts*.c. src/houses.h explains
+
+# warlord.c. Behind the Druid's extra health, which goes first when the bout ends
+listen bout_begin Warlord_Begins 60
+listen bout_end Warlord_Ends 20
+
+# bearer.c
+listen power_shared Bearer_Shares 60

@@ -1,0 +1,244 @@
+# What the playtest of a whole run found: src/fixes4.c and those it names
+
+## STATS_ATE
+Ate
+## STATS_LENT
+Noble's:
+
+## LEGEND_LACKS
+Legend: 
+## LEGEND_LACKS_OF
+ of 2 names
+
+# Under the menu before a bout, one line each, like the stages' in bosses.txt
+## RULE_COLONNADE
+Push a pillar onto a rival.
+## RULE_TROPHY_HALL
+Smash a full case beside you.
+
+# In the small box about a tile, seven letters
+## GROUND_LIGHT_NEXT
+Next
+## GROUND_CHANGES
+Changes
+
+## LIGHT_PAYS_US
+You held the light: 1 roar!
+## LIGHT_PAYS_THEM
+They held the light: 1 roar!
+## LIGHT_PAYS_NOT
+The light pays who attacked.
+
+## TWIN_DOWN_LATE
+ is down for your whole next turn.
+
+# After a meal in a fight
+## NEWS_ATE
+ ate it. Food: 
+## NEWS_ATE_STONE
+ ate it. Each meal is a form now.
+## NEWS_BITES
+ bites harder now.
+
+# A form's name and what it does, 34 letters
+## FORM_BRUTE_SHORT
+Brute: 3 more damage.
+## FORM_SHELLCRACKER_SHORT
+Shellcracker: ignores half defense
+## FORM_PINNER_SHORT
+Pinner: who it hits moves half
+## FORM_FRENZIED_SHORT
+Frenzied: more, harder criticals
+## FORM_SPITTER_SHORT
+Spitter: reaches 1 tile further
+## FORM_TURNCOAT_SHORT
+Turncoat: always wins the triangle
+## FORM_NASTY_SHORT
+Nasty: leaves the trouble it ate
+## FORM_RUNED_SHORT
+Runed: hits resistance
+## FORM_LEECH_SHORT
+Leech: heals half of what it deals
+## GIVE_GONE
+ is gone for good.
+## GIVE_CLAWS
+Claws 
+## GIVE_CLAWS_TO
+ to 
+
+## CAPTAIN_WEAPON
+ is yours after the bout.
+
+## LEVEL_SHRUGS
+Shrugs off 
+
+## LEVEL_EXP_OF
+ of 100
+## STATS_ATE_NOTHING
+Ate nothing
+## PASTS_NUMBERS
+2 or 3: so many of you share it.
+
+# What the Crowdpleaser's house says in place of health. The list is in src/crowdpleaser_words.c
+## BAR_STAFF_HEAL
+Guards against
+the next hit.
+## BAR_STAFF_MEND
+Guards against
+the next hit.
+## BAR_STAFF_FAR
+Guards against the
+next hit, from afar.
+## BAR_QUIRK_DUNMAR
+Fought here before. No gain here.
+## BAR_HELP_DUNMAR
+Won their freedom once.
+Came back.
+## BAR_RULE_AXE_GARM
+Tougher. 1 speed, 1 def, 1 res.
+
+# The guide's new pages. Names, then at most two lines of 34 letters
+## RULE_HANDS
+What each can carry
+## RULE_HANDS_ABOUT
+The same everywhere: on the sand,
+in the shop, and at a rest.
+## RULE_HANDS_1
+Two weapons
+## RULE_HANDS_1_ABOUT
+One more with the Big Belt. With
+full hands, nobody picks one up.
+## RULE_HANDS_2
+One item, one charm
+## RULE_HANDS_2_ABOUT
+An item is what gets used up. A
+charm is there as long as you are.
+## RULE_HANDS_3
+The rack
+## RULE_HANDS_3_ABOUT
+Four more things for the team. You
+get at them between fights.
+
+## RULE_ARENAS
+Commands of the arenas
+## RULE_ARENAS_ABOUT
+They are in the menu while you are
+beside the thing they are for.
+## RULE_ARENAS_1
+Push
+## RULE_ARENAS_1_ABOUT
+A pillar falls away from you after
+the rivals' turn. Colonnade.
+## RULE_ARENAS_2
+Smash
+## RULE_ARENAS_2_ABOUT
+Breaks a case. What is in it helps
+them no longer. Trophy Hall.
+## RULE_ARENAS_3
+Let out, Pull in
+## RULE_ARENAS_3_ABOUT
+Winches: the lion reaches 1 tile
+more or less. Lion's Chain.
+## RULE_ARENAS_4
+Cut
+## RULE_ARENAS_4_ABOUT
+Meat falls, and beasts go for it
+before you. Butcher's Yard.
+## RULE_ARENAS_5
+Step in
+## RULE_ARENAS_5_ABOUT
+Out at the other mirror, and on
+from there. Hall of Mirrors.
+
+## RULE_HOUSES
+The houses
+## RULE_HOUSES_ABOUT
+What the noble of each can do, and
+what it costs them.
+## RULE_HOUSES_1
+The Warlord
+## RULE_HOUSES_1_ABOUT
+Stronger for each empty place. Two
+times that with a second class.
+## RULE_HOUSES_2
+The Beastmaster
+## RULE_HOUSES_2_ABOUT
+Leads beasts. They carry nothing,
+and eat the weapons you win.
+## RULE_HOUSES_3
+The Standard Bearer
+## RULE_HOUSES_3_ABOUT
+The eight tiles around the noble:
+who stands there has their powers.
+## RULE_HOUSES_4
+The Crowdpleaser
+## RULE_HOUSES_4_ABOUT
+Nobody has health. The roar is the
+whole team's, and hits cost it.
+
+## RULE_BEASTS
+Beasts and feeding
+## RULE_BEASTS_ABOUT
+Only the Beastmaster has them, and
+rivals now and then.
+## RULE_BEASTS_1
+What eating does
+## RULE_BEASTS_1_ABOUT
+Heals a third. Claws get as good
+as the best thing they ever ate.
+## RULE_BEASTS_2
+How they eat
+## RULE_BEASTS_2_ABOUT
+Off the sand, from the noble next
+to them, or at a rest.
+## RULE_BEASTS_3
+Food makes the form
+## RULE_BEASTS_3_ABOUT
+At level 3, one of the last three
+foods. At level 6, one more.
+## RULE_BEASTS_4
+Which food is which
+## RULE_BEASTS_4_ABOUT
+It says so where you feed them, in
+the shop, and in their numbers.
+## RULE_BEASTS_5
+What they ate
+## RULE_BEASTS_5_ABOUT
+Look at a beast's numbers, or at
+Team, here in the guide.
+
+## RULE_BOSSES
+The big fights
+## RULE_BOSSES_ABOUT
+Every third one. Each of them
+bends a rule.
+## RULE_BOSSES_1
+The Collector
+## RULE_BOSSES_1_ABOUT
+1 more attack for each weapon that
+stands in a case. Smash them.
+## RULE_BOSSES_2
+The Beast Pit
+## RULE_BOSSES_2_ABOUT
+No captain. More beasts come on
+turns 3 and 5.
+## RULE_BOSSES_3
+The Twins
+## RULE_BOSSES_3_ABOUT
+One who is down gets up next turn,
+at full health. Down both.
+## RULE_BOSSES_4
+Down on their own turn
+## RULE_BOSSES_4_ABOUT
+A Twin you fell by hitting back
+stays down for your whole turn.
+## RULE_BOSSES_5
+The Favorite
+## RULE_BOSSES_5_ABOUT
+FOE by the roar is theirs. At 4 it
+says x2: they go twice, and pay 3.
+## RULE_BOSSES_6
+The Old Champion
+## RULE_BOSSES_6_ABOUT
+Your best from the last run that
+you won. The floor changes twice.

@@ -1,0 +1,28 @@
+# "## NAME" starts an entry. The code calls it MSG_NAME.
+
+## GOAL
+Beat them all
+
+## GOAL_LONG
+Beat every rival. Your
+noble must not fall.
+
+## GOAL_CAPTAIN
+Beat captain
+
+## GOAL_CAPTAIN_LONG
+Beat their captain. Your
+noble must not fall.
+
+## HELP_PERSON
+A gladiator of the empire.
+
+## BOUT_WON
+The bout is yours.[A]
+
+## BOUT_LOST
+The bout is lost.
+The run ends here.[A]
+
+## ARENA_COLONNADE
+The Colonnade

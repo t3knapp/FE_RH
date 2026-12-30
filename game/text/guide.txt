@@ -1,0 +1,520 @@
+# The rules, to read in a fight: src/guide.c. Names, then at most two lines of 34 letters
+
+## RULE_ROAR
+The roar
+
+## RULE_ROAR_ABOUT
+What the crowd thinks of you, from
+0 to 10. Look at the top corner.
+
+## RULE_ROAR_1
+It starts at 3
+
+## RULE_ROAR_1_ABOUT
+In every fight. What is left when
+you win pays a coin a point.
+
+## RULE_ROAR_2
+What pays 1
+
+## RULE_ROAR_2_ABOUT
+Downing a rival, a critical, and a
+rival on your trap.
+
+## RULE_ROAR_3
+What pays 2
+
+## RULE_ROAR_3_ABOUT
+The crowd's demand, and a rival
+who comes undone.
+
+## RULE_ROAR_4
+Never more than 4
+
+## RULE_ROAR_4_ABOUT
+All that one attack pays. What you
+get for a captain comes on top.
+
+## RULE_ROAR_5
+What never pays
+
+## RULE_ROAR_5_ABOUT
+Hitting back. And traps, if you
+didn't attack that turn.
+
+## RULE_ROAR_6
+What it loses
+
+## RULE_ROAR_6_ABOUT
+1 each new turn. 1 more if nobody
+of yours attacked in the last.
+
+## RULE_ROAR_7
+The gift at 8
+
+## RULE_ROAR_7_ABOUT
+Something lands on a marked tile
+the turn after. Once a fight.
+
+## RULE_SPEND
+Spending roar
+
+## RULE_SPEND_ABOUT
+What the crowd does for you, for a
+price.
+
+## RULE_SPEND_1
+Encore, 3
+
+## RULE_SPEND_1_ABOUT
+Someone who has gone goes again.
+Once a turn, and you need 4.
+
+## RULE_SPEND_2
+Sure critical, 3
+
+## RULE_SPEND_2_ABOUT
+A certain critical on a rival who
+is off balance.
+
+## RULE_SPEND_3
+Chants
+
+## RULE_SPEND_3_ABOUT
+What yours do is under Chant, on
+the map's menu, if you have any.
+
+## RULE_FALL
+When one of yours falls
+
+## RULE_FALL_ABOUT
+The crowd decides, and you can
+know it before.
+
+## RULE_FALL_1
+With 5 roar or more
+
+## RULE_FALL_1_ABOUT
+They live. They are out of this
+fight and start the next one hurt.
+
+## RULE_FALL_2
+With less
+
+## RULE_FALL_2_ABOUT
+They die, for good. If that is
+your noble, the run is over.
+
+## RULE_FALL_3
+The thumb by the roar
+
+## RULE_FALL_3_ABOUT
+Up or down: what the crowd would
+say right now.
+
+## RULE_HITS
+Hits and criticals
+
+## RULE_HITS_ABOUT
+Who strikes when, how often, and
+how hard.
+
+## RULE_HITS_1
+Hitting back
+
+## RULE_HITS_1_ABOUT
+Everyone does, but only once while
+the other side has its turn.
+
+## RULE_HITS_2
+Striking twice
+
+## RULE_HITS_2_ABOUT
+Whoever is at least 4 faster.
+
+## RULE_HITS_3
+Which weapon wins
+
+## RULE_HITS_3_ABOUT
+Sword beats axe, axe beats lance,
+lance beats sword.
+
+## RULE_HITS_4
+Criticals
+
+## RULE_HITS_4_ABOUT
+Double damage. Your chance is 40%
+at most, and 75% from level 6 on.
+
+## RULE_BALANCE
+Off balance
+
+## RULE_BALANCE_ABOUT
+The yellow mark over someone. It
+works on you too.
+
+## RULE_BALANCE_1
+How it happens
+
+## RULE_BALANCE_1_ABOUT
+A hit with the winning weapon, or
+on someone caught between two.
+
+## RULE_BALANCE_2
+What it does
+
+## RULE_BALANCE_2_ABOUT
+They are always hit, can't hit
+back, and criticals are likelier.
+
+## RULE_BALANCE_3
+How it ends
+
+## RULE_BALANCE_3_ABOUT
+With the next hit, or when they
+move.
+
+## RULE_BRACE
+Brace
+
+## RULE_BRACE_ABOUT
+Choose Wait in the menu, in place
+of an attack. That is Brace.
+
+## RULE_BRACE_1
+What it does
+
+## RULE_BRACE_1_ABOUT
+The next hit on them does half and
+can't throw them off balance.
+
+## RULE_TROUBLES
+Troubles
+
+## RULE_TROUBLES_ABOUT
+What tricks, traps and weapons can
+leave on someone.
+
+## RULE_TROUBLES_1
+Coming undone
+
+## RULE_TROUBLES_1_ABOUT
+The third different trouble does
+great harm, and pays 2 roar.
+
+## RULE_TROUBLES_2
+Held
+
+## RULE_TROUBLES_2_ABOUT
+Can't walk for a turn, and is
+always hit. Can still attack.
+
+## RULE_TROUBLES_3
+Frozen
+
+## RULE_TROUBLES_3_ABOUT
+The same as held. The two count as
+two different ones.
+
+## RULE_TROUBLES_4
+Burning
+
+## RULE_TROUBLES_4_ABOUT
+Loses health as each of their next
+two turns begins.
+
+## RULE_TROUBLES_5
+Shocked
+
+## RULE_TROUBLES_5_ABOUT
+Hurts one of their own nearby, who
+is shocked too.
+
+## RULE_TROUBLES_6
+Cracked
+
+## RULE_TROUBLES_6_ABOUT
+Every hit on them does 5 more, for
+two turns.
+
+## RULE_TROUBLES_7
+Blinded
+
+## RULE_TROUBLES_7_ABOUT
+Their hits do half, for two turns.
+
+## RULE_TROUBLES_8
+Lured
+
+## RULE_TROUBLES_8_ABOUT
+Goes for whoever lured them, and
+nobody else, for two turns.
+
+## RULE_TROUBLES_9
+A Mage's burn
+
+## RULE_TROUBLES_9_ABOUT
+The small flame: 2 damage as their
+next turn begins. No trouble.
+
+## RULE_TROUBLES_10
+Captains
+
+## RULE_TROUBLES_10_ABOUT
+They lose only one turn a fight to
+ropes and frost.
+
+## RULE_TRICKS
+Tricks
+
+## RULE_TRICKS_ABOUT
+What Trappers, Enchanters, Hexers
+and Mage Knights do.
+
+## RULE_TRICKS_1
+Traps
+
+## RULE_TRICKS_1_ABOUT
+Hidden within 3 tiles. They work
+once a rival walks onto one.
+
+## RULE_TRICKS_2
+Enchant
+
+## RULE_TRICKS_2_ABOUT
+In place of an attack. The next
+two hits do 2 more and leave it.
+
+## RULE_TRICKS_3
+Curse
+
+## RULE_TRICKS_3_ABOUT
+In place of an attack, on a rival
+within 3 tiles. Hits don't curse.
+
+## RULE_TRICKS_4
+Element
+
+## RULE_TRICKS_4_ABOUT
+A Mage Knight's first hit a turn
+leaves the one that is picked.
+
+## RULE_SAND
+Weapons on the sand
+
+## RULE_SAND_ABOUT
+What lies there is anyone's, yours
+or theirs.
+
+## RULE_SAND_1
+Taking one
+
+## RULE_SAND_1_ABOUT
+Pick Take or Wait there. If you
+attack from there, it stays.
+
+## RULE_SAND_2
+Knocked loose
+
+## RULE_SAND_2_ABOUT
+It lies beside them. Without one
+they hit for 4 less.
+
+## RULE_SAND_3
+Whoever falls
+
+## RULE_SAND_3_ABOUT
+Leaves their weapon. Yours keep it
+if the crowd saves them.
+
+## RULE_GROUND
+The ground
+
+## RULE_GROUND_ABOUT
+Some arenas change as you fight.
+The marks tell you first.
+
+## RULE_GROUND_1
+Striped tiles
+
+## RULE_GROUND_1_ABOUT
+Something happens there after the
+rivals' turn. Don't stay.
+
+## RULE_GROUND_2
+Which it will be
+
+## RULE_GROUND_2_ABOUT
+Point at a tile, and the small box
+says what is about to happen.
+
+## RULE_GROUND_3
+Rivals too
+
+## RULE_GROUND_3_ABOUT
+What the ground does to them pays
+roar if you attacked that turn.
+
+## RULE_CAPTAINS
+Captains
+
+## RULE_CAPTAINS_ABOUT
+Beaten, they kneel, and the choice
+is yours.
+
+## RULE_CAPTAINS_1
+Finish them
+
+## RULE_CAPTAINS_1_ABOUT
+2 roar, whatever the attack paid,
+and their weapon.
+
+## RULE_CAPTAINS_2
+Spare them
+
+## RULE_CAPTAINS_2_ABOUT
+Costs 1 roar. They may join you
+later, or come back owing you.
+
+## RULE_CAPTAINS_3
+One who owes you
+
+## RULE_CAPTAINS_3_ABOUT
+The first of yours they bring down
+lives, whatever the roar.
+
+## RULE_BOUTS
+Kinds of bout
+
+## RULE_BOUTS_ABOUT
+What the road map says about each,
+and what it means.
+
+## RULE_BOUTS_1
+Danger 2
+
+## RULE_BOUTS_1_ABOUT
+One rival more, and better things
+to win.
+
+## RULE_BOUTS_2
+Blood bout
+
+## RULE_BOUTS_2_ABOUT
+One rival more, all of them
+stronger, and the best to win.
+
+## RULE_BOUTS_3
+Down their captain
+
+## RULE_BOUTS_3_ABOUT
+Won as soon as the captain is
+down, whoever still stands.
+
+## RULE_BOUTS_4
+The third of each three
+
+## RULE_BOUTS_4_ABOUT
+Often someone with rules of their
+own. The road map says who waits.
+
+## RULE_NAMES
+Names
+
+## RULE_NAMES_ABOUT
+What the crowd calls someone for a
+deed. Each name is good for a bit.
+
+## RULE_NAMES_1
+One a bout
+
+## RULE_NAMES_1_ABOUT
+For the rarest deed done in it.
+And none in the bout after that.
+
+## RULE_NAMES_2
+Two each
+
+## RULE_NAMES_2_ABOUT
+Nobody gets a third. A legend
+needs both.
+
+## RULE_NAMES_3
+The deeds
+
+## RULE_NAMES_3_ABOUT
+Under Team: pick someone to see
+what each name asks for.
+
+## RULE_GROWTH
+Classes
+
+## RULE_GROWTH_ABOUT
+Everyone gets the same for a win,
+whatever they did.
+
+## RULE_GROWTH_1
+Level 3
+
+## RULE_GROWTH_1_ABOUT
+A first class, and its power.
+
+## RULE_GROWTH_2
+Level 6
+
+## RULE_GROWTH_2_ABOUT
+The power of a second class. Four
+of them are smaller that way.
+
+## RULE_GROWTH_3
+Level 9
+
+## RULE_GROWTH_3_ABOUT
+With two names, one of the two
+powers becomes a legend's.
+
+## RULE_PATRONS
+Patrons
+
+## RULE_PATRONS_ABOUT
+Someone rich may offer a deal
+before a bout. You can say no.
+
+## RULE_PATRONS_1
+Keep your word
+
+## RULE_PATRONS_1_ABOUT
+They pay after the bout. Two kept
+promises, and they offer more.
+
+## RULE_PATRONS_2
+Break it
+
+## RULE_PATRONS_2_ABOUT
+You pay as agreed. They won't come
+back in this run.
+
+## RULE_PATRONS_3
+Read it again
+
+## RULE_PATRONS_3_ABOUT
+"Deal" in this menu has the terms
+during a bout.
+
+## RULE_POWERS
+What each class can do
+
+## RULE_POWERS_ABOUT
+All 28, with their powers and
+tricks.
+
+## GUIDE_HELP
+The rules, your classes, and
+your team.
+
+## RULES_TITLE
+Rules
+
+## RULES_HELP
+How the crowd, the blows and
+the tricks work.

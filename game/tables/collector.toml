@@ -1,0 +1,79 @@
+# The Collector and the Trophy Hall. docs/arena/BOSSES.md and BOSS_STAGES.md have the rules.
+
+[numbers]
+RAIN_LAST_TURN = 6 # a weapon lands on every turn from 2 to this one
+GRIP_FIRST = 1 # damage for each weapon on show, in a run's first circuit
+GRIP_LATER = 2
+
+[person.collector]
+id = 0x88
+name = "Collector"
+class = "General" # the one figure that swings sword, lance and axe
+captain = true
+
+[tile.case]
+on = "sand"
+draw = ["case"]
+terrain = "WALL_REGULAR"
+
+[tile.case_full]
+on = "sand"
+draw = ["case", "trophy"]
+terrain = "WALL_REGULAR"
+
+[drawing.case]
+colors = { o = "303848", g = "88b8d0", w = "e8f0f8", b = "785028", d = "503018" }
+rows = """
+.oooooooooooooo.
+.owwwwwwwwwwwwo.
+.owggggggggggwo.
+.owgwgggggggggo.
+.owwggggggggggo.
+.owgggggggggggo.
+.owgggggggggggo.
+.owgggggggggggo.
+.owggggggggggwo.
+.owgggggggggwgo.
+.owggggggggwggo.
+.oooooooooooooo.
+.obbbbbbbbbbbbo.
+.obddddddddddbo.
+.obbbbbbbbbbbbo.
+.oooooooooooooo.
+"""
+
+[drawing.trophy]
+colors = { o = "303848", w = "e8f0f8", y = "f8d038", s = "785028" }
+rows = """
+................
+................
+.......ow.......
+.......ow.......
+.......ow.......
+.......ow.......
+.......ow.......
+.......ow.......
+.....yyyyyy.....
+.......ss.......
+.......yy.......
+................
+................
+................
+................
+................
+"""
+
+# For tests, and to try the boss alone
+[fight.collector]
+arena = "trophy_hall"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "collector", hp = 40, pow = 10, skl = 9, spd = 9, def = 8, res = 2, items = ["SWORD_STEEL", "LANCE_STEEL", "AXE_STEEL"] },
+    { who = "rival", hp = 30, pow = 5, skl = 6, spd = 6, def = 5, res = 1, items = ["LANCE_STEEL"] },
+    { who = "rival_archer", hp = 27, pow = 6, skl = 7, spd = 6, def = 4, res = 1, items = ["BOW_STEEL"] },
+]

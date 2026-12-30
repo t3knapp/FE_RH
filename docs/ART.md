@@ -1,0 +1,255 @@
+# What still needs art
+
+**Tyler, 2026-12-30:** "We still have art to do as well but after first playtest"
+
+So version 1 uses only what the original game already has. This is the list for after that playtest. **For everyone building:** add a row under your own piece when you use a stand-in, so pull requests don't clash.
+
+The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks.md).
+
+## Foundation
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The Colonnade's floor | One pale yellow palace tile everywhere | Sand with a little variety: footprints, stains, raked lines |
+| Its pillars | A carved palace column that reads a bit like a chair | A pillar that looks tall, and one that looks cracked |
+| Its walls | Palace walls | Stands with a crowd in them, at least along the top |
+| The noble | Eirika's face and figure | A face for each house, a man and a woman |
+| Orsa, Kesh, Wick | Syrene's, Joshua's and Rennac's faces | Faces of their own. Orsa is a woman, and the axe class has only a man's figure |
+| Rivals and captains | The plain class pictures | A few faces for captains and bosses |
+| The title screen | The original one | Our own |
+
+## 1a Fight rules
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Off balance, over a fighter on the map | The original's berserk mark, a turning yellow ring | Stars or a wobble that says "about to fall" |
+| Bracing | The blue gem the original puts on someone to protect | A small shield |
+| Disarmed | The original's silence mark, a red cross | A dropped or broken weapon |
+| The same three in the battle picture | Nothing shows there | Maybe a pose or a mark |
+
+## 1b The crowd
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The crowd's thumb | The original's pointing hand: finger up for live, finger down for die | A thumb, up and down |
+| The roar meter | The game's small digits on a plain dark plate, with "ROAR" in dots | A frame that fits the arena, maybe a bar that fills to 10 |
+| The verdict | A plain box of text and two ordinary sounds | The stands, a thumb, and a crowd that cheers or boos |
+| An encore | An ordinary sound | A cheer, and a glow on whoever goes again |
+
+## Fixes 1
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Where one of yours fell | A gravestone, or a heart if the crowd let them live | Something that lies on the sand, such as a helmet or a flower |
+| The crowd's thumb | The pointing hand again, now on blue for live and on red for die | Still a thumb |
+| The noble with a lance, an axe or a bow | In battle they turn into other people: a cloaked lord, a bare-chested brute, a green-haired archer | The noble's own moves with each weapon |
+
+## Fixes 2, after the circuit playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Where a weapon is about to land | Four red corners around the tile | Something thrown from the stands, or its shadow |
+| The end of a run | A plain page with everyone's name, class and level | The team walking out free, or an empty arena |
+
+## Fixes 3, after the builds playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Someone singed | The small fire of the torches beside them | A mark of its own |
+| Who goes again | The menu's hand beside them | A cursor of its own |
+| The guide's pages | Words only | Small pictures of the marks beside the rules that explain them |
+
+## 1c The floor and the Trapper
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Rubble | A dark brown stone floor from the original palace. It stands out a lot on the pale sand | Broken pieces of the same pillar, on sand |
+| Stripes on tiles about to change | Red stripes, drawn by us | Fine as an idea. Could be softer, or blink |
+| A pushed pillar | The same pillar with stripes on it | One that leans, and one that falls |
+| A snare | A rope loop, drawn by us | A better loop, with a peg |
+| Spikes | Three blades, drawn by us | Better ones |
+| Being hit by a pillar or a trap | The original's flash for a critical on the map | Dust for a pillar, a snap for a snare |
+| Someone who is held | A small rope loop at their feet, drawn by us | A better rope, that moves a little |
+
+## 1d Rivals who plan
+
+## 2a Run and road
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The road map | The original's stone wall, figures of the class a team is known for, item pictures for prizes and dotted ways | A map of its own, with pictures for the six kinds of prize and the seven kinds of team |
+| Prizes on the map | Crest: recruit. Book: training. Key: pack. Red gem: elite pack. Bottle: supplies. Gold gem: your choice | See above |
+| Fire Lanes, the Cistern, the Lion's Chain, the Sinking Floor, the Trophy Hall | The Colonnade's sand and walls, with plain blocks of wall | A look for each, with the moving floors of 4a |
+| A noble with a lance, axe or bow | The figure and moves of the Spear, Crusher or Archer | A noble who can hold each weapon |
+| Teval, Ystra, Cael, Moth, Sen, Vey, Dunmar | Faces of the original cast | Faces of their own |
+
+## 2b Rests, rewards and shop
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Behind every page between two fights | The original's stone mural, moving slowly | A room under the stands, maybe one for the rest and one for the shop |
+| The shop | A plain list | A shopkeeper's face, and a line from them |
+| Rare names, in blue | The menu's own blue, which is dark on a blue window | A lighter blue. Red for relics is missing too |
+| Recruits | A small borrowed face and a list | Faces of their own, and a larger picture |
+| Training weapons | The pictures of iron weapons and plain tomes | Wooden ones |
+
+## 2c Loot, captains, the Collector
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Weapons on the sand | The game's small item pictures | Fine as they are. Maybe a shadow under them |
+| Something in the air | The same picture, blinking and bobbing where it will land | A shadow that grows, or a mark on the sand |
+| A captain | The small shield the original draws over bosses | A mark of the arena's own, maybe a plume |
+| The captain kneels | A plain menu over the map. The captain is already gone from the sand | The captain on their knees, and the crowd's thumb |
+| The Collector | The original's General and its colors | Someone hung with other people's weapons, and a face |
+| The glass cases | Ours, drawn in a few colors: empty, and with a sword in it whatever the weapon is | The weapon that is really in there, and glass that breaks |
+
+## 3a Levels and classes
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The second class at level 6 | Nothing changes in the picture. Only the name on the pages | The champion outfits in docs/arena/classes/looks.md, one color for each second class |
+| Legends | The same figure as before | Something you see across the arena |
+| Someone raised by a Necromancer | The rival's own figure in your blue | A ghostly color |
+| Splash, sweeps and trampling | The rival flashes and loses health | A wave, a swing, hooves |
+| Picking a class | A page of words with the figure's name | The figures side by side, and the new one stepping out |
+
+## 3b Tricks and troubles
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Marks for burning, frozen, shocked, cracked, blinded and lured | Six pictures of 8 by 8 dots that Claude drew | An artist's hand. They are very small, so the shapes matter more than the colors |
+| An enchanted weapon or trap | The same flame, snowflake or bolt, low on the left or in the middle of the trap | A glow on the weapon in battle |
+| Casting an enchantment or a curse | Only a sound, and then the mark | A short effect on the map for each |
+| A spark that jumps, fire that burns | The plain flash of someone hurt | A bolt between the two, and a flame |
+| Coming undone | A plain box with words, then the flash | The biggest moment of the tricks. It should look like one |
+
+## 3c Weapons, packs and relics
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Icons of the 16 new weapons and the four Fine ones | The icon of the weapon each one looks like | Icons of their own. The Guard, Gilded and Fine axes all show the steel axe |
+| New weapons in the battle picture | An old weapon's picture. [ITEMS.md](arena/ITEMS.md) says which | Something golden for the Show-Offs, a real net, a rusty spell for Rust |
+| Relics in the battle picture | Their own look from the original | Nothing, though Excalibur's wind could show who it moves |
+| Icons of charms and consumables | Icons of old items that come close | Their own, above all the Powder Keg, the Rose and the Bowl |
+| The chain of Gleipnir, on the map | Nothing shows but the damage | A chain between the two |
+| Relic red | The red of a game palette | Fine as it is |
+| The packs | Plain rows of text | A small picture for each of the thirteen |
+
+## 3d Consumables and charms
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Charms and new consumables, in every list | Item pictures of the original that come closest | One small picture each |
+| Smoke | Two flat clouds a tile that Claude drew. One tile has only one when there is much smoke | Thicker smoke that rolls, still with everyone in it to be seen |
+| A Firebomb or a Powder Keg | The burst of flame of a fire trap on whoever it hits. Nothing flies | Something in the air, and a blast as wide as the red tiles |
+| Salts, Pure Water, Firewater, Bouquet, Hoplon Shield | The white glitter of Pure Water for all of them | One effect each. The Bouquet could be thrown to the stands |
+| Trading places | The two are simply there, with a sound | Two or three steps past each other |
+| The hop of the Rabbit's Foot | One plain step | A jump |
+
+## 3e Pasts, Chants, epithets, mastery
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| A rival who is booed | The crowd's own thumb, pointing down, over their head | A mark that isn't the meter's |
+| Getting a name | A line in a box and a short sound | A moment of its own: the name on a banner, the crowd calling it |
+| The pages of deeds, pasts and Chants | Words only | A small picture for each of the 12 names, 8 pasts and 12 Chants |
+| A teammate's lance that joins in | The rival flashes and loses health, and the teammate stands still | The teammate steps in and strikes |
+| Classes with a weapon they have no pose for, such as a Thief's find | The fight is shown on the map, not in the battle picture | Poses, or leave it |
+
+## 4a Arenas
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Fire lanes | A grate across the sand, and one still picture of flames | Vents in the floor, and flames that move |
+| Low ground and water | Flat brown and flat blue, with a few waves | Steps down into a pool, and water that moves |
+| The hole at the edge | Plain black | A broken rim, and depth below it |
+| The lion | A face on a tile. It never moves | A lion that prowls and leaps at whoever it bites, and a chain that shows how far it goes |
+| Winches | A small wheel on a tile | A wheel that turns |
+| What the floor sounds like | Sounds the game uses for traps and falling stone | A roar, a splash, a whoosh |
+
+## 4b Bosses
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The Twins, the Favorite and the Old Champion | Plain class figures, and faces from the original | Faces and figures of their own. The Twins should look like twins |
+| Gates in the Butcher's Yard, and one that rattles | A grid in the floor, and the same grid with a red frame | A gate in the wall, with eyes behind it |
+| Hanging meat, and meat on the sand | A small red shape on a rail | A side of beef that swings, then lies there |
+| Mirrors | Pale squares, one pair with a gray frame and one with a golden one | Standing mirrors that show the sand in front of their pair |
+| Golden statues, and one that leans | A small gold figure | The Favorite's own likeness, and a fallen one |
+| The spotlight | A white dither over nine tiles | A round beam from above |
+| The Favorite's meter | A second plate beside ours, "FOE", red with "x2" at 4 | A plate in their colors with their face |
+| Beasts coming out, Twins getting up, going twice | A line of words and a sound | A moment of their own each |
+
+## 4c Fighters and teams
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The 14 new fighters | Faces of people from the original | Faces of their own |
+| The 21 captains who can join | The same. As rivals they have no face at all | Faces of their own, on both sides |
+| The Giant | A Warrior like any other | Someone twice the size, and health bars you can count |
+| Losing a health bar | The health is full again, and a line says how many are left | A stagger, and a bar that breaks |
+| The Menagerie's handler and the Giant's keepers | A Trapper | A whip or a chain |
+| The Mirror | Your classes in red | Your own people's looks, reversed |
+| The second of Two Captains going wild | Only the numbers | A red glow |
+| Traits | One word on the map | A small sign for each |
+| Rivals' small badges | The original's badges for nobody in particular: a helmet for rivals, a dragon for captains | A badge for each team type |
+| Tall figures on the road map | A general's feathers reach into the line below | A little more room, or figures that all fit |
+
+## 4d Standard Bearer and Beastmaster
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The seven beasts | The original's monsters: map figure, battle picture and portrait. From level 6 on, their bigger cousins | Figures of our own |
+| What a beast ate | Nothing in the picture. Words on the pages | A color for each food at level 3, and both foods showing at level 6 |
+| Legendary beasts | The same figure as at level 6 | Something you see across the arena |
+| A Spitter's attack from further away | Always on the map, since the monsters have no picture for it | An attack picture for each kind |
+| What Bones, Winged and Horned strike with | The look of an iron sword, lance and axe | A bone blade, talons and horns |
+| The small face of a beast | The original's emblem for monsters | A face for each kind |
+| Eating | A line of words and a sound | A bite |
+| A Dead one getting up | It fades away as if it had died, then "gets up!", and it stands there again | It rises |
+| The Standard Bearer's banner | Nothing on the map | A banner, and a mark on whoever stands under it |
+| The Warlord's strength | Numbers only | A glow that grows with each empty place |
+
+## 4e Crowdpleaser
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The bar on the map | A heart in place of the thumb, on blue, and on red with 3 or less | A bar that you see drain, with the crowd behind it |
+| A guard | A small blue shield on the figure's corner | A mark of our own, and something you see when it stops a hit |
+| The end of the run | The words "The roar is gone." | The arena going quiet |
+| The health number in windows | The roar, and still called HP | The word Roar there |
+
+## 5a Unlocks and challenges
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The unlock bar | Numbers, such as 12 of 14 | A bar that fills up |
+| Something has opened | A page of words | A picture of it, and a fanfare |
+| Something locked | Gray words | A small lock |
+
+## 5b The hall and champions
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The laurel | A small green wreath, drawn in code. The same one is on the map, on the road and on the name card | A finer one, in gold |
+| The hall of champions | A page of names with a face beside it | A hall, with statues or plaques |
+| The Old Champion walks in | The usual line of text | An entrance of their own |
+
+## 5c Patrons and quarters
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Seven patrons | A name and a line of speech | A portrait for each |
+| A deal is kept or broken | Green or gray words | A sound for each, perhaps a seal that breaks |
+| The five quarters | A list of words | A small picture of each |
+| The loose beast | It is simply there, with a line of words | A gate that opens, and a roar |
+| The friend's way | A dotted way and green words on the map | A figure at the gate |
+
+## Fixes 5
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The page before the first run | Five lines of text | An opening of its own, with a picture of the arena |
+| A captain who kneels | Their usual figure on the map | A kneeling one |
+| Beasts in the item window | No portrait | One for each kind of beast |

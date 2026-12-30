@@ -25,8 +25,10 @@ python3 runs.py 200                  # whole runs of nine fights, and how many f
 python3 runs.py 200 --shop --case "saves roar" "thinks ahead"   # part of that, with a shop that sells good gear
 python3 chants.py 100 --only Boo Scars   # Chants, with and without each one, for random teams and teams that want it
 python3 lives.py 100 --only Duelist  # Past Lives on today's classes, with two and three sharing. --runs plays whole runs, for Scholar
-python3 mastery.py 400               # weapon mastery over whole runs, with steel as the floor. --perks weighs the four perks, and with --lances what a lance could do instead, --harder makes the rivals tougher
+python3 mastery.py 400               # weapon mastery over whole runs, with steel as the floor. --perks weighs the four perks, and with --choices what a lance or an axe could do instead, --harder makes the rivals tougher
 python3 bosses.py 150 --kind typical --fight 3   # the bosses against teams that really reach them. --hide 2 only keeps away for two turns
+python3 firstfight.py 300             # the first real fight as the game has it: is a set-up worth a turn, and does whoever steps forward live? --nine does all nine fights
+python3 mastery.py 400 --rule misses  # the same with hits that can miss, the design's rule. bosses.py takes it too
 python3 -m unittest                  # the checks
 ```
 
@@ -45,6 +47,8 @@ The first three encore runs take about 20 seconds each on 4 cores.
 - **`lives.py`** ([results](../../docs/devtools/PAST_SIMS.md)): Past Lives on the class rules and today's roar rules. `pasts.py` keeps the earlier version with plain fighters.
 - **`mastery.py`** ([results](../../docs/devtools/MASTERY_SIMS.md)): weapon mastery, and runs where steel is the floor and weapons come from packs. Its `TOUGH` belongs to those runs only.
 - **`bosses.py`** ([results](../../docs/devtools/BOSS_SIMS.md)): the five bosses of `docs/arena/BOSSES.md`. Each is a kind of fight with one bent rule. `--drops`, `--grip`, `--prize`, `--health` and `--attack` try out changes. `--even-out` works out how strong each must be, in about 40 minutes.
+- **`firstfight.py`** ([results](../../docs/devtools/STURDY_SIMS.md)): the first real fight, with the numbers and the floor of `game/tables/foundation.toml` and `game/arenas/colonnade.toml`. A changed number there counts at once. `RULE` is how much sturdier rivals are than `warlord.py` has them.
+- **Hit and miss** ([results](../../docs/devtools/MISS_SIMS.md)): `Misses` in `fight.py` is the rule of B81 in `docs/DESIGN.md`. Only `mastery.py` and `bosses.py` have rivals tuned for it, with `--rule misses`. Everything else still plays with grazes, half damage on a bad roll.
 - **`record.py`**: what every fight writes down for its result besides who won. In your own code, call `go` rather than `act` for an extra move, or it won't be counted.
 
 `encore.py`, `warlord.py`, `pasts.py`, `tricks.py` and `stages.py` take `--details`: who fell and on which turn, damage and downs for each fighter, and how often each move was used.

@@ -1,5 +1,7 @@
 # The five bosses
 
+> Played with grazes. What changes now that hits can miss: [MISS_SIMS.md](MISS_SIMS.md).
+
 2026-12-29. Can a typical team, a lone Warlord, a poorly built team and the Crowdpleaser beat each boss in [BOSSES.md](../arena/BOSSES.md)? From `devtools/fightsim/bosses.py`, 150 teams a row. The rules are those merged on 2026-12-29, **without** the later idea that a boss tears through a second snare, and without each boss's own stage.
 
 ## Fights won, with the noble alive

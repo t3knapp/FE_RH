@@ -1,0 +1,5 @@
+# The hall of champions: src/hall.c
+replace GetUnitPortraitId Hall_Face
+replace GetUnitMiniPortraitId Hall_SmallFace
+
+listen marks Hall_PutMarks

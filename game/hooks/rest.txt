@@ -1,0 +1,8 @@
+# rest.c, recruit.c
+listen bout_won Rest_Purse
+listen bout_won Recruit_KnowTheTeam
+
+# shop.c
+wrap ExecVulneraryItem Shop_Vulnerary
+wrap GetSpellAssocStructPtr Shop_MapLook
+wrap GetSpellAnimId Shop_BattleLook

@@ -1,0 +1,129 @@
+# The floor and what is hidden in it. docs/arena/BAD_FOOTING.md and docs/arena/LOW_BLOWS.md have the rules.
+
+[numbers]
+PILLAR_DAMAGE = 12
+PILLAR_LENGTH = 2 # tiles it lands on
+SNARE_DAMAGE = 3
+SPIKES_DAMAGE = 9
+TRAP_REACH = 3
+MOST_TRAPS = 3 # a team's, at once
+
+# Slow to cross, and takes 3 off every hit
+[terrain.RUBBLE]
+cost = 2
+defense = 3
+avoid = 0 # our rules have none, and the box in the corner would show one
+
+[tile.rubble]
+set = "palace"
+tile = 0x337
+terrain = "RUBBLE"
+
+[tile.sand_marked]
+on = "sand"
+draw = ["stripes"]
+
+[tile.sand_snare]
+on = "sand"
+draw = ["snare"]
+
+[tile.sand_spikes]
+on = "sand"
+draw = ["spikes"]
+
+[tile.sand_marked_snare]
+on = "sand"
+draw = ["stripes", "snare"]
+
+[tile.sand_marked_spikes]
+on = "sand"
+draw = ["stripes", "spikes"]
+
+[tile.rubble_marked]
+on = "rubble"
+draw = ["stripes"]
+
+[tile.rubble_snare]
+on = "rubble"
+draw = ["snare"]
+
+[tile.rubble_spikes]
+on = "rubble"
+draw = ["spikes"]
+
+[tile.rubble_marked_snare]
+on = "rubble"
+draw = ["stripes", "snare"]
+
+[tile.rubble_marked_spikes]
+on = "rubble"
+draw = ["stripes", "spikes"]
+
+[tile.pillar_marked]
+on = "pillar"
+draw = ["stripes"]
+
+# Our own drawings
+
+[drawing.stripes]
+colors = { R = "d83020" }
+rows = """
+RRR.....RRR.....
+RR.....RRR.....R
+R.....RRR.....RR
+.....RRR.....RRR
+....RRR.....RRR.
+...RRR.....RRR..
+..RRR.....RRR...
+.RRR.....RRR....
+RRR.....RRR.....
+RR.....RRR.....R
+R.....RRR.....RR
+.....RRR.....RRR
+....RRR.....RRR.
+...RRR.....RRR..
+..RRR.....RRR...
+.RRR.....RRR....
+"""
+
+[drawing.snare]
+colors = { o = "303848", k = "b07838" }
+rows = """
+................
+................
+.....oooooo.....
+...ookkkkkkoo...
+..okk......kko..
+.okk........kko.
+.ok..........ko.
+.ok..........ko.
+.ok..........ko.
+.okk........kko.
+..okk......kko..
+...ookkkkkkoo...
+.....oookko.....
+........okko....
+.........okko...
+..........oo....
+"""
+
+[drawing.spikes]
+colors = { d = "303848", w = "e8f0f8", s = "8890a8" }
+rows = """
+................
+.......d........
+......dwd.......
+......dwd.......
+.....dwwsd......
+.....dwwsd......
+...d.dwwsd.d....
+..dwddwwsddwd...
+..dwd.ddd.dwd...
+.dwwsd...dwwsd..
+.dwwsd...dwwsd..
+.dwwsd.d.dwwsd..
+.dwwsddwddwwsd..
+..ddddwwsdddd...
+.....ddddd......
+................
+"""

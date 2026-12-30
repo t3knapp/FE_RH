@@ -1,0 +1,11 @@
+# Patrons. docs/arena/RUN.md has the rules
+
+[numbers]
+WINE_TURNS = 5
+WINE_PAYS = 12
+WINE_COSTS = 8
+OLD_FRIENDS = 2 # promises kept to the same patron, and the next offer is better
+OLD_FRIENDS_PAY = 10 # by so many coins
+QUIET_ROAR = 5 # the Censor wants less than this at the end
+EXTRA_RIVAL = 130 # the Gambler's, in hundredths of an ordinary one
+BEAST_COMES = 3 # the turn

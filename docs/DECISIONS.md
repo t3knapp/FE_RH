@@ -2,6 +2,30 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - How unlocks are kept
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now"
+- **What outlives a run is saved in two copies,** and saving always writes over the older one. If the power goes out while saving, the other one is still whole. Rejected: one copy, which one bad moment could empty
+- **Nothing in the record ever moves.** New fields go at its end, so a new version can read an old save (B42)
+- **Everything locked is one row in one table,** with what it is and what opens it. The lists, the news and the locks themselves all read that table. Rejected: a rule of its own in each piece
+- **The rows keep their order for good once a version is out,** because the save counts them by their place. New rows go at the end
+
+## 2026-12-30 - How hard a whole run is
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now", toward Tyler's "Yeah 1/3 sounds okay for now"
+- **Rivals are tuned first, a house's own numbers last.** Otherwise a wall in the middle of the run looks like a weak house. Only the Crowdpleaser's own number changed: a hit costs roar from a third of someone's health on
+- **The Beastmaster stays as it is,** though the computer player wins least with it. That player never feeds a beast on purpose. Rejected: making the house stronger for a player who doesn't use it
+- **Measured with a computer player in the real game,** and checked on seeds the tuning never saw ([WHOLE_RUNS.md](devtools/WHOLE_RUNS.md)). Rejected: going by the simulator alone, which has smaller boards and no stages
+
+## 2026-12-30 - How the hack is put together
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now". Each can be changed later
+- **Each piece is its own set of files,** and the build joins them. So several can be built side by side without touching the same file. Rejected: one big file per kind, which every piece would edit
+- **Each arena takes the place of an original chapter.** The game then loads, saves and resumes it by itself. Rejected: one chapter whose map we swap
+- **Arena tiles are cut from the player's own game when building,** so no game art is in the public repository
+- **Our numbers live where the game kept its link cable data,** in memory and in the save. Link play is gone. A run is saved in two copies beside the game's own two, so switching off while saving can't ruin both
+- **All names and addresses of the original game are in `game/symbols.txt`.** It is large, but no piece ever has to add to it. It holds no part of the game
+
 ## 2026-12-30 - Version 1 of the design is called good
 
 - **Decided by Tyler:** "Sure let's call V1 good for now. Before building we need to figure out git"

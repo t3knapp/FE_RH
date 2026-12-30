@@ -39,16 +39,16 @@ flowchart LR
 
 | Class | Theme | Weapons added | Power | As a legend | Exact rule | Looks like | Slot |
 |---|---|---|---|---|---|---|---|
-| Swordmaster | Criticals | Sword | +15 critical chance, and criticals hit for triple instead of double | Criticals also strike every rival beside the target | The splash is the plain hit, not the tripled one, and cannot be a critical itself. | Swordmaster M | 21 |
-| Assassin | Finishing | Sword | Acts again after downing someone, once a turn | Acts again after every one they down | A full new move and attack. Downing someone while hitting back does not count. | Assassin M | 23 |
+| Swordmaster | Criticals | Sword | +15 critical chance, and criticals hit for triple instead of double | Criticals also strike every rival beside the target | The splash is the plain hit, not the tripled one, and cannot be a critical itself. As a second class, criticals only double. | Swordmaster M | 21 |
+| Assassin | Finishing | Sword | Acts again after downing someone, once a turn | Acts again after every one they down | A full new move and attack. Downing someone while hitting back does not count. As a second class, once a fight. | Assassin M | 23 |
 | Hero | The crowd | Sword, Axe | Their criticals and finishes give 1 extra roar | +1 attack for each point of roar above 5 | Extra roar only on your own turn, like all roar. A critical that also finishes gives 2 extra. | Hero M | 17 |
 | Berserker | Staying hurt | Axe | +1 attack for every 4 health they've lost | Can't fall while the roar is 8 or more | As a legend they stop at 1 health instead of falling. | Berserker | 67 |
 | Warrior | Being surrounded | Axe, Bow | +3 damage for each rival beside them | Hits everyone around them | The target counts if it stands beside them. As a legend every rival beside them takes the full hit. | Warrior | 64 |
 | General | The wall | Sword, Lance, Axe | Teammates beside them take 3 less damage, and they take 2 less themselves | Teammates beside them can't be hurt | Replaces the Shield's 2, does not add to it. The legend does not cover the General, who still takes 2 less. | General M | 11 |
-| Great Knight | The charge | Sword, Lance, Axe | +1 damage for each tile ridden before the hit | Hits everyone in the line they charge | Tiles actually moved that turn, up to their movement. | Great Knight M | 53 |
-| Paladin | Hit and run | Sword, Lance | Moves again after attacking, their full distance | Can hit a second rival on the way out | It does not matter how far they moved before. The second hit must be on someone else. | Paladin M | 7 |
+| Great Knight | The charge | Sword, Lance, Axe | +1 damage for each tile ridden before the hit | The charge goes through the line: each rival behind the first takes half (proposal, 2026-12-30) | Tiles actually moved that turn, up to their movement. | Great Knight M | 53 |
+| Paladin | Hit and run | Sword, Lance | Moves again after attacking, their full distance | Can hit a second rival on the way out | It does not matter how far they moved before. The second hit must be on someone else. As a second class, half their distance. | Paladin M | 7 |
 | Wyvern Lord | Above it all | Sword, Lance | Flies over pits and fire. Arrows hit 5 harder | Arrows are harmless, and nobody can hit back | Flying also passes over rivals and pillars. | Wyvern Lord M | 33 |
-| Sniper | Safe shots | Bow | One more tile of range, and +10 critical chance against anyone who can't hit back | Shoots anyone they can see | Range 2 to 3. Can't hit back means off balance, already used their one answer, or out of reach. | Sniper M | 27 |
+| Sniper | Safe shots | Bow | One more tile of range, and +10 critical chance against anyone who can't hit back | Shoots up to five tiles | Range 2 to 3. Can't hit back means off balance, already used their one answer, or out of reach. | Sniper M | 27 |
 | Ranger | The hunt | Sword, Bow | +4 damage to anyone held, frozen, lured or already attacked by a teammate this turn | Their first hit each turn also holds the target | Held means no movement on their next turn. They can still attack. The bonus does not grow if several apply. | Ranger M | 29 |
 | Rogue | Loose weapons | Sword | Once a fight, their hit or trap knocks a weapon onto the sand | Every hit and trap does | The rival fights on with 4 less attack. | Rogue | 51 |
 | Sage | Spreading it | Anima, Light, Staff | Attacks, spells and tricks also land on one neighbor of the target | They cover a whole patch of sand | The neighbor takes half the damage and the whole trick. The patch is the target and the four tiles touching it. | Sage M | 39 |
@@ -56,7 +56,7 @@ flowchart LR
 | Mage Knight | Elements | Anima, Staff | Their first hit each turn carries fire, frost or spark | That hit carries two of them | They choose which each turn, and as a legend they choose both. The same effects as the Enchanter, without the +2 damage. | Mage Knight M | 41 |
 | Bishop | Mercy | Light, Staff | Healing reaches every teammate within 2 tiles, and so does 5 health when they down a rival | Gets one fallen teammate back up, once a fight | The 5 health needs no staff and goes to the Bishop too. As a legend: back up at half health, on the tile where they fell or beside it. | Bishop M | 43 |
 | Valkyrie | Encouragement | Light, Staff | Teammates beside them hit 3 harder | So does every teammate on the sand | Always on, with no action needed. Not themselves, and two Valkyries do not add up. | Valkyrie | 76 |
-| Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. | Necromancer | 79 |
+| Necromancer | The dead | Dark, Staff | Once a fight, a downed rival gets up and fights for you | Again and again, one at a time | Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. As a second class, only someone who fell beside them. | Necromancer | 79 |
 
 ## Stats
 
@@ -66,7 +66,7 @@ Starters at level 1, promoted classes at level 3 (average over every way in).
 |---|---|---|---|---|---|---|---|---|
 | Blade | 19 | 5 | 5 | 6 | 1 | 0 | 8 | 5 |
 | Crusher | 19 | 6 | 3 | 3 | 2 | 0 | 11 | 5 |
-| Shield | 21 | 4 | 3 | 2 | 5 | 0 | 13 | 4 |
+| Shield | 20 | 4 | 3 | 2 | 5 | 0 | 13 | 4 |
 | Spear | 17 | 6 | 4 | 4 | 3 | 0 | 6 | 5 |
 | Archer | 15 | 4 | 6 | 4 | 1 | 0 | 7 | 5 |
 | Mage | 13 | 4 | 4 | 4 | 0 | 3 | 6 | 5 |

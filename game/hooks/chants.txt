@@ -1,0 +1,10 @@
+# What the team has bought from the crowd: src/chants.c, src/chants_moves.c
+listen bout_begin Chants_BoutBegins 10
+listen side_begin Chants_SideBegins
+listen blow Chants_ChangeBlow 95 # behind the paid critical
+listen strike Chants_SeeStrike 60
+listen trap_paid Chants_SeeTrapPaid
+listen down_paid Chants_SeeDownPaid 60
+listen acted Chants_Acted 20 # before the crowd's gift is told, which goes by the roar
+listen marks Chants_PutMarks
+map_command gChantCommand 12

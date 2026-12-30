@@ -1,0 +1,214 @@
+"""What rivals choose, in the real game: B79 and the rival half of B16."""
+
+import unittest
+from collections.abc import Iterable
+
+from fighting import FIGHTER, MOST
+
+from game import UNIT, Game, symbol
+
+ACTED = 0x400  # the game's own mark on a rival who had their go this turn
+RIVALS = ("captain", "rival", "rival_brute", "rival_archer", "rival_blade")
+OURS = ("lord", "orsa", "kesh", "wick")
+OFF_BALANCE, BRACED, HELD = 0, 1, 4  # places in struct Fighter
+SPEED = 0x16
+
+Tile = tuple[int, int]
+
+
+def between(a: Tile, b: Tile) -> int:
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+
+class Rivals(unittest.TestCase):
+    def fight(self, **places: Tile) -> Game:
+        """The first fight with only these people in it, standing here. All are hard to fell, and ours easy to hit."""
+        game = Game.start("first")
+        self.addCleanup(game.close)
+        for who in (*RIVALS, *OURS):
+            address = game.unit_address(who)
+            if who not in places:
+                game.write(address + 0x0C, b"\x05\0\0\0")  # down and gone
+                continue
+            game.write(address + 0x10, bytes(places[who]))
+            game.write(address + 0x12, b"\x3c\x3c")
+            if who in OURS:
+                game.write(address + SPEED, b"\0")
+        self.redraw_places(game)
+        return game
+
+    def redraw_places(self, game: Game) -> None:
+        """The game keeps a map of who stands where, and only makes it again when someone acts."""
+        rows = game.u32(symbol("gBmMapUnit"))
+        for y in range(10):
+            row = bytes(next((u.slot for u in game.units() if u.alive and u.at == (x, y)), 0) for x in range(15))
+            game.write(game.u32(rows + 4 * y), row)
+
+    def mark(self, game: Game, tiles: Iterable[Tile]) -> None:
+        rows = [0] * 24
+        for x, y in tiles:
+            rows[y] |= 1 << x
+        game.write(game.place("gMarkedRows"), b"".join(row.to_bytes(4, "little") for row in rows))
+
+    def fighter(self, game: Game, who: str) -> int:
+        """Where our own notes on someone are."""
+        slot = game.unit(who).slot
+        return game.place("gFighters") + FIGHTER * ((slot & 0x3F) - 1 + (MOST if slot > 0x80 else 0))
+
+    def hurt(self, game: Game, who: str) -> int:
+        unit = game.unit(who)
+        return unit.max_health - unit.health
+
+    def watch(self, game: Game) -> list[tuple[str, dict[str, int]]]:
+        """Ends our turn. Who acted, in order, and what each did to our people's health."""
+        game.point(*game._empty_spot())
+        game.press("A", 40)
+        game.choose("End")
+        array = symbol("gUnitArrayRed")
+        slots = {who: game.unit(who).slot - 0x81 for who in RIVALS if game.unit(who).alive}
+        ours = [who for who in OURS if game.unit(who).alive]
+        order: list[str] = []
+        health = [{who: game.unit(who).health for who in ours}]
+        for _ in range(3000):
+            game.wait(3)
+            if game.side == 0 and order:
+                break
+            for who, slot in slots.items():
+                state = int.from_bytes(game.read(array + slot * UNIT + 12, 4), "little")
+                if state & ACTED and who not in order:
+                    order.append(who)
+                    health.append({w: game.unit(w).health for w in ours})
+        game.wait_for_turn()
+        health.append({who: game.unit(who).health for who in ours})
+        return [
+            (who, {w: health[i + 1][w] - health[i + 2][w] for w in ours if health[i + 1][w] != health[i + 2][w]})
+            for i, who in enumerate(order)
+        ]
+
+
+class MarkedTiles(Rivals):
+    def test_b16_a_rival_with_nobody_in_reach_leaves_a_marked_tile(self) -> None:
+        game = self.fight(lord=(1, 1), rival=(12, 8))
+        marked = {(x, y) for x in range(9, 14) for y in range(6, 9)} - {(13, 6)}  # the only way out leads back
+        self.mark(game, marked)
+        game.end_turn()
+        self.assertNotIn(game.unit("rival").at, marked)
+
+    def test_b16_a_rival_on_the_way_does_not_stop_on_a_marked_tile(self) -> None:
+        game = self.fight(lord=(1, 1), rival=(13, 1))
+        marked = {(x, y) for x in range(8, 11) for y in range(1, 9)}
+        self.mark(game, marked)
+        game.end_turn()
+        at = game.unit("rival").at
+        self.assertNotIn(at, marked)
+        self.assertLess(at[0], 13, "they should still come closer")
+
+    def test_b16_a_rival_attacks_from_a_tile_without_a_mark(self) -> None:
+        game = self.fight(lord=(3, 5), rival=(4, 5))
+        marked = {(4, 5), (3, 4), (3, 6)}
+        self.mark(game, marked)
+        game.end_turn()
+        self.assertEqual(game.unit("rival").at, (2, 5))
+        self.assertGreater(self.hurt(game, "lord"), 0)
+
+    def test_b16_a_rival_stays_when_it_is_their_only_way_to_attack(self) -> None:
+        game = self.fight(lord=(1, 1), rival=(2, 1))
+        self.mark(game, {(2, 1), (1, 2)})
+        game.end_turn()
+        self.assertIn(game.unit("rival").at, {(2, 1), (1, 2)})
+        self.assertGreater(self.hurt(game, "lord"), 0)
+
+    def test_b16_a_rival_goes_for_someone_else_rather_than_stand_on_a_mark(self) -> None:
+        game = self.fight(lord=(1, 1), wick=(5, 5), rival=(3, 3))
+        game.write(game.unit_address("lord") + 0x13, b"\x01")  # one hit would win the bout
+        self.mark(game, {(2, 1), (1, 2)})
+        game.end_turn()
+        self.assertGreater(self.hurt(game, "wick"), 0)
+
+    def test_b16_a_rival_without_a_weapon_leaves_too(self) -> None:
+        game = self.fight(lord=(1, 1), rival_archer=(9, 7))
+        marked = {(x, y) for x in range(1, 10) for y in range(1, 9)} - {(1, 1)}
+        self.mark(game, marked)
+        game.write(game.unit_address("rival_archer") + 30, b"\0\0")
+        game.end_turn()
+        self.assertNotIn(game.unit("rival_archer").at, marked)
+
+    def test_b16_a_held_rival_stays_on_a_marked_tile(self) -> None:
+        for lord, reached in (((1, 1), False), ((11, 8), True)):
+            with self.subTest(reached=reached):
+                game = self.fight(lord=lord, rival=(12, 8))
+                self.mark(game, {(12, 8)})
+                game.write(self.fighter(game, "rival") + HELD, b"\x01")
+                game.end_turn()
+                self.assertEqual(game.unit("rival").at, (12, 8))
+                self.assertEqual(self.hurt(game, "lord") > 0, reached)
+
+
+class Plans(Rivals):
+    def test_b79_the_teams_start_within_reach_of_each_other(self) -> None:
+        with Game.start("first") as game:
+            game.walk("kesh", 9, 2)
+            self.assertIn("Attack", game.menu())
+        with Game.start("first") as game:
+            game.end_turn()  # they may miss, but someone should have come close enough to try
+            ours, theirs = [u.at for u in game.units("blue")], [u.at for u in game.units("red")]
+            self.assertEqual(min(between(a, b) for a in ours for b in theirs), 1)
+
+    def test_b79_every_rival_acts_once_before_our_next_turn(self) -> None:
+        game = self.fight(
+            lord=(4, 4), orsa=(4, 6), captain=(10, 4), rival=(9, 5), rival_brute=(9, 3), rival_archer=(11, 3)
+        )
+        done = self.watch(game)
+        self.assertEqual(sorted(who for who, _ in done), ["captain", "rival", "rival_archer", "rival_brute"])
+        self.assertEqual(game.turn, 2)
+
+    def test_b79_rivals_take_the_one_they_can_fell(self) -> None:
+        game = self.fight(lord=(3, 4), wick=(3, 6), captain=(6, 5))
+        game.write(game.unit_address("wick") + 0x13, b"\x02")
+        game.end_turn()
+        self.assertFalse(game.unit("wick").alive)
+
+    def test_b79_an_archer_shoots_from_where_nobody_hits_back(self) -> None:
+        game = self.fight(lord=(4, 4), rival_archer=(5, 4))
+        game.end_turn()
+        self.assertEqual(between(game.unit("rival_archer").at, (4, 4)), 2)
+        self.assertGreater(self.hurt(game, "lord"), 0)
+
+    def test_b79_one_rival_sets_someone_up_and_the_next_finishes_them(self) -> None:
+        """Only the lance beats Kesh's sword, so it goes first, and the captain hits the one it unbalanced."""
+        game = self.fight(kesh=(3, 5), lord=(1, 1), captain=(6, 5), rival=(7, 6))
+        done = self.watch(game)
+        self.assertEqual([who for who, _ in done], ["rival", "captain"])
+        self.assertTrue(all(set(harm) == {"kesh"} for _, harm in done), done)
+
+    def test_b79_a_rival_picks_the_one_who_is_off_balance(self) -> None:
+        for off in ("wick", "kesh"):
+            with self.subTest(off):
+                game = self.fight(lord=(1, 1), kesh=(3, 3), wick=(3, 6), captain=(6, 5))
+                game.write(self.fighter(game, off) + OFF_BALANCE, b"\x01")
+                game.end_turn()
+                self.assertGreater(self.hurt(game, off), 0)
+
+    def test_b79_rivals_catch_someone_between_them(self) -> None:
+        """Two swords against a sword. Neither beats it, but one on each side does."""
+        game = self.fight(kesh=(4, 5), lord=(1, 1), captain=(5, 5), rival_blade=(6, 6))
+        game.write(self.fighter(game, "captain") + HELD, b"\x01")
+        done = self.watch(game)
+        self.assertEqual([who for who, _ in done], ["rival_blade", "captain"])
+        self.assertEqual(game.unit("rival_blade").at, (3, 5))
+
+    def test_b79_a_set_up_does_not_take_the_only_tile_the_next_one_needs(self) -> None:
+        game = self.fight(lord=(1, 1), rival_brute=(4, 1), rival=(5, 1))
+        self.mark(game, {(1, 2)})
+        game.write(game.unit_address("rival_brute") + 0x14, b"\x0a")  # strong enough to be the one who should have it
+        game.end_turn()
+        self.assertEqual(game.unit("rival_brute").at, (2, 1))
+
+    def test_b84_a_rival_with_nobody_in_reach_braces(self) -> None:
+        game = self.fight(lord=(1, 1), rival=(13, 8))
+        game.end_turn()
+        self.assertEqual(game.read(self.fighter(game, "rival") + BRACED, 1), b"\x01")
+
+
+if __name__ == "__main__":
+    unittest.main()

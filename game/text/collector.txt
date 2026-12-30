@@ -1,0 +1,27 @@
+# The Collector and the Trophy Hall
+
+## RAIN_BEGINS
+ for whoever is first!
+
+## CASE_FULL
+Full case
+
+## CASE_EMPTY
+Case
+
+## SMASH_HELP
+Break the glass. That weapon
+no longer helps the Collector.
+
+## KEEP_WHICH
+Keep one. The rest goes back.
+
+## KEEP_HELP
+Keep this one. The crowd gets
+its other weapons back.
+
+## BOSS_NONE
+Their best
+
+## BOSS_NONE_RULE
+No tricks. Only strong.

@@ -119,13 +119,15 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 
 **Stack:** C against the headers of the `fireemblem8u` decomp, compiled with `agbcc` and put together by one Python build script. Python 3.11 or newer for tools and tests. Delivered as a UPS patch. The design tools in `devtools/` are plain Python with nothing to install.
 
-**Commands:** the hack has no code yet. Milestone 0 sets up the build, lint, format and type check commands, verifies them by running them, and writes them here. What exists today:
+**Commands:** (all run and checked in Milestone 0. `GAME` is the path of a clean US copy, which is never in the repository)
 
-- Install: nothing to install for the simulator
-- Run: `cd devtools/fightsim && python3 encore.py` (its README lists every tool)
-- Test: `cd devtools/fightsim && python3 -m unittest` (about two minutes)
-- Lint / format: set in Milestone 0
-- Type check: set in Milestone 0
+- Install: see `game/README.md`. The simulator needs nothing
+- Build: `python3 game/build.py GAME`
+- Everything below at once: `python3 game/check.py GAME`, or `--no-game` without a copy
+- Test: `python3 game/check.py GAME test_foundation` for one file
+- Lint / format: `ruff check` and `ruff format`
+- Type check: `mypy`
+- Simulator: `cd devtools/fightsim && python3 encore.py` to run, `python3 -m unittest` to test (about two minutes)
 
 **Layout:**
 
@@ -134,6 +136,9 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 - `docs/arena/` - one page per system. `docs/arena/classes/` is generated, see its first lines
 - `docs/devtools/` - simulator reports, each with its method
 - `docs/log/` - one small file per session or milestone
+- `docs/BUILD_PLAN.md` - the order of building version 1, and how pieces and pull requests fit together
+- `docs/QUESTIONS.md`, `docs/ART.md` - choices made for Tyler to review at the end, and stand-in art to replace
+- `game/` - the hack. `game/README.md` says how a piece plugs in
 - `devtools/fightsim/` - the balance simulator and its tests. A design tool, not hack code
 - `spikes/` - spike code, never merged as it is
 

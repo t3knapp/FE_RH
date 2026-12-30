@@ -150,7 +150,7 @@
     "Lance"
    ],
    "base": {
-    "hp": 21,
+    "hp": 20,
     "pow": 4,
     "skl": 3,
     "spd": 2,
@@ -515,7 +515,7 @@
    },
    "power": "+15 critical chance, and criticals hit for triple instead of double",
    "legend": "Criticals also strike every rival beside the target",
-   "rule": "The splash is the plain hit, not the tripled one, and cannot be a critical itself.",
+   "rule": "The splash is the plain hit, not the tripled one, and cannot be a critical itself. As a second class, criticals only double.",
    "promotes_to": [],
    "promotes_from": [
     "Blade"
@@ -575,7 +575,7 @@
    },
    "power": "Acts again after downing someone, once a turn",
    "legend": "Acts again after every one they down",
-   "rule": "A full new move and attack. Downing someone while hitting back does not count.",
+   "rule": "A full new move and attack. Downing someone while hitting back does not count. As a second class, once a fight.",
    "promotes_to": [],
    "promotes_from": [
     "Blade",
@@ -883,7 +883,7 @@
     "res": 0
    },
    "power": "+1 damage for each tile ridden before the hit",
-   "legend": "Hits everyone in the line they charge",
+   "legend": "The charge goes through the line: each rival behind the first takes half (proposal, 2026-12-30)",
    "rule": "Tiles actually moved that turn, up to their movement.",
    "promotes_to": [],
    "promotes_from": [
@@ -946,7 +946,7 @@
    },
    "power": "Moves again after attacking, their full distance",
    "legend": "Can hit a second rival on the way out",
-   "rule": "It does not matter how far they moved before. The second hit must be on someone else.",
+   "rule": "It does not matter how far they moved before. The second hit must be on someone else. As a second class, half their distance.",
    "promotes_to": [],
    "promotes_from": [
     "Shield",
@@ -1067,7 +1067,7 @@
     "res": 1
    },
    "power": "One more tile of range, and +10 critical chance against anyone who can't hit back",
-   "legend": "Shoots anyone they can see",
+   "legend": "Shoots up to five tiles",
    "rule": "Range 2 to 3. Can't hit back means off balance, already used their one answer, or out of reach.",
    "promotes_to": [],
    "promotes_from": [
@@ -1563,7 +1563,7 @@
    },
    "power": "Once a fight, a downed rival gets up and fights for you",
    "legend": "Again and again, one at a time",
-   "rule": "Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight.",
+   "rule": "Costs their attack that turn. Within 3 tiles, at half health, moves from your next turn, gone after the fight. As a second class, only someone who fell beside them.",
    "promotes_to": [],
    "promotes_from": [
     "Surgeon",

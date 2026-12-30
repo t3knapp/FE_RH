@@ -1,0 +1,13 @@
+# The Collector and the Trophy Hall: src/collector.c
+listen bout_begin Collector_BoutBegins
+listen side_begin Collector_SideBegins 70 # behind the crowd, whose roar says where, and behind what lands now
+listen errand Collector_Wants 40
+listen sand_end Collector_SeesMoveEnd
+listen blow Collector_ChangesBlow
+listen strike Collector_SeesStrike
+listen floor_laid Collector_DrawCases
+listen bout_prizes Collector_AsksWhichToKeep
+listen bout_end Collector_BoutEnds
+listen muster Collector_Musters
+wrap SetBattleUnitWeapon Collector_Arms
+unit_command gSmashCommand 6

@@ -1,0 +1,69 @@
+# What a weapon or an item does
+## GEAR_MIGHT
+Might 
+## GEAR_HIT
+   Hit 
+## GEAR_CRIT
+   Crit 
+## GEAR_RANGE
+   Range 
+## GEAR_TO
+ to 
+## GEAR_SPACE
+ 
+## GEAR_USES
+Uses 
+## GEAR_OF
+ of 
+## GEAR_SLASH
+/
+## GEAR_ANYONE
+Anyone
+## GEAR_ENDLESS
+Never wears out
+## GEAR_VULNERARY
+Heals a third of your health
+## COINS
+ coins
+
+# Who takes it
+## GIVE_TITLE
+Who takes it?
+## GIVE_RACK
+The rack: 
+## GIVE_LEAVE
+Leave it behind
+## GIVE_LEAVE_HELP
+Nobody gets it.
+## GIVE_FOR
+ for 
+## GIVE_FITS
+There is room for it.
+## GIVE_REFILLS
+Fills up the one they have.
+## GIVE_IS_FULL
+Has a full one already.
+## GIVE_NEEDS_ROOM
+Something has to make room.
+## GIVE_CANT_USE
+Can't use this.
+## GIVE_HAS_IT
+It is here already.
+## GIVE_RACK_FULL
+The rack is full.
+
+# What makes room for it
+## ROOM_TITLE
+What makes room for it?
+## ROOM_TO_OWNER
+They swap.
+## ROOM_TO_RACK
+Goes to the rack.
+## ROOM_TO_NOBODY
+Rack is full. It is lost!
+
+# Moving gear around
+## SORT_TITLE
+Hands and rack
+## SORT_RACK
+On the rack

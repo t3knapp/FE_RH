@@ -317,6 +317,9 @@ class ClassFight(Fight):
         before, dead, saved, lost = b.hp, s.dead, s.saved, s.first_lost
         s.back = reply and not a.foe
         hurt, crit = super().blow(a, b, reply)
+        if s.missed:
+            s.back = False
+            return hurt, crit
         if a.foe:
             if b.hp <= 0:
                 b.lost = s.dead > dead

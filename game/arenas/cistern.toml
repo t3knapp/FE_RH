@@ -1,0 +1,38 @@
+id = 3 # never reuse one: a suspended fight remembers it
+title = "ARENA_CISTERN"
+backdrop = 0
+# The low ground floods for two turns and drains for two.
+also = [
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "low_marked", "low_snare", "low_spikes", "low_marked_snare",
+    "low_marked_spikes", "water", "water_marked", "water_snare",
+    "water_spikes", "water_marked_snare", "water_marked_spikes",
+]
+map = """
+1-------------2
+|......l......|
+|...#..l..#...|
+|.....lll.....|
+|....lllll....|
+|....lllll....|
+|.....lll.....|
+|...#..l..#...|
+|......l......|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"l" = "low"
+"#" = "wall"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [3, 4], [4, 3], [3, 5], [4, 6]]
+# In depth: the fifth is in reach on turn 1, and only one or two of the others can answer whoever steps forward to them
+red = [[13, 6], [13, 4], [11, 6], [12, 8], [9, 2], [13, 8], [13, 2], [12, 5]]

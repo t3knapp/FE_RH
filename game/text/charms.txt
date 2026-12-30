@@ -1,0 +1,132 @@
+# Charms and what each does
+## ITEM_RED_RIBBON
+Red Ribbon
+## RULE_RED_RIBBON
+Your criticals pay 1 more roar.
+You can't hit back.
+## ITEM_EMBER_RING
+Ember Ring
+## RULE_EMBER_RING
+Fire heals you.
+## ITEM_LONG_TETHER
+Long Tether
+## RULE_LONG_TETHER
+Swap places with a teammate
+up to three tiles away.
+## ITEM_BEGGARS_BOWL
+Beggar's Bowl
+## RULE_BEGGARS_BOWL
+A weapon on its last three uses
+hits 5 harder.
+## ITEM_CRACKED_MIRROR
+Cracked Mirror
+## RULE_CRACKED_MIRROR
+The first hit you take each fight
+hurts the attacker too.
+## ITEM_GRAVE_CANDLE
+Grave Candle
+## RULE_GRAVE_CANDLE
+Whoever you raise stands
+at full health.
+## ITEM_SPARE_HAND
+Spare Hand
+## RULE_SPARE_HAND
+Once a fight: heal, do a trick or
+use an item, and still attack.
+## ITEM_BIG_BELT
+Big Belt
+## RULE_BIG_BELT
+Carry a third weapon.
+## ITEM_RABBITS_FOOT
+Rabbit's Foot
+## RULE_RABBITS_FOOT
+Hit from the next tile, you hop
+away, back on balance.
+## ITEM_THROWN_ROSE
+Thrown Rose
+## RULE_THROWN_ROSE
+After an encore: 4 more damage,
+and you can't miss.
+## ITEM_YOKE
+The Yoke
+## RULE_YOKE
+Take half of each hit on
+a teammate beside you.
+## ITEM_TALL_PLUME
+Tall Plume
+## RULE_TALL_PLUME
+What you do for those beside you
+reaches the corners too.
+## ITEM_UNFINISHED_BOOK
+Unfinished Book
+## RULE_UNFINISHED_BOOK
+Each level raises four stats,
+not three.
+## ITEM_BROKEN_CHAIN
+Broken Chain
+## RULE_BROKEN_CHAIN
+1 attack and defense for each
+captain you spared, up to 3.
+## SWAP_WHO
+Swap places with whom?
+## SWAP_HELP
+Trade places with a teammate
+beside you. That is your action,
+unless you wear a Long Tether.
+## USE_RED_RIBBON
+Criticals pay 1
+more roar. You
+can't hit back.
+## USE_EMBER_RING
+Fire heals you.
+## USE_LONG_TETHER
+Swap with someone
+up to 3 tiles off,
+and still act.
+## USE_BEGGARS_BOWL
+A weapon with 3
+uses left or less
+hits 5 harder.
+## USE_CRACKED_MIRROR
+The first hit you
+take each fight
+hurts them too.
+## USE_GRAVE_CANDLE
+Those you raise
+stand at full
+health.
+## USE_SPARE_HAND
+Once a fight, a
+staff, trick or
+item is free.
+## USE_BIG_BELT
+Carry a third
+weapon.
+## USE_RABBITS_FOOT
+Hit from the next
+tile, you hop off,
+back on balance.
+## USE_THROWN_ROSE
+After an encore,
+4 more damage and
+you can't miss.
+## USE_YOKE
+Take half of each
+hit on a teammate
+beside you.
+## USE_TALL_PLUME
+Beside you means
+the corners too.
+## USE_UNFINISHED_BOOK
+Levels raise four
+stats, not three.
+## USE_BROKEN_CHAIN
+1 attack and
+defense for each
+spared captain.
+## THEN_TO_RACK
+That one goes
+to the rack.
+## THEN_IT_IS_LOST
+Rack is full.
+It is lost!

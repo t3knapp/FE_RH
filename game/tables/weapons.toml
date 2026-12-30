@@ -1,0 +1,1382 @@
+# The weapons, tomes and staves of docs/arena/PACKS.md, and the relics of RELICS.md. What a team starts with is in
+# rest.toml. docs/arena/ITEMS.md has every kind of item in one table, and the slots that are still free.
+#
+# Damage is power plus might. Steel does 8, 10, 11 and 9: sword, lance, axe, bow. Most last 20 strikes, common ones 15.
+# No rank locks a weapon, so all have 1.
+
+# Fine Steel. Fine weapons are 2 stronger than steel, silver about 4 or 5
+
+[item.FINE_SWORD]
+slot = 0xC5
+name = "ITEM_FINE_SWORD"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 10
+hit = 75
+crit = 0
+weight = 5
+range = 0x11
+icon = 4
+effect = 0
+against = []
+bonus = {}
+look = "BLADE_IRON"
+
+[item.FINE_LANCE]
+slot = 0xC6
+name = "ITEM_FINE_LANCE"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 12
+hit = 70
+crit = 0
+weight = 5
+range = 0x11
+icon = 21
+effect = 0
+against = []
+bonus = {}
+look = "LANCE_STEEL"
+
+[item.FINE_AXE]
+slot = 0xC7
+name = "ITEM_FINE_AXE"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 13
+hit = 65
+crit = 0
+weight = 5
+range = 0x11
+icon = 31
+effect = 0
+against = []
+bonus = {}
+look = "AXE_STEEL"
+
+[item.FINE_BOW]
+slot = 0xC8
+name = "ITEM_FINE_BOW"
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 70
+crit = 0
+weight = 5
+range = 0x22
+icon = 44
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+look = "BOW_STEEL"
+
+[item.ANIMA_ELFIRE]
+slot = 0x3A
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 10
+hit = 85
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_SILVER]
+slot = 0x04
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 13
+hit = 80
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_SILVER]
+slot = 0x17
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 14
+hit = 75
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_SILVER]
+slot = 0x21
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 15
+hit = 70
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_SILVER]
+slot = 0x2F
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 13
+hit = 75
+crit = 0
+range = 0x22
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.ANIMA_FIMBULVETR]
+slot = 0x3C
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 13
+hit = 80
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.DARK_FENRIR]
+slot = 0x49
+kind = 7
+attributes = 0x3
+rank = 1
+uses = 20
+might = 14
+hit = 75
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_BRAVE]
+slot = 0x0B
+help = "RULE_SWORD_BRAVE"
+kind = 0
+attributes = 0x21
+rank = 1
+uses = 30
+might = 9
+hit = 75
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_BRAVE]
+slot = 0x19
+help = "RULE_LANCE_BRAVE"
+kind = 1
+attributes = 0x21
+rank = 1
+uses = 30
+might = 10
+hit = 70
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_BRAVE]
+slot = 0x23
+help = "RULE_AXE_BRAVE"
+kind = 2
+attributes = 0x21
+rank = 1
+uses = 30
+might = 10
+hit = 65
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_BRAVE]
+slot = 0x32
+help = "RULE_BOW_BRAVE"
+kind = 3
+attributes = 0x21
+rank = 1
+uses = 30
+might = 10
+hit = 70
+crit = 0
+range = 0x22
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+# Blood Show: +10, +15 and +20 to criticals
+
+[item.SWORD_SLIM]
+slot = 0x02
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 15
+might = 6
+hit = 95
+crit = 10
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_SLIM]
+slot = 0x15
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 15
+might = 8
+hit = 85
+crit = 10
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.ANIMA_THUNDER]
+slot = 0x39
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 15
+might = 6
+hit = 85
+crit = 10
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_SHAMSIR]
+slot = 0x0C
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 80
+crit = 15
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_SHORTBOW]
+slot = 0x33
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 80
+crit = 15
+range = 0x22
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.AXE_BATTLEAXE]
+slot = 0x86
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 65
+crit = 15
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LIGHT_SHINE]
+slot = 0x40
+kind = 6
+attributes = 0x3
+rank = 1
+uses = 20
+might = 7
+hit = 90
+crit = 15
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_KILLER]
+slot = 0x0D
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 9
+hit = 75
+crit = 20
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_KILLER]
+slot = 0x1A
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 10
+hit = 70
+crit = 20
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_KILLER]
+slot = 0x24
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 65
+crit = 20
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_KILLER]
+slot = 0x31
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 9
+hit = 75
+crit = 20
+range = 0x22
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.LIGHT_DIVINE]
+slot = 0x41
+kind = 6
+attributes = 0x3
+rank = 1
+uses = 20
+might = 9
+hit = 85
+crit = 20
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.LIGHT_AURA]
+slot = 0x43
+kind = 6
+attributes = 0x3
+rank = 1
+uses = 20
+might = 13
+hit = 85
+crit = 20
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+# Armor Buster
+
+[item.SWORD_ARMORSLAYER]
+slot = 0x0E
+help = "RULE_SWORD_ARMORSLAYER"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 15
+might = 8
+hit = 80
+crit = 0
+range = 0x11
+effect = 0
+against = ["Shield", "General", "Great Knight"]
+bonus = {}
+
+[item.LANCE_HEAVYSPEAR]
+slot = 0x95
+help = "RULE_LANCE_HEAVYSPEAR"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 15
+might = 9
+hit = 70
+crit = 0
+range = 0x11
+effect = 0
+against = ["Shield", "General", "Great Knight"]
+bonus = {}
+
+[item.AXE_HAMMER]
+slot = 0x26
+help = "RULE_AXE_HAMMER"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 15
+might = 10
+hit = 55
+crit = 0
+range = 0x11
+effect = 0
+against = ["Shield", "General", "Great Knight"]
+bonus = {}
+
+[item.RUST]
+slot = 0xD3
+name = "ITEM_RUST"
+help = "RULE_RUST"
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 6
+hit = 85
+crit = 0
+weight = 5
+range = 0x12
+icon = 57
+effect = 0
+against = []
+bonus = {}
+look = "ANIMA_THUNDER"
+
+[item.SWORD_RAPIER]
+slot = 0x09
+help = "RULE_SWORD_RAPIER"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 7
+hit = 90
+crit = 10
+range = 0x11
+effect = 0
+against = ["Shield", "General", "Great Knight", "Paladin", "Ranger", "Mage Knight", "Valkyrie"]
+bonus = {}
+
+# Long Arm
+
+[item.LANCE_JAVELIN]
+slot = 0x1C
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 15
+might = 6
+hit = 65
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_HANDAXE]
+slot = 0x28
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 15
+might = 7
+hit = 60
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_SHORTSPEAR]
+slot = 0x96
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 9
+hit = 60
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_LONGBOW]
+slot = 0x34
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 65
+crit = 0
+range = 0x23
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.SWORD_LIGHTBRAND]
+slot = 0x10
+help = "RULE_SWORD_LIGHTBRAND"
+kind = 0
+attributes = 0x41
+rank = 1
+uses = 20
+might = 9
+hit = 70
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_SPEAR]
+slot = 0x1D
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 12
+hit = 70
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_TOMAHAWK]
+slot = 0x29
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 13
+hit = 65
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.ANIMA_BOLTING]
+slot = 0x3B
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 11
+hit = 70
+crit = 0
+range = 0x13
+effect = 0
+against = []
+bonus = {}
+
+[item.LIGHT_PURGE]
+slot = 0x42
+kind = 6
+attributes = 0x3
+rank = 1
+uses = 20
+might = 10
+hit = 75
+crit = 5
+range = 0x13
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_WINDSWORD]
+slot = 0xA1
+help = "RULE_SWORD_WINDSWORD"
+kind = 0
+attributes = 0x41
+rank = 1
+uses = 20
+might = 13
+hit = 75
+crit = 0
+range = 0x12
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+# Field Medic
+
+[item.STAFF_MEND]
+slot = 0x4C
+uses = 15
+
+[item.STAFF_RESTORE]
+slot = 0x50
+kind = 4
+attributes = 0x4
+rank = 1
+uses = 10
+
+[item.STAFF_PHYSIC]
+slot = 0x4E
+kind = 4
+attributes = 0x4
+rank = 1
+uses = 10
+
+[item.STAFF_FORTIFY]
+slot = 0x4F
+kind = 4
+attributes = 0x4
+rank = 1
+uses = 8
+
+# Show-Offs
+
+[item.PEACOCK_SWORD]
+slot = 0xCE
+name = "ITEM_PEACOCK_SWORD"
+help = "RULE_PEACOCK_SWORD"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 80
+crit = 0
+weight = 5
+range = 0x11
+icon = 12
+effect = 0
+against = []
+bonus = {}
+look = "SWORD_SHAMSIR"
+
+[item.PARADE_LANCE]
+slot = 0xCF
+name = "ITEM_PARADE_LANCE"
+help = "RULE_PARADE_LANCE"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 10
+hit = 75
+crit = 0
+weight = 5
+range = 0x11
+icon = 148
+effect = 0
+against = []
+bonus = {}
+look = "LANCE_SLIM"
+
+[item.GILDED_AXE]
+slot = 0xD0
+name = "ITEM_GILDED_AXE"
+help = "RULE_GILDED_AXE"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 70
+crit = 0
+weight = 5
+range = 0x11
+icon = 39
+effect = 0
+against = []
+bonus = {}
+look = "AXE_STEEL"
+
+[item.RIBBON_BOW]
+slot = 0xD1
+name = "ITEM_RIBBON_BOW"
+help = "RULE_RIBBON_BOW"
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 9
+hit = 75
+crit = 0
+weight = 5
+range = 0x22
+icon = 48
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+look = "BOW_KILLER"
+
+[item.FIREWORKS]
+slot = 0xD2
+name = "ITEM_FIREWORKS"
+help = "RULE_FIREWORKS"
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 8
+hit = 85
+crit = 0
+weight = 5
+range = 0x12
+icon = 55
+effect = 0
+against = []
+bonus = {}
+look = "ANIMA_ELFIRE"
+
+# No Escape
+
+[item.SWORD_ZANBATO]
+slot = 0x13
+help = "RULE_SWORD_ZANBATO"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 15
+might = 7
+hit = 85
+crit = 0
+range = 0x11
+effect = 0
+against = ["Paladin", "Great Knight", "Ranger", "Mage Knight", "Valkyrie"]
+bonus = {}
+
+[item.LANCE_HORSESLAYER]
+slot = 0x1B
+help = "RULE_LANCE_HORSESLAYER"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 15
+might = 8
+hit = 70
+crit = 0
+range = 0x11
+effect = 0
+against = ["Paladin", "Great Knight", "Ranger", "Mage Knight", "Valkyrie"]
+bonus = {}
+
+[item.AXE_HALBERD]
+slot = 0x25
+help = "RULE_AXE_HALBERD"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 15
+might = 10
+hit = 60
+crit = 0
+range = 0x11
+effect = 0
+against = ["Paladin", "Great Knight", "Ranger", "Mage Knight", "Valkyrie"]
+bonus = {}
+
+[item.WEIGHTED_NET]
+slot = 0xD4
+name = "ITEM_WEIGHTED_NET"
+help = "RULE_WEIGHTED_NET"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 10
+might = 0
+hit = 80
+crit = 0
+weight = 5
+range = 0x12
+icon = 141
+effect = 0
+against = []
+bonus = {}
+look = "LANCE_JAVELIN"
+
+[item.STAFF_SLEEP]
+slot = 0x52
+name = "ITEM_STAFF_SLEEP"
+help = "RULE_STAFF_SLEEP"
+kind = 4
+attributes = 0x4
+rank = 1
+uses = 5
+
+# Troublemakers. The first four take over the poison weapons
+
+[item.MATADOR]
+slot = 0x08
+name = "ITEM_MATADOR"
+help = "RULE_MATADOR"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 75
+crit = 0
+range = 0x11
+icon = 7
+effect = 0
+against = []
+bonus = {}
+
+[item.SALT_LANCE]
+slot = 0x18
+name = "ITEM_SALT_LANCE"
+help = "RULE_SALT_LANCE"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 9
+hit = 70
+crit = 0
+range = 0x11
+icon = 22
+effect = 0
+against = []
+bonus = {}
+
+[item.TORCH_AXE]
+slot = 0x22
+name = "ITEM_TORCH_AXE"
+help = "RULE_TORCH_AXE"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 10
+hit = 65
+crit = 0
+range = 0x11
+icon = 33
+effect = 0
+against = []
+bonus = {}
+
+[item.FIRE_ARROWS]
+slot = 0x30
+name = "ITEM_FIRE_ARROWS"
+help = "RULE_FIRE_ARROWS"
+kind = 3
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 70
+crit = 0
+range = 0x22
+icon = 46
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.FLASH]
+slot = 0xD5
+name = "ITEM_FLASH"
+help = "RULE_FLASH"
+kind = 6
+attributes = 0x3
+rank = 1
+uses = 20
+might = 6
+hit = 90
+crit = 0
+weight = 5
+range = 0x12
+icon = 65
+effect = 0
+against = []
+bonus = {}
+look = "LIGHT_SHINE"
+
+[item.FROSTBITE]
+slot = 0xD6
+name = "ITEM_FROSTBITE"
+help = "RULE_FROSTBITE"
+kind = 5
+attributes = 0x3
+rank = 1
+uses = 20
+might = 6
+hit = 80
+crit = 0
+weight = 5
+range = 0x12
+icon = 58
+effect = 0
+against = []
+bonus = {}
+look = "ANIMA_FIMBULVETR"
+
+# Turncoats
+
+[item.SWORD_LANCEREAVER]
+slot = 0x12
+help = "RULE_SWORD_LANCEREAVER"
+kind = 0
+attributes = 0x101
+rank = 1
+uses = 20
+might = 9
+hit = 75
+crit = 5
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_AXEREAVER]
+slot = 0x1E
+help = "RULE_LANCE_AXEREAVER"
+kind = 1
+attributes = 0x101
+rank = 1
+uses = 20
+might = 10
+hit = 70
+crit = 5
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_SWORDREAVER]
+slot = 0x2A
+help = "RULE_AXE_SWORDREAVER"
+kind = 2
+attributes = 0x101
+rank = 1
+uses = 20
+might = 11
+hit = 65
+crit = 5
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.DARK_LUNA]
+slot = 0x46
+help = "RULE_DARK_LUNA"
+kind = 7
+attributes = 0x20003
+rank = 1
+uses = 20
+might = 8
+hit = 75
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.AXE_SWORDSLAYER]
+slot = 0x2B
+help = "RULE_AXE_SWORDSLAYER"
+kind = 2
+attributes = 0x101
+rank = 1
+uses = 20
+might = 12
+hit = 75
+crit = 0
+range = 0x11
+effect = 0
+against = ["Blade", "Trapper", "Swordmaster", "Assassin", "Hero", "Rogue"]
+bonus = {}
+
+# Stand Fast
+
+[item.GUARD_SWORD]
+slot = 0xD7
+name = "ITEM_GUARD_SWORD"
+help = "RULE_GUARD_SWORD"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 8
+hit = 75
+crit = 0
+weight = 5
+range = 0x11
+icon = 5
+effect = 0
+against = []
+bonus = { def = 2 }
+look = "BLADE_STEEL"
+
+[item.GUARD_LANCE]
+slot = 0xD8
+name = "ITEM_GUARD_LANCE"
+help = "RULE_GUARD_LANCE"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 10
+hit = 70
+crit = 0
+weight = 5
+range = 0x11
+icon = 29
+effect = 0
+against = []
+bonus = { def = 2 }
+look = "LANCE_STEEL"
+
+[item.GUARD_AXE]
+slot = 0xD9
+name = "ITEM_GUARD_AXE"
+help = "RULE_GUARD_AXE"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 65
+crit = 0
+weight = 5
+range = 0x11
+icon = 183
+effect = 0
+against = []
+bonus = { def = 2 }
+look = "AXE_STEEL"
+
+[item.STAFF_BARRIER]
+slot = 0x59
+kind = 4
+attributes = 0x4
+rank = 1
+uses = 10
+
+# Death Wish. An effect of 4 costs 3 health a swing, 2 heals for half the damage
+
+[item.DEVIL_SWORD]
+slot = 0xDA
+name = "ITEM_DEVIL_SWORD"
+help = "RULE_DEVIL_SWORD"
+kind = 0
+attributes = 0x1
+rank = 1
+uses = 20
+might = 13
+hit = 75
+crit = 0
+weight = 5
+range = 0x11
+icon = 147
+effect = 4
+against = []
+bonus = {}
+look = "BLADE_SILVER"
+
+[item.DEVIL_LANCE]
+slot = 0xDB
+name = "ITEM_DEVIL_LANCE"
+help = "RULE_DEVIL_LANCE"
+kind = 1
+attributes = 0x1
+rank = 1
+uses = 20
+might = 14
+hit = 70
+crit = 0
+weight = 5
+range = 0x11
+icon = 23
+effect = 4
+against = []
+bonus = {}
+look = "LANCE_SILVER"
+
+[item.AXE_DEVIL]
+slot = 0x27
+help = "RULE_AXE_DEVIL"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 18
+hit = 60
+crit = 0
+range = 0x11
+effect = 4
+against = []
+bonus = {}
+
+[item.DARK_ECLIPSE]
+slot = 0x48
+help = "RULE_DARK_ECLIPSE"
+kind = 7
+attributes = 0x3
+rank = 1
+uses = 20
+might = 17
+hit = 75
+crit = 0
+range = 0x12
+effect = 4
+against = []
+bonus = {}
+
+[item.DARK_NOSFERATU]
+slot = 0x47
+help = "RULE_DARK_NOSFERATU"
+kind = 7
+attributes = 0x3
+rank = 1
+uses = 20
+might = 10
+hit = 70
+crit = 0
+range = 0x12
+effect = 2
+against = []
+bonus = {}
+
+[item.SWORD_RUNESWORD]
+slot = 0x11
+help = "RULE_SWORD_RUNESWORD"
+kind = 0
+attributes = 0x41
+rank = 1
+uses = 20
+might = 12
+hit = 70
+crit = 0
+range = 0x12
+effect = 2
+against = []
+bonus = {}
+
+# Grave Goods
+
+[item.HEADSTONE]
+slot = 0xDC
+name = "ITEM_HEADSTONE"
+help = "RULE_HEADSTONE"
+kind = 2
+attributes = 0x1
+rank = 1
+uses = 20
+might = 11
+hit = 65
+crit = 0
+weight = 5
+range = 0x11
+icon = 185
+effect = 0
+against = []
+bonus = {}
+look = "AXE_HAMMER"
+
+[item.DIRGE]
+slot = 0xDD
+name = "ITEM_DIRGE"
+help = "RULE_DIRGE"
+kind = 7
+attributes = 0x3
+rank = 1
+uses = 20
+might = 8
+hit = 80
+crit = 0
+weight = 5
+range = 0x12
+icon = 71
+effect = 0
+against = []
+bonus = {}
+look = "DARK_LUNA"
+
+# Relics hit like silver and never break
+
+[item.AXE_GARM]
+slot = 0x93
+help = "RULE_AXE_GARM"
+kind = 2
+attributes = 0x9
+rank = 1
+uses = 1
+might = 15
+hit = 70
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = { hp = 5, spd = 1, def = 1, res = 1 }
+
+[item.LANCE_SIEGMUND]
+slot = 0x92
+help = "RULE_LANCE_SIEGMUND"
+kind = 1
+attributes = 0x9
+rank = 1
+uses = 1
+might = 14
+hit = 75
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_AUDHULMA]
+slot = 0x91
+help = "RULE_SWORD_AUDHULMA"
+kind = 0
+attributes = 0x9
+rank = 1
+uses = 1
+might = 13
+hit = 80
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.BOW_NIDHOGG]
+slot = 0x94
+help = "RULE_BOW_NIDHOGG"
+kind = 3
+attributes = 0x9
+rank = 1
+uses = 1
+might = 13
+hit = 75
+crit = 0
+range = 0x22
+effect = 0
+against = ["Wyvern Lord"]
+bonus = {}
+
+[item.ANIMA_EXCALIBUR]
+slot = 0x3E
+help = "RULE_ANIMA_EXCALIBUR"
+kind = 5
+attributes = 0xB
+rank = 1
+uses = 1
+might = 13
+hit = 80
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.SWORD_SIEGLINDE]
+slot = 0x85
+help = "RULE_SWORD_SIEGLINDE"
+kind = 0
+attributes = 0x9
+rank = 1
+uses = 1
+might = 13
+hit = 80
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LANCE_VIDOFNIR]
+slot = 0x8E
+help = "RULE_LANCE_VIDOFNIR"
+kind = 1
+attributes = 0x9
+rank = 1
+uses = 1
+might = 14
+hit = 75
+crit = 0
+range = 0x11
+effect = 0
+against = []
+bonus = {}
+
+[item.LIGHT_IVALDI]
+slot = 0x87
+help = "RULE_LIGHT_IVALDI"
+kind = 6
+attributes = 0xB
+rank = 1
+uses = 1
+might = 13
+hit = 85
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.DARK_GLEIPNIR]
+slot = 0x4A
+help = "RULE_DARK_GLEIPNIR"
+kind = 7
+attributes = 0xB
+rank = 1
+uses = 1
+might = 14
+hit = 75
+crit = 0
+range = 0x12
+effect = 0
+against = []
+bonus = {}
+
+[item.STAFF_LATONA]
+slot = 0x8C
+help = "RULE_STAFF_LATONA"
+kind = 4
+attributes = 0xC
+rank = 1
+uses = 1
+range = 0x11

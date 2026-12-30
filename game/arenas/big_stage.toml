@@ -1,0 +1,37 @@
+id = 11 # never reuse one: a suspended fight remembers it
+title = "ARENA_BIG_STAGE"
+backdrop = 0
+# Four golden statues to pull down, and a light that wanders over the sand.
+also = [
+    "statue_marked",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "rubble", "rubble_marked", "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+    "sand_lit", "sand_lit_marked", "sand_lit_snare", "sand_lit_spikes", "sand_lit_marked_snare", "sand_lit_marked_spikes",
+    "rubble_lit", "rubble_lit_marked", "rubble_lit_snare", "rubble_lit_spikes", "rubble_lit_marked_snare", "rubble_lit_marked_spikes",
+]
+map = """
+1-------------2
+|.............|
+|.....S.......|
+|.............|
+|.......S.....|
+|.....S.......|
+|.............|
+|.......S.....|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"S" = "statue"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+red = [[13, 6], [13, 4], [11, 6], [12, 8], [10, 2], [13, 8], [13, 2], [12, 5]]

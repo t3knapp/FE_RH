@@ -1,0 +1,302 @@
+"""Classes picked at levels 3, 6 and 9, in the real game: B22, B23, B24, B57 and B60, and recruits who have picked."""
+
+import json
+import unittest
+from pathlib import Path
+
+from resting import Page, Rest, all_rows, page, pick, wait_page
+
+from game import STEPS, constant, symbol
+
+LIBRARY = json.loads((Path(__file__).parents[2] / "docs/arena/classes/data/classes.json").read_text())
+CLASSES = {made["name"]: made for made in LIBRARY["classes"]}
+PATHS = LIBRARY["paths"]
+KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
+NUMBERS = ("hp", "pow", "skl", "spd", "def", "res")
+LEVEL, EXP, RANKS = 8, 9, 0x28
+MATES, MATE = 24, 12  # in struct Run
+EPITHETS, START, SECOND, LEGEND = 2, 8, 9, 10  # in struct Mate
+PLACES = {"lord": 0, "orsa": 1, "kesh": 2}
+
+
+def job(name: str) -> int:
+    return constant("JOB_" + name.upper().replace(" ", "_"))
+
+
+class Growing(unittest.TestCase):
+    def rest(self, step: str = "REST", won: int = 1, seed: int = 1) -> Rest:
+        game = Rest.at(step, won, seed)
+        self.addCleanup(game.close)
+        wait_page(game)
+        return game
+
+    def mate(self, game: Rest, who: str, field: int, value: int | None = None) -> int:
+        at = game.place("gRun") + MATES + PLACES[who] * MATE + field
+        if value is not None:
+            game.write(at, bytes([value]))
+        return game.read(at, 1)[0]
+
+    def make(self, game: Rest, who: str, level: int, start: str, first: str = "", second: str = "") -> None:
+        """Someone with these classes, by writing them down. Their numbers stay as they are."""
+        address = game.unit_address(who)
+        game.write(address + LEVEL, bytes([level]))
+        self.wear(game, who, first or start)
+        self.mate(game, who, START, job(start))
+        self.mate(game, who, SECOND, job(second) if second else 0)
+
+    def wear(self, game: Rest, who: str, name: str) -> None:
+        table = symbol("gClassData") + (job(name) - 1) * 84
+        game.write(game.unit_address(who) + 4, table.to_bytes(4, "little"))
+        game.write(game.unit_address(who) + RANKS, game.read(table + 0x2C, 8))
+
+    def numbers(self, game: Rest, who: str) -> list[int]:
+        unit = game.unit(who)
+        return [unit.max_health, *unit.stats]
+
+    def next_day(self, game: Rest) -> Page:
+        """The rest action is over. Whatever was earned is asked before the next screen."""
+        pick(game, "Patch")
+        wait_page(game, "patched")
+        game.press("A", 40)
+        return wait_page(game)
+
+
+class FirstClass(Growing):
+    def test_b22_every_path_can_be_taken(self) -> None:
+        for start, classes in PATHS.items():
+            for first in classes:
+                with self.subTest(start=start, first=first), Rest.at("REST") as game:
+                    wait_page(game)
+                    self.make(game, "kesh", 3, start)
+                    before = self.numbers(game, "kesh")
+                    seen = self.next_day(game)
+                    self.assertIn("Pick a class", seen.title)
+                    self.assertEqual([row.strip() for row in seen.rows], classes)
+                    pick(game, first)
+                    self.assertIn("Before", wait_page(game, "Before").title)
+                    self.assertEqual(game.unit("kesh").job, job(first))
+                    gain = [CLASSES[first]["gain3"][n] for n in NUMBERS]
+                    self.assertEqual(self.numbers(game, "kesh"), [b + g for b, g in zip(before, gain, strict=True)])
+                    ranks = game.read(game.unit_address("kesh") + RANKS, 8)
+                    for kind in CLASSES[first]["weapons"]:
+                        self.assertGreater(ranks[KINDS.index(kind)], 0, kind)
+
+    def test_b22_nobody_picks_before_level_3(self) -> None:
+        game = self.rest()
+        self.assertNotIn("class", self.next_day(game).title)
+
+    def test_b22_the_level_after_a_fight_leads_straight_to_the_pick(self) -> None:
+        game = self.rest("LEVEL", won=2)
+        for who in PLACES:
+            game.write(game.unit_address(who) + LEVEL, b"\3")
+        game.press("A", 40)
+        titles = []
+        for _ in range(6):
+            seen = wait_page(game)
+            titles.append(seen.title)
+            game.press("A", 40)
+        expected = [t for who in ("Noble", "Orsa", "Kesh") for t in (f"Pick a class for {who}", "Before and after")]
+        self.assertEqual(titles, expected, "everyone picks, one after the other")
+
+    def test_b22_the_noble_grows_along_the_path_of_their_weapon(self) -> None:
+        game = self.rest()
+        game.write(game.unit_address("lord") + LEVEL, b"\3")
+        self.assertEqual([row.strip() for row in self.next_day(game).rows], PATHS["Blade"])
+
+    def test_b22_there_is_no_way_past_the_pick_and_switching_off_brings_it_back(self) -> None:
+        game = self.rest()
+        self.make(game, "kesh", 3, "Blade")
+        self.next_day(game)
+        game.press("B", 20)
+        self.assertIn("Pick a class", wait_page(game).title)
+        game.power_cycle()
+        game.leave_title()
+        self.assertIn("Pick a class", wait_page(game).title)
+        pick(game, "Hero")
+        wait_page(game, "Before")
+        game.power_cycle()
+        game.leave_title()
+        self.assertNotIn("Pick", wait_page(game).title, "a pick is made once")
+        self.assertEqual(game.unit("kesh").job, job("Hero"))
+
+
+class SecondClass(Growing):
+    def test_b23_every_pair_can_be_taken(self) -> None:
+        for start, classes in PATHS.items():
+            for first in classes:
+                rest = [name for name in classes if name != first]
+                for second in rest:
+                    with self.subTest(start=start, first=first, second=second), Rest.at("REST") as game:
+                        wait_page(game)
+                        self.make(game, "kesh", 6, start, first)
+                        before, weapons = self.numbers(game, "kesh"), game.read(game.unit_address("kesh") + RANKS, 8)
+                        seen = self.next_day(game)
+                        self.assertIn("second", seen.title)
+                        self.assertEqual([row.strip() for row in seen.rows], [f"Also a {name}" for name in rest])
+                        pick(game, second)
+                        wait_page(game, "Before")
+                        self.assertEqual(game.unit("kesh").job, job(first), "their figure stays")
+                        self.assertEqual(self.mate(game, "kesh", SECOND), job(second))
+                        self.assertEqual(game.read(game.unit_address("kesh") + RANKS, 8), weapons, "no new weapons")
+                        gain = [CLASSES[second]["gain6"][n] for n in NUMBERS]
+                        self.assertEqual(self.numbers(game, "kesh"), [b + g for b, g in zip(before, gain, strict=True)])
+
+
+class Legends(Growing):
+    def ready(self, epithets: int) -> Rest:
+        game = self.rest()
+        self.make(game, "kesh", 9, "Blade", "Hero", "Assassin")
+        for i in range(epithets):
+            self.mate(game, "kesh", EPITHETS + i, i + 1)
+        return game
+
+    def test_b57_a_champion_with_two_epithets_picks_which_power_is_a_legends(self) -> None:
+        for wanted in ("Hero", "Assassin"):
+            with self.subTest(wanted):
+                game = self.ready(epithets=2)
+                before = self.numbers(game, "kesh")
+                seen = self.next_day(game)
+                self.assertIn("legend", seen.title)
+                self.assertEqual([row.strip() for row in seen.rows], ["Legendary Hero", "Legendary Assassin"])
+                pick(game, wanted)
+                wait_page(game, "Before")
+                self.assertEqual(self.mate(game, "kesh", LEGEND), job(wanted))
+                gain = [LIBRARY["gain9"][n] for n in NUMBERS]
+                self.assertEqual(self.numbers(game, "kesh"), [b + g for b, g in zip(before, gain, strict=True)])
+
+    def test_b57_without_two_epithets_they_stay_a_champion(self) -> None:
+        self.assertNotIn("legend", self.next_day(self.ready(epithets=1)).title)
+
+
+class BeforeAndAfter(Growing):
+    def test_b60_old_and_new_numbers_stand_side_by_side(self) -> None:
+        game = self.rest()
+        self.make(game, "kesh", 3, "Blade")
+        old = self.numbers(game, "kesh")
+        self.next_day(game)
+        pick(game, "Swordmaster")
+        seen = wait_page(game, "Before")
+        words = " ".join(seen.rows)
+        names = ("Health", "Power", "Skill", "Speed", "Defense", "Resist")
+        for name, before, now in zip(names, old, self.numbers(game, "kesh"), strict=True):
+            self.assertIn(f"{name} {before} to {now}", words)
+        self.assertIn("Moves 5 to 6", words)
+        self.assertIn("Kesh is now a Swordmaster.", seen.about[0])
+
+
+class Ahead(Growing):
+    def test_b24_exp_and_the_classes_ahead_can_be_read_between_fights(self) -> None:
+        game = self.rest()
+        self.make(game, "kesh", 2, "Blade")
+        game.write(game.unit_address("kesh") + EXP, bytes([40]))
+        self.make(game, "orsa", 4, "Crusher", "Hero")
+        game.press("S", 20)
+        seen = wait_page(game, "Your team")
+        self.assertEqual(seen.count, 4)
+        game.press("D", 6)
+        seen = wait_page(game)
+        self.assertIn("Adds a second class in 200 exp:", seen.about[0])
+        self.assertEqual(seen.about[1], "Berserker, Warrior")
+        game.press("D", 6)
+        seen = wait_page(game)
+        self.assertIn("Picks a class in 60 exp:", seen.about[0])
+        self.assertEqual(seen.about[1], "Swordmaster, Assassin, Hero")
+        game.press("B", 20)
+        self.assertIn("Time for", wait_page(game).title, "back where they were")
+
+    def test_b24_and_from_the_road_map(self) -> None:
+        with Rest() as game:
+            game.wait(400)
+            game.start_run(1, "ROAD", 1)
+            game.wait(120)
+            before = game.read(game.place("gRun"), 24)
+            for _ in range(2):  # and again, once the map is back
+                game.press("S", 60)
+                self.assertEqual(wait_page(game, "Your team").count, 4)
+                game.press("B", 120)
+                self.assertIsNone(page(game))
+                self.assertEqual(STEPS[game.read(game.place("gRun") + 4, 1)[0]], "ROAD")
+            game.screenshot("road_after_ahead")
+            self.assertEqual(game.read(game.place("gRun"), 24), before)
+            game.press("A", 60)
+            self.assertNotEqual(STEPS[game.read(game.place("gRun") + 4, 1)[0]], "ROAD", "the way on is still open")
+
+    def test_b24_and_in_a_fight(self) -> None:
+        with Rest() as game:
+            game.wait(400)
+            game.start_run(1, "READY", 1)
+            game.wait_for_turn()
+            game.point(*game._empty_spot())
+            game.press("A", 40)
+            game.choose("Guide")
+            game.choose("Classes")
+            self.assertEqual(wait_page(game, "Your team").count, 4)
+            game.screenshot("ahead_in_a_fight")
+            game.press("B", 60)
+            self.assertIsNone(page(game))
+            self.assertTrue(game.is_our_turn())
+            game.screenshot("after_ahead")
+
+    def test_b24_deeds_and_pasts_open_from_there(self) -> None:
+        game = self.rest()
+        game.press("S", 20)
+        wait_page(game, "Your team")
+        for row in (0, 3):
+            with self.subTest(row=row):
+                for _ in range(row):
+                    game.press("D", 6)
+                game.press("A", 30)
+                self.assertNotIn("Your team", wait_page(game).title) if row == 0 else self.assertGreater(
+                    wait_page(game).count, 4
+                )
+                game.screenshot(f"ahead_opens_{row}")
+                game.press("B", 30)
+                self.assertEqual(wait_page(game, "Your team").count, 4)
+
+
+class Recruits(Growing):
+    """BREAK.md, "What a recruit brings, by stage"."""
+
+    def recruit(self, won: int) -> tuple[Rest, int]:
+        game = self.rest("REST", won)
+        for _ in range(8):  # whatever the three have earned comes first
+            if "Time for" in wait_page(game).title:
+                break
+            game.press("A", 40)
+        pick(game, "Recruit")
+        wait_page(game, "joins")
+        shown = all_rows(game)[0]
+        game.press("A", 30)
+        fourth = list(game.units("blue"))[3]
+        self.assertIn(fourth.job, [job(name) for name in CLASSES if name in shown], "as the page said")
+        return game, fourth.slot
+
+    def classes(self, game: Rest, slot: int) -> tuple[int, int, int]:
+        unit = next(u for u in game.units("blue") if u.slot == slot)
+        mate = game.read(game.place("gRun") + MATES + (slot - 1) * MATE, MATE)
+        return unit.job, mate[START], mate[SECOND]
+
+    def test_after_fight_1_they_have_no_class_of_their_own_yet(self) -> None:
+        now, start, second = self.classes(*self.recruit(1))
+        self.assertEqual((now, second), (start, 0))
+
+    def test_from_fight_2_on_they_have_a_first_class_and_from_5_on_two(self) -> None:
+        by_job = {job(name): name for name in CLASSES}
+        for won in (2, 4, 5, 7, 8):
+            with self.subTest(won=won):
+                game, slot = self.recruit(won)
+                now, start, second = self.classes(game, slot)
+                path = PATHS[by_job[start]]
+                self.assertIn(by_job[now], path)
+                if won < 5:
+                    self.assertEqual(second, 0)
+                else:
+                    self.assertIn(by_job[second], path)
+                    self.assertNotEqual(second, now)
+                level = game.read(game.unit_address_of(slot) + LEVEL, 1)[0]
+                self.assertEqual(level, won + 1)
+                self.assertEqual(STEPS[game.read(game.place("gRun") + 4, 1)[0]], "REST")
+
+
+if __name__ == "__main__":
+    unittest.main()

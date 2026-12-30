@@ -9,6 +9,8 @@ but their team is any four or five. Between two pairs of beasts your side can't 
 """
 
 import argparse
+import json
+import pathlib
 import random
 from multiprocessing import Pool
 from statistics import mean
@@ -43,6 +45,23 @@ TOUGH = {
     ("Twins", 9): 1.46,
     ("Favorite", 9): 1.6,
 }
+
+GRAZES, MISSES = TOUGH, {
+    ("Beast Pit", 3): 1.18,
+    ("Collector", 3): 1.55,
+    ("Collector", 6): 1.73,
+    ("Twins", 6): 1.54,
+    ("Favorite", 6): 1.65,
+    ("Twins", 9): 1.52,
+    ("Favorite", 9): 1.63,
+}  # the same for hits that can miss
+
+
+def use(rule):
+    """Play by this rule from now on, against rivals tuned for it. A pool needs this as its initializer."""
+    global TOUGH
+    mastery.use(rule)
+    TOUGH = GRAZES if rule == "grazes" else MISSES
 
 
 def beside(s, x, y):
@@ -438,6 +457,11 @@ def arrivals(pool, kind, fight, n):
     return out[:n], round(min(n, len(out)) / max(1, len(out)) * tried)
 
 
+def as_units(team, fight):
+    """What game/tests/measure_bosses.py needs to know of a team."""
+    return [mastery.unit(f, fight, runs.CASES["typical"], i == 0) for i, f in enumerate(team)]
+
+
 def _champion(seed):
     out = runs.play_run(seed, "typical", mastery.TOUGH, life=Drill(steps=0))
     return best(out["team"]) if out["finished"] else None
@@ -520,14 +544,19 @@ if __name__ == "__main__":
     cli.add_argument("--attack", type=int, default=0, help="how much more attack the Old Champion has")
     cli.add_argument("--health", type=float, default=1, help="how many times their own health the Old Champion has")
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again, for the rules as written")
+    cli.add_argument("--save", type=pathlib.Path, metavar="FILE", help="only write the typical teams there, for game/tests/measure_bosses.py")
+    cli.add_argument("--rule", choices=mastery.RULES, default="grazes", help="what a bad roll does")
     args = cli.parse_args()
-    with Pool() as pool:
+    use(args.rule)
+    with Pool(initializer=use, initargs=(args.rule,)) as pool:
         teams = {}
         for kind in ["typical"] if args.even_out else args.kind:
             for fight in WHERE if args.even_out else args.fight:
                 teams[kind, fight], runs_played = arrivals(pool, kind, fight, args.teams)
                 print(f"{len(teams[kind, fight])} teams, {kind}, reached fight {fight} in {runs_played} runs", flush=True)
-        if args.even_out:
+        if args.save:
+            args.save.write_text(json.dumps({fight: [as_units(team, fight) for team in who] for (kind, fight), who in teams.items() if kind == "typical"}))
+        elif args.even_out:
             print_match(pool, teams)
         else:
             print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, grip=args.grip, prize=args.prize, health=args.health, attack=args.attack)

@@ -1,0 +1,36 @@
+id = 4 # never reuse one: a suspended fight remembers it
+title = "ARENA_LIONS_CHAIN"
+backdrop = 0
+# The lion bites the weakest in its reach. Two winches change how far that is.
+also = [
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+]
+map = """
+1-------------2
+|.............|
+|...#....X#...|
+|.............|
+|......L......|
+|.............|
+|.............|
+|...#X....#...|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"L" = "lion"
+"X" = "winch"
+"#" = "wall"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [3, 4], [4, 3], [3, 5], [4, 6]]
+# In depth: the fifth is in reach on turn 1, and only one or two of the others can answer whoever steps forward to them
+red = [[13, 6], [13, 4], [11, 6], [12, 8], [9, 3], [13, 8], [13, 2], [12, 5]]

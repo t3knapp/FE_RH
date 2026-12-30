@@ -1,0 +1,16 @@
+# Epithets: src/deeds.c, and their page in src/builds_page.c. src/deeds.h explains the moment
+moment healed # struct Heal: someone of ours gave another health, in a fight
+listen healed Deeds_SeeHealed
+listen bout_begin Deeds_BoutBegins
+listen side_begin Deeds_SideBegins 40 # before anyone acts on the new turn
+listen blow Deeds_ChangeBlow 10 # the Ox looks at the armor alone
+listen strike Deeds_SeeStrike 60
+listen harmed Deeds_SeeHarm
+listen fall Deeds_SeeFall 65 # behind the crowd's verdict, before a captain's end is asked about
+listen captain_finished Deeds_SeeCaptainFinished
+listen down_paid Deeds_SeeDownPaid
+listen acted Deeds_Acted 10
+listen bout_prizes Deeds_Names 80
+listen bout_won Deeds_BoutWon
+wrap ExecStandardHeal Deeds_StaffHeals
+replace StartOrphanMenuAdjusted Pages_OpenMenu

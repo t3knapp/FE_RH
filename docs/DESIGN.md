@@ -152,13 +152,13 @@ Working title: **The Roar**.
 - **B1:** A new run offers the noble houses unlocked so far, four in all, each with its own power and burden, then five fighters or beasts, of whom you take two (up to two for the Warlord). Every house with a human team draws from the same fighters.
 - **B2:** A run has 9 bouts in circuits of 3. Bouts 3, 6 and 9 are fixed. The player picks the others on a road map, where each fight leads to two of the next three.
 - **B3:** The map shows arena, team type, danger and kind of reward for every fight in the circuit, and fighters and demand for the next round. The bout matches what was shown.
-- **B4:** No arena appears twice in one circuit.
+- **B4:** No arena appears twice in one circuit. *Proposal, 2026-12-30:* a run's first three stops are always the Colonnade, the Fire Lanes and the Cistern, in any order. The Lion's Chain and the Sinking Floor come from the second bout on.
 - **B5:** The same run seed gives the same roads, teams, fighters and shops.
 
 **The crowd**
 
 - **B6:** The roar starts every fight at 3, stays between 0 and 10, and is always visible with the current verdict. Nothing raises the start. Roar does not carry over to the next fight.
-- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn.
+- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn. One attack never adds more than 4 in total, whatever pays for it. What the player's thumb gives for finishing a captain comes on top.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
@@ -169,7 +169,7 @@ Working title: **The Roar**.
 
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*
 
-- **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other.
+- **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other. *Proposal, 2026-12-30:* on the first turn, a rival who can reach nobody stops where none of the player's team can attack them, if there is such a tile.
 - **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances to hit and to land a critical before the player commits.
 - **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). There is no graze. The chance is the game's own, from [the library](library/stats.md) (Tyler: "let's lean on the FE feeling for hit and miss % to start"): the weapon's hit plus twice the attacker's skill, minus twice the target's speed, with 15 more for the winning weapon of the triangle and 15 less for the losing one, kept between 0 and 100. The game rolls it its own way, so a shown chance above 50 lands more often than shown. An attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
 - **B82:** An attacker at least 4 faster than the target strikes twice.
@@ -177,7 +177,7 @@ Working title: **The Roar**.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
 - **B85:** The weapon triangle is the game's own: sword beats axe, axe beats lance, lance beats sword, and the same for the three kinds of magic.
 - **B86:** A solid hit knocks the target off balance if the attacker's weapon beats theirs, or if the target stands between two of its enemies on opposite sides. Off balance, they can't hit back, and the next blow on them is 30 points likelier to be a critical. It starts once that exchange is over, so the same fighter's second strike doesn't gain from it. It ends when they are hit or when they move, and it works the same on both sides.
-- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid.
+- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid. For the player's fighters the ceiling is 40% until they reach level 6.
 - **B88:** For 3 roar, the player makes one attack on a rival who is off balance a certain critical. It earns no roar for being a critical. Rivals can't buy one.
 - **B89:** Once a turn, with the roar at 4 or more, the player pays 3 for an encore: a fighter who has already acted acts again. Nothing raises that to more than one a turn, and nothing makes it available below 4.
 - **B90:** A fighter whose weapon is knocked loose fights on with 4 less attack. A disarmed archer can't shoot.
@@ -189,9 +189,9 @@ Working title: **The Roar**.
 **On the sand**
 
 - **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
-- **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack.
+- **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack. *Proposal, 2026-12-30:* harmless changes are shown a turn before too: Memory Lane has four red corners around the part that changes, and the box about a tile there says so.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
-- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
+- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit). *Proposal, 2026-12-30:* attacking from that tile leaves it there, because Take is in the menu as well.
 - **B19:** Each bout type ends when its own win condition is met.
 
 **The day between**
@@ -201,9 +201,9 @@ Working title: **The Roar**.
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
 - **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
-- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion.
+- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion. Four powers are smaller as a second class: a Paladin rides half as far, an Assassin acts again once a fight, a Swordmaster's criticals only double, and a Necromancer raises only someone beside them. Becoming a legend in that class brings the whole power back.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
-- **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
+- **B25:** Doing a deed can grant its epithet at the end of the bout, up to two per fighter. The crowd gives at most one name a bout, for the rarest deed done in it, and none in the bout right after.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
 - **B27:** *Dropped with upkeep.*
 - **B28:** Each fighter carries at most two weapons, one item and one charm. The rack holds four spares. Everyone starts with a steel weapon, and a fighter with no weapon and no coins gets a free training weapon, 3 weaker than steel.
@@ -218,7 +218,7 @@ Working title: **The Roar**.
 
 - **B31:** *Dropped. Freedom can't be bought.*
 - **B32:** *Dropped, for the same reason.*
-- **B33:** Winning the last bout ends the run in freedom for the noble and every teammate still alive.
+- **B33:** Winning the last bout ends the run in freedom for the noble and every teammate still alive. *Proposal, 2026-12-30:* the last page names the dead of the run too, up to eight, and says that they fell.
 - **B34:** *Parked: the uprising ([why](arena/RUN.md)).*
 - **B35:** *Dropped. Nobody is left behind any more.*
 
@@ -238,7 +238,7 @@ Working title: **The Roar**.
 - **B73:** Each big fight's boss is picked from the ones BOSSES.md allows there, never repeats in a run, and is shown on the road map with its rule from the circuit's first day.
 - **B74:** Against the Collector, a weapon lands every turn from turn 2 to turn 6 on a tile marked the turn before, nearer the player's team at roar 5 or more. Each weapon the Collector takes raises their damage, up to five. A critical on them knocks out the newest.
 - **B75:** In the Beast Pit, two beasts start, two enter on turn 3 and two on turn 5, and the fight is won when all six are down.
-- **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar.
+- **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar. *Proposal, 2026-12-30:* a Twin downed on the rivals' own turn stays down through the player's next turn, and gets up as the one after begins.
 - **B77:** The Favorite's own meter changes as BOSSES.md says. At 4 or more the Favorite acts twice on the next rival turn, and 3 is taken off.
 - **B78:** The Old Champion has the class, powers and gear that the best fighter of the last winning team, never the noble, had at the end of that run. Without such a fighter this boss never appears.
 - **B44:** A returning champion shows the laurel on the map and on their name card, and nobody else does.
@@ -254,11 +254,11 @@ Working title: **The Roar**.
 - **B98:** A Vulnerary heals a third of the user's health, three times. A new one refills the one a fighter holds.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
 - **B53:** Every rest sells vulneraries and a steel weapon, plain tome or Heal staff for every weapon type, and costs no rest action. The bigger shop comes before bouts 3, 6 and 9, and adds other weapons, consumables, Chants and mending. Charms and relics are never sold.
-- **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
+- **B54:** Each circuit has exactly one blood bout, and at least one route avoids it. *Proposal, 2026-12-30:* the Crowdpleaser's first circuit has none (B100).
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
-- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
+- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.
+- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
 - **B51:** Each trouble (held, burning, frozen, shocked, cracked, blinded, lured) does the same thing whatever caused it: a trap, a class trick, a weapon or an item.
@@ -268,13 +268,13 @@ Working title: **The Roar**.
 
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
-- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain.
-- **B62:** A teammate in the eight tiles around the Standard Bearer's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
+- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain. *Proposed 2026-12-30, after the first playtest: on top of that, every ordinary rival in all nine fights has half again the health and three quarters of the attack ([numbers](devtools/STURDY_SIMS.md)). That makes fight 1 harder, so its setting is 0.5 instead of 0.65.*
+- **B62:** A teammate in the eight tiles around the Standard Bearer's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each. *Proposal, 2026-12-30:* the stat screen of whoever shares the powers says which.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
 - **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, by the table in HOUSES.md.
 - **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
-- **B100:** The Crowdpleaser's team has no health of its own. Hits and spending come out of one shared bar, which carries over between fights, and the run ends when it is empty. The amounts are in [CROWDPLEASER.md](arena/CROWDPLEASER.md).
+- **B100:** The Crowdpleaser's team has no health of its own. Hits and spending come out of one shared bar, which carries over between fights, and the run ends when it is empty. The amounts are in [CROWDPLEASER.md](arena/CROWDPLEASER.md). *Proposal, 2026-12-30:* no page or line shows anybody's health in numbers. Where a number helps, it says how hard a hit they shrug off. And the first circuit has no blood bout.
 
 **Build**
 

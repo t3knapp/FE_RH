@@ -1,0 +1,14 @@
+# Run "pre-commit install" once on each machine.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.9
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: no-game-files
+        name: No game files, patches or saves
+        language: fail
+        entry: These must never be in the repository, which is public
+        files: \.(gba|gbc|ups|ips|bps|sav|srm|ss\d|elf|ppm)$

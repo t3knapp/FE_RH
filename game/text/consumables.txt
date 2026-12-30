@@ -1,0 +1,121 @@
+# Consumables and what each does
+## ITEM_RAW_STEAK
+Raw Steak
+## RULE_RAW_STEAK
+Heals half your health.
+## ITEM_CALTROPS
+Caltrops
+## RULE_CALTROPS
+Hides spikes on a tile beside you.
+## ITEM_FIREBOMB
+Firebomb
+## RULE_FIREBOMB
+Thrown up to three tiles. Burns
+them and everyone beside them.
+## ITEM_POWDER_KEG
+Powder Keg
+## RULE_POWDER_KEG
+Thrown up to three tiles. Burns
+everyone within two tiles of it.
+## ITEM_WHETSTONE
+Whetstone
+## RULE_WHETSTONE
+Gives a weapon three uses back.
+## ITEM_FIREWATER
+Firewater
+## RULE_FIREWATER
+Costs a third of your health.
+4 more damage this fight.
+## ITEM_BOUQUET
+Bouquet
+## RULE_BOUQUET
+The next one you fell this turn
+pays 2 more roar.
+## ITEM_SMOKE_BOMB
+Smoke Bomb
+## RULE_SMOKE_BOMB
+For a turn, nobody shoots or casts
+into or out of the tiles around.
+## ITEM_SALTS
+Smelling Salts
+## RULE_SALTS
+You or someone beside you sheds
+all troubles, back on balance.
+## RULE_ELIXIR
+Heals all of your health.
+## RULE_PURE_WATER
+Magic does half damage to you
+for two turns.
+## RULE_HOPLON
+Nobody can land a critical
+on you this fight.
+## ASK_SALTS
+Who needs the salts?
+## ASK_CALTROPS
+Hide the spikes where?
+## ASK_THROW
+Throw it where? Red burns.
+## ASK_WHETSTONE
+Which weapon?
+## SHARPENED
+ is sharp again.
+## CANT_SALTS
+Nobody in reach needs that.
+## CANT_AGAIN
+That is working already.
+## CANT_STEAK
+You aren't hungry.
+## CANT_CALTROPS
+There's no room to hide them.
+## CANT_THROW
+No rival is close enough.
+## CANT_WHETSTONE
+Your weapons are sharp.
+## CANT_FIREWATER
+Better not.
+## CANT_HAND
+Your hands are full this turn.
+## USE_RAW_STEAK
+Heals half your
+health.
+## USE_CALTROPS
+Hides spikes on a
+tile beside you.
+## USE_FIREBOMB
+Burns a rival and
+all beside them,
+up to 3 tiles off.
+## USE_POWDER_KEG
+Burns all within 2
+tiles of a rival up
+to 3 tiles off.
+## USE_WHETSTONE
+Gives a weapon
+three uses back.
+## USE_FIREWATER
+Lose a third of
+your health. Hit 4
+harder this fight.
+## USE_BOUQUET
+The next one you
+fell this turn pays
+2 more roar.
+## USE_SMOKE_BOMB
+For a turn, nobody
+shoots or casts in
+or out of here.
+## USE_SALTS
+You or one beside
+you sheds troubles,
+back on balance.
+## USE_ELIXIR
+Heals all of your
+health.
+## USE_PURE_WATER
+Magic does half to
+you for two turns.
+## USE_HOPLON
+No criticals on you
+this fight.
+## ITEM_HOPLON
+Hoplon Shield

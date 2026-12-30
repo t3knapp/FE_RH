@@ -1,0 +1,24 @@
+# The floor and what is hidden in it: src/floor.c, src/traps.c
+moment harmed   # struct Unit *: they lose health to anything but a strike, now
+moment fallen   # ProcPtr: someone fell to a pillar or a trap, and the screen has shown it.
+                # The floor waits for anything started with Proc_StartBlocking on what it is given
+
+moment acted    # ProcPtr: gActiveUnit's move is over, and no trap stopped it. They may have fallen. Everything waits
+                # for whatever is started with Proc_StartBlocking on what it is given
+
+moment floor_laid  # the map was just read afresh, and floor.c has drawn its part
+
+replace ApplyEnabledMapChanges Floor_Lay
+listen bout_begin Floor_Forget
+listen bout_end Floor_Forget
+listen rivals_done Floor_Falls
+unit_command gPushCommand 20
+
+wrap GenerateMovementMap Traps_StepsLeft
+wrap UnitApplyWorkingMovementScript Traps_StopWalk
+replace HandlePostActionTraps Traps_Spring
+replace CpDecide_Suspend Traps_SaveBetweenRivals
+listen bout_begin Traps_Forget
+listen bout_end Traps_Forget
+listen side_begin Traps_NextSide
+unit_command gTrapCommand 30

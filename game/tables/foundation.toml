@@ -1,0 +1,163 @@
+# See tools/tables.py for what can be in here.
+
+# Tile sets of the original game, by their places in its table of map parts.
+[set.palace]
+pieces = 60
+colors = 61
+tiles = 62
+
+[tile.sand]
+set = "palace"
+tile = 0x151
+terrain = "ARENA_30"
+
+[tile.pillar]
+set = "palace"
+tile = 0x2EE
+terrain = "WALL_REGULAR"
+
+[tile.wall]
+set = "palace"
+tile = 0x1AA
+terrain = "WALL_REGULAR"
+
+[tile.wall_side]
+set = "palace"
+tile = 0x1CA
+terrain = "WALL_REGULAR"
+
+[tile.wall_nw]
+set = "palace"
+tile = 0x208
+terrain = "WALL_REGULAR"
+
+[tile.wall_ne]
+set = "palace"
+tile = 0x209
+terrain = "WALL_REGULAR"
+
+[tile.wall_sw]
+set = "palace"
+tile = 0x228
+terrain = "WALL_REGULAR"
+
+[tile.wall_se]
+set = "palace"
+tile = 0x229
+terrain = "WALL_REGULAR"
+
+# The noble before any house or class. As strong as LORD in devtools/fightsim/warlord.py, less their weapon.
+[class.Lord]
+slot = 2
+weapons = ["Sword"] # until another is picked, see noble.c
+moves = { Sword = 3, Lance = 1, Axe = 25, Bow = 38, None = 4 } # stand-ins, docs/ART.md
+hp = 17
+pow = 4
+skl = 4
+spd = 4
+def = 2
+res = 1
+con = 8
+mov = 5
+growth = { hp = 100, pow = 80, skl = 60, spd = 60, def = 60, res = 40 } # a guess, see docs/QUESTIONS.md
+
+# Faces are borrowed from the original cast until we have our own.
+[person.lord]
+id = 1
+name = "Noble"
+class = "Lord"
+face = 0x02
+
+[person.orsa]
+id = 2
+name = "Orsa"
+class = "Crusher"
+face = 0x2B
+help = "HELP_ORSA"
+
+[person.kesh]
+id = 3
+name = "Kesh"
+class = "Blade"
+face = 0x2A
+help = "HELP_KESH"
+
+[person.wick]
+id = 4
+name = "Wick"
+class = "Trapper"
+face = 0x24
+help = "HELP_WICK"
+
+[person.captain]
+id = 0x80
+name = "Captain"
+class = "Hero"
+captain = true
+help = "HELP_CAPTAIN"
+small_face = 1
+
+[person.rival]
+id = 0x81
+name = "Lancer"
+class = "Spear"
+small_face = 3
+
+[person.rival_brute]
+id = 0x82
+name = "Brute"
+class = "Crusher"
+small_face = 3
+
+[person.rival_blade]
+id = 0x83
+name = "Duelist"
+class = "Blade"
+small_face = 3
+
+[person.rival_archer]
+id = 0x84
+name = "Archer"
+class = "Archer"
+small_face = 3
+
+# An arena with nobody but the noble, to walk around in.
+[fight.empty]
+arena = "colonnade"
+blue = [{ who = "lord", items = ["SWORD_STEEL"] }]
+red = []
+
+# The same place and people, but it is over when the captain is down.
+[fight.captain]
+arena = "colonnade"
+kind = "captain"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 16, pow = 2, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 13, pow = 1, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 15, pow = 3, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]
+
+# The first real fight, from docs/SIGNOFF.md. Rivals are the fight 1 ones of devtools/fightsim/stages.py, then made
+# sturdier by the rule of docs/devtools/STURDY_SIMS.md: half again the health, three quarters of the attack, but
+# never less than their weapon does by itself. The attack there counts the weapon, and here it doesn't.
+[fight.first]
+arena = "colonnade"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 24, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 20, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 23, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+    { who = "rival_archer", hp = 15, pow = 0, skl = 4, spd = 3, def = 1, res = 0, items = ["BOW_IRON"] },
+    { who = "rival_blade", hp = 18, pow = 0, skl = 4, spd = 5, def = 1, res = 0, items = ["SWORD_IRON"] },
+]

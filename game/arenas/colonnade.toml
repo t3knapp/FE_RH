@@ -1,0 +1,35 @@
+id = 1 # never reuse one: a suspended fight remembers it
+title = "ARENA_COLONNADE"
+backdrop = 0 # what is behind a battle
+also = [
+    "rubble", "pillar_marked",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "rubble_marked", "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+]
+map = """
+1-------------2
+|.............|
+|.............|
+|.....P.P.....|
+|......P......|
+|......P......|
+|.............|
+|.....P.P.....|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"P" = "pillar"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+# In depth: the fifth is in reach on turn 1, and only one or two of the others can answer whoever steps forward to them
+red = [[13, 6], [13, 4], [11, 7], [12, 8], [10, 2], [13, 8], [13, 2], [12, 5]]

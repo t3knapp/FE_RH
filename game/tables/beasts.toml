@@ -1,0 +1,466 @@
+# Beasts: docs/arena/HOUSES.md. Each kind has a small class, and a big one from level 6 on, in the places of the
+# original's monsters whose looks they borrow. Their claws take the places of those monsters' weapons.
+
+[class.Hound]
+slot = 0x5B
+weapons = ["Sword"]
+moves = { Sword = 177, None = 177 }
+hp = 15
+pow = 4
+skl = 4
+spd = 6
+def = 1
+res = 0
+con = 6
+mov = 6
+growth = { hp = 100, pow = 70, skl = 60, spd = 100, def = 40, res = 30 }
+
+[class."Great Hound"]
+slot = 0x5C
+weapons = ["Sword"]
+moves = { Sword = 178, None = 178 }
+hp = 15
+pow = 4
+skl = 4
+spd = 6
+def = 1
+res = 0
+con = 8
+mov = 6
+growth = { hp = 100, pow = 70, skl = 60, spd = 100, def = 40, res = 30 }
+
+[class.Spider]
+slot = 0x58
+weapons = ["Axe"]
+moves = { Axe = 172, None = 172 }
+hp = 18
+pow = 4
+skl = 3
+spd = 3
+def = 3
+res = 0
+con = 12
+mov = 5
+growth = { hp = 100, pow = 80, skl = 50, spd = 50, def = 80, res = 40 }
+
+[class."Great Spider"]
+slot = 0x59
+weapons = ["Axe"]
+moves = { Axe = 173, None = 173 }
+hp = 18
+pow = 4
+skl = 3
+spd = 3
+def = 3
+res = 0
+con = 15
+mov = 5
+growth = { hp = 100, pow = 80, skl = 50, spd = 50, def = 80, res = 40 }
+
+[class."Dead one"]
+slot = 0x52
+weapons = ["Axe"]
+moves = { Axe = 160, None = 160 }
+hp = 24
+pow = 5
+skl = 1
+spd = 1
+def = 2
+res = 0
+con = 6
+mov = 4
+growth = { hp = 100, pow = 100, skl = 30, spd = 30, def = 80, res = 60 }
+
+[class."Great Dead"]
+slot = 0x53
+weapons = ["Axe"]
+moves = { Axe = 161, None = 161 }
+hp = 24
+pow = 5
+skl = 1
+spd = 1
+def = 2
+res = 0
+con = 6
+mov = 4
+growth = { hp = 100, pow = 100, skl = 30, spd = 30, def = 80, res = 60 }
+
+[class.Bones]
+slot = 0x54
+weapons = ["Sword"]
+moves = { Sword = 162, None = 164 }
+hp = 16
+pow = 4
+skl = 5
+spd = 4
+def = 2
+res = 0
+con = 7
+mov = 5
+growth = { hp = 100, pow = 80, skl = 90, spd = 60, def = 40, res = 30 }
+
+[class."Great Bones"]
+slot = 0x56
+weapons = ["Sword"]
+moves = { Sword = 167, None = 169 }
+hp = 16
+pow = 4
+skl = 5
+spd = 4
+def = 2
+res = 0
+con = 9
+mov = 5
+growth = { hp = 100, pow = 80, skl = 90, spd = 60, def = 40, res = 30 }
+
+[class.Eye]
+slot = 0x5F
+weapons = ["Dark"]
+moves = { Dark = 186, None = 186 }
+hp = 14
+pow = 4
+skl = 3
+spd = 3
+def = 1
+res = 4
+con = 4
+mov = 5
+growth = { hp = 100, pow = 100, skl = 50, spd = 50, def = 20, res = 80 }
+
+[class."Great Eye"]
+slot = 0x60
+weapons = ["Dark"]
+moves = { Dark = 187, None = 187 }
+hp = 14
+pow = 4
+skl = 3
+spd = 3
+def = 1
+res = 4
+con = 5
+mov = 5
+growth = { hp = 100, pow = 100, skl = 50, spd = 50, def = 20, res = 80 }
+
+[class.Winged]
+slot = 0x63
+weapons = ["Lance"]
+moves = { Lance = 189, None = 190 }
+hp = 16
+pow = 4
+skl = 3
+spd = 5
+def = 2
+res = 0
+con = 8
+mov = 5
+growth = { hp = 100, pow = 80, skl = 50, spd = 80, def = 60, res = 30 }
+
+[class."Great Winged"]
+slot = 0x64
+weapons = ["Lance"]
+moves = { Lance = 191, None = 192 }
+hp = 16
+pow = 4
+skl = 3
+spd = 5
+def = 2
+res = 0
+con = 11
+mov = 5
+growth = { hp = 100, pow = 80, skl = 50, spd = 80, def = 60, res = 30 }
+
+[class.Horned]
+slot = 0x5D
+weapons = ["Axe"]
+moves = { Axe = 179, None = 181 }
+hp = 20
+pow = 5
+skl = 2
+spd = 3
+def = 3
+res = 0
+con = 10
+mov = 6
+growth = { hp = 100, pow = 100, skl = 30, spd = 50, def = 80, res = 40 }
+
+[class."Great Horned"]
+slot = 0x5E
+weapons = ["Axe"]
+moves = { Axe = 182, None = 185 }
+hp = 20
+pow = 5
+skl = 2
+spd = 3
+def = 3
+res = 0
+con = 12
+mov = 6
+growth = { hp = 100, pow = 100, skl = 30, spd = 50, def = 80, res = 40 }
+
+# Two of each kind, so that a pack can have two Hounds. Without a face the status screen shows
+# their kind. small_face is one of the original's few for nobody in particular, this one for its monsters.
+[person.bramble]
+id = 0x10
+name = "Bramble"
+class = "Hound"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.rake]
+id = 0x11
+name = "Rake"
+class = "Hound"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.needle]
+id = 0x12
+name = "Needle"
+class = "Spider"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.velvet]
+id = 0x13
+name = "Velvet"
+class = "Spider"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.old_tam]
+id = 0x14
+name = "Old Tam"
+class = "Dead one"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.mourn]
+id = 0x15
+name = "Mourn"
+class = "Dead one"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.rattle]
+id = 0x16
+name = "Rattle"
+class = "Bones"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.crook]
+id = 0x17
+name = "Crook"
+class = "Bones"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.gaze]
+id = 0x18
+name = "Gaze"
+class = "Eye"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.wisp]
+id = 0x19
+name = "Wisp"
+class = "Eye"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.gale]
+id = 0x1A
+name = "Gale"
+class = "Winged"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.soot]
+id = 0x1B
+name = "Soot"
+class = "Winged"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.tusk]
+id = 0x1C
+name = "Tusk"
+class = "Horned"
+small_face = 4
+help = "HELP_BEAST"
+
+[person.bellow]
+id = 0x1D
+name = "Bellow"
+class = "Horned"
+small_face = 4
+help = "HELP_BEAST"
+
+# Claws. How hard they hit goes by what the beast ate, in src/beasts.c. The might here is only that of common food.
+# hit is a guess, see docs/QUESTIONS.md
+[item.ROTTEN_CLAWS]
+slot = 0xAD
+name = "ITEM_ROTTEN_CLAWS"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 2
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 85
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 209
+effect = 0
+use_effect = 0
+look = "MONSTER_ROTTENCLW"
+bonus = {}
+against = []
+
+[item.STINGER]
+slot = 0xAF
+name = "ITEM_STINGER"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 2
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 85
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 211
+effect = 0
+use_effect = 0
+look = "MONSTER_VENINCLW"
+bonus = {}
+against = []
+
+[item.FANGS]
+slot = 0xB1
+name = "ITEM_FANGS"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 0
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 90
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 213
+effect = 0
+use_effect = 0
+look = "MONSTER_FIREFANG"
+bonus = {}
+against = []
+
+[item.EVIL_GLARE]
+slot = 0xB3
+name = "ITEM_EVIL_GLARE"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 7
+attributes = 0x1B
+rank = 0
+uses = 255
+might = 7
+hit = 85
+weight = 0
+crit = 0
+range = 0x12
+price = 0
+icon = 190
+effect = 0
+use_effect = 0
+look = "MONSTER_EVILEYE"
+bonus = {}
+against = []
+
+[item.BONE_BLADE]
+slot = 0xAE
+name = "ITEM_BONE_BLADE"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 0
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 90
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 210
+effect = 0
+use_effect = 0
+look = "SWORD_IRON"
+bonus = {}
+against = []
+
+[item.TALONS]
+slot = 0xB0
+name = "ITEM_TALONS"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 1
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 85
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 212
+effect = 0
+use_effect = 0
+look = "LANCE_IRON"
+bonus = {}
+against = []
+
+[item.HORNS]
+slot = 0xB2
+name = "ITEM_HORNS"
+help = "HELP_CLAWS"
+use_help = "HELP_CLAWS"
+kind = 2
+attributes = 0x19
+rank = 0
+uses = 255
+might = 7
+hit = 80
+weight = 0
+crit = 0
+range = 0x11
+price = 0
+icon = 214
+effect = 0
+use_effect = 0
+look = "AXE_IRON"
+bonus = {}
+against = []
+
+# A relic that only the Beastmaster finds
+[item.DRAGONSTONE]
+slot = 0xF4
+name = "ITEM_DRAGONSTONE"
+help = "RULE_DRAGONSTONE"
+use_help = "RULE_DRAGONSTONE"
+kind = 9
+attributes = 0
+uses = 1
+range = 0x11
+icon = 167

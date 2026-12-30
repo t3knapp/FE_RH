@@ -1,0 +1,252 @@
+# The fighters of piece 4c, and the captains whom the player can spare. docs/arena/FIGHTERS.md says who they are, src/quirks.c
+# what each does. Faces are borrowed, see docs/ART.md.
+
+[numbers]
+CAPTAINS = 21 # from PID_ENZO on, in one row
+
+[person.bram]
+id = 0x0c
+name = "Bram"
+class = "Crusher"
+face = 0x23
+help = "HELP_BRAM"
+
+[person.corin]
+id = 0x0d
+name = "Corin"
+class = "Archer"
+face = 0x0f
+help = "HELP_CORIN"
+
+[person.berrin]
+id = 0x0e
+name = "Berrin"
+class = "Shield"
+face = 0x04
+help = "HELP_BERRIN"
+
+[person.mirel]
+id = 0x1e
+name = "Mirel"
+class = "Surgeon"
+face = 0x11
+help = "HELP_MIREL"
+
+[person.idris]
+id = 0x1f
+name = "Idris"
+class = "Spear"
+face = 0x14
+help = "HELP_IDRIS"
+
+[person.nettle]
+id = 0x20
+name = "Nettle"
+class = "Spear"
+face = 0x08
+help = "HELP_NETTLE"
+
+[person.sabra]
+id = 0x21
+name = "Sabra"
+class = "Hexer"
+face = 0x1c
+help = "HELP_SABRA"
+
+[person.rook]
+id = 0x22
+name = "Rook"
+class = "Blade"
+face = 0x09
+help = "HELP_ROOK"
+
+[person.tully]
+id = 0x23
+name = "Tully"
+class = "Enchanter"
+face = 0x1b
+help = "HELP_TULLY"
+
+[person.quill]
+id = 0x24
+name = "Quill"
+class = "Mage"
+face = 0x10
+help = "HELP_QUILL"
+
+[person.vesper]
+id = 0x25
+name = "Vesper"
+class = "Hexer"
+face = 0x29
+help = "HELP_VESPER"
+
+[person.marrek]
+id = 0x26
+name = "Marrek"
+class = "Spear"
+face = 0x25
+help = "HELP_MARREK"
+
+[person.ash]
+id = 0x27
+name = "Ash"
+class = "Archer"
+face = 0x20
+help = "HELP_ASH"
+
+[person.lark]
+id = 0x28
+name = "Lark"
+class = "Enchanter"
+face = 0x22
+help = "HELP_LARK"
+
+# A run has a name for every captain on its roads. Their class is the one they fought in.
+
+[person.enzo]
+id = 0x30
+name = "Enzo"
+class = "Blade"
+face = 0x30
+help = "HELP_ONCE_CAPTAIN"
+
+[person.hild]
+id = 0x31
+name = "Hild"
+class = "Blade"
+face = 0x31
+help = "HELP_ONCE_CAPTAIN"
+
+[person.bruna]
+id = 0x32
+name = "Bruna"
+class = "Blade"
+face = 0x32
+help = "HELP_ONCE_CAPTAIN"
+
+[person.osric]
+id = 0x33
+name = "Osric"
+class = "Blade"
+face = 0x33
+help = "HELP_ONCE_CAPTAIN"
+
+[person.tamsin]
+id = 0x34
+name = "Tamsin"
+class = "Blade"
+face = 0x34
+help = "HELP_ONCE_CAPTAIN"
+
+[person.gorr]
+id = 0x35
+name = "Gorr"
+class = "Blade"
+face = 0x35
+help = "HELP_ONCE_CAPTAIN"
+
+[person.ilse]
+id = 0x36
+name = "Ilse"
+class = "Blade"
+face = 0x36
+help = "HELP_ONCE_CAPTAIN"
+
+[person.dace]
+id = 0x37
+name = "Dace"
+class = "Blade"
+face = 0x37
+help = "HELP_ONCE_CAPTAIN"
+
+[person.ruk]
+id = 0x38
+name = "Ruk"
+class = "Blade"
+face = 0x38
+help = "HELP_ONCE_CAPTAIN"
+
+[person.selka]
+id = 0x39
+name = "Selka"
+class = "Blade"
+face = 0x39
+help = "HELP_ONCE_CAPTAIN"
+
+[person.harl]
+id = 0x3a
+name = "Harl"
+class = "Blade"
+face = 0x3a
+help = "HELP_ONCE_CAPTAIN"
+
+[person.nessa]
+id = 0x3b
+name = "Nessa"
+class = "Blade"
+face = 0x3b
+help = "HELP_ONCE_CAPTAIN"
+
+[person.torv]
+id = 0x3c
+name = "Torv"
+class = "Blade"
+face = 0x3c
+help = "HELP_ONCE_CAPTAIN"
+
+[person.oda]
+id = 0x3d
+name = "Oda"
+class = "Blade"
+face = 0x3d
+help = "HELP_ONCE_CAPTAIN"
+
+[person.crane]
+id = 0x3e
+name = "Crane"
+class = "Blade"
+face = 0x3e
+help = "HELP_ONCE_CAPTAIN"
+
+[person.yorick]
+id = 0x3f
+name = "Yorick"
+class = "Blade"
+face = 0x3f
+help = "HELP_ONCE_CAPTAIN"
+
+[person.petra]
+id = 0x40
+name = "Petra"
+class = "Blade"
+face = 0x40
+help = "HELP_ONCE_CAPTAIN"
+
+[person.vance]
+id = 0x41
+name = "Vance"
+class = "Blade"
+face = 0x42
+help = "HELP_ONCE_CAPTAIN"
+
+[person.sigrid]
+id = 0x42
+name = "Sigrid"
+class = "Blade"
+face = 0x43
+help = "HELP_ONCE_CAPTAIN"
+
+[person.kolt]
+id = 0x43
+name = "Kolt"
+class = "Blade"
+face = 0x4b
+help = "HELP_ONCE_CAPTAIN"
+
+[person.jarrah]
+id = 0x44
+name = "Jarrah"
+class = "Blade"
+face = 0x4c
+help = "HELP_ONCE_CAPTAIN"
