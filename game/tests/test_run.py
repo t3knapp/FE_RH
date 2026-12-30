@@ -13,7 +13,10 @@ RECRUIT = 1  # PRIZE_RECRUIT in run.h
 STEEL = {"SWORD": 0x03, "LANCE": 0x16, "AXE": 0x20, "BOW": 0x2E}
 STOP = struct.Struct("<6B2x")  # struct Stop: arena, type, danger, prize, boss, demand
 MATE = 24, 12  # where struct Mate begins in struct Run, and how long it is
-ROSTER = {"orsa", "kesh", "wick", "teval", "ystra", "cael", "moth", "sen", "vey", "dunmar"}
+ROSTER = {
+    *("orsa", "kesh", "wick", "teval", "ystra", "cael", "moth", "sen", "vey", "dunmar", "bram", "corin"),
+    *("berrin", "mirel", "idris", "nettle", "sabra", "rook", "tully", "quill", "vesper", "marrek", "ash", "lark"),
+}
 SEEDS = (1, 2, 3, 7, 11, 12345)
 
 

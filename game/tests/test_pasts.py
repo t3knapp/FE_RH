@@ -3,10 +3,10 @@
 import unittest
 from typing import Any
 
-from building import AXE_STEEL, LANCE_STEEL, PASTS, SWORD_STEEL, BuildFight, BuildTest
+from building import AXE_STEEL, LANCE_STEEL, PASTS, SWORD_STEEL, BuildFight, BuildTest, person_of
 from resting import Rest, all_rows, pick, wait_page, wait_past
 
-from game import TITLE, UNIT, constant, symbol
+from game import CHARACTER, TITLE, UNIT, constant, symbol
 
 FIRST_BLOOD, ALL_BLOOD = 1, 3  # DEMAND_, road.h
 
@@ -346,14 +346,23 @@ class Performers(BuildTest):
         self.assertEqual(self.cheer(self.stage(health=1), "orsa", "hit"), 1)
 
 
-class Scholars(unittest.TestCase):
+class Scholars(BuildTest):
     def test_b94_a_scholars_level_comes_after_fights_3_and_6(self) -> None:
-        """The noble was a scholar, and Kesh too. Orsa wasn't."""
+        """The noble was a scholar, and Cael too, who has Kesh's place. Orsa wasn't."""
         for won, expected in ((2, 0), (3, 1), (4, 0), (6, 1), (8, 0)):
-            with self.subTest(won), Rest.at("LEVEL", won=won, past=PASTS.index("SCHOLAR")) as game:
+            with self.subTest(won):
+                game = self.run_bout(won - 1, PASTS.index("SCHOLAR"))
+                cael = symbol("gCharacterData") + (person_of("cael") - 1) * CHARACTER
+                game.write(game.unit_address("kesh"), cael.to_bytes(4, "little"))
+                game.write(game.unit_address("captain") + 12, b"\5\0\0\0")
+                game.act("lord", game.unit("lord").at)
+                for _ in range(100):
+                    if game.day_is_on():
+                        break
+                    game.press("A", 10)
                 wait_page(game, "stronger")
-                lord, orsa, kesh = (game.read(game.unit_address(who) + 8, 1)[0] for who in ("lord", "orsa", "kesh"))
-                self.assertEqual((lord, kesh, orsa), (2 + expected, 2 + expected, 2))
+                lord, orsa, there = (game.read(game.unit_address(who) + 8, 1)[0] for who in ("lord", "orsa", "cael"))
+                self.assertEqual((lord, there, orsa), (2 + expected, 2 + expected, 2))
 
 
 class SecondDemand(BuildTest):
