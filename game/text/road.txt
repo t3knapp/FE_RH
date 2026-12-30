@@ -28,13 +28,13 @@ A recruit
 Training
 
 ## PRIZE_PACK
-Item pack
+Gear pack
 
 ## PRIZE_ELITE_PACK
 Elite pack
 
 ## PRIZE_CONSUMABLES
-Supplies
+Consumables
 
 ## BOSS_COLLECTOR
 The Collector

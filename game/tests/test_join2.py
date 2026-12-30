@@ -7,12 +7,14 @@ import unittest
 from random_circuits import Journey
 from resting import all_rows, go_to, hold, page, pick, rack, wait_page
 
-from game import TITLE, UNIT, constant, symbol
+from game import TITLE, UNIT, constant, names, symbol
 
 STEEL_SWORD, STEEL_LANCE, STEEL_AXE, STEEL_BOW, HEAL = 0x03, 0x16, 0x20, 0x2E, 0x4B
 VULNERARY = 0x6C
+CROWDS = 2  # FROM_COLLECTORS_CROWD
 DEAD_AND_GONE = b"\x05\0\0\0"
 RACK = 14  # in struct Run
+ROAD_SAID = 184  # in struct RoadMap: the first words of the box, and those below
 
 
 class Joined2(unittest.TestCase):
@@ -129,6 +131,304 @@ class FullHands(Joined2):
                 pick(self.game, next((r for r in rows if r in ("Leave it behind", "That's everyone")), rows[0]))
             self.game.wait(5)
         raise AssertionError(f"never came to {step}")
+
+
+class Circuit(Joined2):
+    """A run from the title to the first turn behind the first boss, with buttons. It is switched off on every screen,
+    and everything the team has is added up."""
+
+    pictures = 0
+
+    def look(self, name: str) -> None:
+        Circuit.pictures += 1
+        self.game.screenshot(f"circuit_{Circuit.pictures:02}_{name}")
+
+    def switch_off(self, title: str = "") -> None:
+        """And on again: the same page, and the same things."""
+        before = self.game.step, self.game.belongings()
+        self.game.power_cycle()
+        self.game.leave_title()
+        if title:
+            wait_page(self.game, title)
+        else:
+            self.game.wait(60)
+        self.assertEqual((self.game.step, self.game.belongings()), before)
+
+    def on(self, title: str, name: str) -> None:
+        """This page is up. Look at it, and switch off on it."""
+        wait_page(self.game, title)
+        self.look(name)
+        self.switch_off(title)
+
+    def leave(self, step: str) -> None:
+        for _ in range(80):
+            if self.game.step != step:
+                return
+            self.game.wait(5)
+        self.look("stuck")
+        raise AssertionError(f"still in {step}")
+
+    def come_to(self, step: str) -> None:
+        for _ in range(80):
+            if self.game.step == step:
+                self.game.wait(50)
+                return
+            self.game.wait(5)
+        self.look("stuck")
+        raise AssertionError(f"never came to {step}, but to {self.game.step}")
+
+    def fell_the_captain(self, who: str, animations: bool = False) -> None:
+        """The others are gone, and the captain falls to a real blow. They kneel, and we finish them."""
+        game = self.game
+        for unit in list(game.units("red"))[1:]:
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, DEAD_AND_GONE)
+        captain = next(
+            n for n in ("captain", "collector") if constant(f"PID_{n.upper()}") == next(game.units("red")).person
+        )
+        x, y = game.unit("lord").at
+        taken = {u.at for u in game.units() if u.alive}
+        spot = next(
+            (x + dx, y + dy)
+            for dx, dy in ((1, 0), (-1, 0), (0, -1), (0, 1))
+            if game.terrain(x + dx, y + dy) == game.terrain(x, y) and (x + dx, y + dy) not in taken
+        )
+        game.stand(captain, spot)
+        game.set(captain, health=1, defense=0, speed=0)
+        if animations:
+            game.write(symbol("gPlaySt") + 0x42, b"\0")
+        game.aim("lord", (x, y), captain)
+        game.dice("hit")
+        game.press("A", 30)
+        for i in range(400):
+            if game.find_proc("sProc_Menu"):
+                break
+            if animations and i % 25 == 10:
+                self.look("battle")
+            game.wait(5)
+        game.wait(20)
+        self.look("captain_kneels")
+        self.assertEqual(game.menu(), ["Finish them", "Spare them"])
+        game.choose("Finish them")
+
+    def closing_words(self, purse: int, coins: int) -> None:
+        for _ in range(100):
+            if self.game.message == "BOUT_WON":
+                break
+            self.game.wait(5)
+        self.game.wait(40)
+        self.look("bout_won")
+        self.assertEqual(self.game.coins, coins + purse + self.game.roar, "B29")
+        for _ in range(60):
+            if self.game.day_is_on():
+                return
+            self.game.press("A", 10)
+        raise AssertionError("the bout never ended")
+
+    def road(self, stop: int) -> None:
+        """The map is up. Look at the boss and at this stop, and go there."""
+        game = self.game
+        self.come_to("ROAD")
+        self.switch_off()
+        for _ in range(12):
+            at = game.read(game.place("gRoadMap"), 1)[0]
+            if at == stop:
+                break
+            game.press("R" if at // 3 < stop // 3 else "D" if at < stop else "U", 8)
+        self.look(f"road_{stop}")
+        game.press("A", 5)
+        self.leave("ROAD")
+
+    def begin_bout(self) -> None:
+        self.come_to("FIGHT")
+        for _ in range(60):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(10)
+        self.look("placing")
+        self.game.wait_for_turn()
+        self.game.animations_off()
+        self.look("first_turn")
+        team = self.game.belongings()
+        self.game.power_cycle()
+        self.game.leave_title()
+        self.game.wait_for_turn()
+        self.assertEqual(self.game.belongings(), team)
+        self.game.animations_off()
+
+    def test_b2_a_whole_circuit(self) -> None:
+        Circuit.pictures = 0
+        game = self.begin(seed=3)
+        for step, name in (("HOUSE", "house"), ("WEAPON", "weapon"), ("FIGHTERS", "fighters")):
+            self.come_to(step)
+            self.look(name)
+            self.switch_off()
+            for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
+                game.press("A", 10)
+            self.leave(step)
+        self.assertEqual(len(list(game.units("blue"))), 3)
+
+        for bout in (1, 2, 3):
+            self.come_to("ROAD")
+            if bout == 1:
+                game.press("R", 10)
+                game.press("R", 10)
+                self.look("road_boss")
+            stop = next(i for i in ((0, 1, 2), (3, 4, 5), (6,))[bout - 1] if bout != 2 or i + game.run()[6] != 5)
+            self.road(stop)
+            if bout == 3:
+                self.on("Name your prize", "name")
+                pick(game, "recruit")
+            self.begin_bout()
+            self.one_bout(bout)
+
+        self.road(1)
+        self.assertEqual(game.won, 3)
+        self.begin_bout()
+        self.assertEqual((game.turn, len(list(game.units("red"))) >= 4), (1, True))
+
+    def one_bout(self, bout: int) -> None:
+        game = self.game
+        second = game.unit_address("lord") + UNIT  # whoever stands second on the team
+        before = {u.person: (u, game.level(u.slot)) for u in game.units("blue")}
+        coins = game.coins
+        if bout == 2:  # they fall, and the crowd lets them live
+            game.write(second + 0x13, b"\0")
+        else:
+            game.write(second + 0x13, b"\1")
+        self.fell_the_captain("lord", animations=bout == 1)
+        self.closing_words(3, coins)
+        wait_page(game, "Growing")
+        things = game.things()
+
+        for place, unit in enumerate(game.units("blue")):
+            old, level = before[unit.person]
+            self.assertEqual((game.level(unit.slot), unit.max_health), (level + 1, old.max_health + 1), "B20")
+            third, half = (unit.max_health + 2) // 3, (unit.max_health + 1) // 2
+            if place == 1:
+                self.assertEqual(unit.health, half if bout == 2 else 2 + third, "B10, B30")
+        self.on("Growing", "levels")
+        game.press("A")
+        self.leave("LEVEL")
+        self.assertEqual(game.things(), things)
+        self.through_the_rest(bout)
+
+    def through_the_rest(self, bout: int) -> None:
+        """Take whatever comes first, patch up, buy a Vulnerary, and go on."""
+        game = self.game
+        for _ in range(300):
+            seen = page(game)
+            if game.step not in ("REWARD", "REST", "SHOP"):
+                return
+            if not seen:
+                game.wait(5)
+                continue
+            if "makes room" in seen.title:  # switching off goes back to the page before it
+                self.look("makes_room")
+                game.press("A", 10)
+                continue
+            self.on(seen.title, game.step.lower())
+            step, coins, things = game.step, game.coins, game.things()
+            if seen.title.startswith("Time for one"):
+                pick(game, "Patch up")
+                wait_page(game, "All patched up")
+                self.look("patched_up")
+                self.assertTrue(all(u.health == u.max_health for u in game.units("blue")), "B70")
+                game.press("A", 10)
+            elif step == "SHOP":
+                pick(game, "Buy")
+                wait_page(game, "Buy")
+                self.look("buy")
+                pick(game, "Vulnerary")
+                wait_page(game, "Who takes it")
+                self.look("who_takes_it")
+                for _ in range(4):  # to someone with room for it
+                    if "is room" in wait_page(game).about[1]:
+                        break
+                    game.press("D", 6)
+                game.press("A", 10)
+                wait_page(game, "Buy")
+                self.assertEqual(game.coins, coins - 3, "B26")
+                self.assertEqual(sum(game.things().values()), sum(things.values()) + 1)
+                game.press("B", 10)
+                pick(game, "Go on")
+                self.leave("SHOP")
+            elif "joins" in seen.title:
+                size = len(list(game.units("blue")))
+                game.press("A", 10)
+                if size == 4:  # someone has to go first
+                    wait_page(game, "Who leaves")
+                    self.look("who_leaves")
+                    game.press("A", 10)
+                wait_page(game, "joins")
+                self.assertEqual(len(list(game.units("blue"))), min(4, size + 1), "B50")
+                self.look("joined")
+                pick(game, "everyone")
+            else:
+                game.press("A", 10)
+        raise AssertionError(f"never got past {game.step}")
+
+
+class Between(Joined2):
+    def test_b73_a_big_bout_without_a_boss_says_so_on_the_map(self) -> None:
+        shown = []
+        for won, boss in ((3, "BOSS_NONE"), (0, "BOSS_COLLECTOR")):
+            game = self.begin(step="ROAD", won=won)
+            game.wait(120)
+            for _ in range(2):
+                game.press("R", 12)
+            self.assertEqual(game.read(game.place("gRoadMap"), 1)[0], 6)
+            game.screenshot(f"road_{boss.lower()}")
+            said = struct.unpack("<2H", game.read(game.place("gRoadMap") + ROAD_SAID, 4))
+            shown.append([next(name for name, n in names()["messages"].items() if n == words) for words in said])
+        self.assertEqual(shown, [["BOSS_NONE", "BOSS_NONE_RULE"], ["BOSS_COLLECTOR", "BOSS_COLLECTOR_RULE"]])
+
+    def test_b11_a_run_lost_late_leaves_nothing_behind(self) -> None:
+        game = self.begin(step="READY", won=2, stop=6)
+        game.wait_for_turn()
+        self.fill_rack()
+        game.write(game.place("gRun") + 12, b"\x14\0")
+        game.write(game.unit_address("lord") + 12, DEAD_AND_GONE)
+        game.act("orsa", game.unit("orsa").at)
+        for _ in range(60):  # the crowd may still have something to say
+            if game.message == "BOUT_LOST":
+                break
+            game.press("A", 10)
+        self.assertEqual(game.message, "BOUT_LOST")
+        for _ in range(60):
+            if not game.map_is_up():
+                break
+            game.press("A", 10)
+        game.power_cycle()
+        game.leave_title()
+        game.wait(60)
+        self.assertEqual((game.step, game.won, game.coins, sum(game.things().values())), ("HOUSE", 0, 0, 0))
+        self.assertEqual(len(list(game.units())), 0)
+
+    def test_b74_one_of_the_crowds_weapons_comes_along_from_the_big_bout(self) -> None:
+        game = self.begin(step="READY", won=2, stop=6)
+        game.wait_for_turn()
+        game.animations_off()
+        for place, (who, item) in enumerate((("orsa", STEEL_LANCE), ("kesh", STEEL_AXE))):
+            at = game.unit(who).at
+            game.write(game.place("gSand") + place * 8, bytes([item, 20, *at, CROWDS, 0]))
+            game.act(who, at)
+            game.settle()
+        self.assertIn((STEEL_LANCE, 20), game.unit("orsa").items)
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, DEAD_AND_GONE)
+        game.act("lord", game.unit("lord").at)
+        for _ in range(60):
+            if game.find_proc("sProc_Menu"):
+                break
+            game.wait(5)
+        game.choose("Steel Axe")
+        for _ in range(100):
+            if game.day_is_on():
+                break
+            game.press("A", 10)
+        wait_page(game, "Growing")
+        self.assertEqual([len(u.items) for u in game.units("blue")], [1, 1, 2])
+        self.assertIn((STEEL_AXE, 20), game.unit("kesh").items)
 
 
 if __name__ == "__main__":

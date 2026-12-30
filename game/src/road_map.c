@@ -41,6 +41,7 @@ struct RoadMap
     u8 circuit;
     struct Stop stops[STOPS];
     struct Muster muster; /* who waits there. count is 0 unless it is next */
+    u16 title, below; /* MSG_: the first words of the box, and those below */
 };
 
 /* What is on the screen. Tests read it. */
@@ -54,6 +55,9 @@ struct RoadProc
 
 /* A look for each type of team, and for each prize */
 static CONST_DATA u8 sLooks[] = { JOB_SPEAR, JOB_ARCHER, JOB_SHIELD, JOB_TRAPPER, JOB_BLADE, JOB_HERO };
+
+/* A boss looks as they do on the sand */
+static CONST_DATA u8 sBossLooks[] = { [BOSS_COLLECTOR] = JOB_GENERAL };
 
 static CONST_DATA u8 sPrizes[] = {
     ITEM_GOLDGEM, ITEM_HEROCREST, ITEM_BOOSTER_SKL, ITEM_CHESTKEY, ITEM_REDGEM, ITEM_VULNERARY,
@@ -102,16 +106,16 @@ static void Box_Draw(void)
     Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
     Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
 
-    Say(2, y, TEXT_COLOR_SYSTEM_GOLD, stop->boss ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type]);
+    /* A big bout says its rule, and that there is none if it has no boss */
+    gRoadMap.title = stop->type == TEAM_BOSS ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type];
+    gRoadMap.below = stop->type == TEAM_BOSS ? gRoadWords.bossRules[stop->boss] : sDangers[stop->danger];
+
+    Say(2, y, TEXT_COLOR_SYSTEM_GOLD, gRoadMap.title);
     Say(12, y, TEXT_COLOR_SYSTEM_WHITE, GetROMChapterStruct(stop->arena)->chapTitleTextId);
 
-    if (stop->boss)
-        Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, gRoadWords.bossRules[stop->boss]);
-    else
-    {
-        Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, sDangers[stop->danger]);
+    Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, gRoadMap.below);
+    if (stop->type != TEAM_BOSS)
         Say(12, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
-    }
 
     if (gRoadMap.muster.count != 0)
         Say(2, y + 4, TEXT_COLOR_SYSTEM_GREEN, gRoadWords.demands[stop->demand]);
@@ -184,9 +188,9 @@ static void Road_Show(void)
         const struct Stop * stop = &gRoadMap.stops[i];
 
         PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
-            sLooks[stop->type]);
+            stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
 
-        for (j = 0; j < stop->danger && !stop->boss; j++)
+        for (j = 0; j < stop->danger && stop->type != TEAM_BOSS; j++)
             PutSprite(5, NODE_X(i) + 34, NODE_Y(i) + 9 - j * 6, gObject_8x8, OAM2_CHR(PIP_TILE) | OAM2_LAYER(2) | THEIRS);
 
         for (j = i + 1; i < STOP_BIG && j < STOPS; j++)
