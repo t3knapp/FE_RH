@@ -223,6 +223,15 @@ class Hopping(Bout):
         fight.pass_turn("hit", "miss")
         self.assertEqual(fight.unit("lord").at, (x, y))
 
+    def test_no_room_no_hop(self) -> None:
+        """In a corner, with a friend on the one side and the rival, who walked there, on the other"""
+        fight = self.begin({"lord": (1, 1), "wick": (1, 2), "rival": (5, 1)})
+        self.give("lord", "RABBITS_FOOT")
+        fight.set("wick", defense=30)
+        fight.pass_turn("hit", "miss")
+        self.assertGreater(self.lost("lord"), 0)
+        self.assertEqual((fight.unit("lord").at, fight.unit("rival").at), ((1, 1), (2, 1)))
+
     def test_once_a_turn(self) -> None:
         fight = self.begin({"lord": (6, 8), "rival": (7, 8), "rival_blade": (9, 8)})
         self.give("lord", "RABBITS_FOOT", "RED_RIBBON")
