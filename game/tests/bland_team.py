@@ -170,7 +170,8 @@ def distance(a: tuple[int, int], b: tuple[int, int]) -> int:
 
 def find(bout: int, kinds: set[str], many: int) -> list[tuple[str, int, int]]:
     """So many runs for each type that have it at this bout: the type, the seed and the stop"""
-    game, found = Fight(), defaultdict(list)
+    game = Fight()
+    found: dict[str, list[tuple[str, int, int]]] = defaultdict(list)
     game.wait(TITLE)
     game.start_run(1, "ROAD")
     game.wait(60)
@@ -213,15 +214,16 @@ def main() -> None:
     bout = int(sys.argv[2]) if len(sys.argv) > 2 else 2
     kinds = set(sys.argv[3:]) or set(TYPES) - {"BOSS"}
     games = find(bout, kinds, many)
-    results = defaultdict(list)
+    results: dict[str, list[tuple[str, int, int, int]]] = defaultdict(list)
     with ProcessPoolExecutor() as pool:
         for name, *rest in pool.map(fight, *zip(*((*one, bout) for one in games), strict=True)):
-            results[name].append(rest)
+            ending, standing, left, turns = rest
+            results[name].append((str(ending), int(standing), int(left), int(turns)))
     print(f"bout {bout}: won, ours standing at the end, health the rivals had left, turns")
     for name in sorted(results, key=TYPES.index):
         some = results[name]
         endings = [one[0] for one in some]
-        means = [sum(one[i] for one in some) / len(some) for i in (1, 2, 3)]
+        means = [sum(column) / len(some) for column in list(zip(*(one[1:] for one in some), strict=True))]
         odd = sorted({e for e in endings if e not in ("won", "lost")})
         print(
             f"{name:13} {endings.count('won'):2} of {len(some)}  {means[0]:.1f} {means[1]:5.1f} {means[2]:4.1f}  {odd}"
