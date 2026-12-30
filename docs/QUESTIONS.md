@@ -125,6 +125,34 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Which numbers does the stat screen leave out? | Luck, body size, aid, travel and affinity | Our rules don't have them | Easy |
 | **We changed older tests again** | Those that knew the old rules or titles: how far the legendary Sniper shoots, that the page for a class now names who picks, the Chants menu with one more row, and Team and Classes behind the guide. In two about names nobody is alone or outgrown any more, because a rarer name would push out the one they look at | The design changed first. Nothing else they check is weaker | Say so if you want to be asked |
 
+## Fixes 4, after the whole-run playtest
+
+**The first question is yours: should more of your people live when they fall?** The numbers are your table from 2026-12-29 ("Yeah those seem fine for v1"), so we left them alone. The playtest lost 11 of 12 who fell. The computer player, over 72 whole runs, does better but still loses most:
+
+| Rule | Falls | Roar was 5 or more | Lived | Whole runs won |
+|---|---|---|---|---|
+| **As it is:** 5 roar saves, the drain begins on turn 2 | 138 | 39% | **39%** | 10 of 36 |
+| 4 roar saves | 128 | 38% | **52%** | 10 of 36 |
+| The drain begins on turn 3 | 147 | 55% | **55%** | 10 of 36 |
+
+Same 12 seeds and the same three houses in each row (the Crowdpleaser has no falls). So either change saves about one more in seven, and neither made runs easier to win. Two thirds of all falls come on turns 1 to 3. **Our gut:** begin the drain on turn 3. It saves the most, and it needs no new number to remember. Easy to change, one number each. Margins are about 8 points.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How strong is a legendary Great Knight's charge? | All of it on the first in the line, **half** on those behind, and never both Twins at once. The tiles it reaches are marked | It ended bouts by itself from bout 6 on | Easy |
+| Should felling a Twin by hitting back count? | Yes: a Twin who goes down on the rivals' own turn stays down through your whole next turn. They still get up at **full** health, as B76 says. Half health is the other way to go | They were up again before you could use it | Easy |
+| Does waiting on turn 1 always pay? | Less than it did. Rivals who can't reach anyone on their first turn stay out of your reach instead of walking in one by one | The playtest called standing still "always right" | Easy, one line. 21 of 48 whole runs were won with it and 14 of 48 without, which is within luck. Bouts take a third of a turn longer |
+| What do arena commands need? | One line before the bout (Push, Smash and the others), and a page for each in the guide | Nothing taught them | Easy, only text |
+| Which arenas can a run begin with? | The Colonnade, the Fire Lanes and the Cistern. The Lion's Chain and the Sinking Floor come later | Those two punish you before you know the rules | Easy |
+| Does the Crowdpleaser meet a blood bout in the first circuit? | No, a bout of danger 2 with a pack for it | The playtest lost it three times. They begin with nothing that could carry them through | Easy |
+| What may the noble feed to a beast? | Anything but the last weapon they can fight with | One wrong press and they stand there with bare hands | Easy |
+| Should the Standard Bearer get weaker and the Beastmaster stronger? | Neither. With a player who feeds beasts they win 40% and 33% of 48 runs each, the Warlord 46%. All four houses together win 34%, and you wanted about 1 in 3 | The gap was mostly a computer player who didn't feed. The Crowdpleaser is behind with 17%. We left that, because this player doesn't plan around the roar: worth a look when you play them | Easy, numbers. [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md) |
+| How many things can someone hold? | Two weapons, one item and one charm, the same everywhere. On the sand a second item used to go through | The playtest was told two different things | Easy |
+| Does attacking pick up what lies under you? | No. Choose Take first, or Wait there | The menu offers both, and the playtest hadn't chosen it | Easy |
+| What does the last page say of the dead? | Everyone who died in the run is named, in gray, up to eight | They were simply missing | Easy |
+| How is a change shown that doesn't hurt? | Four red corners around it, and "Next" or "Changes" in the box about a tile. The Favorite's light and Memory Lane | Stripes mean danger, and these aren't | Easy |
+| **We changed older tests** | Those that knew the old rules: the Great Knight's full damage behind the first, "Sure crit" in the menu when it can't be paid, feeding the only weapon, rivals who walk into reach on turn 1 (two tests, now on turn 2), and the Colonnade without its line. One about two messages in a row now gets the second from a captain, because attacking no longer picks things up | The design changed first. Nothing else they check is weaker | Say so if you want to be asked |
+
 ## 2a Run and road
 
 | Question | What we chose | Why | To change it |

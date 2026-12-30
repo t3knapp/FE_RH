@@ -34,6 +34,32 @@
 - **The Crowdpleaser hardly ever won,** 1 run in 24. Three or four rivals who all hit take 6 to 8 roar in a turn, and there are only 10. With the same runs, a quarter in place of a fifth gave 5 of 24, and a third gave 8 of 24. That was before the calmer builds came in.
 - **A Warlord with only two people won 1 run in 12.** With three it won 2 of 12 in the same test. So the player here goes with three.
 
+## After the fixes from the whole-run playtest
+
+Fixes 4 changed rules but no strengths: rivals hold back on turn 1, a run begins in one of three easier arenas, and the Crowdpleaser's first circuit has no blood bout. The Beastmaster's player also learned to feed on purpose, so "before" was played again with it.
+
+| Whole runs won | Before | After | After, in % |
+|---|---|---|---|
+| **All four houses** | 27 of 96 | **65 of 192** | **34%** (±7) |
+| Warlord, with three people | 10 of 24 | 22 of 48 | 46% |
+| Standard Bearer | 11 of 24 | 19 of 48 | 40% |
+| Beastmaster | 3 of 24 | 16 of 48 | 33% |
+| Crowdpleaser | 3 of 24 | 8 of 48 | 17% |
+
+| Bouts | Before | After |
+|---|---|---|
+| On the road | 93% (390) | 92% (796) |
+| First, second and last boss | 76%, 78%, 73% | 77%, 92%, 78% |
+| Turns in a bout on the road | 3.0 | 3.4 |
+
+- **The Standard Bearer and the Beastmaster are now within luck of each other,** so neither got new numbers. One house alone has a margin of about ±14 points here.
+- **The Crowdpleaser is still behind.** 26 of 39 first bosses are where most of their runs end. Part of it is the player, who spends roar but doesn't plan around it.
+- **Rivals who hold back on turn 1 didn't make runs harder.** The same 48 runs with only that rule switched off: 14 won, against 21 with it. That is within luck. Bouts take about a third of a turn longer.
+- **The second boss got easier,** 78% to 92%, and we have not looked for the cause. It may be the Twins: one who goes down on the rivals' turn stays there longer now.
+- **How often the crowd saves someone:** the first row of "Fixes 4" in [QUESTIONS.md](../QUESTIONS.md).
+
+*Before: seeds 700 to 723. After: the same, and 800 to 823, which nothing was decided on. Three small repairs to the turn 1 rule (healers, a second weapon, longer reach) came between those two sets.*
+
 ## Method
 
 - **The player** is the one from [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md): it weighs every attack by the game's own sums, keeps out of reach when hurt, drinks, heals and buys encores. New for whole runs: it goes where there is the least danger, sees to it that nobody runs out of weapons, brings both Twins down together, and minds the roar when it is the Crowdpleaser's life.

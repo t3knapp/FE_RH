@@ -39,3 +39,7 @@ The report is in pull request 52, and these are its numbers.
   - [CROWDPLEASER.md](arena/CROWDPLEASER.md) says a captain's debt saves the roar when someone falls over the edge. In the game only a guard or Latona does.
   - When one attack brings down both Twins, the line that says one of them is down is left out.
   - The computer player of `whole_runs.py` underrates fire and the lion in later circuits.
+- **From the playtest of a whole run, not fixed:**
+  - "During 'The captain kneels' the other units vanish" (finding 3). We could not make it happen: about 16 set-ups by hand (with and without battle scenes, on either side's turn, a charge that fells the captain first or second, on the Fire Lanes, the captain last), and 155 times in whole runs with the scenes off. Everyone stayed. The tester's picture (wave-4-08) shows only the one who had moved.
+  - "Train" stays in the list of a rest, in gray, when nobody can train.
+  - After the page about freedom comes "Choose your house" at once, without the title screen.
