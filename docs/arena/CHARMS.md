@@ -17,13 +17,13 @@
 | **Spare Hand** | Once a fight, heal, do your trick or use an item, and still attack that turn | Surgeon, Hexer, Enchanter, and anyone with a consumable | Once a fight |
 | **Big Belt** | Carry a third weapon | Thieves, a General, the Warlord. The Beastmaster, as a lunchbox | A bigger choice, not a stronger hit |
 | **Rabbit's Foot** | After a rival beside you hits you, you hop one tile away and are back on balance | Archers, mages, healers | Once a turn. Only from the next tile, and only with room to hop |
-| **Thrown Rose** | When you get an encore, your attack hits 4 harder and can't be a graze | Crusher, Sailors, Priests, big spenders | You still pay the 3 roar |
+| **Thrown Rose** | When you get an encore, your attack hits 4 harder and can't miss | Crusher, Sailors, Priests, big spenders | You still pay the 3 roar |
 | **The Yoke** | When a teammate beside you takes a hit, you take half of it for them | Berserkers and Brawlers, who want to be hurt. A Bishop's friends | Your armor doesn't help with that half |
 | **Tall Plume** | What you do for teammates beside you reaches the corners too, eight tiles instead of four | Shield, General, Valkyrie, Surgeon | Nothing for anyone else |
 | **Unfinished Book** | Each level you gain raises one more stat, four instead of three | Scholars, and anyone young | Worth little late. About five levels are left if you find it after fight 3 |
 | **Broken Chain** | +1 attack and +1 defense for each captain you have spared this run, up to 3 | Whoever you want to grow into a monster | Sparing costs you 1 roar, and you miss the 2 for finishing them |
 
-**First run:** Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose. The rest unlock.
+**First run:** Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose. The rest unlock: three on the bar and Broken Chain by a challenge ([PROGRESSION.md](PROGRESSION.md)).
 
 **The small print**
 

@@ -1,7 +1,5 @@
 # A run, from chains to freedom
 
-> **Being reworked.** Training marks are giving way to levels, and you pick a class at each promotion (Tyler, 2026-12-28). See [REWARDS.md](REWARDS.md). Read the free training step and the festival below as the older draft.
-
 Every number is a starting guess.
 
 ## Shape
@@ -30,14 +28,17 @@ These multiply the win rates of single simulated fights, each starting at full h
 
 ## Who you fight
 
-Ten team types, random scratch teams, and four rival schools who own the big fights. See [TEAMS.md](TEAMS.md).
+Ten team types and random scratch teams on the road ([TEAMS.md](TEAMS.md)), and a boss who bends one rule in each big fight ([BOSSES.md](BOSSES.md)).
 
 ## The day between
 
-1. **Train,** free: pick a mark for each fighter. The day after a big bout is a festival, and everyone gets two. It remembers your last choice, or follows a class goal you set.
-2. **Recover,** free: everyone gets back a third of their health.
-3. **Choose your road:** a stop, such as the tavern, and the fight after it.
-4. **Use the stop,** then place your team.
+After every win, in this order ([BREAK.md](BREAK.md) has the reasons):
+
+1. **Everyone alive gains a level** and gets back a third of their health. Someone who reaches level 3, 6 or 9 promotes on the spot ([REWARDS.md](REWARDS.md)).
+2. **Take the reward the road promised:** one of three offers of that kind.
+3. **Take one rest action:** recruit, train or patch up.
+4. **Buy basics if you want them.** Before a big fight, the bigger shop is open too.
+5. **Choose your road** to the next fight, then place your team.
 
 ## Patrons
 
@@ -100,7 +101,7 @@ A common weapon costs 5, uncommon 10, rare 20 and legendary 35. Relics are never
 
 ## Chants
 
-**Chants change what you can do with roar,** such as what an ability costs, or a new ability to spend it on. Tyler, 2026-12-29: "What do you think about purchasing roar modifiers? Like thinks that affect cost of using roar, add new abilities to be used by roar, etc." The name ("Chants is good"), three slots to start and the [five tiers](REWARDS.md) are Tyler's too. The fight mechanics thread is drafting the list, and the simulator will grade each one into a tier.
+**Chants change what you can do with roar,** such as what an ability costs, or a new ability to spend it on. Tyler, 2026-12-29: "What do you think about purchasing roar modifiers? Like thinks that affect cost of using roar, add new abilities to be used by roar, etc." The name ("Chants is good"), three slots to start and the [five tiers](REWARDS.md) are Tyler's too. The twelve to start from, and the tiers the simulator's grades suggest, are in [CHANTS.md](CHANTS.md).
 
 **How you get them is a working proposal,** and Tyler hasn't commented on it:
 
@@ -114,7 +115,7 @@ A common weapon costs 5, uncommon 10, rare 20 and legendary 35. Relics are never
 | Shop before fight 6 | Buy the third | 4 |
 | Shop before fight 9 | Swap one for the last fight | 1 |
 
-- **Placeholder prices,** until the tiers are in: 8 for a mild one, 12 for a solid one, 16 for a strong one. Two bought Chants would take about 24 of a good run's 86 coins and leave about 62 for gear, so purses stay as they are.
+- **Prices by tier, a proposal:** 8 for a common Chant, 12 for an uncommon one, 16 for a rare one and 20 for a legendary one. Two bought Chants would take about 24 to 36 of a good run's 86 coins and leave 50 to 62 for gear, so purses stay as they are. The free one at the start is common or uncommon.
 
 **Watch for**
 
@@ -140,7 +141,7 @@ Everyone on a winning team enters the hall of champions, and may come back one d
 ## A sample first run
 
 1. **Day 0.** You are the Warlord, the only house open yet, and take Orsa (Might) and Brother Cael (Lore).
-2. **Bouts 1 and 2.** The Pit and the Well. Orsa shoves a captain's archer into the spikes. You spare the captain.
+2. **Bouts 1 and 2.** The Colonnade and the Fire Lanes. Orsa drops a pillar on a captain's archer. You spare the captain.
 3. **Bout 3, the Governor's Games.** Orsa is now a Crusher, Cael a Surgeon. The captain you spared turned up in your recruit roll, so you are four. You win. That fills the bar far enough to open the Spear, a new class.
 4. **Bout 5.** You get greedy in the Cistern. Cael falls at roar 4. Thumbs down.
 5. **Bout 6.** Orsa the Ox becomes a Warrior.

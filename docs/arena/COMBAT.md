@@ -1,10 +1,12 @@
 # How a fight works
 
-**Proposal, 2026-12-28.** Tyler: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
+**Where it stands, 2026-12-30:** the working fight rules are [Low Blows](LOW_BLOWS.md) with the roar rules in [CROWD.md](CROWD.md). This page keeps how they came about, the sets Tyler played, and the reasons for the prices. What is still open is on [the list for Tyler](../SIGNOFF.md).
+
+Tyler, 2026-12-28: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
 
 **Settled so far:** the first version had sides trade moves one fighter at a time. Tyler leans the other way: "I think all at once would make the fights shorter which I like." So your whole team moves, then theirs.
 
-Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
+Try the first set: [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
 
 ## Gameplay sets
 
@@ -85,7 +87,7 @@ Questions the simulator raised. Tyler answered the first two on 2026-12-29.
 Checked by hand against the table in [GROWTH.md](GROWTH.md). It counts solid hits. Three things follow:
 
 - **Damage can be 0.** Armor that beats an attack stops it completely, criticals included, so a legend really cannot be hurt by an ordinary gladiator. The simulator and the mockups still deal at least 1.
-- **Grazes don't spoil the monster moments.** Two strikes down an ordinary circuit 1 gladiator (20 health) even if both graze, for a legend (14 and 14) and for a champion (11 and 11). In bout 1, grazes make fights a little longer than the table says.
+- **Written when a bad roll was a graze.** With misses this needs checking again: a legend who misses twice downs nobody. Grazes don't spoil the monster moments. Two strikes down an ordinary circuit 1 gladiator (20 health) even if both graze, for a legend (14 and 14) and for a champion (11 and 11). In bout 1, grazes make fights a little longer than the table says.
 - **Dirty Tricks deals fixed damage,** such as 14 for coming undone. That is most of a beginner's health and little to a legend. If Tyler picks that set, those numbers must grow with the trickster.
 
 # Encore
@@ -210,13 +212,6 @@ Keeping normal turns removes the riskiest piece of the first version.
 - **Stamina** spent on moves and attacks. One more number to watch, and the roar already does this job.
 - **Showing every enemy's full plan.** Turns it into a puzzle, and leaves the crowd little to gamble on.
 
-## If Tyler agrees, this changes
+## Answered
 
-- **TEAM.md:** the Huntmaster's gift (mark: the first hit unbalances), the Peerless (+15 critical), the Ghost (+20 avoid), the Reaper (counts counterattacks)
-- **BUILDS.md:** showpieces unbalance more easily instead of raising a critical chance, and Red Ribbon already gives up hitting back
-- **ARENAS.md:** starting tiles closer together
-- **DESIGN.md:** new behaviors for the rules above, and milestone 2
-
-## Questions for Tyler
-
-1. Is no missing at all right, or do you want some luck back?
+**Is no missing at all right, or do you want some luck back?** Tyler, 2026-12-30: "You should be able to miss." So attacks can miss, and wherever this page says graze it describes the sets as they were played. What replaces the graze is proposed in [SIGNOFF.md](../SIGNOFF.md).

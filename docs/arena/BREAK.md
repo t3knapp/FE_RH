@@ -1,6 +1,6 @@
 # Break time: how a team comes together
 
-**The Core is the leading option.** Tyler, 2026-12-28: "Yeah I think the core sounds good, well noodle on that idea some more." Its details are all still open, and the other three stay here for comparison.
+**The Core is the plan.** Tyler, 2026-12-28: "Yeah I think the core sounds good, well noodle on that idea some more." Every decision below builds on it. The other three versions stay here for comparison.
 
 Where this started. Tyler, 2026-12-28: "the break time needs fleshing out. I feel like decisions on the feel of the team happen there. Like do we start with full team or build up members? Should we be swapping teammates a bunch or growing same units in a run."
 
@@ -83,7 +83,7 @@ They never bring rare gear or better, a charm or an epithet. Their classes are a
 - **The fourth place** needs no rule of its own. You start with the noble and two others, and the first Recruit fills it.
 - **With a full team** you can still recruit by letting someone go first.
 - **A Warlord** can leave places empty.
-- **The old stops on the road** overlap with this: the yard is Train, the surgeon is Patch up, and hiring is Recruit. I'd drop those three. The market becomes the one shop in decision 6, which mends too, so the smith can go as well.
+- **The old stops on the road** are gone: the yard was Train, the surgeon Patch up, and hiring Recruit. The market became the bigger shop in decision 6, which mends too, so the smith went as well ([PATH.md](PATH.md)).
 
 **Can a run recover?** Yes, now always. However many people die in a fight you win, one rest makes you four again. A script played whole runs at the simulator's death rates. The road paid a recruit in a third of its fights and at every big one:
 
@@ -125,7 +125,7 @@ Not tested: a run of fights in a row, epithets, gear, or how much a matching tea
 
 *Not picked: the full shop at every break, or no shops.*
 
-**After these:** which items turn up. That waits for classes, houses and Past Lives, so items can mesh with them.
+**After these:** which items turn up. That is done: [packs](PACKS.md), [consumables](CONSUMABLES.md), [charms](CHARMS.md) and [relics](RELICS.md).
 
 ## The versions at a glance
 
@@ -207,15 +207,17 @@ Only the last column has the Warlord's bonus.
 
 **Fight 1 will need fine tuning.** The numbers are so small that a nudge matters: with three rivals at 0.7 instead of 0.65, both the noble with two others and the Warlord alone drop to 60%. At 0.65 the Warlord finds a three-rival fight 1 easy alone, which isn't the expert challenge we want.
 
-## What would have to change for the Core
+## What changed for the Core
 
-| Document | Now | Would become |
+All of these are done in the pages named, except the size of fight 1.
+
+| Document | Was | Became |
 |---|---|---|
 | TEAM.md | Two fighters picked from five | Same, two at the start |
 | TEAM.md | Buy fighters at the market | Done. Recruits come from the road or a rest |
-| CROWD.md, TEAMS.md | Four or five rivals in every fight | Three in fight 1, four by fight 3 |
-| PATH.md | Each fight has one fixed prize | Decided: the road shows a kind of reward, and you pick one of three |
+| CROWD.md, TEAMS.md | Four or five rivals in every fight | **Open:** three in fight 1, four by fight 3 (a proposal) |
+| PATH.md | Each fight has one fixed prize | Done: the road shows a kind of reward, and you pick one of three |
 | RUN.md | 40 coins a run go on new fighters | Done. Smaller purses, and coins never buy freedom |
-| HOUSES.md | One extra lesson per fighter per circuit | Must hold for every source of lessons. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
+| HOUSES.md | One extra lesson per fighter per circuit | Holds for every source of lessons. Without it, a lesson every break makes a champion by fight 4 and doubles the Warlord's bonus two fights early |
 
 **Still to test:** a small Warlord team spends the same eight picks on fewer people, so each one gets more. That could tip the balance back toward going alone.

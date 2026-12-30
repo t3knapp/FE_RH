@@ -2,7 +2,7 @@
 
 Tyler, 2026-12-28: "For variety we can develop some enemy team architypes as well as random teams to make it feel fresh ( long range fighters, big armor, mobility focused, all crit etc)"
 
-How these teams fight here doesn't depend on shoving, which is undecided. The combat rules are being designed separately, so details may move.
+How these teams fight here doesn't depend on shoving, which is undecided. The fight rules are in [LOW_BLOWS.md](LOW_BLOWS.md). Rivals who use tricks aren't designed yet, so the Coven and the Netters wait for that.
 
 ## Team types
 

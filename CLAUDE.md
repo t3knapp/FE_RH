@@ -115,22 +115,40 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 
 <!-- Fill in during the design session. Keep it short. -->
 
-**Project:** <name and one-line description>
+**Project:** The Roar (working title), a gladiator arena roguelike hack of Fire Emblem: The Sacred Stones (US, GBA), for Tyler to play on a phone.
 
-**Stack:** <language, framework, runtime versions>
+**Stack:** C against the headers of the `fireemblem8u` decomp, compiled with `agbcc` and put together by one Python build script. Python 3.11 or newer for tools and tests. Delivered as a UPS patch. The design tools in `devtools/` are plain Python with nothing to install.
 
-**Commands:**
+**Commands:** the hack has no code yet. Milestone 0 sets up the build, lint, format and type check commands, verifies them by running them, and writes them here. What exists today:
 
-- Install: `<command>`
-- Run: `<command>`
-- Test: `<command>`
-- Lint / format: `<command>`
-- Type check: `<command>`
+- Install: nothing to install for the simulator
+- Run: `cd devtools/fightsim && python3 encore.py` (its README lists every tool)
+- Test: `cd devtools/fightsim && python3 -m unittest` (about two minutes)
+- Lint / format: set in Milestone 0
+- Type check: set in Milestone 0
 
 **Layout:**
 
-- `<dir>/` - <what lives here>
+- `docs/DESIGN.md` - the design, its status, the behaviors (B-numbers) and the milestones
+- `docs/SIGNOFF.md` - what is left for Tyler to choose, and what the first real fight holds
+- `docs/arena/` - one page per system. `docs/arena/classes/` is generated, see its first lines
+- `docs/devtools/` - simulator reports, each with its method
+- `docs/log/` - one small file per session or milestone
+- `devtools/fightsim/` - the balance simulator and its tests. A design tool, not hack code
+- `spikes/` - spike code, never merged as it is
 
-**Conventions:** <naming, style, patterns specific to this project>
+**Conventions:**
 
-**Gotchas:** <non-obvious things that have tripped us up; add to this over time>
+- In design pages, **Decided** means Tyler said so, with the quote and date. Everything else is marked as a proposal.
+- Every simulator result states its control, what varied, the margin, the blind spots and what would count as balanced.
+- Plain words and short sentences in anything Tyler reads.
+- `docs/DECISIONS.md` has the newest entry on top.
+- Changes to documents alone don't run the tests in CI.
+
+**Gotchas:**
+
+- **Never commit or share a ROM, a patch, or any file from the game.** `.gitignore` blocks them. Check before every commit.
+- Never delete the branch `claude/project-thread-3jmiwd`. It holds the shelved siege prototype, which is also the reference for the build and test method.
+- The game has room for 49 new kinds of item, and the design uses 45. Count before adding one.
+- The game keeps one condition per unit. Several troubles at once need storage of our own.
+- All 127 class slots are taken. Each arena class takes over the slot of the class it looks like.

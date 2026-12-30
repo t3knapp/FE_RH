@@ -6,14 +6,14 @@ Tyler also chose the Warlord's power (stronger for each empty place, an ordinary
 
 **The order you get them in,** from Tyler, 2026-12-29: "I think warlord is a simple first house yeah. Then the beastmaster, standard bearer and crowdpleaser." Claude reads the last two as names for the support Lord's house, called the Banner until now, and the house that plays with the crowd.
 
-The Warlord is settled. **Everything else here is a proposal:** the other powers, burdens, builds and numbers.
+The Warlord is settled. **Everything else here is a proposal:** the other powers, burdens, builds and numbers. Tyler likes the ideas behind the Standard Bearer and the Beastmaster, and picked a direction for the Crowdpleaser.
 
 | House | The noble | The team | Power | Burden |
 |---|---|---|---|---|
 | **The Warlord** | A one-person army, or an ordinary Lord with a full team | Anything from nobody to three others | Stronger for each empty place | Every helper costs you strength |
 | **The Standard Bearer** | Fights in the middle of the team | Three others, of different classes from the noble | Teammates in the square around the noble have the noble's class power too | The noble has to be up front |
 | **The Beastmaster** | The keeper, and the only one with hands | You and up to three monsters | Beasts eat the gear you win and become it | What they eat is gone |
-| **The Crowdpleaser** | Open | Open | Plays with the roar | Being brainstormed on its own |
+| **The Crowdpleaser** | As safe as anyone | Three others, none with health of their own | The roar is the whole team's life, and carries over between fights | Every hit and everything you spend comes out of one bar ([direction](CROWDPLEASER.md)) |
 
 ## The same fighters, wanted for different reasons
 
@@ -70,6 +70,8 @@ Two helpers match a full team at every bout. One helper does too, except at bout
 **Casters are the natural enemy.** Alone, the noble wins only 6% to 32% against a team of them, depending on the bout, because the bonus doesn't raise resistance. That is worth keeping: it is a reason to bring someone, and the road map shows casters coming.
 
 Not simulated: nets, hazards, healing, charms, legend powers, coins and wounds. Healing should help a noble with one helper, and nets should hurt one alone, so test again once those exist.
+
+**Newer, and worse for going alone.** Those figures are single fights at full health. Over whole runs with steel as the floor, a Warlord alone wins about 15% of third fights and reaches fight 6 in about 6% of runs ([BOSS_SIMS.md](../devtools/BOSS_SIMS.md)). An expert challenge should be hard, but that looks closer to a dead end. The power is Tyler's and stays as it is. What could change is the first circuit's rivals for a team of one, and that is on [the list for Tyler](../SIGNOFF.md).
 
 **Builds players might drift to.** None of this is a rule.
 
@@ -384,7 +386,7 @@ The error is about 9 points, 11 at level 6. So the working claws are now 7, 10 a
 
 The error is 5 points at level 3, 7 for forms and packs at level 6, and about 9 for the steel test. The Raid loses something because the simulator has no pits for its Winged to fly over.
 
-Nobody has played this in a real game. All results: `docs/devtools/CLASS_SIMS.md`, once the simulator's pull request 14 is in.
+Nobody has played this in a real game. All results: [CLASS_SIMS.md](../devtools/CLASS_SIMS.md).
 
 ### What the items step has to provide
 

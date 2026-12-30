@@ -2,7 +2,7 @@
 
 Ten arenas, each exactly one phone screen (15 by 10 tiles), so you always see the whole fight and nobody spends three turns walking. Each one has a single trick you can learn, and every trick is shown a turn before it happens.
 
-**Newer: [five arenas you can play](BAD_FOOTING.md),** none of which need shoving. The sketches here lean on shoving, which is undecided.
+**Older sketches.** The arenas for version 1 are the [five you can play](BAD_FOOTING.md) and the [five boss stages](BOSS_STAGES.md), none of which need shoving. Tyler liked both sets. The ten sketches here lean on shoving, which is undecided, and wait for that choice. The Fire Lanes and the Cistern already have newer versions among the five.
 
 ![All ten arenas](arenas.png)
 

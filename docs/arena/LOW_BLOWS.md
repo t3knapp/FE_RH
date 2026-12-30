@@ -1,6 +1,6 @@
 # Low Blows
 
-**The combined fight rules, 2026-12-29. A proposal.** Tyler: "Demo is fine." Play it: [Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP). Pick four of six fighters.
+**The working fight rules, 2026-12-29.** Tyler: "Demo is fine." Play it: [Low Blows](https://claude.ai/artifact/UaXCUWbg23r8J5tM6gLArP). Pick four of six fighters.
 
 It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](COMBAT.md), [Dirty Tricks](DIRTY_TRICKS.md) and Bad Blood stay stored as they were played.
 
@@ -10,21 +10,23 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 | Traps, enchanted weapons, curses, three troubles | "Yeah dirty tricks sounds good" |
 | Off balance | "Keep off balance for now, we will try it out" |
 | Encore and sure criticals for roar | Accepted for version 1: "Yeah those seem fine for v1" |
-| Shoving | Left out of this set. Tyler hasn't decided |
+| Shoving | Out of version 1 |
 | Poison | Shelved: "idk if we keep it. Shelve the idea" |
 
 ## The rules in one place
 
 1. **Your whole team moves, then theirs.** Teams start close.
-2. **Attack minus defense,** down to 0. A bad roll is a graze for half. Four or more faster strikes twice.
+2. **Attack minus defense,** down to 0. An attack can miss (Tyler, 2026-12-30: "You should be able to miss."). The demo still has the older rule, a graze for half damage. Four or more faster strikes twice.
 3. **Everyone hits back once a turn.** Brace halves the next hit and keeps your balance.
 4. **Criticals** deal double. The chance is skill plus class, up to 75%.
-5. **Off balance:** a solid hit with the winning weapon, or on someone caught between two enemies. They can't hit back, and the next blow is 30 points likelier to be a critical, or certain for 3 roar. It ends when they are hit or move. It works on you too.
+5. **Off balance:** a hit with the winning weapon, or on someone caught between two enemies. They can't hit back, and the next blow is 30 points likelier to be a critical, or certain for 3 roar. It ends when they are hit or move. It works on you too.
 6. **Tricks:** the Trapper sets a trap and can still attack. The Enchanter and the Hexer do a trick **or** attack, as in the [class library](classes/classes.md).
 7. **Troubles:** held, burning, frozen, shocked, cracked, blinded, lured. The third different one undoes them for 14 damage, then they start clean. Burning is as it was in Dirty Tricks: 5 a turn for two turns, never adding up.
 8. **Encore:** once a turn, needs 4 roar and costs 3.
 
 **Roar:** as in [CROWD.md](CROWD.md), without the demand, gifts, coins and kneeling captains. One difference: here a sprung trap always pays. In the agreed rules it pays only if someone of yours attacked that turn.
+
+**With missing:** no grazes at all, and the chance to hit is the game's own (Tyler, 2026-12-30: "let's lean on the FE feeling for hit and miss % to start"). It is spelled out in [SIGNOFF.md](../SIGNOFF.md). An attack on someone off balance, held or frozen always hits. The results below were played with grazes and need a new run.
 
 ## Is it fair without poison?
 
@@ -47,7 +49,7 @@ All 15 possible teams, 40 fights each, up to 15 points of error:
 
 ## Not known yet
 
-- How it plays with a Lord on your side. Tyler wants one in new demos whenever the rivals have a captain. This one has a captain and no Lord.
+- This demo has a captain and no Lord. The later ones have both, as Tyler asked: [Full Voice](CHANTS.md), [Pocket Sand](POCKET_SAND.md), [Bad Footing](BAD_FOOTING.md) and [Main Event](BOSS_STAGES.md).
 - Whether it is fun, and whether off balance is noticed now that poison doesn't drown it out.
 - Rivals who use tricks. They don't yet.
 - The fixed damage of traps, fire and undoing still has to grow with the fighter.

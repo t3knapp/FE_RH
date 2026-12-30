@@ -8,11 +8,12 @@
 - **Unlocks are options, and some may be stronger:** "I think unlocks will give options and it's okay if some are stronger naturally".
 - **The first run is simple:** "I want the game to feel simple to start, showcasing the crowd mechanics and other core features. Maybe a few backgrounds and how to buy things in a first run. As you unlock you get weird houses, more specific weapons and characters to round it out."
 - **The order of the houses:** Warlord, Beastmaster, Standard Bearer, Crowdpleaser.
+- **About 11 runs to open everything,** for someone who wins about 1 run in 3. Tyler gave this a thumbs-up on 2026-12-29.
 - Some classes and the higher tier are locked. Vows, new arenas and twists, and small upgrades are in.
 - Champions from winning teams return as rare rivals leading a team, with a symbol on their name card and a small boost in stats and items over their team.
 - Patrons are optional side goals, with extra difficulty or a penalty for failing. They live in [RUN.md](RUN.md).
 
-**Everything else here is a proposal:** what is in the first run, the steps, the points and every challenge.
+**Everything else here is a proposal:** what is in the first run, the steps, how the points are split and every challenge.
 
 ## Rules
 
@@ -35,6 +36,9 @@
 | **[Consumables](CONSUMABLES.md)** | Vulnerary, Smelling Salts, Elixir, Caltrops, Whetstone, Bouquet, Pure Water | Six more |
 | **[Relics](RELICS.md)** | Garm, Siegmund, Audhulma, Nidhogg, Excalibur | Six more, each behind a challenge |
 | **[Chants](CHANTS.md)** | Boo, Showstopper, Headliner, Switch, Loyal Crowd, Underdogs | Six more |
+| **[Charms](CHARMS.md)** | Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose, and the ones inside first run packs | The Yoke, Tall Plume, Unfinished Book, Broken Chain |
+| **[Bosses](BOSSES.md)** | The Collector, the Twins and the Favorite, in that order | The Beast Pit, the Old Champion |
+| **Arenas** | The [five](BAD_FOOTING.md), by circuit, and a [stage](BOSS_STAGES.md) for each boss | None are locked |
 
 - **The crowd is all there from fight 1:** the roar, the verdict, encores and sure criticals.
 - **Buying things:** the free Chant comes after fight 1 in your very first run, so there is less to pick before anyone has swung a sword. Every rest sells basics, and the first big shop comes before fight 3.
@@ -54,12 +58,12 @@ Each step has one headline, and brings the small things that suit it.
 | 2 | 5 | **The Beastmaster**, a house | Raw Steak |
 | 3 | 6 | **Thief**, a past | Two fighters who have it, Junk Heap pack |
 | 4 | 7 | **Hexer**, a class | Troublemakers pack, Firebomb, the Chant Stagehands |
-| 5 | 8 | **The Standard Bearer**, a house | Hoplon Shield, Standards fights |
-| 6 | 8 | **Brawler**, a past | Two fighters who have it, Death Wish pack, Firewater, the Chant Scars |
+| 5 | 8 | **The Standard Bearer**, a house | Hoplon Shield, the charm Tall Plume, Standards fights |
+| 6 | 8 | **Brawler**, a past | Two fighters who have it, Death Wish pack, Firewater, the Chant Scars, the charm the Yoke |
 | 7 | 8 | **No Escape**, a pack | Smoke Bomb, the Chant Trap Gallery |
 | 8 | 8 | **Enchanter**, a class | Powder Keg, Endurance fights |
 | 9 | 9 | **The Crowdpleaser**, a house | Re-enactment fights |
-| 10 | 9 | **Scholar**, a past | Two fighters who have it, Turncoats pack |
+| 10 | 9 | **Scholar**, a past | Two fighters who have it, Turncoats pack, the charm Unfinished Book |
 | 11 | 9 | **Priest**, a past | Two fighters who have it, Grave Goods pack |
 
 **Why this order**
@@ -104,6 +108,17 @@ Opening a relic means it can turn up. You still have to win it from an elite.
 | **Arm Me** | Win a fight whose last blow comes from a weapon picked up off the sand |
 | **Season Tickets** | Win a big fight without spending any roar |
 
+### A charm
+
+| Charm | Challenge |
+|---|---|
+| **Broken Chain** (stronger for each captain spared) | Spare every captain you beat in one circuit |
+
+### Bosses
+
+- **The Beast Pit** can turn up from your second run. The very first run's three bosses are fixed, so it teaches the crowd one step at a time.
+- **The Old Champion** needs a run you have won with at least one other fighter ([BOSSES.md](BOSSES.md)).
+
 ### Characters
 
 Four special fighters. Names and faces come with the list of fighters.
@@ -125,7 +140,7 @@ Four special fighters. Names and faces come with the list of fighters.
 | Win your first run | The hall of champions, vows, quarters, twists and that noble's testimony |
 | Win with each other noble | Their testimony |
 
-Arenas aren't locked. You meet them as you reach the city and the capital ([ARENAS.md](ARENAS.md)).
+Arenas aren't locked. You meet them as you reach the city and the capital ([BAD_FOOTING.md](BAD_FOOTING.md)).
 
 ## The hall of champions
 
