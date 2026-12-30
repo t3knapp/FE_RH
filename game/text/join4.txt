@@ -1,0 +1,142 @@
+# What became of everyone when a run is over: src/join4.c. One line each, 34 letters at most
+
+## FATE_WARLORD
+The house has its name back.
+
+## FATE_STANDARD_BEARER
+The banner flies from the gate.
+
+## FATE_BEASTMASTER
+Opened every cage on the way out.
+
+## FATE_CROWDPLEASER
+They still shout that name.
+
+## FATE_ORSA
+Bought back the dock. All of it.
+
+## FATE_KESH
+Fights on stage again. For fun.
+
+## FATE_WICK
+Still throws knives. Never misses.
+
+## FATE_TEVAL
+Wrote home, and was forgiven.
+
+## FATE_YSTRA
+Teaches children to shoot apples.
+
+## FATE_SEN
+Strung a rope across the harbor.
+
+## FATE_VEY
+Has a ship now, and no captain.
+
+## FATE_MOTH
+Runs a bakery. It is very warm.
+
+## FATE_BRAM
+Put up a tent. The crowd came.
+
+## FATE_CORIN
+Sails under no flag at all.
+
+## FATE_BERRIN
+Beat the admiral, and went home.
+
+## FATE_MIREL
+Opened a surgery by the gate.
+
+## FATE_IDRIS
+Never marched in step again.
+
+## FATE_NETTLE
+Keeps a wood where all may hunt.
+
+## FATE_SABRA
+Saw all of this coming.
+
+## FATE_ROOK
+Runs a school for quick hands.
+
+## FATE_TULLY
+Sells each sword only once now.
+
+## FATE_QUILL
+Was let back into the library.
+
+## FATE_CAEL
+Still asks. Now people answer.
+
+## FATE_VESPER
+Wrote a better book.
+
+## FATE_DUNMAR
+Free twice. This time it held.
+
+## FATE_MARREK
+Speaks at every grave they owe.
+
+## FATE_ASH
+Was not the last one left.
+
+## FATE_LARK
+Sings, and paid for the plate.
+
+## FATE_BRAMBLE
+Sleeps by the fire, and bites.
+
+## FATE_RAKE
+Runs with a pack in the hills.
+
+## FATE_NEEDLE
+Spun a web across the gate.
+
+## FATE_VELVET
+Lives in the noble's wardrobe.
+
+## FATE_OLD_TAM
+Went back to the grave, rested.
+
+## FATE_MOURN
+Guards a churchyard. Gently.
+
+## FATE_RATTLE
+Joined a band. Plays the ribs.
+
+## FATE_CROOK
+Dug a hole and lay down, content.
+
+## FATE_GAZE
+Watches the sea. Never blinks.
+
+## FATE_WISP
+Lights the road for travelers.
+
+## FATE_GALE
+Was last seen above the clouds.
+
+## FATE_SOOT
+Nests on the arena's roof.
+
+## FATE_TUSK
+Pulls a plow, when it likes.
+
+## FATE_BELLOW
+Can be heard three valleys away.
+
+## FATE_CAPTAIN
+Burned the captain's sash.
+
+## FATE_FELL_LAST
+Fell with the gate in sight.
+
+## FATE_FELL
+Lies under the sand.
+
+## FATE_CHAINS
+Back in chains, for now.
+
+## FATE_SOLD
+Sold to another house.

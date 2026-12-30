@@ -2,10 +2,14 @@
 
 import unittest
 
+from fighting import Fight
 from keeping import BeastFight
+from resting import Page, page, too_long
 from test_moving import Moving, ring
+from test_run import RunTest
+from test_teams import RoadTest
 
-from game import HOUSES, symbol
+from game import CHARACTER, HOUSES, TITLE, UNIT, names, symbol
 
 HOUSE = 7  # in struct Run
 OUT = 0x9  # hidden, not on the sand
@@ -118,6 +122,114 @@ class FloorsAndHouses(Moving, BeastFight):  # type: ignore[misc]
         found = {(x, y) for y in range(10) for x, c in enumerate(game.read(game.u32(rows + 4 * y), 15)) if c < 120}
         game.press("B", 40)
         return found
+
+
+class WayOut(RunTest):
+    """B33: winning the last bout frees the noble and everyone who lives, and the page says what became of each."""
+
+    def finish(self, won: int, house: str = "", dead: tuple[str, ...] = ()) -> Page:
+        """Wins the bout, or loses it if the noble is among the dead, up to the last page"""
+        self.game = Fight()
+        self.addCleanup(self.game.close)
+        self.game.wait(TITLE)
+        self.game.start_run(1, "ROAD", won, house=house)
+        self.to_fight()
+        game = self.game
+        for who in dead:
+            game.write(game.unit_address(who) + 12, b"\5\0\0\0")
+        if "lord" not in dead:
+            for unit in list(game.units("red")):
+                game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+        who = "lord" if "lord" not in dead else "kesh"
+        game.act(who, game.unit(who).at)
+        for _ in range(60):
+            seen = page(game)
+            if seen:
+                return seen
+            game.press("A", 10)
+        raise AssertionError("the run ended without a word")
+
+    def fates(self, seen: Page) -> dict[str, str]:
+        found = {}
+        for _ in range(seen.count):
+            now = page(self.game)
+            assert now
+            found[now.row.split()[0]] = now.about[2]
+            self.assertEqual(too_long(self.game), [])
+            self.game.press("D", 6)
+        return found
+
+    def test_b33_everyone_who_lives_goes_free_and_each_has_an_end(self) -> None:
+        for house in HOUSES[1:]:
+            with self.subTest(house):
+                seen = self.finish(8, house)
+                self.assertIn("free", seen.title)
+                found = self.fates(seen)
+                self.assertGreaterEqual(len(found), 3)
+                self.assertEqual(len(set(found.values())), len(found), found)
+                self.assertTrue(all(found.values()), found)
+                self.game.wait(60)
+                self.game.screenshot(f"join4_free_{house}")
+                self.game.close()
+
+    def test_b33_whoever_falls_in_the_last_bout_does_not_go(self) -> None:
+        found = self.fates(self.finish(8, dead=("kesh",)))
+        self.assertIn("Fell", found["Kesh"])
+        self.assertNotIn("Fell", found["Orsa"])
+
+    def test_b33_nobody_goes_free_from_a_lost_run(self) -> None:
+        seen = self.finish(4, dead=("lord", "orsa"))
+        self.assertIn("ends", seen.title)
+        found = self.fates(seen)
+        self.assertEqual(found["Orsa"], found[seen.rows[0].split()[0]], "both are dead")
+        self.assertIn("Sold", found["Kesh"])
+
+    def test_b33_every_fighter_has_words_that_fit(self) -> None:
+        """All who can be on a team, one after another in Kesh's place"""
+        self.finish(8)
+        people = {n: k for k, n in names()["constants"].items() if k.startswith("PID_")}
+        said = {}
+        self.game.press("D", 6)
+        roster = [
+            n for n, name in people.items() if f"MSG_FATE_{name[4:]}" in names()["constants"] and name != "PID_CAPTAIN"
+        ]
+        self.assertEqual(len(roster), 24 + 14)
+        at = self.game.unit_address_of(2)
+        for person in roster:
+            self.game.write(at, (symbol("gCharacterData") + (person - 1) * CHARACTER).to_bytes(4, "little"))
+            self.game.press("D", 6)
+            self.game.press("U", 6)
+            now = page(self.game)
+            assert now
+            self.assertEqual(too_long(self.game), [])
+            said[person] = now.about[2]
+        self.assertEqual(len(set(said.values())), len(roster))
+
+
+class CaptainsAndTheBar(RoadTest):
+    """The Crowdpleaser against teams with a trait or a captain with an epithet (B55, B100)"""
+
+    house = "CROWDPLEASER"
+
+    def test_b100_showmen_cost_one_roar_but_never_the_last(self) -> None:
+        seed, bout, place = next(
+            (seed, bout, place)
+            for seed in range(1, 200)
+            for bout in (4, 5)
+            for place in range(3 * (bout - 4), 3 * (bout - 3))
+            if self.ask(seed, bout, place).trait == "SHOWMEN"
+        )
+        for left, begins in ((9, 8), (1, 1)):
+            with self.subTest(left=left):
+                game = Fight()
+                self.addCleanup(game.close)
+                game.wait(TITLE)
+                game.start_run(seed, "READY", bout - 1, place, house=self.house)
+                game.wait_for_turn()
+                game.call("Bar_BoutEnds")
+                game.write(game.place("gBar") + 1, bytes([left]))
+                game.call("Bar_BoutBegins")
+                self.assertEqual(game.read(game.place("gCrowd"), 1)[0], begins)
 
 
 if __name__ == "__main__":

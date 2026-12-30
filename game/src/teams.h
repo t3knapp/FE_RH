@@ -15,4 +15,6 @@ void Team_CaptainFinished(int person);
 /* What else to say in place of a message about the captain, for Words_GetInBuffer */
 int Team_Words(int message);
 
+bool Teams_AreShowmen(void); /* the crowd likes them: 1 roar less to begin with */
+
 #endif

@@ -229,7 +229,9 @@ class Traveller(Player):
                 game.animations_off()
             if game.won == self.start + 3:
                 return f"through, with {len(list(game.units('blue')))} of ours"
-            if self.lives_off_the_roar() and self.left and game.roar not in (self.left, min(10, self.left + 4)):
+            stolen = game.call("Teams_AreShowmen") & 1 if self.lives_off_the_roar() else 0
+            starts = [max(1, roar - stolen) for roar in (self.left, min(10, self.left + 4))]
+            if self.lives_off_the_roar() and self.left and game.roar not in starts:
                 raise Oddity(f"{self.left} roar was left, and now there is {game.roar}")
             if self.start and game.won == self.start:
                 self.arm()

@@ -7,6 +7,7 @@
 #include "houses.h"
 #include "loot.h"
 #include "relics.h"
+#include "teams.h"
 #include "weapons.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -116,6 +117,10 @@ void Bar_BoutBegins(void)
 
     gBar.guards = 0;
     gCrowd.roar = Bar_Left();
+
+    if (Teams_AreShowmen() && gCrowd.roar > 1) /* the last one can't be taken before anything has happened */
+        gCrowd.roar--;
+
     gBar.dipped = gCrowd.roar < ROAR_GIFT;
 
     for (i = 0; i < TEAM_MOST; i++)

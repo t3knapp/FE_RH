@@ -62,6 +62,8 @@ bool Pay_Say(char * to)
 
 /* ---------------------------------------------------------------- the end of a run */
 
+void Fate_Say(struct Unit * unit);
+
 static int End_Count(void)
 {
     return gRun.size;
@@ -99,6 +101,8 @@ static void End_About(int row)
     SayLine(1);
     Say(MSG_END_SPARED);
     SayNumber(gSparedCount);
+    SayLine(2);
+    Fate_Say(Team_Get(row));
 }
 
 static int End_Pick(ProcPtr proc, int row)
@@ -108,6 +112,7 @@ static int End_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageEnd = {
     .sayTitle = End_Title,
+    .tall = TRUE,
     .count = End_Count,
     .row = End_Row,
     .about = End_About,
