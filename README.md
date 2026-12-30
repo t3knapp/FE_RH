@@ -10,6 +10,10 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 
 > **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The name and the balance can still change too.
 
+## Installation
+
+Download: [the-colosseum-v1.0.ups](https://github.com/t3knapp/FE_RH/releases/tag/v1.0), a patch for the US version of Fire Emblem: The Sacred Stones. It is not a game by itself, and no ROM is included.
+
 ## Features
 
 - **The crowd is a third player.** Bold play makes it roar and waiting makes it go quiet. Spend the roar on an extra move or a sure critical, or save it, because it takes a loud crowd to spare your fallen.
@@ -33,7 +37,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 
 ## A fan project
 
-This is an unofficial, free, personal fan project. It is not affiliated with or endorsed by Nintendo or Intelligent Systems, who own Fire Emblem and its art. There are no game files here, no ROM and no patch, so please don't add any. The two screenshots above are the only pictures of the game.
+This is an unofficial, free, personal fan project. It is not affiliated with or endorsed by Nintendo or Intelligent Systems, who own Fire Emblem and its art. There is no ROM here and no link to one, so please don't add any. The two screenshots above are the only pictures of the game.
 
 ## Credits
 

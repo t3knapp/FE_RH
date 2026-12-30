@@ -152,7 +152,7 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 
 **Gotchas:**
 
-- **Never commit or share a ROM, a patch, or any file from the game.** `.gitignore` blocks them. Check before every commit.
+- **Never commit a ROM, a patch, or any file from the game, and never share a ROM.** `.gitignore` blocks them. A finished version's patch goes on the GitHub releases page, by Tyler's hand. Check before every commit.
 - Never delete the branch `claude/project-thread-3jmiwd`. It holds the shelved siege prototype, which is also the reference for the build and test method.
 - The game has room for 49 new kinds of item, and the design uses 45. Count before adding one.
 - The game keeps one condition per unit. Several troubles at once need storage of our own.
