@@ -85,6 +85,25 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 2c Loot, captains, the Collector
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How do you pick something up? | End a move on it. Or choose Take first, which is free, and then strike with it | Without Take, a weapon could never be used on the turn you reach it | Easy |
+| What do people drop when they fall? | Rivals drop all they carry. Yours drop the weapon in their hand | Rivals only have what they fight with. Yours keep their potions if they live | Easy |
+| Your fighter falls, the crowd lets them live, and nobody took their weapon. Is it lost? | No, they get it back when the bout is over | Being spared shouldn't cost the weapon too | Easy |
+| Do ordinary rivals pick things up? | Only the crowd's gift | A race for the gift is fun. Rivals who swap weapons all fight are only confusing | Easy |
+| What is the gift at 8 roar? | A silver weapon that somebody of yours can use, with 10 uses. One time in three an Elixir with 1 use | Strong enough to run for, but not for a whole run | Easy: numbers |
+| Finishing a captain pays 2 roar. Also when you only hit back, or a pillar did it? | Yes, always | The page doesn't tell them apart | Easy |
+| A captain and your fighter fall under the same pillar. Who is first? | The captain, so finishing them can bring the roar that saves yours | It is the kinder order | Some work |
+| What does a spared captain do for you later? | We remember them, and a fighter who owes you spares the first of yours they bring down. **But nobody brings them back yet** | They need a place in a later circuit's teams, which piece 4c makes | Later piece |
+| Where does a captain's bout turn up? | Nowhere on the road yet, only in a test fight. All bouts of a run are melees | The road map has to show it, and 4a brings the other bout types | Later piece |
+| How many glass cases? | Five | The demo had four, but the rule says up to five weapons | Easy: draw the map |
+| How much does each weapon add for the Collector? | 1 in the first big fight, 2 later | [BOSSES.md](arena/BOSSES.md) says so. The demo had 3 | Easy: two numbers |
+| Your hands are full and you step on a thrown weapon. Then? | It goes out of the arena | So being there first always counts. Not for what your own people dropped | Easy |
+| You hold several of the crowd's weapons after the win. Which one stays? | You choose the kind | As in BOSSES.md. A gift for 8 roar doesn't count, you keep that | Easy |
+| What if a captain gets caught in one snare after another? | From the second on, it holds them only for the turn they are in | From the demo's boss stages: one Trapper held the Collector for ten turns | Easy |
+| Only the Collector is built so far, and no boss may come twice. Who leads the other two big fights? | An ordinary strong team, "Their best", in any arena | The four others come with piece 4b | Later piece |
+| Older tests brought a captain down and didn't expect to be asked | Their setup now makes that captain an ordinary rival. What they check is the same | The question holds the game up until you answer | Say so if you want to be asked after all |
+
 ## Join 2
 
 ## 3a Levels and classes
