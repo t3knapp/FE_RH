@@ -1,0 +1,15 @@
+# Tricks and troubles. docs/arena/LOW_BLOWS.md and docs/arena/DIRTY_TRICKS.md have the rules.
+
+# The first circuit's. Those that say so grow by the two at the end
+[numbers]
+UNDONE_DAMAGE = 14 # grows
+BURNING_DAMAGE = 5 # grows. A turn, for two turns
+SHOCKED_DAMAGE = 5 # grows
+SHOCKED_REACH = 2 # tiles that a spark jumps
+CRACKED_DAMAGE = 5
+SINGE_DAMAGE = 2 # a Mage's own burn, once
+ENCHANTED_DAMAGE = 2
+ENCHANTED_HITS = 2
+TRICK_REACH = 3
+HARM_CIRCUIT_2 = 150 # in hundredths of the first
+HARM_CIRCUIT_3 = 200
