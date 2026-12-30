@@ -64,7 +64,10 @@ class RunTest(unittest.TestCase):
                 return
             seen = page(self.game) if self.step in ("LEVEL", "REWARD", "REST", "SHOP", "NAME") else None
             if seen:
-                last = next((text for text in ("Go on", "That's everyone") if text in all_rows(self.game)), seen.row)
+                last = next(
+                    (text for text in ("Go on", "That's everyone", "Leave it behind") if text in all_rows(self.game)),
+                    seen.row,
+                )
                 pick(self.game, last)
             self.game.wait(10)
         raise AssertionError(f"never came to {step}, but to {self.step}")
@@ -268,6 +271,7 @@ class Map(RunTest):
                 self.assertEqual(rivals, road.rivals)
                 self.assertEqual([u.max_health for u in game.units("red")], road.health)
                 self.assertEqual(game.read(symbol("gPlaySt") + 14, 1)[0], road.arenas[place])
+                self.assertEqual(game.read(game.place("gDemand"), 1)[0], road.stops[place][5])
                 game.close()
 
     def test_b3_fighters_are_only_shown_for_the_next_round(self) -> None:
@@ -333,9 +337,14 @@ class Between(RunTest):
         game.write(game.unit_address("orsa") + 0x14, b"\x0b")  # 11 power
         game.write(game.unit_address("orsa") + 31, b"\3")  # 3 uses left
         self.win()
+        self.wait_for("ROAD")
+        rested = game.unit("orsa")  # a level and some rest may have come in between
+        self.assertLess(rested.health, rested.max_health)
+        self.assertGreaterEqual(rested.stats[0], 11)
         self.to_fight()
         orsa = game.unit("orsa")
-        self.assertEqual((orsa.health, orsa.stats[0], orsa.items[0][1]), (7, 11, 3))
+        self.assertEqual(orsa.items[0][1], 3)
+        self.assertEqual((orsa.health, orsa.stats), (rested.health, rested.stats))
         self.assertEqual(self.won, 1)
         self.assertEqual(game.turn, 1)
 
@@ -393,15 +402,77 @@ class Between(RunTest):
         self.wait_for("HOUSE")
         self.assertEqual(self.won, 0)
 
-    def test_b67_the_first_rivals_are_scaled_down(self) -> None:
-        """The simulator's captain of circuit 1 has 26 health before scaling, and a kind changes it by 5 at most."""
-        self.begin(step="ROAD")
-        self.wait_for("ROAD")
-        self.assertLessEqual(abs(self.look_at(0).health[0] - 26 * 0.64), 6)
-        self.game.close()
-        self.begin(step="ROAD", won=2)
-        self.wait_for("ROAD")
-        self.assertLessEqual(abs(self.road().health[0] - 26 * 1.44), 6)
+    def test_b67_one_setting_scales_every_rival_of_the_first_bout(self) -> None:
+        """Health, attack, speed and defense, from the simulator's tables and what makes each kind different."""
+        kinds = {  # health, attack, speed, defense, and what iron does
+            "rival_blade": (-1, -1, 2, -1, 5),
+            "rival_brute": (2, 2, -1, 0, 8),
+            "rival": (0, 0, 0, 1, 7),
+            "rival_guard": (4, 0, -2, 3, 7),
+            "rival_archer": (-3, 0, 0, -1, 6),
+            "rival_caster": (-4, -1, 0, -2, 5),
+            "rival_runner": (-3, -2, 3, -1, 5),
+        }
+        jobs = {}  # a captain's kind shows in their class
+        scale = constant("FIGHT_1_STRENGTH") / 100
+        self.assertLessEqual(abs(scale - 0.65), 0.011)
+        captains = 0
+        for seed in (1, 2, 3):
+            for stop in range(3):
+                game = self.begin(seed, "READY", stop=stop)
+                self.to_fight()
+                rivals = list(game.units("red"))
+                for u in rivals[1:]:
+                    jobs[u.job] = next(kind for kind in kinds if constant(f"PID_{kind.upper()}") == u.person)
+                for i, u in enumerate(rivals):
+                    if u.job not in jobs:
+                        continue
+                    captains += i == 0
+                    row = (26, 13, 6, 5) if i == 0 else (20, 10, 4, 3)
+                    *shape, might = kinds[jobs[u.job]]
+                    if u.items[0][0] in STEEL.values():
+                        might += 3
+                    health, attack, speed, defense = (
+                        max(0, int(n * scale + 0.5) + more) for n, more in zip(row, shape, strict=True)
+                    )
+                    with self.subTest(seed=seed, stop=stop, who=jobs[u.job], captain=i == 0):
+                        self.assertLessEqual(abs(u.max_health - health), 1)
+                        self.assertLessEqual(abs(u.stats[0] + might - max(attack, might)), 1)
+                        self.assertEqual((u.stats[2], u.stats[3]), (speed, defense))
+                game.close()
+        self.assertGreater(captains, 3)
+
+    def test_b11_a_fifth_who_watches_does_not_keep_a_lost_bout_going(self) -> None:
+        """The noble fell and was spared, and nobody else on the sand can fight."""
+        game = self.begin(step="READY")
+        kesh = game.read(game.unit_address("kesh"), UNIT)
+        for slot, who in ((4, "VEY"), (5, "SEN")):
+            person = symbol("gCharacterData") + (constant(f"PID_{who}") - 1) * 52
+            unit = struct.pack("<I", person) + kesh[4:11] + bytes([slot]) + kesh[12:]
+            game.write(symbol("gUnitArrayBlue") + (slot - 1) * UNIT, unit)
+        game.write(game.place("gRun") + 8, b"\5")
+        self.to_fight()
+        self.assertEqual(len(self.team()), 5)
+        game.write(game.place("gCrowd"), b"\x0a")  # they will spare anyone
+        x, y = game.unit("lord").at
+        for who in ("orsa", "kesh", "vey"):
+            at = game.unit(who).at
+            game.write(game.u32(game.u32(symbol("gBmMapUnit")) + 4 * at[1]) + at[0], b"\0")
+            game.write(game.unit_address(who) + 12, b"\x09\0\0\0")
+            game.set(who, health=0)
+        game.set("lord", health=1)
+        captain = next(u for u in game.units("red"))
+        self.assertEqual(captain.person, constant("PID_CAPTAIN"))
+        game.stand("captain", (x - 1, y))
+        game.set("captain", power=30, skill=31, health=60, max_health=60, defense=31)
+        game.point(*game._empty_spot())
+        game.press("A", 40)
+        game.choose("End")
+        for i in range(120):
+            if game.message in ("BOUT_LOST", "BOUT_WON") or game.turn > 1:
+                break
+            game.press("A" if i % 3 == 0 else "B", 15)
+        self.assertEqual((game.message, game.turn), ("BOUT_LOST", 1))
 
 
 class SwitchingOff(RunTest):
@@ -459,6 +530,19 @@ class SwitchingOff(RunTest):
 
 
 class Placing(RunTest):
+    def test_the_arena_fades_in_whole(self) -> None:
+        """As test_join1 asks of the first fight: nobody and no roar over black."""
+        from PIL import Image
+
+        self.begin(step="READY")
+        for i in range(60):
+            self.game.wait(3)
+            with Image.open(self.game.screenshot("run_opening")) as picture:
+                grey = picture.convert("L").histogram()
+            if any(grey[64:]):
+                self.assertGreater(sum(grey[1:]), sum(grey) / 2, f"{i * 3} frames in")
+        self.assertTrue(self.game.find_proc("sProc_Place"))
+
     def aim_at(self, spot: tuple[int, int]) -> None:
         for _ in range(8):
             proc = self.game.find_proc("gProcScr_TargetSelection")

@@ -83,9 +83,10 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
-| **We changed a test. Is that fine?** Your rules say to stop and tell you first | A test of losing, `test_the_run_ends_when_the_noble_falls_last`, counted 9 people after pressing Start again. Now it checks that a fresh bout is on: turn 1, everyone alive and at full health | Start used to open one fixed fight of 9 people. It now opens a new run, with 6 or 7 | Easy |
-| What does a noble with a lance, axe or bow look like? | The class that carries that weapon, with the noble's own numbers | The original can only draw a Lord with a sword. The next step is art, or the noble's classes in 3a | Needs art |
+| **We changed two tests. Is that fine?** Your rules say to stop and tell you first | One about how the first arena fades in now asks for that fight by name, and checks the same as before. One about losing, `test_the_run_ends_when_the_noble_falls_last`, counted 9 people after pressing Start again. It now checks that a fresh bout is on: turn 1, everyone alive and at full health | Start used to open one fixed fight of 9 people. It now opens a new run, with 6 or 7 | Easy |
+| What does a noble with a lance, axe or bow look like? | The class that carries that weapon, with the noble's own numbers. Only how far they walk and how heavy they are come from that class | The original can only draw a Lord with a sword. The next step is art, or the noble's classes in 3a | Needs art |
 | Which arenas can turn up where? | Any of the five in any circuit. The big bout is always in the Trophy Hall | Only the Colonnade works fully so far. 4a makes the others' floors move | Easy |
+| May the map show an arena twice in a circuit? | Yes, in the second round, but no road leads through it twice | Five road arenas can't fill six stops. You never fight in one twice in a circuit | Needs a sixth arena |
 | Which teams can turn up? | Four team types and two scratch teams a circuit: Long Reach, Iron Wall, the Pack, the Killers | The other types need classes and tricks of wave 3 and 4 | 4c does it |
 | How gentle is the very first round? | No blood bout, no danger 2 and no Killers | A run shouldn't end on its first choice | Easy |
 | How many rivals? | Three in bouts 1 and 2, four from bout 3. One more for danger 2 or 3. A blood bout's captain is 15% stronger too | Your sign-off list says three, then four. PATH.md says "one more enemy" | Easy |
