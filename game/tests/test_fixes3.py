@@ -98,7 +98,6 @@ class Names(BuildTest):
                 self.assertEqual(self.names(fight), names)
                 self.assertEqual(fight.read(fight.place("gNamedLast"), 1)[0], 1 - named_last)
 
-
     def test_b25_a_missed_closer_comes_with_the_next_last_blow(self) -> None:
         """Three running, but the third fell in a bout without names"""
         fight = self.run_bout()
