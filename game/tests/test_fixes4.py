@@ -161,6 +161,25 @@ class FirstTurn(Rivals):
         self.assertGreater(between(game.unit("rival").at, (3, 8)), reach)
         self.assertLess(game.unit("rival").at[0], 13, "as near as that lets them")
 
+    def test_b79_out_of_reach_of_everything_we_carry(self) -> None:
+        game = self.fight(orsa=(3, 8), lord=(1, 1), rival=(13, 8))
+        two = bytes([constant("ITEM_AXE_STEEL"), 30, constant("ITEM_AXE_HANDAXE"), 20])
+        game.write(game.unit_address("orsa") + 30, two.ljust(10, b"\0"))
+        reach = self.reach_of(game, "orsa") + 1
+        game.end_turn()
+        self.assertGreater(between(game.unit("rival").at, (3, 8)), reach)
+
+    def test_b79_a_healer_with_nobody_to_heal_holds_back_too(self) -> None:
+        game = self.fight(lord=(3, 8), rival=(13, 7), rival_brute=(12, 8))
+        healer = game.unit_address("rival_brute")
+        table = symbol("gClassData") + (job("Surgeon") - 1) * 84
+        game.write(healer + 4, table.to_bytes(4, "little"))
+        game.write(healer + 0x28, game.read(table + 0x2C, 8))
+        game.write(healer + 30, bytes([constant("ITEM_STAFF_HEAL"), 30]).ljust(10, b"\0"))
+        reach = self.reach_of(game, "lord")
+        game.end_turn()
+        self.assertGreater(between(game.unit("rival_brute").at, (3, 8)), reach)
+
     def test_b79_only_on_the_first_turn(self) -> None:
         game = self.fight(lord=(3, 8), rival=(13, 8))
         reach = self.reach_of(game, "lord")
@@ -333,7 +352,7 @@ class Pages(Keeper):
         self.hand_out(item("LANCE_SILVER"))
         seen = go_to(self.game, self.who(self.hound).title())
         self.assertIn("is gone for good", " ".join(seen.about))
-        self.assertIn("Shellcracker" if "Shell" in " ".join(seen.about) else ":", " ".join(seen.about))
+        self.assertIn("Brute: 3 more damage", " ".join(seen.about))
         self.assertIn("Claws", " ".join(seen.beside))
         self.assertIn(" to ", " ".join(seen.beside))
         self.assertEqual(too_long(self.game), [])
@@ -436,6 +455,17 @@ class NoHealth(Bar):
                     self.assertEqual(too_long(game), [])
                     game.press("D", 6)
                 game.screenshot(f"fixes4_no_health_{step.lower()}")
+                game.close()
+
+    def test_b1_whoever_is_on_offer_has_their_health(self) -> None:
+        for house, says in (("STANDARD_BEARER", "Health"), ("BEASTMASTER", "Health"), ("CROWDPLEASER", "Shrugs off")):
+            with self.subTest(house):
+                game = self.run_from("FIGHTERS", house=house)
+                seen = wait_page(game)
+                words = next(line for line in seen.beside if says in line)
+                self.assertGreater(int(words.split()[-1]), 0, words)
+                self.assertEqual(too_long(game), [])
+                game.screenshot(f"fixes4_on_offer_{house.lower()}")
                 game.close()
 
     def test_b100_a_staff_talks_of_guarding(self) -> None:
