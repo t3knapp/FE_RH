@@ -77,6 +77,8 @@ class Moves(BuildTest):
         fight.order("Chant", "Arm Me")
         fight.press("A", 40)
         self.assertEqual(fight.roar, 4)
+        fight.wait(60)
+        fight.press("A", 60)  # the crowd says what it throws
         self.assertFalse(SILVER & set(fight.read(fight.place("gSand"), 14 * 8)[::8]))
         fight.pass_turn("miss", "miss")
         self.assertTrue(SILVER & set(fight.read(fight.place("gSand"), 14 * 8)[::8]))
@@ -146,7 +148,7 @@ class Cheaper(BuildTest):
         self.assertEqual(40 - fight.health("rival"), 2 * damage)
 
     def test_b94_the_loyal_crowd_saves_at_four(self) -> None:
-        for chant, lives in (("LOYAL_CROWD", True), ("SCARS", False)):
+        for chant, lives in (("LOYAL_CROWD", True), ("BOO", False)):
             with self.subTest(chant):
                 fight = self.duel(kesh={"health": 1})
                 fight.chants(chant)

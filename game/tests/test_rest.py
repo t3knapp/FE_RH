@@ -7,7 +7,7 @@ import unittest
 from fighting import Fight
 from resting import Rest, all_rows, coins, go_to, hold, pick, rack, wait_page, wait_past
 
-from game import TITLE, UNIT, Unit, constant, symbol
+from game import STEPS, TITLE, UNIT, Unit, constant, symbol
 
 STEEL_SWORD, STEEL_AXE = 0x03, 0x20
 VULNERARY = 0x6C
@@ -101,7 +101,7 @@ class Levels(Resting):
 
     def to_next_level(self, game: Rest) -> None:
         """The run goes back a screen, with one more bout won."""
-        game.write(game.place("gRun") + 4, bytes([4, 2]))
+        game.write(game.place("gRun") + 4, bytes([STEPS.index("WON"), 2]))
         self.leave_lessons(game)
         wait_page(game, "Growing")
 

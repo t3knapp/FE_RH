@@ -251,7 +251,6 @@ static void GoAgain(struct Unit * unit)
     int costs = Chants_EncoreCosts(unit);
 
     gCrowd.encoreUsed = TRUE;
-    Tell_encore(unit);
 
     unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED | US_HAS_MOVED_AI);
     RefreshUnitSprites();
@@ -259,6 +258,7 @@ static void GoAgain(struct Unit * unit)
     PlaySoundEffect(SONG_5A);
 
     Crowd_Pay(costs);
+    Tell_encore(unit);
     Crowd_AfterPaying();
 }
 

@@ -304,9 +304,9 @@ class Circuit(Joined2):
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
         game = self.begin(seed=3)
-        for step, name in (("HOUSE", "house"), ("WEAPON", "weapon"), ("FIGHTERS", "fighters")):
+        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
             self.come_to(step)
-            self.look(name)
+            self.look(step.lower())
             self.switch_off()
             for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
                 game.press("A", 10)

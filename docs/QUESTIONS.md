@@ -214,6 +214,24 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | What does an axe get after 6 fights of practice? | +10 hit | Shoving is out, and the shove didn't help in the tests anyway. +10 puts axes level with the other weapons, +15 puts them ahead | Easy: one number |
 | What does a lance get? | An attack also hits the rival right behind, for a plain hit | The first idea, +5 when hitting back, did nothing. This one is level with swords and bows | Some work |
 | How much practice does a new class's weapon start with? | 2 fights | With 3, three in four fighters drop their old weapon at once. With 2 it is about half | Easy: one number |
+| Where do the two new choices come at the start of a run? | House, weapon, your noble's past, two fighters, first Chant, road | You know your past before you pick fighters who share it | Easy |
+| Who has which past? | Orsa: Sailor, Brawler. Kesh: Duelist, Scholar. Wick: Thief, Performer. Teval: Soldier, Priest. Ystra: Soldier, Performer. Cael: Priest, Scholar. Moth: Performer, Scholar. Sen: Thief, Sailor. Vey: Duelist, Thief. Dunmar: Soldier, Brawler | Each past turns up two or three times, and mostly with someone who has the weapon for it. 4c brings more fighters | Easy: one table |
+| What is a duel, for the Peerless? | You down someone, and nobody else stands within two tiles of you | It can be seen on the map | Easy. **It may come too often, see the next row** |
+| How often do names come? | About one a bout for the whole team, when a computer pressed buttons by chance against weakened rivals. The Peerless and Giantslayer came most | Not a fair measure of a person's play. But names are half of what makes a legend, and legends should be rare, so please watch it | Easy: harder deeds |
+| Who is two levels higher? | Captains, now two levels above their team. Only the shown level, not their strength | Without it, Giantslayer could never be earned | Easy: one number |
+| One dead captain, two names? | Yes. Downing and finishing one can make you Giantslayer and the Executioner at once | Each deed is judged alone | Easy |
+| When does the Scavenger's deed count? | You down someone with a weapon you took off the sand in that bout, and the bout is won | "Win the fight with it" had to mean something exact | Easy |
+| Which weapon counts as found? | The last one that each fighter took, for that bout only | It needs one byte each. A weapon taken in an earlier bout is an ordinary one | Some work |
+| Can Thieves use any weapon? | Yes, any that they hold in a fight, not only ones off the sand | The game can't mark a weapon as found | Some work |
+| Do an axe's splash and a lance's extra hit work when hitting back? | No, only when you attack | Else rivals would lose too much on their own turn | Easy |
+| What does the second demand with three Performers ask? | After first blood, all blood. After all blood, the last blow. After the last blow, nothing, for the fight is over | It has to be something that can still be done | Easy |
+| When a teammate's lance joins in, can it miss? | Yes, it is an ordinary strike without a critical. It never costs anyone their balance | It is free, so it shouldn't be sure | Easy |
+| What does Arm Me offer? | A silver sword, lance, axe or bow with 10 uses, or an Elixir with one, if somebody can use it. It lands on the free tile nearest to your noble | Weapons that somebody wants, and within reach | Easy: one list |
+| When does Stagehands pay back? | At once when that fighter ends their encore without attacking, using a staff or an item | You see it. The encore costs the full price first | Easy |
+| Can Switch move a rival? | No, only two of yours who stand side by side. Held or frozen ones can't | A rival pulled into your line is a shove, and shoves are out | Easy |
+| What do Chants cost? | 8, 12, 16 and 20 coins by tier. The first of a run is free, one of three, never a rare one | A steel weapon is 5, a rare one 20 | Easy: four numbers |
+| Where are they sold? | Two in the bigger shop before each big bout. With three owned, a new one takes the place of one you pick | A run has three bigger shops, so two each time leaves something to turn down | Easy |
+| Where do you read all this? | "Team" in the map's menu, and in the shop. Everyone's names, pasts, practice and deeds, and your Chants | One place for all of it. The menu is full now: a tenth line would not fit on the screen | Some work |
 
 ## Join 3
 

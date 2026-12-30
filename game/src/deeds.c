@@ -162,7 +162,7 @@ static void Spoil(struct Unit * unit, int epithet)
 
 void Deeds_BoutBegins(void)
 {
-    CpuFill16(0, sFeats, sizeof(sFeats) + sizeof(sFeats) % 2);
+    CpuFill16(0, sFeats, sizeof(sFeats));
     sUnhurt = NULL;
     sLastBlow = -1;
 }
