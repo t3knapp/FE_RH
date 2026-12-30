@@ -97,18 +97,14 @@ static void Day_Promotes(ProcPtr proc)
         Promote_Open(proc);
 }
 
-/* Before anything else, once a win is seen to: what it opened. And at the start of a run what is still untold. */
+/* Before anything else, once a win is seen to: what it opened. And at the start of a run what is still untold.
+   Nothing is before the very first one, and there it says what this is about. */
 static void Day_TellsNews(ProcPtr proc)
-{
-    if (gRun.step == STEP_HOUSE || (gRun.step > STEP_WON && gRun.step <= STEP_READY))
-        Unlocks_TellNews(proc);
-}
-
-/* Before the first screen of the very first run: what this is about */
-static void Day_Welcomes(ProcPtr proc)
 {
     if (gRun.step == STEP_HOUSE && gRecord.runs <= 1 && Unlock_IsFirstRun())
         Welcome_Open(proc);
+    else if (gRun.step == STEP_HOUSE || (gRun.step > STEP_WON && gRun.step <= STEP_READY))
+        Unlocks_TellNews(proc);
 }
 
 static void Day_FirstChant(ProcPtr proc)
@@ -142,8 +138,6 @@ static CONST_DATA struct ProcCmd sProc_Day[] = {
     PROC_NAME("DAY"),
     PROC_SLEEP(1),
 PROC_LABEL(0),
-    PROC_CALL(Day_Welcomes),
-    PROC_YIELD,
     PROC_CALL(Day_TellsNews),
     PROC_YIELD,
     PROC_CALL(Day_FirstChant),
