@@ -6,6 +6,7 @@
 #include "bmmap.h"
 #include "bmudisp.h"
 #include "ctc.h"
+#include "floor.h"
 #include "functions.h"
 #include "hardware.h"
 #include "rules.h"
@@ -101,15 +102,16 @@ void Smoke_HidesTargets(struct Unit * unit, int item)
 
 /* ---------------------------------------------------------------- how it looks */
 
-static void PutCloud(int x, int y)
+static void PutCloud(int x, int y, int layer)
 {
     if (x < -16 || x > DISPLAY_WIDTH || y < -8 || y > DISPLAY_HEIGHT)
         return;
 
-    CallARM_PushToSecondaryOAM(OAM1_X(0x200 + x), OAM0_Y(0x100 + y), gObject_16x8, OAM2_CHR(SMOKE_TILE) | OAM2_LAYER(2));
+    CallARM_PushToSecondaryOAM(OAM1_X(0x200 + x), OAM0_Y(0x100 + y), gObject_16x8, OAM2_CHR(SMOKE_TILE) | OAM2_LAYER(layer));
 }
 
-/* Two clouds on each tile, that drift against each other. One, if there is much of it: a screen has only so many
+/* Two clouds on each tile, that drift against each other: one at the feet of whoever stands there and one behind them,
+   so that everyone can still be told apart. Only the first, if there is much of it: a screen has only so many
    pictures. */
 void Smoke_Show(void)
 {
@@ -124,13 +126,13 @@ void Smoke_Show(void)
     for (y = 0; y < gBmMapSize.y; y++)
         for (x = 0; x < gBmMapSize.x; x++)
         {
-            if (!Smoke_Covers(x, y))
+            if (!Smoke_Covers(x, y) || !Floor_IsOpen(x, y))
                 continue;
 
-            PutCloud(x * 16 - gBmSt.camera.x + drift - 1, y * 16 - gBmSt.camera.y + 8);
+            PutCloud(x * 16 - gBmSt.camera.x + drift - 1, y * 16 - gBmSt.camera.y + 10, 2);
 
             if (!isThin)
-                PutCloud(x * 16 - gBmSt.camera.x - drift + 5, y * 16 - gBmSt.camera.y + 1);
+                PutCloud(x * 16 - gBmSt.camera.x - drift + 5, y * 16 - gBmSt.camera.y + 1, 3);
         }
 
     RegisterDataMove(sCloud, OBJ_CHR_ADDR(SMOKE_TILE), sizeof(sCloud)); /* each frame, because battles draw over it */
