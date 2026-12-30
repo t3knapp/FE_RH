@@ -237,10 +237,13 @@ class Simple(Player):
 
     def end(self) -> None:
         game, before = self.game, self.game.turn
-        game.point(*game._empty_spot())
-        game.press("A", 40)
-        if game.find_proc("sProc_Menu") and "End" in game.menu():
-            game.choose("End")
+        for _ in range(5):  # a press can go astray while something is still moving
+            game.point(*game._empty_spot())
+            game.press("A", 40)
+            if game.find_proc("sProc_Menu") and "End" in game.menu():
+                game.choose("End")
+                break
+            self.back_to_the_map()
         for i in range(600):
             if self.over() or (game.turn != before and game.is_our_turn()):
                 return

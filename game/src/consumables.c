@@ -4,6 +4,7 @@
    The game saves right before an action and does it again when it resumes, so what was chosen goes in gActionData. */
 
 #include "consumables.h"
+#include "bosses.h"
 #include "crowdpleaser.h"
 #include "weapons.h"
 #include "crowd.h"
@@ -106,7 +107,8 @@ void Doses_StopCrit(struct Blow * blow)
    next one. It doesn't add to a Show-Off either: the two pay 2 together. */
 void Doses_SeeStrike(struct Strike * strike)
 {
-    if (!sBouquet || !strike->felled || strike->paidCrit || !IsOurs(strike->from) || IsOurs(strike->to))
+    if (!sBouquet || !strike->felled || strike->paidCrit || !IsOurs(strike->from) || IsOurs(strike->to)
+        || !Twins_DownPays(strike->to))
         return;
 
     sBouquet = FALSE;

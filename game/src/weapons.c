@@ -1,6 +1,7 @@
 /* What weapons do beyond their numbers. docs/arena/PACKS.md has the rules, trouble.h what a trouble does. */
 
 #include "weapons.h"
+#include "bosses.h"
 #include "crowdpleaser.h"
 #include "relics.h"
 #include "quirks.h"
@@ -221,7 +222,7 @@ void Weapons_Paid(ProcPtr proc)
 s8 Weapon_ShowsOff(struct Strike * strike)
 {
     return IsShowOff(strike->item) && strike->felled && !strike->hittingBack && !strike->paidCrit && !gArms.showedOff
-        && UNIT_FACTION(strike->from) == FACTION_BLUE;
+        && UNIT_FACTION(strike->from) == FACTION_BLUE && Twins_DownPays(strike->to);
 }
 
 void Weapons_SeeStrike(struct Strike * strike)

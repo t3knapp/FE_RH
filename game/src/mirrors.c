@@ -179,7 +179,11 @@ void Mirrors_Tempt(struct Errand * errand)
                 continue;
 
             cost = gBmMapMovement[y][x] + THROUGH;
-            left = UNIT_MOV(errand->unit) - cost;
+            left = Rival_StepsLeft(errand->unit) - cost;
+
+            if (left < 0 && x == errand->unit->xPos && y == errand->unit->yPos)
+                continue; /* every time through costs a step, so nobody goes back and forth without end */
+
             far = gBmMapRange[outY][outX] - (left > 0 ? left : 0);
 
             if (far < 0)
@@ -198,6 +202,24 @@ void Mirrors_Tempt(struct Errand * errand)
             errand->y = y;
         }
     }
+}
+
+/* They stood on it already */
+void Mirrors_SeeStay(struct Stays * stays)
+{
+    int x, y;
+
+    if (!IsHall() || sComes != stays->unit)
+        return;
+
+    sComes = NULL;
+
+    if (stays->unit->xPos != sComesX || stays->unit->yPos != sComesY || !CanGoThrough(sComesX, sComesY, &x, &y))
+        return;
+
+    GoThrough(stays->unit, x, y);
+    Rival_Spends(sCost);
+    stays->moved = TRUE;
 }
 
 void Mirrors_SeeMoveEnd(ProcPtr proc)

@@ -131,7 +131,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **The bent rule: this one isn't made up. It's the best fighter from your last winning team,** with the class, powers and gear they had when they walked free.
 
-- **As you left them, with twice the health and 6 more attack.** Without that they went down too easily in the tests.
+- **As you left them, with twice the health and 2 more attack.** Without that they went down too easily in the simulator. It was 6 more attack until the real game was measured, see [BOSS_FIGHTS.md](../devtools/BOSS_FIGHTS.md).
 - They lead a team built around their class, as in [TEAMS.md](TEAMS.md).
 - The map shows their name, their gear and the laurel from the start of the last circuit. You know this build. Now beat it.
 - **It counts as the run's one returning champion,** so nobody from the hall turns up on the road that run.

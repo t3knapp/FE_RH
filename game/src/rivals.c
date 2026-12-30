@@ -569,6 +569,14 @@ static void PickNext(struct Plan * best)
 
 void Old_AiDecideMain(void);
 
+/* For someone who goes on: nobody else's plan counts */
+static void LookAround(struct Plan * best)
+{
+    ShowReach(gActiveUnit);
+    CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
+    BestAttack(gActiveUnit, best);
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
@@ -580,11 +588,7 @@ void Rivals_Decide(void)
     }
 
     if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
-    {
-        ShowReach(gActiveUnit);
-        CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
-        BestAttack(gActiveUnit, &plan);
-    }
+        LookAround(&plan);
     else
         PickNext(&plan);
 
@@ -606,7 +610,31 @@ void Rivals_Decide(void)
             return;
     }
 
-    Walk(gActiveUnit, &plan);
+    for (;;)
+    {
+        struct Stays stays;
+
+        Walk(gActiveUnit, &plan);
+
+        if (plan.x != gActiveUnit->xPos || plan.y != gActiveUnit->yPos)
+            break;
+
+        stays.unit = gActiveUnit;
+        stays.moved = FALSE;
+        Tell_rival_stays(&stays);
+
+        if (!stays.moved)
+            break;
+
+        LookAround(&plan);
+
+        if (plan.target != 0)
+        {
+            AiSetDecision(plan.x, plan.y, AI_ACTION_COMBAT, plan.target, plan.slot, 0, 0);
+            return;
+        }
+    }
+
     Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid && !plan.busy;
     AiSetDecision(plan.x, plan.y, AI_ACTION_NONE, 0, 0, 0, 0);
 }

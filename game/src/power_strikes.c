@@ -1,6 +1,7 @@
 /* What class powers do once a strike is over or someone has fallen of it. docs/arena/classes/classes.md has the rules. */
 
 #include "powers.h"
+#include "bosses.h"
 #include "crowdpleaser.h"
 #include "crowd.h"
 #include "deeds.h"
@@ -342,7 +343,7 @@ void Powers_SeeFall(struct Fall * fall)
     if (gPlaySt.faction != FACTION_BLUE)
         return;
 
-    if (Power_Has(by, JOB_HERO))
+    if (Power_Has(by, JOB_HERO) && Twins_DownPays(fall->unit))
         Crowd_Cheer(1);
 
     sDowned = by->index;

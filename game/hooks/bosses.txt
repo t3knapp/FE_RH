@@ -26,6 +26,7 @@ listen side_begin Mirrors_Forget
 listen bout_begin Mirrors_Forget
 listen errand Mirrors_Tempt 90 # only if they want nothing else
 listen acted Mirrors_SeeMoveEnd 70
+listen rival_stays Mirrors_SeeStay
 unit_command gStepCommand 24
 
 # favorite.c

@@ -293,7 +293,30 @@ CONST_DATA struct MenuItemDef gTrapCommand = {
 
 /* ------------------------------------------------------------------------------------------- springing */
 
-/* How far someone can go: nowhere if held, and less if a trap broke their walk off. */
+/* How many of so many steps someone can take: none if held, and less if a trap broke their walk off. */
+static int StepsOf(struct Unit * unit, int movement)
+{
+    struct Steps steps;
+
+    steps.unit = unit;
+    steps.movement = movement;
+    Tell_steps(&steps);
+
+    if (Trouble_IsStuck(unit))
+        return 0;
+
+    if (sWalker != (u8) unit->index)
+        return steps.movement;
+
+    return steps.movement > sStepsTaken ? steps.movement - sStepsTaken : 0;
+}
+
+int Rival_StepsLeft(struct Unit * unit)
+{
+    return StepsOf(unit, UNIT_MOV(unit));
+}
+
+/* How far someone can go */
 void Traps_StepsLeft(int x, int y, int movement, int unitId)
 {
     struct Unit * unit = unitId != 0 ? GetUnit(unitId) : gActiveUnit;
@@ -301,19 +324,7 @@ void Traps_StepsLeft(int x, int y, int movement, int unitId)
     /* the longest are for finding a way over the whole arena, whoever asks */
     if (movement < MAP_MOVEMENT_EXTENDED && unit != NULL && unit->pCharacterData != NULL
         && unit->xPos == x && unit->yPos == y)
-    {
-        struct Steps steps;
-
-        steps.unit = unit;
-        steps.movement = movement;
-        Tell_steps(&steps);
-        movement = steps.movement;
-
-        if (Trouble_IsStuck(unit))
-            movement = 0;
-        else if (sWalker == (u8) unit->index)
-            movement = movement > sStepsTaken ? movement - sStepsTaken : 0;
-    }
+        movement = StepsOf(unit, movement);
 
     Old_GenerateMovementMap(x, y, movement, unit != NULL && (Power_Flies(unit) || Quirk_Is(unit, PID_SEN)) ? 0 : unitId);
 }
@@ -372,18 +383,21 @@ void Traps_StopWalk(struct Unit * unit, int x, int y)
     Old_UnitApplyWorkingMovementScript(unit, x, y);
 }
 
+void Rival_Spends(int steps)
+{
+    if (sWalker != gActiveUnitId)
+        sStepsTaken = 0;
+
+    sWalker = gActiveUnitId;
+    sStepsTaken += steps;
+}
+
 void Rival_GoesAgain(int steps)
 {
     if (steps == GOES_ANEW)
         sWalker = 0;
     else
-    {
-        if (sWalker != gActiveUnitId)
-            sStepsTaken = 0;
-
-        sWalker = gActiveUnitId;
-        sStepsTaken += steps;
-    }
+        Rival_Spends(steps);
 
     /* The list of rivals goes one back, so they are the next */
     gAiState.unitIt--;
