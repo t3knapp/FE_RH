@@ -245,6 +245,20 @@ class Each(Tricks):
             game.end_turn()
         self.assertEqual(after, [((7, 2), {"held"}), ((7, 2), set())])
 
+    def test_b51_frost_on_our_turn_costs_a_captain_only_one_turn(self) -> None:
+        game = self.begin("lord", "captain")
+        game.is_captain("captain", True)
+        stayed = []
+        for _ in range(3):
+            game.stand("lord", (1, 1))
+            game.stand("captain", (9, 8))
+            game.trouble("captain", "frozen", "frozen")  # two hits in one turn are no shorter than one
+            self.assertEqual(game.troubles("captain"), {"frozen"}, "it still counts, until their turn")
+            game.end_turn()
+            stayed.append(game.unit("captain").at == (9, 8))
+            self.assertEqual(game.troubles("captain"), set())
+        self.assertEqual(stayed, [True, False, False])
+
     def test_b51_fire_can_finish_the_last_rival(self) -> None:
         game = self.begin("lord", "rival")
         game.stand("rival", (13, 8))
