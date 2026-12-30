@@ -73,4 +73,4 @@ Proposals. Tyler hasn't seen these.
 - **Beasts can't carry items.** Raw Steak is their one reason to want a kit.
 - **Prices:** half a weapon of the same tier, rounded up, so 3, 5 and 10 coins ([REWARDS.md](REWARDS.md)).
 
-Nothing here has been simulated or played. It needs eight new kinds of item, on top of 22 for the [packs](PACKS.md). That is 30 of the 49 the game still has room for.
+Nothing here has been simulated or played. It needs eight new kinds of item, on top of 22 for the [packs](PACKS.md). The full count is in [REWARDS.md](REWARDS.md).

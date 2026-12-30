@@ -2,6 +2,11 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Charms version 1
+
+- **Decided by Tyler:** all eight charms outside the packs stay. Asked whether to cut or change any, Tyler said "Kk sounds good"
+- **Still proposals:** where charms come from, which are in the first run, and the small print ([CHARMS.md](arena/CHARMS.md)). Nothing is simulated yet
+
 ## 2026-12-29 - Consumables version 1
 
 - **Decided by Tyler:** the twelve consumables and what each one does: "Yeah let's try those out, they seem fine"
@@ -13,7 +18,7 @@
 - **Decided by Tyler:** "Yeah definitely no tests for markdown and doc changes"
 - **Why:** GitHub gives private repositories a limited number of free test minutes, and about 60% of ours went on changes to documents alone
 - **Exception:** the tests still run when `docs/arena/classes/data/` changes, because the fight simulator reads the class stats from there
-- **Not decided:** testing on one version of Python instead of two
+- **Also, not decided by Tyler:** the tests run on Python 3.13 only, not 3.11 as well. Claude's call, because both versions ran the same tests. Easy to undo
 
 ## 2026-12-29 - Steel is the floor, no poison, and a shop for basics
 
@@ -48,6 +53,12 @@
 - **Decided by Tyler:** during a run you can buy things that change roar, called Chants, with three slots to start and the same five tiers as loot
 - **Proposed by Claude:** one free pick of three at the start, two more from the first two shops, a swap at the last (`arena/RUN.md`)
 - **Why:** with only three shops, slots filled there alone would come too late to matter
+
+## 2026-12-29 - Five bosses that each bend one rule
+
+- **Why:** Tyler: "Yeah those sound okay for now, make the crowd throw more weapons than usual for collector". The Favorite, the Twins, the Collector, the Beast Pit and the Old Champion, two or three possible for each big fight, shown on the map. Tyler also chose that the Old Champion is your best other fighter, not your old Lord.
+- **Filled in by Claude, open to change:** every rule detail and number in `arena/BOSSES.md`, which boss can appear where, and dropping the school twists
+- **Alternatives rejected:** the old Lord returning as the Old Champion
 
 ## 2026-12-29 - Five loot tiers
 

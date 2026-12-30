@@ -1,0 +1,3 @@
+# 2026-12-29 - Weapon mastery and the five bosses, tested
+
+Two new simulator tools: `mastery.py` ([results](../devtools/MASTERY_SIMS.md)) and `bosses.py` ([results](../devtools/BOSS_SIMS.md)). Mastery helps without making teams that are ahead run away, but makes a new weapon hardly worth taking. Every boss is beatable by every kind of team, except the Beast Pit by a Warlord alone, who already struggles in any third fight. The race for the Collector's weapons barely matters, and the Old Champion looks too weak. Next: Tyler on mastery and on those two bosses, and the lone Warlord's first big fight.

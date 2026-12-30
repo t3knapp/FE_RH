@@ -232,7 +232,7 @@ class ClassFight(Fight):
                 s.record.blow(s.units.index(by), s.units.index(b), b.hp, d)
         b.hp -= d
         if b.hp <= 0:
-            s.cheer(1 + (by is not None and s.has(by, "Hero")))
+            s.cheer(s.pays(b) * (1 + (by is not None and s.has(by, "Hero"))))
             if by:
                 by.downs += 1
                 s.bless(by)
@@ -332,7 +332,7 @@ class ClassFight(Fight):
         if down:
             s.bless(a)
         if s.has(a, "Hero") and not reply:
-            s.cheer(int(crit and not s.paid) + int(down))
+            s.cheer(int(crit and not s.paid) + (down and s.pays(b)))
         s.drain(a, min(before, hurt))
         out = s.spread(a, b, hurt, crit, reply)
         s.touch(a, b)
@@ -463,7 +463,7 @@ class ClassFight(Fight):
                     offer(f, 20 + .8 * min(u.pow if "Surgeon" in u.can else 5, f.max - f.hp), far, "Surgeon")
         free = lambda f: all((o.x, o.y) != (f.x, f.y) for o in s.units if o.hp > 0)
         down = [f for f in s.units if f.hp <= 0 and free(f)]
-        dead = [f for f in down if f.foe or f.raised]
+        dead = [f for f in down if (f.foe or f.raised) and s.corpse(f)]
         busy = any(f.raised and f.hp > 0 for f in s.units)
         if "Necromancer" in u.can | lent and dead and not (busy if "Necromancer" in u.free else u.used or busy and "Necromancer" in s.shared):
             offer(max(dead, key=lambda f: f.pow + f.max / 2), 35, 3, "Necromancer")
@@ -471,6 +471,10 @@ class ClassFight(Fight):
         if "Bishop" in u.free and fallen and not u.mercy:
             offer(max(fallen, key=lambda f: f.pow + f.max / 2), 40, 2, "Bishop")
         return top
+
+    def corpse(s, f):
+        """Could a Necromancer raise this fallen rival?"""
+        return True
 
     def help(s, u, b):
         if b.hp > 0:

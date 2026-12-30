@@ -87,7 +87,7 @@ An earlier test on the Low Blows mockup, 100 fights a row, also had Shields Up a
 
 ## Play it
 
-[Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2) is a playable fight, not yet played by Tyler. Your Lord and three fighters of your choice meet a captain and four others. You pick three of ten Chants. If the Lord dies, you lose. It follows [CROWD.md](CROWD.md), with one of three demands each fight.
+[Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2) is a playable fight. Tyler, 2026-12-29: "Full voice seems good! Fights are hard haha." Your Lord and three fighters of your choice meet a captain and four others. You pick three of ten Chants. If the Lord dies, you lose. It follows [CROWD.md](CROWD.md), with one of three demands each fight.
 
 **Left out:** gifts at 8 roar, sparing or finishing the captain, Arm Me, Season Tickets, and rivals who use tricks.
 
