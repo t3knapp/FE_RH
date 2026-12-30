@@ -6,7 +6,7 @@ FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
 now and then switches off. Every fourth fight has battle animations on. Of every three, one is with an Enchanter and a
 Hexer, and one a strong team's against the Collector. Every second one gives the team pasts, names, practice and
-Chants. Needs a finished build.
+Chants, and two of every four classes, half of them legends. Needs a finished build.
 """
 
 import random
@@ -16,12 +16,27 @@ from concurrent.futures import ProcessPoolExecutor
 
 from building import dress_up
 from fighting import Fight
+from test_classes import CLASSES, MATE, MATES, START, WEAPONS, job
 
-from game import DEAD, MOVED, symbol
+from game import DEAD, MOVED, constant, symbol
 
 GONE = DEAD | 0x1 | 0x8 | 0x20  # dead, hidden, not on the sand, carried
 MOST_TURNS = 25
-LIKED = ("Attack", "Sure crit", "Push", "Trap", "Encore", "Take", "Smash", "Enchant", "Curse")
+LIKED = (
+    "Attack",
+    "Sure crit",
+    "Push",
+    "Trap",
+    "Encore",
+    "Take",
+    "Smash",
+    "Enchant",
+    "Curse",
+    "Heal",
+    "Raise",
+    "Get up",
+    "Element",
+)
 
 
 class Oddity(Exception):
@@ -42,6 +57,25 @@ class Player:
                 self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
         if seed % 2:
             dress_up(self.game, self.dice)
+        if seed % 4 > 1:
+            self.classes()
+
+    def classes(self) -> None:
+        """Everyone has promoted along a way of their own."""
+        game, dice = self.game, self.dice
+        for unit in game.units("blue"):
+            start = dice.choice([made for made in CLASSES.values() if made["kind"] == "starter"])
+            first, second = dice.sample(start["promotes_to"], 2)
+            address, table = game.unit_address_of(unit.slot), symbol("gClassData") + (job(first) - 1) * 84
+            game.write(address + 4, table.to_bytes(4, "little"))
+            game.write(address + 0x28, game.read(table + 0x2C, 8))
+            game.write(address + 30, bytes(10))
+            for i, kind in enumerate(CLASSES[first]["weapons"]):
+                item = "STAFF_HEAL" if kind == "Staff" else WEAPONS[kind]
+                game.write(address + 30 + 2 * i, bytes([constant("ITEM_" + item), 20]))
+            legend = dice.choice((0, job(first), job(second)))
+            mate = game.place("gRun") + MATES + (unit.slot - 1) * MATE
+            game.write(mate + START, bytes([job(start["name"]), job(second), legend]))
 
     def over(self) -> bool:
         return self.game.message.startswith("BOUT_")
@@ -169,6 +203,10 @@ class Player:
                 break
             game.point(*game._empty_spot())
             game.press("A", 40)
+            if game.menu() == ["Wait"]:  # someone still had a move left after their attack
+                self.seen["went on"] += 1
+                game.choose("Wait")
+                continue
             game.choose("End")
             if dice.random() < 0.15:  # in the middle of the rivals' turn
                 game.wait(dice.randrange(400))
