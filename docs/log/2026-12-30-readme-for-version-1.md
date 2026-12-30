@@ -8,4 +8,4 @@
 
 ## Next
 
-Tyler decides whether the build steps in `game/README.md` may stay public.
+The build steps are taken out of `game/README.md` in a second pull request, and kept in the private project files. Tyler decides by merging it.

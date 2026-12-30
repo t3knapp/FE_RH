@@ -56,7 +56,7 @@ def compile_all(
 ) -> tuple[bytes, dict[str, int]]:
     """The block's bytes, and where each of our names ended up."""
     if not (decomp / "tools/agbcc/bin/agbcc").exists():
-        raise SystemExit(f"No compiler in {decomp}. See game/README.md, 'What to install'.")
+        raise SystemExit(f"No compiler in {decomp}. Run game/get_tools.sh.")
     with ThreadPoolExecutor() as pool:
         objects = list(pool.map(lambda s: _object(s, decomp, src, out), sources))
 

@@ -121,7 +121,7 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 
 **Commands:** (all run and checked in Milestone 0. `GAME` is the path of a clean US copy, which is never in the repository)
 
-- Install: see `game/README.md`. The simulator needs nothing
+- Install: see `arena/build-steps/README.md` in the private project files. The steps stay out of this repository. The simulator needs nothing
 - Build: `python3 game/build.py GAME`
 - Everything below at once: `python3 game/check.py GAME`, or `--no-game` without a copy
 - Test: `python3 game/check.py GAME test_foundation` for one file
