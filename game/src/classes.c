@@ -2,6 +2,7 @@
    docs/arena/classes/classes.md has the rules. */
 
 #include "classes.h"
+#include "beasts.h"
 #include "crowd.h"
 
 bool Is_OurPerson(struct Unit * unit)
@@ -34,7 +35,7 @@ bool Power_Own(struct Unit * unit, int job)
         return FALSE;
 
     mate = Team_Mate(unit);
-    return job == Class_Start(unit, mate) || job == mate->second || job == Class_First(unit);
+    return job == Class_Start(unit, mate) || job == mate->second || job == Class_First(unit) || Beast_HasPower(unit, job);
 }
 
 struct Unit * Power_Keeper(struct Unit * unit, int job)
@@ -62,7 +63,10 @@ bool Power_Has(struct Unit * unit, int job)
 
 bool Power_IsLegend(struct Unit * unit, int job)
 {
-    return Is_OurPerson(unit) && Team_Mate(unit)->legend == job;
+    if (!Is_OurPerson(unit))
+        return FALSE;
+
+    return Team_Mate(unit)->legend == job || Beast_IsLegendPower(unit, job);
 }
 
 int Power_Newest(struct Unit * unit)

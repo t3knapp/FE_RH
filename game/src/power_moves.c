@@ -2,6 +2,7 @@
    again after an attack. */
 
 #include "powers.h"
+#include "beasts.h"
 #include "houses.h"
 #include "floor.h"
 #include "relics.h"
@@ -80,6 +81,9 @@ const s8 * Flight_Costs(struct Unit * unit)
 {
     int i;
 
+    if (Beast_Floats(unit) && !sOnFoot && !Power_Flies(unit))
+        return GetClassData(JOB_WYVERN_LORD)->pMovCostTable[0]; /* the original's own flight: pits, but no walls */
+
     if (!Power_Flies(unit))
         return unit->pClassData->pMovCostTable[0]; /* no arena has weather */
 
@@ -100,6 +104,12 @@ void Flight_Shows(struct Unit * unit, s8 movement)
     if (!Power_Flies(unit))
     {
         Old_GenerateUnitMovementMapExt(unit, movement);
+
+        for (y = 0; y < gBmMapSize.y && Beast_Floats(unit); y++)
+            for (x = 0; x < gBmMapSize.x; x++)
+                if (lands[gBmMapTerrain[y][x]] < 0)
+                    gBmMapMovement[y][x] = 0xFF;
+
         return;
     }
 
@@ -133,6 +143,9 @@ void Reach_Of(struct Unit * unit)
 /* Further by how much. Shared, the tile more goes for any weapon. */
 static int Further(struct Unit * unit, int item)
 {
+    if (unit != NULL && Beast_Further(unit, item) != 0)
+        return Beast_Further(unit, item);
+
     if (unit == NULL || !(GetItemAttributes(item) & IA_WEAPON) || !Power_Has(unit, JOB_SNIPER))
         return 0;
 
@@ -180,7 +193,16 @@ int Reach_Bits(struct Unit * unit, int slot)
 
         bits |= GetItemReachBits(item);
 
-        if (Further(unit, item) != 0)
+        if (Beast_Further(unit, item) != 0)
+        {
+            static CONST_DATA u16 upTo[] = {
+                0, REACH_RANGE1, REACH_RANGE1 | REACH_RANGE2, REACH_RANGE1 | REACH_RANGE2 | REACH_RANGE3,
+                REACH_RANGE1 | REACH_TO10, /* drawn as one to four */
+            };
+
+            bits |= upTo[(GetItemData(ITEM_INDEX(item))->encodedRange & 0xF) + Beast_Further(unit, item)];
+        }
+        else if (Further(unit, item) != 0)
             bits |= (GetItemData(ITEM_INDEX(item))->encodedRange & 0xF) == 1 ? REACH_RANGE2 : REACH_RANGE3;
     }
 

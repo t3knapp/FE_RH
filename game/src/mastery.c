@@ -1,6 +1,7 @@
 /* Practice with a kind of weapon. mastery.h, and docs/arena/TEAM.md. */
 
 #include "mastery.h"
+#include "beasts.h"
 #include "builds.h"
 #include "extra.h"
 #include "bmitem.h"
@@ -45,7 +46,8 @@ int Mastery_Fights(struct Unit * unit, int type)
     int place = Build_Place(unit);
     int kind = KindOf(type);
 
-    return place < 0 || kind == KINDS ? 0 : Read(place, kind);
+    /* beasts keep something else there */
+    return place < 0 || kind == KINDS || Is_Beast(unit) ? 0 : Read(place, kind);
 }
 
 int Mastery_Step(struct Unit * unit, int type)
@@ -59,7 +61,7 @@ void Mastery_ClassChanged(struct Unit * unit, const struct ClassData * before)
 {
     int type, place = Build_Place(unit);
 
-    if (place < 0)
+    if (place < 0 || Is_Beast(unit))
         return;
 
     for (type = 0; type < 8; type++)
@@ -140,6 +142,6 @@ void Mastery_BoutWon(void)
 
     for (i = 0; i < gRun.size && i < TEAM_MOST; i++)
         for (kind = 0; kind < KINDS; kind++)
-            if ((sFought[i] >> kind & 1) && Read(i, kind) < MASTERY_SECOND)
+            if ((sFought[i] >> kind & 1) && !Is_Beast(Team_Get(i)) && Read(i, kind) < MASTERY_SECOND)
                 Write(i, kind, Read(i, kind) + 1);
 }

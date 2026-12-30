@@ -157,8 +157,8 @@ struct Recruit
 
 #define ROSTER_MOST 24
 
-extern CONST_DATA struct Recruit gRoster[];
-extern const u8 gRosterSize;
+/* Who can come along in this run: people, or the beasts of the Beastmaster, two of each kind and in its order */
+const struct Recruit * Team_Roster(int * size);
 
 /* ---------------------------------------------------------------- the road */
 

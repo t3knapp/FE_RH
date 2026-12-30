@@ -26,6 +26,7 @@ static void SkipAhead(void)
 {
     static CONST_DATA u8 team[3] = { PID_LORD, PID_ORSA, PID_KESH };
     static CONST_DATA u8 items[3] = { ITEM_SWORD_STEEL, ITEM_AXE_STEEL, ITEM_SWORD_STEEL };
+    static CONST_DATA u8 pack[3] = { PID_LORD, PID_BRAMBLE, PID_NEEDLE };
     int i;
 
     gRun.step = gWantedRun.step;
@@ -33,6 +34,15 @@ static void SkipAhead(void)
     gRun.stop = gWantedRun.stop;
     gRun.house = gWantedRun.house;
     Past_OfNoble(gWantedRun.past);
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        for (i = 0; i < 3; i++)
+            Team_Add(pack[i], GetCharacterData(pack[i])->defaultClass);
+
+        UnitAddItem(Team_Get(0), MakeNewItem(items[0]));
+        return;
+    }
 
     for (i = 0; i < 3; i++)
         UnitAddItem(Team_Add(team[i], GetCharacterData(team[i])->defaultClass), MakeNewItem(items[i]));

@@ -1,9 +1,10 @@
-/* A Thief may fight with a weapon that their class has no pose for. The battle screen would have nothing to draw, so
-   such a fight is shown on the map. */
+/* A Thief may fight with a weapon that their class has no pose for, and no beast can be drawn spitting. The battle
+   screen would have nothing to draw, or wait forever, so such a fight is shown on the map. */
 
-#include "roar.h"
+#include "beasts.h"
 #include "anime.h"
 #include "bmbattle.h"
+#include "bmitem.h"
 
 #define NO_POSE 0xFFFF
 
@@ -17,9 +18,16 @@ static bool HasPose(struct BattleUnit * bu)
         || GetBattleAnimationId(&bu->unit, bu->unit.pClassData->pBattleAnimDef, bu->weaponBefore, &pose) != NO_POSE;
 }
 
+/* Claws from further away than claws reach */
+static bool Spits(struct BattleUnit * bu)
+{
+    return Beast_Further(&bu->unit, bu->weaponBefore) != 0
+        && gBattleStats.range > (GetItemData(ITEM_INDEX(bu->weaponBefore))->encodedRange & 0xF);
+}
+
 int Look_IsBattle(void)
 {
-    if (!HasPose(&gBattleActor) || !HasPose(&gBattleTarget))
+    if (Spits(&gBattleActor) || Spits(&gBattleTarget) || !HasPose(&gBattleActor) || !HasPose(&gBattleTarget))
         return FALSE;
 
     return Old_sub_8055BC4();

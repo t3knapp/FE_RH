@@ -121,3 +121,23 @@ class BeastFight(test_classes.Powers):
     def lies(self) -> list[int]:
         """What is on the sand"""
         return [item for item in self.game.read(self.game.place("gSand"), 14 * 8)[::8] if item]
+
+    def hand(self, slot: int, at: test_classes.Spot) -> None:
+        """The noble feeds whoever stands there the thing in that slot. Everything before it has to be food as well."""
+        game = self.game
+        game.walk("lord", *game.unit("lord").at)
+        game.choose("Feed")
+        for _ in range(slot):
+            game.press("D", 6)
+        game.screenshot("feed_what")
+        game.press("A", 30)
+        game.screenshot("feed_whom")
+        for _ in range(4):
+            proc = game.find_proc("gProcScr_TargetSelection")
+            self.assertTrue(proc, "nobody is choosing a target")
+            if tuple(game.read(game.u32(proc + 0x30), 2)) == at:
+                game.press("A", 60)
+                game.settle()
+                return
+            game.press("R", 12)
+        self.fail(f"nobody to feed on {at}")

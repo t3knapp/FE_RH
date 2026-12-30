@@ -2,7 +2,9 @@
    that kind before a big bout. docs/arena/REWARDS.md */
 
 #include "rest.h"
+#include "beasts.h"
 #include "gear.h"
+#include "houses.h"
 #include "packs.h"
 #include "page.h"
 #include "run.h"
@@ -91,6 +93,12 @@ static void Gear_About(int row)
                     Say(MSG_REWARD_AND);
                 SayName(Team_Get(j));
             }
+
+        if (gRun.house == HOUSE_BEASTMASTER)
+        {
+            Say(MSG_REWARD_AND);
+            Form_Name(Food_Of(item));
+        }
     }
 }
 

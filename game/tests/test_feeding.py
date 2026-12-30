@@ -167,7 +167,7 @@ class Meals(Keeper):
             "NASTY": "TORCH_AXE FIRE_ARROWS MATADOR SALT_LANCE FLASH FROSTBITE",
             "RUNED": "ANIMA_FIRE LIGHT_LIGHTNING DARK_FLUX ANIMA_ELFIRE FIREWORKS DARK_ECLIPSE DIRGE ANIMA_EXCALIBUR",
             "LEECH": "STAFF_HEAL STAFF_FORTIFY STAFF_SLEEP STAFF_BARRIER DARK_NOSFERATU SWORD_RUNESWORD STAFF_LATONA",
-            "": "VULNERARY ELIXIR RED_RIBBON BEGGARS_BOWL",
+            "": "VULNERARY RED_RIBBON BEGGARS_BOWL",
         }
         from keeping import FORMS
 
@@ -318,7 +318,9 @@ class Recruits(Keeper):
                     pick(game, "Recruit")
                     seen = wait_page(game, "joins")
                     game.screenshot(f"beast_recruit_{won}")
-                    self.assertTrue(all(any(kind in row for kind in KINDS) for row in seen.rows[:3]), seen.rows)
+                    self.assertTrue(
+                        all(any(kind in row for kind in (*KINDS, *BIG.values())) for row in seen.rows[:3]), seen.rows
+                    )
                     game.press("A", 6)
                     wait_page(game)
                     newest = list(game.units("blue"))[-1]

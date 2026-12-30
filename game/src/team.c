@@ -1,8 +1,10 @@
 /* The team between bouts, and the rack. The noble is always the first. */
 
 #include "run.h"
+#include "beasts.h"
 #include "fight.h"
 #include "gear.h"
+#include "houses.h"
 #include "bmitem.h"
 
 void Day_ClearSand(void);
@@ -54,6 +56,9 @@ struct Unit * Team_Add(int person, int job)
     CpuFill16(0, &gRun.mates[gRun.size], sizeof(struct Mate));
     gRun.mates[gRun.size].start = job;
     gRun.size++;
+
+    if (Is_Beast(unit))
+        Beast_Arm(unit, TIER_COMMON);
 
     return unit;
 }
@@ -112,7 +117,7 @@ void Team_Settle(void)
         if (unit->state & US_DEAD)
         {
             for (j = 0; j < UNIT_ITEM_COUNT; j++)
-                if (unit->items[j] != 0)
+                if (unit->items[j] != 0 && !Is_Claw(unit->items[j]))
                     Gear_Keep(unit->items[j]);
 
             Team_Remove(unit);
@@ -137,7 +142,7 @@ void Team_Settle(void)
 
 /* ---------------------------------------------------------------- who there is */
 
-CONST_DATA struct Recruit gRoster[] = {
+static CONST_DATA struct Recruit sPeople[] = {
     { PID_ORSA, JOB_CRUSHER, { ITEM_AXE_STEEL, 0 } },
     { PID_KESH, JOB_BLADE, { ITEM_SWORD_STEEL, 0 } },
     { PID_WICK, JOB_TRAPPER, { ITEM_SWORD_STEEL, 0 } },
@@ -150,4 +155,32 @@ CONST_DATA struct Recruit gRoster[] = {
     { PID_DUNMAR, JOB_CRUSHER, { ITEM_AXE_STEEL, 0 } },
 };
 
-const u8 gRosterSize = sizeof(gRoster) / sizeof(*gRoster);
+/* Their claws come with their class. */
+static CONST_DATA struct Recruit sBeasts[] = {
+    { PID_BRAMBLE, JOB_HOUND, { 0, 0 } },
+    { PID_RAKE, JOB_HOUND, { 0, 0 } },
+    { PID_NEEDLE, JOB_SPIDER, { 0, 0 } },
+    { PID_VELVET, JOB_SPIDER, { 0, 0 } },
+    { PID_OLD_TAM, JOB_DEAD_ONE, { 0, 0 } },
+    { PID_MOURN, JOB_DEAD_ONE, { 0, 0 } },
+    { PID_RATTLE, JOB_BONES, { 0, 0 } },
+    { PID_CROOK, JOB_BONES, { 0, 0 } },
+    { PID_GAZE, JOB_EYE, { 0, 0 } },
+    { PID_WISP, JOB_EYE, { 0, 0 } },
+    { PID_GALE, JOB_WINGED, { 0, 0 } },
+    { PID_SOOT, JOB_WINGED, { 0, 0 } },
+    { PID_TUSK, JOB_HORNED, { 0, 0 } },
+    { PID_BELLOW, JOB_HORNED, { 0, 0 } },
+};
+
+const struct Recruit * Team_Roster(int * size)
+{
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        *size = ARRAY_COUNT(sBeasts);
+        return sBeasts;
+    }
+
+    *size = ARRAY_COUNT(sPeople);
+    return sPeople;
+}

@@ -55,28 +55,29 @@ static bool IsWithUs(int person)
 }
 
 /* Green for those that somebody else on the team has too. */
+void SayPast(int person, int which)
+{
+    int past = Past_Of(person, which);
+
+    if (past == PAST_NONE)
+        return;
+
+    SayColor(Past_Count(past) > IsWithUs(person) ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+    Say(sPastNames[past]);
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
 void SayPasts(int person)
 {
     int i;
 
     for (i = 0; i < 2; i++)
     {
-        int past = Past_Of(person, i);
-
-        if (past == PAST_NONE)
-            continue;
-
-        if (i != 0)
-        {
-            SayColor(TEXT_COLOR_SYSTEM_WHITE);
+        if (i != 0 && Past_Of(person, i) != PAST_NONE)
             Say(MSG_PAST_AND);
-        }
 
-        SayColor(Past_Count(past) > IsWithUs(person) ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
-        Say(sPastNames[past]);
+        SayPast(person, i);
     }
-
-    SayColor(TEXT_COLOR_SYSTEM_WHITE);
 }
 
 static int Pasts_Count(void)

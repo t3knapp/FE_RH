@@ -1,8 +1,10 @@
 /* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
 
 #include "houses.h"
+#include "beasts.h"
 #include "page.h"
 #include "pasts.h"
+#include "power_words.h"
 #include "rest.h"
 #include "road.h"
 #include "bmitem.h"
@@ -146,12 +148,13 @@ SCRATCH_DATA struct Offers gOffers = { 0 };
 
 static const struct Recruit * Offered(int row)
 {
-    int i = 0;
+    int size;
+    const struct Recruit * one = Team_Roster(&size);
 
-    while (gRoster[i].person != gOffers.people[row])
-        i++;
+    while (one->person != gOffers.people[row])
+        one++;
 
-    return &gRoster[i];
+    return one;
 }
 
 static bool IsTaken(int row)
@@ -216,6 +219,12 @@ static void Fighters_About(int row)
         return;
     }
 
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        Power_Say(Offered(row)->job, FALSE);
+        return;
+    }
+
     Level_SayStats(Meet(row));
     SayLine(1);
     SayPasts(gOffers.people[row]);
@@ -231,6 +240,17 @@ static void Fighters_Beside(int row)
     SayFace(Meet(row));
     Say(MSG_STATS_HEALTH);
     SayNumber(GetClassData(Offered(row)->job)->baseHP);
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            SayLine(3 + i);
+            SayPast(gOffers.people[row], i);
+        }
+
+        return;
+    }
 
     for (i = 0; i < 2; i++)
         if (Offered(row)->items[i] != 0)
@@ -286,18 +306,25 @@ static void Fighters_Meet(ProcPtr proc)
 {
     struct Dice dice;
     u8 left[ROSTER_MOST];
-    int i, count = gRosterSize;
+    int i, which, count;
+    const struct Recruit * roster = Team_Roster(&count);
 
     CpuFill16(0, &gOffers, sizeof(gOffers));
     Dice_Start(&dice, ROLL_FIGHTERS, 0);
 
     for (i = 0; i < count; i++)
-        left[i] = gRoster[i].person;
+        left[i] = roster[i].person;
 
     for (i = 0; i < OFFERS; i++)
     {
-        int which = Dice_Roll(&dice, count);
+        /* One of each of the first five kinds, which are all that a new pack can have */
+        if (gRun.house == HOUSE_BEASTMASTER)
+        {
+            gOffers.people[i] = left[i * 2 + Dice_Roll(&dice, 2)];
+            continue;
+        }
 
+        which = Dice_Roll(&dice, count);
         gOffers.people[i] = left[which];
         left[which] = left[--count];
     }

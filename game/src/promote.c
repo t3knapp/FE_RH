@@ -4,6 +4,7 @@
    off on the page brings the same page back. */
 
 #include "classes.h"
+#include "beasts.h"
 #include "deeds.h"
 #include "mastery.h"
 #include "page.h"
@@ -48,16 +49,30 @@ bool Class_IsOpen(int job)
 
 /* ---------------------------------------------------------------- what is due */
 
+int Class_Picks(struct Unit * unit, const struct Mate * mate)
+{
+    if (Is_Beast(unit))
+        return (Beast_Form(mate, 0) != FORM_NONE) + (Beast_Form(mate, 1) != FORM_NONE) + (Beast_Legend(mate) != FORM_NONE);
+
+    return (Class_First(unit) != 0) + (mate->second != 0) + (mate->legend != 0);
+}
+
 static int DueFor(struct Unit * unit, const struct Mate * mate)
 {
     if (mate->start == 0)
         return DUE_NOTHING;
-    if (Class_First(unit) == 0)
+
+    switch (Class_Picks(unit, mate))
+    {
+    case 0:
         return unit->level >= FIRST_LEVEL ? DUE_FIRST : DUE_NOTHING;
-    if (mate->second == 0)
+
+    case 1:
         return unit->level >= SECOND_LEVEL ? DUE_SECOND : DUE_NOTHING;
-    if (mate->legend == 0 && unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST)
-        return DUE_LEGEND;
+
+    case 2:
+        return unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST ? DUE_LEGEND : DUE_NOTHING;
+    }
 
     return DUE_NOTHING;
 }
@@ -77,6 +92,16 @@ int Class_Offers(struct Unit * unit, const struct Mate * mate, u8 * offers)
     const struct Path * path = PathOf(Class_Start(unit, mate));
     int i, count = 0;
 
+    if (Is_Beast(unit))
+    {
+        if (Beast_Form(mate, 1) == FORM_NONE)
+            return Beast_Offers(mate, offers);
+
+        offers[0] = Beast_Form(mate, 0);
+        offers[1] = Beast_Form(mate, 1);
+        return offers[0] == offers[1] ? 1 : 2;
+    }
+
     if (mate->second != 0)
     {
         offers[0] = Class_First(unit);
@@ -89,6 +114,14 @@ int Class_Offers(struct Unit * unit, const struct Mate * mate, u8 * offers)
             offers[count++] = path->to[i];
 
     return count;
+}
+
+void Class_SayOffer(struct Unit * unit, int offer)
+{
+    if (Is_Beast(unit))
+        Form_Name(offer);
+    else
+        Say(GetClassData(offer)->nameTextId);
 }
 
 /* FALSE if nobody has anything to pick */
@@ -155,12 +188,34 @@ static const struct Gains * GainsOf(int job)
     return gains;
 }
 
+/* The same for every kind. docs/arena/HOUSES.md */
+static void TakeForm(struct Unit * unit, struct Mate * mate, int due, int form)
+{
+    static CONST_DATA s8 gains[][6] = {
+        [DUE_FIRST] = { 4, 3, 1, 2, 2, 1 },
+        [DUE_SECOND] = { 6, 4, 2, 4, 3, 1 },
+        [DUE_LEGEND] = { 5, 3, 1, 2, 2, 1 },
+    };
+
+    if (due == DUE_LEGEND)
+        Beast_SetLegend(mate, form);
+    else
+        Beast_SetForm(mate, due == DUE_SECOND, form);
+
+    if (due == DUE_SECOND)
+        unit->pClassData = GetClassData(Beast_Job(Beast_KindOf(unit), TRUE));
+
+    Raise(unit, gains[due]);
+}
+
 /* The first pick is a new class, with its figure and its weapons. The second adds only its power and numbers. */
 static void Become(struct Unit * unit, struct Mate * mate, int due, int job)
 {
     int i;
 
-    if (due == DUE_FIRST)
+    if (Is_Beast(unit))
+        TakeForm(unit, mate, due, job);
+    else if (due == DUE_FIRST)
     {
         unit->pClassData = GetClassData(job);
 
@@ -226,15 +281,18 @@ static void Pick_Row(int row)
 {
     static CONST_DATA u16 marks[] = { 0, 0, MSG_PICK_ALSO, MSG_PICK_LEGEND };
 
-    if (marks[sNow.due] != 0)
+    if (marks[sNow.due] != 0 && (sNow.due == DUE_LEGEND || !Is_Beast(Who())))
         Say(marks[sNow.due]);
 
-    Say(GetClassData(sNow.offers[row])->nameTextId);
+    Class_SayOffer(Who(), sNow.offers[row]);
 }
 
 static void Pick_About(int row)
 {
-    Power_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
+    if (Is_Beast(Who()))
+        Form_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
+    else
+        Power_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
 }
 
 /* Who it is, and the weapons that come with a first class */
@@ -244,16 +302,18 @@ static void Pick_Beside(int row)
         MSG_WIELDS_SWORD, MSG_WIELDS_LANCE, MSG_WIELDS_AXE, MSG_WIELDS_BOW, MSG_WIELDS_STAFF, MSG_WIELDS_ANIMA, MSG_WIELDS_LIGHT,
         MSG_WIELDS_DARK,
     };
-    const struct ClassData * job = GetClassData(sNow.offers[row]);
+    const struct ClassData * job;
     int i, line = 2;
 
     SayFace(Who());
 
-    if (sNow.due != DUE_FIRST)
+    if (sNow.due != DUE_FIRST || Is_Beast(Who()))
     {
         SayName(Who());
         return;
     }
+
+    job = GetClassData(sNow.offers[row]);
 
     for (i = 0; i < 8 && line < 5; i++)
         if (job->baseRanks[i] != 0)
@@ -294,6 +354,12 @@ static CONST_DATA struct Page sPagePick[] = {
     [DUE_FIRST] = PICK_PAGE(MSG_PICK_FIRST_TITLE),
     [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE),
     [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE),
+};
+
+static CONST_DATA struct Page sPageForm[] = {
+    [DUE_FIRST] = PICK_PAGE(MSG_PICK_FORM_TITLE),
+    [DUE_SECOND] = PICK_PAGE(MSG_PICK_FORM_SECOND_TITLE),
+    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_FORM_LEGEND_TITLE),
 };
 
 /* ---------------------------------------------------------------- old and new, side by side */
@@ -338,8 +404,11 @@ static void New_About(int row)
     static CONST_DATA u16 words[] = { 0, MSG_NEW_IS, MSG_NEW_IS_ALSO, MSG_NEW_IS_LEGEND };
 
     SayName(Who());
-    Say(words[sNow.due]);
-    Say(GetClassData(sNow.job)->nameTextId);
+    if (Is_Beast(Who()))
+        Say(sNow.due == DUE_LEGEND ? MSG_NEW_FORM_LEGEND : MSG_NEW_FORM);
+    else
+        Say(words[sNow.due]);
+    Class_SayOffer(Who(), sNow.job);
     Say(MSG_NEW_STOP);
 }
 
@@ -362,7 +431,7 @@ static CONST_DATA struct Page sPageNew = {
 static void Promote_Next(ProcPtr proc)
 {
     if (FindNext(&sNow))
-        Page_Open(&sPagePick[sNow.due], proc);
+        Page_Open(Is_Beast(Who()) ? &sPageForm[sNow.due] : &sPagePick[sNow.due], proc);
     else
         Proc_End(proc);
 }

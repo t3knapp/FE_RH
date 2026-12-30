@@ -16,10 +16,11 @@ from concurrent.futures import ProcessPoolExecutor
 
 from building import EPITHETS, dress_up
 from fighting import Fight
+from keeping import CLAWS, claws, kind_of
 from random_fights import Oddity, Player
 from resting import page
 
-from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
+from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSE = 3
@@ -69,10 +70,10 @@ class Journey(Fight):
         return [(data[i], data[i + 1]) for i in range(0, 8, 2) if data[i]]
 
     def things(self) -> Things:
-        """Everything the team has: in hand, on the rack, and won but not handed out."""
+        """Everything the team has: in hand, on the rack, and won but not handed out. Claws are part of a beast."""
         found = Counter(self.rack())
         for unit in self.units("blue"):
-            found.update(unit.items)
+            found.update(thing for thing in unit.items if thing[0] not in map(claws, CLAWS))
         waiting = self.read(self.place("gRest"), 8)
         found.update((waiting[i], waiting[i + 1]) for i in range(0, 8, 2) if waiting[i])
         return found
@@ -141,6 +142,8 @@ class Traveller(Player):
         for u in team:
             tools = sum(item in ITEMS for item, _ in u.items)
             charms = sum(item in CHARMS for item, _ in u.items)
+            if kind_of(u.job) and [item for item, _ in u.items] != [claws(kind_of(u.job))]:
+                raise Oddity(f"{u} carries {u.items}")
             if tools > 1 or charms > 1 or len(u.items) - tools - charms > 2 or not u.items:
                 raise Oddity(f"{u} carries {u.items}")
 
@@ -199,6 +202,7 @@ class Traveller(Player):
             if self.seed % 3 == 0:
                 dress_up(game, self.dice)
             names = self.names()
+            self.seen[f"bouts for the {HOUSES[game.run()[7]]}"] += 1
             coins, number = game.coins, game.won + 1
             ending = self.bout()
             if ending != "BOUT_WON":

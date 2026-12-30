@@ -2,6 +2,7 @@
    someone can go first. The level and gear they bring go by the fight, as in docs/arena/BREAK.md. */
 
 #include "rest.h"
+#include "beasts.h"
 #include "classes.h"
 #include "gear.h"
 #include "houses.h"
@@ -14,16 +15,17 @@
 
 #define ROLLED ARRAY_COUNT(gRest.recruits)
 
-/* Everyone who was on the team in some bout, a bit for each place in gRoster. Someone who died or left does not
+/* Everyone who was on the team in some bout, a bit for each place in Team_Roster. Someone who died or left does not
    turn up again while there are others. */
 RUN_DATA static u16 sKnown = 0;
 
 void Recruit_KnowTheTeam(void)
 {
-    int i;
+    int i, size;
+    const struct Recruit * roster = Team_Roster(&size);
 
-    for (i = 0; i < gRosterSize; i++)
-        if (Team_Has(gRoster[i].person))
+    for (i = 0; i < size; i++)
+        if (Team_Has(roster[i].person))
             sKnown |= 1 << i;
 }
 
@@ -31,6 +33,15 @@ void Recruit_KnowTheTeam(void)
 static void Prepare(struct Unit * unit, struct Mate * mate)
 {
     Rest_Dice(ROLL_RECRUIT, unit->pCharacterData->number);
+
+    if (Is_Beast(unit))
+    {
+        Beast_Fatten(mate);
+        Promote_Recruit(unit, mate, gRest.after + 1);
+        Beast_Arm(unit, gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON);
+        return;
+    }
+
     Promote_Recruit(unit, mate, gRest.after + 1);
 
     unit->items[0] = Gear_RollWeapon(gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON, unit, NULL, 0);
@@ -128,7 +139,10 @@ static void Recruit_About(int row)
         return;
 
     unit = Meet(row);
-    Level_SayStats(unit);
+    if (Is_Beast(unit))
+        Beast_SayBelly(&sRecruitMate);
+    else
+        Level_SayStats(unit);
     SayLine(1);
     SayPasts(gRest.recruits[row]);
 }
@@ -285,14 +299,21 @@ static bool IsRolled(int person)
 /* Someone who could still turn up. known: from among those who were here before. */
 static bool CanTurnUp(int i, bool known)
 {
-    return !Team_Has(gRoster[i].person) && !IsRolled(gRoster[i].person) && (sKnown >> i & 1) == known;
+    int size;
+    const struct Recruit * one = Team_Roster(&size) + i;
+
+    if (gRun.house == HOUSE_BEASTMASTER && !Beast_IsOpen(1 + i / 2)) /* two of each kind */
+        return FALSE;
+
+    return !Team_Has(one->person) && !IsRolled(one->person) && (sKnown >> i & 1) == known;
 }
 
 static int RollPerson(bool known)
 {
-    int i, count = 0;
+    int i, size, count = 0;
+    const struct Recruit * roster = Team_Roster(&size);
 
-    for (i = 0; i < gRosterSize; i++)
+    for (i = 0; i < size; i++)
         if (CanTurnUp(i, known))
             count++;
 
@@ -304,7 +325,7 @@ static int RollPerson(bool known)
     for (i = 0; !CanTurnUp(i, known) || count-- != 0; i++)
         ;
 
-    return gRoster[i].person;
+    return roster[i].person;
 }
 
 void Recruit_Open(int madeFor, ProcPtr parent)

@@ -8,6 +8,7 @@ from keeping import BIG, KINDS, MIGHT, BeastFight, claws, diet, tier
 from game import constant, symbol
 
 AT, NEXT = (3, 4), (4, 4)
+ELIXIR = 0x6D  # the original's, as it is
 WATER = 0x15  # a kind of ground that nobody walks on, as pits are
 
 
@@ -79,9 +80,10 @@ class Tricks(BeastFight):
             with self.subTest(animations=animations):
                 game = self.begin(animations, wick=AT, rival=NEXT)
                 self.beast("wick", "Dead one")
-                game.set("rival", power=30)
+                game.set("rival", power=30, speed=20)
                 for health in (10, 0):
                     game.set("wick", health=3)
+                    game.set_state("rival", "hasHitBack", 0)
                     game.write(game.unit_address("wick") + 12, bytes(4))
                     game.attack("wick", AT, "rival", "miss", "hit")
                     game.screenshot(f"dead_one_{health}_{animations}")
@@ -94,6 +96,7 @@ class Tricks(BeastFight):
         game.set("wick", health=3)
         game.call("Harm_Later", game.unit_address("wick"), 0, 9, 2)
         game.act("lord", game.unit("lord").at)
+        game.settle()
         self.assertEqual(self.health("wick"), 10)
 
     def test_b63_no_criticals_against_bones(self) -> None:
@@ -132,23 +135,25 @@ class Tricks(BeastFight):
         self.assertIsNone(self.spot("wick", (3, 1)))
 
     def test_b63_winged_fly_and_arrows_hurt_them(self) -> None:
-        game = self.begin(wick=(1, 1), rival=(2, 1), rival_brute=(1, 2), rival_blade=(12, 2), rival_archer=(7, 6))
+        game = self.begin(wick=(1, 1), rival=(2, 1), rival_brute=(1, 2), rival_blade=(12, 2), rival_archer=(4, 6))
         self.beast("wick", "Winged")
         self.assertEqual(self.spot("wick", (3, 1)), 2)
         for who in ("rival", "rival_brute"):
             game.stand(who, (12, 3 + (who == "rival")))
-        game.stand("wick", (7, 5))
-        flying = self.look("wick", (7, 5), "rival_archer")
+        for who in ("rival", "rival_brute", "rival_blade"):
+            game.write(game.unit_address(who) + 30, bytes(10))
+        game.stand("wick", (4, 5))
+        flying = self.look("wick", (4, 5), "rival_archer")
         self.assertFalse(flying[1].strikes)
         game.set("rival_archer", power=10)
         harm = {}
         for name in ("Bones", "Winged"):
             self.beast("wick", name)
-            game.stand("wick", (7, 4))
+            game.stand("wick", (4, 4))
             game.set("wick", health=40)
             game.pass_turn("hit")
             harm[name] = 40 - self.health("wick")
-            game.stand("rival_archer", (7, 6))
+            game.stand("rival_archer", (4, 6))
         self.assertEqual(harm["Winged"], harm["Bones"] + 5)
 
     def test_b63_horned_hit_harder_for_every_tile(self) -> None:
@@ -252,6 +257,7 @@ class Forms(BeastFight):
                 with self.subTest(kind, weapon=weapon):
                     game = self.begin(wick=AT, rival=NEXT)
                     game.carry("rival", constant(f"ITEM_{weapon}"))
+                    game.write(game.unit_address("rival") + 0x28, bytes([181] * 8))
                     game.set("rival", skill=0, speed=20)
                     self.beast("wick", kind, forms=("TURNCOAT",))
                     ours, theirs = self.look("wick", AT, "rival")
@@ -320,6 +326,10 @@ class Forms(BeastFight):
 
 
 class Eating(BeastFight):
+    def no_pasts(self) -> None:
+        """Wick and Vey are both Thieves here, and what a Thief takes hits harder once."""
+        self.game.write(self.game.place("gPasts") + 1, bytes(2))
+
     def test_b63_b64_it_eats_what_its_move_ends_on(self) -> None:
         game = self.begin(wick=(2, 4), rival=(12, 2))
         self.beast("wick", "Hound")
@@ -336,6 +346,7 @@ class Eating(BeastFight):
         game = self.begin(wick=(2, 4), rival=NEXT)
         self.beast("wick", "Hound")
         self.lay("AXE_KILLER", AT)
+        self.no_pasts()
         game.walk("wick", *AT)
         self.assertIn("Eat", game.menu())
         self.assertNotIn("Take", game.menu())
@@ -356,14 +367,14 @@ class Eating(BeastFight):
         self.assertEqual(tier(game, "wick"), 4)
 
     def test_b63_it_leaves_what_is_no_food_and_what_is_the_nobles(self) -> None:
-        for item, owner in (("ELIXIR", 0), ("SWORD_STEEL", 1)):
+        for item, owner in (("VULNERARY", 0), ("SWORD_STEEL", 1)):
             with self.subTest(item):
                 game = self.begin(wick=(2, 4), rival=(12, 2))
                 self.beast("wick", "Hound")
                 self.lay(item, AT, uses=3, owner=owner)
                 game.walk("wick", *AT)
                 self.assertFalse({"Eat", "Take"} & set(game.menu()))
-                game.choose("Brace")
+                game.choose("Wait")
                 game.settle()
                 self.assertEqual(self.lies(), [constant(f"ITEM_{item}")])
                 self.assertEqual(len(game.unit("wick").items), 1)
@@ -388,7 +399,7 @@ class Eating(BeastFight):
         lord = game.unit_address("lord")
         steel, killer = constant("ITEM_SWORD_STEEL"), constant("ITEM_LANCE_KILLER")
         game.write(lord + 30, bytes([steel, 20, killer, 20]).ljust(10, b"\0"))
-        self.pick("lord", "Feed", AT, "Killer Lance")
+        self.hand(1, AT)
         self.assertEqual(game.unit("lord").items, [(steel, 20)])
         self.assertEqual((self.health("wick"), tier(game, "wick")), (24, 3))
         self.assertEqual(diet(game, "wick")["belly"], ["FRENZIED"])
@@ -408,8 +419,11 @@ class Eating(BeastFight):
                 game = self.begin(wick=AT, lord=(2, 4), rival=(12, 2))
                 self.beast("wick", "Spider")
                 game.set("wick", health=10)
-                game.write(game.unit_address("lord") + 30, bytes([constant(f"ITEM_{item}"), uses]).ljust(10, b"\0"))
-                self.pick("lord", "Feed", AT, item.capitalize())
+                game.write(
+                    game.unit_address("lord") + 30,
+                    bytes([ELIXIR if item == "ELIXIR" else constant(f"ITEM_{item}"), uses]).ljust(10, b"\0"),
+                )
+                self.hand(0, AT)
                 self.assertEqual(self.health("wick"), health)
                 self.assertEqual([n for _, n in game.unit("lord").items], [left] if left else [])
                 self.assertEqual(diet(game, "wick")["belly"], [])
@@ -426,6 +440,7 @@ class Eating(BeastFight):
     def test_b96_the_dragonstone_lends_the_form_of_each_meal(self) -> None:
         game = self.begin(wick=(2, 4), rival=NEXT)
         self.beast("wick", "Bones", 5, forms=("LEECH",), stone=True)
+        self.no_pasts()
         before = self.look("wick", AT, "rival")[0]
         for item, form, more in (("SWORD_STEEL", "BRUTE", 3), ("SWORD_KILLER", "FRENZIED", 0)):
             self.lay(item, (3, 4))

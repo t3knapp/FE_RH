@@ -263,7 +263,12 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
     for name, person in tables["person"].items():
         at = symbols["gCharacterData"].address + (person["id"] - 1) * CHARACTER
         rom.write(at, struct.pack("<HH", message[f"NAME_{constant(name)}"], message[person.get("help", "HELP_PERSON")]))
-        rom.write(at + 5, struct.pack("<BHBB", tables["class"][person["class"]]["slot"], person.get("face", 0), 0, 0))
+        rom.write(
+            at + 5,
+            struct.pack(
+                "<BHBB", tables["class"][person["class"]]["slot"], person.get("face", 0), person.get("small_face", 0), 0
+            ),
+        )
         rom.write(at + 0x0B, bytes([1]) + bytes(8 + 8 + 7))  # level 1, and nothing on top of the class
         rom.write(at + 0x28, struct.pack("<II", BOSS if person.get("captain") else 0, 0))  # and no friends
         rom.write(symbols["gAnimCharaPalConfig"].address + person["id"] * 7, bytes(7))  # nor their battle colors

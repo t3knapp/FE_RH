@@ -1,6 +1,7 @@
 /* Who may carry what, what it costs, and what can be rolled. gear_hands.c has the screens that hand it over. */
 
 #include "gear.h"
+#include "beasts.h"
 #include "packs.h"
 #include "rest.h"
 #include "run.h"
@@ -37,6 +38,9 @@ int Gear_Held(struct Unit * unit, int kind)
 bool Gear_CanUse(struct Unit * unit, int item)
 {
     int type = GetItemType(item);
+
+    if (Is_Beast(unit))
+        return Is_Claw(item);
 
     if (Gear_KindOf(item) != GEAR_WEAPON)
         return TRUE;
@@ -121,7 +125,7 @@ void Gear_Keep(int item)
 
 #define BASICS 8 /* the first ones, which every shop sells */
 
-/* Everything the packs hold: the tables of docs/arena/PACKS.md. The Dragonstone comes with the beasts. */
+/* Everything the packs hold: the tables of docs/arena/PACKS.md. */
 CONST_DATA struct Ware gWares[] = {
     { ITEM_SWORD_STEEL, TIER_COMMON, PACK_FINE_STEEL },
     { ITEM_LANCE_STEEL, TIER_COMMON, PACK_FINE_STEEL },
@@ -241,6 +245,7 @@ CONST_DATA struct Ware gWares[] = {
     { ITEM_LIGHT_IVALDI, TIER_RELIC, PACK_RELIC },
     { ITEM_DARK_GLEIPNIR, TIER_RELIC, PACK_RELIC },
     { ITEM_STAFF_LATONA, TIER_RELIC, PACK_RELIC },
+    { ITEM_DRAGONSTONE, TIER_RELIC, PACK_RELIC }, /* for the Beastmaster only */
     { 0 },
 };
 

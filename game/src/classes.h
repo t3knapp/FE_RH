@@ -90,6 +90,12 @@ extern CONST_DATA s8 gLegendGains[6];
 int Class_Start(struct Unit * unit, const struct Mate * mate);
 int Class_First(struct Unit * unit); /* 0 before level 3 */
 
+/* How many of their three picks they have made: the forms of a beast, the classes of anyone else */
+int Class_Picks(struct Unit * unit, const struct Mate * mate);
+
+/* Says what one of Class_Offers is: a class, or a beast's form */
+void Class_SayOffer(struct Unit * unit, int offer);
+
 /* Lets them pick whatever they have earned, one screen after the other, and shows what each did. Starts nothing if
    nothing is due. */
 void Promote_Open(ProcPtr parent);

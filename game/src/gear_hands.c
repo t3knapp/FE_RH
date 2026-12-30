@@ -1,6 +1,8 @@
 /* Handing gear over: who takes it, what makes room for it, and moving it around the team. */
 
 #include "gear.h"
+#include "beasts.h"
+#include "houses.h"
 #include "page.h"
 #include "rest.h"
 #include "run.h"
@@ -53,7 +55,10 @@ void Gear_SayUsers(int item)
     if (Gear_KindOf(item) != GEAR_WEAPON)
     {
         SayLine(1);
-        Say(MSG_GEAR_ANYONE);
+        if (gRun.house == HOUSE_BEASTMASTER)
+            SayName(Team_Get(0)); /* beasts carry nothing */
+        else
+            Say(MSG_GEAR_ANYONE);
         return;
     }
 
@@ -69,6 +74,18 @@ void Gear_SayUsers(int item)
         SayLine(1);
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
         Say(MSG_SHOP_NOBODY);
+        lines++;
+    }
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        SayLine(++lines);
+        SayColor(TEXT_COLOR_SYSTEM_WHITE);
+        Say(MSG_FOOD_FOR);
+        SayLine(++lines);
+        SayColor(TEXT_COLOR_SYSTEM_GREEN);
+        Form_Name(Food_Of(item));
+        SayColor(TEXT_COLOR_SYSTEM_WHITE);
     }
 }
 
@@ -198,6 +215,7 @@ enum
     CANT_USE,
     HAS_IT,          /* it is theirs already */
     RACK_FULL,
+    EATS,            /* a beast. It is gone at once */
 };
 
 static int CanTake(struct Unit * unit)
@@ -207,6 +225,8 @@ static int CanTake(struct Unit * unit)
 
     if (sHanding.moved && unit == sHanding.from)
         return HAS_IT;
+    if (Is_Beast(unit) && Beast_CanEat(sHanding.item))
+        return EATS;
     if (!Gear_CanUse(unit, sHanding.item))
         return CANT_USE;
 
@@ -343,6 +363,20 @@ static CONST_DATA u16 sAnswers[] = {
     [RACK_FULL] = MSG_GIVE_RACK_FULL,
 };
 
+static void SayMeal(void)
+{
+    if (Food_Of(sHanding.item) == FORM_NONE)
+    {
+        Say(MSG_GIVE_EATS_STONE);
+        return;
+    }
+
+    Say(MSG_GIVE_EATS);
+    SayColor(TEXT_COLOR_SYSTEM_GREEN);
+    Form_Name(Food_Of(sHanding.item));
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
 static void Give_About(int row)
 {
     SayItem(sHanding.item);
@@ -354,7 +388,9 @@ static void Give_About(int row)
     }
 
     SayLine(1);
-    if (IsMember(row))
+    if (IsMember(row) && CanTake(Team_Get(row)) == EATS)
+        SayMeal();
+    else if (IsMember(row))
         Say(sAnswers[CanTake(Team_Get(row))]);
     else if (IsRack(row))
         Say(sAnswers[RackCanTake()]);
@@ -423,6 +459,12 @@ static int Give_Pick(ProcPtr proc, int row)
     case FITS:
         LeaveOldPlace();
         UnitAddItem(unit, sHanding.item);
+        return HandedOver();
+
+    case EATS:
+        LeaveOldPlace();
+        Beast_Eats(unit, sHanding.item);
+        PlaySoundEffect(SONG_5C);
         return HandedOver();
 
     case REFILLS:
@@ -591,7 +633,7 @@ static int Sort_Find(int row, struct Unit ** from, int * slot)
 
     for (i = 0; i < Team_Size(); i++)
         for (j = 0; j < UNIT_ITEM_COUNT; j++)
-            if (Team_Get(i)->items[j] != 0 && row-- == 0)
+            if (Team_Get(i)->items[j] != 0 && !Is_Claw(Team_Get(i)->items[j]) && row-- == 0)
             {
                 *from = Team_Get(i);
                 *slot = j;

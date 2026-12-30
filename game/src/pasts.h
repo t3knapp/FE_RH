@@ -50,6 +50,7 @@ bool Past_FoundIt(struct Unit * unit, int item);
 
 /* builds_page.c. Both pasts on a line of a page, green if the team has them too */
 void SayPasts(int person);
+void SayPast(int person, int which); /* only the first or the second */
 
 /* How far someone reaches for a weapon on the sand: 0, or 2 with three Thieves. */
 int Past_Reach(struct Unit * unit);
