@@ -8,6 +8,7 @@ import unittest
 from building import SWORD_STEEL, BuildFight
 from resting import all_rows, coins, go_to, hold, item, pick, wait_page
 from test_classes import job
+from test_fixes2 import words
 from test_run import MATE, RunTest
 
 from game import DEAD, TITLE, UNIT, constant, symbol
@@ -687,6 +688,15 @@ class BetweenBouts(Bar):
         self.assertEqual(game.roar, FULL - 2)
         self.to_fight()
         self.assertEqual(self.bar, FULL - 2)
+
+    def test_b100_the_closing_words_name_only_the_purse(self) -> None:
+        game = self.bout()
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+        game.act("lord", game.unit("lord").at)
+        game.wait(180)
+        game.screenshot("bar_won")
+        self.assertEqual(words(game), f"The bout is yours. Purse {constant('PURSE_1')}. The roar stays.")
 
     def test_b100_only_patching_up_fills_it(self) -> None:
         for roar, after in ((3, 7), (8, 10)):

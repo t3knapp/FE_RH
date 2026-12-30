@@ -69,6 +69,7 @@ static CONST_DATA struct
     SWAP(REST_PATCH_FINE),
     SWAP(HEALTH_TITLE),
     SWAP(HEALTH_ABOUT),
+    SWAP(BOUT_PAYS),
 };
 
 int Bar_Words(int message)

@@ -21,6 +21,7 @@ void Run_Won(void);
 bool Run_IsLast(void);
 void Place_Draw(void);
 void Place_Open(ProcPtr scene);
+void End_Open(ProcPtr scene);
 
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_WonInRun[];
@@ -256,6 +257,7 @@ static CONST_DATA EventListScr Scene_Free[] = {
     ASMC(Bout_Forget)
     TIP(MSG_FREE)
     FADI(16)
+    ASMC(End_Open)
     MNTS(0)
     ENDA
 };
@@ -265,6 +267,7 @@ static CONST_DATA EventListScr Scene_Lost[] = {
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
     FADI(16)
+    ASMC(End_Open)
     MNTS(0)
     ENDA
 };

@@ -40,14 +40,17 @@ void Rest_Look(void)
 void Rest_Purse(void)
 {
     static CONST_DATA u8 purses[] = { PURSE_1, PURSE_2, PURSE_3 };
+    int purse, roar;
+
+    Pay_Is(0, 0);
 
     if (gRun.won >= BOUTS)
         return;
 
-    gRun.coins += purses[CIRCUIT_OF(gRun.won) - 1];
-
-    if (!Bar_IsHouse())
-        gRun.coins += gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    purse = purses[CIRCUIT_OF(gRun.won) - 1];
+    roar = Bar_IsHouse() ? 0 : gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    gRun.coins += purse + roar;
+    Pay_Is(purse, roar);
 }
 
 enum

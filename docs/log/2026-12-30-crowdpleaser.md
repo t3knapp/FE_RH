@@ -8,6 +8,7 @@ Piece 4e of [BUILD_PLAN.md](../BUILD_PLAN.md): B100. The rules as built are in [
 - **Healing became a guard** everywhere: items, staves, class powers, weapons that drink, pasts and charms.
 - **The bar carries over,** patching up gives 4 back, and an empty bar ends the run, by a blow, a trap or a new turn.
 - About sixty texts say something else in this house.
+- **Join 3 was merged in twice,** the second time with the fixes after the circuit playtest (#67). The page after a bout names only the purse here, because no roar is paid out. A Beastmaster's beasts are left out where #67 asks who has hands for a weapon.
 
 ## Good to know
 

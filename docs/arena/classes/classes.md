@@ -66,7 +66,7 @@ Starters at level 1, promoted classes at level 3 (average over every way in).
 |---|---|---|---|---|---|---|---|---|
 | Blade | 19 | 5 | 5 | 6 | 1 | 0 | 8 | 5 |
 | Crusher | 19 | 6 | 3 | 3 | 2 | 0 | 11 | 5 |
-| Shield | 21 | 4 | 3 | 2 | 5 | 0 | 13 | 4 |
+| Shield | 20 | 4 | 3 | 2 | 5 | 0 | 13 | 4 |
 | Spear | 17 | 6 | 4 | 4 | 3 | 0 | 6 | 5 |
 | Archer | 15 | 4 | 6 | 4 | 1 | 0 | 7 | 5 |
 | Mage | 13 | 4 | 4 | 4 | 0 | 3 | 6 | 5 |

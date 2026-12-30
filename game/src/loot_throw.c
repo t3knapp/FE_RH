@@ -24,16 +24,21 @@ void Throw_BoutBegins(void)
     sGiftGiven = FALSE;
 }
 
-s8 Throw_CanLand(int x, int y)
+s8 Throw_LandsAt(int x, int y)
 {
     int i;
 
-    if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y)
-        return FALSE;
-
     for (i = 0; i < MOST_THROWN; i++)
         if (gThrown[i].item != 0 && gThrown[i].x == x && gThrown[i].y == y)
-            return FALSE;
+            return TRUE;
+
+    return FALSE;
+}
+
+s8 Throw_CanLand(int x, int y)
+{
+    if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y || Throw_LandsAt(x, y))
+        return FALSE;
 
     return Floor_IsOpen(x, y) && !IS_MARKED(x, y) && gBmMapUnit[y][x] == 0 && Trap_At(x, y) == TRAP_KIND_NONE
         && Sand_At(x, y) == NULL;

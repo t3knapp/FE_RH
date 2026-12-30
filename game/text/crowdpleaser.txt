@@ -228,3 +228,7 @@ The crowd is back
 
 ## BAR_HEALTH_ABOUT
 This is what the next fight has.
+
+## BAR_BOUT_PAYS
+The bout is yours.
+Purse #. The roar stays.[A]

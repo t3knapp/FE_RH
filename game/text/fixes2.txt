@@ -1,0 +1,35 @@
+# What the second playtest found: src/fixes2.c
+
+## BOUT_PAYS
+The bout is yours.
+Purse #, roar #: # coins.[A]
+
+## END_LOST
+The run ends here
+
+## END_FREE
+You are free
+
+## END_WON
+Bouts won: 
+
+## END_OF_NINE
+ of 9
+
+## END_SPARED
+Captains spared: 
+
+## END_FELL
+Fell
+
+## LANDS_NEXT
+Landing
+
+## COLLECTOR_GROWS
+ damage
+
+## OFF_BALANCE_FORECAST
+Off balance: no answer
+
+## RECRUIT_IS_IN
+joined you

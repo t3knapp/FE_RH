@@ -51,6 +51,13 @@ enum
 
 int Collector_CaseAt(int x, int y);
 
+/* How many weapons are on show, and how much more every blow of theirs does for it */
+int Collector_Shows(void);
+int Collector_Adds(void);
+
+/* The line about a weapon they put on show, with what it does. fixes2.c */
+void Collector_SaysTaken(ProcPtr proc, struct Unit * unit, int item);
+
 /* One of ours took something that the crowd threw for the Collector. */
 void Collector_SeesTaken(struct Unit * unit, int item);
 
