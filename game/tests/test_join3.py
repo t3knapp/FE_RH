@@ -9,7 +9,7 @@ from pathlib import Path
 
 from building import PASTS, SWORD_STEEL, BuildTest
 from fighting import Fight
-from resting import hold, item
+from resting import Rest, hold, item, pick, set_coins, too_long, wait_page
 from test_classes import HEALTH, Powers
 from test_packs import PACKS, TIERS, Packs
 
@@ -235,6 +235,34 @@ class Yoke(Together):
         self.hand("vey", "YOKE")
         game.attack("wick", (3, 4), "rival", "miss", "hit")
         self.assertEqual(self.lost("wick", "vey"), [(whole + 1) // 2, whole // 2])
+
+
+class Newcomers(BuildTest):
+    def test_b22_two_classes_fit_on_the_page_of_recruits(self) -> None:
+        """Later in a circuit they have two. Words that run out of their line spoil the letters of others."""
+        for won, seed in ((5, 1), (6, 2), (7, 3), (8, 4)):
+            with self.subTest(won=won), Rest.at("REST", won, seed) as game:
+                for _ in range(8):  # whatever the three have earned comes first
+                    if "Time for" in wait_page(game).title:
+                        break
+                    game.press("A", 40)
+                pick(game, "Recruit")
+                for _ in range(wait_page(game, "Who joins").count):
+                    self.assertEqual(too_long(game), [])
+                    game.press("D", 6)
+                    wait_page(game, "Who joins")
+
+
+    def test_b50_the_longest_name_fits_beside_the_list(self) -> None:
+        with Rest.at("SHOP") as game:
+            hold(game, "lord", (SWORD_STEEL, 20), (item("UNFINISHED_BOOK"), 1), (item("CRACKED_MIRROR"), 1))
+            set_coins(game, 50)
+            pick(game, "Buy")
+            game.press("A", 20)
+            seen = wait_page(game, "Who takes")
+            self.assertIn("Unfinished Book", seen.beside)
+            self.assertEqual(too_long(game), [])
+            game.screenshot("join3_longest_name")
 
 
 class WhoWantsWhat(Together):

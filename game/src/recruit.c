@@ -115,11 +115,6 @@ static void Recruit_Row(int row)
         SayName(unit);
         SayAt(48);
         Say(unit->pClassData->nameTextId);
-        if (sRecruitMate.second != 0)
-        {
-            Say(MSG_PAST_AND);
-            Say(GetClassData(sRecruitMate.second)->nameTextId);
-        }
     }
 }
 
@@ -144,6 +139,12 @@ static void Recruit_About(int row)
     else
         Level_SayStats(unit);
     SayLine(1);
+    if (sRecruitMate.second != 0) /* two class names don't fit in the row */
+    {
+        Say(MSG_RECRUIT_ALSO);
+        Say(GetClassData(sRecruitMate.second)->nameTextId);
+        Say(MSG_RECRUIT_ALSO_STOP);
+    }
     SayPasts(gRest.recruits[row]);
 }
 

@@ -20,7 +20,7 @@ from building import EPITHETS, dress_up
 from fighting import Fight
 from keeping import CLAWS, claws, kind_of
 from random_fights import CHARMS, CONSUMABLES, Oddity, Player
-from resting import item, page
+from resting import item, page, too_long
 from test_classes import WEAPONS
 
 from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
@@ -89,7 +89,8 @@ class Journey(Fight):
             found.update(thing for thing in unit.items if thing[0] not in map(claws, CLAWS))
         waiting = self.read(self.place("gRest"), 8)
         found.update((waiting[i], waiting[i + 1]) for i in range(0, 8, 2) if waiting[i])
-        return found
+        # A relic never wears out. The game's save keeps 63 for its 255 uses, and nothing reads either
+        return Counter((thing, 0 if uses in (63, 255) else uses) for thing, uses in found.elements())
 
     def belongings(self) -> tuple[object, ...]:
         return self.coins, self.things(), [(u.person, u.max_health, self.level(u.slot)) for u in self.units("blue")]
@@ -127,6 +128,8 @@ class Traveller(Player):
                 return
             seen = page(game)
             if seen:
+                if long := too_long(game):
+                    raise Oddity(f"too long: {long}")
                 if dice.random() < 0.02:
                     self.switch_off()
                     continue
