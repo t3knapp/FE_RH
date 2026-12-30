@@ -8,6 +8,7 @@
 #include "chants.h"
 #include "classes.h"
 #include "loot.h"
+#include "patrons.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -104,6 +105,9 @@ bool Crowd_Affords(int needs)
 
 int Crowd_LivesAt(void)
 {
+    if (Deal_IsOn(PATRON_CENSOR)) /* never */
+        return ROAR_MAX + 1;
+
     return Chant_Has(CHANT_LOYAL_CROWD) ? ROAR_LIVES_LOYAL : ROAR_LIVES;
 }
 
@@ -274,7 +278,7 @@ void Crowd_SeesFall(struct Fall * fall)
 
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
-        sVerdict = gCrowd.roar >= Crowd_LivesAt() ? VERDICT_LIVES : fall->spared ? VERDICT_OWED
+        sVerdict = Deal_IsOn(PATRON_CENSOR) ? VERDICT_DIES : gCrowd.roar >= Crowd_LivesAt() ? VERDICT_LIVES : fall->spared ? VERDICT_OWED
             : Relic_Saves(fall->unit) ? VERDICT_SAVED : VERDICT_DIES;
         fall->spared = sVerdict != VERDICT_DIES;
         Fighter_Of(fall->unit)->wounded = sVerdict == VERDICT_SAVED ? WOUNDED_BUT_SAVED : fall->spared;

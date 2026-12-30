@@ -34,8 +34,8 @@ static struct Unit * StandsAt(int x, int y)
 {
     int i;
 
-    for (i = 0; i < gRun.size && i < FIGHT_MOST; i++)
-        if (Team_Get(i)->xPos == x && Team_Get(i)->yPos == y)
+    for (i = 0; i < gRun.size; i++)
+        if (!(Team_Get(i)->state & US_NOT_DEPLOYED) && Team_Get(i)->xPos == x && Team_Get(i)->yPos == y)
             return Team_Get(i);
 
     return NULL;

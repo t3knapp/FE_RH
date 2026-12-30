@@ -248,7 +248,7 @@ class Player:
         """An encore, a Chant, or a look at the guide"""
         for liked in (
             ("Encore", "Chant", "Chant", "Guide"),
-            ("Shields Up", "Boo", "Switch", "Arm Me", "What they do", "Rules", "Classes", "Team"),
+            ("Shields Up", "Boo", "Switch", "Arm Me", "What they do", "Rules", "Classes", "Team", "Deal", "Deal"),
         ):
             offered = [c for c in liked if self.game.find_proc("sProc_Menu") and c in self.game.menu()]
             if not offered:

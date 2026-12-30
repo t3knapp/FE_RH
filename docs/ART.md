@@ -237,3 +237,11 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The Old Champion walks in | The usual line of text | An entrance of their own |
 
 ## 5c Patrons and quarters
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Seven patrons | A name and a line of speech | A portrait for each |
+| A deal is kept or broken | Green or gray words | A sound for each, perhaps a seal that breaks |
+| The five quarters | A list of words | A small picture of each |
+| The loose beast | It is simply there, with a line of words | A gate that opens, and a roar |
+| The friend's way | A dotted way and green words on the map | A figure at the gate |

@@ -25,6 +25,7 @@ from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import item, page, too_long
 from saving import Hero, Record, hall_of
 from test_classes import WEAPONS
+from test_patrons import PATRONS, STATES
 
 from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, constant, symbol
 
@@ -136,6 +137,8 @@ class Traveller(Player):
         self.start = 3 + 3 * (seed % 2) if late else 0
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
+        self.deal = ""  # the patron whose deal is on
+        self.cold = 0  # the Widow was let down, and the crowd knows
         self.left = 0  # of the roar, after a win
         self.game = Journey()
         if seed % 4 != 3:  # what earlier runs opened. Every fourth has everything
@@ -166,6 +169,9 @@ class Traveller(Player):
         for presses in range(MOST_PRESSES):
             if not game.day_is_on():
                 return
+            patron, state, _, later = game.read(game.place("gDeal"), 4)
+            self.deal = PATRONS[patron] if STATES[state] == "TAKEN" else ""
+            self.cold = later & 1
             seen = page(game)
             if seen:
                 if long := too_long(game):
@@ -175,6 +181,11 @@ class Traveller(Player):
                     continue
                 if self.house and game.step == "HOUSE":
                     for _ in range((HOUSES.index(self.house) - 1 - seen.at) % seen.count):
+                        game.press("D", 4)
+                    game.press("A", 8)
+                    continue
+                if "Take the deal" in seen.rows and dice.random() < 0.3:  # or most would be turned down
+                    for _ in range((seen.rows.index("Take the deal") - seen.at) % seen.count):
                         game.press("D", 4)
                     game.press("A", 8)
                     continue
@@ -197,9 +208,9 @@ class Traveller(Player):
 
     def check_the_team(self) -> None:
         team = [u for u in self.game.units("blue")]
-        if self.game.step not in ("ROAD", "NAME", "READY"):
+        if self.game.step not in ("ROAD", "NAME", "PATRON", "READY"):
             return
-        if not 1 <= len(team) <= 4 or len({u.person for u in team}) != len(team):
+        if not 1 <= len(team) <= self.game.call("Team_Room") or len({u.person for u in team}) != len(team):
             raise Oddity(f"a team of {team}")
         for u in team:
             carried = [item for item, _ in u.items]
@@ -209,6 +220,16 @@ class Traveller(Player):
                 raise Oddity(f"{u} carries {u.items}")
             if tools > 1 or charms > 1 or len(carried) - tools - charms > most or not carried:
                 raise Oddity(f"{u} carries {u.items}")
+
+    def check_the_sand(self) -> None:
+        """As many of ours as there should be, and nobody on top of anybody"""
+        team = list(self.game.units("blue"))
+        up = [u.at for u in team if not u.state & (DEAD | 8)]
+        self.seen[f"bouts with a deal: {self.deal}" if self.deal else "bouts without a deal"] += 1
+        if len(team) == 5:
+            self.seen["bouts with one of five on the bench"] += 1
+        if len(up) != min(len(team), 4) - (self.deal == "GENERAL") or len(set(up)) != len(up):
+            raise Oddity(f"{team} are here, and {len(up)} of them fight. The deal: {self.deal or 'none'}")
 
     def weaken(self) -> None:
         """The rivals. And ours can take more, the later the more."""
@@ -222,8 +243,8 @@ class Traveller(Player):
 
     def names(self) -> list[str]:
         """What was earned in the bout that was just won"""
-        run = self.game.read(self.game.place("gRun") + 24, 48)
-        return [EPITHETS[n] for mate in range(4) for n in run[mate * 12 + 2 :][:2] if n]
+        run = self.game.read(self.game.place("gRun") + 24, 60)
+        return [EPITHETS[n] for mate in range(5) for n in run[mate * 12 + 2 :][:2] if n]
 
     def rest(self) -> None:
         """The bout is won and the words are up. On to the first page, and add up what it says."""
@@ -273,7 +294,7 @@ class Traveller(Player):
     def last_page(self) -> None:
         """What became of everyone (B33), and then the next run"""
         game = self.game
-        for _ in range(100):
+        for _ in range(200):
             seen = page(game)
             if seen:
                 break
@@ -283,11 +304,14 @@ class Traveller(Player):
                 game.wait(5)
         else:
             raise Oddity("free, and nothing is said")
-        if "free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game):
+        if seen.title in BEFORE_LEVELS:  # a press of the fight went on to here, past the page before
+            self.seen["the closing page went by"] += 1
+            seen = None
+        if seen and ("free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game)):
             raise Oddity(f"the last page is {seen}")
         game.wait(60)
         game.screenshot(f"free_{self.seed}")
-        if seen.count > 1:  # then who enters the hall (B39)
+        if seen and seen.count > 1:  # then who enters the hall (B39)
             entered = game.known().heroes[: seen.count - 1]
             if not {hero.person for hero in entered} <= {unit.person for unit in game.units("blue")}:
                 raise Oddity(f"in the hall are {entered}")
@@ -307,9 +331,10 @@ class Traveller(Player):
             if game.won == self.start + 3 and not self.house:
                 return f"through, with {len(list(game.units('blue')))} of ours"
             stolen = game.call("Teams_AreShowmen") & 1 if self.lives_off_the_roar() else 0
-            starts = [max(1, roar - stolen) for roar in (self.left, min(10, self.left + 4))]
+            starts = [max(1, max(1, roar - stolen) - self.cold) for roar in (self.left, min(10, self.left + 4))]
             if self.lives_off_the_roar() and self.left and game.roar not in starts:
                 raise Oddity(f"{self.left} roar was left, and now there is {game.roar}")
+            self.check_the_sand()
             if self.start and game.won == self.start:
                 self.arm()
             if self.seed % 5:

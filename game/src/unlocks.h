@@ -22,6 +22,7 @@ enum
     LOCK_BEAST,   /* BEAST_, for recruits */
     LOCK_PERSON,  /* PID_ */
     LOCK_LEGENDS, /* 0 */
+    LOCK_QUARTERS, /* 0 */
     LOCK_KINDS,
 };
 

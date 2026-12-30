@@ -70,7 +70,7 @@ class RunTest(unittest.TestCase):
             if self.step == step:
                 self.game.wait(40)
                 return
-            seen = page(self.game) if self.step in ("LEVEL", "REWARD", "REST", "SHOP", "NAME") else None
+            seen = page(self.game) if self.step in ("LEVEL", "REWARD", "REST", "SHOP", "NAME", "PATRON") else None
             if seen:
                 last = next(
                     (text for text in ("Go on", "That's everyone", "Leave it behind") if text in all_rows(self.game)),
@@ -509,7 +509,7 @@ class SwitchingOff(RunTest):
 
     def test_b40_on_every_screen_of_the_start(self) -> None:
         game = self.begin(seed=9)
-        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "ROAD"):
+        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "ROAD"):
             with self.subTest(step):
                 self.wait_for(step)
                 before, team = self.run_bytes(), list(game.units("blue"))

@@ -625,6 +625,11 @@ PROC_LABEL(1),
     PROC_END,
 };
 
+bool Floor_IsFalling(void)
+{
+    return Proc_Find(sFall) != NULL;
+}
+
 void Floor_Falls(ProcPtr proc)
 {
     int y;

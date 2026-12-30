@@ -18,7 +18,7 @@
 
 /* ---------------------------------------------------------------- the run */
 
-/* Which screen is on, or is next. In this order after a win: LEVEL, REWARD, REST, SHOP, ROAD, NAME, READY. */
+/* Which screen is on, or is next. In this order after a win: LEVEL, DEAL, REWARD, REST, SHOP, ROAD, NAME, PATRON, READY. */
 enum
 {
     STEP_NONE, /* no run. A fixed fight from the tables has this too */
@@ -28,15 +28,18 @@ enum
     STEP_PAST,
     STEP_FIGHTERS,
     STEP_CHANT,
+    STEP_QUARTERS, /* Quarters_Open, once a run was won */
 
     STEP_WON,    /* a bout was won, and the team isn't tidied up yet */
     STEP_LEVEL,  /* Rest_Level */
+    STEP_DEAL,   /* Patron_Pays, if there was a deal */
     STEP_REWARD, /* Reward_Open */
     STEP_REST,   /* Rest_Open */
     STEP_SHOP,   /* Shop_Open */
 
     STEP_ROAD,
     STEP_NAME,  /* Reward_Name, only before bouts 3 and 6 */
+    STEP_PATRON, /* Patron_Open, and who sits out */
     STEP_READY, /* everything is chosen, and the arena loads next */
     STEP_FIGHT,
     STEP_FREE, /* the last bout is won */
@@ -118,7 +121,8 @@ enum
     ROLL_BOSS,
     ROLL_CHANT, /* 3e: what the crowd offers to sing */
     ROLL_NAMES, /* 4c: the captains' names and epithets, and where those come back whom the player spared */
-    ROLL_HALL,  /* 5b: whether someone from the hall is on the road, who, and where */
+    ROLL_HALL,   /* 5b: whether someone from the hall is on the road, who, and where */
+    ROLL_PATRON, /* 5c: who comes with a deal, and what they pay */
 };
 
 struct Dice

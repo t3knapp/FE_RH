@@ -312,3 +312,7 @@ later, or come back owing you.
 ## BAR_RULE_CAPTAINS_3_ABOUT
 The first hit that would take the
 last roar costs nothing.
+
+## BAR_QUARTERS_COT_ABOUT
+No use to you. Nobody in this
+house has wounds of their own.

@@ -71,7 +71,7 @@ class FullHands(Joined2):
         for _ in range(2):
             pick(game, "Leave it behind")
         for _ in range(20):
-            if game.step != "LEVEL":
+            if game.step not in ("LEVEL", "DEAL"):  # nobody offered a deal
                 break
             game.wait(10)
         self.assertEqual(game.step, "REWARD")
@@ -284,6 +284,18 @@ class Circuit(Joined2):
         game.press("A", 5)
         self.leave("ROAD")
 
+    def decline(self) -> None:
+        """A patron may be there with an offer."""
+        for _ in range(60):
+            seen = page(self.game)
+            if self.game.step in ("READY", "FIGHT"):
+                return
+            if self.game.step == "PATRON" and seen:
+                self.look("patron")
+                self.assertEqual(seen.row, "Not this time")
+                self.game.press("A", 10)
+            self.game.wait(5)
+
     def begin_bout(self) -> None:
         self.come_to("FIGHT")
         for _ in range(60):
@@ -304,12 +316,14 @@ class Circuit(Joined2):
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
         game = self.begin(seed=14)  # one whose rewards all come on pages of their own
-        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
+        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS"):
             self.come_to(step)
             self.look(step.lower())
             self.switch_off()
             if step == "HOUSE":  # the Warlord has more health in a bout than after it
                 go_to(game, "Standard Bearer")
+            if step == "QUARTERS":  # with the extra bunk nobody would have to leave for a recruit
+                go_to(game, "Grindstone")
             for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
                 game.press("A", 10)
             self.leave(step)
@@ -326,10 +340,12 @@ class Circuit(Joined2):
             if bout == 3:
                 self.on("Name your prize", "name")
                 pick(game, "recruit")
+            self.decline()
             self.begin_bout()
             self.one_bout(bout)
 
         self.road(1)
+        self.decline()
         self.assertEqual(game.won, 3)
         self.begin_bout()
         self.assertEqual((game.turn, len(list(game.units("red"))) >= 4), (1, True))
@@ -365,7 +381,7 @@ class Circuit(Joined2):
         game = self.game
         for _ in range(300):
             seen = page(game)
-            if game.step not in ("REWARD", "REST", "SHOP"):
+            if game.step not in ("DEAL", "REWARD", "REST", "SHOP"):
                 return
             if not seen:
                 game.wait(5)

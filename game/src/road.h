@@ -75,6 +75,12 @@ int Start_Back(ProcPtr proc);    /* for B on any of them but the first */
 void Start_Chant(ProcPtr proc);  /* chants_page.c */
 bool Start_ChantIsDue(void);     /* the same. In the very first run, once a fight is won */
 
+/* One rival more than the road shows, for a patron: a strong fighter, or a beast. Always the same for the same bout */
+void Road_MakeOneMore(struct Spawn * spawn, int bout, bool isBeast);
+
+/* A second round's stop that no road leads to, while the friend at the gate can still help. quarters.h */
+bool Road_NeedsFriend(int place);
+
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
 #define STURDY_ATTACK(n) (((n) * RIVAL_ATTACK + 50) / 100)

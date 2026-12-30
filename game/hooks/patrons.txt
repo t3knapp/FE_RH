@@ -1,0 +1,7 @@
+# Patrons and their deals: src/patrons.c
+listen muster Patron_AddsRival 90
+listen bout_begin Patron_BoutBegins 96 # once the roar is as new, the bar of the Crowdpleaser too
+listen fall Patron_SeesFall 66
+listen captain_spared Patron_SeesSpared
+listen rivals_done Patron_RoundOver 90
+listen bout_won Patron_BoutWon 60 # once the purse is paid

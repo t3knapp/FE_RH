@@ -1,0 +1,184 @@
+# Patrons and their deals: src/patrons.c. A row has room for about 34 letters, and so does each line below
+
+## PATRON_MERCHANT
+The Wine Merchant
+## PATRON_GENERAL
+The Old General
+## PATRON_WIDOW
+The Widow
+## PATRON_PHYSICIAN
+The Physician
+## PATRON_GAMBLER
+The Gambler
+## PATRON_TRADER
+The Animal Trader
+## PATRON_CENSOR
+The Censor
+
+## MERCHANT_SAYS
+"My guests get thirsty when a show
+drags on. Be quick about it."
+## GENERAL_SAYS
+"I held a bridge with fewer. Show
+them what a few can do."
+## WIDOW_SAYS
+"One of them killed my husband. I
+forget which. No mercy, please."
+## PHYSICIAN_SAYS
+"I am tired of sewing. Bring them
+all back on their feet."
+## GAMBLER_SAYS
+"Too easy, says the crowd. One
+more of them, and double pay?"
+## TRADER_SAYS
+"It got out of its cage. Again.
+Keep it busy, will you?"
+## CENSOR_SAYS
+"All this noise is bad for good
+manners. Win without it."
+
+# What has to be done, and more about it
+## MERCHANT_GOAL
+Win within five turns
+## MERCHANT_GOAL_ABOUT
+The bout has to be over before
+turn 6 begins.
+## GENERAL_GOAL
+One of you stays behind
+## GENERAL_GOAL_ABOUT
+You say who. Win without them and
+the promise is kept.
+## WIDOW_GOAL
+Spare no captain
+## WIDOW_GOAL_ABOUT
+If one kneels, finish them.
+## PHYSICIAN_GOAL
+Nobody falls
+## PHYSICIAN_GOAL_ABOUT
+Not even someone whom the crowd
+lets live.
+## GAMBLER_GOAL
+Double or nothing
+## GAMBLER_GOAL_ABOUT
+Win against one more than the road
+showed you.
+## TRADER_GOAL
+Win with a beast on the loose
+## TRADER_GOAL_ABOUT
+It comes on turn 3. If all have to
+go down, so does the beast.
+## CENSOR_GOAL
+End with the roar under 5
+## CENSOR_GOAL_ABOUT
+Only the last moment counts. What
+you spend is gone by then.
+
+## PATRON_PRIZE
+Prize: 
+## PATRON_AND
+, 
+## PATRON_COINS
+ coins
+## MERCHANT_PRIZE_ABOUT
+On top of the purse.
+## PHYSICIAN_PRIZE
+everyone is healed
+## PHYSICIAN_PRIZE_ABOUT
+Full health, and nobody is hurt.
+## GAMBLER_PRIZE
+twice the pay
+## GAMBLER_PRIZE_ABOUT
+The purse again, and a coin more
+for each point of roar left.
+## TRADER_PRIZE
+four recruits to pick from
+## TRADER_PRIZE_ABOUT
+The next time you see recruits,
+there is one more to pick from.
+
+# What it costs, or what a broken promise does
+## MERCHANT_COST
+If not: 8 coins
+## MERCHANT_COST_ABOUT
+If you have fewer, your dearest
+weapon that is no relic.
+## GENERAL_COST
+Cost: one fewer on the sand
+## GENERAL_COST_ABOUT
+They watch, and learn as much as
+the others.
+## WIDOW_COST
+If not: 1 roar less next bout
+## WIDOW_COST_ABOUT
+She has friends in the stands.
+## PHYSICIAN_COST
+If not: nobody patches you up
+## PHYSICIAN_COST_ABOUT
+You can still recruit or train.
+## GAMBLER_COST
+Cost: one strong rival more
+## GAMBLER_COST_ABOUT
+Stronger than an ordinary one, but
+no captain.
+## TRADER_COST
+It attacks both sides
+## TRADER_COST_ABOUT
+Whoever is nearest. Stand back:
+then that may be a rival.
+## CENSOR_COST
+Cost: whoever of yours falls dies
+## CENSOR_COST_ABOUT
+However loud it is.
+
+## PATRON_LET_DOWN
+Let a patron down, and they don't
+come back in this run.
+
+## PATRON_TAKE
+Take the deal
+## PATRON_LEAVE
+Not this time
+
+# In the bout
+## DEAL_HELP
+What you promised a patron.
+## DEAL_BROKEN
+You broke this promise.
+## NEWS_WIDOW
+The Widow saw that. No deal.
+## NEWS_PHYSICIAN
+ fell. The Physician leaves.
+## NEWS_MERCHANT
+The wine has run out. Too late.
+## NEWS_BEAST
+A beast is loose on the sand!
+
+# Afterwards
+## PATRON_KEPT
+You kept your word.
+## PATRON_BROKE
+You broke your word.
+## PATRON_GO_ON
+Go on
+## PATRON_GONE
+They won't be back in this run.
+## PATRON_REMEMBERS
+They will remember that.
+## MERCHANT_TOOK_COINS
+You pay 8 coins.
+## MERCHANT_TOOK
+They take: 
+## MERCHANT_TOOK_LAST
+They take your last coins.
+## MERCHANT_TOOK_NOTHING
+You have nothing to take.
+## WIDOW_TOOK
+1 roar less at the next bout.
+## PHYSICIAN_TOOK
+Nobody will patch you up now.
+## CENSOR_TOOK
+No charm for you.
+
+# At the rest
+## REST_PATCH_FORBIDDEN
+The Physician sees to that.

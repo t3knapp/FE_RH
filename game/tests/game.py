@@ -24,8 +24,8 @@ SHOTS = Path(os.environ.get("ROAR_SHOTS", BUILD / "shots"))
 
 UNIT, CHARACTER = 0x48, 52
 STEPS = (  # as in src/run.h
-    *("NONE", "HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "WON", "LEVEL", "REWARD", "REST", "SHOP", "ROAD"),
-    *("NAME", "READY", "FIGHT", "FREE"),
+    *("NONE", "HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "WON", "LEVEL", "DEAL", "REWARD", "REST"),
+    *("SHOP", "ROAD", "NAME", "PATRON", "READY", "FIGHT", "FREE"),
 )
 MOVED, DEAD = 0x2, 0x4
 TITLE = 400  # frames until the title listens

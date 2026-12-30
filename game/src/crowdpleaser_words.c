@@ -10,6 +10,7 @@ static CONST_DATA struct
     u16 to;
 } sSwaps[] = {
     SWAP(GOAL_LONG),
+    SWAP(QUARTERS_COT_ABOUT),
     SWAP(GOAL_CAPTAIN_LONG),
     SWAP(ENCORE_HELP),
     SWAP(ENCORE_POOR),
