@@ -519,7 +519,7 @@ class News(Unlocks):
                 self.earlier(points=9, told=(0b1111, 0, 0, 0))
                 fight = self.run_bout(won)
                 fight.order("Give up")
-                fight.wait(60)
+                fight.wait(240)  # until the question is written
                 fight.press("L", 10)
                 fight.press("A", 10)
                 self.after_the_summary(fight)
