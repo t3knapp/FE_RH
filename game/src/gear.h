@@ -38,6 +38,7 @@ extern CONST_DATA struct Ware gWares[];
 int Gear_KindOf(int item);
 int Gear_RoomOf(struct Unit * unit, int kind); /* how many of a kind this one can carry */
 int Gear_Held(struct Unit * unit, int kind);
+bool Gear_HasHandsFor(struct Unit * unit, int item); /* on the sand. The rack takes what is too much of the rest */
 void Gear_Tidy(void);
 int Gear_TakeSurplus(void); /* out of the hands of someone with more than they may carry. 0 if nobody has */
 void Gear_Keep(int item);   /* from someone who is gone. Once the bout is won */
@@ -48,6 +49,7 @@ int Gear_TierOf(int item);
 int Gear_Price(int item);
 int Gear_MendPrice(int item); /* 0 if nothing is worn */
 u16 * Gear_Worn(int row);
+struct Unit * Gear_WornBy(int row); /* who carries it, or NULL for the rack */
 int Gear_WornCount(void);
 
 /* A tier for a reward from this fight, 1 to 8, by the table in docs/arena/REWARDS.md. */

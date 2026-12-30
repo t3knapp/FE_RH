@@ -11,6 +11,7 @@ listen strike Crowd_SeesStrike
 listen trap_sprung Crowd_SeesTrap
 listen fall Crowd_SeesFall
 listen undone Crowd_SeesUndone
+listen acted Crowd_ActionEnds 95 # behind everything that belongs to the attack
 map_command gEncoreCommand 10
 
 # crowd_crit.c

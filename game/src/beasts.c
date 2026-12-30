@@ -102,6 +102,17 @@ bool Is_Claw(int item)
     return FALSE;
 }
 
+int Claws_Of(int job)
+{
+    int i;
+
+    for (i = BEAST_NONE + 1; i < BEAST_KINDS; i++)
+        if (sKinds[i].small == job || sKinds[i].big == job)
+            return sKinds[i].claws;
+
+    return 0;
+}
+
 int Beast_Claws(struct Unit * unit)
 {
     return Is_Beast(unit) ? unit->items[0] : 0;

@@ -27,7 +27,7 @@ Good Fire Emblem play is often slow: stand in a doorway and let them come. In an
 | Nobody on your team attacked in the turn before | -1 more |
 | You spare a beaten captain | -1 |
 
-- **They add up.** A critical that downs someone gives 2.
+- **They add up.** A critical that downs someone gives 2. **But one attack never gives more than 4,** with classes, pasts, weapons, charms and the demand all counted. In the playtest one hit took the roar from 3 to 10. What you get for finishing a captain comes on top, because it is your own choice.
 - **A critical you paid for earns nothing for being a critical,** only for the down. Tyler, 2026-12-29: "Yeah paid crits gen no roar for sure."
 - **Hitting back never pays,** not even with a critical or when it downs them. That kills turtling.
 - **What traps and fire do on the rivals' turn pays only if someone of yours attacked that turn,** so hiding behind them earns nothing.
@@ -71,6 +71,8 @@ When **your** fighter falls, everything stops and the crowd votes. There is no d
 - **Below 5:** they die, for good.
 
 If your noble dies, the run ends. If your noble falls and lives, the bout goes on.
+
+**Whoever the crowd saves keeps their weapon.** Only the dead leave theirs on the sand. (A proposal, after the playtest of the first circuit: a saved fighter could start the next bout with empty hands.)
 
 Permadeath stays, but it is something you can see coming and play around.
 

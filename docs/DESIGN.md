@@ -158,7 +158,7 @@ Working title: **The Roar**.
 **The crowd**
 
 - **B6:** The roar starts every fight at 3, stays between 0 and 10, and is always visible with the current verdict. Nothing raises the start. Roar does not carry over to the next fight.
-- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn.
+- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn. One attack never adds more than 4 in total, whatever pays for it. What the player's thumb gives for finishing a captain comes on top.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
@@ -177,7 +177,7 @@ Working title: **The Roar**.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
 - **B85:** The weapon triangle is the game's own: sword beats axe, axe beats lance, lance beats sword, and the same for the three kinds of magic.
 - **B86:** A solid hit knocks the target off balance if the attacker's weapon beats theirs, or if the target stands between two of its enemies on opposite sides. Off balance, they can't hit back, and the next blow on them is 30 points likelier to be a critical. It starts once that exchange is over, so the same fighter's second strike doesn't gain from it. It ends when they are hit or when they move, and it works the same on both sides.
-- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid.
+- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid. For the player's fighters the ceiling is 40% until they reach level 6.
 - **B88:** For 3 roar, the player makes one attack on a rival who is off balance a certain critical. It earns no roar for being a critical. Rivals can't buy one.
 - **B89:** Once a turn, with the roar at 4 or more, the player pays 3 for an encore: a fighter who has already acted acts again. Nothing raises that to more than one a turn, and nothing makes it available below 4.
 - **B90:** A fighter whose weapon is knocked loose fights on with 4 less attack. A disarmed archer can't shoot.
@@ -191,7 +191,7 @@ Working title: **The Roar**.
 - **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
 - **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
-- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
+- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit).
 - **B19:** Each bout type ends when its own win condition is met.
 
 **The day between**
@@ -201,9 +201,9 @@ Working title: **The Roar**.
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
 - **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
-- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion.
+- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion. Four powers are smaller as a second class: a Paladin rides half as far, an Assassin acts again once a fight, a Swordmaster's criticals only double, and a Necromancer raises only someone beside them. Becoming a legend in that class brings the whole power back.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
-- **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
+- **B25:** Doing a deed can grant its epithet at the end of the bout, up to two per fighter. The crowd gives at most one name a bout, for the rarest deed done in it, and none in the bout right after.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
 - **B27:** *Dropped with upkeep.*
 - **B28:** Each fighter carries at most two weapons, one item and one charm. The rack holds four spares. Everyone starts with a steel weapon, and a fighter with no weapon and no coins gets a free training weapon, 3 weaker than steel.
@@ -258,7 +258,7 @@ Working title: **The Roar**.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
 - **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
-- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
+- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
 - **B51:** Each trouble (held, burning, frozen, shocked, cracked, blinded, lured) does the same thing whatever caused it: a trap, a class trick, a weapon or an item.

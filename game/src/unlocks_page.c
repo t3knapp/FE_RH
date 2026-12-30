@@ -364,13 +364,8 @@ void Unlocks_TellNews(ProcPtr proc)
         Page_Open(&sPageNews, proc);
 }
 
-/* The screen is black, but the arena is still behind it. */
-void Unlocks_TellEnd(ProcPtr scene)
+void Unlocks_TellEnd(ProcPtr proc)
 {
-    if (gBout.fight != FIGHT_OF_RUN || (NewsCount() == 0 && IsBarFull()))
-        return;
-
-    BMapDispSuspend();
-    EndAllMus();
-    Page_Open(&sPageNews, scene);
+    if (NewsCount() != 0 || !IsBarFull())
+        Page_Open(&sPageNews, proc);
 }

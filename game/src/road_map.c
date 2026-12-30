@@ -2,7 +2,9 @@
    known about the one under the hand. Who waits there is only shown for the next round. */
 
 #include "road.h"
+#include "bosses.h"
 #include "classes.h"
+#include "deeds.h"
 #include "bm.h"
 #include "bmio.h"
 #include "chapterdata.h"
@@ -24,6 +26,10 @@
 
 #define BOX_TOP 10 /* in tiles, the box with the words */
 #define BOX_HIGH 10
+#define DANGER_X 10 /* in tiles, at the top */
+#define GOAL_X 17
+#define PRIZE_X 18 /* and in the box */
+#define TRAIT_X 21
 #define FIGHTERS_Y 136
 #define FIGHTERS_APART(count) ((count) > 5 ? 4 : 5) /* in tiles, so that MUSTER_MOST fit */
 
@@ -48,6 +54,8 @@ struct RoadMap
 /* What is on the screen. Tests read it. */
 SCRATCH_DATA struct RoadMap gRoadMap = { 0 };
 
+SCRATCH_DATA u16 gRoadGoal = 0; /* MSG_: what wins the bout under the hand */
+
 struct RoadProc
 {
     PROC_HEADER;
@@ -56,10 +64,18 @@ struct RoadProc
 };
 
 /* A look for each type of team, and for each prize */
-static CONST_DATA u8 sLooks[] = { JOB_SPEAR, JOB_ARCHER, JOB_SHIELD, JOB_TRAPPER, JOB_BLADE, JOB_HERO };
+static CONST_DATA u8 sLooks[] = {
+    JOB_SPEAR, JOB_ARCHER, JOB_SHIELD, JOB_TRAPPER, JOB_BLADE, JOB_HEXER, JOB_ENCHANTER, JOB_HOUND, JOB_HERO, JOB_WARRIOR,
+    JOB_LORD, JOB_HERO,
+};
 
 /* A boss looks as they do on the sand */
-static CONST_DATA u8 sBossLooks[] = { [BOSS_COLLECTOR] = JOB_GENERAL };
+static CONST_DATA u8 sBossLooks[] = {
+    [BOSS_COLLECTOR] = JOB_GENERAL,
+    [BOSS_BEAST_PIT] = JOB_HOUND,
+    [BOSS_TWINS] = JOB_SPEAR,
+    [BOSS_FAVORITE] = JOB_HERO,
+};
 
 static CONST_DATA u8 sPrizes[] = {
     ITEM_GOLDGEM, ITEM_HEROCREST, ITEM_BOOSTER_SKL, ITEM_CHESTKEY, ITEM_REDGEM, ITEM_VULNERARY, ITEM_RED_RIBBON,
@@ -96,6 +112,28 @@ static void Say(int x, int y, int color, int message)
 
 /* ---------------------------------------------------------------- the box */
 
+static void AddTo(char * text, int message)
+{
+    while (*text != 0)
+        text++;
+
+    GetStringFromIndexInBuffer(message, text);
+}
+
+/* "Enzo, the Ox", or "Enzo and Vance" */
+static void Captain_Draw(int x, int y)
+{
+    const struct Muster * muster = &gRoadMap.muster;
+    bool two = muster->stop.type == TEAM_TWO_CAPTAINS;
+    char text[48];
+
+    GetStringFromIndexInBuffer(GetCharacterData(PID_ENZO + muster->name)->nameTextId, text);
+    AddTo(text, two ? MSG_ROAD_AND : MSG_ROAD_COMMA);
+    AddTo(text, two ? GetCharacterData(PID_ENZO + muster->second)->nameTextId : Epithet_Name(muster->epithet));
+
+    Words(x, y, muster->isBack ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_GOLD, text);
+}
+
 static void Box_Draw(void)
 {
     const struct Stop * stop = &gRoadMap.stops[gRoadMap.at];
@@ -108,6 +146,10 @@ static void Box_Draw(void)
     Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
     Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
 
+    gRoadGoal = stop->kind == BOUT_CAPTAIN ? MSG_ROAD_GOAL_CAPTAIN : MSG_ROAD_GOAL_ALL;
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, DANGER_X, 0), 29 - DANGER_X, 1, 0);
+    Say(GOAL_X, 0, TEXT_COLOR_SYSTEM_WHITE, gRoadGoal);
+
     /* A big bout says its rule, and that there is none if it has no boss */
     gRoadMap.title = stop->type == TEAM_BOSS ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type];
     gRoadMap.below = stop->type == TEAM_BOSS ? gRoadWords.bossRules[stop->boss] : sDangers[stop->danger];
@@ -115,12 +157,22 @@ static void Box_Draw(void)
     Say(2, y, TEXT_COLOR_SYSTEM_GOLD, gRoadMap.title);
     Say(12, y, TEXT_COLOR_SYSTEM_WHITE, GetROMChapterStruct(stop->arena)->chapTitleTextId);
 
-    Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, gRoadMap.below);
-    if (stop->type != TEAM_BOSS)
-        Say(12, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
+    if (stop->type == TEAM_BOSS)
+        Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, gRoadMap.below);
+    else
+    {
+        Say(DANGER_X, 0, TEXT_COLOR_SYSTEM_GOLD, gRoadMap.below);
+        Say(PRIZE_X, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
+    }
 
     if (gRoadMap.muster.count != 0)
+    {
+        if (stop->type != TEAM_BOSS)
+            Captain_Draw(2, y + 2);
         Say(2, y + 4, TEXT_COLOR_SYSTEM_GREEN, gRoadWords.demands[stop->demand]);
+        if (gRoadMap.muster.trait != TRAIT_NONE)
+            Say(TRAIT_X, y + 4, TEXT_COLOR_SYSTEM_WHITE, gRoadWords.traits[gRoadMap.muster.trait]);
+    }
     else
         Say(2, y + 4, TEXT_COLOR_SYSTEM_GRAY, IsAhead(gRoadMap.at) ? MSG_ROAD_LATER : MSG_ROAD_SHUT);
 
@@ -190,7 +242,7 @@ static void Road_Show(void)
         const struct Stop * stop = &gRoadMap.stops[i];
 
         PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
-            stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
+            stop->boss == BOSS_OLD_CHAMPION ? gChampion.job : stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
 
         for (j = 0; j < stop->danger && stop->type != TEAM_BOSS; j++)
             PutSprite(5, NODE_X(i) + 34, NODE_Y(i) + 9 - j * 6, gObject_8x8, OAM2_CHR(PIP_TILE) | OAM2_LAYER(2) | THEIRS);

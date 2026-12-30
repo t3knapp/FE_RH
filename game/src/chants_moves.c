@@ -3,7 +3,9 @@
 
 #include "chants_own.h"
 #include "builds.h"
+#include "crowdpleaser.h"
 #include "loot.h"
+#include "page.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bb.h"
@@ -30,7 +32,7 @@ extern void SubtitleMapSelect_End(ProcPtr proc);
 static void Pay(int costs)
 {
     PlaySoundEffect(SONG_5A);
-    Crowd_Pay(costs);
+    Crowd_Pay(Crowd_Price(costs));
     Crowd_AfterPaying();
 }
 
@@ -213,7 +215,7 @@ static u8 Arm_IsAvailable(const struct MenuItemDef * def, int number)
     int i;
 
     if (sArms[number] == ITEM_ELIXIR)
-        return MENU_ENABLED;
+        return Bar_IsOn() ? MENU_NOTSHOWN : MENU_ENABLED;
 
     for (i = 0; i < TEAM_MOST; i++)
         if (Build_At(i) != NULL && Build_IsUp(Build_At(i)) && CanUnitUseWeapon(Build_At(i), ArmOf(number)))
@@ -312,7 +314,7 @@ static int Refusal(const struct Move * move)
         return MSG_CHANT_USED;
     if (move->used == 0 && gChants.armed)
         return MSG_ARM_ME_USED;
-    if (gCrowd.roar < move->costs)
+    if (!Crowd_Affords(move->costs))
         return MSG_CHANT_POOR;
 
     if (move->fits == NULL)
@@ -352,19 +354,42 @@ static u8 Move_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
 
+#define COSTS_AT 60
+
+/* Its name, and what it costs */
+static int Move_Draw(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    bool can = item->availability != MENU_DISABLED;
+
+    Text_SetColor(&item->text, can ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
+    Text_DrawString(&item->text, item->def->name);
+    Text_SetCursor(&item->text, COSTS_AT);
+    Text_SetColor(&item->text, can ? TEXT_COLOR_SYSTEM_BLUE : TEXT_COLOR_SYSTEM_GRAY);
+    Text_DrawNumber(&item->text, sMoves[item->itemNumber].costs);
+    PutText(&item->text, TILEMAP_LOCATED(BG_GetMapBuffer(menu->frontBg), item->xTile, item->yTile));
+    return 0;
+}
+
+/* The others work by themselves, and are only there to read about. */
+static u8 Read_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    return Page_FromMap(Chants_Read);
+}
+
 #define MOVE(words, help) \
-    { .name = words, .helpMsgId = help, .isAvailable = Move_IsAvailable, .onSelected = Move_Chosen }
+    { .name = words, .helpMsgId = help, .isAvailable = Move_IsAvailable, .onDraw = Move_Draw, .onSelected = Move_Chosen }
 
 static CONST_DATA struct MenuItemDef sMoveRows[] = {
     MOVE(" Shields Up", MSG_SHIELDS_UP_HELP),
     MOVE(" Boo", MSG_BOO_HELP),
     MOVE(" Switch", MSG_SWITCH_HELP),
     MOVE(" Arm Me", MSG_ARM_ME_HELP),
+    { .name = " What they do", .helpMsgId = MSG_CHANT_READ_HELP, .isAvailable = MenuAlwaysEnabled, .onSelected = Read_Chosen },
     { 0 },
 };
 
 static CONST_DATA struct MenuDef sMoveMenu = {
-    .rect = { 1, 3, 9, 0 },
+    .rect = { 1, 3, 11, 0 },
     .menuItems = sMoveRows,
     .onBPress = MenuCancelSelect,
     .onRPress = MenuAutoHelpBoxSelect,
@@ -373,19 +398,13 @@ static CONST_DATA struct MenuDef sMoveMenu = {
 
 static u8 Chant_IsAvailable(const struct MenuItemDef * def, int number)
 {
-    int i;
-
-    for (i = 0; i < MOVES; i++)
-        if (Chant_Has(sMoves[i].chant))
-            return MENU_ENABLED;
-
-    return MENU_NOTSHOWN;
+    return Chant_Count() != 0 ? MENU_ENABLED : MENU_NOTSHOWN;
 }
 
 static u8 Chant_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     ClearBg0Bg1();
-    StartOrphanMenuAdjusted(&sMoveMenu, MENU_SIDE, 1, 20);
+    StartOrphanMenuAdjusted(&sMoveMenu, MENU_SIDE, 1, 18);
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
 

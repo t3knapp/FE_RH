@@ -13,21 +13,48 @@ enum
     TRAP_KIND_SPIKES,
 };
 
-/* TRUE for sand and rubble: whatever can be stood on and has a drawing with a trap in it. */
+/* The kinds of ground that floor.c draws. All but pillars can be stood on and have a drawing with a trap in it. */
+enum
+{
+    GROUND_SAND,
+    GROUND_RUBBLE,
+    GROUND_PILLAR,
+    GROUND_LANE_1, /* these four are moving.c's */
+    GROUND_LANE_2,
+    GROUND_LOW,
+    GROUND_WATER,
+    GROUND_STATUE, /* and these the bosses' stages', bosses.h. A statue is a pillar with a price */
+    GROUND_GATE,
+    GROUND_MIRROR_1,
+    GROUND_MIRROR_2,
+    GROUND_OTHER, /* the floor never draws it again */
+};
+
+int Floor_GroundAt(int x, int y);
 s8 Floor_IsOpen(int x, int y);
+
+/* Another tile from now on, one without stripes or a trap. Floor_Draw adds those. */
+void Floor_Becomes(int x, int y, int tile);
 
 /* Something that stood there is in pieces: rubble from now on. */
 void Floor_Breaks(int x, int y);
 
+/* No rubble anywhere any more. Draw the arena afterwards. */
+void Floor_Sweep(void);
+
+/* The nearest tile to this one that is open and free. FALSE if there is none. */
+s8 Floor_FreeNear(int * x, int * y);
+
 /* Redraw one tile, once what is on it changed. RenderBmMap shows it. */
 void Floor_Draw(int x, int y);
+void Floor_DrawAll(void);
 
 /* Takes the health off and lets them fall if none is left. TRUE if they did. Whoever they carried jumps off, and
    proc waits for that. */
 s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, int how);
 
-/* Start showing someone get hurt. Wait a frame, then Floor_HurtShown. */
-void Floor_ShowHurt(struct Unit * unit, int damage);
+/* Start showing someone get hurt. how is HARM_. Wait a frame, then Floor_HurtShown. */
+void Floor_ShowHurt(struct Unit * unit, int damage, int how);
 void Floor_HurtShown(void);
 
 /* A unit from the number we wrote down, or NULL if they are gone. */
@@ -44,5 +71,12 @@ void Trap_Enchant(int x, int y, int element, struct Unit * by);
 int Trap_ElementAt(int x, int y); /* ELEMENT_, in trouble.h */
 s8 Trap_Enchanted(int number, int * x, int * y); /* where it is, if the trap of this number is enchanted */
 void Trap_Remove(int x, int y);
+
+/* The rival who has just acted is to act again, before anyone else does. Call it while listening to acted. They have
+   used up so many steps, or none at all if steps is GOES_ANEW. */
+#define GOES_ANEW (-1)
+void Rival_GoesAgain(int steps);
+void Rival_Spends(int steps); /* the rival who acts now has used up so many, and goes on by themselves */
+int Rival_StepsLeft(struct Unit * unit);
 
 #endif

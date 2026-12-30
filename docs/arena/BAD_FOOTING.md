@@ -6,11 +6,13 @@ The fight is [Pocket Sand](POCKET_SAND.md) on a slightly bigger board, 9 by 8 ti
 
 | When | Arena | What it does | What it asks |
 |---|---|---|---|
-| Circuit 1 | **The Colonnade** | Push a cracked pillar over: 12 damage to anyone under it, and it knocks over the next one | Where do they have to walk? |
+| Circuit 1 | **The Colonnade** | Push a cracked pillar over: 12 damage to anyone under it (half as much again in circuit 2, and double in circuit 3, like the fire and the bite), and it knocks over the next one | Where do they have to walk? |
 | Circuit 1 | **Fire Lanes** | Two sets of lanes take turns burning, for 8 | Can you hold them in the wrong lane? |
 | Circuit 2 | **The Cistern** | The low ground floods for two turns, then drains for two. In water: slow, 3 more from hits, no burning, and sparks hit everyone | Do you wait, or wade in? |
 | Circuit 2 | **The Lion's Chain** | Each turn the lion bites the weakest in its reach, on either side, for 12. Two winches change the reach | Who is weakest right now? |
 | Circuit 3 | **The Sinking Floor** | The outer ring falls after turn 2, the next after 3, the next after 5. Anyone on it is gone | Can you pin someone on the edge? |
+
+**In the game (2026-12-30):** all five are built, on 15 by 10 tiles. The maps are in `game/arenas/`, the numbers in `game/tables/floor.toml` and `moving.toml`. What was chosen on the way is in [QUESTIONS.md](../QUESTIONS.md) under 1c and 4a.
 
 ## Rules for all five
 

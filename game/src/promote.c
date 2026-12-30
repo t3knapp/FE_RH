@@ -293,6 +293,8 @@ static void Pick_About(int row)
 {
     if (Is_Beast(Who()))
         Form_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
+    else if (sNow.due == DUE_SECOND)
+        Power_SayAsSecond(sNow.offers[row]);
     else
         Power_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
 }
@@ -346,6 +348,13 @@ static int Pick_Back(ProcPtr proc)
     return PAGE_REFUSES;
 }
 
+/* Beside the list are the weapons of a first class, with no room for whose it is */
+static void Pick_FirstTitle(void)
+{
+    Say(MSG_PICK_FIRST_TITLE);
+    SayName(Who());
+}
+
 #define PICK_PAGE(name) \
     { \
         .title = name, .side = TRUE, .count = Pick_Count, .row = Pick_Row, .about = Pick_About, \
@@ -353,7 +362,10 @@ static int Pick_Back(ProcPtr proc)
     }
 
 static CONST_DATA struct Page sPagePick[] = {
-    [DUE_FIRST] = PICK_PAGE(MSG_PICK_FIRST_TITLE),
+    [DUE_FIRST] = {
+        .sayTitle = Pick_FirstTitle, .side = TRUE, .count = Pick_Count, .row = Pick_Row, .about = Pick_About,
+        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back,
+    },
     [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE),
     [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE),
 };
@@ -375,6 +387,10 @@ static void SayChange(int name, int before, int now)
 {
     Say(name);
     SayNumber(before);
+
+    if (now == before)
+        return;
+
     Say(MSG_NEW_TO);
     SayColor(now > before ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
     SayNumber(now);
@@ -401,6 +417,17 @@ static void New_Row(int row)
     SayChange(names[row * 2 + 1], sNow.before.stats[row * 2 + 1], now.stats[row * 2 + 1]);
 }
 
+static bool StartsWithVowel(int message)
+{
+    const char * letters = "AEIOU";
+    char first = *GetStringFromIndex(message);
+
+    while (*letters != 0 && *letters != first)
+        letters++;
+
+    return *letters != 0;
+}
+
 static void New_About(int row)
 {
     static CONST_DATA u16 words[] = { 0, MSG_NEW_IS, MSG_NEW_IS_ALSO, MSG_NEW_IS_LEGEND };
@@ -409,7 +436,11 @@ static void New_About(int row)
     if (Is_Beast(Who()))
         Say(sNow.due == DUE_LEGEND ? MSG_NEW_FORM_LEGEND : MSG_NEW_FORM);
     else
+    {
         Say(words[sNow.due]);
+        if (sNow.due != DUE_LEGEND)
+            Say(StartsWithVowel(GetClassData(sNow.job)->nameTextId) ? MSG_NEW_AN : MSG_NEW_A);
+    }
     Class_SayOffer(Who(), sNow.job);
     Say(MSG_NEW_STOP);
 }

@@ -5,6 +5,7 @@
 #include "page.h"
 #include "pasts.h"
 #include "power_words.h"
+#include "quirks.h"
 #include "rest.h"
 #include "road.h"
 #include "unlocks.h"
@@ -19,6 +20,7 @@ static CONST_DATA struct
     [HOUSE_WARLORD - 1] = { MSG_HOUSE_WARLORD, MSG_HOUSE_WARLORD_POWER, MSG_HOUSE_WARLORD_BURDEN },
     [HOUSE_BEASTMASTER - 1] = { MSG_HOUSE_BEASTS, MSG_HOUSE_BEASTS_POWER, MSG_HOUSE_BEASTS_BURDEN },
     [HOUSE_STANDARD_BEARER - 1] = { MSG_HOUSE_BEARER, MSG_HOUSE_BEARER_POWER, MSG_HOUSE_BEARER_BURDEN },
+    [HOUSE_CROWDPLEASER - 1] = { MSG_HOUSE_CROWD, MSG_HOUSE_CROWD_POWER, MSG_HOUSE_CROWD_BURDEN },
 };
 
 static int House_Count(void)
@@ -138,12 +140,26 @@ static int Weapon_Pick(ProcPtr proc, int row)
     return PAGE_CLOSES;
 }
 
+/* To the screen before. The day goes one on from here, so two back. A noble who has a weapon goes with it. */
+int Start_Back(ProcPtr proc)
+{
+    if (gRun.step == STEP_PAST)
+    {
+        ClearUnit(Team_Get(0));
+        gRun.size = 0;
+    }
+
+    gRun.step -= 2;
+    return PAGE_CLOSES;
+}
+
 static CONST_DATA struct Page sPageWeapon = {
     .title = MSG_WEAPON_TITLE,
     .count = Weapon_Count,
     .row = Weapon_Row,
     .about = Weapon_About,
     .pick = Weapon_Pick,
+    .back = Start_Back,
 };
 
 void Start_Weapon(ProcPtr proc)
@@ -254,6 +270,8 @@ static void Fighters_About(int row)
     Level_SayStats(Meet(row));
     SayLine(1);
     SayPasts(gOffers.people[row]);
+    SayLine(2);
+    Quirk_Say(gOffers.people[row]);
 }
 
 static void Fighters_Beside(int row)
@@ -278,12 +296,8 @@ static void Fighters_Beside(int row)
         return;
     }
 
-    for (i = 0; i < 2; i++)
-        if (Offered(row)->items[i] != 0)
-        {
-            SayLine(3 + i);
-            SayItem(MakeNewItem(Offered(row)->items[i]));
-        }
+    SayLine(3);
+    SayItem(MakeNewItem(Offered(row)->items[0]));
 }
 
 static void GiveBack(int row)
@@ -318,18 +332,27 @@ static int Fighters_Pick(ProcPtr proc, int row)
     return PAGE_STAYS;
 }
 
-#define PAGE_OF_FIGHTERS(words) { \
+static int Fighters_Back(ProcPtr proc)
+{
+    gOffers.count = 0;
+    return Start_Back(proc);
+}
+
+#define PAGE_OF_FIGHTERS(words, isTall) { \
     .title = words, \
     .side = TRUE, \
+    .tall = isTall, \
     .count = Fighters_Count, \
     .row = Fighters_Row, \
     .about = Fighters_About, \
     .beside = Fighters_Beside, \
     .pick = Fighters_Pick, \
+    .back = Fighters_Back, \
 }
 
-static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE);
-static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO);
+static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, TRUE);
+static CONST_DATA struct Page sPageBeasts = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, FALSE);
+static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO, TRUE);
 
 static void Fighters_Meet(ProcPtr proc)
 {
@@ -358,7 +381,8 @@ static void Fighters_Meet(ProcPtr proc)
         left[which] = left[--count];
     }
 
-    Page_Open(gRun.house == HOUSE_WARLORD ? &sPageUpToTwo : &sPageFighters, proc);
+    Page_Open(gRun.house == HOUSE_WARLORD ? &sPageUpToTwo
+        : gRun.house == HOUSE_BEASTMASTER ? &sPageBeasts : &sPageFighters, proc);
 }
 
 static void Fighters_Join(ProcPtr proc)

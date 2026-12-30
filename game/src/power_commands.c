@@ -2,8 +2,10 @@
    gets a teammate back up, and the Mage Knight picks an element. */
 
 #include "powers.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "deeds.h"
+#include "hardware.h"
 #include "floor.h"
 #include "loot.h"
 #include "tricks.h"
@@ -51,7 +53,7 @@ void ClearBg0Bg1(void);
 
 static bool ReachesWithHeal(struct Unit * by, struct Unit * unit)
 {
-    if (unit == by || unit->curHP == unit->maxHP)
+    if (unit == by || !Can_BeMended(unit))
         return FALSE;
 
     if (Power_Has(by, JOB_BISHOP))
@@ -148,7 +150,8 @@ static bool FindTile(struct Fighter * fallen, int * x, int * y)
         *y = fallen->fellY - 1 + near[i][1];
 
         if (*x >= 0 && *y >= 0 && *x < gBmMapSize.x && *y < gBmMapSize.y && gBmMapUnit[*y][*x] == 0
-            && !(*x == gActiveUnit->xPos && *y == gActiveUnit->yPos) && Floor_IsOpen(*x, *y))
+            && (*x != gActiveUnit->xPos || *y != gActiveUnit->yPos) /* whoever acts is lifted off that map */
+            && Floor_IsOpen(*x, *y))
             return TRUE;
     }
 
@@ -184,6 +187,15 @@ static void ListFallen(int side, int reach)
 
 static void Rises(ProcPtr proc, struct Unit * unit)
 {
+    /* A Grave Candle, for one */
+    static CONST_DATA struct PopupInstruction whole[] = {
+        POPUP_SOUND(SONG_5A),
+        POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+        POPUP_UNIT_NAME,
+        POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+        POPUP_MSG(MSG_GETS_UP_WHOLE),
+        POPUP_END
+    };
     static CONST_DATA struct PopupInstruction words[] = {
         POPUP_SOUND(SONG_5A),
         POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
@@ -196,7 +208,7 @@ static void Rises(ProcPtr proc, struct Unit * unit)
     RefreshEntityBmMaps();
     RefreshUnitSprites();
     SetPopupUnit(unit);
-    NewPopup_Simple(words, RISES_FRAMES, 0, proc);
+    NewPopup_Simple(unit->curHP == unit->maxHP ? whole : words, RISES_FRAMES, 0, proc);
 }
 
 /* A risen one who fell again gives the place back. */
@@ -381,13 +393,13 @@ static u8 CanRaise(const struct MenuItemDef * def, int number)
         || (FEATS(gActiveUnit)->raised && !Power_IsLegend(gActiveUnit, JOB_NECROMANCER)))
         return MENU_NOTSHOWN;
 
-    ListFallen(FACTION_RED, RAISE_REACH);
+    ListFallen(FACTION_RED, Power_IsSmall(gActiveUnit, JOB_NECROMANCER) ? 1 : RAISE_REACH);
     return IfAnyone();
 }
 
 static u8 ChooseRaise(struct MenuProc * menu, struct MenuItemProc * item)
 {
-    ListFallen(FACTION_RED, RAISE_REACH);
+    ListFallen(FACTION_RED, Power_IsSmall(gActiveUnit, JOB_NECROMANCER) ? 1 : RAISE_REACH);
     return Pick(DO_RAISE);
 }
 
@@ -412,10 +424,26 @@ static u8 PickFirst(struct MenuProc * menu, struct MenuItemProc * item);
 static u8 PickSecond(struct MenuProc * menu, struct MenuItemProc * item);
 static u8 CanBeSecond(const struct MenuItemDef * def, int number);
 
+static int ElementOf(const struct MenuItemDef * def)
+{
+    return def->nameMsgId == MSG_FIRE ? ELEMENT_FIRE : def->nameMsgId == MSG_FROST ? ELEMENT_FROST : ELEMENT_SPARK;
+}
+
+/* The one that is on is green */
+static int Element_Draw(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    int now = FEATS(gActiveUnit)->element != ELEMENT_NONE ? FEATS(gActiveUnit)->element : ELEMENT_FIRE;
+
+    Text_SetColor(&item->text, ElementOf(item->def) == now ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+    Text_DrawString(&item->text, GetStringFromIndex(item->def->nameMsgId));
+    PutText(&item->text, TILEMAP_LOCATED(BG_GetMapBuffer(menu->frontBg), item->xTile, item->yTile));
+    return 0;
+}
+
 static CONST_DATA struct MenuItemDef sFirst[] = {
-    { "Fire", MSG_FIRE, MSG_HELP_CARRY_FIRE, 0, 0x7C, MenuAlwaysEnabled, 0, PickFirst, 0, 0, 0 },
-    { "Frost", MSG_FROST, MSG_HELP_CARRY_FROST, 0, 0x7D, MenuAlwaysEnabled, 0, PickFirst, 0, 0, 0 },
-    { "Spark", MSG_SPARK, MSG_HELP_CARRY_SPARK, 0, 0x7E, MenuAlwaysEnabled, 0, PickFirst, 0, 0, 0 },
+    { "Fire", MSG_FIRE, MSG_HELP_CARRY_FIRE, 0, 0x7C, MenuAlwaysEnabled, Element_Draw, PickFirst, 0, 0, 0 },
+    { "Frost", MSG_FROST, MSG_HELP_CARRY_FROST, 0, 0x7D, MenuAlwaysEnabled, Element_Draw, PickFirst, 0, 0, 0 },
+    { "Spark", MSG_SPARK, MSG_HELP_CARRY_SPARK, 0, 0x7E, MenuAlwaysEnabled, Element_Draw, PickFirst, 0, 0, 0 },
     { 0 },
 };
 
@@ -440,11 +468,6 @@ static u8 Open(const struct MenuDef * menu)
     StartSemiCenteredOrphanMenu(menu, gBmSt.cursorTarget.x - gBmSt.camera.x, 1, 22);
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
-}
-
-static int ElementOf(const struct MenuItemDef * def)
-{
-    return def->nameMsgId == MSG_FIRE ? ELEMENT_FIRE : def->nameMsgId == MSG_FROST ? ELEMENT_FROST : ELEMENT_SPARK;
 }
 
 /* Choosing is free, and nothing has happened yet: back to what they can do. */

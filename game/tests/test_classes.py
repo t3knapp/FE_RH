@@ -556,8 +556,8 @@ class Bows(Powers):
         game.set_state("rival_archer", "hasHitBack")
         self.assertEqual(self.more_crit("wick", (2, 4), "rival_archer"), 10)
 
-    def test_b57_a_legendary_sniper_shoots_across_the_arena(self) -> None:
-        game = self.begin(wick=(1, 1), rival=(13, 8))
+    def test_b57_a_legendary_sniper_shoots_five_tiles_far(self) -> None:
+        game = self.begin(wick=(1, 1), rival=(4, 3))
         self.make("wick", "Blade", "Sniper", "Ranger", "Sniper")
         game.attack("wick", (1, 1), "rival", "hit")
         self.assertGreater(self.lost("rival")[0], 0)

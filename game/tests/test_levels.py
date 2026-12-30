@@ -95,7 +95,8 @@ class FirstClass(Growing):
             seen = wait_page(game)
             titles.append(seen.title)
             game.press("A", 40)
-        self.assertEqual(titles, ["Pick a class", "Before and after"] * 3, "everyone picks, one after the other")
+        expected = [t for who in ("Noble", "Orsa", "Kesh") for t in (f"Pick a class for {who}", "Before and after")]
+        self.assertEqual(titles, expected, "everyone picks, one after the other")
 
     def test_b22_the_noble_grows_along_the_path_of_their_weapon(self) -> None:
         game = self.rest()
@@ -227,6 +228,7 @@ class Ahead(Growing):
             game.wait_for_turn()
             game.point(*game._empty_spot())
             game.press("A", 40)
+            game.choose("Guide")
             game.choose("Classes")
             self.assertEqual(wait_page(game, "Your team").count, 4)
             game.screenshot("ahead_in_a_fight")

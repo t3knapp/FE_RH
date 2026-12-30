@@ -103,6 +103,6 @@ void Trials_GiveUp(void);
 void Unlock_SayOpener(int opener); /* on one line of a page: what the bar needs for it, and how much there is */
 void Unlocks_Read(ProcPtr proc);   /* the list of everything */
 void Unlocks_TellNews(ProcPtr proc); /* what opened since the player was told last. No page if there is nothing */
-void Unlocks_TellEnd(ProcPtr scene); /* the same once a run is over, with the bar */
+void Unlocks_TellEnd(ProcPtr proc);  /* the same once a run is over, with the bar */
 
 #endif

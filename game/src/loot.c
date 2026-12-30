@@ -2,7 +2,9 @@
    it. */
 
 #include "loot.h"
+#include "bosses.h"
 #include "beasts.h"
+#include "moving.h"
 #include "classes.h"
 #include "pasts.h"
 #include "weapons.h"
@@ -25,8 +27,8 @@
 
 #define TAKEN_ACTION_SAND (1 << 5) /* the game uses the first four, traps the next */
 
-/* Room for drawings that the arena leaves free: two rows, so 16 things. And the colors of weather, which no arena
-   has. */
+/* Room for drawings that the arena leaves free: two rows, so 14 things and the marks of trouble.c. And the colors of
+   weather, which no arena has. */
 #define TILE 0x280
 #define COLORS 10
 #define MOST_UPLOADS 4
@@ -57,10 +59,14 @@ void Sand_Forget(void)
     CpuFill16(0, gSand, sizeof(gSand));
 }
 
-/* Where someone falls it may lie under whoever comes next. Beside them it has to be a free tile. */
+/* Where someone falls it may lie under whoever comes next. Beside them it has to be a free tile. The one who acts is
+   on no map until they are done, and would pick it up without a word. */
 static s8 HasRoom(int x, int y, int distance)
 {
     if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y)
+        return FALSE;
+
+    if (distance != 0 && gActiveUnit != NULL && gActiveUnit->xPos == x && gActiveUnit->yPos == y)
         return FALSE;
 
     return Floor_IsOpen(x, y) && Sand_At(x, y) == NULL && (distance == 0 || gBmMapUnit[y][x] == 0);
@@ -108,6 +114,24 @@ s8 Sand_DropBeside(int x, int y, int item, int from, int owner)
     return DropFrom(1, x, y, item, from, owner);
 }
 
+void Sand_LeavesHoles(void)
+{
+    int i;
+
+    for (i = 0; i < MOST_SAND; i++)
+    {
+        struct OnSand thing = gSand[i];
+
+        if (thing.item == 0 || Floor_IsOpen(thing.x, thing.y))
+            continue;
+
+        gSand[i].item = 0;
+
+        if (!Sand_DropBeside(thing.x, thing.y, thing.item, thing.from, thing.owner))
+            gSand[i] = thing; /* it is still the team's after the bout */
+    }
+}
+
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 {
     struct Taken taken;
@@ -128,7 +152,8 @@ s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 
 /* ------------------------------------------------------------------------------------------------ falling */
 
-/* Ours drop the weapon in their hand, rivals all they have. A captain's is up to the player. */
+/* Our dead drop the weapon in their hand, rivals all they have. A captain's is up to the player. Whoever the crowd saves
+   keeps theirs, unless it is the crowd's own. */
 void Sand_SeesFall(struct Fall * fall)
 {
     struct Unit * unit = fall->unit;
@@ -144,10 +169,21 @@ void Sand_SeesFall(struct Fall * fall)
     for (i = 0; i < UNIT_ITEM_COUNT && unit->items[i] != 0; )
     {
         int item = unit->items[i];
+        s8 borrowed;
 
-        if (Is_Claw(item) || (ours && !(GetItemAttributes(item) & IA_WEAPON))
-            || !Sand_Drop(unit->xPos, unit->yPos, ours ? item : Weapon_AsLoot(item),
-                ours && Collector_TakesBack(unit, item) ? FROM_COLLECTORS_CROWD : FROM_FALLEN, ours ? unit->index : 0))
+        if (Is_Claw(item) || (ours && !(GetItemAttributes(item) & IA_WEAPON)))
+        {
+            i++;
+            continue;
+        }
+
+        borrowed = ours && Collector_TakesBack(unit, item);
+
+        if (ours && fall->spared && !borrowed)
+            return;
+
+        if (!Sand_Drop(unit->xPos, unit->yPos, ours ? item : Weapon_AsLoot(item),
+                borrowed ? FROM_COLLECTORS_CROWD : FROM_FALLEN, ours ? unit->index : 0))
         {
             i++;
             continue;
@@ -226,7 +262,7 @@ static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
     if (Sand_InReach() == NULL || Is_Beast(gActiveUnit) || Is_Risen(gActiveUnit) || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
-    return GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT ? MENU_ENABLED : MENU_DISABLED;
+    return Gear_HasHandsFor(gActiveUnit, Sand_InReach()->item) ? MENU_ENABLED : MENU_DISABLED;
 }
 
 /* It is free: the menu comes back, as it does after a visit to the supplies, but walking back is over. */
@@ -327,15 +363,15 @@ void Sand_SeesMoveEnd(ProcPtr proc)
         return;
     }
 
-    if (GetUnitItemCount(unit) == UNIT_ITEM_COUNT)
-        return;
-
     if (UNIT_FACTION(unit) == FACTION_BLUE)
     {
+        if (!Gear_HasHandsFor(unit, item))
+            return;
+
         Sand_Give(unit, end.thing);
         Sand_SaysGot(proc, item);
     }
-    else if (end.thing->from == FROM_GIFT)
+    else if (end.thing->from == FROM_GIFT && GetUnitItemCount(unit) < UNIT_ITEM_COUNT)
     {
         Sand_Give(unit, end.thing);
         Sand_SaysTaken(proc, unit, item);
@@ -372,6 +408,14 @@ void Sand_TemptsRival(struct Errand * errand)
 void Sand_MapStarts(void)
 {
     ApplyPalette(item_icon_palette[0], 0x10 + COLORS);
+}
+
+void Old_RefreshBMapGraphics(void);
+
+void Sand_MapIsBack(void)
+{
+    Old_RefreshBMapGraphics();
+    Sand_MapStarts();
 }
 
 /* Battles and whole screens draw over ours, and don't say so. So look each time. TRUE if the icon is there. */
@@ -416,6 +460,19 @@ static void Put(int place, int item, int x, int y, int rise)
         OAM1_X(0x200 + x), OAM0_Y(0x100 + y - rise), gObject_16x16, OAM2_CHR(tile) | OAM2_PAL(COLORS) | OAM2_LAYER(2));
 }
 
+/* Its drawing takes the room of something that isn't there. If the sand is full, only the mark shows. */
+static void PutInTheAir(struct Thrown * thrown, int rise)
+{
+    int i, skip = thrown - gThrown;
+
+    for (i = MOST_SAND - 1; i >= 0; i--)
+        if (gSand[i].item == 0 && skip-- == 0)
+        {
+            Put(i, thrown->item, thrown->x, thrown->y, rise);
+            return;
+        }
+}
+
 /* After everyone's figures, so that whoever stands on something hides it. */
 void Sand_Show(void)
 {
@@ -429,8 +486,15 @@ void Sand_Show(void)
             Put(i, gSand[i].item, gSand[i].x, gSand[i].y, 0);
 
     for (i = 0; i < MOST_THROWN; i++)
-        if (gThrown[i].item != 0 && clock % 32 < 20)
-            Put(MOST_SAND + i, gThrown[i].item, gThrown[i].x, gThrown[i].y, 2 + clock % 32 / 5);
+    {
+        if (gThrown[i].item == 0)
+            continue;
+
+        if (clock % 32 < 20)
+            PutInTheAir(&gThrown[i], 4 + clock % 32 / 5);
+
+        Mark_Put(gThrown[i].x, gThrown[i].y);
+    }
 }
 
 /* The box in the corner says what kind of thing lies under the cursor. Its whole name wouldn't fit. */
@@ -446,8 +510,18 @@ char * Sand_GroundName(int terrain)
     if (kind != CASE_NONE)
         return GetStringFromIndex(kind == CASE_FULL ? MSG_CASE_FULL : MSG_CASE_EMPTY);
 
+    if (thing == NULL && Throw_LandsAt(gBmSt.playerCursor.x, gBmSt.playerCursor.y))
+        return GetStringFromIndex(MSG_LANDS_NEXT);
+
     if (thing == NULL)
-        return GetStringFromIndex(gUnknown_0880D374[terrain]);
+    {
+        int name = Moving_GroundName(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+        if (name == 0)
+            name = Stage_GroundName(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+        return GetStringFromIndex(name != 0 ? name : gUnknown_0880D374[terrain]);
+    }
 
     kind = GetItemType(thing->item);
     return GetStringFromIndex(kind < ARRAY_COUNT(kinds) ? kinds[kind] : MSG_KIND_OTHER);

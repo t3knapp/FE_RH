@@ -1,0 +1,59 @@
+# Words that say more than they did: what the playtest of the builds found
+
+# Powers that are smaller as a second class
+## POWER_SWORDMASTER_SMALL
+15 more chance of a critical.
+## POWER_ASSASSIN_SMALL_B
+once a fight.
+## POWER_PALADIN_SMALL_B
+half their distance.
+## POWER_NECROMANCER_SMALL_A
+Once a fight, a downed rival right
+## POWER_NECROMANCER_SMALL_B
+beside them gets up to help you.
+
+# Chants
+## CHANT_READ_HELP
+Read about all your Chants.
+## CHANT_PAID
+ pays 1 more.
+## CHANT_GAVE_BACK
+ gives some back.
+
+# Tricks
+## ENCHANTED
+ strikes twice with 
+## TRAP_ENCHANTED
+The trap now holds 
+
+# A Rogue's hit, for one
+## KNOCKED_LOOSE
+ drops their weapon!
+
+# With a Grave Candle
+## GETS_UP_WHOLE
+ gets up, whole again!
+
+# The stat screen
+## GAME_4FE
+Pow
+## GAME_4FF
+Pow
+
+# Staves. Two short lines, for the box in a fight. On a page they stand behind each other
+## GAME_4AF
+Heals 10 and
+their power.
+## GAME_4B0
+Heals 20 and
+their power.
+## GAME_4B2
+Heals 10 and power,
+from far away.
+
+# Between fights
+## MEND_HAS_IT
+ carries it.
+
+## MEND_ON_RACK
+On the rack

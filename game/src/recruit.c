@@ -3,12 +3,14 @@
 
 #include "rest.h"
 #include "beasts.h"
+#include "captains.h"
 #include "classes.h"
 #include "gear.h"
 #include "houses.h"
 #include "mastery.h"
 #include "page.h"
 #include "pasts.h"
+#include "quirks.h"
 #include "run.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -17,7 +19,7 @@
 
 /* Everyone who was on the team in some bout, a bit for each place in Team_Roster. Someone who died or left does not
    turn up again while there are others. */
-RUN_DATA static u16 sKnown = 0;
+RUN_DATA static u32 sKnown = 0;
 
 void Recruit_KnowTheTeam(void)
 {
@@ -54,6 +56,13 @@ static void Prepare(struct Unit * unit, struct Mate * mate)
         unit->items[unit->items[1] == 0 ? 1 : 2] = MakeNewItem(ITEM_VULNERARY);
 }
 
+static int StartJob(int person)
+{
+    struct Spared * spared = Spared_Of(person);
+
+    return spared != NULL ? Spared_StartJob(spared) : GetCharacterData(person)->defaultClass;
+}
+
 /* One of the rolled as they would join. */
 SCRATCH_DATA static struct Unit sRecruit = { 0 };
 SCRATCH_DATA static struct Mate sRecruitMate = { 0 };
@@ -66,7 +75,7 @@ static struct Unit * Meet(int row)
 
     CpuFill16(0, unit, sizeof(*unit));
     unit->pCharacterData = GetCharacterData(gRest.recruits[row]);
-    unit->pClassData = job = GetClassData(unit->pCharacterData->defaultClass);
+    unit->pClassData = job = GetClassData(StartJob(gRest.recruits[row]));
     unit->level = 1;
     unit->maxHP = job->baseHP;
     unit->pow = job->basePow;
@@ -85,7 +94,7 @@ static struct Unit * Meet(int row)
 
 static bool HasJoined(int row)
 {
-    return gRest.recruits[row] == 0;
+    return (gRest.recruits[row] & HAS_JOINED) != 0;
 }
 
 static bool IsRecruit(int row)
@@ -107,7 +116,9 @@ static void Recruit_Row(int row)
     else if (HasJoined(row))
     {
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        Say(MSG_RECRUIT_JOINED);
+        Say(GetCharacterData(gRest.recruits[row] & ~HAS_JOINED)->nameTextId);
+        SayAt(48);
+        Say(MSG_RECRUIT_IS_IN);
     }
     else
     {
@@ -138,6 +149,8 @@ static void Recruit_About(int row)
         Beast_SayBelly(&sRecruitMate);
     else
         Level_SayStats(unit);
+    SayLine(2);
+    Quirk_Say(gRest.recruits[row]);
     SayLine(1);
     if (sRecruitMate.second != 0) /* two class names don't fit in the row */
     {
@@ -158,12 +171,9 @@ static void Recruit_Beside(int row)
     unit = Meet(row);
     SayFace(unit);
     SayLine(2);
-    Say(MSG_LEVEL);
-    SayNumber(unit->level);
-    SayLine(3);
     Say(MSG_LEVEL_HEALTH);
     SayNumber(unit->maxHP);
-    SayLine(4);
+    SayLine(3);
     SayItem(unit->items[0]);
 }
 
@@ -174,13 +184,21 @@ SCRATCH_DATA static u8 sPicked = 0; /* the row of who joins, or NOBODY */
 static void Joins(int row)
 {
     int person = gRest.recruits[row];
-    struct Unit * unit = Team_Add(person, GetCharacterData(person)->defaultClass);
+    struct Spared * spared = Spared_Of(person);
+    struct Unit * unit = Team_Add(person, StartJob(person));
     const struct ClassData * before = unit->pClassData;
 
     Prepare(unit, Team_Mate(unit));
     if (unit->pClassData != before)
         Mastery_ClassChanged(unit, before);
-    gRest.recruits[row] = 0;
+
+    if (spared != NULL) /* the crowd remembers what it called them */
+    {
+        Team_Mate(unit)->epithets[0] = Captain_Epithet(person - PID_ENZO);
+        spared->job |= SPARED_GONE;
+    }
+
+    gRest.recruits[row] |= HAS_JOINED;
     Run_Save();
 }
 
@@ -278,6 +296,7 @@ static int Recruit_Back(ProcPtr proc)
 static CONST_DATA struct Page sPageRecruit = {
     .title = MSG_RECRUIT_TITLE,
     .side = TRUE,
+    .tall = TRUE,
     .count = Recruit_Count,
     .row = Recruit_Row,
     .about = Recruit_About,
@@ -286,19 +305,22 @@ static CONST_DATA struct Page sPageRecruit = {
     .back = Recruit_Back,
 };
 
-static bool IsRolled(int person)
+static bool IsRolled(int place, bool alike)
 {
-    int i;
+    int i, j, size;
+    const struct Recruit * roster = Team_Roster(&size);
 
     for (i = 0; i < ROLLED; i++)
-        if (gRest.recruits[i] == person)
-            return TRUE;
+        for (j = 0; j < size; j++)
+            if (roster[j].person == gRest.recruits[i] && (j == place || (alike && roster[j].job == roster[place].job)))
+                return TRUE;
 
     return FALSE;
 }
 
-/* Someone who could still turn up. known: from among those who were here before. */
-static bool CanTurnUp(int i, bool known)
+/* Someone who could still turn up. known: from among those who were here before. other: with a class that none of
+   those rolled already has. */
+static bool CanTurnUp(int i, bool known, bool other)
 {
     int size;
     const struct Recruit * one = Team_Roster(&size) + i;
@@ -306,16 +328,16 @@ static bool CanTurnUp(int i, bool known)
     if (gRun.house == HOUSE_BEASTMASTER && !Beast_IsOpen(1 + i / 2)) /* two of each kind */
         return FALSE;
 
-    return !Team_Has(one->person) && !IsRolled(one->person) && (sKnown >> i & 1) == known;
+    return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known;
 }
 
-static int RollPerson(bool known)
+static int RollPerson(bool known, bool other)
 {
     int i, size, count = 0;
     const struct Recruit * roster = Team_Roster(&size);
 
     for (i = 0; i < size; i++)
-        if (CanTurnUp(i, known))
+        if (CanTurnUp(i, known, other))
             count++;
 
     if (count == 0)
@@ -323,10 +345,26 @@ static int RollPerson(bool known)
 
     count = Rest_Roll(count);
 
-    for (i = 0; !CanTurnUp(i, known) || count-- != 0; i++)
+    for (i = 0; !CanTurnUp(i, known, other) || count-- != 0; i++)
         ;
 
     return roster[i].person;
+}
+
+/* A captain whom the player spared, by the run's dice, or 0. They don't join beasts. */
+static int RollCaptain(void)
+{
+    u8 open[MOST_SPARED];
+    int i, count = 0;
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+        return 0;
+
+    for (i = 0; i < gSparedCount; i++)
+        if (Spared_Of(gSpared[i].person) != NULL)
+            open[count++] = gSpared[i].person;
+
+    return count == 0 || Rest_Roll(2) == 0 ? 0 : open[Rest_Roll(count)];
 }
 
 void Recruit_Open(int madeFor, ProcPtr parent)
@@ -341,10 +379,17 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 
     for (i = 0; i < ROLLED; i++)
     {
-        int person = RollPerson(FALSE);
+        int person = RollPerson(FALSE, TRUE);
 
-        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE);
+        if (person == 0)
+            person = RollPerson(FALSE, FALSE);
+
+        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE, FALSE);
     }
+
+    i = RollCaptain();
+    if (i != 0)
+        gRest.recruits[0] = i;
 
     gRest.madeFor = madeFor;
     Run_Save();

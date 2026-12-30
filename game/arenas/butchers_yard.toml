@@ -1,0 +1,36 @@
+id = 9 # never reuse one: a suspended fight remembers it
+title = "ARENA_BUTCHERS_YARD"
+backdrop = 0
+# Gates on every side, the last two of them behind you, and meat to cut down.
+also = [
+    "gate_rattles", "bait",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+]
+map = """
+1-------------2
+|......G......|
+|.G..M......G.|
+|.............|
+|........M....|
+|.............|
+|.............|
+|.G..M......G.|
+|......G......|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"G" = "gate"
+"M" = "meat"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+# Two beasts, and then the gates of those who come later: the third, fourth, sixth and seventh
+red = [[11, 3], [11, 6], [7, 1], [7, 8], [10, 6], [2, 2], [2, 7], [12, 5]]

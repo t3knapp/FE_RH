@@ -30,7 +30,7 @@ class Moves(BuildTest):
         fight.press("B", 30)
         fight.chants("BOO", "SCARS")
         fight.order("Chant")
-        self.assertEqual(fight.menu(), ["Boo"])
+        self.assertEqual(fight.menu(), ["Boo", "What they do"])
 
     def test_b94_shields_up_braces_someone_who_has_gone(self) -> None:
         fight = self.spent()

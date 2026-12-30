@@ -112,7 +112,7 @@ One more tile of range. 10 more
 ## POWER_SNIPER_B
 critical if they can't hit back.
 ## POWER_SNIPER_LEGEND_A
-Shoots anyone they can see.
+Bows reach up to five tiles.
 ## POWER_RANGER_A
 4 more damage to anyone stuck,
 ## POWER_RANGER_B
@@ -180,7 +180,7 @@ one at a time.
 
 # Picking a class
 ## PICK_FIRST_TITLE
-Pick a class
+Pick a class for 
 ## PICK_SECOND_TITLE
 Add a second class
 ## PICK_LEGEND_TITLE
@@ -226,9 +226,13 @@ Resist
 ## NEW_MOVEMENT
 Moves 
 ## NEW_IS
- is now a 
+ is now 
 ## NEW_IS_ALSO
- is now also a 
+ is now also 
+## NEW_A
+a 
+## NEW_AN
+an 
 ## NEW_IS_LEGEND
  is now a legendary 
 ## NEW_STOP
@@ -258,8 +262,8 @@ Pasts, names and Chants
 Legends open once you win fight 6.
 
 ## AHEAD_MORE_HELP
-What they did before, the names
-the crowd gave them, the Chants.
+Who everyone was, their names, and
+what your Chants do.
 
 ## GETS_UP
  gets up!

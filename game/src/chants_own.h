@@ -35,4 +35,7 @@ struct Chants
 
 extern struct Chants gChants;
 
+/* MSG_ */
+int Chant_Name(int chant);
+
 #endif

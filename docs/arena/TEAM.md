@@ -18,16 +18,16 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 
 **Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 
-Six examples:
+**All 24, with their pasts, are in [FIGHTERS.md](FIGHTERS.md).** Six of them:
 
 | Fighter | Origin | Starts as | Quirk |
 |---|---|---|---|
-| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier (waits for shoving, and needs a new quirk if that is dropped) |
+| Orsa | Dockworker, sold for debt | Crusher | Never knocked off balance (it was about shoving, which version 1 doesn't have) |
 | Teval | Deserter from the legion | Shield | Fights better beside nobody |
-| Little Sen | Street acrobat | Trapper | Can walk through enemies |
-| Ystra | Poacher | Archer | Picks up weapons without stopping |
-| Brother Cael | Defrocked priest | Surgeon | Healing also raises roar the first time |
-| Dunmar | Won their freedom once, came back | Your choice | Never hurt: starts every bout at full health |
+| Sen | Tightrope walker | Trapper | Can walk through enemies |
+| Ystra | Trick shot from the army's show | Archer | Takes weapons from two tiles away (anyone who ends a move on one takes it, so not stopping meant little) |
+| Cael | Priest who asked too many questions | Surgeon | Healing also raises roar the first time |
+| Dunmar | Won their freedom once, came back | Crusher | Never hurt: starts every bout at full health |
 
 ## Growing a fighter
 
@@ -64,6 +64,8 @@ The powers, legends, stats and exact rules are in [the class library](classes/cl
 ### Epithets: what they become by doing
 
 Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
+
+**The crowd gives one name a bout at most, for the rarest deed done in it, and none in the bout right after.** In the playtest the first bout alone gave three or four names. Now a won run ends with about four. From the rarest down: the Undying, the Kind, the Wall, the Scavenger, the Closer, the Beloved, the Ghost, the Reaper, the Peerless, the Executioner, Giantslayer, the Ox. If two did the same deed, the one with fewer names gets it.
 
 | Deed in one bout | Epithet | Skill |
 |---|---|---|

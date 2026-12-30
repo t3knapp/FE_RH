@@ -1,0 +1,6 @@
+# What is special about each fighter: src/quirks.c
+listen blow Quirks_ChangeBlow 60
+listen blow Quirks_StopCrit 95 # behind everyone who adds a chance
+listen bout_begin Quirks_BoutBegins 20 # before the Warlord's extra health
+listen steps Quirks_SeeSteps
+listen healed Quirks_SeeHealed

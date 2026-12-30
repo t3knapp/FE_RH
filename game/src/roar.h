@@ -112,6 +112,7 @@ extern u8 gWantedFight;
 
 struct Unit * Bout_Spawn(const struct Spawn * spawn);
 bool Bout_RivalAt(int place, struct Spawn * spawn);
+bool Bout_Rival(int place, struct Spawn * spawn); /* by the place in the list of who waits, instead */
 
 /* The game's own functions that its headers leave out */
 void StartSaveMenu(ProcPtr proc);

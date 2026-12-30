@@ -1,11 +1,13 @@
 /* The Chants that work by themselves. chants_moves.c has the four that the player calls for, chants_page.c how they are
    had. The rules are in docs/arena/CHANTS.md. */
 
+#include "crowdpleaser.h"
 #include "chants.h"
 #include "chants_own.h"
 #include "builds.h"
 #include "gear.h"
 #include "trouble.h"
+#include "quirks.h"
 #include "bm.h"
 #include "bmmind.h"
 #include "ctc.h"
@@ -31,6 +33,17 @@ static CONST_DATA u8 sTiers[CHANTS] = {
 int Chant_Tier(int chant)
 {
     return sTiers[chant];
+}
+
+/* Three are about the fallen, a fighter's own health or the coins for roar, and two make an encore cheaper than it can
+   be there. */
+bool Chant_Fits(int chant)
+{
+    if (!Bar_IsHouse())
+        return TRUE;
+
+    return chant != CHANT_LOYAL_CROWD && chant != CHANT_SCARS && chant != CHANT_SEASON_TICKETS && chant != CHANT_HEADLINER
+        && chant != CHANT_STAGEHANDS;
 }
 
 int Chant_Owned(int slot)
@@ -81,7 +94,7 @@ void Chants_BoutBegins(void)
 static void PayBack(void)
 {
     if (gChants.encored != 0)
-        Crowd_Cheer(gChants.payBack);
+        Crowd_CheerOnTop(gChants.payBack); /* their own roar comes back, whatever attack is on */
 
     gChants.encored = 0;
 }
@@ -113,8 +126,14 @@ int Chants_EncoreCosts(struct Unit * unit)
 {
     int costs = ROAR_ENCORE_COSTS;
 
+    if (Bar_IsOn())
+        return BAR_PRICE;
+
     if (Chant_Has(CHANT_HEADLINER))
         costs = unit->pCharacterData->number == PID_LORD ? ENCORE_CHEAP : ENCORE_DEAR;
+
+    if (Quirk_Is(unit, PID_LARK) && costs > LARK_COSTS)
+        costs = LARK_COSTS;
 
     if (Chant_Has(CHANT_STAGEHANDS) && costs > ENCORE_CHEAP)
     {
@@ -144,12 +163,20 @@ void Chants_Acted(ProcPtr proc)
         break;
 
     default:
+        News_Say(NULL, MSG_CHANT_STAGEHANDS, MSG_CHANT_GAVE_BACK);
         PayBack();
         break;
     }
 }
 
 /* ---------------------------------------------------------------- new ways to earn */
+
+/* Those that work by themselves say when they do */
+static void PaysOneMore(int chant)
+{
+    if (Crowd_Cheer(1) > 0)
+        News_Say(NULL, Chant_Name(chant), MSG_CHANT_PAID);
+}
 
 static bool FirstThisTurn(int what)
 {
@@ -162,7 +189,7 @@ static bool FirstThisTurn(int what)
 void Chants_SeeTrapPaid(void)
 {
     if (FirstThisTurn(USED_TRAP) && Chant_Has(CHANT_TRAP_GALLERY))
-        Crowd_Cheer(1);
+        PaysOneMore(CHANT_TRAP_GALLERY);
 }
 
 /* Whoever just fell still counts: it is about how the fight stood. */
@@ -170,7 +197,7 @@ void Chants_SeeDownPaid(struct Unit * by)
 {
     if (FirstThisTurn(USED_DOWN) && Chant_Has(CHANT_UNDERDOGS)
         && Build_CountUp(FACTION_RED) + 1 > Build_CountUp(FACTION_BLUE))
-        Crowd_Cheer(1);
+        PaysOneMore(CHANT_UNDERDOGS);
 }
 
 void Chants_SeeStrike(struct Strike * strike)
@@ -182,7 +209,7 @@ void Chants_SeeStrike(struct Strike * strike)
         return;
 
     gChants.scars |= 1 << place;
-    Crowd_Cheer(1);
+    PaysOneMore(CHANT_SCARS);
 }
 
 /* ---------------------------------------------------------------- the mark of who is booed */

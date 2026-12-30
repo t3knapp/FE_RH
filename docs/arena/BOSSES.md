@@ -22,6 +22,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **They replace the school twists** in [TEAMS.md](TEAMS.md). One rule a fight is enough.
 - **Target:** a typical team wins about 80% of big fights, as in [RUN.md](RUN.md). The simulator sets health and stats to reach it.
 - **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). **The Old Champion gets twice the health and 6 more attack** than they left with, which makes them about as hard as an ordinary last fight (84% won against 79%). So "no extra boost" below no longer holds. **The Collector stays as written:** nothing tried makes racing for the weapons pay, so the weapons are bait, because you know where the Collector is going. Tyler, 2026-12-30: "Sure let's call V1 good for now." It was played again with misses, and holds ([MISS_SIMS.md](../devtools/MISS_SIMS.md)): the Old Champion is at 86% against 79%. **What changed is the Twins against a Warlord alone,** see the next section.
+- **In the real game** they were too hard with the simulator's numbers, so all are softer now ([BOSS_FIGHTS.md](../devtools/BOSS_FIGHTS.md)). What was chosen while building is in [QUESTIONS.md](../QUESTIONS.md) under 4b.
 
 ## Who can turn up where
 
@@ -64,7 +65,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **After a win you keep one of the thrown weapons you're holding.** The crowd wants the rest back. Otherwise this fight would hand you five weapons in a game where they're scarce.
 
-**Their team:** two or three ordinary fighters with different weapons. **Arena:** the Pit, or any with open sand.
+**Their team:** two or three ordinary fighters with different weapons. **Arena:** the Pit, or any with open sand. **Softer since the playtest** (a proposal): their numbers are 1.27 times an ordinary gladiator's in the first circuit and 1.37 in a later one. They began at 1.55 and 1.73. Measured in the real game in [WHOLE_RUNS.md](../devtools/WHOLE_RUNS.md).
 
 ## 2. The Beast Pit
 
@@ -116,11 +117,11 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 | **You down one of theirs** | **-1** |
 | At 4 or more | The Favorite goes twice on their next turn, never more. It costs them 3 |
 
-- Their meter sits next to yours. **At 4 their name lights up, so you have a whole turn to answer the double turn.**
+- Their meter sits next to yours. **At 4 it turns red and says "x2", so you have a whole turn to answer the double turn.**
 - Only the Favorite gets extra turns, not the teammates.
 - **Your own roar works as always,** and your fallen still live at 5.
 
-**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down one of their teammates while the name is lit and the meter falls to 3, which cancels it. Or brace, block, and get out of reach.
+**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down one of their teammates while it is red and the meter falls to 3, which cancels it. Or brace, block, and get out of reach.
 
 **Their team:** three ordinary fighters. They are your way of taking the crowd back. **Arena:** the Podium in the second big fight, the Grand Colosseum in the last.
 
@@ -130,7 +131,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **The bent rule: this one isn't made up. It's the best fighter from your last winning team,** with the class, powers and gear they had when they walked free.
 
-- **As you left them, with twice the health and 6 more attack.** Without that they went down too easily in the tests.
+- **As you left them, with twice the health and 2 more attack.** Without that they went down too easily in the simulator. It was 6 more attack until the real game was measured, see [BOSS_FIGHTS.md](../devtools/BOSS_FIGHTS.md).
 - They lead a team built around their class, as in [TEAMS.md](TEAMS.md).
 - The map shows their name, their gear and the laurel from the start of the last circuit. You know this build. Now beat it.
 - **It counts as the run's one returning champion,** so nobody from the hall turns up on the road that run.

@@ -9,7 +9,10 @@
 #include "rules.h"
 #include "beasts.h"
 #include "classes.h"
+#include "crowdpleaser.h"
+#include "crowd.h"
 #include "pasts.h"
+#include "quirks.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -23,7 +26,6 @@
 
 #define TWICE 4             /* this much faster strikes twice */
 #define EASY_CRIT 30        /* more chance of a critical against someone off balance */
-#define MOST_CRIT 75        /* nobody gets a better chance than this for free */
 #define DISARMED_ATTACK 4   /* what a loose weapon costs */
 
 SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
@@ -31,7 +33,7 @@ SCRATCH_DATA static u8 sStrikeCount = 0;
 SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
 SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
 SCRATCH_DATA static u8 sLanded[2] = { 0 };  /* actor, target: how many of their strikes landed in this exchange */
-SCRATCH_DATA static u8 sEndured[2] = { 0 }; /* actor, target: stayed up through a blow that would have felled them */
+SCRATCH_DATA static u8 sEndured[2] = { 0 }; /* actor, target: a bit for each Blow.endures that kept them up */
 SCRATCH_DATA static u8 sUnbalanced[2] = { 0 }; /* actor, target: off balance once the exchange is over */
 
 void Old_BattleApplyGameStateUpdates(void);
@@ -41,6 +43,11 @@ void Old_CpPerform_PerformAction(ProcPtr proc);
 #define IS_PRACTICE (gBattleStats.config & BATTLE_CONFIG_SIMULATE)
 #define IS_SOMEONE(bu) (((bu)->unit.index & 0x3F) != 0) /* a wall that can be broken has no number */
 #define SIDE(bu) ((bu) == &gBattleTarget)
+
+s8 Rules_HasEndured(struct BattleUnit * who, int how)
+{
+    return sEndured[SIDE(who)] >> how & 1;
+}
 
 /* One side's sums, for a fight and for the weapon lists alike. There, the other side is nobody. */
 void Rules_Sums(struct BattleUnit * bu, struct BattleUnit * other)
@@ -131,7 +138,7 @@ s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to)
 
     fighter = Fighter_Of(&to->unit);
 
-    if (fighter->braced || fighter->offBalance)
+    if (fighter->braced || fighter->offBalance || Quirk_Is(&to->unit, PID_ORSA))
         return FALSE;
 
     if (from->wTriangleHitBonus > 0)
@@ -176,8 +183,8 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
     if (blow->hit < 0)
         blow->hit = 0;
 
-    if (blow->crit > MOST_CRIT && !blow->paidCrit)
-        blow->crit = MOST_CRIT;
+    if (!blow->paidCrit && blow->crit > Crit_Most(&from->unit))
+        blow->crit = Crit_Most(&from->unit);
 
     if (blow->crit < 0)
         blow->crit = 0;
@@ -200,7 +207,8 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     int hpBefore = to->unit.curHP, item = ITEM_INDEX(from->weapon); /* it may break */
     int full = 0, shared = 0;
     int element = ELEMENT_NONE;
-    s8 landed, crit = FALSE, unbalances, endured = FALSE;
+    int endured = FALSE;
+    s8 landed, crit = FALSE, unbalances;
 
     Weigh(&blow, from, to);
     unbalances = Blow_Unbalances(from, to);
@@ -230,10 +238,14 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         if (blow.sharer != 0)
             shared = (crit ? blow.damage * blow.times : blow.damage) - full;
 
-        if (blow.endures && full >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
+        if (Bar_Covers(&to->unit))
+            gBattleStats.damage = Bar_Takes(&to->unit, full, crit);
+
+        if (blow.endures && gBattleStats.damage >= hpBefore && (blow.endures == ENDURES_ALWAYS || !Rules_HasEndured(to, blow.endures)))
         {
-            sEndured[SIDE(to)] = endured = TRUE;
-            gBattleStats.damage = hpBefore - 1;
+            sEndured[SIDE(to)] |= 1 << blow.endures;
+            endured = blow.endures;
+            gBattleStats.damage = Bar_Covers(&to->unit) ? 0 : hpBefore - 1;
         }
 
         sLanded[SIDE(from)]++;
@@ -342,7 +354,8 @@ s8 Rules_StrikesTwice(struct BattleUnit ** from, struct BattleUnit ** to)
     if (GetItemWeaponEffect(gBattleActor.weaponBefore) == WPN_EFFECT_HPHALVE)
         return FALSE;
 
-    return gBattleActor.battleSpeed - gBattleTarget.battleSpeed >= TWICE;
+    return gBattleActor.battleSpeed - gBattleTarget.battleSpeed
+        >= (Quirk_Is(&gBattleActor.unit, PID_VEY) ? VEY_FASTER : TWICE);
 }
 
 static void Remember(struct BattleUnit * from, struct BattleUnit * to)
@@ -360,7 +373,8 @@ static void Show(struct BattleUnit * from, struct BattleUnit * to)
     struct Blow blow;
 
     Weigh(&blow, from, to);
-    from->battleAttack = to->battleDefense + DamageOf(&blow, FALSE);
+    from->battleAttack = to->battleDefense
+        + (Bar_Covers(&to->unit) ? Bar_Shows(&to->unit, DamageOf(&blow, FALSE), FALSE) : DamageOf(&blow, FALSE));
     from->battleEffectiveHitRate = blow.hit;
     from->battleEffectiveCritRate = blow.crit;
 }
@@ -374,7 +388,7 @@ static void AllStrikes(void)
     gBattleHitIterator->info |= BATTLE_HIT_INFO_BEGIN;
     gSecondStrike.count = 0;
     sLanded[0] = sLanded[1] = 0;
-    sEndured[0] = sEndured[1] = FALSE;
+    sEndured[0] = sEndured[1] = 0;
 
     if (Attack(&gBattleActor, &gBattleTarget, 0))
     {
@@ -406,8 +420,10 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     struct Fighter * actorNow = Fighter_Of(actor);
     struct Fighter * targetNow = target != NULL ? Fighter_Of(target) : NULL;
     s8 always = FALSE;
+    u8 guards;
 
     gSecondStrike.count = 0;
+    guards = Bar_Guards();
 
     if (target != NULL && Relic_AlwaysHitsBack(&gBattleTarget))
     {
@@ -463,6 +479,8 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
         *actorNow = actorBefore;
         if (targetNow != NULL)
             *targetNow = targetBefore;
+
+        Bar_SetGuards(guards);
     }
 }
 
@@ -498,6 +516,7 @@ u32 Rules_Act(ProcPtr proc)
 {
     struct Fighter * fighter = Fighter_Of(GetUnit(gActionData.subjectIndex));
 
+    Crowd_ActionBegins();
     fighter->offBalance = FALSE;
 
     if (gActionData.unitActionType != UNIT_ACTION_WAIT)
@@ -519,6 +538,8 @@ void Rules_AfterExchange(void)
     int i, count = sStrikeCount;
 
     Old_BattleApplyGameStateUpdates();
+    Bar_Follows(GetUnit(gBattleActor.unit.index)); /* before anyone cheers: a bar that this emptied stays empty */
+    Bar_Follows(GetUnit(gBattleTarget.unit.index));
 
     if (sUnbalanced[0] && gBattleActor.unit.curHP != 0)
         Fighter_Of(&gBattleActor.unit)->offBalance = TRUE;

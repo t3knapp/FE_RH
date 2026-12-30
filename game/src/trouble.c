@@ -2,8 +2,11 @@
    what is on the screen. */
 
 #include "trouble.h"
+#include "builds.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "floor.h"
+#include "moving.h"
 #include "run.h"
 #include "bm.h"
 #include "bmmap.h"
@@ -203,12 +206,33 @@ int Harm_Now(int damage)
     return (damage * (circuit == 2 ? HARM_CIRCUIT_2 : HARM_CIRCUIT_3) + 50) / 100;
 }
 
+/* Water carries it to everyone else who stands in it, on both sides. Only their own are shocked too. */
+static void SparkThroughWater(struct Unit * unit, struct Unit * by)
+{
+    int i;
+
+    for (i = 1; i < 0xC0; i++)
+    {
+        struct Unit * other = GetUnit(i);
+
+        if (IsStanding(other) && other != unit && Floor_IsSoaked(other))
+            Queue(UNIT_FACTION(other) == UNIT_FACTION(unit) ? COMING_SPARK : COMING_HARM, other, by,
+                Harm_Now(SHOCKED_DAMAGE), HARM_TROUBLE);
+    }
+}
+
 /* The nearest of their own, and of several the weakest. */
 static void SparkFrom(struct Unit * unit, struct Unit * by)
 {
     struct Unit * found = NULL;
     int nearest = SHOCKED_REACH + 1;
     int i, side = UNIT_FACTION(unit);
+
+    if (Floor_IsSoaked(unit))
+    {
+        SparkThroughWater(unit, by);
+        return;
+    }
 
     for (i = side + 1; i < side + 0x40; i++)
     {
@@ -315,7 +339,7 @@ void Trouble_Singe(struct Unit * unit, struct Unit * by)
 {
     struct Fighter * fighter;
 
-    if (!IsStanding(unit) || Trouble_Has(unit, TROUBLE_BURNING))
+    if (!IsStanding(unit) || Trouble_Has(unit, TROUBLE_BURNING) || Floor_IsSoaked(unit))
         return;
 
     fighter = Fighter_Of(unit);
@@ -437,6 +461,8 @@ static void Burns_AreOver(ProcPtr proc)
 static CONST_DATA struct ProcCmd sBurns[] = {
     PROC_CALL(Trouble_Settle),
     PROC_SLEEP(0),
+    PROC_CALL(News_Show),
+    PROC_SLEEP(0),
     PROC_CALL(Burns_AreOver),
     PROC_WHILE(EventEngineExists),
     PROC_END,
@@ -475,9 +501,9 @@ void Trouble_TurnBegins(ProcPtr proc)
         fighter->singed = FALSE;
     }
 
-    if (sComingCount != 0)
+    if (sComingCount != 0 || Bar_TurnMatters())
     {
-        gActiveUnit = GetUnit(sComing[0].unit); /* the checks want somewhere to look */
+        gActiveUnit = GetUnit(sComingCount != 0 ? sComing[0].unit : FACTION_BLUE + 1); /* the checks want somewhere to look */
         Proc_StartBlocking(sBurns, proc);
     }
 }
@@ -534,7 +560,7 @@ static void Settle_Next(struct SettleProc * proc)
             sComing[i] = sComing[i + 1];
 
         unit = GetUnit(proc->now.unit);
-    } while (!IsStanding(unit) || (proc->now.what == COMING_HEALING && unit->curHP == unit->maxHP));
+    } while (!IsStanding(unit) || (proc->now.what == COMING_HEALING && !Can_BeMended(unit)));
 
     EnsureCameraOntoPosition(proc, unit->xPos, unit->yPos);
 
@@ -551,13 +577,13 @@ static void Settle_Show(struct SettleProc * proc)
 
     if (proc->now.what != COMING_HEALING)
     {
-        Floor_ShowHurt(unit, proc->now.amount);
+        Floor_ShowHurt(unit, proc->now.amount, proc->now.how);
         return;
     }
 
     gActionData.subjectIndex = unit->index;
     HideUnitSprite(unit);
-    BeginUnitHealAnim(unit, proc->now.amount);
+    BeginUnitHealAnim(unit, Bar_Covers(unit) ? 0 : proc->now.amount);
 }
 
 static void Settle_Do(struct SettleProc * proc)

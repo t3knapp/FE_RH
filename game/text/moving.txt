@@ -1,0 +1,66 @@
+# The four arenas that move, and the captain's bouts on the road. The box in the corner has room for seven letters
+## GROUND_BURNS
+Burns!
+
+## GROUND_LANE
+Lane
+
+## GROUND_FLOODS
+Floods!
+
+## GROUND_LOW
+Low
+
+## GROUND_WATER
+Water
+
+## GROUND_DRAINS
+Drains!
+
+## GROUND_BITES
+Bites!
+
+## GROUND_LION
+Lion
+
+## GROUND_WINCH
+Winch
+
+## GROUND_FALLS
+Falls!
+
+## GROUND_GONE
+Gone
+
+## LET_OUT
+Let out
+
+## HELP_LET_OUT
+The lion reaches one tile
+further, on every side.
+
+## PULL_IN
+Pull in
+
+## HELP_PULL_IN
+The lion reaches one tile
+less, on every side.
+
+## ROAD_GOAL_ALL
+Down them all
+
+## ROAD_GOAL_CAPTAIN
+Down their captain
+
+# Under the menu before a bout, one line each
+## RULE_FIRE_LANES
+The lanes take turns burning.
+
+## RULE_CISTERN
+The low ground floods and dries.
+
+## RULE_LIONS_CHAIN
+The lion bites the weakest nearby.
+
+## RULE_SINKING_FLOOR
+The edge falls away, ring by ring.

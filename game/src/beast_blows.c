@@ -2,6 +2,7 @@
    Beast_HasPower for those. */
 
 #include "beasts.h"
+#include "moving.h"
 #include "builds.h"
 #include "charms.h"
 #include "powers.h"
@@ -240,6 +241,9 @@ bool Beast_Floats(struct Unit * unit)
 bool Beast_GetsUp(struct Unit * unit)
 {
     if (!Is_OurPerson(unit) || Beast_KindOf(unit) != BEAST_DEAD_ONE || (sUsed.gotUp & BIT_FOR(unit)))
+        return FALSE;
+
+    if (Floor_IsGone(unit->xPos, unit->yPos))
         return FALSE;
 
     sUsed.gotUp |= BIT_FOR(unit);

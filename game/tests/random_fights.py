@@ -4,11 +4,11 @@
 FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the first seed, 0]
 
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
-now and then switches off. Every fourth fight has battle animations on. Of every three, one is with an Enchanter and a
-Hexer, and one a strong team's against the Collector. Every second one gives the team pasts, names, practice and
-Chants, and two of every four classes, half of them legends. In one of every five
-the others are beasts, and one of the three houses is on. Everyone who isn't a beast carries a consumable and a charm.
-Needs a finished build.
+now and then switches off. Every fourth fight has battle animations on. Of every eleven, one is with an Enchanter and a
+Hexer, five are a strong team's against the bosses, and four are in the arenas that move. Every second one gives the
+team pasts, names, practice and Chants, and two of every four classes, half of them legends. In one of every five the
+others are beasts, and one of the four houses is on. Everyone who isn't a beast carries a consumable and a charm. Needs
+a finished build.
 """
 
 import random
@@ -43,6 +43,10 @@ LIKED = (
     "Raise",
     "Get up",
     "Element",
+    "Let out",
+    "Pull in",
+    "Cut",
+    "Step in",
     "Item",
     "Swap",
 )
@@ -52,6 +56,9 @@ CONSUMABLES, CHARMS = (
     for file in ("consumables.toml", "charms.toml")
 )
 CONSUMABLES["VULNERARY"] = 0x6C  # the original's
+MOVING = "fire_lanes", "cistern", "lions_chain", "sinking_floor"
+BOSSES = "collector", "beast_pit", "twins", "favorite", "old_champion"
+FIGHTS = "first", "tricks", *BOSSES, *MOVING
 
 
 class Oddity(Exception):
@@ -63,21 +70,33 @@ class Player:
         self.seed = seed
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
-        self.game = Fight.start(("first", "tricks", "collector")[seed % 3], animations=seed % 4 == 0)
-        if seed % 3 == 1:  # with some health, so that there is time for tricks
+        name = FIGHTS[seed % len(FIGHTS)]
+        self.game = Fight.start(name, animations=seed % 4 == 0)
+        if name in MOVING:  # long enough for the floor to act a few times
+            for who in ("lord", "orsa", "kesh", "wick"):
+                self.game.set(who, max_health=60, health=60)
+            for who in ("captain", "rival", "rival_brute"):
+                self.game.set(who, power=8, skill=12)
+        if name == "tricks":  # with some health, so that there is time for tricks
             for who in ("lord", "vey", "moth", "wick"):
                 self.game.set(who, max_health=60, health=60)
-        if seed % 3 == 2:  # strong, or no fight is ever won this way
+        if name in BOSSES:  # strong, or no fight is ever won this way
             for who in ("lord", "orsa", "kesh", "wick"):
                 self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
         if seed % 2:
             dress_up(self.game, self.dice)
         if seed % 4 > 1:
             self.classes()
-        self.game.write(self.game.place("gRun") + 7, bytes([self.dice.randrange(1, 4)]))
+        self.game.write(self.game.place("gRun") + 7, bytes([self.dice.randrange(1, len(HOUSES))]))
         if seed % 5 == 1:
             self.pack()
         self.fill_the_hands()
+        if self.lives_off_the_roar():
+            self.game.call("Bar_BoutBegins")
+            self.seen["with the Crowdpleaser"] += 1
+
+    def lives_off_the_roar(self) -> bool:
+        return self.game.read(self.game.place("gRun") + 7, 1)[0] == HOUSES.index("CROWDPLEASER")
 
     def classes(self) -> None:
         """Everyone has promoted along a way of their own."""
@@ -141,11 +160,14 @@ class Player:
         if roar > 10:
             raise Oddity(f"roar {roar}")
         places: dict[tuple[int, int], int] = {}
+        shared = self.lives_off_the_roar()
         for unit in game.units():
             if unit.state & GONE:
                 continue
             if unit.health == 0:
                 raise Oddity(f"{unit} stands at 0 health")
+            if shared and unit.person < constant("PID_CAPTAIN") and (unit.health, unit.max_health) != (roar, 10):
+                raise Oddity(f"{unit} doesn't have the roar for health, which is {roar}")
             if unit.at in places:
                 raise Oddity(f"{unit} shares a tile with {places[unit.at]:#x}")
             if game.terrain(*unit.at) == 0x1A:
@@ -206,7 +228,10 @@ class Player:
                 self.game.wait(5)
             else:
                 return
+            self.game.wait(12)  # the game takes a few frames to put a long one together
             offered = self.game.menu()
+            if not offered:
+                raise Oddity("a menu with nothing in it")
             liked = [c for c in LIKED if c in offered]
             command = self.dice.choice(liked if liked and self.dice.random() < 0.8 else offered)
             self.seen[command if command.isprintable() and command.isascii() else "another"] += 1
@@ -220,8 +245,11 @@ class Player:
                 return
 
     def pay(self) -> None:
-        """An encore, a Chant, or a look at the team"""
-        for liked in (("Encore", "Chant", "Chant", "Team"), ("Shields Up", "Boo", "Switch", "Arm Me")):
+        """An encore, a Chant, or a look at the guide"""
+        for liked in (
+            ("Encore", "Chant", "Chant", "Guide"),
+            ("Shields Up", "Boo", "Switch", "Arm Me", "What they do", "Rules", "Classes", "Team"),
+        ):
             offered = [c for c in liked if self.game.find_proc("sProc_Menu") and c in self.game.menu()]
             if not offered:
                 break
@@ -267,7 +295,7 @@ class Player:
                 mover = game.u32(symbol("gActiveUnit"))
                 game.point(*game.read(mover + 0x10, 2))
                 game.press("A", 40)
-            if game.menu() == ["Wait"]:  # someone still had a move left after their attack
+            if "End" not in game.menu():  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")
                 continue

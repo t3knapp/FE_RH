@@ -4,6 +4,8 @@
    The game saves right before an action and does it again when it resumes, so what was chosen goes in gActionData. */
 
 #include "consumables.h"
+#include "bosses.h"
+#include "crowdpleaser.h"
 #include "weapons.h"
 #include "crowd.h"
 #include "floor.h"
@@ -105,7 +107,8 @@ void Doses_StopCrit(struct Blow * blow)
    next one. It doesn't add to a Show-Off either: the two pay 2 together. */
 void Doses_SeeStrike(struct Strike * strike)
 {
-    if (!sBouquet || !strike->felled || strike->paidCrit || !IsOurs(strike->from) || IsOurs(strike->to))
+    if (!sBouquet || !strike->felled || strike->paidCrit || !IsOurs(strike->from) || IsOurs(strike->to)
+        || !Twins_DownPays(strike->to))
         return;
 
     sBouquet = FALSE;
@@ -245,7 +248,13 @@ s8 Items_CanUse(struct Unit * unit, int item)
         return !DoseOf(unit)->hoplon;
 
     case ITEM_RAW_STEAK:
-        return GetUnitCurrentHp(unit) < GetUnitMaxHp(unit);
+        return Can_BeMended(unit);
+
+    case ITEM_VULNERARY:
+    case ITEM_ELIXIR:
+        if (Bar_Covers(unit))
+            return Can_BeMended(unit);
+        break;
 
     case ITEM_CALTROPS:
         ListBeside(unit);
@@ -260,7 +269,7 @@ s8 Items_CanUse(struct Unit * unit, int item)
         return AnythingWorn(unit);
 
     case ITEM_FIREWATER:
-        return !DoseOf(unit)->firewater && unit->curHP > 1;
+        return !DoseOf(unit)->firewater && (Bar_Covers(unit) ? Crowd_Affords(BAR_PRICE) : unit->curHP > 1);
 
     case ITEM_BOUQUET:
         return !sBouquet;
@@ -520,6 +529,7 @@ void Items_Use(ProcPtr proc)
 {
     struct Unit * unit = GetUnit(gActionData.subjectIndex);
     int item = unit->items[gActionData.itemSlotIndex];
+    int costs;
 
     if (UseOf(item) == NULL)
     {
@@ -555,8 +565,8 @@ void Items_Use(ProcPtr proc)
 
     case ITEM_FIREWATER:
         DoseOf(unit)->firewater = TRUE;
-        Harm_Later(unit, NULL, A_Third(GetUnitMaxHp(unit)) < unit->curHP ? A_Third(GetUnitMaxHp(unit)) : unit->curHP - 1,
-            HARM_TROUBLE);
+        costs = Bar_Covers(unit) ? BAR_PRICE : A_Third(GetUnitMaxHp(unit));
+        Harm_Later(unit, NULL, costs < unit->curHP ? costs : unit->curHP - 1, HARM_PRICE);
         Glitter(proc);
         break;
 

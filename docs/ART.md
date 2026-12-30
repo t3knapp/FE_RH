@@ -44,6 +44,21 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The crowd's thumb | The pointing hand again, now on blue for live and on red for die | Still a thumb |
 | The noble with a lance, an axe or a bow | In battle they turn into other people: a cloaked lord, a bare-chested brute, a green-haired archer | The noble's own moves with each weapon |
 
+## Fixes 2, after the circuit playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Where a weapon is about to land | Four red corners around the tile | Something thrown from the stands, or its shadow |
+| The end of a run | A plain page with everyone's name, class and level | The team walking out free, or an empty arena |
+
+## Fixes 3, after the builds playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Someone singed | The small fire of the torches beside them | A mark of its own |
+| Who goes again | The menu's hand beside them | A cursor of its own |
+| The guide's pages | Words only | Small pictures of the marks beside the rules that explain them |
+
 ## 1c The floor and the Trapper
 
 | What | Stand-in now | What it needs |
@@ -144,9 +159,42 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4a Arenas
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Fire lanes | A grate across the sand, and one still picture of flames | Vents in the floor, and flames that move |
+| Low ground and water | Flat brown and flat blue, with a few waves | Steps down into a pool, and water that moves |
+| The hole at the edge | Plain black | A broken rim, and depth below it |
+| The lion | A face on a tile. It never moves | A lion that prowls and leaps at whoever it bites, and a chain that shows how far it goes |
+| Winches | A small wheel on a tile | A wheel that turns |
+| What the floor sounds like | Sounds the game uses for traps and falling stone | A roar, a splash, a whoosh |
+
 ## 4b Bosses
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The Twins, the Favorite and the Old Champion | Plain class figures, and faces from the original | Faces and figures of their own. The Twins should look like twins |
+| Gates in the Butcher's Yard, and one that rattles | A grid in the floor, and the same grid with a red frame | A gate in the wall, with eyes behind it |
+| Hanging meat, and meat on the sand | A small red shape on a rail | A side of beef that swings, then lies there |
+| Mirrors | Pale squares, one pair with a gray frame and one with a golden one | Standing mirrors that show the sand in front of their pair |
+| Golden statues, and one that leans | A small gold figure | The Favorite's own likeness, and a fallen one |
+| The spotlight | A white dither over nine tiles | A round beam from above |
+| The Favorite's meter | A second plate beside ours, "FOE", red with "x2" at 4 | A plate in their colors with their face |
+| Beasts coming out, Twins getting up, going twice | A line of words and a sound | A moment of their own each |
+
 ## 4c Fighters and teams
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The 14 new fighters | Faces of people from the original | Faces of their own |
+| The 21 captains who can join | The same. As rivals they have no face at all | Faces of their own, on both sides |
+| The Giant | A Warrior like any other | Someone twice the size, and health bars you can count |
+| Losing a health bar | The health is full again, and a line says how many are left | A stagger, and a bar that breaks |
+| The Menagerie's handler and the Giant's keepers | A Trapper | A whip or a chain |
+| The Mirror | Your classes in red | Your own people's looks, reversed |
+| The second of Two Captains going wild | Only the numbers | A red glow |
+| Traits | One word on the map | A small sign for each |
+| Rivals' small badges | The original's badges for nobody in particular: a helmet for rivals, a dragon for captains | A badge for each team type |
+| Tall figures on the road map | A general's feathers reach into the line below | A little more room, or figures that all fit |
 
 ## 4d Standard Bearer and Beastmaster
 
@@ -164,6 +212,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The Warlord's strength | Numbers only | A glow that grows with each empty place |
 
 ## 4e Crowdpleaser
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The bar on the map | A heart in place of the thumb, on blue, and on red with 3 or less | A bar that you see drain, with the crowd behind it |
+| A guard | A small blue shield on the figure's corner | A mark of our own, and something you see when it stops a hit |
+| The end of the run | The words "The roar is gone." | The arena going quiet |
+| The health number in windows | The roar, and still called HP | The word Roar there |
 
 ## 5a Unlocks and challenges
 

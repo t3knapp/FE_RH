@@ -51,6 +51,9 @@ s8 Sand_Drop(int x, int y, int item, int from, int owner);
 /* The same, but never on that tile itself. */
 s8 Sand_DropBeside(int x, int y, int item, int from, int owner);
 
+/* Part of the floor is gone: what lay there now lies on the nearest free tile. */
+void Sand_LeavesHoles(void);
+
 /* A weapon or whatever else in the first free hand. FALSE if both are full. */
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing);
 
@@ -85,6 +88,12 @@ void Throw_Tells(ProcPtr proc);
 
 /* TRUE if something can land there: open, and nobody and nothing on it or about to be. */
 s8 Throw_CanLand(int x, int y);
+
+/* TRUE if something is about to land there. */
+s8 Throw_LandsAt(int x, int y);
+
+/* Four corners around a tile where something lands next, so that it looks like nothing that lies there. fixes2.c */
+void Mark_Put(int x, int y);
 
 /* The crowd throws something. It blinks where it lands until our next turn begins. */
 void Throw_At(int x, int y, int item, int from);

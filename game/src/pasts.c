@@ -1,9 +1,11 @@
 /* Who everyone was before the chains. docs/arena/PAST_LIVES.md has the rules, pasts.h what others can ask. */
 
 #include "pasts.h"
+#include "crowdpleaser.h"
 #include "weapons.h"
 #include "builds.h"
 #include "crowd.h"
+#include "quirks.h"
 #include "extra.h"
 #include "loot.h"
 #include "trouble.h"
@@ -38,18 +40,32 @@ struct Pasts
 
 RUN_DATA struct Pasts gPasts = { 0 };
 
-/* Two for everyone who can be on a team, in the order of PID_. */
+/* Two for everyone who can be on a team. */
 static CONST_DATA u8 sPasts[][3] = {
-    { PID_ORSA, PAST_SAILOR, PAST_BRAWLER },
-    { PID_KESH, PAST_DUELIST, PAST_SCHOLAR },
-    { PID_WICK, PAST_THIEF, PAST_PERFORMER },
-    { PID_TEVAL, PAST_SOLDIER, PAST_PRIEST },
+    { PID_ORSA, PAST_SAILOR, PAST_SOLDIER },
+    { PID_KESH, PAST_DUELIST, PAST_PERFORMER },
+    { PID_WICK, PAST_PERFORMER, PAST_DUELIST },
+    { PID_TEVAL, PAST_SOLDIER, PAST_DUELIST },
     { PID_YSTRA, PAST_SOLDIER, PAST_PERFORMER },
     { PID_CAEL, PAST_PRIEST, PAST_SCHOLAR },
-    { PID_MOTH, PAST_PERFORMER, PAST_SCHOLAR },
-    { PID_SEN, PAST_THIEF, PAST_SAILOR },
-    { PID_VEY, PAST_DUELIST, PAST_THIEF },
-    { PID_DUNMAR, PAST_SOLDIER, PAST_BRAWLER },
+    { PID_MOTH, PAST_PERFORMER, PAST_SAILOR },
+    { PID_SEN, PAST_PERFORMER, PAST_SAILOR },
+    { PID_VEY, PAST_DUELIST, PAST_SAILOR },
+    { PID_DUNMAR, PAST_BRAWLER, PAST_PRIEST },
+    { PID_BRAM, PAST_PERFORMER, PAST_SOLDIER },
+    { PID_CORIN, PAST_SAILOR, PAST_SOLDIER },
+    { PID_BERRIN, PAST_SAILOR, PAST_DUELIST },
+    { PID_MIREL, PAST_SOLDIER, PAST_DUELIST },
+    { PID_IDRIS, PAST_SOLDIER, PAST_PERFORMER },
+    { PID_NETTLE, PAST_SOLDIER, PAST_THIEF },
+    { PID_SABRA, PAST_PERFORMER, PAST_THIEF },
+    { PID_ROOK, PAST_BRAWLER, PAST_THIEF },
+    { PID_TULLY, PAST_THIEF, PAST_BRAWLER },
+    { PID_QUILL, PAST_SCHOLAR, PAST_BRAWLER },
+    { PID_VESPER, PAST_PRIEST, PAST_SCHOLAR },
+    { PID_MARREK, PAST_SCHOLAR, PAST_PRIEST },
+    { PID_ASH, PAST_BRAWLER, PAST_SCHOLAR },
+    { PID_LARK, PAST_PRIEST, PAST_THIEF },
 
     /* Beasts have theirs by their kind. */
     { PID_BRAMBLE, PAST_DUELIST, PAST_BRAWLER },
@@ -68,6 +84,17 @@ static CONST_DATA u8 sPasts[][3] = {
     { PID_BELLOW, PAST_SAILOR, PAST_PERFORMER },
 };
 
+/* And for captains whom the player spared, from PID_ENZO on. */
+static CONST_DATA u8 sCaptainPasts[CAPTAINS][2] = {
+    { PAST_SOLDIER, PAST_SAILOR }, { PAST_SAILOR, PAST_DUELIST }, { PAST_DUELIST, PAST_THIEF },
+    { PAST_THIEF, PAST_BRAWLER }, { PAST_BRAWLER, PAST_PRIEST }, { PAST_PRIEST, PAST_PERFORMER },
+    { PAST_PERFORMER, PAST_SCHOLAR }, { PAST_SCHOLAR, PAST_SOLDIER }, { PAST_SOLDIER, PAST_THIEF },
+    { PAST_SAILOR, PAST_BRAWLER }, { PAST_DUELIST, PAST_PRIEST }, { PAST_THIEF, PAST_PERFORMER },
+    { PAST_BRAWLER, PAST_SCHOLAR }, { PAST_PRIEST, PAST_SOLDIER }, { PAST_PERFORMER, PAST_SAILOR },
+    { PAST_SCHOLAR, PAST_DUELIST }, { PAST_SOLDIER, PAST_PRIEST }, { PAST_SAILOR, PAST_PERFORMER },
+    { PAST_DUELIST, PAST_SCHOLAR }, { PAST_THIEF, PAST_SOLDIER }, { PAST_BRAWLER, PAST_SAILOR },
+};
+
 void Past_OfNoble(int past)
 {
     gPasts.noble = past;
@@ -83,6 +110,9 @@ int Past_Of(int person, int which)
     for (i = 0; i < ARRAY_COUNT(sPasts); i++)
         if (sPasts[i][0] == person)
             return sPasts[i][1 + which];
+
+    if (Is_OnceCaptain(person))
+        return sCaptainPasts[person - PID_ENZO][which];
 
     return PAST_NONE;
 }
@@ -154,7 +184,10 @@ bool Past_UsesAnyWeapon(struct Unit * unit)
 
 int Past_Reach(struct Unit * unit)
 {
-    return Build_Place(unit) >= 0 && Past_IsBig(PAST_THIEF) ? THIEF_REACH : 0;
+    if (Build_Place(unit) >= 0 && Past_IsBig(PAST_THIEF))
+        return THIEF_REACH;
+
+    return Quirk_Is(unit, PID_YSTRA) ? YSTRA_REACH : 0;
 }
 
 bool Past_FoundIt(struct Unit * unit, int item)
@@ -339,11 +372,14 @@ void Pasts_SeeUndone(struct Undone * undone)
 /* Roar that the player chose to spend */
 void Pasts_SeePaid(const int * points)
 {
-    int i;
+    int i, left = !Bar_IsOn() ? TEAM_MOST : Past_IsBig(PAST_PRIEST) ? 2 : 1;
 
-    for (i = 0; i < TEAM_MOST; i++)
-        if (Build_IsUp(Build_At(i)) && IsFor(Build_At(i), PAST_PRIEST))
+    for (i = 0; i < TEAM_MOST && left != 0; i++)
+        if (Build_IsUp(Build_At(i)) && IsFor(Build_At(i), PAST_PRIEST) && Can_BeMended(Build_At(i)))
+        {
             Heal_Later(Build_At(i), *points * PRIEST_HEALS);
+            left--;
+        }
 
     if (Past_IsBig(PAST_PRIEST))
         gPasts.guarded = TRUE;

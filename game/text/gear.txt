@@ -9,6 +9,8 @@ Might
    Range 
 ## GEAR_TO
  to 
+## GEAR_SPACE
+ 
 ## GEAR_USES
 Uses 
 ## GEAR_OF

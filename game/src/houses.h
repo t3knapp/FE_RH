@@ -2,7 +2,7 @@
 #define HOUSES_H
 
 /* The noble's house, picked first of all in a run: one power, and one burden. docs/arena/HOUSES.md has the rules.
-   warlord.c, bearer.c and beasts*.c each hold one. beasts.h is what the others ask about a beast. */
+   warlord.c, bearer.c, beasts*.c and crowdpleaser.c each hold one. beasts.h is what the others ask about a beast. */
 
 #include "run.h"
 
@@ -13,6 +13,7 @@ enum
     HOUSE_WARLORD,
     HOUSE_BEASTMASTER,
     HOUSE_STANDARD_BEARER,
+    HOUSE_CROWDPLEASER,
     HOUSE_END,
 };
 

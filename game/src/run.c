@@ -1,6 +1,7 @@
 /* The run and its dice. */
 
 #include "run.h"
+#include "bosses.h"
 #include "bmsave.h"
 #include "bm.h"
 
@@ -30,6 +31,20 @@ int Dice_Roll(struct Dice * dice, int below)
 {
     dice->state += 0x9E3779B9;
     return (Stir(dice->state) >> 8) % below;
+}
+
+void Dice_Shuffle(struct Dice * dice, u8 * list, int size)
+{
+    int i;
+
+    for (i = size - 1; i > 0; i--)
+    {
+        int j = Dice_Roll(dice, i + 1);
+        u8 kept = list[i];
+
+        list[i] = list[j];
+        list[j] = kept;
+    }
 }
 
 /* ---------------------------------------------------------------- in and out of a bout */
@@ -70,7 +85,10 @@ void Run_FillArena(void)
     for (i = 0; i < muster.count; i++)
     {
         /* The last of them stands in front, however many there are. The others wait further back */
-        const u8 * at = starts->red[i == muster.count - 1 ? START_IN_FRONT : i];
+        const u8 * at = starts->red[i == muster.count - 1 ? START_IN_FRONT : i < START_IN_FRONT ? i : i + 1];
+
+        if (Pit_Waits(i))
+            continue;
 
         muster.rivals[i].x = at[0];
         muster.rivals[i].y = at[1];

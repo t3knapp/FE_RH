@@ -1,0 +1,55 @@
+# Team types, their traits and their captains
+
+## TEAM_COVEN
+The Coven
+
+## TEAM_NETTERS
+Netters
+
+## TEAM_MENAGERIE
+The Menagerie
+
+## TEAM_TWO_CAPTAINS
+Two Captains
+
+## TEAM_GIANT
+The Giant
+
+## TEAM_MIRROR
+The Mirror
+
+## TRAIT_VETERANS
+Veterans
+
+## TRAIT_WELL_FED
+Well fed
+
+## TRAIT_SHOWMEN
+Showmen
+
+## TRAIT_DESPERATE
+Desperate
+
+## TRAIT_HIRED_HELP
+Hired help
+
+## ROAD_AND
+ and 
+
+## HELP_CAPTAIN
+They lead the others.
+
+## HELP_CAPTAIN_TWO
+They lead too.
+
+## GIANT_ONE_MORE
+ gets up. Two bars left!
+
+## GIANT_LAST_BAR
+ gets up. The last bar!
+
+## BEASTS_LOOSE
+The beasts turn on everyone!
+
+## ROAD_COMMA
+, 

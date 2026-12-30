@@ -1,10 +1,14 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "bosses.h"
 #include "beasts.h"
+#include "teams.h"
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
+#include "crowdpleaser.h"
+#include "gear.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmio.h"
@@ -54,13 +58,14 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     struct Unit * by = sKneeling.by != 0 ? GetUnit(sKneeling.by) : NULL;
 
-    Crowd_Cheer(FINISH_ROAR);
+    Crowd_CheerOnTop(FINISH_ROAR);
     Tell_captain_finished(by);
+    Team_CaptainFinished(sKneeling.person);
 
     if (sKneeling.item != 0)
     {
-        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && GetUnitItemCount(by) < UNIT_ITEM_COUNT
-            && !Is_Beast(by))
+        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && !Is_Beast(by)
+            && Gear_HasHandsFor(by, sKneeling.item))
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
             Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);
@@ -71,10 +76,21 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
-    Crowd_Pay(SPARE_COSTS);
+    int i;
+
+    if (item->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, MSG_BAR_CANT_SPARE);
+        return MENU_ACT_SND6B;
+    }
+
+    Crowd_Pay(Crowd_Price(SPARE_COSTS));
     Tell_captain_spared(0);
 
-    if (gSparedCount < MOST_SPARED)
+    for (i = 0; i < gSparedCount && gSpared[i].person != sKneeling.person; i++)
+        ;
+
+    if (i == gSparedCount && gSparedCount < MOST_SPARED) /* nobody twice */
     {
         gSpared[gSparedCount].person = sKneeling.person;
         gSpared[gSparedCount].job = sKneeling.job;
@@ -82,6 +98,12 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     }
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+/* Always, but for a house that lives off the roar */
+static u8 Spare_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    return !Bar_IsOn() || Crowd_Affords(SPARE_COSTS) ? MENU_ENABLED : MENU_DISABLED;
 }
 
 static CONST_DATA struct MenuItemDef sChoices[] = {
@@ -94,7 +116,7 @@ static CONST_DATA struct MenuItemDef sChoices[] = {
     {
         .name = "Spare them",
         .helpMsgId = MSG_SPARE_HELP,
-        .isAvailable = MenuAlwaysEnabled,
+        .isAvailable = Spare_IsAvailable,
         .onSelected = Spare_Chosen,
     },
     { 0 },
@@ -113,7 +135,7 @@ static void Kneel_Ask(ProcPtr proc)
     LoadUiFrameGraphics();
     ResetTextFont();
     ClearBg0Bg1();
-    StartSubtitleHelp(proc, GetStringFromIndex(MSG_CAPTAIN_KNEELS));
+    StartSubtitleHelp(proc, GetStringFromIndex(Twin_Is(sKneeling.person) ? MSG_TWINS_KNEEL : MSG_CAPTAIN_KNEELS));
     StartMenu(&sThumb, proc);
 }
 
@@ -163,18 +185,18 @@ void Captain_SeesFall(struct Fall * fall)
     struct Unit * unit = fall->unit;
     int i;
 
-    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit))
+    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit) || fall->spared)
         return;
 
     sKneeling.waits = 1;
-    sKneeling.person = unit->pCharacterData->number;
+    sKneeling.person = Team_RealPerson(unit->pCharacterData->number);
     sKneeling.job = unit->pClassData->number;
     sKneeling.by = fall->by != NULL && UNIT_FACTION(fall->by) == FACTION_BLUE ? fall->by->index : 0;
     sKneeling.x = unit->xPos;
     sKneeling.y = unit->yPos;
     sKneeling.item = 0;
 
-    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0; i++)
+    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0 && !Fighter_Of(unit)->disarmed; i++)
         if (GetItemAttributes(unit->items[i]) & IA_WEAPON)
             sKneeling.item = Weapon_AsLoot(unit->items[i]);
 

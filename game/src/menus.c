@@ -8,6 +8,7 @@
 #include "bmmenu.h"
 
 void Bout_Forget(void);
+void End_Open(ProcPtr scene);
 void WriteSuspendPlayerIdle(void);
 
 /* Carrying, trading, and the original's store of gear, which knows nothing of the rack. */
@@ -62,6 +63,7 @@ static CONST_DATA EventListScr Scene_GiveUp[] = {
     REMA
     MUSCMID(0x7fff)
     FADI(16)
+    ASMC(End_Open)
     MNTS(0)
 LABEL(0x0)
     REMA

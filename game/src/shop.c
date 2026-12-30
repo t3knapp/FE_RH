@@ -167,9 +167,22 @@ static void Mend_Row(int row)
     SayPrice(price);
 }
 
+/* The last line says whose it is. */
 static void Mend_About(int row)
 {
+    struct Unit * unit = Gear_WornBy(row);
+
     Gear_Describe(*Gear_Worn(row));
+    SayLine(2);
+
+    if (unit == NULL)
+    {
+        Say(MSG_MEND_ON_RACK);
+        return;
+    }
+
+    SayName(unit);
+    Say(MSG_MEND_HAS_IT);
 }
 
 static int Mend_Pick(ProcPtr proc, int row)
@@ -192,6 +205,7 @@ static bool Mend_IsOver(void)
 
 static CONST_DATA struct Page sPageMend = {
     .title = MSG_SHOP_MEND,
+    .tall = TRUE,
     .count = Mend_Count,
     .row = Mend_Row,
     .about = Mend_About,

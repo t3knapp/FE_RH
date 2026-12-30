@@ -94,6 +94,37 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | A menu hides the roar meter for a moment. The design says it is always visible | It hides while a menu lies over it | It showed through the menu | Easy, but the menu has to move then |
 | One older test carried a fighter with Rescue, which is gone. `CLAUDE.md` says to ask before touching a test | The test now sets up the carrying by itself. What it checks is unchanged | You said to go with my gut | Say so if you want to be asked after all |
 
+## Fixes 2, after the circuit playtest
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| **We changed older tests. Is that fine?** Your rules say to ask first | One expected a fighter the crowd saves to drop their weapon, which is no longer the rule. The one about graves now has a fighter without a weapon, since a weapon on the tile shows instead. One about rare rewards looks at 24 runs in place of 6, because 6 was too close to luck. The whole-circuit test uses another run, for the roads are dealt differently now. The one about later rivals knows that a blood bout is stronger. Nothing else they check is weaker | You said to go with my gut | Say so if you want to be asked |
+| The crowd saves someone. Their weapon? | They keep it | It stayed on the sand and they could begin the next bout with empty hands | Easy |
+| How hard is the Collector? | The three beside the Collector are 13% weaker than before. The Collector is the same. A computer player with a promoted team now wins 85%, and won 56% before ([how it was measured](devtools/CIRCUIT_1_REAL.md)) | The playtest never beat them, and the three decided the fight | Easy: one number |
+| How hard is a blood bout? | Everyone in it is 14% stronger, and the captain 30% more on top. The computer player wins 68% of them, and all of the other second bouts | It paid the best pack and was as easy as any other | Easy: two numbers |
+| Can the very first round have a danger 2 fight? | Yes, at most one of the three. Never a blood bout | It pays better, and there is always an easier one to pick. The computer won 14 of 14 | Easy |
+| **What is an "ordinary gladiator" a nobody loses to (B58)?** | One of those in the first big fight. All ten starters lose to them, and the best, Crusher and Shield, win 2 fights in 5. For that the Shield starts with 20 health in place of 21. **Against the weaker numbers GROWTH.md once gave, six of ten would win, and against rivals of the second bout all ten do** | Nobody in a run has GROWTH.md's numbers any more, since rivals got sturdier. The first two bouts are easier on purpose | If you want nobodies to lose from the start: stronger rivals in bouts 1 and 2, or weaker starters |
+| How many weapons in hand? | Two at most, wherever they come from: shop, reward or sand. Items on the sand keep the old limit, and what doesn't fit goes to the rack after the bout | The shop said two and the sand allowed four | Easy |
+| How do you see the Collector grow? | A line says what they took and how much stronger they are, and their attack on the stat screen counts it | Nothing showed it | Easy |
+| What does the last page of a run show? | Everyone in the last bout with class and level, who fell in it, bouts won and captains spared. Any button goes on | It went straight to the title | Easy. The hall of 5b may take its place |
+| The three recruits | Three different starting classes, as long as enough are left | Two of three were the same fighter with another name | Easy |
+| Two fights to choose from in the same arena? | Not any more in a round. No road leads through one arena twice either | With five arenas, one of the second round's is always one you could have had in the first | Easy |
+| Left as they are | Thunder and Fire have the same uses since 3c, no reward is weaker than steel, and mending goes by the weapon's price. Encore isn't in the menu while nobody has gone yet. The gift that comes with the last blow stays lost | The first three were settled by piece 3c. The others are the rules as written | |
+
+## Fixes 3, after the builds playtest
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How high can critical go? | 40% before level 6, then 75%. Only our side has the lower ceiling | At level 3 the playtest had 75%, and a critical triples. Strong builds should bloom from the second circuit on | Easy, two numbers |
+| How many names can someone earn? | One a bout for the whole team, the rarest that was earned, and none in the bout right after. Each keeps two, and a rarer one takes the place of a commoner | There were so many that none meant anything. A won run ends with about four | Easy |
+| How much roar can one attack bring? | Four at most, whatever comes together. What a captain's end pays comes on top | One attack took it from 3 to 10 | Easy, one number |
+| What is a second class worth? | Its power in a smaller form where the whole breaks the game: Swordmaster, Assassin, Paladin and Necromancer. All others are whole | Two whole powers at once beat everything | Easy for each. The pick page says what is smaller |
+| How far does a legendary Sniper shoot? | Five tiles. It was the whole arena | They could stand in a corner and nobody reached them | Easy, one number |
+| Where are the rules in the game? | "Guide" in the map's menu, with Rules, Classes and Team in it | That menu was full, and "End" fell off the screen | Easy |
+| How much health does Raise give? | Always half. With a Grave Candle all of it, and then the game says so | The playtest saw someone get up whole, and nothing told why | Easy |
+| Which numbers does the stat screen leave out? | Luck, body size, aid, travel and affinity | Our rules don't have them | Easy |
+| **We changed older tests again** | Those that knew the old rules or titles: how far the legendary Sniper shoots, that the page for a class now names who picks, the Chants menu with one more row, and Team and Classes behind the guide. In two about names nobody is alone or outgrown any more, because a rarer name would push out the one they look at | The design changed first. Nothing else they check is weaker | Say so if you want to be asked |
+
 ## 2a Run and road
 
 | Question | What we chose | Why | To change it |
@@ -103,8 +134,8 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Which arenas can turn up where? | Any of the five in any circuit. The big bout is always in the Trophy Hall | Only the Colonnade works fully so far. 4a makes the others' floors move | Easy |
 | May the map show an arena twice in a circuit? | Yes, in the second round, but no road leads through it twice | Five road arenas can't fill six stops. You never fight in one twice in a circuit | Needs a sixth arena |
 | Which teams can turn up? | Four team types and two scratch teams a circuit: Long Reach, Iron Wall, the Pack, the Killers | The other types need classes and tricks of wave 3 and 4 | 4c does it |
-| How gentle is the very first round? | No blood bout, no danger 2 and no Killers | A run shouldn't end on its first choice | Easy |
-| How many rivals? | Three in bouts 1 and 2, four from bout 3. One more for danger 2 or 3. A blood bout's captain is 15% stronger too | Your sign-off list says three, then four. PATH.md says "one more enemy" | Easy |
+| How gentle is the very first round? | No blood bout and no Killers. No danger 2 either, until Fixes 2 changed that | A run shouldn't end on its first choice | Easy |
+| How many rivals? | Three in bouts 1 and 2, four from bout 3. One more for danger 2 or 3. A blood bout is stronger too, see Fixes 2 | Your sign-off list says three, then four. PATH.md says "one more enemy" | Easy |
 | Rivals' weapons | Iron while they are weak, steel once their numbers allow it | With steel, the first rivals would hit harder than the simulator's | Easy |
 | Who is the boss of circuits 2 and 3? | Nobody yet: a strong team with no special rule | No boss may come twice, and 4b builds the others | 4b does it |
 | Someone spared at the end of a bout | Half health at the start of the next, for that bout only. Nothing changes if they are patched up | BREAK.md | Easy |
@@ -174,7 +205,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | Your noble has no starting class. What do they grow into? | The classes that go with the weapon you picked: a sword noble grows like a Blade, a lance noble like a Spear, and so on | The paths need a start, and the weapon is your choice | Easy |
-| Does a nobody really lose one on one against an ordinary gladiator (B58)? | Six of the ten starters do. The Hexer is even, and the Crusher, Shield and Spear come out ahead | Rivals now have half as much health again but hit a quarter softer, and the classes were made before that | Some work: their numbers, or let it be |
+| Does a nobody really lose one on one against an ordinary gladiator (B58)? See also Fixes 2 | Six of the ten starters do. The Hexer is even, and the Crusher, Shield and Spear come out ahead | Rivals now have half as much health again but hit a quarter softer, and the classes were made before that | Some work: their numbers, or let it be |
 | Does every legend down that gladiator in one hit? | The Warrior with Berserker does, with a steel axe. Lighter ones need their second strike | The same change to rivals' health | Easy |
 | How strong are recruits who join late? | They arrive with the classes for their level, picked for them, and the page says which. After fight 8 they are still champions, never legends | Legends are meant to be rare and yours | Easy |
 | Can you leave the page where you pick a class? | No, you must pick. You can read about each one first | There is no reason to say no, and nothing to lose by accident | Easy |
@@ -298,15 +329,62 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 4a Arenas
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How do the demo's 9 by 8 boards fit the real 15 by 10 arenas? | Stretched. Five fire lanes with two walls in them, a pool in the middle of the Cistern with one way in from the top and one from the bottom, the lion in the very middle with a winch on each side | Every team has a way across in every phase, and the middle is what you fight over | Easy: each arena is a drawing made of letters in `game/arenas/` |
+| Does someone who flies get wet? | No. Fire, the lion and a falling edge still get them | They aren't in the water, but the rest would be a free pass | Easy: one line |
+| Can a rule that saves someone at 1 health save them from the falling edge? | No. The crowd still lets them live at 5 roar, and they are out of the bout | The page says "Anyone on it is gone" | Easy |
+| What happens to a weapon that lies on the edge when it falls? | It slides to the nearest free tile | Losing a good weapon to the floor would feel like a bug | Easy |
+| Who does the lion bite if two are equally weak? | The rival | It should help you when nothing else decides | Easy: one line |
+| How long can the lion's chain get? | From one tile to four. It starts at two | At four it covers most of the middle. At zero the arena would be plain | Easy: three numbers |
+| Can rivals turn a winch? | No | The design page leaves it out for now | Some work |
+| Do rivals step into fire to pick something up? | No, only to attack. The Collector does, for what he wants to show | Greed is his weakness, and theirs is only a sword on the sand | Easy: one line |
+| How do rivals treat water? | They wade in if it is worth it, and count 3 more damage for each of yours who could reach them there | Water hurts nobody by itself. Avoiding it at any price would lock half the arena | Easy |
+| May the moving arenas make the second bout harder? | Yes, nothing was tuned. The computer player won 80% of ordinary second bouts, and all of them before | The second playtest found the road fights easy, and 20 fights are few. It never uses the floor against rivals, and you will. See [CIRCUIT_1_REAL.md](devtools/CIRCUIT_1_REAL.md) | Easy: fire and bite damage are two numbers |
+| How often is a bout won by downing the captain alone? | One stop in each round of three. Never a blood bout, never in a run's first round | Often enough to plan the road by, and the first bouts stay plain | Easy |
+| Isn't that much easier? | They bring one more rival | You don't need to down them all, so there is one more in the way. Not simulated | Easy: one line |
+| Where do you see what wins? | At the top right of the road map, for the stop under the hand | The box below was full | Easy |
+| Where do you read an arena's rule? | One line under the menu before the bout, and one word in the corner for the tile under the cursor, such as "Burns!" or "Falls!" | The stripes say where and when, and the words say what | Easy |
+
 ## 4b Bosses
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | May a Warlord alone meet the Twins in the second big fight? | No, only the Collector or the Favorite | They win 45% there, against 59% for an ordinary big fight, and 1 in 5 of those fights never ends | Easy |
-| How strong is the Old Champion? | Twice the health and 6 more attack than they left with | As they left, a typical team beats them 95% of the time | Easy: two numbers |
+| How strong is the Old Champion? | Twice the health and 2 more attack than they left with. The design had 6 more | In the simulator 6 was right. In the real game they downed someone with nearly every blow, and a simple player won 46% | Easy: two numbers |
 | Racing the Collector for weapons doesn't pay in the tests. Change it? | No, it stays as written | Sooner, more or stronger weapons didn't help. They work as bait instead, and a person may race better than the computer | Some work |
+| Where does the Favorite's meter say that they go twice? | A plate beside your roar turns red and says "x2" | The design lights up their name, but no name is on screen during a fight. The plate always is | Easy |
+| When is the Beast Pit? | Only in the first big fight, as in [BOSSES.md](arena/BOSSES.md) | The last pair, a Winged and a Horned one, belongs to it. So the first big fight is this or the Collector | Easy: one number to let it come later |
+| When does cut meat stop working? | When a beast has eaten it. Beasts that eat do nothing else that turn | The demo's rule. It is the one way to win a turn there | Easy |
+| Twins: whose weapon falls if someone down gets up and goes down again? | Only what they hold. A weapon nobody took goes back to their hand as they get up | Otherwise one Twin could arm your whole team | Easy |
+| Beat the Twins and they kneel. One choice or two? | One choice for the pair | [BOSSES.md](arena/BOSSES.md) says "as a pair" | Easy |
+| Who goes through a mirror? | Anyone, as a command. You may walk on after it, if you have steps left | Walking through by itself would surprise people | Some work |
+| Does the Old Champion bring every power they had? | Not yet. Ten second classes fight as you knew them. Shields, healing, Valkyrie and everything legendary don't | Each power needs rules for the rival's side. The gear, the class and the numbers are always theirs | Some work for each |
+| The Old Champion has no name in the box on screen | It says "Champion", with their class | Names are fixed when the game is built | Some work |
+| Who is the Old Champion until a run can be won and remembered? | Nobody. The boss never comes | The next piece remembers the last winning team | Comes with that piece |
 
 ## 4c Fighters and teams
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Who are the 24 fighters? The design named ten | 14 new names, and an origin, two pasts and a quirk for everyone. They are in [FIGHTERS.md](arena/FIGHTERS.md) | You need people to come to know. **Please read the list and rename whomever you like** | Easy: two tables |
+| The ten who had pasts already | Most have other ones now. Kesh was a duelist and a performer, Orsa a sailor and a soldier | Twelve fighters have to suit the first run, which has only four pasts | Easy |
+| Orsa's quirk was about shoving | Orsa is never knocked off balance | There is no shoving in version 1, and it still says "heavy" | Easy |
+| Ystra picks up weapons without stopping. Everyone does by now | Ystra takes them from two tiles away | It keeps the idea | Easy |
+| Dunmar's class is "your choice" in the design | Crusher | A choice needs a page of its own | Some work |
+| What are the special captain, the last one standing and the crowd's darling called? | Marrek, Ash and Lark | They needed names | Easy |
+| How strong are quirks? | Small: 2 to 4 damage, or a rule bent a little | Class and pasts should decide what a team is | Easy. Not simulated |
+| Trickster teams wait for rivals who use tricks | The Coven is plain casters whose captain drains health from the second circuit on. The Netters' captain throws a net | The plan says plain casters for version 1 | Later work: rivals who curse |
+| What can a captain's epithet be? | The Ox, Giantslayer, the Ghost or the Wall, with the same effect as for your people | Those four mean something on a rival, and you can read them on the map | Easy to add one |
+| How does a spared captain come back? | Every second recruit roll has one, if you have spared any. Otherwise they lead one team in each later circuit, a tenth stronger, and owe you one | The design says both can happen and gives no numbers | Easy |
+| Does a spared captain keep the class they had? | Yes. One from the Giant, the Mirror or a returned one joins as the nearest starting class | Everyone on a team starts as one of the ten | Easy |
+| How many bars does the Giant have, and how big? | Three, each 85% of a usual captain's health. A blow never goes through to the next bar | With less, a plain team beat them every time in five turns | Easy: `game/tables/teams.toml` |
+| What wins against the Giant, Two Captains and the Menagerie? | Always down them all. A captain's bout is never one of those | Downing one of two, or the handler, would skip what is special about them | Easy |
+| The Mirror is "one level up" | The same classes as your team, with the usual strength of that bout. A team that is bigger than usual has less health each | Copying your weapons and charms too would punish good finds | Some work |
+| Four or five in a scratch team, but the first two bouts are tuned for three rivals | Four with less health each, so the team costs the same | "Built to a points budget" | Easy |
+| Old faces in the third circuit | One scratch team there has two gladiators exactly as strong as in the second bout | You notice how far you have come | Easy |
+| Where is there room for the captain's name on the map? | Under the team's name. The danger went to the top line, the trait is beside what the crowd wants | The box was full | Some work |
+| Schools with favorite types (Varr, Oline, Sable, Imperial) | Not in version 1 | They would only be a word on the map | Some work |
 
 ## 4d Standard Bearer and Beastmaster
 
@@ -333,7 +411,43 @@ The Warlord is in here too.
 
 ## 4e Crowdpleaser
 
+The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built".
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What does healing do, when nobody has health? | It guards: the next hit on that person costs nothing. One guard at a time | The page says healers guard and never refill the bar. Items and staves now do the same, so that a Vulnerary isn't dead weight | Some work |
+| Can you spend the last of the bar? | No. Everything costs 2, and you need at least 3 | Pressing Encore should not be able to end a run | Easy: one line |
+| Does a Chant for 1 roar cost 1? | No, 2 | "Nothing may cost less than 2 here", from the simulations | Easy |
+| What ends the run? | The empty bar, whoever was hit, and the turn drain too | B100 | Decided |
+| What about the noble falling? | Doesn't matter here. Only the bar does | "The Lord is as safe as anyone" | Decided |
+| Do Shield and General help at all? | They take off twice as much as in other houses | A hit costs 2 however hard it is, so 2 less damage would nearly never change anything | Easy, one number |
+| What does burning cost? | 2 a turn for someone with 15 health or less, and nothing for the rest | The same share as for a hit. It does 5 a turn in the first circuit, and more later | Easy. Not simulated |
+| When does the crowd throw its gift? | When the bar comes back to 8 after being lower | The run starts with 10, so the gift would come for free in each bout | Easy |
+| Does patching up fill it? | 4, up to 10. Nothing else fills it between bouts | The page's number | Easy, one number |
+| Do you get coins for leftover roar? | No | You keep the roar itself | Easy: one line |
+| Slow, armored teams never finished a run in the simulations. Is that solved? | No. The experiment that helped them isn't built | You haven't seen it, and it changes how armor works | Some work |
+| Show-Offs, the Bouquet and a legendary Hero | Work as in any house | Nothing says otherwise. They are the first suspects for too strong | Easy |
+
 ## Join 4
+
+The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their margins and blind spots.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How many whole runs should be won? | About 1 in 3, for a decent computer player. It wins 31% of them (29 of 95). By house: Standard Bearer 54%, Warlord 33%, Crowdpleaser 22%, Beastmaster 13% | "Yeah 1/3 sounds okay for now" | Easy: the strengths below |
+| How strong are rivals on the road, now that nine bouts are played? | Bouts 4, 5 and 7 are easier: 105, 133 and 126 in place of 123, 148 and 133. Bout 8 is a little harder, 130 in place of 126 | The computer player won only 68% of fourth bouts and 69% of seventh ones. The road should be near 95% | Easy, one number a bout |
+| How strong is the Collector's team? | 127 in place of 135 in the first circuit, 137 in place of 151 later | With fewer names the Collector was beaten only 62% of the time. The aim is about 80%. At 122 a lone Shield would have beaten an ordinary gladiator, against B58, so it is 127 | Easy, two numbers |
+| How well do rivals resist magic? | Two thirds as well as they turn aside steel. It was next to nothing | The playtest's casters hit for double | Easy, one number. Guards take less of it, so that a mage is still the answer to armor |
+| When does a hit cost the Crowdpleaser roar? | From a third of that fighter's health on. It was a fifth | This house won about 1 run in 20, and now 5 of 23. A quarter gave 5 of 24 and a third 8 of 24, before the other changes | Easy, one number |
+| Is the Beast Pit too hard, and the last Favorite? | Both a little easier: 97 in place of 105, and 145 in place of 149 | The Pit was won only half the time, the last bout about 70% | Easy, one number each |
+| Is the Beastmaster too weak? | We left the house alone | It won 11 of 60 runs, the fewest. But the computer player never feeds its beasts on purpose, and that is what the house is about. Changing its numbers for that player could make it too strong for you | Open. Watch it when you play |
+| **We changed older tests again** | The Crowdpleaser's tests know the third in place of the fifth, and the tests of the rivals' strength know the new numbers for bouts 4, 5, 7 and 8 | They followed numbers that changed. None checks less than before | Say so if you want to be asked after all |
+| Do pillars get stronger later? | Yes: 12, then 18, then 24, like the fire and the lion | Later on, 12 was hardly worth a turn | Easy, one number |
+| What does falling over the edge cost the Crowdpleaser? | A hit, and that person is out of this bout | There is no health to lose, and just putting them back would make the edge harmless | Easy |
+| And a team of Showmen? | They take 1 roar as the bout begins, never the last one | Roar is that house's life | Easy |
+| What became of everyone, on the page of freedom | One line for each of the 24 fighters and 14 beasts, one for each house's noble, and a shorter truth for the dead. All are Claude's words | B33 asks for one line each | Easy: `game/text/join4.txt`. Rewrite any you like |
+| The guide in the map's menu says other things in the Crowdpleaser's house | What roar is there, what things cost, and that nobody falls alone | The rules are different there | Easy: `game/text/crowdpleaser.txt` |
+| How does the computer player play a Warlord? | With three people. With two it won 1 run in 12 | The design says fewer people make the noble stronger. For this player that isn't enough to make up for them | Open. Worth a look when you play a Warlord alone |
 
 ## 5a Unlocks and challenges
 

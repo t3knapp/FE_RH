@@ -2,6 +2,8 @@
    is on screen. */
 
 #include "crowd.h"
+#include "bosses.h"
+#include "crowdpleaser.h"
 #include "builds.h"
 #include "chants.h"
 #include "classes.h"
@@ -10,6 +12,7 @@
 #include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
+#include "bmmind.h"
 #include "bmudisp.h"
 #include "playerphase.h"
 #include "popup.h"
@@ -34,9 +37,43 @@ enum
 
 SCRATCH_DATA static u8 sVerdict = 0;
 
-void Crowd_Cheer(int change)
+/* An attack of ours is on, and so much it may still pay. No attack is on after the game was switched off. */
+#define ATTACK_PAYS 4
+
+SCRATCH_DATA static bool8 sAttackIsOn = FALSE;
+SCRATCH_DATA static u8 sMayPay = 0;
+
+void Crowd_ActionBegins(void)
 {
-    int roar = gCrowd.roar + change;
+    sAttackIsOn = gPlaySt.faction == FACTION_BLUE && gActionData.unitActionType == UNIT_ACTION_COMBAT;
+    sMayPay = ATTACK_PAYS;
+}
+
+void Crowd_ActionEnds(ProcPtr proc)
+{
+    sAttackIsOn = FALSE;
+}
+
+int Crowd_Cheer(int change)
+{
+    if (change > 0 && sAttackIsOn)
+    {
+        if (change > sMayPay)
+            change = sMayPay;
+
+        sMayPay -= change;
+    }
+
+    return Crowd_CheerOnTop(change);
+}
+
+int Crowd_CheerOnTop(int change)
+{
+    int before = gCrowd.roar;
+    int roar = before + change;
+
+    if (Bar_IsEmpty()) /* the run is over, and no cheer brings it back */
+        return 0;
 
     if (roar < 0)
         roar = 0;
@@ -45,12 +82,24 @@ void Crowd_Cheer(int change)
 
     gCrowd.roar = roar;
     Tell_cheered(&gCrowd.roar);
+
+    return roar - before;
 }
 
 void Crowd_Pay(int points)
 {
     Crowd_Cheer(-points);
     Tell_roar_paid(&points);
+}
+
+int Crowd_Price(int costs)
+{
+    return Bar_IsOn() ? BAR_PRICE : costs;
+}
+
+bool Crowd_Affords(int needs)
+{
+    return Bar_IsOn() ? gCrowd.roar > BAR_PRICE : gCrowd.roar >= needs;
 }
 
 int Crowd_LivesAt(void)
@@ -84,8 +133,11 @@ void Crowd_AfterPaying(void)
 
 /* ---------------------------------------------------------------- what the crowd likes */
 
-static void PayForDown(struct Unit * by)
+static void PayForDown(struct Unit * unit, struct Unit * by)
 {
+    if (!Twins_DownPays(unit))
+        return;
+
     Crowd_Cheer(1);
     Tell_down_paid(by);
 }
@@ -97,18 +149,25 @@ void Crowd_BoutBegins(void)
     gCrowd.encoreUsed = FALSE;
     gCrowd.sureCrit = FALSE;
     gCrowd.watching = TRUE;
+    sAttackIsOn = FALSE;
     sVerdict = VERDICT_NONE;
 }
 
 void Crowd_SideBegins(const u8 * side)
 {
     gCrowd.sureCrit = FALSE;
+    sAttackIsOn = FALSE;
 
     if (*side != FACTION_BLUE)
         return;
 
     if (gPlaySt.chapterTurnNumber > 1)
-        Crowd_Cheer(gCrowd.attacked ? -1 : -2);
+    {
+        if (Bar_IsOn())
+            Bar_Drains(gCrowd.attacked ? 1 : 2);
+        else
+            Crowd_Cheer(gCrowd.attacked ? -1 : -2);
+    }
 
     gCrowd.attacked = FALSE;
     gCrowd.encoreUsed = FALSE;
@@ -122,7 +181,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     gCrowd.attacked = TRUE;
 
     if (strike->paidCrit && gCrowd.sureCrit)
-        Crowd_Pay(ROAR_CRIT_COSTS);
+        Crowd_Pay(Crowd_Price(ROAR_CRIT_COSTS));
     gCrowd.sureCrit = FALSE;
 
     if (UNIT_FACTION(strike->to) != FACTION_RED)
@@ -130,7 +189,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     if (strike->landed && strike->crit && !strike->paidCrit)
         Crowd_Cheer(1);
     if (strike->felled)
-        PayForDown(strike->from);
+        PayForDown(strike->to, strike->from);
 }
 
 /* What traps and falling stone do while the rivals move pays only if we attacked, so hiding earns nothing. */
@@ -210,6 +269,9 @@ void Crowd_SeesFall(struct Fall * fall)
     if (Is_Risen(fall->unit)) /* they are dead already, and the crowd knows it */
         return;
 
+    if (UNIT_FACTION(fall->unit) == FACTION_BLUE && Bar_IsOn()) /* there is nothing left to judge */
+        return;
+
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
         sVerdict = gCrowd.roar >= Crowd_LivesAt() ? VERDICT_LIVES : fall->spared ? VERDICT_OWED
@@ -224,7 +286,7 @@ void Crowd_SeesFall(struct Fall * fall)
             Crowd_ShowVerdict(Proc_Find(sProcScr_CombatAction));
     }
     else if (fall->how != HARM_STRIKE && HarmPays())
-        PayForDown(fall->by); /* Crowd_SeesStrike pays for the others */
+        PayForDown(fall->unit, fall->by); /* Crowd_SeesStrike pays for the others */
 }
 
 /* ---------------------------------------------------------------- the encore */
@@ -304,7 +366,7 @@ bool Crowd_SellsEncore(void)
 
     ListWhoHasGone();
 
-    return GetSelectTargetCount() != 0 && gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed;
+    return GetSelectTargetCount() != 0 && Crowd_Affords(ROAR_ENCORE_NEEDS) && !gCrowd.encoreUsed;
 }
 
 static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)

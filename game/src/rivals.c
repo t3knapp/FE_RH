@@ -2,8 +2,10 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "trouble.h"
+#include "moving.h"
 #include "bmidoten.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -18,6 +20,9 @@
 #define UNBALANCING 100    /* even with nobody left to use it */
 #define IN_THE_OPEN 60     /* for each of ours who could reach them there */
 #define HURT_PERCENT 60    /* their own health counts less than ours */
+#define BESIDE_US 200      /* for someone who only shoots from afar, to stop next to one of ours */
+
+#define WADING 2 /* tiles that they walk further rather than end in the water */
 
 /* A set-up is worth going first for when it helps someone by this much. */
 #define WORTH_WAITING 100
@@ -33,6 +38,7 @@ struct Plan
     u8 x, y;
     u8 target; /* 0: only walk */
     u8 slot;
+    u8 busy; /* with something other than the fight */
 };
 
 #define OURS 16 /* the most there can be, as in fight.h */
@@ -62,6 +68,35 @@ s8 Rival_CanStopAt(struct Unit * rival, int x, int y)
     return gBmMapMovement[y][x] <= MAP_MOVEMENT_MAX && (there == 0 || there == (u8)rival->index);
 }
 
+/* The least danger there is among the tiles they can end their move on. With gBmMapMovement as ShowReach left it. */
+static int SafestDanger(struct Unit * rival)
+{
+    int x, y, danger, safest = DANGER_GONE;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+    {
+        for (x = 0; x < gBmMapSize.x; x++)
+        {
+            if (!Rival_CanStopAt(rival, x, y))
+                continue;
+
+            danger = Floor_Danger(x, y);
+
+            if (danger < safest)
+                safest = danger;
+        }
+    }
+
+    return safest;
+}
+
+/* Tiles that the floor changes next are the last resort, and one that falls away isn't even that, unless they can't
+   get off it: then it makes no difference. */
+static int WorstDanger(struct Unit * rival)
+{
+    return SafestDanger(rival) == DANGER_GONE ? DANGER_GONE : DANGER_HURTS;
+}
+
 /* The chance in percent that any of these strikes fells them. */
 static int ChanceToFell(int hit, int crit, int damage, int strikes, int health)
 {
@@ -82,9 +117,15 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     errand->unit = rival;
     errand->found = FALSE;
     errand->first = FALSE;
+    errand->busy = FALSE;
 
     if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
         Tell_errand(errand);
+
+    /* Only an attack is worth getting hurt for, or what they want above all: that is how the Collector is lured */
+    if (errand->found
+        && Floor_Danger(errand->x, errand->y) > (errand->first ? WorstDanger(rival) : SafestDanger(rival)))
+        errand->found = errand->first = errand->busy = FALSE;
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -93,6 +134,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     struct BattleHit * strike;
     int damage, hit, crit, dealt, fell, worth;
     int strikes = 0, answers = 0;
+    int health = target->curHP; /* what felling them takes */
 
     BattleGenerateSimulation(rival, target, x, y, slot);
 
@@ -114,19 +156,25 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     if (damage < 0)
         damage = 0;
 
-    fell = ChanceToFell(hit, crit, damage, strikes, target->curHP);
+    if (Bar_Covers(target)) /* a hit costs them points of the roar, which are worth more than health */
+    {
+        damage *= BAR_WORTH;
+        health *= BAR_WORTH;
+    }
+
+    fell = ChanceToFell(hit, crit, damage, strikes, health);
     dealt = strikes * hit * damage * (100 + crit) / 100;
 
-    if (dealt > target->curHP * 100)
-        dealt = target->curHP * 100;
+    if (dealt > health * 100)
+        dealt = health * 100;
 
     worth = ATTACKING + dealt + fell * FELLING / 100;
 
-    if (target->pCharacterData->number == PID_LORD)
+    if (target->pCharacterData->number == PID_LORD || Bar_Covers(target)) /* anyone's end is the run's */
         worth += fell * FELLING_LORD / 100;
 
     /* The practice battle stops when someone falls, but the blow that fells them can still miss. */
-    if (answers == 0 && target->curHP <= damage && gBattleTarget.weapon != 0)
+    if (answers == 0 && health <= damage && gBattleTarget.weapon != 0)
         answers = 1;
 
     if (answers != 0)
@@ -168,6 +216,25 @@ static int Danger(int x, int y)
     return count;
 }
 
+/* Whether nothing they carry reaches the next tile. A mage's does. */
+static bool8 OnlyShoots(struct Unit * unit)
+{
+    int item = unit->items[0];
+
+    return item == 0 ? unit->ranks[ITYPE_BOW] != 0 : GetItemMinRange(item) > 1;
+}
+
+static bool8 IsBesideUs(int x, int y)
+{
+    int i;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+        if (OnTheSand(GetUnit(i)) && RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y) == 1)
+            return TRUE;
+
+    return FALSE;
+}
+
 static bool8 InRange(struct Unit * target, int x, int y, int item)
 {
     int distance = RECT_DISTANCE(target->xPos, target->yPos, x, y);
@@ -207,10 +274,10 @@ static int GainForOthers(struct Unit * rival, int id, int x, int y)
     return most;
 }
 
-/* Puts the best attack on this target in best, if it beats what is there. Tiles that the floor changes next only
-   count when marked is TRUE, and what a set-up does for the others when withOthers is. With only, no other tile
-   counts at all. */
-static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked, bool8 withOthers,
+/* Puts the best attack on this target in best, if it beats what is there. Tiles more dangerous than danger don't
+   count, and what a set-up does for the others only when withOthers is TRUE. With only, no other tile counts at
+   all. */
+static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int danger, bool8 withOthers,
     const struct Errand * only)
 {
     struct Unit * target = GetUnit(id);
@@ -233,7 +300,7 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
             {
                 int worth, soon = SOONEST_SPARE;
 
-                if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
                     continue;
 
                 if (only != NULL && (x != only->x || y != only->y))
@@ -256,7 +323,11 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
                         soon = SOONEST_SETUP;
                 }
 
-                worth -= Danger(x, y) * IN_THE_OPEN + gBmMapMovement[y][x];
+                worth -= Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))
+                    + gBmMapMovement[y][x];
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y))
+                    worth -= BESIDE_US;
 
                 if (best->target == 0 || worth > best->worth)
                 {
@@ -272,31 +343,33 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
     }
 }
 
-/* Standing on a marked tile is the last resort, whoever could be hit from there. */
 static void BestAttack(struct Unit * rival, struct Plan * best)
 {
     struct Errand errand;
-    int id;
-    bool8 marked;
+    int id, danger, worst;
 
     AskErrand(rival, &errand);
+    worst = WorstDanger(rival);
     best->target = 0;
     best->worth = 0;
     best->soon = SOONEST_SPARE;
 
-    for (marked = FALSE; marked <= TRUE && best->target == 0; marked++)
+    if (errand.busy)
+        return;
+
+    for (danger = DANGER_NONE; danger <= worst && best->target == 0; danger++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
-            WeighTarget(rival, id, best, marked, TRUE, errand.first ? &errand : NULL);
+            WeighTarget(rival, id, best, danger, TRUE, errand.first ? &errand : NULL);
     }
 }
 
-/* Whether they can attack the target from here, without standing on a marked tile. */
+/* Whether they can attack the target from here, without standing where the floor hurts next. */
 static bool8 CanAttackFrom(struct Unit * rival, struct Unit * target, int x, int y)
 {
     int slot;
 
-    if (!Rival_CanStopAt(rival, x, y) || IS_MARKED(x, y))
+    if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) != DANGER_NONE)
         return FALSE;
 
     for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
@@ -325,13 +398,13 @@ static void FillGains(struct Unit * rival)
             continue;
 
         now.target = then.target = 0;
-        WeighTarget(rival, id, &now, FALSE, FALSE, NULL);
+        WeighTarget(rival, id, &now, DANGER_NONE, FALSE, NULL);
 
         if (now.target == 0)
             continue;
 
         fighter->offBalance = TRUE;
-        WeighTarget(rival, id, &then, FALSE, FALSE, NULL);
+        WeighTarget(rival, id, &then, DANGER_NONE, FALSE, NULL);
         fighter->offBalance = FALSE;
 
         gain->more = then.worth - now.worth;
@@ -360,7 +433,7 @@ static int WalkFrom(int x, int y, struct Unit * goal)
     return steps <= MAP_MOVEMENT_EXTENDED ? steps : 200 + RECT_DISTANCE(x, y, goal->xPos, goal->yPos);
 }
 
-/* Toward the nearest of ours, but not onto a marked tile if there is any other. */
+/* Toward the nearest of ours, but not where the floor hurts if there is any other tile. */
 static void Walk(struct Unit * rival, struct Plan * plan)
 {
     struct Errand errand;
@@ -368,10 +441,11 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     struct Unit * lured = Trouble_By(rival, TROUBLE_LURED);
     int id, x, y;
     int nearest = 0, best = 0;
-    bool8 marked;
+    int danger, worst;
 
     plan->x = rival->xPos;
     plan->y = rival->yPos;
+    plan->busy = FALSE;
 
     GenerateExtendedMovementMapOnRange(rival->xPos, rival->yPos, GetUnitMovementCost(rival));
 
@@ -402,10 +476,13 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     {
         plan->x = errand.x;
         plan->y = errand.y;
+        plan->busy = errand.busy;
         return;
     }
 
-    for (marked = FALSE; marked <= TRUE && best == 0; marked++)
+    worst = WorstDanger(rival);
+
+    for (danger = DANGER_NONE; danger <= worst && best == 0; danger++)
     {
         for (y = 0; y < gBmMapSize.y; y++)
         {
@@ -413,10 +490,13 @@ static void Walk(struct Unit * rival, struct Plan * plan)
             {
                 int cost;
 
-                if (!Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
                     continue;
 
-                cost = WalkFrom(x, y, goal) * 256 + gBmMapMovement[y][x] + 1;
+                cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y)) /* rather a few steps back */
+                    cost += 4 * 256;
 
                 if (best == 0 || cost < best)
                 {
@@ -489,22 +569,46 @@ static void PickNext(struct Plan * best)
 
 void Old_AiDecideMain(void);
 
+/* For someone who goes on: nobody else's plan counts */
+static void LookAround(struct Plan * best)
+{
+    ShowReach(gActiveUnit);
+    CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
+    BestAttack(gActiveUnit, best);
+}
+
+/* What the game decided by itself. It knows nothing about floors, so only an attack or a staff may end where it hurts. */
+static bool MindsTheFloor(void)
+{
+    bool acts = gAiDecision.actionPerformed;
+    int danger = Floor_Danger(
+        acts ? gAiDecision.xMove : gActiveUnit->xPos, acts ? gAiDecision.yMove : gActiveUnit->yPos);
+
+    return danger <= (acts && gAiDecision.actionId != AI_ACTION_NONE ? WorstDanger(gActiveUnit) : SafestDanger(gActiveUnit));
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
 
-    if (gPlaySt.faction != FACTION_RED || (gAiState.flags & AI_FLAG_BERSERKED))
+    if (gPlaySt.faction != FACTION_RED)
     {
         Old_AiDecideMain();
         return;
     }
 
-    if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
+    if (gAiState.flags & AI_FLAG_BERSERKED) /* against anyone, their own too */
     {
+        Old_AiDecideMain();
         ShowReach(gActiveUnit);
-        CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
-        BestAttack(gActiveUnit, &plan);
+
+        if (MindsTheFloor())
+            return;
+
+        LookAround(&plan);
     }
+    else if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
+        LookAround(&plan);
     else
         PickNext(&plan);
 
@@ -518,10 +622,37 @@ void Rivals_Decide(void)
     {
         AiUpdateNoMoveFlag(gActiveUnit);
         Old_AiDecideMain();
-        return;
+        ShowReach(gActiveUnit);
+
+        if (MindsTheFloor())
+            return;
     }
 
-    Walk(gActiveUnit, &plan);
-    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid;
+    for (;;)
+    {
+        struct Stays stays;
+
+        Walk(gActiveUnit, &plan);
+
+        if (plan.x != gActiveUnit->xPos || plan.y != gActiveUnit->yPos)
+            break;
+
+        stays.unit = gActiveUnit;
+        stays.moved = FALSE;
+        Tell_rival_stays(&stays);
+
+        if (!stays.moved)
+            break;
+
+        LookAround(&plan);
+
+        if (plan.target != 0)
+        {
+            AiSetDecision(plan.x, plan.y, AI_ACTION_COMBAT, plan.target, plan.slot, 0, 0);
+            return;
+        }
+    }
+
+    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid && !plan.busy;
     AiSetDecision(plan.x, plan.y, AI_ACTION_NONE, 0, 0, 0, 0);
 }

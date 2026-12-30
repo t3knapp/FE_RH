@@ -1,9 +1,6 @@
 # Levels and the 28 classes: src/classes.c, power_*.c, promote.c, ahead.c. src/classes.h explains the moments
 moment power_shared   # struct PowerAsk: does somebody share this power with them?
 
-# ahead.c
-map_command gAheadCommand 1
-
 # power_blows.c. crowd_crit.c's sure critical comes at 90
 moment harm  # struct Harm: someone is about to lose health to something that is no blow. fight.h
 listen blow Powers_ChangeBlow 60
