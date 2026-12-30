@@ -4,6 +4,7 @@ import unittest
 from typing import cast
 
 from fighting import Fight
+from test_classes import MATE, MATES, START, job
 
 from game import constant, symbol
 
@@ -112,6 +113,35 @@ class Rising(Hall):
         self.fell("castor")
         self.game.settle()
         self.assertEqual(self.roar, 3)
+
+    def downs(self) -> list[int]:
+        """What Orsa's downing Castor pays, three turns in a row"""
+        paid = []
+        for _ in range(3):
+            self.game.write(self.game.place("gCrowd"), bytes([3]))
+            self.fell("castor")
+            self.game.settle()
+            paid.append(self.roar - 3)
+            self.end()
+        return paid
+
+    def test_b76_a_hero_isnt_paid_again_either(self) -> None:
+        mate = self.game.place("gRun") + MATES + (self.game.unit("orsa").slot - 1) * MATE
+        self.game.write(mate + START, bytes([job("Crusher"), job("Hero"), 0]))
+        self.assertEqual(self.downs(), [2, 0, 0])
+
+    def test_b76_a_show_off_isnt_paid_again_either(self) -> None:
+        self.game.carry("orsa", constant("ITEM_GILDED_AXE"))
+        self.assertEqual(self.downs(), [2, 0, 0])
+
+    def test_b76_flowers_wait_for_a_down_that_pays(self) -> None:
+        for paid, left in ((3, 0), (0, 1)):
+            self.game.write(self.game.place("sBouquet"), b"\1")
+            self.game.write(self.game.place("gCrowd"), bytes([3]))
+            self.fell("castor")
+            self.game.settle()
+            self.assertEqual((self.roar - 3, self.game.read(self.game.place("sBouquet"), 1)[0]), (paid, left))
+            self.end()
 
     def test_b76_after_switching_off_the_one_who_is_down_still_gets_up(self) -> None:
         self.fell("castor")
@@ -249,6 +279,29 @@ class Mirrors(Hall):
             sum(abs(a - b) for a, b in zip(self.game.unit(w).at, (1, 1), strict=True)) for w in ("castor", "pol")
         )
         self.assertEqual(near, 1)
+
+    def test_b76_who_stands_on_a_mirror_goes_on_from_there(self) -> None:
+        """Nobody can stop for good on one, and nobody goes back and forth: then the turn would never end."""
+        self.game.remove("orsa", "kesh", "wick")
+        self.game.set("lord", max_health=60, health=60, defense=31)
+        for start, noble in (
+            ((10, 2), (1, 8)),
+            ((9, 7), (1, 1)),
+            ((5, 7), (12, 1)),
+            ((5, 2), (13, 8)),
+            ((12, 1), (5, 3)),
+        ):
+            with self.subTest(start=start, noble=noble):
+                self.game.stand("lord", noble)
+                self.game.stand("castor", start)
+                before = self.game.unit("lord").health
+                self.game.set_state("castor", "held", 0)
+                for _ in range(4):
+                    self.game.end_turn()
+                    self.game.set_state("pol", "held", STUCK)
+                x, y = self.game.unit("castor").at
+                self.assertEqual(abs(x - noble[0]) + abs(y - noble[1]), 1, f"at {x}, {y} after four turns")
+                self.assertLessEqual(self.game.unit("lord").health, before)
 
     def test_b76_the_box_names_a_mirror(self) -> None:
         self.game.point(5, 2)
