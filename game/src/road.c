@@ -482,19 +482,21 @@ static int Points(const struct Spawn * spawn)
     return spawn->stats[0] + 2 * (spawn->stats[1] + Might(spawn->items[0]));
 }
 
-static int UsualPoints(int bout, bool captain)
+static int UsualPoints(const struct Making * making, bool captain, int strength)
 {
-    const u8 * row = captain ? sCaptain[bout - 1] : sOrdinary[bout - 1];
-    int attack = STURDY_ATTACK((row[1] * sStrength[bout - 1] + 50) / 100);
+    const u8 * row = captain ? sCaptain[making->bout - 1] : sOrdinary[making->bout - 1];
+    int attack = STURDY_ATTACK((row[1] * strength + 50) / 100);
 
-    return STURDY_HEALTH((row[0] * sStrength[bout - 1] + 50) / 100) + 2 * (attack < IRON_ATTACK ? IRON_ATTACK : attack);
+    return STURDY_HEALTH((row[0] * strength + 50) / 100 * making->health / 100) + 2 * (attack < IRON_ATTACK ? IRON_ATTACK : attack);
 }
 
-/* A team of more than the usual number still costs what the usual one does. They have less health each. */
-static void Fit(struct Muster * muster, int usual)
+/* A team of more than the usual number still costs what the usual one does. They have less health each. What blood and
+   a trait add is on top, for everyone. */
+static void Fit(struct Muster * muster, const struct Making * making, int usual)
 {
     int i, cost = 0;
-    int most = UsualPoints(muster->bout, TRUE) + (usual - 1) * UsualPoints(muster->bout, FALSE);
+    int captain = muster->stop.danger == 3 ? making->strength * BLOOD_CAPTAIN / 100 : making->strength;
+    int most = UsualPoints(making, TRUE, captain) + (usual - 1) * UsualPoints(making, FALSE, making->strength);
     bool canGive = TRUE;
 
     for (i = 0; i < muster->count; i++)
@@ -661,6 +663,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         else if (i == 0 && back != NULL)
         {
             KindOfJob(&kind, SPARED_JOB(back));
+            picking.shooters += Job_WeaponType(SPARED_JOB(back)) >= ITYPE_BOW; /* bows and all magic */
             now.strength = now.strength * BACK_STRENGTH / 100;
         }
         else
@@ -704,7 +707,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         Hold(&muster->rivals[0], ITEM_DARK_NOSFERATU);
 
     if (type == TEAM_SCRATCH || type == TEAM_MENAGERIE || type == TEAM_MIRROR)
-        Fit(muster, UsualCount(muster));
+        Fit(muster, &making, UsualCount(muster));
 
     Tell_muster(muster);
 }

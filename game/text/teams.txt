@@ -39,6 +39,9 @@ Hired help
 ## HELP_CAPTAIN
 They lead the others.
 
+## HELP_CAPTAIN_TWO
+They lead too.
+
 ## GIANT_ONE_MORE
  gets up. Two bars left!
 

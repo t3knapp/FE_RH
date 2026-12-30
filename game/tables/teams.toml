@@ -39,5 +39,5 @@ id = 0x9C
 name = "Captain"
 class = "Hero"
 captain = true
-help = "HELP_CAPTAIN"
+help = "HELP_CAPTAIN_TWO"
 small_face = 1

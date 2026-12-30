@@ -12,6 +12,8 @@ Piece 4c of [BUILD_PLAN.md](../BUILD_PLAN.md): B55, B56 and B59, the list of 24 
 - The start page and the page of recruits show the quirk.
 - `game/tests/bland_team.py` plays every type with a plain team.
 
+**Found by the review, fixed:** a spared archer who came back could lead a scratch team with two more archers. The second of Two Captains had the first one's help text. Blood and traits did nothing for the Mirror's and the beasts' health. And no test played a captain who comes back to the end.
+
 ## Good to know
 
 - Who is on a team is never kept. `Road_Muster` works it out again from the seed, so it must give the same answer every time. New dice go at the end, or every road changes.
