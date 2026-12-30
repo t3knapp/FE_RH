@@ -158,7 +158,7 @@ Working title: **The Roar**.
 **The crowd**
 
 - **B6:** The roar starts every fight at 3, stays between 0 and 10, and is always visible with the current verdict. Nothing raises the start. Roar does not carry over to the next fight.
-- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn.
+- **B7:** The roar changes exactly as the tables in CROWD.md say. Hitting back adds nothing. A sure crit that was paid for adds nothing for being a crit. Traps and fire on the enemy's turn add roar only if a player fighter attacked that turn. One attack never adds more than 4 in total, whatever pays for it. What the player's thumb gives for finishing a captain comes on top.
 - **B8:** Reaching roar 8 drops one gift per bout, on a tile marked one turn earlier.
 - **B9:** When a player fighter falls to 0 health, they live if the roar is 5 or more, and die for good if not.
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
@@ -177,7 +177,7 @@ Working title: **The Roar**.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
 - **B85:** The weapon triangle is the game's own: sword beats axe, axe beats lance, lance beats sword, and the same for the three kinds of magic.
 - **B86:** A solid hit knocks the target off balance if the attacker's weapon beats theirs, or if the target stands between two of its enemies on opposite sides. Off balance, they can't hit back, and the next blow on them is 30 points likelier to be a critical. It starts once that exchange is over, so the same fighter's second strike doesn't gain from it. It ends when they are hit or when they move, and it works the same on both sides.
-- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid.
+- **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid. For the player's fighters the ceiling is 40% until they reach level 6.
 - **B88:** For 3 roar, the player makes one attack on a rival who is off balance a certain critical. It earns no roar for being a critical. Rivals can't buy one.
 - **B89:** Once a turn, with the roar at 4 or more, the player pays 3 for an encore: a fighter who has already acted acts again. Nothing raises that to more than one a turn, and nothing makes it available below 4.
 - **B90:** A fighter whose weapon is knocked loose fights on with 4 less attack. A disarmed archer can't shoot.
@@ -201,9 +201,9 @@ Working title: **The Roar**.
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
 - **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
-- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion.
+- **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion. Four powers are smaller as a second class: a Paladin rides half as far, an Assassin acts again once a fight, a Swordmaster's criticals only double, and a Necromancer raises only someone beside them. Becoming a legend in that class brings the whole power back.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
-- **B25:** Doing a deed grants its epithet at the end of the bout, up to two per fighter.
+- **B25:** Doing a deed can grant its epithet at the end of the bout, up to two per fighter. The crowd gives at most one name a bout, for the rarest deed done in it, and none in the bout right after.
 - **B26:** Every purchase shows its price first. One the player cannot afford is refused and nothing changes.
 - **B27:** *Dropped with upkeep.*
 - **B28:** Each fighter carries at most two weapons, one item and one charm. The rack holds four spares. Everyone starts with a steel weapon, and a fighter with no weapon and no coins gets a free training weapon, 3 weaker than steel.

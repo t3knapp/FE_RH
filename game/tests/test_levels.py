@@ -227,6 +227,7 @@ class Ahead(Growing):
             game.wait_for_turn()
             game.point(*game._empty_spot())
             game.press("A", 40)
+            game.choose("Guide")
             game.choose("Classes")
             self.assertEqual(wait_page(game, "Your team").count, 4)
             game.screenshot("ahead_in_a_fight")

@@ -65,6 +65,8 @@ The powers, legends, stats and exact rules are in [the class library](classes/cl
 
 Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
 
+**The crowd gives one name a bout at most, for the rarest deed done in it, and none in the bout right after.** In the playtest the first bout alone gave three or four names. Now a won run ends with about four. From the rarest down: the Undying, the Kind, the Wall, the Scavenger, the Closer, the Beloved, the Ghost, the Reaper, the Peerless, the Executioner, Giantslayer, the Ox. If two did the same deed, the one with fewer names gets it.
+
 | Deed in one bout | Epithet | Skill |
 |---|---|---|
 | Down someone while under a third health | the Undying | Once a bout, survive a killing blow with 1 health |

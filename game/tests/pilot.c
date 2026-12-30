@@ -75,6 +75,9 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
         if (damage <= 0 || hit <= 0)
             continue;
 
+        if (Floor_WillSoak(x, y))
+            damage += SOAKED_DAMAGE;
+
         if (hit > 100)
             hit = 100;
         if (rival->spd - unit->spd >= 4)
@@ -88,6 +91,15 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
     {
         sum = sum * 3 / 4;
         worst = worst * 3 / 4;
+    }
+
+    /* what the floor does there next. The lion only bites the weakest, but that is often whoever minds it most */
+    if (Floor_Danger(x, y) == DANGER_HURTS)
+    {
+        int harm = Moving_Kind() == MOVES_FIRE ? FIRE_DAMAGE : BITE_DAMAGE;
+
+        sum += harm * 100;
+        worst += harm;
     }
 
     risk = sum * RISK_PERCENT / 100;

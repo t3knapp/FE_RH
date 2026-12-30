@@ -266,6 +266,7 @@ class Colors(Loot):
                 self.game.write(self.game.place("gRun") + 4, bytes([STEPS.index("FIGHT")]))
                 self.game.point(*self.game._empty_spot())
                 self.game.press("A", 40)
+                self.game.choose("Guide")
                 self.game.choose(command)
                 self.game.wait(60)
                 for _ in range(6):
