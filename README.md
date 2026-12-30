@@ -10,14 +10,12 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 
 > **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The name and the balance can still change too.
 
-## What makes it different
+## Features
 
 - **The crowd is a third player.** Bold play makes it roar and waiting makes it go quiet. Spend the roar on an extra move or a sure critical, or save it, because it takes a loud crowd to spare your fallen.
 - **Four noble houses.** Fight almost alone, lead from the middle, feed beasts the gear you win, or live off the roar itself.
 - **Weak recruits grow into monsters.** You steer them through 28 classes, scarce weapons and the pasts they share.
 - **Nine bouts to freedom.** Three or four fighters on an arena that fits one screen, and a new road every run.
-
-It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, speed and critical hits.
 
 ![Top-down sketches of ten small arenas, with pits, fire lanes, bridges, flooding floors and moving walls](docs/arena/arenas.png)
 
@@ -55,4 +53,4 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
-**Made with AI.** Tyler directs the design and plays it. The code, the design pages and the texts were written with [Claude Code](https://claude.com/claude-code), using two models: Claude Opus 5.6 for most of the design and all of the building and fixes, and Claude Fable 5.2 for the playtests and some early balance work. The working rules are in [CLAUDE.md](CLAUDE.md): design first, then small milestones, each with tests before code and a review.
+Developed with assistance from Claude Opus 5.6 and Claude Fable 5.2.
