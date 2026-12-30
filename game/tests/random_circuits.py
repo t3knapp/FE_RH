@@ -2,9 +2,10 @@
 """Whole circuits played by chance, from the first screen of a run to the first turn behind the first big bout. Looks
 for freezes, and adds up money, gear, wounds and levels on the way. Every join from the second on runs this.
 
-FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py [how many, 20] [the first seed, 0] [late]
+FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py [how many, 20] [the first seed, 0] [late | whole]
 
 late: the second and the third circuit in place of the first, with a team that has classes, legends, relics and charms.
+whole: all nine bouts, the last page and the start of the next run, with one house after the other.
 
 Rivals are weakened, or hardly any circuit would be won this way. Every fifth one has them at full strength. Needs a
 finished build.
@@ -99,8 +100,9 @@ class Journey(Fight):
 class Traveller(Player):
     game: Journey
 
-    def __init__(self, seed: int, late: bool = False) -> None:
+    def __init__(self, seed: int, late: bool = False, whole: bool = False) -> None:
         self.seed = seed
+        self.house = HOUSES[1 + seed % 4] if whole else ""
         self.start = 3 + 3 * (seed % 2) if late else 0
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
@@ -108,6 +110,8 @@ class Traveller(Player):
         self.game = Journey()
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
+        if whole and seed % 8 > 3:  # other bosses than those of a first run
+            self.game.write(self.game.place("gRecord"), (9).to_bytes(4, "little"))
 
     def switch_off(self) -> None:
         """And on again. Nothing is lost, and nothing is there twice."""
@@ -133,6 +137,11 @@ class Traveller(Player):
                     raise Oddity(f"too long: {long}")
                 if dice.random() < 0.02:
                     self.switch_off()
+                    continue
+                if self.house and game.step == "HOUSE":
+                    for _ in range((HOUSES.index(self.house) - 1 - seen.at) % seen.count):
+                        game.press("D", 4)
+                    game.press("A", 8)
                     continue
                 last = next((row for row in seen.rows if row in LAST_WORDS), None)
                 if last and dice.random() < 0.3:
@@ -167,13 +176,14 @@ class Traveller(Player):
                 raise Oddity(f"{u} carries {u.items}")
 
     def weaken(self) -> None:
-        """The rivals. And ours can take more."""
+        """The rivals. And ours can take more, the later the more."""
+        sturdy = 15 + 5 * (self.game.won // 3 if self.house else 0)
         for u in list(self.game.units("red")):
             at = symbol("gUnitArrayRed") + (u.slot - 0x81) * UNIT
             self.game.write(at + 0x12, bytes([max(1, u.max_health // 3)] * 2))
             self.game.write(at + 0x14, bytes([0, u.stats[1] // 3]))
         for u in list(self.game.units("blue")):
-            self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([15, 15]))  # defenses
+            self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([sturdy] * 2))  # defenses
 
     def names(self) -> list[str]:
         """What was earned in the bout that was just won"""
@@ -220,6 +230,26 @@ class Traveller(Player):
         self.fill_the_hands()
         dress_up(self.game, self.dice)
 
+    def last_page(self) -> None:
+        """What became of everyone (B33), and then the next run"""
+        game = self.game
+        for _ in range(100):
+            seen = page(game)
+            if seen:
+                break
+            game.press("A", 10)
+        else:
+            raise Oddity("free, and nothing is said")
+        if "free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game):
+            raise Oddity(f"the last page is {seen}")
+        game.wait(60)
+        game.screenshot(f"free_{self.seed}")
+        for _ in range(60):
+            game.press("A", 10)
+            if game.step == "HOUSE" and page(game):
+                return
+        raise Oddity("no new run begins")
+
     def play(self) -> str:
         game = self.game
         while True:
@@ -227,7 +257,7 @@ class Traveller(Player):
             game.wait_for_turn()
             if self.seed % 4:
                 game.animations_off()
-            if game.won == self.start + 3:
+            if game.won == self.start + 3 and not self.house:
                 return f"through, with {len(list(game.units('blue')))} of ours"
             stolen = game.call("Teams_AreShowmen") & 1 if self.lives_off_the_roar() else 0
             starts = [max(1, roar - stolen) for roar in (self.left, min(10, self.left + 4))]
@@ -244,7 +274,8 @@ class Traveller(Player):
             coins, number = game.coins, game.won + 1
             ending = self.bout()
             if number == 9 and ending == "FREE":
-                return "free"
+                self.last_page()
+                return f"free, with {len(list(game.units('blue')))} of ours, {self.house or 'any house'}"
             if ending != "BOUT_WON":
                 break
             tickets = 12 in game.read(game.place("gChants"), 3)  # Season Tickets
@@ -269,8 +300,8 @@ class Traveller(Player):
         return f"{ending} in bout {number}"
 
 
-def circuit(seed: int, late: bool = False) -> tuple[int, str, bool, Counter[str]]:
-    player = Traveller(seed, late)
+def circuit(seed: int, late: bool = False, whole: bool = False) -> tuple[int, str, bool, Counter[str]]:
+    player = Traveller(seed, late, whole)
     try:
         return seed, player.play(), True, player.seen
     except (Oddity, AssertionError) as wrong:
@@ -283,11 +314,11 @@ def circuit(seed: int, late: bool = False) -> tuple[int, str, bool, Counter[str]
 def main() -> None:
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
-    late = "late" in sys.argv
+    late, whole = "late" in sys.argv, "whole" in sys.argv
     seen: Counter[str] = Counter()
     fine = True
     with ProcessPoolExecutor(4) as pool:
-        for seed, ending, good, did in pool.map(circuit, range(first, first + count), [late] * count):
+        for seed, ending, good, did in pool.map(circuit, range(first, first + count), [late] * count, [whole] * count):
             print(f"{'ok    ' if good else 'FAILED'} {seed}: {ending}", flush=True)
             seen += did
             fine &= good

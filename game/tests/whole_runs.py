@@ -7,8 +7,8 @@ python3 game/tests/whole_runs.py add [file, build/measure/whole.jsonl]      adds
 The player is measure.py's: it weighs attacks by the game's own sums, keeps out of reach, drinks, heals and buys
 encores. Between bouts it goes where there is the least danger, fills the team, trains, patches up and buys weapons, and
 leaves every choice of class, name and pack to chance. It never uses a class's commands, tricks, charms, traps or the
-floor, so a person should win more. The Warlord stays at three people, for each empty place makes the noble stronger.
-All houses play the same seeds.
+floor, so a person should win more. The Warlord stays at three people, or as many as ROAR_WARLORDS says, for each empty
+place makes the noble stronger. All houses play the same seeds.
 """
 
 import json
@@ -57,7 +57,7 @@ class WholeDays(Days):
     def __init__(self, game: Pilot, dice: random.Random, house: str) -> None:
         super().__init__(game, dice)
         self.house = house
-        self.most = 3 if house == "WARLORD" else 4
+        self.most = int(os.environ.get("ROAR_WARLORDS", "3")) if house == "WARLORD" else 4
         self.titles: Counter[str] = Counter()
 
     def on(self, seen: Page) -> None:

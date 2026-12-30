@@ -211,6 +211,10 @@ void Pilot_Think(int again)
         gActiveUnit = unit;
         ShowReach(unit);
         waits = Pilot_Hold(unit, &hold) + (CanDrink(unit) ? DRINKING : 0);
+
+        if (Bar_Covers(unit)) /* a turn without an attack costs one more, and at 2 it is the last one */
+            waits -= gCrowd.roar <= 2 ? LOSING_THE_NOBLE : 100 * BAR_WORTH;
+
         BestAttack(unit, &attack);
         gain = attack.target != 0 ? attack.worth - ATTACKING - waits : -1;
 

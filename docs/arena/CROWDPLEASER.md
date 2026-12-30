@@ -73,6 +73,8 @@ The full tables and scripts are in the project files under `arena/sims/roar-as-l
 | Weapons that drink, the Druid | A guard once the exchange is over. The Druid only when they attack, a legend also when they hit back |
 | Ember Ring | Fire guards them |
 | Pillars, traps, burning | The same rule as a hit: 2, or nothing under a fifth. A guard stops them |
+| The edge of the Sinking Floor | Costs a hit, and that person is out of this bout. A guard or a captain's debt saves the roar, not the place |
+| Rivals who are Showmen | Take 1 roar as the bout begins, and never the last one |
 | Berserker | Goes by what is missing from the bar. A legend's hits cost 1 less while the roar is 8 or more |
 | Shield and General | Take off twice as much, because only getting a hit under a fifth helps |
 | Brawler | Goes by the bar: under half, or under three quarters |
@@ -87,7 +89,7 @@ The full tables and scripts are in the project files under `arena/sims/roar-as-l
 
 **Works as written, and may be too strong here:** Show-Offs and the Bouquet, because more roar is more life, and a legendary Hero, who hits harder with more roar.
 
-**Does nothing here:** a Bishop's legend, and the epithet the Beloved, because nobody falls one at a time.
+**Does nothing here:** a Bishop's legend, and the epithet the Beloved, because nobody falls one at a time. So do three fighters' quirks: Ash hits harder for each friend who fell, Dunmar starts at full health, and Lark's encore costs the 2 that every encore costs here.
 
 ## Still open
 
