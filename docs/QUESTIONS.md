@@ -461,6 +461,7 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Which fighters are earned by a challenge? | Dunmar, Marrek (spare five captains), Ash (win a bout as the last one standing) and Lark (three demands of the crowd in a run) | The design names only Dunmar, and describes the others | Easy |
 | Can captains you spared join before their pasts are open? | Yes | You earned them in the arena | Easy |
 | Season Tickets are for winning a big bout without spending roar. Is sparing a captain spending? | Yes, as with the roar you pay for it | It costs roar | Easy |
+| Ivaldi is for winning with the roar at 10, and the Crowdpleaser begins a run at 10 | It counts for them too. They earn it by a win that costs them nothing | The design makes no exception, and that house opens late | Easy: leave that house out |
 | When does a spared captain count? | When the bout is over, together with its point | A bout that you start over can't count the same captain twice | Leave it |
 | Where is the list of everything locked? | Under "Unlocks" on the team page and at the end of a run | It has to be easy to find, and in no one's way | Easy |
 | How does the list tell a class from a past? | A word behind the name, such as "Hexer, a class" | "Thief" and "Hexer" say nothing by themselves | Easy |

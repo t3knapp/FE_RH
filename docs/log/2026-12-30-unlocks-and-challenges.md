@@ -9,6 +9,7 @@ Piece 5a of [BUILD_PLAN.md](../BUILD_PLAN.md): B36, B37, B38, B42, B71 and B72. 
 - **17 challenges** open relics, Chants, beasts, legends and four fighters.
 - **Locks** on houses, classes, pasts, packs, relics, consumables, Chants, beasts and fighters. What you open can turn up in the same run, except houses and the noble's past.
 - **Three pages:** what has just opened, what comes next at the end of a run, and a list of everything with your progress.
+- **Join 4 is merged in:** the Crowdpleaser is step 9 of the bar, and at the end of a run the unlocks follow the page about what became of everyone.
 
 ## Good to know
 
