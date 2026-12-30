@@ -22,6 +22,7 @@
 #define UNDONE_BY 3 /* so many different ones */
 #define STUCK_TURNS 1
 #define OTHER_TURNS 2
+#define UNTIL_THEIRS 3 /* no turns, but gone as their next one begins. More than any count of turns */
 #define MOST_COMING 24
 #define UNDONE_FRAMES 60
 
@@ -241,9 +242,10 @@ static int TurnsFor(struct Unit * unit, int trouble)
     if (trouble != TROUBLE_HELD && trouble != TROUBLE_FROZEN)
         return now ? OTHER_TURNS + 1 : OTHER_TURNS;
 
-    /* a captain tears through every one but the first, or one Trapper could hold them for the whole fight */
-    if (now && fighter->snares != 0 && (unit->pCharacterData->attributes & CA_BOSS))
-        now = FALSE;
+    /* a captain tears through every one but the first, or one Trapper could hold them for the whole fight. It only
+       ends the walk they are on, or is there for the rest of our turn. What still holds them isn't cut short. */
+    if (fighter->snares != 0 && (unit->pCharacterData->attributes & CA_BOSS))
+        return Left(fighter, trouble) != 0 ? Left(fighter, trouble) : now ? STUCK_TURNS : UNTIL_THEIRS;
 
     if (fighter->snares != 0xFF)
         fighter->snares++;
@@ -381,11 +383,32 @@ void Trouble_BoutEnds(void)
 
 /* ------------------------------------------------------------------------------------------- as turns go by */
 
+static void EndUntilTheirs(int side)
+{
+    int i;
+
+    for (i = side + 1; i < side + 0x40; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (unit == NULL || !UNIT_IS_VALID(unit))
+            continue;
+
+        if (Left(Fighter_Of(unit), TROUBLE_HELD) == UNTIL_THEIRS)
+            Trouble_End(unit, TROUBLE_HELD);
+
+        if (Left(Fighter_Of(unit), TROUBLE_FROZEN) == UNTIL_THEIRS)
+            Trouble_End(unit, TROUBLE_FROZEN);
+    }
+}
+
 /* The other side's turn is over. */
 void Trouble_NextSide(u8 * side)
 {
     int over = *side == FACTION_BLUE ? FACTION_RED : FACTION_BLUE;
     int i, trouble;
+
+    EndUntilTheirs(*side);
 
     for (i = over + 1; i < over + 0x40; i++)
     {
