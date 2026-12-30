@@ -352,6 +352,7 @@ class Traps(Floor):
         self.hide("Spikes", (7, 2))
         self.game.choose("Wait")
         self.game.stand("wick", (1, 6))  # too far for anyone to hit back
+        self.game.write(symbol("gPlaySt") + 0x10, b"\2\0")  # on the first turn they'd keep their distance
         before = self.game.unit("rival").health
         self.game.end_turn()
         rival = self.game.unit("rival")
