@@ -9,6 +9,8 @@ Piece 4a of [BUILD_PLAN.md](../BUILD_PLAN.md): B16, B17, and the captain's bouts
 - **Captain's bouts:** one stop of each round is won once the captain is down. They bring one more rival. The road map says what wins each bout.
 - **A line under the menu** before a bout says what the arena does.
 
+- **Found by the review, fixed:** with six rivals, two began on the same tile. And rivals walked into fire to pick up a gift.
+
 ## Good to know
 
 - `src/moving.c` says what changes and when, and `floor.c` shows it and hurts people. The run remembers two bytes: how often the floor has acted, and how long the chain is. Everything else follows from those.
@@ -20,4 +22,5 @@ Piece 4a of [BUILD_PLAN.md](../BUILD_PLAN.md): B16, B17, and the captain's bouts
 ## What is next
 
 - None of it is simulated on the real 15 by 10 boards. The numbers are the demo's.
+- Fighters with staves (4c) go by the original's own plan. They stay off edges that fall, but don't know fire or the lion.
 - Tyler's rows are in [QUESTIONS.md](../QUESTIONS.md) under 4a, and stand-in drawings in [ART.md](../ART.md).

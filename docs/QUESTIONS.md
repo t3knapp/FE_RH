@@ -307,6 +307,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Who does the lion bite if two are equally weak? | The rival | It should help you when nothing else decides | Easy: one line |
 | How long can the lion's chain get? | From one tile to four. It starts at two | At four it covers most of the middle. At zero the arena would be plain | Easy: three numbers |
 | Can rivals turn a winch? | No | The design page leaves it out for now | Some work |
+| Do rivals step into fire to pick something up? | No, only to attack. The Collector does, for what he wants to show | Greed is his weakness, and theirs is only a sword on the sand | Easy: one line |
 | How do rivals treat water? | They wade in if it is worth it, and count 3 more damage for each of yours who could reach them there | Water hurts nobody by itself. Avoiding it at any price would lock half the arena | Easy |
 | How often is a bout won by downing the captain alone? | One stop in each round of three. Never a blood bout, never in a run's first round | Often enough to plan the road by, and the first bouts stay plain | Easy |
 | Isn't that much easier? | They bring one more rival | You don't need to down them all, so there is one more in the way. Not simulated | Easy: one line |
