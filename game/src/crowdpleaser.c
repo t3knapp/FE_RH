@@ -84,8 +84,11 @@ int Bar_Missing(struct Unit * unit)
 
 static void Reaches(int place)
 {
-    if (Build_At(place) != NULL)
-        Build_At(place)->curHP = gCrowd.roar;
+    struct Unit * unit = Build_At(place);
+
+    /* whoever fell out of the bout stays at 0, as in the other houses, for that is how everyone counts who is there */
+    if (unit != NULL && !((unit->state & US_NOT_DEPLOYED) && unit->curHP == 0))
+        unit->curHP = gCrowd.roar;
 }
 
 void Bar_SeesRoar(const u8 * roar)
@@ -190,6 +193,16 @@ int Bar_Takes(struct Unit * unit, int damage, bool crit)
 
     gBar.guards &= ~(1 << Build_Place(unit));
     return 0;
+}
+
+void Bar_FallsOut(struct Unit * unit)
+{
+    int costs = Bar_TakesHarm(unit, ALL_OF_IT, HARM_FLOOR);
+
+    unit->curHP = 0;
+    unit->state |= US_HIDDEN | US_NOT_DEPLOYED;
+    News_Say(unit, MSG_BAR_FELL_OUT, 0);
+    Crowd_Cheer(-costs);
 }
 
 static int Price(int points)

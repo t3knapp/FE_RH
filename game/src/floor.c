@@ -394,7 +394,7 @@ static void Fall_KeepWeakest(void)
     int i;
 
     for (i = 1; i < sHurtCount; i++)
-        if (GetUnit(sHurt[i])->curHP < GetUnit(sHurt[0])->curHP)
+        if (Bar_HealthOf(GetUnit(sHurt[i])) < Bar_HealthOf(GetUnit(sHurt[0])))
             sHurt[0] = sHurt[i];
 
     if (sHurtCount > 1)
@@ -492,7 +492,17 @@ static void Fall_Hurt(struct FallProc * proc)
     if (Moving_Kind() == MOVES_EDGE)
     {
         /* gone, whatever would keep them from losing health */
-        LetFall(proc, unit, NULL, HARM_FLOOR);
+        if (Bar_Covers(unit))
+        {
+            Bar_FallsOut(unit);
+            RefreshEntityBmMaps();
+            DropRescueOnDeath(proc, unit);
+            RefreshEntityBmMaps();
+            RefreshUnitSprites();
+        }
+        else
+            LetFall(proc, unit, NULL, HARM_FLOOR);
+
         proc->fell = TRUE;
     }
     else

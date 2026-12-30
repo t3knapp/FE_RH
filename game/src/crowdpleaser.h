@@ -38,6 +38,10 @@ int Bar_Takes(struct Unit * unit, int damage, bool crit);
 int Bar_ShowsHarm(struct Unit * unit, int damage, int how);
 int Bar_TakesHarm(struct Unit * unit, int damage, int how);
 
+/* They are over an edge. That costs what a hit does, and they are out of this bout, but nobody dies in this house. */
+#define ALL_OF_IT 99
+void Bar_FallsOut(struct Unit * unit);
+
 /* unit's health has just changed, and the bar and everyone else go with it. */
 void Bar_Follows(struct Unit * unit);
 

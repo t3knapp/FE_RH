@@ -5,6 +5,7 @@
    burning, flooded or gone follows from that, after switching off too. */
 
 #include "moving.h"
+#include "crowdpleaser.h"
 #include "floor.h"
 #include "loot.h"
 #include "trouble.h"
@@ -205,8 +206,8 @@ int Moving_Damage(struct Unit * unit)
         return Harm_Now(FIRE_DAMAGE);
     case MOVES_LION:
         return Harm_Now(BITE_DAMAGE);
-    default:
-        return unit->curHP;
+    default: /* all of it */
+        return Bar_Covers(unit) ? ALL_OF_IT : unit->curHP;
     }
 }
 
@@ -342,6 +343,11 @@ int Floor_Danger(int x, int y)
     default:
         return DANGER_HURTS;
     }
+}
+
+s8 Floor_IsGone(int x, int y)
+{
+    return gBmMapBaseTiles[y][x] == TILE_HOLE;
 }
 
 int Moving_GroundName(int x, int y)

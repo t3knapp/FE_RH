@@ -13,6 +13,9 @@ When it is gone, so are you all.
 ## BAR_LOST
 The roar is gone.
 
+## BAR_FELL_OUT
+ is out of this bout.
+
 ## BAR_OWED
  holds back. That was the debt.
 

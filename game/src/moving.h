@@ -46,6 +46,8 @@ enum
 
 int Floor_Danger(int x, int y);
 
+s8 Floor_IsGone(int x, int y); /* it has fallen away */
+
 /* In the water, now or when the floor has acted. Someone who flies stays dry. */
 s8 Floor_IsSoaked(struct Unit * unit);
 s8 Floor_WillSoak(int x, int y);
