@@ -182,6 +182,21 @@ class SpareHand(Together):
         self.assertEqual(game.unit("wick").at, (2, 8))
 
 
+class WhereTheyFell(Together):
+    def test_b22_nobody_gets_up_where_whoever_raises_them_stands(self) -> None:
+        game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+        self.make("wick", "Hexer", "Necromancer")
+        game.set("rival", health=1)
+        game.attack("lord", (3, 4), "rival", "hit")
+        game.walk("wick", 4, 4)
+        game.choose("Raise")
+        game.press("A", 30)
+        game.settle()
+        self.assertEqual(game.unit("wick").at, (4, 4))
+        self.assertEqual(self.health("rival"), HEALTH // 2)
+        self.assertNotEqual(game.unit("rival").at, (4, 4))
+
+
 class Yoke(Together):
     def test_b49_nothing_to_share_beside_a_legendary_general(self) -> None:
         game = self.begin(wick=(3, 4), moth=(2, 4), vey=(3, 3), rival=(4, 4))

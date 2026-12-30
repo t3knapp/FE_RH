@@ -98,7 +98,7 @@ class Player:
                     self.game.write(at + 2 * i, bytes([thing, 1]))
 
     def over(self) -> bool:
-        return self.game.message.startswith("BOUT_")
+        return self.game.message.startswith("BOUT_") or self.game.message == "FREE"
 
     def look(self) -> None:
         """What must hold whenever it is our turn."""

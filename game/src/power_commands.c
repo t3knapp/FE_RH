@@ -135,7 +135,8 @@ static bool SomeoneHasRisen(void)
     return FALSE;
 }
 
-/* Somewhere to stand for whoever fell there: the same tile, or one beside it. */
+/* Somewhere to stand for whoever fell there: the same tile, or one beside it. Whoever raises them has walked, and isn't on
+   the map of units there yet. */
 static bool FindTile(struct Fighter * fallen, int * x, int * y)
 {
     static CONST_DATA s8 near[5][2] = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { -1, 0 }, { 0, -1 } };
@@ -147,7 +148,7 @@ static bool FindTile(struct Fighter * fallen, int * x, int * y)
         *y = fallen->fellY - 1 + near[i][1];
 
         if (*x >= 0 && *y >= 0 && *x < gBmMapSize.x && *y < gBmMapSize.y && gBmMapUnit[*y][*x] == 0
-            && Floor_IsOpen(*x, *y))
+            && !(*x == gActiveUnit->xPos && *y == gActiveUnit->yPos) && Floor_IsOpen(*x, *y))
             return TRUE;
     }
 
