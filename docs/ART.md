@@ -51,6 +51,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | Where a weapon is about to land | Four red corners around the tile | Something thrown from the stands, or its shadow |
 | The end of a run | A plain page with everyone's name, class and level | The team walking out free, or an empty arena |
 
+## Fixes 3, after the builds playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Someone singed | The small fire of the torches beside them | A mark of its own |
+| Who goes again | The menu's hand beside them | A cursor of its own |
+| The guide's pages | Words only | Small pictures of the marks beside the rules that explain them |
+
 ## 1c The floor and the Trapper
 
 | What | Stand-in now | What it needs |
