@@ -1,6 +1,8 @@
 /* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
 
 #include "page.h"
+#include "pasts.h"
+#include "rest.h"
 #include "road.h"
 #include "bmitem.h"
 
@@ -173,10 +175,26 @@ static void Fighters_Row(int row)
     Say(GetClassData(Offered(row)->job)->nameTextId);
 }
 
+/* As they would join. They are on no team. */
+static struct Unit * Meet(int row)
+{
+    SCRATCH_DATA static struct Unit sGuest = { 0 };
+    const struct ClassData * job = GetClassData(Offered(row)->job);
+
+    ClearUnit(&sGuest);
+    sGuest.pCharacterData = GetCharacterData(gOffers.people[row]);
+    sGuest.pClassData = job;
+    sGuest.pow = job->basePow;
+    sGuest.skl = job->baseSkl;
+    sGuest.spd = job->baseSpd;
+    sGuest.def = job->baseDef;
+    sGuest.res = job->baseRes;
+
+    return &sGuest;
+}
+
 static void Fighters_About(int row)
 {
-    const struct ClassData * job;
-
     if (row == OFFERS)
     {
         Say(MSG_FIGHTERS_GO_HELP);
@@ -185,36 +203,9 @@ static void Fighters_About(int row)
         return;
     }
 
-    job = GetClassData(Offered(row)->job);
-    Say(MSG_STATS_POWER);
-    SayNumber(job->basePow);
-    SayAt(72);
-    Say(MSG_STATS_SKILL);
-    SayNumber(job->baseSkl);
-    SayAt(144);
-    Say(MSG_STATS_SPEED);
-    SayNumber(job->baseSpd);
+    Level_SayStats(Meet(row));
     SayLine(1);
-    Say(MSG_STATS_DEFENSE);
-    SayNumber(job->baseDef);
-    SayAt(72);
-    Say(MSG_STATS_RESISTANCE);
-    SayNumber(job->baseRes);
-    SayAt(144);
-    Say(MSG_STATS_MOVE);
-    SayNumber(job->baseMov);
-}
-
-/* Somebody to draw a face of. They are on no team. */
-static struct Unit * Meet(int row)
-{
-    SCRATCH_DATA static struct Unit sGuest = { 0 };
-
-    ClearUnit(&sGuest);
-    sGuest.pCharacterData = GetCharacterData(gOffers.people[row]);
-    sGuest.pClassData = GetClassData(Offered(row)->job);
-
-    return &sGuest;
+    SayPasts(gOffers.people[row]);
 }
 
 static void Fighters_Beside(int row)

@@ -1,0 +1,186 @@
+# Chants: src/chants_moves.c and src/chants_page.c. At most 34 letters a line
+
+## CHANTS_TITLE
+Chants
+
+## CHANT_FIRST_TITLE
+Your first Chant
+
+## CHANT_REPLACE_TITLE
+In whose place?
+
+## CHANT_YOURS
+Yours:
+
+## CHANT_SHOP_HELP
+They change what roar does.
+
+## CHANT_SHOP_NONE
+None are left.
+
+## CHANT_SHIELDS_UP
+Shields Up
+
+## CHANT_SHIELDS_UP_1
+1 roar: one who has gone braces.
+
+## CHANT_SHIELDS_UP_2
+Once a turn.
+
+## CHANT_BOO
+Boo
+
+## CHANT_BOO_1
+2 roar: a rival hits for half
+
+## CHANT_BOO_2
+until your next turn. Once a turn.
+
+## CHANT_SWITCH
+Switch
+
+## CHANT_SWITCH_1
+1 roar: two neighbors on your team
+
+## CHANT_SWITCH_2
+trade places. Once a turn.
+
+## CHANT_ARM_ME
+Arm Me
+
+## CHANT_ARM_ME_1
+2 roar: a silver weapon or Elixir
+
+## CHANT_ARM_ME_2
+lands next turn. Once a fight.
+
+## CHANT_STAGEHANDS
+Stagehands
+
+## CHANT_STAGEHANDS_1
+An encore costs 2 if that fighter
+
+## CHANT_STAGEHANDS_2
+doesn't attack or use anything.
+
+## CHANT_SHOWSTOPPER
+Showstopper
+
+## CHANT_SHOWSTOPPER_1
+Sure criticals do three times the
+
+## CHANT_SHOWSTOPPER_2
+damage, not twice.
+
+## CHANT_LOYAL_CROWD
+Loyal Crowd
+
+## CHANT_LOYAL_CROWD_1
+The crowd saves your fallen from
+
+## CHANT_LOYAL_CROWD_2
+4 roar on, not 5.
+
+## CHANT_HEADLINER
+Headliner
+
+## CHANT_HEADLINER_1
+An encore costs 2 for your noble,
+
+## CHANT_HEADLINER_2
+and 4 for everyone else.
+
+## CHANT_TRAP_GALLERY
+Trap Gallery
+
+## CHANT_TRAP_GALLERY_1
+The first trap sprung each turn
+
+## CHANT_TRAP_GALLERY_2
+pays 2 roar.
+
+## CHANT_UNDERDOGS
+Underdogs
+
+## CHANT_UNDERDOGS_1
+The first down each turn pays 1
+
+## CHANT_UNDERDOGS_2
+more while you are outnumbered.
+
+## CHANT_SCARS
+Scars
+
+## CHANT_SCARS_1
+Each one's first attack under half
+
+## CHANT_SCARS_2
+health pays 1 roar. Once a fight.
+
+## CHANT_SEASON_TICKETS
+Season Tickets
+
+## CHANT_SEASON_TICKETS_1
+Roar left after a win is worth 2
+
+## CHANT_SEASON_TICKETS_2
+coins each. But no more encores.
+
+# On the map
+
+## CHANT_HELP
+Pay the crowd for one of
+your Chants.
+
+## CHANT_USED
+Once a turn is enough.
+
+## CHANT_POOR
+There isn't enough roar.
+
+## CHANT_NO_ROOM
+Not now.
+
+## SHIELDS_UP_HELP
+1 roar: someone who has gone
+braces.
+
+## SHIELDS_UP_WHO
+Choose who braces.
+
+## SHIELDS_UP_NOBODY
+Someone has to have gone, and
+not be braced.
+
+## BOO_HELP
+2 roar: a rival hits for half
+until your next turn.
+
+## BOO_WHO
+Choose who is booed.
+
+## SWITCH_HELP
+1 roar: two of yours side by
+side trade places.
+
+## SWITCH_WHO
+Choose the first of two.
+
+## SWITCH_WITH
+Choose who trades with them.
+
+## SWITCH_NOBODY
+Two of yours have to stand
+side by side, and be free.
+
+## ARM_ME_HELP
+2 roar: pick what the crowd
+throws. It lands next turn.
+
+## ARM_ME_USED
+Once a fight is enough.
+
+# demand.c, with three Performers
+
+## DEMAND_AGAIN
+The crowd wants more! 

@@ -89,6 +89,8 @@ struct Strike
     u8 full;       /* the damage, also what went beyond their health */
     u8 fromHealth; /* as it was when the strike fell */
     u8 toHealth;
+    u8 first;      /* the first of the one who attacks. Not of whoever hits back */
+    u8 already;    /* strikes of from's that landed earlier in this exchange */
 };
 
 enum

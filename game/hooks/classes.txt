@@ -1,6 +1,5 @@
 # Levels and the 28 classes: src/classes.c, power_*.c, promote.c, ahead.c. src/classes.h explains the moments
 moment power_shared   # struct PowerAsk: does somebody share this power with them?
-moment person_picked  # struct Picked: A on someone in the list of the team
 
 # ahead.c
 map_command gAheadCommand 1
@@ -16,7 +15,6 @@ listen side_begin Powers_SideBegins 10
 wrap IsItemEffectiveAgainst Powers_IsWeakTo
 
 # power_strikes.c
-moment healed  # struct Heal: deeds.h. Goes once 3e's code is here
 listen strike Powers_SeeStrike 60
 listen trap_sprung Powers_SeeTrap 60
 listen trick Powers_SeeTrick

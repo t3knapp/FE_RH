@@ -114,12 +114,12 @@ class Rest(Game):
     """A run that begins at one of the screens after a bout"""
 
     @classmethod
-    def at(cls, step: str, won: int = 1, seed: int = 1, prize: str = "") -> Self:
-        """prize: at a bout that pays this, by its name in src/run.h"""
+    def at(cls, step: str, won: int = 1, seed: int = 1, prize: str = "", past: int = 0) -> Self:
+        """prize: at a bout that pays this, by its name in src/run.h. past: who the noble was, from src/pasts.h"""
         stop = find_stop(won, seed, prize) if prize else 0
         game = cls()
         game.wait(TITLE)
-        game.start_run(seed, step, won, stop)
+        game.start_run(seed, step, won, stop, past)
         return game
 
 

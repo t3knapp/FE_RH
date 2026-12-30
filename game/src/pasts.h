@@ -23,6 +23,8 @@ enum
    table in pasts.c. PAST_NONE for nothing. */
 int Past_Of(int person, int which);
 
+void Past_OfNoble(int past);
+
 /* How many of the team have it now, between bouts. */
 int Past_Count(int past);
 
@@ -35,6 +37,12 @@ int Past_ExtraExp(struct Unit * unit);
 
 /* TRUE if they can fight with any weapon in their hands, because it came off the sand. */
 bool Past_UsesAnyWeapon(struct Unit * unit);
+
+/* TRUE for the last weapon that they took off the sand in this bout. */
+bool Past_FoundIt(struct Unit * unit, int item);
+
+/* builds_page.c. Both pasts on a line of a page, green if the team has them too */
+void SayPasts(int person);
 
 /* How far someone reaches for a weapon on the sand: 0, or 2 with three Thieves. */
 int Past_Reach(struct Unit * unit);

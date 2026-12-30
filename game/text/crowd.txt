@@ -5,8 +5,8 @@
  falls. The crowd says: die.
 
 ## ENCORE_HELP
-Pay 3 roar, and someone who
-has gone goes again.
+Someone who has gone goes
+again. That costs 3 roar.
 
 ## ENCORE_WHO
 Choose who goes again.
@@ -16,8 +16,8 @@ One encore a turn is all
 the crowd will pay for.
 
 ## ENCORE_POOR
-An encore costs 3 roar, and
-the crowd wants at least 4.
+The crowd wants at least 4
+roar for an encore.
 
 ## SURE_CRIT_HELP
 Pay 3 roar for a certain

@@ -1,4 +1,5 @@
 # The floor and what is hidden in it: src/floor.c, src/traps.c
+moment harmed   # struct Unit *: they lose health to anything but a strike, now
 moment fallen   # ProcPtr: someone fell to a pillar or a trap, and the screen has shown it.
                 # The floor waits for anything started with Proc_StartBlocking on what it is given
 

@@ -6,6 +6,7 @@
 #include "gear.h"
 #include "mastery.h"
 #include "page.h"
+#include "pasts.h"
 #include "run.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -102,6 +103,11 @@ static void Recruit_Row(int row)
         SayName(unit);
         SayAt(48);
         Say(unit->pClassData->nameTextId);
+        if (sRecruitMate.second != 0)
+        {
+            Say(MSG_PAST_AND);
+            Say(GetClassData(sRecruitMate.second)->nameTextId);
+        }
     }
 }
 
@@ -121,13 +127,7 @@ static void Recruit_About(int row)
     unit = Meet(row);
     Level_SayStats(unit);
     SayLine(1);
-    if (sRecruitMate.second != 0)
-    {
-        Say(MSG_RECRUIT_ALSO);
-        Say(GetClassData(sRecruitMate.second)->nameTextId);
-        Say(MSG_RECRUIT_STOP);
-    }
-    Say(Team_Size() < FIGHT_MOST ? MSG_RECRUIT_ROOM : MSG_RECRUIT_FULL);
+    SayPasts(gRest.recruits[row]);
 }
 
 static void Recruit_Beside(int row)

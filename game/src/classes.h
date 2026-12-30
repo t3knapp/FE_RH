@@ -103,11 +103,4 @@ bool Class_IsOpen(int job);
 void Ahead_Open(ProcPtr parent);
 bool Ahead_IsOpen(void);
 
-/* moment person_picked: struct Picked, A on someone there. Start a page on proc for more about them. */
-struct Picked
-{
-    ProcPtr proc;
-    struct Unit * unit;
-};
-
 #endif

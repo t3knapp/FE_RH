@@ -2,6 +2,7 @@
    Start, and from the menu in a fight. */
 
 #include "classes.h"
+#include "builds.h"
 #include "deeds.h"
 #include "page.h"
 #include "power_words.h"
@@ -29,14 +30,22 @@ bool Ahead_IsOpen(void)
 
 static int Ahead_Count(void)
 {
-    return Team_Size();
+    return Team_Size() + 1; /* and the way to their pasts, names and Chants */
 }
 
 static void Ahead_Row(int row)
 {
     struct Unit * unit = Team_Get(row);
-    struct Mate * mate = Team_Mate(unit);
+    struct Mate * mate;
 
+    if (row == Team_Size())
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GOLD);
+        Say(MSG_AHEAD_MORE);
+        return;
+    }
+
+    mate = Team_Mate(unit);
     SayName(unit);
     SayAt(44);
     Say(MSG_LEVEL);
@@ -54,10 +63,18 @@ static void Ahead_Row(int row)
 static void Ahead_About(int row)
 {
     struct Unit * unit = Team_Get(row);
-    struct Mate * mate = Team_Mate(unit);
-    int level = Class_First(unit) == 0 ? FIRST_LEVEL : SECOND_LEVEL;
-    int i, count;
+    struct Mate * mate;
+    int level, i, count;
     u8 offers[3];
+
+    if (row == Team_Size())
+    {
+        Say(MSG_AHEAD_MORE_HELP);
+        return;
+    }
+
+    mate = Team_Mate(unit);
+    level = Class_First(unit) == 0 ? FIRST_LEVEL : SECOND_LEVEL;
 
     if (mate->legend != 0)
     {
@@ -93,11 +110,10 @@ static void Ahead_About(int row)
 
 static int Ahead_Pick(ProcPtr proc, int row)
 {
-    struct Picked picked;
-
-    picked.proc = proc;
-    picked.unit = Team_Get(row);
-    Tell_person_picked(&picked);
+    if (row == Team_Size())
+        Team_Open(proc);
+    else
+        Deeds_Open(proc, Team_Get(row));
 
     return PAGE_STAYS;
 }
@@ -153,7 +169,7 @@ static u8 Ahead_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 }
 
 CONST_DATA struct MenuItemDef gAheadCommand = {
-    .name = " Team",
+    .name = " Classes",
     .helpMsgId = MSG_AHEAD_HELP,
     .isAvailable = Ahead_IsAvailable,
     .onSelected = Ahead_Chosen,

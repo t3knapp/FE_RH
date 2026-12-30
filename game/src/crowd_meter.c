@@ -75,7 +75,7 @@ static void DrawPlate(int roar)
     /* the hand looks much the same both ways, so the color behind it tells them apart at a glance */
     for (y = 1; y < 15; y++)
         for (x = 1; x < 15; x++)
-            Dot(x, y, roar >= ROAR_LIVES ? LIVES : DIES);
+            Dot(x, y, roar >= Crowd_LivesAt() ? LIVES : DIES);
 
     for (y = 0; y < 5; y++)
         for (x = 0; x < 15; x++)
@@ -131,7 +131,7 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove(sTiles, OBJ_CHR_ADDR(TILE), ROW);
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
-    CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= ROAR_LIVES ? sHandUp : sHandDown, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
+    CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sHandDown, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
     CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(2));
 }
 

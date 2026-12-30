@@ -235,12 +235,6 @@ Moves
 .
 
 # Recruits who have picked already
-## RECRUIT_ALSO
-Also a 
-## RECRUIT_STOP
-. 
-
-# The team and what lies ahead
 ## AHEAD_TITLE
 Your team
 ## AHEAD_AND
@@ -254,13 +248,18 @@ Legend at level 9, two names. Has
 ## AHEAD_IN
  exp:
 ## AHEAD_HELP
-See your team and what lies ahead.
+Your team's classes, and what
+lies ahead.
+
+## AHEAD_MORE
+Pasts, names and Chants
+
+## AHEAD_MORE_HELP
+What they did before, the names
+the crowd gave them, the Chants.
 
 ## GETS_UP
  gets up!
-
-## HEAL
-Heal
 
 ## HELP_HEAL
 Heal a teammate beside them.
@@ -270,9 +269,6 @@ turn.
 ## HEAL_WHO
 Heal whom?
 
-## RAISE
-Raise
-
 ## HELP_RAISE
 A fallen rival within 3 tiles
 gets up and fights for you from
@@ -281,9 +277,6 @@ your next turn on.
 ## RAISE_WHO
 Who gets up again?
 
-## GET_UP
-Get up
-
 ## HELP_GET_UP
 A fallen teammate within 2 tiles
 gets back up at half health.
@@ -291,9 +284,6 @@ Once a fight.
 
 ## GET_UP_WHO
 Who gets back up?
-
-## ELEMENT
-Element
 
 ## HELP_ELEMENT
 Choose what the first hit each

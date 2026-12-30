@@ -45,7 +45,9 @@ bool Road_IsOpen(int place);
 void Road_Open(ProcPtr proc);    /* the map. Sets gRun.stop */
 void Start_House(ProcPtr proc);  /* the first screens of a run */
 void Start_Weapon(ProcPtr proc);
+void Start_Past(ProcPtr proc);   /* builds_page.c */
 void Start_Fighters(ProcPtr proc);
+void Start_Chant(ProcPtr proc);  /* chants_page.c */
 
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)

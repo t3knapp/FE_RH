@@ -7,7 +7,7 @@
 
 #define ROAR_START 3
 #define ROAR_MAX 10
-#define ROAR_LIVES 5 /* from here on, whoever of ours falls lives */
+#define ROAR_LIVES 5 /* from here on, whoever of ours falls lives. Ask Crowd_LivesAt */
 #define ROAR_ENCORE_NEEDS 4
 #define ROAR_ENCORE_COSTS 3
 #define ROAR_CRIT_COSTS 3
@@ -25,6 +25,15 @@ extern struct Crowd gCrowd;
 
 /* Changes the roar, within its limits. */
 void Crowd_Cheer(int change);
+
+/* Spend roar, because the player chose to. moment roar_paid follows. */
+void Crowd_Pay(int points);
+
+/* The same from the map's menu: call it behind what was bought. Shows what follows from paying, and saves. */
+void Crowd_AfterPaying(void);
+
+/* From how much roar on whoever of ours falls lives */
+int Crowd_LivesAt(void);
 
 /* Whether an encore can be bought now: enough roar, none yet this turn, and someone who has gone. */
 bool Crowd_SellsEncore(void);

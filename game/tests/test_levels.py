@@ -191,7 +191,7 @@ class Ahead(Growing):
         self.make(game, "orsa", 4, "Crusher", "Hero")
         game.press("S", 20)
         seen = wait_page(game, "Your team")
-        self.assertEqual(seen.count, 3)
+        self.assertEqual(seen.count, 4)
         game.press("D", 6)
         seen = wait_page(game)
         self.assertIn("Adds a second class in 200 exp:", seen.about[0])
@@ -210,13 +210,29 @@ class Ahead(Growing):
             game.wait_for_turn()
             game.point(*game._empty_spot())
             game.press("A", 40)
-            game.choose("Team")
-            self.assertEqual(wait_page(game, "Your team").count, 3)
+            game.choose("Classes")
+            self.assertEqual(wait_page(game, "Your team").count, 4)
             game.screenshot("ahead_in_a_fight")
             game.press("B", 60)
             self.assertIsNone(page(game))
             self.assertTrue(game.is_our_turn())
             game.screenshot("after_ahead")
+
+    def test_b24_deeds_and_pasts_open_from_there(self) -> None:
+        game = self.rest()
+        game.press("S", 20)
+        wait_page(game, "Your team")
+        for row in (0, 3):
+            with self.subTest(row=row):
+                for _ in range(row):
+                    game.press("D", 6)
+                game.press("A", 30)
+                self.assertNotIn("Your team", wait_page(game).title) if row == 0 else self.assertGreater(
+                    wait_page(game).count, 4
+                )
+                game.screenshot(f"ahead_opens_{row}")
+                game.press("B", 30)
+                self.assertEqual(wait_page(game, "Your team").count, 4)
 
 
 class Recruits(Growing):

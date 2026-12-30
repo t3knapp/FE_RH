@@ -483,17 +483,17 @@ static u8 ChooseElement(struct MenuProc * menu, struct MenuItemProc * item)
 }
 
 CONST_DATA struct MenuItemDef gHealCommand = {
-    "Heal", MSG_HEAL, MSG_HELP_HEAL, 0, 0x7F, CanHeal, 0, ChooseHeal, 0, 0, 0,
+    " Heal", 0, MSG_HELP_HEAL, 0, 0x7F, CanHeal, 0, ChooseHeal, 0, 0, 0,
 };
 
 CONST_DATA struct MenuItemDef gRaiseCommand = {
-    "Raise", MSG_RAISE, MSG_HELP_RAISE, 0, 0x80, CanRaise, 0, ChooseRaise, 0, 0, 0,
+    " Raise", 0, MSG_HELP_RAISE, 0, 0x80, CanRaise, 0, ChooseRaise, 0, 0, 0,
 };
 
 CONST_DATA struct MenuItemDef gGetUpCommand = {
-    "Get up", MSG_GET_UP, MSG_HELP_GET_UP, 0, 0x81, CanGetUp, 0, ChooseGetUp, 0, 0, 0,
+    " Get up", 0, MSG_HELP_GET_UP, 0, 0x81, CanGetUp, 0, ChooseGetUp, 0, 0, 0,
 };
 
 CONST_DATA struct MenuItemDef gElementCommand = {
-    "Element", MSG_ELEMENT, MSG_HELP_ELEMENT, 0, 0x82, CanChooseElement, 0, ChooseElement, 0, 0, 0,
+    " Element", 0, MSG_HELP_ELEMENT, 0, 0x82, CanChooseElement, 0, ChooseElement, 0, 0, 0,
 };

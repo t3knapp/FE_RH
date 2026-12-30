@@ -140,6 +140,8 @@ void Rules_PutMarks(void)
     if (gCrowd.watching)
         Trouble_PutRest(anyTrouble);
 
+    Tell_marks(0);
+
     if (anyoneHeld) /* each frame, because battles draw over it */
         RegisterDataMove(sRope, OBJ_CHR_ADDR(HELD_TILE), sizeof(sRope));
 }

@@ -77,10 +77,6 @@ That's everyone
 The others go home.
 ## RECRUIT_JOINED
 Joined you
-## RECRUIT_ROOM
-There is room for them.
-## RECRUIT_FULL
-Someone has to leave for them.
 ## LEAVE_TITLE
 Who leaves?
 ## LEAVE_HELP

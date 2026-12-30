@@ -1,0 +1,404 @@
+/* The pages to read who everyone is: the team, one fighter's deeds, and the pasts. From the map's menu and the shop.
+   The first page of a run about pasts is here too. */
+
+#include "builds.h"
+#include "chants.h"
+#include "deeds.h"
+#include "gear.h"
+#include "mastery.h"
+#include "page.h"
+#include "pasts.h"
+#include "road.h"
+#include "bm.h"
+#include "bmio.h"
+#include "bmlib.h"
+#include "bmitem.h"
+#include "bmmap.h"
+#include "mu.h"
+#include "sysutil.h"
+#include "bmudisp.h"
+#include "bmunit.h"
+#include "fontgrp.h"
+#include "hardware.h"
+#include "playerphase.h"
+#include "uimenu.h"
+
+/* ---------------------------------------------------------------- pasts */
+
+static CONST_DATA u16 sPastNames[PASTS] = {
+    0, MSG_PAST_SOLDIER, MSG_PAST_SAILOR, MSG_PAST_DUELIST, MSG_PAST_THIEF, MSG_PAST_BRAWLER, MSG_PAST_PRIEST,
+    MSG_PAST_PERFORMER, MSG_PAST_SCHOLAR,
+};
+
+/* what two of them do, and three */
+static CONST_DATA u16 sPastAbout[PASTS][2] = {
+    { 0, 0 },
+    { MSG_PAST_SOLDIER_TWO, MSG_PAST_SOLDIER_THREE },
+    { MSG_PAST_SAILOR_TWO, MSG_PAST_SAILOR_THREE },
+    { MSG_PAST_DUELIST_TWO, MSG_PAST_DUELIST_THREE },
+    { MSG_PAST_THIEF_TWO, MSG_PAST_THIEF_THREE },
+    { MSG_PAST_BRAWLER_TWO, MSG_PAST_BRAWLER_THREE },
+    { MSG_PAST_PRIEST_TWO, MSG_PAST_PRIEST_THREE },
+    { MSG_PAST_PERFORMER_TWO, MSG_PAST_PERFORMER_THREE },
+    { MSG_PAST_SCHOLAR_TWO, MSG_PAST_SCHOLAR_THREE },
+};
+
+/* Green for those that somebody on the team has too. */
+void SayPasts(int person)
+{
+    int i;
+
+    for (i = 0; i < 2; i++)
+    {
+        int past = Past_Of(person, i);
+
+        if (past == PAST_NONE)
+            continue;
+
+        if (i != 0)
+        {
+            SayColor(TEXT_COLOR_SYSTEM_WHITE);
+            Say(MSG_PAST_AND);
+        }
+
+        SayColor(Past_Count(past) > 1 || (Past_Count(past) == 1 && !Team_Has(person)) ? TEXT_COLOR_SYSTEM_GREEN
+                                                                                    : TEXT_COLOR_SYSTEM_WHITE);
+        Say(sPastNames[past]);
+    }
+
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
+static int Pasts_Count(void)
+{
+    return PASTS - 1;
+}
+
+static void Pasts_Row(int row)
+{
+    int count = Past_Count(row + 1);
+
+    SayColor(count > 1 ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+    Say(sPastNames[row + 1]);
+
+    if (count != 0)
+    {
+        SayAt(96);
+        SayNumber(count);
+        Say(MSG_PAST_OF_THREE);
+    }
+}
+
+static void Pasts_About(int row)
+{
+    int i, count = Past_Count(row + 1);
+
+    for (i = 0; i < 2; i++)
+    {
+        SayLine(i);
+        SayColor(count >= i + 2 ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+        Say(sPastAbout[row + 1][i]);
+    }
+}
+
+static int Nothing_Picked(ProcPtr proc, int row)
+{
+    return PAGE_REFUSES;
+}
+
+static CONST_DATA struct Page sPagePasts = {
+    .title = MSG_PASTS_TITLE,
+    .count = Pasts_Count,
+    .row = Pasts_Row,
+    .about = Pasts_About,
+    .pick = Nothing_Picked,
+    .back = Page_CloseAlways,
+};
+
+/* At the start of a run: who the noble was */
+
+static int Start_Pick(ProcPtr proc, int row)
+{
+    Past_OfNoble(row + 1);
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageStart = {
+    .title = MSG_PAST_TITLE,
+    .count = Pasts_Count,
+    .row = Pasts_Row,
+    .about = Pasts_About,
+    .pick = Start_Pick,
+};
+
+void Start_Past(ProcPtr proc)
+{
+    Page_Open(&sPageStart, proc);
+}
+
+/* ---------------------------------------------------------------- one fighter's deeds */
+
+SCRATCH_DATA static struct Unit * sWho = NULL;
+
+static void SayPractice(struct Unit * unit, int line)
+{
+    static CONST_DATA u8 types[] = { ITYPE_SWORD, ITYPE_LANCE, ITYPE_AXE, ITYPE_BOW, ITYPE_ANIMA };
+    static CONST_DATA u16 names[] = {
+        MSG_PRACTICE_SWORD, MSG_PRACTICE_LANCE, MSG_PRACTICE_AXE, MSG_PRACTICE_BOW, MSG_PRACTICE_MAGIC,
+    };
+    int i;
+
+    for (i = 0; i < ARRAY_COUNT(types) && line < 5; i++)
+    {
+        int fights = Mastery_Fights(unit, types[i]);
+
+        if (fights == 0)
+            continue;
+
+        SayLine(line++);
+        SayColor(fights >= MASTERY_FIRST ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+        Say(names[i]);
+        SayAt(40);
+        SayNumber(fights);
+    }
+}
+
+static int Deeds_Count(void)
+{
+    return EPITHETS - 1;
+}
+
+static void Deeds_Row(int row)
+{
+    int epithet = row + 1;
+    int done, of;
+
+    SayColor(Epithet_Has(sWho, epithet) ? TEXT_COLOR_SYSTEM_GOLD
+        : Epithet_IsSoon(sWho, epithet) ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+    Say(Epithet_Name(epithet));
+
+    done = Epithet_Progress(sWho, epithet, &of);
+
+    if (Epithet_IsSoon(sWho, epithet))
+    {
+        SayAt(88);
+        Say(MSG_DEED_SOON);
+    }
+    else if (done != 0 && !Epithet_Has(sWho, epithet))
+    {
+        SayAt(88);
+        SayNumber(done);
+        Say(MSG_DEED_OF);
+        SayNumber(of);
+    }
+}
+
+static void Deeds_About(int row)
+{
+    Say(Epithet_Deed(row + 1));
+    SayLine(1);
+    SayColor(TEXT_COLOR_SYSTEM_BLUE);
+    Say(Epithet_Skill(row + 1));
+}
+
+static void Deeds_Beside(int row)
+{
+    SayFace(sWho);
+    SayName(sWho);
+    SayPractice(sWho, 3);
+}
+
+static CONST_DATA struct Page sPageDeeds = {
+    .title = MSG_DEEDS_TITLE,
+    .side = TRUE,
+    .count = Deeds_Count,
+    .row = Deeds_Row,
+    .about = Deeds_About,
+    .beside = Deeds_Beside,
+    .pick = Nothing_Picked,
+    .back = Page_CloseAlways,
+};
+
+void Deeds_Open(ProcPtr proc, struct Unit * unit)
+{
+    sWho = unit;
+    Page_Open(&sPageDeeds, proc);
+}
+
+/* ---------------------------------------------------------------- the team */
+
+enum
+{
+    MORE_CHANTS,
+    MORE_PASTS,
+    MORE,
+};
+
+/* The row-th of the team who is still there, or NULL for the rows behind them */
+static struct Unit * Member(int row)
+{
+    int i;
+
+    for (i = 0; i < TEAM_MOST; i++)
+        if (Build_At(i) != NULL && !(Build_At(i)->state & US_DEAD) && row-- == 0)
+            return Build_At(i);
+
+    return NULL;
+}
+
+static int Members(void)
+{
+    int count = 0;
+
+    while (Member(count) != NULL)
+        count++;
+
+    return count;
+}
+
+static int Team_Count(void)
+{
+    return Members() + MORE;
+}
+
+static void Team_Row(int row)
+{
+    struct Unit * unit = Member(row);
+
+    if (unit != NULL)
+    {
+        SayName(unit);
+        SayAt(48);
+        Say(unit->pClassData->nameTextId);
+        return;
+    }
+
+    SayColor(TEXT_COLOR_SYSTEM_GOLD);
+    Say(row - Members() == MORE_CHANTS ? MSG_CHANTS_TITLE : MSG_PASTS_TITLE);
+}
+
+static void Team_About(int row)
+{
+    struct Unit * unit = Member(row);
+    int i;
+
+    if (unit == NULL)
+    {
+        Say(row - Members() == MORE_PASTS ? MSG_TEAM_PASTS_HELP
+            : Chant_Count() != 0 ? MSG_TEAM_CHANTS_HELP : MSG_TEAM_NO_CHANTS);
+        return;
+    }
+
+    if (Epithet_Count(unit) == 0)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(MSG_TEAM_NO_NAME);
+    }
+
+    for (i = 0; i < Epithet_Count(unit); i++)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GOLD);
+        if (i != 0)
+            Say(MSG_TEAM_COMMA);
+        Say(Epithet_Name(Epithet_Of(unit, i)));
+    }
+
+    SayLine(1);
+    SayPasts(unit->pCharacterData->number);
+}
+
+static void Team_Beside(int row)
+{
+    struct Unit * unit = Member(row);
+
+    if (unit == NULL)
+        return;
+
+    SayFace(unit);
+    SayPractice(unit, 2);
+}
+
+static int Team_Pick(ProcPtr proc, int row)
+{
+    struct Unit * unit = Member(row);
+
+    if (unit != NULL)
+        Deeds_Open(proc, unit);
+    else if (row - Members() == MORE_PASTS)
+        Page_Open(&sPagePasts, proc);
+    else if (Chant_Count() == 0)
+        return PAGE_REFUSES;
+    else
+        Chants_Read(proc);
+
+    return PAGE_STAYS;
+}
+
+static CONST_DATA struct Page sPageTeam = {
+    .title = MSG_TEAM_TITLE,
+    .side = TRUE,
+    .count = Team_Count,
+    .row = Team_Row,
+    .about = Team_About,
+    .beside = Team_Beside,
+    .pick = Team_Pick,
+    .back = Page_CloseAlways,
+};
+
+void Team_Open(ProcPtr proc)
+{
+    Page_Open(&sPageTeam, proc);
+}
+
+/* ---------------------------------------------------------------- from the map: the arena goes dark, and comes back */
+
+static void Map_Darkens(ProcPtr proc)
+{
+    NewFadeOut(16, proc);
+}
+
+static bool Map_IsDarkening(ProcPtr proc)
+{
+    return FadeOutExists();
+}
+
+static void Map_Goes(ProcPtr proc)
+{
+    BMapDispSuspend();
+    EndAllMus();
+}
+
+static void Map_IsBack(ProcPtr proc)
+{
+    BMapDispResume();
+    RefreshBMapGraphics();
+    RefreshEntityBmMaps();
+    RefreshUnitSprites();
+    StartFastFadeFromBlack();
+}
+
+static CONST_DATA struct ProcCmd sFromMap[] = {
+    PROC_CALL(LockGame),
+    PROC_CALL(Map_Darkens),
+    PROC_WHILE(Map_IsDarkening),
+    PROC_CALL(Map_Goes),
+    PROC_CALL(Team_Open),
+    PROC_YIELD,
+    PROC_CALL(Map_IsBack),
+    PROC_CALL(WaitForFade),
+    PROC_CALL(UnlockGame),
+    PROC_END,
+};
+
+static u8 Team_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    Proc_StartBlocking(sFromMap, Proc_Find(gProcScr_PlayerPhase));
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+CONST_DATA struct MenuItemDef gTeamCommand = {
+    .name = " Team",
+    .helpMsgId = MSG_TEAM_HELP,
+    .isAvailable = MenuAlwaysEnabled,
+    .onSelected = Team_Chosen,
+};

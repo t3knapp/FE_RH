@@ -8,6 +8,7 @@
 
 #include "rules.h"
 #include "classes.h"
+#include "pasts.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -99,7 +100,7 @@ s8 Rules_CanUse(struct Unit * unit, int item)
     if (unit->statusIndex == UNIT_STATUS_SILENCED && (traits & IA_MAGIC))
         return FALSE;
 
-    return unit->ranks[GetItemType(item)] >= GetItemRequiredExp(item);
+    return Past_UsesAnyWeapon(unit) || unit->ranks[GetItemType(item)] >= GetItemRequiredExp(item);
 }
 
 static s8 IsEnemyAt(struct BattleUnit * from, struct BattleUnit * to, int x, int y)
@@ -282,6 +283,8 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         strike->full = full;
         strike->fromHealth = from->unit.curHP;
         strike->toHealth = hpBefore;
+        strike->first = from == &gBattleActor && gSecondStrike.count == 1;
+        strike->already = blow.already;
     }
 
     if (from->unit.curHP == 0 || to->unit.curHP == 0)

@@ -291,11 +291,14 @@ class Swords(Powers):
         self.assertTrue(self.has_gone("wick"))
 
     def test_b22_a_heros_criticals_and_finishes_give_1_more_roar(self) -> None:
-        game = self.begin(wick=(3, 4), rival=(4, 4), rival_blade=(12, 2))
-        self.make("wick", "Archer", "Hero")
-        self.roar = 2
-        game.attack("wick", (3, 4), "rival", "hit crit", "miss")
-        self.assertEqual(self.roar, 4)
+        roars = []
+        for classes in (("Blade",), ("Blade", "Hero")):  # Wick is a Performer, whose first critical pays too
+            game = self.begin(wick=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+            self.make("wick", *classes)
+            self.roar = 2
+            game.attack("wick", (3, 4), "rival", "hit crit", "miss")
+            roars.append(self.roar)
+        self.assertEqual(roars[1], roars[0] + 1)
         self.pass_quietly()
         self.roar = 2
         game.stand("rival", (4, 4))

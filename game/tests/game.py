@@ -99,10 +99,13 @@ class Game:
         """At the title: Start begins this fight in place of a run."""
         self.write(self.place("gWantedFight"), bytes([constant(f"FIGHT_{fight.upper()}") + 1]))
 
-    def start_run(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0) -> None:
+    def start_run(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0, past: int = 0) -> None:
         """From the title into a run with this seed. step: begin there, such as "SHOP", after that many wins and with
-        the noble, Orsa and Kesh. Otherwise it begins at the beginning. Throws whatever was suspended away."""
-        self.write(self.place("gWantedRun"), struct.pack("<I4B", seed, STEPS.index(step) if step else 0, won, stop, 0))
+        the noble, who was past before, Orsa and Kesh. Otherwise it begins at the
+        beginning. Throws whatever was suspended away."""
+        self.write(
+            self.place("gWantedRun"), struct.pack("<I4B", seed, STEPS.index(step) if step else 0, won, stop, past)
+        )
         self.leave_title("s")
 
     def leave_title(self, held: str = "") -> None:

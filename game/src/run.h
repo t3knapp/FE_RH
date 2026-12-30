@@ -115,6 +115,7 @@ enum
     ROLL_SHOP,
     ROLL_LOOT,
     ROLL_BOSS,
+    ROLL_CHANT, /* 3e: what the crowd offers to sing */
 };
 
 struct Dice
@@ -226,7 +227,7 @@ struct WantedRun
     u8 step;
     u8 won;
     u8 stop;
-    u8 spare;
+    u8 past; /* who the noble was, PAST_ */
 };
 
 extern struct WantedRun gWantedRun;

@@ -1,0 +1,162 @@
+# Epithets, practice and the team's page: src/deeds.c, src/builds_page.c. At most 34 letters a line
+
+## TEAM_TITLE
+Your team
+
+## TEAM_HELP
+Who everyone was, what the
+crowd calls them, and your
+Chants.
+
+## TEAM_SHOP_HELP
+Names, deeds, pasts and Chants.
+
+## TEAM_NO_NAME
+The crowd has no name for them.
+
+## TEAM_COMMA
+, 
+
+## TEAM_PASTS_HELP
+What fighters share, and its use.
+
+## TEAM_CHANTS_HELP
+What yours do.
+
+## TEAM_NO_CHANTS
+You have none.
+
+## DEEDS_TITLE
+Deeds and names
+
+## DEED_SOON
+Done!
+
+## DEED_OF
+ of 
+
+## PRACTICE_SWORD
+Sword
+
+## PRACTICE_LANCE
+Lance
+
+## PRACTICE_AXE
+Axe
+
+## PRACTICE_BOW
+Bow
+
+## PRACTICE_MAGIC
+Magic
+
+## EPITHET_EARNED
+ is now 
+
+## EPITHET_UNDYING
+the Undying
+
+## DEED_UNDYING
+Down one while under a third left.
+
+## SKILL_UNDYING
+Lives through one killing blow.
+
+## EPITHET_OX
+the Ox
+
+## DEED_OX
+Down an unhurt rival in one go.
+
+## SKILL_OX
+At least 5 damage, whatever armor.
+
+## EPITHET_GIANTSLAYER
+Giantslayer
+
+## DEED_GIANTSLAYER
+Down one two levels higher.
+
+## SKILL_GIANTSLAYER
++4 damage to who has more health.
+
+## EPITHET_PEERLESS
+the Peerless
+
+## DEED_PEERLESS
+Down one with no one else near.
+
+## SKILL_PEERLESS
++15 critical with no ally near.
+
+## EPITHET_GHOST
+the Ghost
+
+## DEED_GHOST
+Attack three times, take no harm.
+
+## SKILL_GHOST
+Rivals miss them more, by 15.
+
+## EPITHET_WALL
+the Wall
+
+## DEED_WALL
+Take five hits and stay up.
+
+## SKILL_WALL
+Takes 3 less after the first hit.
+
+## EPITHET_REAPER
+the Reaper
+
+## DEED_REAPER
+Down two in one turn.
+
+## SKILL_REAPER
+After a down, hits back at all.
+
+## EPITHET_EXECUTIONER
+the Executioner
+
+## DEED_EXECUTIONER
+Finish a captain.
+
+## SKILL_EXECUTIONER
+Captains miss them more, by 15.
+
+## EPITHET_SCAVENGER
+the Scavenger
+
+## DEED_SCAVENGER
+Down one with a weapon you found.
+
+## SKILL_SCAVENGER
++3 damage with weapons they find.
+
+## EPITHET_KIND
+the Kind
+
+## DEED_KIND
+Heal two who are under a third.
+
+## SKILL_KIND
+Who they heal takes 2 less damage.
+
+## EPITHET_CLOSER
+the Closer
+
+## DEED_CLOSER
+Last blow in three bouts running.
+
+## SKILL_CLOSER
++3 damage to the last two rivals.
+
+## EPITHET_BELOVED
+the Beloved
+
+## DEED_BELOVED
+Fall, and be saved by the crowd.
+
+## SKILL_BELOVED
+First down of a bout: 1 more roar.

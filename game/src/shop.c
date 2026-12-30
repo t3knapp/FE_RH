@@ -2,6 +2,8 @@
    docs/arena/RUN.md, Money */
 
 #include "rest.h"
+#include "builds.h"
+#include "chants.h"
 #include "gear.h"
 #include "page.h"
 #include "run.h"
@@ -240,28 +242,32 @@ enum
 {
     BUY,
     SORT,
+    TEAM,
     GO_ON,
     MEND,
+    CHANTS_ROW,
 };
 
 static int Shop_What(int row)
 {
-    if (!IsBigger())
-        return row;
+    static CONST_DATA u8 rows[] = { BUY, SORT, TEAM, GO_ON };
+    static CONST_DATA u8 bigger[] = { BUY, MEND, CHANTS_ROW, SORT, TEAM, GO_ON };
 
-    return row == 0 ? BUY : row == 1 ? MEND : row - 1;
+    return IsBigger() ? bigger[row] : rows[row];
 }
 
 static int Shop_Count(void)
 {
-    return IsBigger() ? 4 : 3;
+    return IsBigger() ? 6 : 4;
 }
 
 static void Shop_Row(int row)
 {
-    static CONST_DATA u16 names[] = { MSG_SHOP_BUY, MSG_SORT_TITLE, MSG_SHOP_GO_ON, MSG_SHOP_MEND };
+    static CONST_DATA u16 names[] = { MSG_SHOP_BUY, MSG_SORT_TITLE, MSG_TEAM_TITLE, MSG_SHOP_GO_ON, MSG_SHOP_MEND,
+        MSG_CHANTS_TITLE };
 
-    if ((Shop_What(row) == MEND && Gear_WornCount() == 0) || (Shop_What(row) == SORT && !Gear_HasAny()))
+    if ((Shop_What(row) == MEND && Gear_WornCount() == 0) || (Shop_What(row) == SORT && !Gear_HasAny())
+        || (Shop_What(row) == CHANTS_ROW && !Chants_ForSale()))
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
 
     Say(names[Shop_What(row)]);
@@ -279,6 +285,12 @@ static void Shop_About(int row)
         break;
     case MEND:
         Say(Gear_WornCount() != 0 ? MSG_SHOP_MEND_HELP : MSG_SHOP_MEND_NONE);
+        break;
+    case TEAM:
+        Say(MSG_TEAM_SHOP_HELP);
+        break;
+    case CHANTS_ROW:
+        Say(Chants_ForSale() ? MSG_CHANT_SHOP_HELP : MSG_CHANT_SHOP_NONE);
         break;
     case GO_ON:
         Say(MSG_SHOP_GO_ON_HELP);
@@ -316,6 +328,16 @@ static int Shop_Pick(ProcPtr proc, int row)
         if (Gear_WornCount() == 0)
             return PAGE_REFUSES;
         Page_Open(&sPageMend, proc);
+        break;
+
+    case TEAM:
+        Team_Open(proc);
+        break;
+
+    case CHANTS_ROW:
+        if (!Chants_ForSale())
+            return PAGE_REFUSES;
+        Chants_Shop(proc);
         break;
 
     case GO_ON:

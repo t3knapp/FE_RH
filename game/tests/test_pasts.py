@@ -1,0 +1,306 @@
+"""Past lives, in the real game: B94. What each past does is in docs/arena/PAST_LIVES.md."""
+
+import unittest
+from typing import Any
+
+from building import AXE_STEEL, LANCE_STEEL, PASTS, SWORD_STEEL, BuildFight, BuildTest
+from resting import Rest, all_rows, pick, wait_page, wait_past
+
+from game import TITLE
+
+FIRST_BLOOD, ALL_BLOOD = 1, 3  # DEMAND_, road.h
+
+
+class Counting(unittest.TestCase):
+    def run_with(self, noble: str) -> BuildFight:
+        """A run with the noble, Orsa and Kesh, on the sand"""
+        fight = BuildFight()
+        self.addCleanup(fight.close)
+        fight.wait(TITLE)
+        fight.start_run(1, "READY")
+        fight.noble_was(noble)
+        for _ in range(60):
+            if fight.find_proc("sProc_Menu"):
+                break
+            fight.wait(10)
+        fight.choose("Fight")
+        fight.wait_for_turn()
+        fight.animations_off()
+        return fight
+
+    def shared(self, fight: BuildFight) -> set[str]:
+        bits = fight.read(fight.place("gPasts") + 1, 1)[0]
+        return {name for i, name in enumerate(PASTS[1:]) if bits >> i & 1}
+
+    def test_b94_two_with_the_same_past_share_it(self) -> None:
+        self.assertEqual(self.shared(self.run_with("SAILOR")), {"SAILOR"})  # with Orsa
+
+    def test_b94_nobody_shares_what_only_one_was(self) -> None:
+        self.assertEqual(self.shared(self.run_with("PRIEST")), set())
+
+
+class Choosing(unittest.TestCase):
+    def test_b94_the_noble_picks_one_of_eight_at_the_start(self) -> None:
+        with Rest.at("PAST", won=0) as game:
+            wait_page(game)
+            self.assertEqual(len(all_rows(game)), 8)
+            pick(game, "Thief")
+            wait_past(game, "PAST")
+            self.assertEqual(game.read(game.place("gPasts"), 1)[0], PASTS.index("THIEF"))
+
+    def test_b94_the_page_of_fighters_says_who_they_were(self) -> None:
+        with Rest.at("FIGHTERS", won=0) as game:
+            seen = wait_page(game)
+            words = {name.capitalize() for name in PASTS[1:]}
+            self.assertEqual(len(words & set(" ".join(seen.about).replace(",", " ").split())), 2, seen)
+
+
+class Soldiers(BuildTest):
+    def test_b94_two_soldiers_hit_harder_where_a_teammate_hit_before(self) -> None:
+        fight = self.duel(LANCE_STEEL, LANCE_STEEL)
+        fight.past("SOLDIER")
+        # Kesh was no soldier, so Teval's place is taken by someone who was: the noble
+        fight.noble_was("SOLDIER")
+        fight.plain("lord", LANCE_STEEL)
+        fight.stand("lord", (4, 5))
+        before = fight.aim("lord", (4, 6), "rival")[0].damage
+        for _ in range(4):
+            fight.press("B", 30)
+        self.attack(fight, "hit", "miss")
+        self.assertEqual(fight.aim("lord", (4, 6), "rival")[0].damage, before + 2)
+        for _ in range(4):
+            fight.press("B", 30)
+        fight.pass_turn("miss", "miss")
+        self.assertEqual(fight.aim("lord", (4, 6), "rival")[0].damage, before, "only this turn")
+
+    def test_b94_with_three_a_lance_beside_the_rival_strikes_too(self) -> None:
+        fight = self.duel(SWORD_STEEL, SWORD_STEEL)
+        fight.past("SOLDIER", big=True)
+        fight.plain("wick", LANCE_STEEL)
+        fight.stand("wick", (4, 6))
+        fight.aim("kesh", (3, 7), "rival")
+        fight.strike("hit", "miss", "hit")
+        self.assertEqual(fight.health("rival"), 40 - 11 - (5 + 10 - 2))
+
+
+class Sailors(BuildTest):
+    def two_rivals(self, **changes: Any) -> BuildFight:
+        fight = self.duel(AXE_STEEL, SWORD_STEEL, more=("rival_blade",), **changes)
+        fight.stand("rival_blade", (5, 7))
+        fight.plain("rival_blade", SWORD_STEEL)
+        return fight
+
+    def test_b94_what_an_axe_has_left_goes_on(self) -> None:
+        fight = self.two_rivals(rival={"health": 4})
+        fight.noble_was("SAILOR")
+        fight.past("SAILOR")
+        fight.stand("orsa", (3, 6))  # Orsa was a sailor
+        fight.plain("orsa", AXE_STEEL)
+        damage = fight.aim("orsa", (4, 6), "rival")[0].damage
+        fight.strike("hit")
+        self.assertEqual(fight.health("rival_blade"), 40 - (damage - 4))
+
+    def test_b94_with_three_every_axe_does_half_beside(self) -> None:
+        fight = self.two_rivals()
+        fight.past("SAILOR", big=True)
+        damage = fight.aim("kesh", (3, 7), "rival")[0].damage
+        fight.strike("hit", "miss")
+        self.assertEqual(fight.health("rival_blade"), 40 - damage // 2)
+
+
+class Duelists(BuildTest):
+    def test_b94_two_duelists_strike_criticals_more_often(self) -> None:
+        fight = self.duel()
+        self.assertEqual(self.difference(fight, lambda: fight.past("DUELIST")), (0, 0, 10))
+
+    def test_b94_with_three_everyone_does_and_duelists_twice_as_much(self) -> None:
+        fight = self.duel()
+        self.assertEqual(self.difference(fight, lambda: fight.past("DUELIST", big=True)), (0, 0, 20))
+        fight = self.duel()
+        fight.plain("wick", SWORD_STEEL)
+        fight.stand("wick", (4, 5))
+        before = fight.aim("wick", (4, 6), "rival")[0].crit
+        for _ in range(4):
+            fight.press("B", 30)
+        fight.past("DUELIST", big=True)
+        self.assertEqual(fight.aim("wick", (4, 6), "rival")[0].crit, before + 10)
+
+    def test_b94_only_with_swords(self) -> None:
+        fight = self.duel(AXE_STEEL)
+        self.assertEqual(self.difference(fight, lambda: fight.past("DUELIST", big=True)), (0, 0, 0))
+
+    def test_b94_with_three_a_sword_critical_knocks_the_weapon_loose(self) -> None:
+        fight = self.duel()
+        fight.past("DUELIST", big=True)
+        self.attack(fight, "hit crit", "miss")
+        self.assertEqual(fight.state("rival", "disarmed"), 1)
+        sand = fight.read(fight.place("gSand"), 14 * 8)
+        self.assertIn(SWORD_STEEL, sand[::8])
+
+
+class Thieves(BuildTest):
+    def drop(self, fight: BuildFight, item: int, at: tuple[int, int]) -> None:
+        fight.write(fight.place("gSand"), bytes([item, 15, *at, 0, 0]))
+
+    def test_b94_a_thief_fights_with_whatever_lies_there(self) -> None:
+        fight = self.duel(SWORD_STEEL)
+        fight.past("THIEF")
+        fight.stand("wick", (4, 4))  # a Trapper, who can use no axe
+        fight.write(fight.unit_address("wick") + 30, bytes(10))
+        self.drop(fight, AXE_STEEL, (4, 6))
+        fight.walk("wick", 4, 6)
+        fight.choose("Take")
+        self.assertIn("Attack", fight.menu())
+
+    def first_hits(self, big: bool, who: str) -> list[tuple[int, int]]:
+        """Damage and critical with a sword off the sand, against one from home"""
+        fight = self.duel()
+        fight.past("THIEF", big=big)
+        fight.plain(who, SWORD_STEEL)
+        fight.stand(who, (4, 4))
+        plain = fight.aim(who, (4, 6), "rival")[0]
+        for _ in range(4):
+            fight.press("B", 30)
+        fight.write(fight.unit_address(who) + 30, bytes(10))
+        self.drop(fight, SWORD_STEEL, (4, 6))
+        fight.walk(who, 4, 6)
+        fight.choose("Take")
+        fight.choose("Attack")
+        fight.press("A", 30)
+        seen = [fight.forecast()[0]]
+        fight.strike("hit", "miss")
+        fight.pass_turn("miss", "miss", "miss")
+        seen.append(fight.aim(who, (4, 6), "rival")[0])
+        return [(s.damage - plain.damage, s.crit - plain.crit) for s in seen]
+
+    def test_b94_the_first_hit_with_it_is_stronger(self) -> None:
+        self.assertEqual(self.first_hits(big=False, who="wick"), [(5, 20), (0, 0)])
+
+    def test_b94_with_three_for_everyone(self) -> None:
+        self.assertEqual(self.first_hits(big=True, who="orsa"), [(5, 20), (0, 0)])
+        self.assertEqual(self.first_hits(big=False, who="orsa"), [(0, 0), (0, 0)])
+
+    def test_b94_with_three_from_two_tiles_away(self) -> None:
+        fight = self.duel()
+        self.drop(fight, AXE_STEEL, (2, 5))
+        fight.walk("kesh", 2, 7)
+        self.assertNotIn("Take", fight.menu())
+        fight.press("B", 30)
+        fight.press("B", 30)
+        fight.past("THIEF", big=True)
+        fight.walk("kesh", 2, 7)
+        fight.choose("Take")
+        self.assertIn(AXE_STEEL, [item for item, _ in fight.unit("kesh").items])
+
+
+class Brawlers(BuildTest):
+    def bonus(self, big: bool, who: str, health: int) -> int:
+        fight = self.duel()
+        fight.plain(who, SWORD_STEEL, health=health)
+        fight.stand(who, (4, 5))
+        before = fight.aim(who, (4, 6), "rival")[0].damage
+        for _ in range(4):
+            fight.press("B", 30)
+        fight.past("BRAWLER", big=big)
+        return fight.aim(who, (4, 6), "rival")[0].damage - before
+
+    def test_b94_two_brawlers_hit_harder_under_half_health(self) -> None:
+        self.assertEqual([self.bonus(False, "orsa", h) for h in (19, 20)], [5, 0])
+
+    def test_b94_with_three_everyone_does_under_three_quarters(self) -> None:
+        self.assertEqual([self.bonus(True, "wick", h) for h in (29, 30)], [5, 0])
+        self.assertEqual(self.bonus(False, "wick", 19), 0)
+
+
+class Priests(BuildTest):
+    def pay(self, big: bool) -> BuildFight:
+        """An encore, for 3 roar. The noble was a priest and Orsa not."""
+        fight = self.duel()
+        fight.noble_was("PRIEST")
+        fight.past("PRIEST", big=big)
+        for who in ("lord", "orsa"):
+            fight.set(who, health=10, max_health=30)
+        fight.roar = 6
+        self.attack(fight, "miss", "miss")
+        fight.point(*fight.unit("kesh").at)
+        fight.press("A", 40)
+        fight.choose("Encore")
+        fight.settle()
+        return fight
+
+    def test_b94_priests_heal_when_roar_is_paid(self) -> None:
+        fight = self.pay(big=False)
+        self.assertEqual((fight.health("lord"), fight.health("orsa")), (22, 10))
+
+    def test_b94_with_three_everyone_heals_and_is_guarded(self) -> None:
+        fight = self.pay(big=True)
+        self.assertEqual((fight.health("lord"), fight.health("orsa")), (22, 22))
+        with_it = fight.aim("kesh", (3, 7), "rival")[1].damage
+        for _ in range(4):
+            fight.press("B", 30)
+        fight.pass_turn("miss", "miss")
+        self.assertEqual(
+            fight.aim("kesh", fight.unit("kesh").at, "rival")[1].damage, with_it + 3, "until our next turn"
+        )
+
+
+class Performers(BuildTest):
+    def cheer(self, fight: BuildFight, who: str, *dice: str) -> int:
+        """How the roar changes with one attack"""
+        fight.roar = 3
+        fight.attack(who, (4, 6), "rival", *dice)
+        return fight.roar - 3
+
+    def stage(self, health: int = 40) -> BuildFight:
+        """The noble was a performer and Orsa not. Both stand by."""
+        fight = self.duel(rival={"health": health})
+        fight.noble_was("PERFORMER")
+        fight.past("PERFORMER")
+        for who, at in (("lord", (4, 5)), ("orsa", (3, 5))):
+            fight.plain(who, SWORD_STEEL)
+            fight.stand(who, at)
+        return fight
+
+    def test_b94_the_first_critical_pays_one_more(self) -> None:
+        fight = self.stage()
+        self.assertEqual(self.cheer(fight, "lord", "hit crit", "miss"), 2)
+        fight.set("rival", health=40)
+        fight.pass_turn("miss", "miss", "miss")
+        self.assertEqual(self.cheer(fight, "lord", "hit crit", "miss"), 1)
+
+    def test_b94_the_first_down_pays_one_more(self) -> None:
+        self.assertEqual(self.cheer(self.stage(health=1), "lord", "hit"), 2)
+
+    def test_b94_only_for_a_performer(self) -> None:
+        self.assertEqual(self.cheer(self.stage(health=1), "orsa", "hit"), 1)
+
+
+class Scholars(unittest.TestCase):
+    def test_b94_a_scholars_level_comes_after_fights_3_and_6(self) -> None:
+        """The noble was a scholar, and Kesh too. Orsa wasn't."""
+        for won, expected in ((2, 0), (3, 1), (4, 0), (6, 1), (8, 0)):
+            with self.subTest(won), Rest.at("LEVEL", won=won, past=PASTS.index("SCHOLAR")) as game:
+                wait_page(game, "stronger")
+                lord, orsa, kesh = (game.read(game.unit_address(who) + 8, 1)[0] for who in ("lord", "orsa", "kesh"))
+                self.assertEqual((lord, kesh, orsa), (2 + expected, 2 + expected, 2))
+
+
+class SecondDemand(BuildTest):
+    def demands(self, big: bool) -> tuple[int, int]:
+        """What the crowd wants after its first demand was met by turn 2, and the roar that paid"""
+        fight = self.duel(more=("rival_blade",), rival={"health": 1})
+        fight.stand("rival_blade", (12, 8))
+        fight.write(fight.place("gDemand"), bytes([FIRST_BLOOD, 0]))
+        if big:
+            fight.past("PERFORMER", big=True)
+        fight.roar = 3
+        self.attack(fight, "hit")
+        return fight.read(fight.place("gDemand"), 1)[0], fight.roar - 3
+
+    def test_b94_with_three_performers_the_crowd_wants_more(self) -> None:
+        self.assertEqual(self.demands(big=False), (0, 3))
+        self.assertEqual(self.demands(big=True), (ALL_BLOOD, 3))
+
+
+if __name__ == "__main__":
+    unittest.main()

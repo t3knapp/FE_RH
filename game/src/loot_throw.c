@@ -38,6 +38,17 @@ s8 Throw_CanLand(int x, int y)
         && Sand_At(x, y) == NULL;
 }
 
+s8 Throw_HasRoom(void)
+{
+    int i;
+
+    for (i = 0; i < MOST_THROWN; i++)
+        if (gThrown[i].item == 0)
+            return TRUE;
+
+    return FALSE;
+}
+
 void Throw_At(int x, int y, int item, int from)
 {
     int i;
@@ -98,7 +109,7 @@ void Throw_SeesRoar(const u8 * roar)
 {
     int x, y, count = 0, pick;
 
-    if (*roar < ROAR_GIFT || sGiftGiven)
+    if (*roar < ROAR_GIFT || sGiftGiven || !Throw_HasRoom())
         return;
 
     for (y = 0; y < gBmMapSize.y; y++)
