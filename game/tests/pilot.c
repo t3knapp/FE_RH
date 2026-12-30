@@ -5,6 +5,7 @@
    a person looks at who could hit them back on the other side's turn, and minds losing someone for good. */
 
 #include "crowd.h"
+#include "bosses.h"
 
 #define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
 #define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
@@ -163,6 +164,27 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
         }
 
     return best;
+}
+
+/* The road says it before anyone fights them: a Twin gets up again unless both are down. So whoever is worn down waits
+   until the other one is, too. */
+bool8 Pilot_Leaves(struct Unit * target)
+{
+    int i;
+
+    if (!Twin_Is(target->pCharacterData->number) || target->curHP * 3 > target->maxHP)
+        return FALSE;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+    {
+        struct Unit * other = GetUnit(i);
+
+        if (OnTheSand(other) && other->index != target->index && Twin_Is(other->pCharacterData->number)
+            && other->curHP * 3 > other->maxHP)
+            return TRUE;
+    }
+
+    return FALSE;
 }
 
 /* measure.py's drink() asks the same */

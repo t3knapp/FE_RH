@@ -5,15 +5,16 @@ python3 game/tests/whole_runs.py path/to/game.gba [runs for each house, 12] [the
 python3 game/tests/whole_runs.py add [file, build/measure/whole.jsonl]      adds up what was played
 
 The player is measure.py's: it weighs attacks by the game's own sums, keeps out of reach, drinks, heals and buys
-encores. Between bouts it goes where there is the least danger, fills the team, trains, patches up and buys weapons, and
-leaves every choice of class, name and pack to chance. It never uses a class's commands, tricks, charms, traps or the
-floor, so a person should win more. The Warlord stays at three people, or as many as ROAR_WARLORDS says, for each empty
-place makes the noble stronger. All houses play the same seeds.
+encores. Between bouts it goes where there is the least danger, fills the team, trains, patches up and sees to it that
+nobody runs out of weapons, and leaves every choice of class, name and pack to chance. It never uses a class's commands,
+tricks, charms, traps or the floor, so a person should win more. The Warlord stays at three people, or as many as
+ROAR_WARLORDS says, for each empty place makes the noble stronger. All houses play the same seeds.
 """
 
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -21,16 +22,22 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from keeping import kind_of
 from measure import PLACE, STOP, Days, Pilot, add_up, build, constants, describe, item_names
 from random_fights import Oddity
-from resting import Page
+from resting import Page, page
 
-from game import HERE, HOUSES, TITLE, Unit
+from game import HERE, HOUSES, TITLE, Unit, constant, symbol
 
 FOUND = Path(os.environ.get("ROAR_FOUND", PLACE / "whole.jsonl"))
 ORDER = ("WARLORD", "STANDARD_BEARER", "BEASTMASTER", "CROWDPLEASER")
 BOUTS = 9
 GUARDS = "CROWDPLEASER"
+STEEL_PRICE, ENOUGH_BLOWS = 5, 9
+BASICS = (  # always for sale, at the end of the list
+    *("VULNERARY", "SWORD_STEEL", "LANCE_STEEL", "AXE_STEEL", "BOW_STEEL"),
+    *("ANIMA_FIRE", "LIGHT_LIGHTNING", "DARK_FLUX", "STAFF_HEAL"),
+)
 
 
 class WholePilot(Pilot):
@@ -59,12 +66,29 @@ class WholeDays(Days):
         self.house = house
         self.most = int(os.environ.get("ROAR_WARLORDS", "3")) if house == "WARLORD" else 4
         self.titles: Counter[str] = Counter()
+        self.want: tuple[int, int] | None = None  # whose hands are nearly empty, and the row of what they need
+        self.rounds = 0  # in one shop
 
     def on(self, seen: Page) -> None:
         game, title = self.game, seen.title
         self.titles[f"{game.step}: {title}"] += 1
         team = list(game.units("blue"))
-        if game.step == "HOUSE":
+        if title.startswith("The shop"):
+            self.want = self.worn_out() if game.coins >= STEEL_PRICE and self.rounds < 4 else None
+            if self.want:
+                self.rounds += 1
+                self.pick(seen, 0)
+            else:
+                super().on(seen)
+        elif title.startswith("Buy") and self.want:
+            self.pick(seen, seen.count - len(BASICS) + self.want[1])
+        elif title.startswith("Who takes it") and self.want:
+            self.move_to(self.want[0])
+            self.want = None
+            game.press("A", 8)
+        elif title.startswith("What makes room"):
+            self.pick(seen, self.least_left(seen))
+        elif game.step == "HOUSE":
             self.pick(seen, HOUSES.index(self.house) - 1)
         elif title.startswith("Take"):
             taken = game.read(game.place("gOffers") + 7, 1)[0]
@@ -78,6 +102,34 @@ class WholeDays(Days):
         else:
             super().on(seen)
 
+    def worn_out(self) -> tuple[int, int] | None:
+        """Whoever has the fewest blows left, if that isn't enough for the next bouts"""
+        game, least, found = self.game, ENOUGH_BLOWS, None
+        for place, unit in enumerate(game.units("blue")):
+            if kind_of(unit.job):  # claws last
+                continue
+            weapons = [(item, uses) for item, uses in unit.items if game.usable(unit, item)]
+            blows = sum(uses for _, uses in weapons)
+            fits = [row for row, item in enumerate(BASICS) if row and game.usable(unit, constant(f"ITEM_{item}"))]
+            if blows < least and fits:
+                kinds = [self.type_of(item) for item, _ in weapons]
+                same = [row for row in fits if self.type_of(constant(f"ITEM_{BASICS[row]}")) in kinds]
+                least, found = blows, (place, (same or fits)[0])
+        return found
+
+    def type_of(self, item: int) -> int:
+        return self.game.read(symbol("gItemData") + item * 36 + 7, 1)[0]
+
+    def least_left(self, seen: Page) -> int:
+        """The row of what is nearly used up"""
+        left = []
+        for row in range(seen.count):
+            self.move_to(row)
+            now = page(self.game)
+            found = re.search(r"Uses (\d+)", " ".join(now.about)) if now else None
+            left.append(int(found[1]) if found else 99)
+        return left.index(min(left))
+
     def on_the_road(self) -> None:
         """The least danger, and whatever is won there"""
         game = self.game
@@ -90,6 +142,7 @@ class WholeDays(Days):
         if shown[0] not in open_now or dangers[shown[0]] > min(dangers[i] for i in open_now):
             game.press("D", 8)
             return
+        self.rounds = 0
         self.arena, _, self.danger, _, _, _, self.kind, _ = shown[4 + shown[0] * STOP :][:STOP]
         game.press("A", 8)
 

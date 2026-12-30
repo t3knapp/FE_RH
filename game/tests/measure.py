@@ -48,7 +48,9 @@ def swapped_rivals(source: str) -> str:
         ("#include \"cp_common.h\"\n",
          "#include \"cp_common.h\"\n#include \"crowd.h\"\n#include \"bm.h\"\n#include \"floor.h\"\n"
          "#define FACTION_BLUE 0x80\n#undef FACTION_RED\n#define FACTION_RED 0\n"
-         "static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced);\n"),
+         "static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced);\n"
+         "bool8 Pilot_Leaves(struct Unit * target);\n"),
+        ("if (!OnTheSand(target) || (lured", "if (!OnTheSand(target) || Pilot_Leaves(target) || (lured"),
         ("#define BEING_FELLED 1200", "#define BEING_FELLED 2500"),
         ("#define HURT_PERCENT 60", "#define HURT_PERCENT 100"),
         ("Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))",
