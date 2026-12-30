@@ -262,7 +262,8 @@ class Runs(Traveller):
                 elif found and not game.map_is_up():
                     break
                 else:
-                    game.wait(3) if found else game.press("A", 10)
+                    # past the closing words, but an A any later could close the page that is on its way
+                    game.press("A", 10) if game.message in ("FREE", "BOUT_LOST") else game.wait(3)
         if len(found) != len(wanted) or not all(want in title for want, title in zip(wanted, found, strict=True)):
             raise Oddity(f"the last pages were {found}")
         game.wait(400)

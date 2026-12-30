@@ -43,3 +43,9 @@ The report is in pull request 52, and these are its numbers.
   - "During 'The captain kneels' the other units vanish" (finding 3). We could not make it happen: about 16 set-ups by hand (with and without battle scenes, on either side's turn, a charge that fells the captain first or second, on the Fire Lanes, the captain last), and 155 times in whole runs with the scenes off. Everyone stayed. The tester's picture (wave-4-08) shows only the one who had moved.
   - "Train" stays in the list of a rest, in gray, when nobody can train.
   - After the page about freedom comes "Choose your house" at once, without the title screen.
+
+## From the review of join 5
+
+- **A quick A can close the page about what became of everyone** before it is read. A short wait before it takes a button would help. The script that plays runs in a row met it once.
+- **A "first run" means two things.** The fixed bosses go by runs begun, patrons and the first Chant by runs that counted. Give up the very first run before a win, and the next one has random bosses but still no patrons.
+- **No test reads the last pages of a team of five** for lines that are too long.

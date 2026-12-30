@@ -318,12 +318,14 @@ class Traveller(Player):
         if seen.title in BEFORE_LEVELS:  # a press of the fight went on to here, past the page before
             self.seen["the closing page went by"] += 1
             seen = None
-        if seen and ("free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game)):
+        team = len(list(game.units("blue")))
+        rows = team + (game.call("Dead_Count") & 0xFF)  # those who died on the way are behind the team
+        if seen and ("free" not in seen.title or seen.count != rows or too_long(game)):
             raise Oddity(f"the last page is {seen}")
         game.wait(60)
         game.screenshot(f"free_{self.seed}")
-        if seen and seen.count > 1:  # then who enters the hall (B39)
-            entered = game.known().heroes[: seen.count - 1]
+        if seen and team > 1:  # then who enters the hall (B39)
+            entered = game.known().heroes[: team - 1]
             if not {hero.person for hero in entered} <= {unit.person for unit in game.units("blue")}:
                 raise Oddity(f"in the hall are {entered}")
         for _ in range(60):

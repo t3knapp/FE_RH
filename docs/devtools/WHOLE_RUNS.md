@@ -60,6 +60,43 @@ Fixes 4 changed rules but no strengths: rivals hold back on turn 1, a run begins
 
 *Before: seeds 700 to 723. After: the same, and 800 to 823, which nothing was decided on. Three small repairs to the turn 1 rule (healers, a second weapon, longer reach) came between those two sets.*
 
+## With unlocks, the hall, patrons and quarters
+
+Version 0.6 has all of version 1 in it (join 5). What was asked: do these change how many whole runs are won?
+
+| Whole runs won | | In % |
+|---|---|---|
+| Everything unlocked, no deals | 20 of 48 | 42% (±14) |
+| The same runs, every deal taken | 14 of 47 | 30% (±13) |
+| A player's very first run (Warlord only, most things locked) | 7 of 24 | 29% (±18) |
+| **Everything together with Fixes 4:** everything unlocked, no deals | **18 of 48** | **38%** (±14) |
+| Everything together with Fixes 4: a very first run | 4 of 16 | 25% (±21) |
+
+- **The usual strengths stay.** All of these are around 1 in 3, and none is clearly apart from it.
+- **Taking every deal costs a little.** Of the 47 seeds played both ways, 8 were won only without deals and 2 only with them. That is what a catch should do. The Old General (someone sits out) was the hardest promise: 15 of 25 such bouts were won. The others were won 72% to 100% of the time, with 11 to 25 bouts each.
+- **By house with everything in:** Warlord 6 of 12, Standard Bearer 5, Beastmaster 4, Crowdpleaser 3.
+
+### Blood bouts after the first circuit were a wall
+
+| Blood bouts won | First circuit | Second | Third |
+|---|---|---|---|
+| Going to every blood bout, before | 41 of 60 | 7 of 31 | 0 of 5 |
+| Going only from the second circuit on, before (114, 130) | | 10 of 20 | 1 of 8 |
+| Tried: 96 for the team, 112 for the captain | | 15 of 15 | 9 of 9 |
+| Tried: 104 and 120 | | 13 of 15 | 6 of 10 |
+| **Now: 106 and 122** | | **13 of 15** | **8 of 15** |
+
+None of the 64 runs that went to every blood bout reached freedom. Everyone in such a bout had 14% better numbers and the captain another 30%, in every circuit. Later on the bouts are harder anyway, and teams have a trait on top. So from the second circuit on it is now 6% and 22%. That gives 21 of 30 (70%, ±16), about what the first circuit has (68%). The first circuit is as it was.
+
+**Someone from the hall** leads a blood bout in about 1 run in 3, so whole runs hardly show what they do: 0 of 3 won here, in one of which the ordinary captain won too. The better number is from piece 5b: 8 of 24 against a champion, 14 of 24 of the same bouts against an ordinary captain. That was in the first circuit.
+
+### How it was measured
+
+- **Control:** seeds 0 to 11 for each house, once without deals and once with all of them, everything else the same. A first run is seeds 0 to 23. The runs with Fixes 4 in are seeds 500 to 515, which nothing was tuned on.
+- **For blood bouts:** Warlord and Standard Bearer, seeds 0 to 15, only those two numbers changed. The sets for the older numbers and the two tries were stopped once the order was clear, after 18 to 23 of 32 runs. The last row is seeds 500 to 515, with Fixes 4 in.
+- **What counts as balanced:** about 1 whole run in 3. For a blood bout about two of three, for it can be avoided and pays the best pack.
+- **Blind spots:** the player takes all deals or none, where a person picks the good ones. It doesn't choose its quarters for a reason. A first run was only played as a Warlord with three people, for that is the only house open then. Third-circuit blood bouts are few, 15 at the new numbers.
+
 ## Method
 
 - **The player** is the one from [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md): it weighs every attack by the game's own sums, keeps out of reach when hurt, drinks, heals and buys encores. New for whole runs: it goes where there is the least danger, sees to it that nobody runs out of weapons, brings both Twins down together, and minds the roar when it is the Crowdpleaser's life.
@@ -82,4 +119,4 @@ Fixes 4 changed rules but no strengths: rivals hold back on turn 1, a run begins
 - **It always takes the safest road,** so blood bouts are hardly in here.
 - **The Old Champion isn't in here:** that needs a won run on record, and [BOSS_FIGHTS.md](BOSS_FIGHTS.md) has them.
 - **Late bouts are only seen by teams that got there,** which are the better ones. So a win rate for bout 8 isn't comparable with one for bout 2.
-- **Nothing is unlocked or locked yet,** so all 24 fighters and all items turn up from the first run.
+- **The two older sections had no locks,** so all 24 fighters and all items turned up from the first run.

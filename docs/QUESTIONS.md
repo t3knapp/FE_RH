@@ -528,7 +528,7 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | The Physician's promise when the crowd lets someone live | Broken. Falling is falling | "Nobody falls" is the promise | Easy |
 | The Censor wants the roar under 5. When? | Only as the bout ends. So spending roar at the end helps | Otherwise one good turn would ruin it | Easy |
 | Who sits out for the Old General? | You choose, but never the noble. They still get their level | Sitting out is the cost. Falling behind for good would be too much | Easy |
-| Are the prizes the right size? | Not simulated. The computer player always says no to a deal | We had no numbers for deals in the simulator | Medium: measure runs that take every deal |
+| Are the prizes the right size? | Measured since, see Join 5: a computer player that takes every deal wins 14 of 47 whole runs, and 20 of 47 without any | Each deal has a catch, and some are better turned down | Easy: the prizes are numbers |
 | When do quarters open, and which? | All five at once, after your first won run | The design says that they wait for the first win, and no more | Easy: a row for each in the list of locks |
 | The quarters called Whetstone | Now "Grindstone" | There is an item called Whetstone already | Easy |
 | Does the grindstone mend a relic for free? | Relics never wear, so there is nothing to mend. Anything else, yes, even the dearest | One weapon at each shop, whichever you like | Easy |
@@ -539,3 +539,13 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Which patrons stay away from the Crowdpleaser? | The Physician and the Censor | There the roar is everyone's health, and nobody falls | Easy |
 
 ## Join 5
+
+The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their margins and blind spots.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Do unlocks, patrons and the hall change how many runs are won? | Not enough to change the usual strengths. With everything in, 18 of 48 runs are won. A very first run was won 7 times in 24, and 4 in 16 with the last fixes | "Yeah 1/3 sounds okay for now" | Easy: the same strengths as in join 4 |
+| How hard is a blood bout after the first circuit? | Everyone in it is 6% stronger, and the captain another 22%. It was 14% and 30%, as in the first circuit | The computer player won 11 of 28 there, and not one of 64 runs that went for blood in every circuit. Now it wins 21 of 30, about as often as in the first circuit (41 of 60) | Easy, two numbers |
+| Where does someone from the hall wait in a Crowdpleaser's run? | In the second or third circuit, never the first | They wait in a blood bout, and that house has none in its first circuit since Fixes 4 | Leave it, unless that blood bout comes back |
+| Your save from version 0.5 | It loads, and what it counted stays. A run you were in the middle of starts over, and houses, classes and items are locked until you earn them | A run in progress has another shape now. Nothing was locked in 0.5, so there was nothing to keep | Leave it |
+| **We changed older tests again** | The Merchant's test keeps the captain on the sand, for in a captain's bout it was over without them. The test of later blood bouts knows their new number | One stood on a bout that the road no longer deals there, the other followed a number. Neither checks less than before | Say so if you want to be asked after all |
