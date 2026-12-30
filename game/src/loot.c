@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "weapons.h"
 #include "collector.h"
 #include "bm.h"
 #include "bmitem.h"
@@ -128,12 +129,15 @@ void Sand_SeesFall(struct Fall * fall)
     if (!ours && Captain_Is(unit))
         return;
 
+    if (Fighter_Of(unit)->disarmed) /* theirs lies there already */
+        Weapon_LoseStandIn(unit);
+
     for (i = 0; i < UNIT_ITEM_COUNT && unit->items[i] != 0; )
     {
         int item = unit->items[i];
 
         if ((ours && !(GetItemAttributes(item) & IA_WEAPON))
-            || !Sand_Drop(unit->xPos, unit->yPos, item,
+            || !Sand_Drop(unit->xPos, unit->yPos, ours ? item : Weapon_AsLoot(item),
                 ours && Collector_TakesBack(unit, item) ? FROM_COLLECTORS_CROWD : FROM_FALLEN, ours ? unit->index : 0))
         {
             i++;
@@ -246,7 +250,14 @@ void Sand_SaysGot(ProcPtr proc, int item)
     NewPopup_Simple(PopupScr_GotItem, POPUP_FRAMES, 0, proc);
 }
 
-/* Everyone's move ends here. Rivals only care for gifts. */
+/* Whoever lost their weapon goes for any that they can fight with. */
+static s8 IsMissed(struct Unit * unit, struct OnSand * thing)
+{
+    return UNIT_FACTION(unit) == FACTION_RED && Fighter_Of(unit)->disarmed
+        && (GetItemAttributes(thing->item) & IA_WEAPON) && Gear_CanUse(unit, thing->item);
+}
+
+/* Everyone's move ends here. Rivals only care for gifts, unless they have lost their weapon. */
 void Sand_SeesMoveEnd(ProcPtr proc)
 {
     struct SandEnd end;
@@ -266,10 +277,22 @@ void Sand_SeesMoveEnd(ProcPtr proc)
     end.handled = FALSE;
     Tell_sand_end(&end);
 
-    if (end.handled || GetUnitItemCount(unit) == UNIT_ITEM_COUNT)
+    if (end.handled)
         return;
 
     item = end.thing->item;
+
+    if (IsMissed(unit, end.thing))
+    {
+        Weapon_LoseStandIn(unit);
+        Fighter_Of(unit)->disarmed = FALSE;
+        Sand_Give(unit, end.thing);
+        Sand_SaysTaken(proc, unit, item);
+        return;
+    }
+
+    if (GetUnitItemCount(unit) == UNIT_ITEM_COUNT)
+        return;
 
     if (UNIT_FACTION(unit) == FACTION_BLUE)
     {
@@ -283,17 +306,22 @@ void Sand_SeesMoveEnd(ProcPtr proc)
     }
 }
 
-/* With nobody to attack, a rival goes for a gift in reach. */
+/* With nobody to attack, a rival goes for a gift in reach, or for a weapon if theirs is gone. */
 void Sand_TemptsRival(struct Errand * errand)
 {
     int i;
 
-    if (errand->found || GetUnitItemCount(errand->unit) == UNIT_ITEM_COUNT)
+    if (errand->found)
         return;
 
     for (i = 0; i < MOST_SAND; i++)
     {
-        if (gSand[i].item != 0 && gSand[i].from == FROM_GIFT && Rival_CanStopAt(errand->unit, gSand[i].x, gSand[i].y))
+        if (gSand[i].item == 0)
+            continue;
+
+        if ((IsMissed(errand->unit, &gSand[i])
+                || (gSand[i].from == FROM_GIFT && GetUnitItemCount(errand->unit) != UNIT_ITEM_COUNT))
+            && Rival_CanStopAt(errand->unit, gSand[i].x, gSand[i].y))
         {
             errand->found = TRUE;
             errand->x = gSand[i].x;

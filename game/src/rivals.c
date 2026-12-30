@@ -522,6 +522,6 @@ void Rivals_Decide(void)
     }
 
     Walk(gActiveUnit, &plan);
-    Fighter_Of(gActiveUnit)->braced = TRUE;
+    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid;
     AiSetDecision(plan.x, plan.y, AI_ACTION_NONE, 0, 0, 0, 0);
 }

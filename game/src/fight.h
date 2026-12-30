@@ -15,7 +15,7 @@ struct Fighter
     u8 hasHitBack; /* 1a. During the other side's turn that is on */
     u8 disarmed;   /* 1a. Their weapon was knocked loose */
     u8 held;       /* 1c. Turns of their own that they still can't move. Set it with Trouble_Give, trouble.h */
-    u8 wounded;    /* 1b. Fell, and the crowd let them live */
+    u8 wounded;    /* 1b. Fell, and the crowd let them live. WOUNDED_BUT_SAVED: Latona did, and they start afresh */
     u8 owes;       /* 2c. A captain the player once spared: the first of ours they bring down lives */
     u8 snares;     /* 1c. How many caught them this bout */
     u8 fellX;      /* 1b. One more than where they fell, for the mark there. 0 while they stand */
@@ -29,13 +29,17 @@ struct Fighter
     u8 blinded : 2;
     u8 lured : 2;
     u8 singed : 1;
+    u8 slowed : 2; /* 3c, both of these as held is: turns of their own that they walk half as far, */
+    u8 bitten : 1; /* 3c. Nidhogg has hit them */
     u8 burnedBy; /* unit numbers, 0 for nobody */
     u8 luredBy;
     u8 element : 2; /* ELEMENT_ on their weapon, for so many hits */
     u8 elementHits : 2;
+    u8 solid : 2; /* 3c. and turns of their own that they lose, frozen solid */
     u8 elementBy;
 };
 
+#define WOUNDED_BUT_SAVED 2
 #define MOST_FIGHTERS 10 /* on a side */
 
 /* Never NULL. A unit past the last of its side shares the last place, so no fight may have more. */

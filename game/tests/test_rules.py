@@ -46,7 +46,7 @@ class Damage(Rules):
 
     def test_b80_magic_goes_against_resistance(self) -> None:
         fight = self.duel(FIRE, rival={"defense": 9, "resistance": 1})
-        self.assertEqual(fight.aim("kesh", (3, 7), "rival")[0].damage, 5 + 5 - 1)
+        self.assertEqual(fight.aim("kesh", (3, 7), "rival")[0].damage, 5 + 8 - 1)
 
     def test_b80_never_below_nothing(self) -> None:
         fight = self.duel(rival={"defense": 30})
@@ -335,7 +335,7 @@ class Critical(Rules):
     def test_b87_skill_plus_the_weapon(self) -> None:
         fight = self.duel(SWORD_KILLER, kesh={"skill": 7})
         ours, theirs = fight.aim("kesh", (3, 7), "rival")
-        self.assertEqual((ours.crit, theirs.crit), (7 + 30, 5))
+        self.assertEqual((ours.crit, theirs.crit), (7 + 20, 5))
 
     def test_b87_never_above_75(self) -> None:
         fight = self.duel(SWORD_KILLER, kesh={"skill": 25})

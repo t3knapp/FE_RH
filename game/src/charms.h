@@ -33,6 +33,7 @@ struct GoesOn
     ProcPtr proc; /* the player's turn, to jump in with Proc_Goto */
     struct Unit * unit;
     u8 goesOn;
+    u8 isOver; /* nobody does, riders neither */
 };
 
 /* Whether anyone on the team would get something out of this charm. For whatever offers one. */

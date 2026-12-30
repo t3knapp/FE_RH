@@ -297,7 +297,7 @@ void Hand_GoesOn(struct GoesOn * ask)
     struct Unit * unit = ask->unit;
     int action = gActionData.unitActionType;
 
-    if (ask->goesOn || (action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !Charm_HasSpareHand(unit))
+    if (ask->goesOn || ask->isOver || !IsOnTheSand(unit) || (action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !Charm_HasSpareHand(unit))
         return;
 
     Charm_UseSpareHand(unit);
@@ -320,10 +320,10 @@ bool Someone_GoesOn(ProcPtr proc)
 
     ask.proc = proc;
     ask.unit = gActiveUnit;
-    ask.goesOn = FALSE;
+    ask.goesOn = ask.isOver = FALSE;
 
-    if (IsOnTheSand(gActiveUnit) && !ShouldCallEndEvent())
+    if (!ShouldCallEndEvent())
         Tell_goes_on(&ask);
 
-    return ask.goesOn || Old_TryMakeCantoUnit(proc);
+    return ask.goesOn || (!ask.isOver && Old_TryMakeCantoUnit(proc));
 }

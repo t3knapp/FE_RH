@@ -1,0 +1,8 @@
+# relics.c. crowd.c asks about Latona, rules.c about Siegmund, crowd_crit.c forgets a choice for Ivaldi
+listen strike Relics_SeeStrike 70 # when everyone has judged the blow itself
+listen strike Wind_SeesStrike
+listen blow Relics_ChangeBlow
+listen bout_begin Relics_BoutBegins 10
+listen acted Wind_Blows 90 # last: the player chooses
+listen goes_on Wind_Carries 40
+unit_command gAllInCommand 12

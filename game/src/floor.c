@@ -195,6 +195,9 @@ static void ListPillars(void)
 
 static u8 CanPush(const struct MenuItemDef * def, int number)
 {
+    if (gActiveUnit->state & US_CANTOING)
+        return MENU_NOTSHOWN;
+
     ListPillars();
     return GetSelectTargetCount() != 0 ? MENU_ENABLED : MENU_NOTSHOWN;
 }

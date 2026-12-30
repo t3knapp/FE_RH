@@ -7,6 +7,7 @@
    The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
 
 #include "rules.h"
+#include "relics.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bmitem.h"
@@ -62,7 +63,8 @@ void Rules_Sums(struct BattleUnit * bu, struct BattleUnit * other)
     bu->battleSilencerRate = 0;
 }
 
-/* The original's rules, and one of ours: nobody draws a bow with one good hand. */
+/* The original's rules, and two of ours: nobody shoots or casts with their weapon on the sand, and whoever is frozen
+   solid does nothing in a turn of their own. */
 s8 Rules_CanUse(struct Unit * unit, int item)
 {
     static CONST_DATA u32 locks[][2] = {
@@ -74,8 +76,14 @@ s8 Rules_CanUse(struct Unit * unit, int item)
     if (item == 0 || !(traits & IA_WEAPON))
         return FALSE;
 
-    if (GetItemType(item) == ITYPE_BOW && (unit->index & 0x3F) != 0 && Fighter_Of(unit)->disarmed)
-        return FALSE;
+    if ((unit->index & 0x3F) != 0)
+    {
+        if (Fighter_Of(unit)->disarmed && (GetItemType(item) == ITYPE_BOW || (traits & IA_MAGIC)))
+            return FALSE;
+
+        if (Fighter_Of(unit)->solid && UNIT_FACTION(unit) == gPlaySt.faction)
+            return FALSE;
+    }
 
     for (i = 0; i < ARRAY_COUNT(locks); i++)
         if ((traits & locks[i][0]) && !(UNIT_CATTRIBUTES(unit) & locks[i][1]))
@@ -186,7 +194,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 {
     struct Blow blow;
     struct Strike * strike;
-    int hpBefore = to->unit.curHP;
+    int hpBefore = to->unit.curHP, item = ITEM_INDEX(from->weapon); /* it may break */
     int full = 0, shared = 0;
     int element = ELEMENT_NONE;
     s8 landed, crit = FALSE, unbalances, endured = FALSE;
@@ -271,9 +279,9 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         strike->paidCrit = blow.paidCrit;
         strike->hittingBack = from == &gBattleTarget;
         strike->felled = to->unit.curHP == 0;
+        strike->item = item;
         strike->element = element;
         strike->endured = endured;
-        strike->item = GetItemIndex(from->weaponBefore);
         strike->full = full;
         strike->fromHealth = from->unit.curHP;
         strike->toHealth = hpBefore;
@@ -392,6 +400,16 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     struct Fighter actorBefore, targetBefore;
     struct Fighter * actorNow = Fighter_Of(actor);
     struct Fighter * targetNow = target != NULL ? Fighter_Of(target) : NULL;
+    s8 always = FALSE;
+
+    gSecondStrike.count = 0;
+
+    if (target != NULL && Relic_AlwaysHitsBack(&gBattleTarget))
+    {
+        gBattleTarget.weapon = gBattleTarget.weaponBefore;
+        gBattleTarget.canCounter = TRUE;
+        always = TRUE;
+    }
 
     ComputeBattleUnitStats(&gBattleActor, &gBattleTarget);
     ComputeBattleUnitStats(&gBattleTarget, &gBattleActor);
@@ -421,7 +439,7 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     actorNow->offBalance = FALSE;
     actorNow->braced = FALSE;
 
-    if (targetNow != NULL && (targetNow->hasHitBack || targetNow->offBalance || !MayAnswer()))
+    if (targetNow != NULL && ((targetNow->hasHitBack && !always) || targetNow->offBalance || !MayAnswer()))
     {
         gBattleTarget.weapon = 0;
         gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */
