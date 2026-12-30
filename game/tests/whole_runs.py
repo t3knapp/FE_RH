@@ -91,6 +91,7 @@ class WholeDays(Days):
         self.titles: Counter[str] = Counter()
         self.want: tuple[int, int] | None = None  # whose hands are nearly empty, and the row of what they need
         self.rounds = 0  # in one shop
+        self.trained = False  # everyone, so a lesson is no way to spend the rest
         self.offers = random.Random(dice.random())  # dice of their own, so that the rest of the run stays the same
 
     def on(self, seen: Page) -> None:
@@ -120,13 +121,20 @@ class WholeDays(Days):
             taken = game.read(game.place("gOffers") + 7, 1)[0]
             free = [i for i in range(5) if i != seen.at]
             self.pick(seen, seen.at if taken == 0 else self.dice.choice(free) if taken == 1 else seen.count - 1)
+        elif title.startswith("Time for one") and len(team) >= self.most and self.forbids_patching():
+            nobody_left = seen.at == 1 and "Everyone had" in seen.about[0]
+            self.rest_with(seen, 0 if nobody_left or seen.at == 0 and self.trained else 1)
+            self.trained = nobody_left
         elif title.startswith("Time for one") and len(team) >= self.most and len(team) < 4:
             low = sum(u.health * 2 < u.max_health for u in team) or team[0].health * 4 < team[0].max_health * 3
             self.rest_with(seen, 2 if low else 1)
         elif "joins" in title and len(team) >= self.most:
-            self.pick(seen, 3)
+            self.pick(seen, seen.count - 1)
         else:
             super().on(seen)
+
+    def forbids_patching(self) -> bool:
+        return bool(self.game.call("Deal_ForbidsPatching") & 0xFF)
 
     def worn_out(self) -> tuple[int, int] | None:
         """Whoever has the fewest blows left, if that isn't enough for the next bouts"""

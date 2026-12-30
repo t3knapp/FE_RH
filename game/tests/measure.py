@@ -36,7 +36,7 @@ TEAMS = PLACE / "teams"
 MOST_TURNS = 20
 STATS = 0x14  # power, skill, speed, defense, resistance in the game's unit
 VULNERARY, STAVES = 0x6C, (0x4B, 0x4C)
-PICKED_UP, CANTOING = 0x1, 0x40
+PICKED_UP, SITS_OUT, CANTOING = 0x1, 0x8, 0x40
 
 
 # ---------------------------------------------------------------- a build with the player in it
@@ -228,7 +228,7 @@ class Pilot(Journey):
             if not any(u.health and u.state & 0xF == PICKED_UP for u in self.units("red")):
                 break
             self.press("B", 20)
-        others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED))
+        others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED | SITS_OUT))
         rider = next((u for u in others if u.state & (PICKED_UP | CANTOING)), None)
         if (
             rider and not rider.state & CANTOING
@@ -405,8 +405,8 @@ class Days:
                 game.press("A", 8)
         elif "joins" in title:
             full = len(list(game.units("blue"))) >= 4
-            free = [i for i, row in enumerate(seen.rows[:3]) if not row.startswith("Joined")]
-            self.pick(seen, 3 if full or not free else dice.choice(free))
+            free = [i for i, row in enumerate(seen.rows[: seen.count - 1]) if not row.endswith("joined you")]
+            self.pick(seen, seen.count - 1 if full or not free else dice.choice(free))
         elif title.startswith("Who leaves"):
             game.press("B", 8)
         elif title.startswith("Who gets a lesson"):
