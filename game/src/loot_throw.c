@@ -166,8 +166,7 @@ static CONST_DATA struct PopupInstruction sPopupRain[] = {
     POPUP_END
 };
 
-/* Once whoever made the crowd shout is done. */
-void Throw_Tells(ProcPtr proc)
+static void Tell_Next(ProcPtr proc)
 {
     int i;
 
@@ -185,4 +184,25 @@ void Throw_Tells(ProcPtr proc)
         NewPopup_Simple(gThrown[i].from == FROM_GIFT ? sPopupGift : sPopupRain, GIFT_FRAMES, 0, proc);
         return;
     }
+}
+
+static CONST_DATA struct ProcCmd sTell[] = {
+    PROC_WHILE_EXISTS(ProcScr_Popup), /* what they picked up comes first */
+    PROC_SLEEP(4),
+    PROC_CALL(Tell_Next),
+    PROC_SLEEP(0),
+    PROC_END,
+};
+
+/* Once whoever made the crowd shout is done. */
+void Throw_Tells(ProcPtr proc)
+{
+    int i;
+
+    for (i = 0; i < MOST_THROWN; i++)
+        if (gThrown[i].item != 0 && !gThrown[i].told)
+        {
+            Proc_StartBlocking(sTell, proc);
+            return;
+        }
 }

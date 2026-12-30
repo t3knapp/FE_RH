@@ -88,8 +88,8 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | How do you pick something up? | End a move on it. Or choose Take first, which is free, and then strike with it | Without Take, a weapon could never be used on the turn you reach it | Easy |
-| What do people drop when they fall? | Rivals drop all they carry. Yours drop the weapon in their hand | Rivals only have what they fight with. Yours keep their potions if they live | Easy |
-| Your fighter falls, the crowd lets them live, and nobody took their weapon. Is it lost? | No, they get it back when the bout is over | Being spared shouldn't cost the weapon too | Easy |
+| What do people drop when they fall? | Rivals drop all they carry, a finished captain only their weapon. Yours drop the weapon in their hand | Rivals only have what they fight with. Yours keep their potions if they live | Easy |
+| Your fighter falls and nobody took their weapon. Is it lost? | No. Spared, they have it back after the bout. Dead, it goes to the rack if there is room | [BREAK.md](arena/BREAK.md): their gear stays with you | Easy |
 | Do ordinary rivals pick things up? | Only the crowd's gift | A race for the gift is fun. Rivals who swap weapons all fight are only confusing | Easy |
 | What is the gift at 8 roar? | A silver weapon that somebody of yours can use, with 10 uses. One time in three an Elixir with 1 use | Strong enough to run for, but not for a whole run | Easy: numbers |
 | Finishing a captain pays 2 roar. Also when you only hit back, or a pillar did it? | Yes, always | The page doesn't tell them apart | Easy |

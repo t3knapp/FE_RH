@@ -28,6 +28,8 @@ RUN_DATA struct Collector gCollector = { 0 };
 /* What the crowd throws */
 static CONST_DATA u8 sKinds[] = { ITEM_SWORD_STEEL, ITEM_LANCE_STEEL, ITEM_AXE_STEEL };
 
+#define KIND_BITS 3 /* up to five of each */
+
 void Old_SetBattleUnitWeapon(struct BattleUnit * bu, int slot);
 void ClearBg0Bg1(void);
 
@@ -193,10 +195,32 @@ s8 Collector_IsFirstThrow(void)
     return TRUE;
 }
 
+static int CountOf(struct Unit * unit, int item)
+{
+    int slot, count = 0;
+
+    for (slot = 0; slot < UNIT_ITEM_COUNT; slot++)
+        count += unit->items[slot] != 0 && GetItemIndex(unit->items[slot]) == item;
+
+    return count;
+}
+
+/* How many of a kind one of ours had as the bout began */
+static int Brought(int id, int item)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_COUNT(sKinds); i++)
+        if (sKinds[i] == item)
+            return (gCollector.brought[id - 1] >> (KIND_BITS * i)) & ((1 << KIND_BITS) - 1);
+
+    return 0;
+}
+
 /* Everyone stands on the sand, and turn 1 is about to begin. */
 void Collector_BoutBegins(void)
 {
-    int id, x, y;
+    int id, x, y, i;
 
     CpuFill16(0, &gCollector, sizeof(gCollector));
 
@@ -210,6 +234,11 @@ void Collector_BoutBegins(void)
 
     if (gCollector.unit == 0)
         return;
+
+    for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
+        if (UNIT_IS_VALID(GetUnit(id)))
+            for (i = 0; i < ARRAY_COUNT(sKinds); i++)
+                gCollector.brought[id - 1] |= CountOf(GetUnit(id), sKinds[i]) << (KIND_BITS * i);
 
     gCollector.grip = gBout.fight == FIGHT_OF_RUN && CIRCUIT_OF(gRun.won + 1) > 1 ? GRIP_LATER : GRIP_FIRST;
 
@@ -422,7 +451,7 @@ static int SlotOf(struct Unit * unit, int item)
 {
     int slot;
 
-    if (!UNIT_IS_VALID(unit) || (unit->state & US_DEAD))
+    if (!UNIT_IS_VALID(unit))
         return -1;
 
     /* theirs came last */
@@ -433,7 +462,7 @@ static int SlotOf(struct Unit * unit, int item)
     return -1;
 }
 
-/* Whoever took it, or whoever they gave it to. NULL if it is gone. */
+/* Whoever took it, or whoever they gave it to: someone with more of its kind than they brought. NULL if it is gone. */
 static struct Unit * HolderOf(struct Borrowed * borrowed)
 {
     int id;
@@ -441,8 +470,8 @@ static struct Unit * HolderOf(struct Borrowed * borrowed)
     if (SlotOf(GetUnit(borrowed->by), borrowed->item) >= 0)
         return GetUnit(borrowed->by);
 
-    for (id = FACTION_BLUE + 1; id < FACTION_GREEN; id++)
-        if (SlotOf(GetUnit(id), borrowed->item) >= 0)
+    for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
+        if (UNIT_IS_VALID(GetUnit(id)) && CountOf(GetUnit(id), borrowed->item) > Brought(id, borrowed->item))
             return GetUnit(id);
 
     return NULL;
@@ -540,10 +569,20 @@ void Collector_AsksWhichToKeep(ProcPtr proc)
     if (gCollector.unit == 0)
         return;
 
-    /* what broke or was left behind needs no answer */
+    /* What broke or was left behind needs no answer. And what the dead still hold, the crowd takes. */
     for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
-        if (gCollector.borrowed[i].item != 0 && HolderOf(&gCollector.borrowed[i]) == NULL)
-            gCollector.borrowed[i].item = 0;
+    {
+        struct Borrowed * borrowed = &gCollector.borrowed[i];
+        struct Unit * unit = borrowed->item != 0 ? HolderOf(borrowed) : NULL;
+
+        if (unit != NULL && !(unit->state & US_DEAD))
+            continue;
+
+        if (unit != NULL)
+            UnitRemoveItem(unit, SlotOf(unit, borrowed->item));
+
+        borrowed->item = 0;
+    }
 
     for (i = 0; i < ARRAY_COUNT(sKinds); i++)
         if (CountBorrowed(sKinds[i]) != 0)

@@ -146,16 +146,18 @@ void Sand_SeesFall(struct Fall * fall)
     }
 }
 
-/* What nobody took goes back to whoever of ours dropped it, if they live. */
+/* What nobody took goes back to whoever of ours dropped it, the dead too: their gear stays with the team. But the crowd
+   wants its own back. */
 void Sand_BoutEnds(void)
 {
     int i;
 
     for (i = 0; i < MOST_SAND; i++)
     {
-        struct Unit * unit = gSand[i].item != 0 && gSand[i].owner != 0 ? GetUnit(gSand[i].owner) : NULL;
+        struct Unit * unit = gSand[i].item != 0 && gSand[i].owner != 0 && gSand[i].from != FROM_COLLECTORS_CROWD
+            ? GetUnit(gSand[i].owner) : NULL;
 
-        if (unit != NULL && UNIT_IS_VALID(unit) && !(unit->state & US_DEAD))
+        if (unit != NULL && UNIT_IS_VALID(unit))
             Sand_Give(unit, &gSand[i]);
     }
 

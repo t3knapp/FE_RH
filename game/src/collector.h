@@ -34,6 +34,7 @@ struct Collector
     u8 cases; /* how many the arena has */
     struct Case show[MOST_CASES];
     struct Borrowed borrowed[8];
+    u16 brought[16]; /* what each of ours had of the crowd's kinds as the bout began */
 };
 
 extern struct Collector gCollector;
