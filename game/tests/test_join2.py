@@ -134,7 +134,7 @@ class FullHands(Joined2):
                 hold(game, "lord", *((STEEL_SWORD, uses) for uses in (9, 8, 7, 6, 5)))
                 for unit in list(game.units("red"))[1:]:
                     game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, DEAD_AND_GONE)
-                weapon = game.unit("captain").items[0]
+                weapon = (game.unit("captain").items[0][0], 10)  # iron, of which no more is left
                 x, y = game.unit("lord").at
                 game.stand("captain", (x - 1, y))
                 game.set("captain", health=1, defense=0, speed=0)
@@ -493,7 +493,7 @@ class Between(Joined2):
         """The simulator's numbers times its strength, then half again the health and three quarters of the attack."""
         kinds = {"BLADE": (-1, -1), "CRUSHER": (2, 2), "SPEAR": (0, 0), "SHIELD": (4, 0)}
         kinds |= {"ARCHER": (-3, 0), "MAGE": (-4, -1), "TRAPPER": (-3, -2)}
-        might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 5}  # iron, steel, Fire
+        might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 8}  # iron, steel, Fire
         rows = {5: (1.48, (24, 13), (33, 16)), 8: (1.26, (30, 19), (45, 23))}  # strength, ordinary, captain
         for bout, (strength, ordinary, captain) in rows.items():
             for stop in range(3, 6):
