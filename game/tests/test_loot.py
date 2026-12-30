@@ -76,7 +76,7 @@ class OnTheSand(Loot):
         self.only("lord", "rival", "captain")
         self.game.carry("rival", IRON_LANCE, 17)
         self.fell()
-        self.assertEqual(self.sand(), [(IRON_LANCE, 17, (5, 5), FALLEN)])
+        self.assertEqual(self.sand(), [(IRON_LANCE, 10, (5, 5), FALLEN)], "iron from a rival has ten uses left at most")
         self.game.wait(10)
         self.assertEqual(self.icons(), [(5, 5)])
         self.game.screenshot("loot_on_the_sand")
@@ -305,7 +305,7 @@ class Captains(Loot):
         weapon = self.game.unit("captain").items[0]
         self.beat_captain("Finish them")
         self.assertEqual(self.roar, 3 + 1 + 2, "one for the down, two for the end")
-        self.assertIn(weapon, self.game.unit("lord").items)
+        self.assertIn((weapon[0], 10), self.game.unit("lord").items, "iron from a rival has ten uses left at most")
         self.assertEqual(self.sand(), [])
         self.assertEqual(self.spared(), [])
         self.assertIsNone(self.here("captain"))
