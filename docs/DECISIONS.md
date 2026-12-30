@@ -2,6 +2,14 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - The version 1 patch can be downloaded
+
+- **Decided by Tyler:** "Make a brief installation section near the top, and provide the build file, but no instructions"
+- **Then, the same day,** to Claude's look at how four similar hacks do it: "Yeah you can go e instruction then in the install section. Mention legally obtained copy too for safety. Keep it brief and professional". So the section has three short steps, which replaces the rule against steps in the readme
+- **Claude's reading:** the build file is the patch, never a patched game or a ROM
+- **Proposed by Claude, Tyler decides by merging:** the patch goes on the releases page and not into the repository, because a release can be deleted and the repository's history can't. Rejected: committing it, which would also mean switching off the checks that keep game files out
+- **Known risk:** the patch holds some floor tiles of the original game, as the build copies them into our arenas
+
 ## 2026-12-30 - The working title is The Colosseum, and what the readme holds
 
 - **Decided by Tyler:** "For now change the working title to the colosseum." It was The Roar
