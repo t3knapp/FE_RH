@@ -12,6 +12,7 @@ BLUE_BEHIND, RED_BEHIND = {11, 12}, {9, 10}  # colors in pictures/crowd.txt
 SKIN = {2, 3, 4, 5}
 WHITE, EMPTY, FULL = 13, 15, {7, 8}
 OURS = 11  # the set of colors on the map
+IN_BATTLE = 0x3148  # the meter's first tile in the battle screen's set
 FIRST_BLOOD = 1  # DEMAND_FIRST_BLOOD in road.h
 SHAPES = {(0, 1): (2, 2), (0, 2): (4, 4), (1, 0): (2, 1), (1, 1): (4, 1), (1, 2): (4, 2), (2, 2): (2, 4)}
 Dots = list[list[int]]
@@ -119,7 +120,7 @@ class Heart(Bar):
     def test_b101_a_heart_for_the_crowdpleaser(self) -> None:
         game = self.bout()
         for roar, name in ((8, "HEART"), (4, "HEART"), (3, "HEART_LOW")):
-            self.roar = roar
+            self.set_bar(roar)
             game.wait(20)
             meter = Seen(game).meter()
             assert meter is not None
@@ -222,23 +223,27 @@ class Kneeling(Loot):
 
 
 class Battle(Crowd):
+    dropped_in = 0  # frames with the meter on the battle screen
+
     def watch(self, *dice: str) -> list[tuple[int, int]]:
         """Fight it out on the battle screen, and say what it showed: how much was earned and the steps of the bar, for
         every fourth frame"""
         game = self.game
         shown = []
+        self.dropped_in = 0
         game.dice(*dice)
         game.press("A", 0)
         for i in range(400):
             game.wait(4)
             seen = Seen(game)
-            if game.u32(symbol("gpProcEkrBattle")) and (meter := seen.meter()):
+            self.dropped_in += any(look == IN_BATTLE for _, _, look in seen.sprites)
+            if game.find_proc("gProc_ekrBattle") and (meter := seen.meter()):
                 for n in range(1, 10):
                     if seen.find(f"PLUS_{n}"):
                         shown.append((n, steps(meter)))
                         if len(shown) == 5:
                             game.screenshot(f"show_battle_{n}")
-            if i > 20 and i % 10 == 0 and (game.is_our_turn() or game.find_proc("sProc_Menu")):
+            elif i > 20 and i % 10 == 0 and (game.is_our_turn() or game.find_proc("sProc_Menu")):
                 break
         return shown
 
@@ -266,7 +271,7 @@ class Battle(Crowd):
         for name, roar, dice in (("a plain hit", 3, ("hit", "miss")), ("full", 10, ("crit", "miss"))):
             with self.subTest(name):
                 self.fight(roar)
-                self.assertEqual(self.watch(*dice), [])
+                self.assertEqual((self.watch(*dice), self.dropped_in), ([], 0))
                 self.assertEqual(self.roar, roar)
 
     def test_b104_a_demand_met_by_the_fall_is_in_it(self) -> None:
