@@ -1,6 +1,6 @@
 # Weapon mastery
 
-2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion.** On 2026-12-29 Tyler answered "Kk sounds good" when asked whether a new class's weapon should start with some practice already, read as a yes to that. How much practice is open, and these results are without it.
+2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion.** On 2026-12-29 Tyler answered "Kk sounds good" when asked whether a new class's weapon should start with some practice already, read as a yes to that. These results are without it, see [Fixes tried](#fixes-tried).
 
 **The rule tested:** after 3 fights with a kind of weapon, +2 damage with it. After 6, a perk too: swords +10 critical chance, lances +5 damage when hitting back, axes shove the rival one tile after the exchange (or unbalance them against something solid), bows ignore up to 3 defense. The sizes of the perks are guesses. Magic gets the +2 but has no perk yet.
 
@@ -50,6 +50,34 @@ Fights 6 and 9 on their own, 200 of each, by teams where three of four hold the 
 - **The lance perk does almost nothing,** and lances gain the least. The bow perk may be a little too good.
 - All four save teammates, 0.17 to 0.34 a fight.
 - Each row has its own team and its own rivals, evened out to about the same start, and is compared with itself without mastery. The gap from swords or bows to lances is larger than the margins. Smaller gaps aren't.
+
+## Fixes tried
+
+2026-12-30. Tyler said "Yeah go ahead and sim" to a new lance perk, and to a new class's weapon starting with 3 fights of practice. **These fights use grazes.** Tyler decided the same day that attacks can miss, so expect the totals to move.
+
+**Lances: hit the rival right behind your target too, for a full plain hit.** Same method as the perk table above, with 300 of each fight:
+
+| Lance perk | Won | The perk adds | With the +2 |
+|---|---|---|---|
+| None | 84% | | +5 ±4 |
+| +5 when hitting back (now) | 84% | 0 ±3 | +6 ±4 |
+| Rival behind takes half | 88% | +4 ±3 | +10 ±4 |
+| Strike an attacker first, once a turn | 89% | +5 ±3 | +10 ±3 |
+| **Rival behind takes it all** | **91%** | **+7 ±3** | **+12 ±4** |
+
+That puts lances with swords and bows (+15), ahead of axes (+7). It's never a graze or a critical. A legendary Great Knight already does this, so the perk is worth nothing to them. The strike first perk may look a little too good, because the computer's rivals don't see it coming.
+
+**A new class's weapon: 2 fights of practice, not 3.** 400 whole runs each, the same ones as above:
+
+| Practice in the new weapon | Of fighters with a choice, use it in fight 9 | Runs finished | Against none |
+|---|---|---|---|
+| None | 26% | 52% | |
+| **2 fights** | **53%** | 53% | +1 ±5 |
+| 3 fights | 74% | 57% | +4 ±6 |
+
+- **With 3, nearly everybody drops their old weapon at once:** 83% in fight 3, because the new one starts ahead of the one they have used twice.
+- **With 2 it's a real choice,** about half and half, and it doesn't make runs easier.
+- Switching is judged by damage over the next three fights, so a person who likes a weapon will do otherwise.
 
 ## Steel as the floor
 

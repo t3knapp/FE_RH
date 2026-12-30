@@ -28,13 +28,53 @@ Margins against the ordinary fight in the same column are 7 to 12 points. **The 
 
 ## Rules that don't do what they should
 
-1. **The Collector's race for weapons hardly matters.** Your side wins as often if it ignores them (93% and 86%) as if it chases them (94% and 85%). The fight is over in about 3 turns and the first weapon lands on turn 2, so the Collector grabs one or two. To make it the point of the fight: start on turn 1, or drop two a turn.
+1. **The Collector's race for weapons hardly matters.** Your side wins as often if it ignores them (93% and 86%) as if it chases them (94% and 85%). The fight is over in about 3 turns and the first weapon lands on turn 2, so the Collector grabs one or two.
 2. **The Old Champion is too weak as written, as far as this can tell.** "Exactly as you left them" means about 35 health and 30 attack, against 71 and 36 for the captain of an ordinary last fight, and 47 and 30 for one of that captain's teammates. The simulator can't give rivals class powers, and this boss has three, so the real answer lies somewhere above this. They may need better stats, not lower ones.
 3. **The Beast Pit has dead turns.** Clear a pair early and nobody is there to hit, yet roar still drains by 2 a turn. Opening the next gate as soon as the sand is empty would fix it, and reward speed.
 4. **The Favorite rarely gets the extra turn:** 0.4 to 0.7 times a fight, because downing teammates takes the crowd back. It works, but as a threat more than an event.
 5. **A gap in the rules:** can a Necromancer raise a downed Twin? I said no, because a Twin who fights for you can't get back up, and the fight would be half over.
 
-The fixes in this list are ideas. None has been simulated.
+The first two are looked into [below](#fixes-tried).
+
+## Fixes tried
+
+2026-12-30. Tyler said "Yeah go ahead and sim" to weapons landing sooner for the Collector and more health for the Old Champion. Typical teams, each of the 150 played twice, so 300 fights a row and margins of 4 to 6 points. The rest is as [below](#how-it-was-tested).
+
+**All of these fights use grazes.** Tyler decided the same day that attacks can miss, so expect the totals to move. The comparisons need checking again once that rule is settled.
+
+**The Old Champion: twice the health and 6 more attack.** That is as much as the captain of an ordinary last fight has. Health alone doesn't do it.
+
+| | Won | Against ordinary (79%) |
+|---|---|---|
+| As written | 95% | +16 ±5 |
+| Health x1.5 | 93% | +14 ±5 |
+| Health x2 | 87% | +8 ±6 |
+| Health x3 | 85% | +6 ±5 |
+| Health x1.5, attack +6 | 88% | +9 ±5 |
+| **Health x2, attack +6** | **84%** | **+5 ±6** |
+| Health x2, attack +10 | 81% | +2 ±6 |
+
+Their class powers still aren't played, and will make them harder than this. So stop at +6.
+
+**The Collector: landing sooner doesn't make the race matter. Nor do more weapons or stronger ones.** "Racing is worth" is fights won by teams that go for the weapons, minus the same teams ignoring them:
+
+| Weapons | Fight 3 | Fight 6 |
+|---|---|---|
+| As written: one a turn from turn 2 | -1 ±3 | -1 ±3 |
+| Sooner: from turn 1 | 0 ±3 | -4 ±4 |
+| Two a turn | +2 ±3 | +3 ±3 |
+| Sooner and two a turn | -3 ±3 | -1 ±4 |
+| As written, each worth 3 times the damage | 0 ±3 | -3 ±5 |
+| Sooner, each worth 3 times | 0 ±4 | -6 ±5 |
+| Sooner, each worth 5 times | -3 ±4 | -7 ±5 |
+| As written, and 1 roar for each one you take | +1 ±2 | -7 ±5 |
+| Sooner, and 1 roar | -3 ±3 | -8 ±5 |
+
+- **Why:** the fight is over in about 3 turns, and whoever fetches a weapon mostly gives up their best attack for it. The Collector pays that price too, so more weapons make this fight easier, not harder: up to 9 points above an ordinary one.
+- **So leave the drops as they are,** or make the greed the point: weapons as bait that pulls the Collector out of place. That is how the numbers already work.
+- **A person may race better than the computer,** which gives every weapon a fixed value and doesn't plan two turns ahead. Worth trying in the playable version before giving up on the race.
+
+These teams meet the Collector at the strength in the table at the end, so only the gaps count.
 
 ## Hiding
 

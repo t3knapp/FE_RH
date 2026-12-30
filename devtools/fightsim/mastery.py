@@ -26,6 +26,8 @@ from warlord import survived
 STEPS = (3, 6)  # fights with a kind before each step
 HIT, KEEN, BACK, PIERCE = 2, 10, 5, 3  # * the first step's damage, then the perks: a sword's crit, a lance hitting back, defense a bow ignores
 PERK = 2  # * what a fighter thinks a perk is worth, in damage, when picking a weapon
+# What a lance's perk could be. "through" also hits the rival right behind, "first" strikes an attacker before they do
+LANCES = ("back", "through, half", "through", "first")
 STEEL = 3  # attack over the plain weapon that classes.py assumes
 TIERS = (0, 2, 5, 6)  # attack over steel: steel, fine, silver, brave (* a second blow isn't played)
 LASTS = 3  # fights a better weapon lasts
@@ -57,6 +59,8 @@ def new_weapon(starter, first):
 
 class MasterFight(runs.RunFight):
     trained = ()  # for each of yours, their weapon and its step
+    lance = "back"  # a lance's perk, see LANCES
+    line = None  # look only at the tiles from which a lance runs through this rival
 
     def skill(s, u, kind=None):
         """u's step with the weapon in hand, or 0 if it isn't this kind."""
@@ -65,7 +69,7 @@ class MasterFight(runs.RunFight):
         return at * (kind is None or kind == held)
 
     def extra(s, a, b):
-        return super().extra(a, b) + HIT * (s.skill(a) > 0) + BACK * (s.back and s.skill(a, "lance") > 1)
+        return super().extra(a, b) + HIT * (s.skill(a) > 0) + BACK * (s.back and s.lance == "back" and s.skill(a, "lance") > 1)
 
     def guard(s, a, b):
         guard = super().guard(a, b)
@@ -81,6 +85,53 @@ class MasterFight(runs.RunFight):
         super().strike(u, x, y, b)
         if b is not None and u.hp > 0 and b.hp > 0 and s.skill(u, "axe") > 1 and gap(u, b) == 1:
             s.shove(u, b)
+
+    # What a lance could do instead of hitting back harder
+
+    def behind(s, x, y, b):
+        """The rival right behind b, seen from there."""
+        return next((f for f in s.live(True) if (f.x, f.y) == (2 * b.x - x, 2 * b.y - y)), None) if abs(b.x - x) + abs(b.y - y) == 1 else None
+
+    def share(s, damage):
+        return damage // 2 if s.lance == "through, half" else damage
+
+    def runs_through(s, u):
+        return s.lance.startswith("through") and not u.foe and s.skill(u, "lance") > 1
+
+    def spread(s, a, b, hurt, crit, reply):
+        out = super().spread(a, b, hurt, crit, reply)
+        f = s.behind(a.x, a.y, b) if s.runs_through(a) and not reply else None
+        if f:
+            out[f] = max(out.get(f, 0), s.share(s.full(a, f)))  # never a graze or a critical
+        return out
+
+    def reach(s, u):
+        tiles = super().reach(u)
+        return [p for p in tiles if s.behind(*p, s.line)] if s.line else tiles
+
+    def options(s, u):
+        top = super().options(u)
+        if s.line or not s.runs_through(u):
+            return top
+        for b in [b for b in top if b is not None and b.foe and b.hp > 0]:
+            s.line = b
+            move = super().options(u).get(b) if s.reach(u) else None
+            s.line = None
+            if move:
+                f = s.behind(*move[1:3], b)
+                more = s.share(s.full(u, f))
+                v = round(move[0] + more + 15 * (more >= f.hp), 6)
+                if v > top[b][0]:
+                    top[b] = (v, *move[1:])
+        return top
+
+    def blow(s, a, b, reply):
+        if a.foe and not reply and s.lance == "first" and s.skill(b, "lance") > 1 and b.ans and not b.off and s.in_range(b.k, gap(a, b)):
+            b.ans = False
+            s.blow(b, a, True)
+            if a.hp <= 0:
+                return 0, False
+        return super().blow(a, b, reply)
 
     def shove(s, u, b):
         """* One tile straight away, after the exchange. Against something solid they lose their balance instead, as COMBAT.md suggests."""
@@ -114,22 +165,27 @@ class Drill:
 
     steps: how many count, 0 for no mastery. switch: may anyone leave their first weapon? practiced: recruits come with the first step
     from fight 4 on. packs: are weapons won at all? size: the most fighters. warlord: the noble has the bonus for empty places. classes: "new" for a first class that brings another weapon wherever there is one, "same" for one that doesn't.
+    head: how many fights of practice a new class's weapon comes with.
     """
 
-    def __init__(self, steps=2, switch=True, practiced=False, classes=None, packs=True, size=runs.FULL, warlord=False):
+    def __init__(self, steps=2, switch=True, practiced=False, classes=None, packs=True, size=runs.FULL, warlord=False, head=0):
         self.steps, self.switch, self.practiced, self.classes = steps, switch, practiced, classes
-        self.packs, self.size, self.warlord = packs, size, warlord
+        self.packs, self.size, self.warlord, self.head = packs, size, warlord, head
         self.fight, self.luck = 0, None
-        self.log = []  # for each fight: (fighter, their weapon, its step, is it their first kind?, attack over steel), and their health
+        self.log = []  # for each fight: (fighter, their weapon, its step, is it their first kind?, attack over steel, could they use another?), and their health
 
     def step(self, f, kind):
-        return min(self.steps, step(dict(f.practice).get(kind, 0)))
+        return min(self.steps, step(self.practice(f, kind)))
+
+    def practice(self, f, kind):
+        """Fights with this kind, and the head start if it isn't what they began with."""
+        return dict(f.practice).get(kind, 0) + self.head * (kind != BRINGS[someone(f)[0]][0])
 
     def worth(self, f, kind, arms):
         """Damage this kind adds over the next few fights, as long as a good weapon lasts. * A fighter looks no further ahead."""
         best = sorted((w for w in arms if w[0] == kind), key=lambda w: -w[1])
         tiers = [TIERS[tier] for _, tier, left in best for _ in range(left)][:LASTS]
-        had = dict(f.practice).get(kind, 0)
+        had = self.practice(f, kind)
         steps = [min(self.steps, step(had + i)) for i in range(LASTS)]
         return sum(tiers) + sum(HIT * (at > 0) + PERK * (at > 1 and kind not in MAGIC) for at in steps)
 
@@ -162,7 +218,7 @@ class Drill:
         row = []
         for who, (kind, at) in zip(team, f.trained):
             tier = max((t for k, t, _ in who.arms if k == kind), default=0)
-            row.append((who.seed, kind, at, kind == BRINGS[who.who[0]][0] if who.who else True, TIERS[tier]))
+            row.append((who.seed, kind, at, kind == BRINGS[who.who[0]][0] if who.who else True, TIERS[tier], len(self.usable(who, fight)) > 1))
         self.log.append((row, [who.health for who in team]))
         return f
 
@@ -235,6 +291,10 @@ ARMS = {
     "no mastery, same weapon": dict(steps=0, classes="same"),
     "mastery, new weapon": dict(classes="new"),
     "mastery, same weapon": dict(classes="same"),
+    "head start": dict(head=3),
+    "head start of 2": dict(head=2),
+    "head start, new weapon": dict(head=3, classes="new"),
+    "head start, same weapon": dict(head=3, classes="same"),
 }
 
 
@@ -287,8 +347,10 @@ def print_runs(pool, names, n, harder, first=0):
         print(f"{name:32}{mean(q['finished'] for q in rows):9.0%}{show(done):>9}{mean(q['won'] for q in rows):12.1f}{show(won, 1, 1):>12}{mean(q['lost'] for q in rows):6.1f} | "
               + ", ".join(cells) + (f", {show(apart(*gains))}" if min(map(len, gains)) > 1 else ""), flush=True)
         at = [[who for q in rows if len(q["log"]) > i for who in q["log"][i][0]] for i in range(9)]
-        each = lambda key: " ".join(f"{mean(key(who) for who in team):>4.0%}" if team else "   -" for team in at)
+        some = lambda key, team: [v for who in team if (v := key(who)) is not None]
+        each = lambda key: " ".join(f"{mean(some(key, team)):>4.0%}" if some(key, team) else "   -" for team in at)
         print(f"{'':8}fights 1 to 9: first step {each(lambda w: w[2] > 0)} | perk {each(lambda w: w[2] > 1)} | left their first weapon {each(lambda w: not w[3])}"
+              f" | of those with a choice {each(lambda w: not w[3] if w[5] else None)}"
               f" | attack over steel " + " ".join(f"{mean(w[4] for w in team):.1f}" if team else "-" for team in at)
               + " | won " + " ".join(f"{mean(q['wins'][i] for q in rows if len(q['wins']) > i):.0%}" if team else "-" for i, team in enumerate(at)), flush=True)
 
@@ -302,19 +364,20 @@ PLACES = (5, 7)  # fights 6 and 9. The stand-in gear there is about steel alread
 
 
 def _fight(job):
-    seed, place, kind, at = job
+    seed, place, kind, at, lance = job
     units = chants.matchup(seed, place, TEAMS[kind], chants.TOUGH[TEAMS[kind]][chants.PLACES.index(place)])
     f = MasterFight(units, runs.RunRules(True), seed * 7 + 1, True)
     f.mine, f.ahead, f.trained = sum(not u.foe for u in f.units), runs.CASES["thinks ahead"].ahead, ((kind, at),) * 3
+    f.lance = lance
     return f.play()
 
 
-def print_perks(pool, names, n):
-    print(f"{'':8}{'won':>5}{'+2 adds':>12}{'the perk adds':>15}{'both':>12}{'lost for good':>15}{'both':>14}")
-    for kind in names:
-        none, one, two = (pool.map(_fight, [(i, place, kind, at) for place in PLACES for i in range(n)], chunksize=1) for at in (0, 1, 2))
+def print_perks(pool, names, n, lances=LANCES[:1]):
+    print(f"{'':16}{'won':>5}{'+2 adds':>12}{'the perk adds':>15}{'both':>12}{'lost for good':>15}{'both':>14}")
+    for kind, lance in ((kind, lance) for kind in names for lance in (lances if kind == "lance" else LANCES[:1])):
+        none, one, two = (pool.map(_fight, [(i, place, kind, at, lance) for place in PLACES for i in range(n)], chunksize=1) for at in (0, 1, 2))
         won = [list(survived(rows)) for rows in (none, one, two)]
-        print(f"{kind:8}{mean(won[0]):5.0%}{show(change(won[1], won[0])):>12}{show(change(won[2], won[1])):>15}{show(change(won[2], won[0])):>12}"
+        print(f"{kind if lance == 'back' else lance:16}{mean(won[0]):5.0%}{show(change(won[1], won[0])):>12}{show(change(won[2], won[1])):>15}{show(change(won[2], won[0])):>12}"
               f"{mean(q['lost'] for q in none):15.2f}{show(change([q['lost'] for q in two], [q['lost'] for q in none]), 1, 2):>14}", flush=True)
 
 
@@ -324,6 +387,7 @@ if __name__ == "__main__":
     cli.add_argument("--arm", choices=ARMS, nargs="+", default=list(ARMS), help="the first one is what the others are compared with")
     cli.add_argument("--harder", type=float, default=1, help="rivals from fight 4 on this much tougher, for every arm but the first")
     cli.add_argument("--perks", action="store_true", help="fights 6 and 9 on their own, with three who hold each weapon")
+    cli.add_argument("--lances", action="store_true", help="with --perks, only lances, with each perk they could have")
     cli.add_argument("--tune", type=float, nargs=2, metavar=("ORDINARY", "BIG"), help="work out TOUGH without mastery, for these win rates")
     args = cli.parse_args()
     with Pool() as pool:
@@ -334,6 +398,6 @@ if __name__ == "__main__":
                 tough.append(best)
                 print(f"fight {fight}: {best} ({won:.0%} of the {teams} teams that got there)", flush=True)
         elif args.perks:
-            print_perks(pool, TEAMS, args.runs)
+            print_perks(pool, ["lance"] if args.lances else TEAMS, args.runs, LANCES if args.lances else LANCES[:1])
         else:
             print_runs(pool, args.arm, args.runs, args.harder)
