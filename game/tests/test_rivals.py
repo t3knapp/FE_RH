@@ -195,6 +195,13 @@ class Plans(Rivals):
         self.assertEqual([who for who, _ in done], ["rival_blade", "captain"])
         self.assertEqual(game.unit("rival_blade").at, (3, 5))
 
+    def test_b79_a_set_up_does_not_take_the_only_tile_the_next_one_needs(self) -> None:
+        game = self.fight(lord=(1, 1), rival_brute=(4, 1), rival=(5, 1))
+        self.mark(game, {(1, 2)})
+        game.write(game.unit_address("rival_brute") + 0x14, b"\x0a")  # strong enough to be the one who should have it
+        game.end_turn()
+        self.assertEqual(game.unit("rival_brute").at, (2, 1))
+
     def test_b84_a_rival_with_nobody_in_reach_braces(self) -> None:
         game = self.fight(lord=(1, 1), rival=(13, 8))
         game.end_turn()
