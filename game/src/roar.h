@@ -31,13 +31,17 @@ struct Record
     u32 optionsKept; /* 0 until they have changed any */
 
     /* unlocks.c */
-    u32 open[4];  /* a bit for each UNLOCK_ */
-    u32 done;     /* a bit for each CHALLENGE_ */
-    u16 points;   /* on the bar (B71) */
-    u16 ended;    /* runs that ended after at least one finished fight, won or lost */
-    u16 won;      /* runs that ended in freedom */
-    u8 wonWith;   /* a bit for each HOUSE_ */
-    u8 spared;    /* captains, over all runs */
+    u32 open[4]; /* a bit for each row of sLocks */
+    u32 told[4]; /* the same, once the player has read that it opened */
+    u32 done;    /* a bit for each CHALLENGE_ */
+    u16 points;  /* on the bar (B71) */
+    u16 ended;   /* runs that ended after at least one finished fight, won or lost */
+    u16 won;     /* runs that ended in freedom */
+    u8 wonWith;  /* a bit for each HOUSE_ */
+    u8 spared;   /* captains, over all runs */
+    u16 run;     /* the last run that got points, by its number in runs, */
+    u8 counted;  /* and how many of its wins did. RUN_IS_OVER once it has ended, so that nothing counts twice */
+    u8 spare;
 
     /* Next: the hall (5b), twelve entries. Then patrons and quarters (5c). */
 };

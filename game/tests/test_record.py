@@ -3,17 +3,9 @@
 import struct
 import unittest
 
+from saving import COPIES, HEAD, add_up, in_save
+
 from game import TITLE, Game
-
-COPIES = (0x0E00691C, 0x0E00691C + 0x438)
-HEAD = 16  # mark, size, turn, sum
-
-
-def add_up(data: bytes, start: int) -> int:
-    total = start
-    for byte in data:
-        total = (((total << 5) & 0xFFFFFFFF) + (total >> 27) + byte) & 0xFFFFFFFF
-    return total
 
 
 def first_version(runs: int) -> bytes:
@@ -22,9 +14,13 @@ def first_version(runs: int) -> bytes:
     return b"REC1" + struct.pack("<II", len(record), add_up(record, len(record))) + record
 
 
-class Record(unittest.TestCase):
+class NewSave(Game):
+    record = None
+
+
+class TwoCopies(unittest.TestCase):
     def setUp(self) -> None:
-        self.game = Game()
+        self.game = NewSave()
         self.addCleanup(self.game.close)
         self.game.wait(TITLE)
 
@@ -54,7 +50,7 @@ class Record(unittest.TestCase):
         """Whatever part of the newest copy was written, its head, its middle or its end"""
         for spot in (0, 4, 8, 12, HEAD, HEAD + 30):
             with self.subTest(spot):
-                game = Game()
+                game = NewSave()
                 self.addCleanup(game.close)
                 game.wait(TITLE)
                 for _ in range(3):
@@ -73,17 +69,13 @@ class Record(unittest.TestCase):
 
     def test_b42_a_shorter_record_is_read_with_zeros_behind_it(self) -> None:
         record = struct.pack("<4I", 7, 0, 0, 0)
-        turn = struct.pack("<I", 5)
-        head = b"REC2" + struct.pack("<I", 16) + turn + struct.pack("<I", add_up(turn + record, 16))
-        self.game.write(COPIES[1], head + record)
+        self.game.write(COPIES[1], in_save(record, turn=5))
         self.assertEqual(self.begin(), 8)
-        self.assertEqual(self.game.read(self.game.place("gRecord") + 16, 28), bytes(28))
+        self.assertEqual(self.game.read(self.game.place("gRecord") + 16, 44), bytes(44))
 
     def test_b42_a_longer_record_gives_what_this_version_knows(self) -> None:
         record = struct.pack("<I", 9).ljust(900, b"\0") + b"\7" * 100
-        turn = struct.pack("<I", 5)
-        head = b"REC2" + struct.pack("<I", 1000) + turn + struct.pack("<I", add_up(turn + record, 1000))
-        self.game.write(COPIES[0], head + record)
+        self.game.write(COPIES[0], in_save(record, turn=5))
         self.assertEqual(self.begin(), 10)
 
 

@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Self
 
+from saving import COPIES, EVERYTHING, Record, in_save
+
 HERE = Path(__file__).resolve().parent.parent
 BUILD = HERE / "build"
 ROM = BUILD / "the-roar.gba"
@@ -77,6 +79,10 @@ HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER")  # HOUSE_ in src/hous
 
 
 class Game:
+    record: Record | None = EVERYTHING
+    """What earlier runs left in the save. With None it is as empty as a new one. Otherwise everything is open, so that
+    tests of other things need not know about locks."""
+
     def __init__(self) -> None:
         if "FE8_ROM" not in os.environ:
             raise unittest.SkipTest("needs the original game. See check.py")
@@ -114,6 +120,8 @@ class Game:
 
     def leave_title(self, held: str = "") -> None:
         """Press Start until the title is gone. held: buttons to keep down meanwhile."""
+        if self.record and not any(self.read(copy, 3) == b"REC" for copy in COPIES):
+            self.write(COPIES[0], in_save(self.record.pack()))
         for _ in range(60):
             if self.map_is_up() or self.day_is_on():
                 return
@@ -184,6 +192,10 @@ class Game:
         return png
 
     # ---------------------------------------------------------------- what the game knows
+
+    def known(self) -> Record:
+        """What outlives the run, as it is now"""
+        return Record.unpack(self.read(self.place("gRecord"), len(EVERYTHING.pack())))
 
     def place(self, name: str) -> int:
         """Where one of our own variables is."""
