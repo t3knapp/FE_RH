@@ -1,0 +1,147 @@
+/* The team between bouts, and the rack. The noble is always the first. */
+
+#include "run.h"
+#include "bmitem.h"
+
+struct Unit * Team_Get(int place)
+{
+    return place >= 0 && place < gRun.size ? GetUnit(FACTION_BLUE + 1 + place) : NULL;
+}
+
+struct Mate * Team_Mate(struct Unit * unit)
+{
+    return &gRun.mates[unit->index - 1];
+}
+
+bool Team_Has(int person)
+{
+    int i;
+
+    for (i = 0; i < gRun.size; i++)
+        if (Team_Get(i)->pCharacterData->number == person)
+            return TRUE;
+
+    return FALSE;
+}
+
+struct Unit * Team_Add(int person, int job)
+{
+    struct Spawn spawn;
+    const struct ClassData * data = GetClassData(job);
+    struct Unit * unit;
+
+    if (gRun.size >= TEAM_MOST)
+        return NULL;
+
+    CpuFill16(0, &spawn, sizeof(spawn));
+    spawn.faction = FACTION_BLUE;
+    spawn.person = person;
+    spawn.job = job;
+    spawn.level = 1;
+    spawn.stats[0] = data->baseHP;
+    spawn.stats[1] = data->basePow;
+    spawn.stats[2] = data->baseSkl;
+    spawn.stats[3] = data->baseSpd;
+    spawn.stats[4] = data->baseDef;
+    spawn.stats[5] = data->baseRes;
+
+    unit = Bout_Spawn(&spawn);
+    unit->state = US_HIDDEN | US_NOT_DEPLOYED;
+    CpuFill16(0, &gRun.mates[gRun.size], sizeof(struct Mate));
+    gRun.size++;
+
+    return unit;
+}
+
+void Team_Remove(struct Unit * unit)
+{
+    int place = unit->index - 1;
+
+    if (place == 0)
+        return;
+
+    for (; place < gRun.size - 1; place++)
+    {
+        CopyUnit(Team_Get(place + 1), Team_Get(place));
+        gRun.mates[place] = gRun.mates[place + 1];
+    }
+
+    ClearUnit(Team_Get(gRun.size - 1));
+    gRun.size--;
+}
+
+bool Rack_Add(int item)
+{
+    int i;
+
+    for (i = 0; i < RACK_SIZE; i++)
+        if (gRun.rack[i] == 0)
+        {
+            gRun.rack[i] = item;
+            return TRUE;
+        }
+
+    return FALSE;
+}
+
+void Rack_Remove(int place)
+{
+    for (; place < RACK_SIZE - 1; place++)
+        gRun.rack[place] = gRun.rack[place + 1];
+
+    gRun.rack[RACK_SIZE - 1] = 0;
+}
+
+/* After a won bout. The dead leave, and their gear stays. Whoever the crowd let live is hurt. */
+void Team_Settle(void)
+{
+    int i, j;
+
+    for (i = FACTION_GREEN + 1; i < FACTION_PURPLE; i++) /* everyone who isn't ours */
+        if (UNIT_IS_VALID(GetUnit(i)))
+            ClearUnit(GetUnit(i));
+
+    for (i = gRun.size - 1; i >= 0; i--)
+    {
+        struct Unit * unit = Team_Get(i);
+
+        if (unit->state & US_DEAD)
+        {
+            for (j = 0; j < UNIT_ITEM_COUNT; j++)
+                if (unit->items[j] != 0)
+                    Rack_Add(unit->items[j]);
+
+            Team_Remove(unit);
+            continue;
+        }
+
+        if (unit->curHP == 0)
+        {
+            Team_Mate(unit)->hurt = TRUE;
+            unit->curHP = (unit->maxHP + 1) / 2;
+        }
+
+        SetUnitStatus(unit, UNIT_STATUS_NONE);
+        unit->torchDuration = 0;
+        unit->barrierDuration = 0;
+        unit->rescue = 0;
+        unit->state = US_HIDDEN | US_NOT_DEPLOYED;
+    }
+}
+
+/* ---------------------------------------------------------------- who there is */
+
+CONST_DATA struct Recruit gRoster[] = {
+    { PID_ORSA, JOB_CRUSHER, { ITEM_AXE_STEEL, 0 } },
+    { PID_KESH, JOB_BLADE, { ITEM_SWORD_STEEL, 0 } },
+    { PID_WICK, JOB_TRAPPER, { ITEM_SWORD_STEEL, 0 } },
+    { PID_TEVAL, JOB_SHIELD, { ITEM_LANCE_STEEL, 0 } },
+    { PID_YSTRA, JOB_ARCHER, { ITEM_BOW_STEEL, 0 } },
+    { PID_CAEL, JOB_SURGEON, { ITEM_LIGHT_LIGHTNING, ITEM_STAFF_HEAL } },
+    { PID_MOTH, JOB_MAGE, { ITEM_ANIMA_FIRE, 0 } },
+    { PID_SEN, JOB_TRAPPER, { ITEM_SWORD_STEEL, 0 } },
+    { PID_VEY, JOB_BLADE, { ITEM_SWORD_STEEL, 0 } },
+    { PID_DUNMAR, JOB_CRUSHER, { ITEM_AXE_STEEL, 0 } },
+};
+
+const u8 gRosterSize = sizeof(gRoster) / sizeof(*gRoster);

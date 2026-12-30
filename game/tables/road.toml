@@ -1,0 +1,66 @@
+# The run and its road: src/run.c, src/road.c. docs/arena/RUN.md, PATH.md and TEAMS.md have the rules.
+
+[numbers]
+FIGHT_OF_RUN = 0xFF # in gBout.fight: not from a table, but whoever waits at the stop that was picked
+FIGHT_1_STRENGTH = 64 # health, attack, speed and defense of fight 1's rivals, in hundredths of ordinary ones (B67)
+KILLERS_LESS_HEALTH = 4
+KILLERS_MORE_SKILL = 6 # as many points of critical chance
+
+# Who can join a team, besides Orsa, Kesh and Wick. Faces are borrowed, see docs/ART.md.
+[person.teval]
+id = 5
+name = "Teval"
+class = "Shield"
+face = 0x05
+
+[person.ystra]
+id = 6
+name = "Ystra"
+class = "Archer"
+face = 0x0A
+
+[person.cael]
+id = 7
+name = "Cael"
+class = "Surgeon"
+face = 0x07
+
+[person.moth]
+id = 8
+name = "Moth"
+class = "Mage"
+face = 0x21
+
+[person.sen]
+id = 9
+name = "Sen"
+class = "Trapper"
+face = 0x0C
+
+[person.vey]
+id = 10
+name = "Vey"
+class = "Blade"
+face = 0x1E
+
+[person.dunmar]
+id = 11
+name = "Dunmar"
+class = "Crusher"
+face = 0x0E
+
+# Rivals
+[person.rival_guard]
+id = 0x85
+name = "Guard"
+class = "Shield"
+
+[person.rival_caster]
+id = 0x86
+name = "Caster"
+class = "Mage"
+
+[person.rival_runner]
+id = 0x87
+name = "Runner"
+class = "Trapper"

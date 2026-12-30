@@ -124,7 +124,7 @@ def constants(tables: Table) -> dict[str, int]:
 
 
 def fights_code(tables: Table, arenas: dict[str, Table]) -> str:
-    """The fixed fights, as C."""
+    """The fixed fights, and where teams start in each arena, as C."""
     lines = ["/* Written by build.py from tables/. Do not edit. */", '#include "roar.h"', ""]
     rows = []
     for name, fight in tables["fight"].items():
@@ -150,6 +150,12 @@ def fights_code(tables: Table, arenas: dict[str, Table]) -> str:
             f"    {{ ARENA_{constant(fight['arena'])}, {len(spawns)}, {f'sSpawns_{ident}' if spawns else '0'} }},"
         )
     lines += ["CONST_DATA struct Fight gFights[] = {", *rows, "};", ""]
+    lines += ["CONST_DATA struct Starts gStarts[] = {"]
+    for name, arena in arenas.items():
+        blue, red = arena["starts"]["blue"], arena["starts"]["red"]
+        spots = [", ".join(f"{{ {x}, {y} }}" for x, y in side) for side in (blue, red)]
+        lines.append(f"    {{ ARENA_{constant(name)}, {len(blue)}, {len(red)}, {{ {spots[0]} }}, {{ {spots[1]} }} }},")
+    lines += ["};", ""]
     return "\n".join(lines)
 
 

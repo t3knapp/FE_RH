@@ -1,6 +1,6 @@
 /* One bout: who stands where, and when it is over. */
 
-#include "roar.h"
+#include "run.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -15,7 +15,13 @@
 
 RUN_DATA struct Bout gBout = { 0 };
 
+void Run_FillArena(void);
+void Run_Won(void);
+bool Run_IsLast(void);
+
 static CONST_DATA EventListScr Scene_Won[];
+static CONST_DATA EventListScr Scene_WonInRun[];
+static CONST_DATA EventListScr Scene_Free[];
 static CONST_DATA EventListScr Scene_Lost[];
 
 /* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
@@ -60,17 +66,25 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn)
 
 void Bout_Load(void)
 {
-    const struct Fight * fight = &gFights[gBout.fight];
-    int i;
-
     gBout.hadRivals = FALSE;
 
-    for (i = 0; i < fight->count; i++)
+    if (gBout.fight == FIGHT_OF_RUN)
     {
-        Bout_Spawn(&fight->spawns[i]);
+        Run_FillArena();
+        gBout.hadRivals = TRUE;
+    }
+    else
+    {
+        const struct Fight * fight = &gFights[gBout.fight];
+        int i;
 
-        if (fight->spawns[i].faction == FACTION_RED)
-            gBout.hadRivals = TRUE;
+        for (i = 0; i < fight->count; i++)
+        {
+            Bout_Spawn(&fight->spawns[i]);
+
+            if (fight->spawns[i].faction == FACTION_RED)
+                gBout.hadRivals = TRUE;
+        }
     }
 
     RefreshEntityBmMaps();
@@ -83,6 +97,13 @@ void Bout_Forget(void)
 {
     Tell_bout_end(0);
     InvalidateSuspendSave(SAVE_ID_SUSPEND);
+}
+
+/* A run goes on after a win, but this bout must not. So the run is saved as won before anything is said. */
+void Bout_Won(void)
+{
+    Tell_bout_end(0);
+    Run_Won();
 }
 
 /* The game asks these after everything anybody does. */
@@ -116,6 +137,21 @@ s8 Bout_IsLost(struct EventInfo * info)
     return lord != NULL && (lord->state & US_DEAD) != 0;
 }
 
+s8 Bout_IsWonInRun(struct EventInfo * info)
+{
+    return gBout.fight == FIGHT_OF_RUN && !Run_IsLast() && Bout_IsWon(info);
+}
+
+s8 Bout_IsFree(struct EventInfo * info)
+{
+    return gBout.fight == FIGHT_OF_RUN && Run_IsLast() && Bout_IsWon(info);
+}
+
+s8 Bout_IsWonAlone(struct EventInfo * info)
+{
+    return gBout.fight != FIGHT_OF_RUN && Bout_IsWon(info);
+}
+
 /* The original checks for itself whether anyone of ours is left, before it asks us. Without this, its own
    game over plays when the noble falls last, and the lost fight stays suspended for good.
 
@@ -124,8 +160,10 @@ void Bout_NobodyLeft(void)
 {
     if (Bout_IsWon(NULL))
     {
+        const EventListScr * scene = Bout_IsFree(NULL) ? Scene_Free : Bout_IsWonInRun(NULL) ? Scene_WonInRun : Scene_Won;
+
         SetFlag(EVFLAG_WIN);
-        EventEngine_Create((u16 *) Scene_Won, EV_EXEC_CUTSCENE);
+        EventEngine_Create((u16 *) scene, EV_EXEC_CUTSCENE);
         return;
     }
 
@@ -158,6 +196,24 @@ static CONST_DATA EventListScr Scene_Won[] = {
     ENDA
 };
 
+/* The game loads the next arena by itself. day.c comes in between, and says which one it is. */
+static CONST_DATA EventListScr Scene_WonInRun[] = {
+    ASMC(Bout_Won)
+    TIP(MSG_BOUT_WON)
+    FADI(16)
+    MNC2(ARENA_COLONNADE)
+    ENDA
+};
+
+static CONST_DATA EventListScr Scene_Free[] = {
+    ASMC(Bout_Won)
+    ASMC(Bout_Forget)
+    TIP(MSG_FREE)
+    FADI(16)
+    MNTS(0)
+    ENDA
+};
+
 static CONST_DATA EventListScr Scene_Lost[] = {
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
@@ -172,7 +228,9 @@ static CONST_DATA u8 sNoTraps[] = { TRAP_NONE };
 
 static CONST_DATA EventListScr sWhenAnything[] = {
     WHEN(EVFLAG_GAMEOVER, Scene_Lost, Bout_IsLost)
-    WHEN(EVFLAG_WIN, Scene_Won, Bout_IsWon)
+    WHEN(EVFLAG_WIN, Scene_Won, Bout_IsWonAlone)
+    WHEN(EVFLAG_WIN, Scene_WonInRun, Bout_IsWonInRun)
+    WHEN(EVFLAG_WIN, Scene_Free, Bout_IsFree)
     END_MAIN
 };
 
