@@ -1,6 +1,6 @@
 # The Colosseum
 
-*Working title.* A gladiator roguelike, made as a romhack of Fire Emblem: The Sacred Stones (GBA).
+A gladiator roguelike, made as a romhack of Fire Emblem: The Sacred Stones (GBA).
 
 You are a lesser noble enslaved by an empire, and the only way out is through the arena. Build a small team of gladiators and fight nine short bouts in front of a crowd that decides who lives. Between bouts you choose your road, your gear and what your fighters become, and every third bout is against a boss who bends the rules. Win the last one and you go free. Lose, and start again with more unlocked.
 
@@ -8,7 +8,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 |:---:|:---:|
 | *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
 
-> **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The name and the balance can still change too.
+> **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The balance can still change too.
 
 ## Installation
 
