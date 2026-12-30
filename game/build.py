@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE / "tools"))
 import arenas  # noqa: E402
 import compiler  # noqa: E402
 import hooks  # noqa: E402
+import pictures  # noqa: E402
 import tables  # noqa: E402
 import words  # noqa: E402
 from rom import CLEAN_SHA1, SIZE, Rom, make_ups  # noqa: E402
@@ -130,7 +131,13 @@ def main() -> None:
     (out / "looks.c").write_text(tables.looks_code(table))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
-    made = [out / name for name in ("words.c", "fights.c", "classes_table.c", "looks.c", "moments.c", "way_back.s")]
+    header, drawn = pictures.code(files("pictures", "txt"))
+    (out / "pictures.h").write_text(header)
+    (out / "pictures.c").write_text(drawn)
+    made = [
+        out / name
+        for name in ("words.c", "pictures.c", "fights.c", "classes_table.c", "looks.c", "moments.c", "way_back.s")
+    ]
     code, ours = compiler.compile_all([*files("src", "c"), *made], decomp, HERE / "src", out, symbols)
     wanted = [*plugs.replace.values(), *plugs.wrap.values(), *(n for _, n in plugs.unit_commands + plugs.map_commands)]
     for name in wanted:
