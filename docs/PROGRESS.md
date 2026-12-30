@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** the design, approved by Tyler on 2026-12-30. The balance simulator, with its main results played again with hit and miss (`docs/devtools/MISS_SIMS.md`). The foundation of the hack: build, checks, tests in the real game, and the Colonnade with two teams in it. The first real fight (wave 1): fight rules, the crowd, pillars and traps, and rivals who plan, joined and playable start to finish. What the first playtest found in it is fixed, and rivals are sturdier ([STURDY_SIMS.md](devtools/STURDY_SIMS.md)). One whole circuit (wave 2): a run with its road, rests, rewards and shop, loot on the sand, captains, and the Collector as the first boss. After it the run goes on, up to nine bouts, but the later big bouts have no boss of their own yet
+- **Done:** the design, approved by Tyler on 2026-12-30. The balance simulator, with its main results played again with hit and miss (`docs/devtools/MISS_SIMS.md`). The foundation of the hack: build, checks, tests in the real game, and the Colonnade with two teams in it. The first real fight (wave 1): fight rules, the crowd, pillars and traps, and rivals who plan, joined and playable start to finish. What the first playtest found in it is fixed, and rivals are sturdier ([STURDY_SIMS.md](devtools/STURDY_SIMS.md)). One whole circuit (wave 2): a run with its road, rests, rewards and shop, loot on the sand, captains, and the Collector as the first boss. After it the run goes on, up to nine bouts, but the later big bouts have no boss of their own yet. Builds (wave 3): levels and the 28 classes, tricks and troubles, weapons, packs and relics, consumables and charms, pasts, Chants and epithets, all in one game
 - **In progress:** building version 1, by [BUILD_PLAN.md](BUILD_PLAN.md)
-- **Next:** a test pass by Fable on the whole circuit. Then wave 3, builds: levels and classes, tricks and troubles, weapons and packs, consumables and charms, pasts and Chants
+- **Next:** a test pass by Fable on builds. Then wave 4: more arenas, the other bosses, and the other houses
 - **Blocked:** nothing
 
 ## Log

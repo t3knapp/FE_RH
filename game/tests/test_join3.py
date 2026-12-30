@@ -237,6 +237,27 @@ class Yoke(Together):
         self.assertEqual(self.lost("wick", "vey"), [(whole + 1) // 2, whole // 2])
 
 
+class Hopping(Together):
+    def test_b49_a_flyer_hops_only_where_someone_can_stand(self) -> None:
+        """Straight away from the rival is a pillar, or the wall around the arena. The Rabbit's Foot goes another way,
+        or nowhere if all are closed."""
+        for at, rival, closed, far in (
+            ((6, 2), (6, 1), (6, 3), 1),
+            ((3, 1), (3, 2), (3, 0), 1),
+            ((7, 3), (7, 2), (7, 4), 0),
+        ):
+            with self.subTest(closed=closed):
+                game = self.begin(wick=at, lord=(12, 8), rival=rival, rival_blade=(12, 2))
+                self.assertEqual(game.terrain(*closed), 0x1A)
+                self.make("wick", "Blade", "Wyvern Lord")
+                self.hand("wick", "RABBITS_FOOT")
+                game.pass_turn("hit", "miss")
+                self.assertGreater(self.lost("wick")[0], 0)
+                now = game.unit("wick").at
+                self.assertNotEqual(now, closed)
+                self.assertEqual(abs(now[0] - at[0]) + abs(now[1] - at[1]), far)
+
+
 class Newcomers(BuildTest):
     def test_b22_two_classes_fit_on_the_page_of_recruits(self) -> None:
         """Later in a circuit they have two. Words that run out of their line spoil the letters of others."""
@@ -251,7 +272,6 @@ class Newcomers(BuildTest):
                     self.assertEqual(too_long(game), [])
                     game.press("D", 6)
                     wait_page(game, "Who joins")
-
 
     def test_b50_the_longest_name_fits_beside_the_list(self) -> None:
         with Rest.at("SHOP") as game:

@@ -289,6 +289,13 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## Join 3
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| An Assassin uses the Spare Hand, then downs someone and gets a second go. May that go be a trick or an item? | No, their hands are full for the turn, so they can only move and attack. After an encore they may | The charm is meant for one trick beside an attack | Easy |
+| Does the Spare Hand make Heal, Raise and Get up free too? | Yes, like any trick | They are what a Surgeon, Necromancer or Bishop does instead of attacking | Easy |
+| Which charms does the game offer? | Those someone on the team can use, by their own classes. A power that Sieglinde only shares doesn't count | You could sell Sieglinde or lose its owner, and be left with the charm | Easy |
+| Where does a recruit's second class stand? | In the box below, with their pasts | Two class names don't fit in the row | Easy |
+
 ## 4a Arenas
 
 ## 4b Bosses

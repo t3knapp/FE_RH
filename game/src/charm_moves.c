@@ -3,6 +3,7 @@
 
 #include "consumables.h"
 #include "trouble.h"
+#include "floor.h"
 #include "bm.h"
 #include "bmidoten.h"
 #include "bmmap.h"
@@ -182,7 +183,7 @@ static int RivalsBeside(int x, int y)
 }
 
 /* Which way: where the fewest rivals are, and straight away from this one if it's all the same. -1 for nowhere.
-   Whoever walked here to strike isn't on the map of units yet. */
+   Whoever walked here to strike isn't on the map of units yet. Flyers cross pillars, but can't land there. */
 static int WhereTo(struct Unit * unit)
 {
     int i, best = -1, least = 0;
@@ -194,8 +195,7 @@ static int WhereTo(struct Unit * unit)
         int bad;
 
         if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y || gBmMapUnit[y][x] != 0 || IS_MARKED(x, y)
-            || (x == sHopFromX && y == sHopFromY)
-            || !CanUnitCrossTerrain(unit, gBmMapTerrain[y][x]))
+            || (x == sHopFromX && y == sHopFromY) || !Floor_IsOpen(x, y))
             continue;
 
         bad = RivalsBeside(x, y) * 2 + (x + sHopFromX != 2 * unit->xPos || y + sHopFromY != 2 * unit->yPos);
