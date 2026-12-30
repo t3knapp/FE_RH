@@ -126,9 +126,10 @@ def main() -> None:
     write_header(constants, plugs, out)
     write_text(text, out)
     (out / "fights.c").write_text(tables.fights_code(table, arena))
+    (out / "classes_table.c").write_text(tables.classes_code(table))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
-    made = [out / name for name in ("words.c", "fights.c", "moments.c", "way_back.s")]
+    made = [out / name for name in ("words.c", "fights.c", "classes_table.c", "moments.c", "way_back.s")]
     code, ours = compiler.compile_all([*files("src", "c"), *made], decomp, HERE / "src", out, symbols)
     wanted = [*plugs.replace.values(), *plugs.wrap.values(), *(n for _, n in plugs.unit_commands + plugs.map_commands)]
     for name in wanted:

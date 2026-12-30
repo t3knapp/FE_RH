@@ -51,6 +51,7 @@ struct Unit * Team_Add(int person, int job)
     unit = Bout_Spawn(&spawn);
     unit->state = US_HIDDEN | US_NOT_DEPLOYED;
     CpuFill16(0, &gRun.mates[gRun.size], sizeof(struct Mate));
+    gRun.mates[gRun.size].start = job;
     gRun.size++;
 
     return unit;
@@ -70,6 +71,7 @@ void Team_Remove(struct Unit * unit)
     }
 
     ClearUnit(Team_Get(gRun.size - 1));
+    CpuFill16(0, &gRun.mates[gRun.size - 1], sizeof(struct Mate));
     gRun.size--;
 }
 

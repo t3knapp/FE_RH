@@ -33,6 +33,7 @@ STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure
 BY_KIND, EMPTY_HANDS = 0x100, 9  # in a list of battle animations: this goes for a whole kind of weapon, and for none
+KEPT_TRAITS = 0x5D01  # riding, flying, being a woman, and having been promoted
 EVERY_WEAPON = 181  # rank A. The next one up, S, gives a bonus of its own
 CHARACTER, CLASS, ITEM = 52, 84, 36  # bytes in one entry of the game's tables
 
@@ -67,17 +68,19 @@ def read(paths: list[Path], classes: Path) -> Table:
                 if name in tables[section]:
                     raise SystemExit(f"{path.name}: {section} {name} is in another file too")
                 tables[section][name] = entry
-    for made in json.loads(classes.read_text())["classes"]:
+    library = json.loads(classes.read_text())
+    for made in library["classes"]:
         entry = {
             "slot": made["slot"],
             "weapons": made["weapons"],
             **made["base"],
             "growth": made["growth"],
+            "gains": [made[gain] for gain in ("gain3", "gain6") if gain in made],
             **tables["class"].get(made["name"], {}),
         }
         tables["class"][made["name"]] = entry
     check(tables)
-    return tables
+    return {**tables, "paths": library["paths"], "legend": library["gain9"]}
 
 
 def constant(name: str) -> str:
@@ -170,6 +173,32 @@ def fights_code(tables: Table, arenas: dict[str, Table]) -> str:
     return "\n".join(lines)
 
 
+def classes_code(tables: Table) -> str:
+    """Who can become what, and what it gives, as C."""
+
+    def job(name: str) -> str:
+        return f"JOB_{constant(name)}"
+
+    def row(gain: dict[str, int]) -> str:
+        return "{ " + ", ".join(str(gain[stat]) for stat in STATS[:6]) + " }"
+
+    paths = [f"    {{ {job(n)}, {{ {', '.join(map(job, to))} }} }}," for n, to in tables["paths"].items()]
+    gains = [
+        f"    {{ {job(n)}, {row(c['gains'][0])}, {row(c['gains'][1])} }},"
+        for n, c in tables["class"].items()
+        if c.get("gains")
+    ]
+    lines = [
+        "/* Written by build.py from docs/arena/classes/data/classes.json. Do not edit. */",
+        '#include "classes.h"',
+        "",
+    ]
+    lines += ["CONST_DATA struct Path gPaths[] = {", *paths, "    { 0 },", "};", ""]
+    lines += ["CONST_DATA struct Gains gGains[] = {", *gains, "    { 0 },", "};", ""]
+    lines += [f"CONST_DATA s8 gLegendGains[6] = {row(tables['legend'])};", ""]
+    return "\n".join(lines)
+
+
 def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str, int]) -> None:
     """Put classes, people and items into the game's tables."""
     for name, entry in tables["class"].items():
@@ -180,6 +209,9 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at + 0x13, bytes([63, 31, 31, 31, 31, 31, 25]))  # the most the game can store
         rom.write(at + 0x1B, bytes(entry["growth"][stat] for stat in STATS[:6]))  # which stats a level favors
         rom.write(at + 0x2C, bytes(EVERY_WEAPON if kind in entry["weapons"] else 0 for kind in KINDS))
+        # riding on, stealing, picking locks, finishing blows, summoning: our classes have powers of their own
+        traits = int.from_bytes(rom.read(at + 0x28, 4), "little")
+        rom.write_u32(at + 0x28, traits & KEPT_TRAITS)
         if "moves" in entry:
             kinds = {**{kind: i for i, kind in enumerate(KINDS)}, "None": EMPTY_HANDS}
             moves = [struct.pack("<HH", BY_KIND | kinds[kind], number) for kind, number in entry["moves"].items()]

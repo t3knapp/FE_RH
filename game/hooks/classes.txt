@@ -1,0 +1,6 @@
+# Levels and the 28 classes: src/classes.c, class_*.c, promote.c, ahead.c. src/classes.h explains the moments
+moment power_shared   # struct PowerAsk: does somebody share this power with them?
+moment person_picked  # struct Picked: A on someone in the list of the team
+
+# ahead.c
+map_command gAheadCommand 1

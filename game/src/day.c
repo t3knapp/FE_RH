@@ -2,6 +2,7 @@
    so switching off comes back to the one that was open. */
 
 #include "road.h"
+#include "classes.h"
 #include "crowd.h"
 #include "bm.h"
 #include "bmio.h"
@@ -63,6 +64,13 @@ static void Day_Open(ProcPtr proc)
     }
 }
 
+/* Levels come at STEP_LEVEL and from lessons after it. The next thing on the screen is what they lead to. */
+static void Day_Promotes(ProcPtr proc)
+{
+    if (gRun.step > STEP_LEVEL && gRun.step <= STEP_READY)
+        Promote_Open(proc);
+}
+
 static void Day_Next(ProcPtr proc)
 {
     if (gRun.step == STEP_READY)
@@ -88,6 +96,8 @@ static CONST_DATA struct ProcCmd sProc_Day[] = {
     PROC_NAME("DAY"),
     PROC_SLEEP(1),
 PROC_LABEL(0),
+    PROC_CALL(Day_Promotes),
+    PROC_YIELD,
     PROC_CALL(Day_Open),
     PROC_SLEEP(0),
     PROC_CALL(Day_Next),

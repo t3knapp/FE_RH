@@ -62,7 +62,10 @@ struct Mate
     u8 epithets[2]; /* EPITHET_, deeds.h. Read them with Epithet_Of */
     u8 practice[3]; /* fights with each kind of weapon, mastery.h. Read them with Mastery_Fights */
     u8 lastBlows;   /* how many bouts in a row they ended, up to the last one */
-    u8 spare[4];
+    u8 start;  /* JOB_ of the class they began as, or 0 outside a run. classes.h */
+    u8 second; /* JOB_ of the class whose power they added at level 6. The first is their class */
+    u8 legend; /* JOB_ of the power that became a legend's */
+    u8 spare;
 };
 
 struct Run

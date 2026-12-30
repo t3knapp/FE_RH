@@ -1,6 +1,7 @@
 /* A full screen with a list to pick from. page.h tells how to make one. */
 
 #include "page.h"
+#include "classes.h"
 #include "run.h"
 #include "bm.h"
 #include "bmio.h"
@@ -369,11 +370,16 @@ static void Page_Waits(struct PageProc * proc)
     }
     else if ((gKeyStatusPtr->newKeys & B_BUTTON) && proc->page->back != NULL)
         answer = proc->page->back(proc);
+    else if ((gKeyStatusPtr->newKeys & START_BUTTON) && gRun.size != 0 && !Ahead_IsOpen())
+    {
+        Ahead_Open(proc);
+        answer = PAGE_STAYS;
+    }
     else
         return;
 
     gPageSeen.ready = FALSE;
-    PlaySoundEffect(answer == PAGE_REFUSES || !(gKeyStatusPtr->newKeys & A_BUTTON)
+    PlaySoundEffect(answer == PAGE_REFUSES || (gKeyStatusPtr->newKeys & B_BUTTON)
         ? SONG_SE_SYS_WINDOW_CANSEL1 : SONG_SE_SYS_WINDOW_SELECT1);
     Proc_Goto(proc, answer == PAGE_CLOSES ? CLOSING : AGAIN);
 }

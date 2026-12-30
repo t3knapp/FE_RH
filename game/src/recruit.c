@@ -2,7 +2,9 @@
    someone can go first. The level and gear they bring go by the fight, as in docs/arena/BREAK.md. */
 
 #include "rest.h"
+#include "classes.h"
 #include "gear.h"
+#include "mastery.h"
 #include "page.h"
 #include "run.h"
 #include "bmitem.h"
@@ -24,10 +26,10 @@ void Recruit_KnowTheTeam(void)
 }
 
 /* What they learned before, and what they bring. Always the same for the same person after the same bout. */
-static void Prepare(struct Unit * unit)
+static void Prepare(struct Unit * unit, struct Mate * mate)
 {
     Rest_Dice(ROLL_RECRUIT, unit->pCharacterData->number);
-    Level_Reach(unit, gRest.after + 1);
+    Promote_Recruit(unit, mate, gRest.after + 1);
 
     unit->items[0] = Gear_RollWeapon(gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON, unit, NULL, 0);
     unit->items[1] = 0;
@@ -41,6 +43,7 @@ static void Prepare(struct Unit * unit)
 
 /* One of the rolled as they would join. */
 SCRATCH_DATA static struct Unit sRecruit = { 0 };
+SCRATCH_DATA static struct Mate sRecruitMate = { 0 };
 
 static struct Unit * Meet(int row)
 {
@@ -61,7 +64,9 @@ static struct Unit * Meet(int row)
     for (i = 0; i < 8; i++)
         unit->ranks[i] = job->baseRanks[i];
 
-    Prepare(unit);
+    CpuFill16(0, &sRecruitMate, sizeof(sRecruitMate));
+    sRecruitMate.start = job->number;
+    Prepare(unit, &sRecruitMate);
     return unit;
 }
 
@@ -116,6 +121,12 @@ static void Recruit_About(int row)
     unit = Meet(row);
     Level_SayStats(unit);
     SayLine(1);
+    if (sRecruitMate.second != 0)
+    {
+        Say(MSG_RECRUIT_ALSO);
+        Say(GetClassData(sRecruitMate.second)->nameTextId);
+        Say(MSG_RECRUIT_STOP);
+    }
     Say(Team_Size() < FIGHT_MOST ? MSG_RECRUIT_ROOM : MSG_RECRUIT_FULL);
 }
 
@@ -143,8 +154,12 @@ SCRATCH_DATA static u8 sPicked = 0;
 static void Joins(int row)
 {
     int person = gRest.recruits[row];
+    struct Unit * unit = Team_Add(person, GetCharacterData(person)->defaultClass);
+    const struct ClassData * before = unit->pClassData;
 
-    Prepare(Team_Add(person, GetCharacterData(person)->defaultClass));
+    Prepare(unit, Team_Mate(unit));
+    if (unit->pClassData != before)
+        Mastery_ClassChanged(unit, before);
     gRest.recruits[row] = 0;
     Run_Save();
 }

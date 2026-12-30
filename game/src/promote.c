@@ -1,0 +1,389 @@
+/* Promotions: the picks at levels 3, 6 and 9, and what they give. docs/arena/GROWTH.md and REWARDS.md
+
+   Nothing is kept of a pick that waits: it is due as long as someone has the level and lacks the class. So switching
+   off on the page brings the same page back. */
+
+#include "classes.h"
+#include "deeds.h"
+#include "mastery.h"
+#include "page.h"
+#include "power_words.h"
+#include "rest.h"
+#include "fontgrp.h"
+
+#define HEALTH_MOST 63
+#define STAT_MOST 31
+
+enum
+{
+    DUE_NOTHING,
+    DUE_FIRST,
+    DUE_SECOND,
+    DUE_LEGEND,
+};
+
+/* What someone has, to show beside what they get */
+struct Numbers
+{
+    u8 stats[6]; /* health, power, skill, speed, defense, resistance */
+    u8 movement;
+};
+
+struct Promotion
+{
+    u8 place; /* in the team */
+    u8 due;   /* DUE_ */
+    u8 job;   /* what was picked */
+    u8 count;
+    u8 offers[3];
+    struct Numbers before;
+};
+
+SCRATCH_DATA static struct Promotion sNow = { 0 };
+
+bool Class_IsOpen(int job)
+{
+    return TRUE;
+}
+
+/* ---------------------------------------------------------------- what is due */
+
+static int DueFor(struct Unit * unit, const struct Mate * mate)
+{
+    if (mate->start == 0)
+        return DUE_NOTHING;
+    if (Class_First(unit) == 0)
+        return unit->level >= FIRST_LEVEL ? DUE_FIRST : DUE_NOTHING;
+    if (mate->second == 0)
+        return unit->level >= SECOND_LEVEL ? DUE_SECOND : DUE_NOTHING;
+    if (mate->legend == 0 && unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST)
+        return DUE_LEGEND;
+
+    return DUE_NOTHING;
+}
+
+static const struct Path * PathOf(int start)
+{
+    const struct Path * path = gPaths;
+
+    while (path->from != start && path->from != 0)
+        path++;
+
+    return path;
+}
+
+int Class_Offers(struct Unit * unit, const struct Mate * mate, u8 * offers)
+{
+    const struct Path * path = PathOf(Class_Start(unit, mate));
+    int i, count = 0;
+
+    if (mate->second != 0)
+    {
+        offers[0] = Class_First(unit);
+        offers[1] = mate->second;
+        return 2;
+    }
+
+    for (i = 0; i < 3; i++)
+        if (path->to[i] != Class_First(unit) && Class_IsOpen(path->to[i]))
+            offers[count++] = path->to[i];
+
+    return count;
+}
+
+/* FALSE if nobody has anything to pick */
+static bool FindNext(struct Promotion * found)
+{
+    int i;
+
+    for (i = 0; i < gRun.size; i++)
+    {
+        struct Unit * unit = Team_Get(i);
+
+        found->place = i;
+        found->due = DueFor(unit, Team_Mate(unit));
+        found->count = found->due != DUE_NOTHING ? Class_Offers(unit, Team_Mate(unit), found->offers) : 0;
+
+        if (found->count != 0)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+bool Promote_IsDue(void)
+{
+    struct Promotion found;
+
+    return FindNext(&found);
+}
+
+/* ---------------------------------------------------------------- what it gives */
+
+static void Raise(struct Unit * unit, const s8 * gains)
+{
+    s8 * stats[6];
+    int i;
+
+    stats[0] = &unit->maxHP;
+    stats[1] = &unit->pow;
+    stats[2] = &unit->skl;
+    stats[3] = &unit->spd;
+    stats[4] = &unit->def;
+    stats[5] = &unit->res;
+
+    for (i = 0; i < 6; i++)
+    {
+        int most = i == 0 ? HEALTH_MOST : STAT_MOST;
+        int now = *stats[i] + gains[i];
+
+        if (now > most)
+            now = most;
+        if (i == 0)
+            unit->curHP += now - *stats[0];
+        *stats[i] = now;
+    }
+}
+
+static const struct Gains * GainsOf(int job)
+{
+    const struct Gains * gains = gGains;
+
+    while (gains->job != job && gains->job != 0)
+        gains++;
+
+    return gains;
+}
+
+/* The first pick is a new class, with its figure and its weapons. The second adds only its power and numbers. */
+static void Become(struct Unit * unit, struct Mate * mate, int due, int job)
+{
+    int i;
+
+    if (due == DUE_FIRST)
+    {
+        unit->pClassData = GetClassData(job);
+
+        for (i = 0; i < 8; i++)
+            if (unit->ranks[i] < unit->pClassData->baseRanks[i])
+                unit->ranks[i] = unit->pClassData->baseRanks[i];
+
+        Raise(unit, GainsOf(job)->first);
+    }
+    else if (due == DUE_SECOND)
+    {
+        mate->second = job;
+        Raise(unit, GainsOf(job)->second);
+    }
+    else
+    {
+        mate->legend = job;
+        Raise(unit, gLegendGains);
+    }
+}
+
+void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level)
+{
+    static CONST_DATA u8 steps[] = { FIRST_LEVEL, SECOND_LEVEL };
+    int i, due;
+    u8 offers[3];
+
+    for (i = 0; i < ARRAY_COUNT(steps) && level >= steps[i]; i++)
+    {
+        Level_Reach(unit, steps[i]);
+        due = DueFor(unit, mate);
+        if (due != DUE_NOTHING)
+            Become(unit, mate, due, offers[Rest_Roll(Class_Offers(unit, mate, offers))]);
+    }
+
+    Level_Reach(unit, level);
+}
+
+static void Look(struct Unit * unit, struct Numbers * numbers)
+{
+    numbers->stats[0] = unit->maxHP;
+    numbers->stats[1] = unit->pow;
+    numbers->stats[2] = unit->skl;
+    numbers->stats[3] = unit->spd;
+    numbers->stats[4] = unit->def;
+    numbers->stats[5] = unit->res;
+    numbers->movement = UNIT_MOV(unit);
+}
+
+/* ---------------------------------------------------------------- the page that asks */
+
+static struct Unit * Who(void)
+{
+    return Team_Get(sNow.place);
+}
+
+static int Pick_Count(void)
+{
+    return sNow.count;
+}
+
+static void Pick_Row(int row)
+{
+    static CONST_DATA u16 marks[] = { 0, 0, MSG_PICK_ALSO, MSG_PICK_LEGEND };
+
+    if (marks[sNow.due] != 0)
+        Say(marks[sNow.due]);
+
+    Say(GetClassData(sNow.offers[row])->nameTextId);
+}
+
+static void Pick_About(int row)
+{
+    Power_Say(sNow.offers[row], sNow.due == DUE_LEGEND);
+}
+
+/* Who it is, and the weapons that come with a first class */
+static void Pick_Beside(int row)
+{
+    static CONST_DATA u16 kinds[] = {
+        MSG_WIELDS_SWORD, MSG_WIELDS_LANCE, MSG_WIELDS_AXE, MSG_WIELDS_BOW, MSG_WIELDS_STAFF, MSG_WIELDS_ANIMA, MSG_WIELDS_LIGHT,
+        MSG_WIELDS_DARK,
+    };
+    const struct ClassData * job = GetClassData(sNow.offers[row]);
+    int i, line = 2;
+
+    SayFace(Who());
+
+    if (sNow.due != DUE_FIRST)
+    {
+        SayName(Who());
+        return;
+    }
+
+    for (i = 0; i < 8 && line < 5; i++)
+        if (job->baseRanks[i] != 0)
+        {
+            SayLine(line++);
+            Say(kinds[i]);
+        }
+}
+
+static int Pick_Picks(ProcPtr proc, int row)
+{
+    struct Unit * unit = Who();
+    const struct ClassData * before = unit->pClassData;
+
+    Look(unit, &sNow.before);
+    sNow.job = sNow.offers[row];
+    Become(unit, Team_Mate(unit), sNow.due, sNow.job);
+
+    if (unit->pClassData != before)
+        Mastery_ClassChanged(unit, before);
+
+    Run_Save();
+    return PAGE_CLOSES;
+}
+
+static int Pick_Back(ProcPtr proc)
+{
+    return PAGE_REFUSES;
+}
+
+#define PICK_PAGE(name) \
+    { \
+        .title = name, .side = TRUE, .count = Pick_Count, .row = Pick_Row, .about = Pick_About, \
+        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back, \
+    }
+
+static CONST_DATA struct Page sPagePick[] = {
+    [DUE_FIRST] = PICK_PAGE(MSG_PICK_FIRST_TITLE),
+    [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE),
+    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE),
+};
+
+/* ---------------------------------------------------------------- old and new, side by side */
+
+static int New_Count(void)
+{
+    return 4;
+}
+
+static void SayChange(int name, int before, int now)
+{
+    Say(name);
+    SayNumber(before);
+    Say(MSG_NEW_TO);
+    SayColor(now > before ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
+    SayNumber(now);
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
+static void New_Row(int row)
+{
+    static CONST_DATA u16 names[] = {
+        MSG_NEW_HEALTH, MSG_NEW_POWER, MSG_NEW_SKILL, MSG_NEW_SPEED, MSG_NEW_DEFENSE, MSG_NEW_RESISTANCE,
+    };
+    struct Numbers now;
+
+    Look(Who(), &now);
+
+    if (row == 3)
+    {
+        SayChange(MSG_NEW_MOVEMENT, sNow.before.movement, now.movement);
+        return;
+    }
+
+    SayChange(names[row * 2], sNow.before.stats[row * 2], now.stats[row * 2]);
+    SayAt(104);
+    SayChange(names[row * 2 + 1], sNow.before.stats[row * 2 + 1], now.stats[row * 2 + 1]);
+}
+
+static void New_About(int row)
+{
+    static CONST_DATA u16 words[] = { 0, MSG_NEW_IS, MSG_NEW_IS_ALSO, MSG_NEW_IS_LEGEND };
+
+    SayName(Who());
+    Say(words[sNow.due]);
+    Say(GetClassData(sNow.job)->nameTextId);
+    Say(MSG_NEW_STOP);
+}
+
+static int New_Pick(ProcPtr proc, int row)
+{
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageNew = {
+    .title = MSG_NEW_TITLE,
+    .count = New_Count,
+    .row = New_Row,
+    .about = New_About,
+    .pick = New_Pick,
+    .back = Page_CloseAlways,
+};
+
+/* ---------------------------------------------------------------- one after the other */
+
+static void Promote_Next(ProcPtr proc)
+{
+    if (FindNext(&sNow))
+        Page_Open(&sPagePick[sNow.due], proc);
+    else
+        Proc_End(proc);
+}
+
+static void Promote_Show(ProcPtr proc)
+{
+    Page_Open(&sPageNew, proc);
+}
+
+static CONST_DATA struct ProcCmd sProc_Promote[] = {
+PROC_LABEL(0),
+    PROC_CALL(Promote_Next),
+    PROC_YIELD,
+    PROC_CALL(Promote_Show),
+    PROC_YIELD,
+    PROC_GOTO(0),
+    PROC_END
+};
+
+void Promote_Open(ProcPtr parent)
+{
+    if (Promote_IsDue())
+        Proc_StartBlocking(sProc_Promote, parent);
+}

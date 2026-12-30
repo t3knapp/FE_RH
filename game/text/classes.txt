@@ -1,0 +1,257 @@
+# Classes: src/promote.c, src/power_words.c, src/ahead.c, src/class_*.c. Spaces at the end of a line are part of it.
+## POWER_BLADE_A
+10 more chance of a critical.
+## POWER_CRUSHER_A
+3 more damage to a rival nobody
+## POWER_CRUSHER_B
+has hit yet this turn.
+## POWER_SHIELD_A
+Teammates beside them take
+## POWER_SHIELD_B
+2 less damage.
+## POWER_SPEAR_A
+3 more damage with a teammate
+## POWER_SPEAR_B
+on the target's other side.
+## POWER_ARCHER_A
+10 more chance of a critical
+## POWER_ARCHER_B
+against anyone already hurt.
+## POWER_MAGE_A
+Hits also burn for 2
+## POWER_MAGE_B
+as the next turn begins.
+## POWER_SURGEON_A
+Heals a teammate beside them
+## POWER_SURGEON_B
+in place of attacking.
+## POWER_TRAPPER_A
+Hides a snare or spikes nearby,
+## POWER_TRAPPER_B
+and can still attack.
+## POWER_ENCHANTER_A
+Puts fire, frost or spark on a
+## POWER_ENCHANTER_B
+weapon in place of attacking.
+## POWER_HEXER_A
+Curses a rival within 3 tiles
+## POWER_HEXER_B
+in place of attacking.
+## POWER_SWORDMASTER_A
+15 more chance of a critical,
+## POWER_SWORDMASTER_B
+and those hit for triple.
+## POWER_SWORDMASTER_LEGEND_A
+Criticals also strike every rival
+## POWER_SWORDMASTER_LEGEND_B
+beside the target.
+## POWER_ASSASSIN_A
+Acts again after downing someone,
+## POWER_ASSASSIN_B
+once a turn.
+## POWER_ASSASSIN_LEGEND_A
+Acts again after every one
+## POWER_ASSASSIN_LEGEND_B
+they down.
+## POWER_HERO_A
+Their criticals and finishes give
+## POWER_HERO_B
+1 more roar.
+## POWER_HERO_LEGEND_A
+1 more attack for each roar
+## POWER_HERO_LEGEND_B
+above 5.
+## POWER_BERSERKER_A
+1 more attack for every 4 health
+## POWER_BERSERKER_B
+they have lost.
+## POWER_BERSERKER_LEGEND_A
+Can't fall while the roar is
+## POWER_BERSERKER_LEGEND_B
+8 or more.
+## POWER_WARRIOR_A
+3 more damage for each rival
+## POWER_WARRIOR_B
+beside them.
+## POWER_WARRIOR_LEGEND_A
+Hits everyone around them.
+## POWER_GENERAL_A
+Teammates beside take 3 less.
+## POWER_GENERAL_B
+They take 2 less themselves.
+## POWER_GENERAL_LEGEND_A
+Teammates beside them can't be
+## POWER_GENERAL_LEGEND_B
+hurt by a blow.
+## POWER_GREAT_KNIGHT_A
+1 more damage for each tile
+## POWER_GREAT_KNIGHT_B
+ridden before the hit.
+## POWER_GREAT_KNIGHT_LEGEND_A
+Hits everyone in the line
+## POWER_GREAT_KNIGHT_LEGEND_B
+they charge.
+## POWER_PALADIN_A
+Moves again after attacking,
+## POWER_PALADIN_B
+their full distance.
+## POWER_PALADIN_LEGEND_A
+Can hit a second rival
+## POWER_PALADIN_LEGEND_B
+on the way out.
+## POWER_WYVERN_LORD_A
+Flies over rivals and pillars.
+## POWER_WYVERN_LORD_B
+Arrows hit 5 harder.
+## POWER_WYVERN_LORD_LEGEND_A
+Arrows are harmless, and nobody
+## POWER_WYVERN_LORD_LEGEND_B
+can hit back.
+## POWER_SNIPER_A
+One more tile of range. 10 more
+## POWER_SNIPER_B
+critical if they can't hit back.
+## POWER_SNIPER_LEGEND_A
+Shoots anyone they can see.
+## POWER_RANGER_A
+4 more damage to anyone stuck,
+## POWER_RANGER_B
+lured or attacked by a teammate.
+## POWER_RANGER_LEGEND_A
+Their first hit each turn also
+## POWER_RANGER_LEGEND_B
+holds the target.
+## POWER_ROGUE_A
+Once a fight, a hit or trap knocks
+## POWER_ROGUE_B
+a weapon onto the sand.
+## POWER_ROGUE_LEGEND_A
+Every hit and trap knocks
+## POWER_ROGUE_LEGEND_B
+a weapon onto the sand.
+## POWER_SAGE_A
+Attacks and tricks also land on
+## POWER_SAGE_B
+one neighbor. Half the damage.
+## POWER_SAGE_LEGEND_A
+Attacks and tricks also land on
+## POWER_SAGE_LEGEND_B
+everyone beside the target.
+## POWER_DRUID_A
+Heals for half the damage
+## POWER_DRUID_B
+they deal.
+## POWER_DRUID_LEGEND_A
+Heals for all of it,
+## POWER_DRUID_LEGEND_B
+even past full health.
+## POWER_MAGE_KNIGHT_A
+First hit each turn carries
+## POWER_MAGE_KNIGHT_B
+fire, frost or spark.
+## POWER_MAGE_KNIGHT_LEGEND_A
+That hit carries two
+## POWER_MAGE_KNIGHT_LEGEND_B
+of the three.
+## POWER_BISHOP_A
+Heals everyone within 2 tiles.
+## POWER_BISHOP_B
+5 health when they down a rival.
+## POWER_BISHOP_LEGEND_A
+Once a fight, gets a fallen
+## POWER_BISHOP_LEGEND_B
+teammate back up.
+## POWER_VALKYRIE_A
+Teammates beside them hit
+## POWER_VALKYRIE_B
+3 harder.
+## POWER_VALKYRIE_LEGEND_A
+Every teammate on the sand hits
+## POWER_VALKYRIE_LEGEND_B
+3 harder.
+## POWER_NECROMANCER_A
+Once a fight, a downed rival
+## POWER_NECROMANCER_B
+gets up and fights for you.
+## POWER_NECROMANCER_LEGEND_A
+Again and again,
+## POWER_NECROMANCER_LEGEND_B
+one at a time.
+
+# Picking a class
+## PICK_FIRST_TITLE
+Pick a class
+## PICK_SECOND_TITLE
+Add a second class
+## PICK_LEGEND_TITLE
+Become a legend
+## PICK_ALSO
+Also a 
+## PICK_LEGEND
+Legendary 
+## WIELDS_SWORD
+Swords
+## WIELDS_LANCE
+Lances
+## WIELDS_AXE
+Axes
+## WIELDS_BOW
+Bows
+## WIELDS_STAFF
+Staves
+## WIELDS_ANIMA
+Anima
+## WIELDS_LIGHT
+Light
+## WIELDS_DARK
+Dark
+
+# What it changed
+## NEW_TITLE
+Before and after
+## NEW_TO
+ to 
+## NEW_HEALTH
+Health 
+## NEW_POWER
+Power 
+## NEW_SKILL
+Skill 
+## NEW_SPEED
+Speed 
+## NEW_DEFENSE
+Defense 
+## NEW_RESISTANCE
+Resist 
+## NEW_MOVEMENT
+Moves 
+## NEW_IS
+ is now a 
+## NEW_IS_ALSO
+ is now also a 
+## NEW_IS_LEGEND
+ is now a legendary 
+## NEW_STOP
+.
+
+# Recruits who have picked already
+## RECRUIT_ALSO
+Also a 
+## RECRUIT_STOP
+. 
+
+# The team and what lies ahead
+## AHEAD_TITLE
+Your team
+## AHEAD_AND
+, 
+## AHEAD_FIRST
+Picks a class in 
+## AHEAD_SECOND
+Adds a second class in 
+## AHEAD_LEGEND
+Legend at level 9, two names. Has 
+## AHEAD_IN
+ exp:
+## AHEAD_HELP
+See your team and what lies ahead.
