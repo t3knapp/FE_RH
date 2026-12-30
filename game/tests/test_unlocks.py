@@ -132,7 +132,7 @@ class TheBar(Unlocks):
         self.leave_title(fight)
         self.assertEqual((fight.known().points, fight.known().ended), (12, 4), "once")
 
-    def ends(self, fight: BuildFight, points: int) -> None:
+    def ends(self, fight: Fight, points: int) -> None:
         """The game says that it is lost, and the run is worth two"""
         for _ in range(60):
             if fight.message == "BOUT_LOST":

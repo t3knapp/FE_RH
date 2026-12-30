@@ -11,8 +11,12 @@ Piece 5a of [BUILD_PLAN.md](../BUILD_PLAN.md): B36, B37, B38, B42, B71 and B72. 
 - **Three pages:** what has just opened, what comes next at the end of a run, and a list of everything with your progress.
 - **Join 4 is merged in:** the Crowdpleaser is step 9 of the bar, and at the end of a run the unlocks follow the page about what became of everyone.
 
+- **The reviewer found five rare cases,** all fixed: some lost runs earned nothing, and two challenges opened though they weren't done.
+
 ## Good to know
 
+- `Trials_BoutEnds` has to run before `Bar_BoutEnds`. After that one, nobody can tell that the Crowdpleaser lost.
+- **For 5c:** `Trials_BoutEnds` takes everyone of the team who isn't on the sand for fallen. Once a fifth person can sit out a bout, it must only look at those who fight, or Shields Up never opens.
 - Something locked is one row in `gLocks` in `game/src/unlocks.c`. The lists and the news read the same table.
 - A fighter needs no row. They come once both of their pasts and the class they start as are open.
 - `Unlock_IsFirstRun` says whether this is the player's very first run.
