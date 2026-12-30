@@ -73,6 +73,9 @@ class Unit:
         return not self.state & DEAD
 
 
+HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER")  # HOUSE_ in src/houses.h
+
+
 class Game:
     def __init__(self) -> None:
         if "FE8_ROM" not in os.environ:
@@ -99,13 +102,14 @@ class Game:
         """At the title: Start begins this fight in place of a run."""
         self.write(self.place("gWantedFight"), bytes([constant(f"FIGHT_{fight.upper()}") + 1]))
 
-    def start_run(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0, past: int = 0) -> None:
+    def start_run(
+        self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0, past: int = 0, house: str = ""
+    ) -> None:
         """From the title into a run with this seed. step: begin there, such as "SHOP", after that many wins and with
-        the noble, who was past before, Orsa and Kesh. Otherwise it begins at the
-        beginning. Throws whatever was suspended away."""
-        self.write(
-            self.place("gWantedRun"), struct.pack("<I4B", seed, STEPS.index(step) if step else 0, won, stop, past)
-        )
+        the noble, who was past before, Orsa and Kesh. The house of the Beastmaster has a Hound and a Spider instead.
+        Without a step it begins at the beginning. Throws whatever was suspended away."""
+        steps = STEPS.index(step) if step else 0
+        self.write(self.place("gWantedRun"), struct.pack("<I5B", seed, steps, won, stop, past, HOUSES.index(house)))
         self.leave_title("s")
 
     def leave_title(self, held: str = "") -> None:
