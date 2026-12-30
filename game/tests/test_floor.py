@@ -7,7 +7,7 @@ import unittest
 
 from fighting import Fight
 
-from game import Unit, constant
+from game import Unit, constant, symbol
 
 ALL_PILLARS = {(6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)}
 RIVALS = ("captain", "rival", "rival_brute", "rival_blade", "rival_archer")
@@ -44,6 +44,12 @@ class Floor(unittest.TestCase):
 
     def ground(self, kind: int) -> set[tuple[int, int]]:
         return {(x, y) for y in range(10) for x in range(15) if self.game.terrain(x, y) == kind}
+
+    def drawn(self, tile: str) -> set[tuple[int, int]]:
+        rows = self.game.u32(symbol("gBmMapBaseTiles"))
+        tiles = [self.game.read(self.game.u32(rows + 4 * y), 30) for y in range(10)]
+        wanted = constant(tile).to_bytes(2, "little")
+        return {(x, y) for y in range(10) for x in range(15) if tiles[y][2 * x : 2 * x + 2] == wanted}
 
     def push(self, who: str, stand: tuple[int, int]) -> None:
         self.game.walk(who, *stand)
@@ -89,6 +95,7 @@ class Pillars(Floor):
         self.game.end_turn()
         self.assertEqual(self.ground(RUBBLE), FIRST_ROW)
         self.assertEqual(self.marked(), set())
+        self.assertEqual(self.drawn("TILE_RUBBLE"), FIRST_ROW, "no stripes are left on the screen")
 
     def test_b16_a_wall_stops_a_pillar(self) -> None:
         self.only("lord", "captain")
@@ -266,13 +273,18 @@ class Traps(Floor):
         self.game.walk("wick", 5, 2)
         self.hide("Spikes", (7, 2))
         self.game.choose("Wait")
-        self.game.set("wick", power=0)  # so that nobody hurts the rival in a fight
+        self.game.stand("wick", (1, 6))  # too far for anyone to hit back
         before = self.game.unit("rival").health
         self.game.end_turn()
         rival = self.game.unit("rival")
         self.assertEqual(rival.health, before - constant("SPIKES_DAMAGE"))
-        self.assertNotIn(rival.at, {(7, 2), (7, 3)})
         self.assertFalse(self.is_held("rival"))
+        steps = abs(rival.at[0] - 7) + abs(rival.at[1] - 2)
+        self.assertEqual(steps, self.steps_of_the_rival() - 1, "they walk on, but not further than without it")
+
+    def steps_of_the_rival(self) -> int:
+        job = self.game.u32(self.game.unit_address("rival") + 4)
+        return self.game.read(job + 0x12, 1)[0]
 
     def test_b91_a_trap_can_finish_the_last_rival(self) -> None:
         self.game.set("rival", health=9)

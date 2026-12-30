@@ -228,6 +228,7 @@ static u8 Choosing_Push(ProcPtr proc, struct SelectTarget * target)
         }
 
         gMarkedRows[y] |= sPreview[y];
+        sPreview[y] = 0;
     }
 
     PlaySoundEffect(SONG_B0);

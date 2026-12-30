@@ -7,7 +7,6 @@
 #include "bmitemuse.h"
 #include "bmmap.h"
 #include "bmmind.h"
-#include "bmsave.h"
 #include "bmtrap.h"
 #include "bmudisp.h"
 #include "cp_common.h"
@@ -37,7 +36,6 @@ RUN_DATA static u8 sWalker = 0;
 RUN_DATA static u8 sStepsTaken = 0;
 
 SCRATCH_DATA static u8 sHiding = 0; /* TRAP_KIND_ that is being placed */
-SCRATCH_DATA static u8 sGoesAgain = 0; /* the rival who just sprang one */
 
 void Old_GenerateMovementMap(int x, int y, int movement, int unitId);
 void Old_UnitApplyWorkingMovementScript(struct Unit * unit, int x, int y);
@@ -83,7 +81,6 @@ void Traps_Forget(void)
 {
     CpuFill16(0, sTraps, sizeof(sTraps));
     sWalker = 0;
-    sGoesAgain = 0;
 }
 
 /* ---------------------------------------------------------------------------------------------- hiding */
@@ -361,9 +358,11 @@ static void Spring_Hurt(struct SpringProc * proc)
     if (proc->kind == TRAP_KIND_SNARE)
         Fighter_Of(gActiveUnit)->held = HELD_TURNS;
 
-    /* they choose again from here: the list goes one back, to them */
+    /* They choose again from here. So the list of rivals goes one back, and what the game does at the end of
+       someone's turn is skipped. */
+    gActiveUnit->state &= ~US_HIDDEN;
     gAiState.unitIt--;
-    sGoesAgain = gActiveUnitId;
+    Proc_Goto(proc->proc_parent, 1);
 }
 
 static CONST_DATA struct ProcCmd sSpring[] = {
@@ -385,22 +384,6 @@ bool Traps_Spring(ProcPtr proc)
 
     Proc_StartBlocking(sSpring, proc);
     return FALSE;
-}
-
-/* The game saves after each rival. By now it has greyed them out, and would skip whoever goes again. */
-void Traps_BeforeNextRival(ProcPtr proc)
-{
-    if (sGoesAgain != 0)
-        GetUnit(sGoesAgain)->state &= ~US_UNSELECTABLE;
-
-    sGoesAgain = 0;
-
-    if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
-        gActionData.suspendPointType = SUSPEND_POINT_BSKPHASE;
-    else
-        gActionData.suspendPointType = SUSPEND_POINT_CPPHASE;
-
-    WriteSuspendSave(SAVE_ID_SUSPEND);
 }
 
 /* The other side's turn is over, and with it one of the turns that they were held for. */

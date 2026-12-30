@@ -11,7 +11,6 @@ unit_command gPushCommand 20
 wrap GenerateMovementMap Traps_StepsLeft
 wrap UnitApplyWorkingMovementScript Traps_StopWalk
 replace HandlePostActionTraps Traps_Spring
-replace CpDecide_Suspend Traps_BeforeNextRival
 listen bout_begin Traps_Forget
 listen bout_end Traps_Forget
 listen side_begin Traps_NextSide
