@@ -121,6 +121,50 @@ class FullHands(Joined2):
         self.assertLess(game.coins, coins)
         self.assertIn((VULNERARY, 3), game.unit("lord").items)
 
+    def test_b12_b28_the_last_captains_weapon_is_not_lost_with_full_hands(self) -> None:
+        for full in (False, True):
+            with self.subTest(rack_is_full=full):
+                game = self.begin(step="READY")
+                game.wait_for_turn()
+                game.animations_off()
+                if full:
+                    self.fill_rack()
+                hold(game, "lord", *((STEEL_SWORD, uses) for uses in (9, 8, 7, 6, 5)))
+                for unit in list(game.units("red"))[1:]:
+                    game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, DEAD_AND_GONE)
+                weapon = game.unit("captain").items[0]
+                x, y = game.unit("lord").at
+                game.stand("captain", (x - 1, y))
+                game.set("captain", health=1, defense=0, speed=0)
+                game.aim("lord", (x, y), "captain")
+                game.dice("hit")
+                game.press("A", 30)
+                for _ in range(60):
+                    if game.find_proc("sProc_Menu"):
+                        break
+                    game.wait(5)
+                game.choose("Finish them")
+                for _ in range(100):
+                    if game.day_is_on():
+                        break
+                    game.press("A", 10)
+                wait_page(game, "Growing")
+                self.assertEqual(game.things()[weapon], 1)
+                self.assertEqual(sum(game.things().values()), 1 + 5 + 2 + (4 if full else 0))
+
+    def test_b98_only_what_is_left_in_a_used_vulnerary_changes_hands(self) -> None:
+        game = self.begin(step="READY")
+        game.wait_for_turn()
+        self.fill_rack()
+        hold(game, "orsa", (VULNERARY, 1))
+        hold(game, "kesh", (STEEL_SWORD, 9), (VULNERARY, 1))
+        self.win("orsa")
+        wait_page(game, "Growing")
+        game.press("A")
+        self.assertIn("Vulnerary", wait_page(game, "Who takes it").about[0])
+        pick(game, "Kesh")
+        self.assertEqual(game.unit("kesh").items, [(STEEL_SWORD, 9), (VULNERARY, 2)])
+
     def through_to(self, step: str) -> None:
         """Presses on through the screens, and leaves behind what it is asked about."""
         for _ in range(150):
