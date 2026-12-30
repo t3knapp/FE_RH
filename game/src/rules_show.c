@@ -2,6 +2,7 @@
 
 #include "rules.h"
 #include "crowd.h"
+#include "loot.h"
 #include "trouble.h"
 #include "bksel.h"
 #include "bmmap.h"
@@ -70,7 +71,7 @@ static void PutMark(struct Unit * unit, int dx, int dy, const u16 * sprite, int 
     PutMarkAt(unit->xPos, unit->yPos, dx, dy, sprite, tile);
 }
 
-/* They stay until the fight is over, and give way to anyone who stands there. */
+/* They stay until the fight is over, and give way to anyone who stands there, and to what they left. */
 static void PutFallenMarks(void)
 {
     s8 anyone = FALSE;
@@ -88,7 +89,7 @@ static void PutFallenMarks(void)
 
         anyone = TRUE;
 
-        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0)
+        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0 && Sand_At(fighter->fellX - 1, fighter->fellY - 1) == NULL)
             PutMarkAt(fighter->fellX - 1, fighter->fellY - 1, 4, 0, sTallMark, OAM2_CHR(fighter->wounded ? HEART_TILE : GRAVE_TILE) | OAM2_LAYER(2));
     }
 
@@ -190,6 +191,21 @@ static void PutBraced(int column)
     PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
+/* The forecast shows two dashes for them. */
+static void PutOffBalance(int column)
+{
+    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
+
+    ClearText(&sSecondText);
+    Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, GetStringFromIndex(MSG_OFF_BALANCE_FORECAST));
+    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
+}
+
+static bool HitsSomeoneOffBalance(void)
+{
+    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->offBalance;
+}
+
 static bool HitsSomeoneBraced(void)
 {
     return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->braced;
@@ -212,6 +228,8 @@ void Rules_ForecastShows(struct BattleForecastProc * proc)
         PutBraced(column);
     else if (SecondStrikeDiffers())
         PutSecondStrike(column);
+    else if (HitsSomeoneOffBalance())
+        PutOffBalance(column);
 
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }

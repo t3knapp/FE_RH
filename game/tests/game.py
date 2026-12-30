@@ -286,8 +286,11 @@ class Game:
         for i in range(tries):
             if self.is_our_turn():
                 return
-            self.press("B" if i % 6 == 5 else "A", 20)
-            self.press("B", 5)
+            step = STEPS[self.read(self.place("gRun") + 4, 1)[0] % len(STEPS)]
+            beginning = step in ("WEAPON", "PAST", "FIGHTERS")  # where B goes back
+            self.press("B" if i % 6 == 5 and not beginning else "A", 20)
+            if not beginning:
+                self.press("B", 5)
         self.screenshot("stuck")
         raise AssertionError("the game never gave us a turn")
 

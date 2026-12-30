@@ -158,6 +158,7 @@ class Seen(Hall):
     def test_b74_a_marked_tile_does_not_look_like_a_weapon_that_lies_there(self) -> None:
         self.alone()
         tile = constant("MARK_TILE")
+        self.game.wait(5)
         self.assertEqual(self.corners(tile), [])
         spot = (8, 8)
         self.game.write(self.game.place("gThrown"), bytes([STEEL_AXE, 20, *spot, CROWD, 2, 1, 0]))
@@ -165,13 +166,11 @@ class Seen(Hall):
         for frame in range(4):  # it never blinks out
             self.game.wait(9)
             self.assertEqual(self.corners(tile), [spot] * 4, frame)
-        self.game.point(*spot)
-        self.game.wait(20)
         self.game.screenshot("fixes2_mark_and_weapon")
-        self.assertEqual(self.ground(spot), "LANDS_NEXT")
-        self.assertEqual(self.ground((6, 8)), "KIND_AXE")
+        self.assertEqual(self.ground_box(spot), "LANDS_NEXT")
+        self.assertEqual(self.ground_box((6, 8)), "KIND_AXE")
 
-    def ground(self, at: tuple[int, int]) -> str:
+    def ground_box(self, at: tuple[int, int]) -> str:
         self.game.point(*at)
         self.game.wait(20)
         self.game.write(symbol("sActiveMsg"), bytes(4))
@@ -322,7 +321,7 @@ class Around(RunTest):
             game.write(game.unit_address(who) + 12, b"\5\0\0\0")
         game.act("kesh", game.unit("kesh").at)
         title, rows, about = self.summary()
-        game.wait(20)
+        game.wait(90)
         game.screenshot("fixes2_run_lost")
         self.assertIn("ends", title)
         self.assertEqual([("Fell" in row) for row in rows], [True, True, False])

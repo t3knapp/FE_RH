@@ -1,0 +1,7 @@
+# What the second playtest found: src/fixes2.c
+
+# Levels come from winning a bout, never from a staff or a deed (B20)
+replace BattleApplyItemExpGains Rules_NoLessons
+replace BattleApplyMiscActionExpGains Rules_NoLessons
+
+wrap BattleGenerateUiStats Collector_ShowsStrength

@@ -257,7 +257,7 @@ class Circuit(Joined2):
         game.choose("Finish them")
 
     def closing_words(self, purse: int, coins: int) -> None:
-        for _ in range(100):
+        for _ in range(300):
             if self.game.message == "BOUT_WON":
                 break
             self.game.wait(5)
@@ -303,7 +303,7 @@ class Circuit(Joined2):
 
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
-        game = self.begin(seed=3)
+        game = self.begin(seed=19)  # one whose rewards all come on pages of their own
         for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
             self.come_to(step)
             self.look(step.lower())

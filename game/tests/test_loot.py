@@ -149,7 +149,8 @@ class OnTheSand(Loot):
             self.assertLessEqual(abs(x - 5) + abs(y - 5), 1)
 
     def test_b18_ours_drop_theirs_too_and_have_it_back_once_the_bout_is_over(self) -> None:
-        """Whoever dies as well: their gear stays with the team (BREAK.md), which takes it from them then."""
+        """Whoever dies: their gear stays with the team (BREAK.md), which takes it from them then. Whoever the crowd
+        spares never lets go of it, since the playtest of the first circuit."""
         for roar in (5, 4):
             with self.subTest(roar=roar):
                 self.setUp()
@@ -159,8 +160,8 @@ class OnTheSand(Loot):
                 self.roar = roar
                 self.game.end_turn()
                 mine = [thing for thing in self.sand() if thing[2] == (7, 3)]
-                self.assertEqual([thing[:2] for thing in mine], [sword])
-                self.assertEqual(self.game.unit("kesh").items, [])
+                self.assertEqual([thing[:2] for thing in mine], [sword] if roar == 4 else [])
+                self.assertEqual(self.game.unit("kesh").items, [] if roar == 4 else [sword])
                 self.tell("bout_end")
                 self.assertEqual(self.sand(), [])
                 self.assertEqual(self.game.unit("kesh").items, [sword])

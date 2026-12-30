@@ -193,8 +193,8 @@ class Rewards(Resting):
         )
         early: list[bool] = []
         late: list[bool] = []
-        for won, found in ((1, early), (8, late)):
-            for seed in range(1, 7):
+        for won, found, runs in ((1, early, 24), (8, late, 6)):  # early it is close, so it takes more of them
+            for seed in range(1, runs + 1):
                 with Rest.at("REWARD", won=won, seed=seed, prize="PACK") as game:
                     found += [bool(rare.search(thing)) for thing in in_packs(game)]
         self.assertLess(sum(early), len(early) // 5)

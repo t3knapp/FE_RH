@@ -5,6 +5,7 @@
 
 #define ROAD_STOPS 6 /* without the big one */
 #define FIRST_ROUND 3
+#define FROM_NOWHERE(to) (5 - (to)) /* the one stop of the first round without a road to it, see ROAD_LEADS */
 #define COUNT(list) ((int) (sizeof(list) / sizeof(*(list))))
 
 static CONST_DATA u8 sArenas[] = {
@@ -157,11 +158,12 @@ static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int 
         stops[i].type = types[i];
 }
 
-/* The first three stops have an arena each, and the second round none of those. So no way meets one twice (B4). */
+/* The first three stops have an arena each. The second round has the two others, and one of the first again, at the stop
+   that no road leads to from there. So no way meets one twice (B4), and no choice is between two of a kind. */
 static void DealArenas(struct Dice * dice, struct Stop * stops)
 {
     u8 arenas[COUNT(sArenas)];
-    int i, left = COUNT(arenas) - FIRST_ROUND;
+    int i, again = Dice_Roll(dice, FIRST_ROUND), next = FIRST_ROUND;
 
     for (i = 0; i < COUNT(arenas); i++)
         arenas[i] = sArenas[i];
@@ -169,10 +171,10 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
     Shuffle(dice, arenas, COUNT(arenas));
 
     for (i = 0; i < FIRST_ROUND; i++)
-    {
         stops[i].arena = arenas[i];
-        stops[FIRST_ROUND + i].arena = arenas[FIRST_ROUND + i % left];
-    }
+
+    for (i = 0; i < FIRST_ROUND; i++)
+        stops[FIRST_ROUND + i].arena = i == again ? arenas[FROM_NOWHERE(FIRST_ROUND + i)] : arenas[next++];
 }
 
 /* Never the same boss twice in a run (B73). So the circuits before are dealt first. NULL if nobody is left. */
@@ -215,7 +217,8 @@ static void DealCircuit(struct Stop * stops, int circuit)
     Dice_Start(&dice, ROLL_ROAD, circuit);
     CpuFill16(0, stops, sizeof(struct Stop) * STOPS);
 
-    /* A run's first bout is a fair one. Later circuits can start with blood. */
+    /* A run never starts with blood. Later circuits can. One of the first three may still be harder than the others,
+       and pays more. */
     first = circuit == 1 ? FIRST_ROUND : 0;
     blood = first + Dice_Roll(&dice, ROAD_STOPS - first);
     harder = circuit == 1 ? 1 : 2;
@@ -225,7 +228,7 @@ static void DealCircuit(struct Stop * stops, int circuit)
 
     while (harder > 0)
     {
-        i = first + Dice_Roll(&dice, ROAD_STOPS - first);
+        i = Dice_Roll(&dice, ROAD_STOPS);
 
         if (stops[i].danger == 1)
         {

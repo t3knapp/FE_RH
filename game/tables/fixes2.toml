@@ -1,0 +1,4 @@
+# What the second playtest found.
+
+[numbers]
+MARK_TILE = 0x3C # below the rope of HELD_TILE, whose drawing is only one row high
