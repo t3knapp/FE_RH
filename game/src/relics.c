@@ -3,6 +3,7 @@
 #include "relics.h"
 #include "charms.h"
 #include "classes.h"
+#include "pasts.h"
 #include "weapons.h"
 #include "trouble.h"
 #include "crowd.h"
@@ -64,6 +65,12 @@ s8 Relic_Has(struct Unit * unit, int item)
 s8 Relic_CountsTwice(struct Unit * unit)
 {
     return Relic_Has(unit, ITEM_LANCE_VIDOFNIR);
+}
+
+void Vidofnir_Counts(struct PastCounts * counts)
+{
+    if (Relic_CountsTwice(counts->unit))
+        counts->people = 2;
 }
 
 s8 Relic_Shares(struct Unit * giver)

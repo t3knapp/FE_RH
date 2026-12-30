@@ -4,6 +4,7 @@
    Only our side carries any. */
 
 #include "charms.h"
+#include "classes.h"
 #include "consumables.h"
 #include "crowd.h"
 #include "gear.h"
@@ -17,7 +18,6 @@
 #include "bmphase.h"
 #include "uiselecttarget.h"
 #include "bmmap.h"
-#include "constants/classes.h"
 
 void TryAddUnitToBarrierTargetList(struct Unit * unit);
 
@@ -207,20 +207,18 @@ void Charms_FreeTrick(struct TrickCost * cost)
 
 /* ---------------------------------------------------------------- who would want one */
 
-static s8 IsOneOf(struct Unit * unit, const u8 * jobs)
+/* Whose power or trick does something for those beside them, and who gets somebody back up. Between two bouts nobody
+   stands anywhere, so only their own count and not what Sieglinde shares. */
+static bool HelpsBeside(struct Unit * unit)
 {
-    for (; *jobs != 0; jobs++)
-        if (unit->pClassData->number == *jobs)
-            return TRUE;
-
-    return FALSE;
+    return unit->ranks[ITYPE_STAFF] != 0 || Power_Own(unit, JOB_SHIELD) || Power_Own(unit, JOB_SURGEON)
+        || Power_Own(unit, JOB_GENERAL) || Power_Own(unit, JOB_VALKYRIE);
 }
 
-/* Every class of ours has the place of the one it looks like */
-static CONST_DATA u8 sHelpers[] = {
-    CLASS_ARMOR_KNIGHT, CLASS_GENERAL, CLASS_GENERAL_F, CLASS_VALKYRIE, CLASS_BISHOP, CLASS_BISHOP_F, 0,
-};
-static CONST_DATA u8 sRaisers[] = { CLASS_NECROMANCER, CLASS_BISHOP, CLASS_BISHOP_F, 0 };
+static bool Raises(struct Unit * unit)
+{
+    return Power_Own(unit, JOB_NECROMANCER) || Power_IsLegend(unit, JOB_BISHOP);
+}
 
 bool Charm_Fits(int item)
 {
@@ -234,13 +232,13 @@ bool Charm_Fits(int item)
 
     case ITEM_TALL_PLUME:
         for (i = 0; i < Team_Size(); i++)
-            if (Team_Get(i)->ranks[ITYPE_STAFF] != 0 || IsOneOf(Team_Get(i), sHelpers))
+            if (HelpsBeside(Team_Get(i)))
                 return Team_Size() > 1;
         return FALSE;
 
     case ITEM_GRAVE_CANDLE:
         for (i = 0; i < Team_Size(); i++)
-            if (IsOneOf(Team_Get(i), sRaisers))
+            if (Raises(Team_Get(i)))
                 return TRUE;
         return FALSE;
     }

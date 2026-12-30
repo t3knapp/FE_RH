@@ -309,7 +309,7 @@ s8 Weapon_KnockLoose(struct Unit * unit)
 {
     int slot = GetUnitEquippedWeaponSlot(unit);
 
-    if (UNIT_FACTION(unit) != FACTION_RED || Captain_Is(unit) || Fighter_Of(unit)->disarmed || slot < 0
+    if (UNIT_FACTION(unit) != FACTION_RED || unit->curHP == 0 || Captain_Is(unit) || Fighter_Of(unit)->disarmed || slot < 0
         || Relic_Is(unit->items[slot]))
         return FALSE;
 

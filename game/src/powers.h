@@ -42,9 +42,6 @@ extern struct Powers gPowers;
 /* Someone who can still fight, on the sand */
 bool Is_OnSand(struct Unit * unit);
 
-/* Whether what helper does for "teammates beside them" reaches x, y. */
-bool Is_Beside(struct Unit * helper, int x, int y);
-
 /* TRUE if an Assassin's action was not their last. The game has to be done with it. */
 bool Power_GoesAgain(void);
 

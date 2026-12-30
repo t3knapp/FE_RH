@@ -91,6 +91,25 @@ s8 Trick_WasFree(struct Unit * unit)
     return TRUE;
 }
 
+s8 Trick_IsOffered(void)
+{
+    return !(gActiveUnit->state & (US_HAS_MOVED | US_CANTOING)) && !(gBmSt.taken_action & TAKEN_ACTION_TRICK)
+        && !(*Charm_NotesOf(gActiveUnit) & HAND_BUSY);
+}
+
+void Trick_Costs(void)
+{
+    struct TrickCost cost;
+
+    cost.from = gActiveUnit;
+    cost.free = FALSE;
+    Tell_trick_cost(&cost);
+
+    /* A free one is an action all the same, so that whatever harm it does is over before they choose again */
+    sFree = cost.free ? gActiveUnitId : 0;
+    gActionData.unitActionType = UNIT_ACTION_WAIT;
+}
+
 /* ------------------------------------------------------------------------------------------------- whom */
 
 static s8 IsNear(int x, int y)
@@ -187,8 +206,6 @@ static u8 Picking_LookAt(ProcPtr proc, struct SelectTarget * target)
 
 static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
 {
-    struct TrickCost cost;
-
     sChosen.from = gActiveUnitId;
     sChosen.to = target->uid;
     sChosen.x = target->x;
@@ -196,14 +213,7 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
     sChosen.element = sElement;
     sChosen.trouble = sTrouble;
     PlaySoundEffect(SONG_AA);
-
-    cost.from = gActiveUnit;
-    cost.free = FALSE;
-    Tell_trick_cost(&cost);
-
-    /* A free one is an action all the same, so that whatever harm it does is over before they choose again */
-    sFree = cost.free ? gActiveUnitId : 0;
-    gActionData.unitActionType = UNIT_ACTION_WAIT;
+    Trick_Costs();
 
     return TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_ENDFAST | TARGETSELECTION_ACTION_CLEARBGS;
 }
@@ -273,11 +283,9 @@ static u8 Open(const struct MenuDef * menu)
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
 
-/* In place of attacking: not after it, and not twice. */
 static s8 CanTrick(int job)
 {
-    return Trick_Knows(gActiveUnit, job) && !(gActiveUnit->state & (US_HAS_MOVED | US_CANTOING))
-        && !(gBmSt.taken_action & TAKEN_ACTION_TRICK) && !(*Charm_NotesOf(gActiveUnit) & HAND_BUSY);
+    return Trick_Knows(gActiveUnit, job) && Trick_IsOffered();
 }
 
 static u8 CanEnchant(const struct MenuItemDef * def, int number)
