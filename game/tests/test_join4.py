@@ -5,11 +5,12 @@ import unittest
 from fighting import Fight
 from keeping import BeastFight
 from resting import Page, page, too_long
+from test_floor import Floor
 from test_moving import Moving, ring
 from test_run import RunTest
 from test_teams import SPAWN, RoadTest
 
-from game import CHARACTER, HOUSES, TITLE, UNIT, names, symbol
+from game import CHARACTER, HOUSES, TITLE, UNIT, constant, names, symbol
 
 HOUSE = 7  # in struct Run
 OUT = 0x9  # hidden, not on the sand
@@ -230,6 +231,23 @@ class CaptainsAndTheBar(RoadTest):
                 game.write(game.place("gBar") + 1, bytes([left]))
                 game.call("Bar_BoutBegins")
                 self.assertEqual(game.read(game.place("gCrowd"), 1)[0], begins)
+
+
+class LaterPillars(Floor):
+    def test_b16_a_pillar_does_more_in_later_circuits(self) -> None:
+        for won, harm in ((2, 100), (5, 150), (8, 200)):
+            with self.subTest(won=won):
+                Floor.setUp(self)
+                self.only("lord", "kesh", "captain")
+                self.game.stand("captain", (10, 3))
+                at = self.game.unit_address_of(self.game.unit("captain").slot)
+                self.game.write(at + 0x12, bytes([60, 60]))
+                self.hold("captain")
+                self.push("kesh", (5, 3))
+                self.game.write(self.game.place("gBout"), bytes([names()["constants"]["FIGHT_OF_RUN"]]))
+                self.game.write(self.game.place("gRun") + 5, bytes([won]))
+                self.game.end_turn()
+                self.assertEqual(self.game.unit("captain").health, 60 - constant("PILLAR_DAMAGE") * harm // 100)
 
 
 class Resistance(RoadTest):

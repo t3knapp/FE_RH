@@ -95,6 +95,8 @@ def one_run(job: tuple[str, int]) -> list[dict[str, object]]:
     try:
         game.wait(TITLE)
         game.start_run(seed + 5000)
+        if seed % 2:  # the first run always has the same three bosses, and later ones don't
+            game.write(game.place("gRecord"), (9).to_bytes(4, "little"))
         for bout in range(1, BOUTS + 1):
             days.pass_by()
             game.wait_for_turn()

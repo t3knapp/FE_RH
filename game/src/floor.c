@@ -8,6 +8,7 @@
 #include "bosses.h"
 #include "crowdpleaser.h"
 #include "moving.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmmap.h"
@@ -535,7 +536,7 @@ static void Fall_LookAt(struct FallProc * proc)
 
 static int Fall_Damage(struct FallProc * proc)
 {
-    return Moving_Kind() == MOVES_NOT ? PILLAR_DAMAGE : Moving_Damage(NextHurt(proc));
+    return Moving_Kind() == MOVES_NOT ? Harm_Now(PILLAR_DAMAGE) : Moving_Damage(NextHurt(proc));
 }
 
 static void Fall_Show(struct FallProc * proc)
