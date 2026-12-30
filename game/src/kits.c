@@ -12,13 +12,13 @@
 
 #define OFFERS ARRAY_COUNT(gRest.offers)
 
-struct Ware
+struct Kit
 {
     u8 item;
     u8 tier;
 };
 
-static CONST_DATA struct Ware sWares[] = {
+static CONST_DATA struct Kit sKits[] = {
     { ITEM_ANTITOXIN, TIER_COMMON }, /* Smelling Salts */
     { ITEM_CALTROPS, TIER_COMMON },
     { ITEM_WHETSTONE, TIER_COMMON },
@@ -45,9 +45,9 @@ int Kit_TierOf(int item)
 {
     int i;
 
-    for (i = 0; i < ARRAY_COUNT(sWares); i++)
-        if (sWares[i].item == ITEM_INDEX(item))
-            return sWares[i].tier;
+    for (i = 0; i < ARRAY_COUNT(sKits); i++)
+        if (sKits[i].item == ITEM_INDEX(item))
+            return sKits[i].tier;
 
     if (ITEM_INDEX(item) == ITEM_VULNERARY)
         return TIER_COMMON;
@@ -68,8 +68,8 @@ static int RollOfTier(int tier, const u16 * taken, int count)
 {
     int i, fitting = 0;
 
-    for (i = 0; i < ARRAY_COUNT(sWares); i++)
-        if (sWares[i].tier == tier && !IsTaken(sWares[i].item, taken, count))
+    for (i = 0; i < ARRAY_COUNT(sKits); i++)
+        if (sKits[i].tier == tier && !IsTaken(sKits[i].item, taken, count))
             fitting++;
 
     if (fitting == 0)
@@ -77,11 +77,11 @@ static int RollOfTier(int tier, const u16 * taken, int count)
 
     fitting = Rest_Roll(fitting);
 
-    for (i = 0; i < ARRAY_COUNT(sWares); i++)
-        if (sWares[i].tier == tier && !IsTaken(sWares[i].item, taken, count) && fitting-- == 0)
+    for (i = 0; i < ARRAY_COUNT(sKits); i++)
+        if (sKits[i].tier == tier && !IsTaken(sKits[i].item, taken, count) && fitting-- == 0)
             break;
 
-    return MakeNewItem(sWares[i].item);
+    return MakeNewItem(sKits[i].item);
 }
 
 int Kit_Roll(int tier, const u16 * taken, int count)
@@ -125,14 +125,13 @@ static int Kit_Count(void)
 /* In a kit, the Vulnerary is the first of the two. A charm is alone. */
 static void Kit_Row(int row)
 {
+    Gear_SayInItsColor(gRest.offers[row][0]);
+
     if (gRest.offers[row][1] != 0)
     {
-        SayItem(gRest.offers[row][0]);
         Say(MSG_REWARD_AND);
-        SayItem(gRest.offers[row][1]);
+        Gear_SayInItsColor(gRest.offers[row][1]);
     }
-    else
-        SayItem(gRest.offers[row][0]);
 }
 
 static void Kit_About(int row)

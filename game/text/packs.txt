@@ -1,0 +1,65 @@
+# The gear packs, docs/arena/PACKS.md
+## PACK_TITLE
+Choose your reward
+## PACK_TAKE
+Take this pack
+## PACK_FINE_STEEL
+Fine Steel
+## PACK_FINE_STEEL_HELP
+Just better weapons.
+## PACK_BLOOD_SHOW
+Blood Show
+## PACK_BLOOD_SHOW_HELP
+Criticals, and all their roar.
+## PACK_ARMOR_BUSTER
+Armor Buster
+## PACK_ARMOR_BUSTER_HELP
+For rivals in heavy armor.
+## PACK_LONG_ARM
+Long Arm
+## PACK_LONG_ARM_HELP
+Hit from further away.
+## PACK_FIELD_MEDIC
+Field Medic
+## PACK_FIELD_MEDIC_HELP
+Staves, to keep your team going.
+## PACK_SHOW_OFFS
+Show-Offs
+## PACK_SHOW_OFFS_HELP
+Fell someone in style: more roar.
+## PACK_NO_ESCAPE
+No Escape
+## PACK_NO_ESCAPE_HELP
+They don't get away.
+## PACK_TROUBLEMAKERS
+Troublemakers
+## PACK_TROUBLEMAKERS_HELP
+A dirty trick in anyone's hands.
+## PACK_TURNCOATS
+Turncoats
+## PACK_TURNCOATS_HELP
+Win the matchup you should lose.
+## PACK_STAND_FAST
+Stand Fast
+## PACK_STAND_FAST_HELP
+For the one in front.
+## PACK_JUNK_HEAP
+Junk Heap
+## PACK_JUNK_HEAP_HELP
+Great weapons, almost broken.
+## PACK_DEATH_WISH
+Death Wish
+## PACK_DEATH_WISH_HELP
+They take blood, yours or theirs.
+## PACK_GRAVE_GOODS
+Grave Goods
+## PACK_GRAVE_GOODS_HELP
+Every body makes you stronger.
+## PACK_RELIC
+Relic
+## PACK_RELIC_HELP
+A famous weapon. It never breaks.
+## PACK_MIXED
+Odds and ends
+## PACK_MIXED_HELP
+A bit of everything.

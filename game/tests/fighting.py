@@ -108,7 +108,10 @@ class Fight(Game):
         self.write(data, struct.pack("<8I", *four, self.place(function) | 1, 0, main, old))
         self.write(code, struct.pack("<20HI", *steps, data))
         self.write(main, struct.pack("<I", code | 1))
-        self.wait(2)
+        for _ in range(60):  # some take more than one frame
+            self.wait(2)
+            if self.u32(main) == old:
+                break
         assert self.u32(main) == old, "our steps never ran"
         answer = self.u32(data + 20)
         self.write(code, b"\0" * 0x80)

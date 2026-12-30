@@ -20,9 +20,20 @@ enum
     TIER_UNCOMMON,
     TIER_RARE,
     TIER_LEGENDARY,
+    TIER_RELIC, /* never sold and never rolled for: only packs.c gives them */
 };
 
 extern CONST_DATA u8 gItemLooks[][2]; /* a kind of ours, and whose look in battle it borrows. 0 at the end */
+
+/* Everything that packs and the shop can roll, with 0 for item at the end */
+struct Ware
+{
+    u8 item;
+    u8 tier;
+    u8 pack; /* PACK_ */
+};
+
+extern CONST_DATA struct Ware gWares[];
 
 int Gear_KindOf(int item);
 int Gear_RoomOf(struct Unit * unit, int kind); /* how many of a kind this one can carry */
@@ -64,6 +75,9 @@ bool Gear_HasAny(void);
 /* What a weapon or an item does, in up to two lines. */
 void Gear_Describe(int item);
 void Gear_SayRule(int item); /* only what is written about it, both lines */
+void Gear_SayUses(int item);
+void Gear_SayInItsColor(int item); /* its name, by its tier */
+void Gear_SayUsers(int item);      /* for the box at the side */
 
 /* Whoever has no weapon they can use, and cannot buy one, gets a training weapon. */
 void Gear_ArmTheBareHanded(void);

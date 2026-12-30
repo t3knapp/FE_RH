@@ -9,7 +9,7 @@
 struct Rest
 {
     u16 pending[4];   /* won, and not handed out yet */
-    u16 offers[3][2]; /* the reward: what each of the three holds */
+    u16 offers[3][3]; /* the reward: what each of the three holds. 0 for nothing */
     u8 recruits[3];   /* PID_ of the roll, 0 once they joined */
     u8 madeFor;       /* what the roll above was made for: FOR_, or 0 if none is on */
     u16 stock[4];     /* the bigger shop: three weapons and something else. 0 once sold */
@@ -18,6 +18,7 @@ struct Rest
     u8 done;          /* DONE_ */
     u8 lessonExp;     /* a lesson that is being handed out: how much, */
     u8 lessonPeople;  /* and to how many more */
+    u8 packs[3];      /* PACK_ of each offer, if they are gear packs */
 };
 
 enum

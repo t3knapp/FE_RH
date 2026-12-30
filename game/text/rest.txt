@@ -124,7 +124,7 @@ Lessons for one, two or all.
 ## NAME_PRIZE_PACK
 A gear pack
 ## NAME_PRIZE_PACK_HELP
-One of three pairs of weapons.
+One of three packs with a theme.
 ## NAME_PRIZE_KIT
 Consumables
 ## NAME_PRIZE_KIT_HELP
