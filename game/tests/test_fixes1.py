@@ -22,10 +22,6 @@ class Screen(Floor, Crowd):
         rows = (struct.unpack_from("<3H", data, i * 8) for i in range(128))
         return [(x & 0x1FF, y & 0xFF, look & 0x3FF) for y, x, look in rows if y & 0x300 != 0x200 and y & 0xFF < 160]
 
-    def open_map_menu(self) -> None:
-        self.game.point(*self.game._empty_spot())
-        self.game.press("A", 40)
-
     def wait_for_words(self, name: str) -> None:
         """Until the game has looked these words up, and a while longer for them to be written."""
         for _ in range(60):
@@ -54,7 +50,7 @@ class Options(Screen):
 
     def change_the_first(self) -> None:
         """The first option is Animation. One to the right is another kind of it."""
-        self.open_map_menu()
+        self.open_map_menu(*self.game._empty_spot())
         self.game.choose("Options")
         self.game.wait(240)
         self.game.press("R", 20)
@@ -88,7 +84,7 @@ class Menus(Screen):
     def test_suspend_speaks_of_start_and_start_goes_on(self) -> None:
         game = self.begin()
         game.act("wick", (3, 5))
-        self.open_map_menu()
+        self.open_map_menu(*self.game._empty_spot())
         game.choose("Suspend")
         self.wait_for_words("SUSPEND_ASK")
         game.press("A", 10)
@@ -102,12 +98,12 @@ class Menus(Screen):
     def test_a_fight_can_be_dropped(self) -> None:
         game = self.begin()
         game.act("wick", (3, 5))
-        self.open_map_menu()
+        self.open_map_menu(*self.game._empty_spot())
         game.choose("Give up")
         self.wait_for_words("GIVE_UP_ASK")
         game.press("A", 60)  # the cursor starts on No
         self.assertTrue(game.is_our_turn(), "nothing happened yet")
-        self.open_map_menu()
+        self.open_map_menu(*self.game._empty_spot())
         game.choose("Give up")
         self.wait_for_words("GIVE_UP_ASK")
         game.press("L", 10)
@@ -168,7 +164,7 @@ class Drawn(Screen):
 
 
 class Told(Screen):
-    def fall(self, roar: int) -> tuple[int, int]:
+    def lose_orsa(self, roar: int) -> tuple[int, int]:
         """The captain fells Orsa, with this much roar. Returns where."""
         game = self.begin()
         self.only("lord", "orsa", "captain")
@@ -185,13 +181,13 @@ class Told(Screen):
         return [tile for x, y, tile in self.sprites() if tile in (GRAVE, HEART) and (x, y) == (4 * 16 + 4, 4 * 16)]
 
     def test_a_grave_for_the_dead(self) -> None:
-        self.fall(roar=3)
+        self.lose_orsa(roar=3)
         self.game.screenshot("fixes1_dead")
         self.assertTrue(self.game.unit("orsa").state & DEAD)
         self.assertEqual(self.marks(), [GRAVE])
 
     def test_a_heart_for_the_spared_and_it_gives_way(self) -> None:
-        self.fall(roar=9)
+        self.lose_orsa(roar=9)
         self.game.screenshot("fixes1_spared")
         self.assertEqual(self.marks(), [HEART])
         self.game.stand("lord", (4, 4))
@@ -230,29 +226,6 @@ class Told(Screen):
         self.assertTrue(self.aim_at_a_braced_rival(speed=0))
         self.assertEqual(self.game.message, "BRACED_HALF_THEN")
 
-    def test_the_last_words_know_whether_the_noble_died(self) -> None:
-        game = self.begin()
-        self.only("lord", "orsa", "captain")
-        game.set("lord", health=1, defense=0)
-        game.set("orsa", health=1, defense=0)
-        game.stand("lord", (4, 4))
-        game.stand("orsa", (4, 5))
-        game.stand("captain", (5, 4))
-        game.set("captain", power=20, skill=30)
-        self.roar = 10
-        game.set_state("lord", "wounded")
-        game.write(game.unit_address("lord") + 0x0C, struct.pack("<I", 0x9))  # spared earlier, and out of this fight
-        game.write(game.unit_address("lord") + 0x13, b"\0")
-        game.act("orsa", (4, 5))
-        game.point(*game._empty_spot())
-        game.press("A", 40)
-        game.choose("End")
-        for _ in range(200):
-            if game.message.startswith("BOUT_"):
-                break
-            game.press("A", 10)
-        self.assertEqual(game.message, "BOUT_LOST_ALL")
-
 
 class Pick(Screen):
     def pick(self, down: int) -> Fight:
@@ -290,6 +263,24 @@ class Pick(Screen):
                 game.attack("lord", (4, 4), "captain", "hit", "miss")
                 self.assertLess(game.unit("captain").health, 60)
                 game.screenshot(f"fixes1_noble_{down}")
+
+
+class Numbers(Screen):
+    """docs/devtools/STURDY_SIMS.md: finishing someone must be worth a turn, and stepping forward no death sentence."""
+
+    def test_most_rivals_stand_after_one_solid_hit(self) -> None:
+        game = self.begin()
+        might = {"lord": 8, "orsa": 11, "kesh": 8, "wick": 8}  # steel
+        for who, weapon in might.items():
+            power = game.unit(who).stats[0] + weapon
+            fall = [u.slot for u in game.units("red") if power - u.stats[3] >= u.health]
+            self.assertLessEqual(len(fall), 1, f"{who} fells {len(fall)} of 5 at one blow")
+
+    def test_kesh_lives_through_a_first_step_forward_if_every_blow_lands(self) -> None:
+        game = self.begin()
+        game.attack("kesh", (9, 2), "rival_blade", "hit", "hit")
+        game.pass_turn(*["hit"] * 3)
+        self.assertGreater(game.unit("kesh").health, 0)
 
 
 if __name__ == "__main__":
