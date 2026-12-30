@@ -8,7 +8,8 @@
 
 #define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
 #define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
-#define LOSING_THE_NOBLE 4500
+#define LOSING_THE_NOBLE 12000 /* and with them the run */
+#define DRINKING 1500        /* to be ready for more, if they are hurt and have something for it */
 #define PATIENCE 6           /* turns of keeping out of reach */
 #define A_STEP_AWAY 25       /* for whoever waits: don't lose touch */
 
@@ -115,8 +116,13 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
         int dear = unit->pCharacterData->number == PID_LORD || Bar_Covers(unit) ? LOSING_THE_NOBLE
             : gCrowd.roar - 1 >= Crowd_LivesAt() ? LOSING_SOMEONE / 2 : LOSING_SOMEONE;
 
-        /* from just possible to as good as sure */
-        int sure = sum / 100 >= unit->curHP ? 100 : 40;
+        /* from just possible to as good as sure, by how much of their health it takes away on average */
+        int sure = sum / unit->curHP;
+
+        if (sure < 20)
+            sure = 20;
+        if (sure > 100)
+            sure = 100;
 
         risk += dear * sure / 100;
     }
@@ -159,6 +165,18 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
     return best;
 }
 
+/* measure.py's drink() asks the same */
+static bool8 CanDrink(struct Unit * unit)
+{
+    int i;
+
+    for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        if (ITEM_INDEX(unit->items[i]) == ITEM_VULNERARY && unit->curHP * 100 <= unit->maxHP * 55 && !Bar_Covers(unit))
+            return TRUE;
+
+    return FALSE;
+}
+
 static bool8 HasGone(struct Unit * unit)
 {
     return (unit->state & US_UNSELECTABLE) != 0;
@@ -192,7 +210,7 @@ void Pilot_Think(int again)
 
         gActiveUnit = unit;
         ShowReach(unit);
-        waits = Pilot_Hold(unit, &hold);
+        waits = Pilot_Hold(unit, &hold) + (CanDrink(unit) ? DRINKING : 0);
         BestAttack(unit, &attack);
         gain = attack.target != 0 ? attack.worth - ATTACKING - waits : -1;
 

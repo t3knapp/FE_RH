@@ -58,6 +58,8 @@ def swapped_rivals(source: str) -> str:
         ("static int Danger(", "int Pilot_NotUsed("),
         ("    return gBmMapMovement[y][x] <=", "    if (!Floor_IsOpen(x, y)) /* wings carry them over it */\n"
          "        return FALSE;\n\n    return gBmMapMovement[y][x] <="),
+        ("        GenerateUnitMovementMap(rival);",   # as the player is shown it: some only fly beside a friend
+         "        GenerateUnitMovementMapExt(rival, UNIT_MOV(rival));"),
     )  # fmt: skip
     for old, new in changes:
         assert old in source, f"rivals.c has changed: no {old!r}"
@@ -215,6 +217,10 @@ class Pilot(Journey):
 
     def stay(self) -> None:
         """Riders may go on after an attack, and so may a few powers. They stop where they are."""
+        for _ in range(3):  # an A meant for something else may have shown how far a rival goes
+            if not any(u.health and u.state & 0xF == PICKED_UP for u in self.units("red")):
+                break
+            self.press("B", 20)
         others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED))
         rider = next((u for u in others if u.state & (PICKED_UP | CANTOING)), None)
         if (

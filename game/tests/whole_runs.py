@@ -5,9 +5,10 @@ python3 game/tests/whole_runs.py path/to/game.gba [runs for each house, 12] [the
 python3 game/tests/whole_runs.py add [file, build/measure/whole.jsonl]      adds up what was played
 
 The player is measure.py's: it weighs attacks by the game's own sums, keeps out of reach, drinks, heals and buys
-encores. Between bouts it fills the team, trains, patches up and buys weapons, and leaves every choice of class, name,
-pack and road to chance. It never uses a class's commands, tricks, charms, traps or the floor, so a person should win
-more. The Warlord stays at three people, for each empty place makes the noble stronger. All houses play the same seeds.
+encores. Between bouts it goes where there is the least danger, fills the team, trains, patches up and buys weapons, and
+leaves every choice of class, name and pack to chance. It never uses a class's commands, tricks, charms, traps or the
+floor, so a person should win more. The Warlord stays at three people, for each empty place makes the noble stronger.
+All houses play the same seeds.
 """
 
 import json
@@ -20,7 +21,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from measure import PLACE, Days, Pilot, add_up, build, constants, describe, item_names
+from measure import PLACE, STOP, Days, Pilot, add_up, build, constants, describe, item_names
 from random_fights import Oddity
 from resting import Page
 
@@ -70,12 +71,27 @@ class WholeDays(Days):
             free = [i for i in range(5) if i != seen.at]
             self.pick(seen, seen.at if taken == 0 else self.dice.choice(free) if taken == 1 else seen.count - 1)
         elif title.startswith("Time for one") and len(team) >= self.most and len(team) < 4:
-            low = sum(u.health * 2 < u.max_health for u in team)
+            low = sum(u.health * 2 < u.max_health for u in team) or team[0].health * 4 < team[0].max_health * 3
             self.rest_with(seen, 2 if low else 1)
         elif "joins" in title and len(team) >= self.most:
             self.pick(seen, 3)
         else:
             super().on(seen)
+
+    def on_the_road(self) -> None:
+        """The least danger, and whatever is won there"""
+        game = self.game
+        shown = game.read(game.place("gRoadMap"), 4 + 7 * STOP)
+        dangers = shown[6::STOP]
+        if 3 not in dangers:  # not drawn yet
+            game.wait(6)
+            return
+        open_now = [i for i in range(6) if game.call("Road_IsOpen", i) & 0xFF]
+        if open_now and dangers[shown[0]] > min(dangers[i] for i in open_now):
+            game.press("D", 8)
+            return
+        self.arena, _, self.danger, _, _, _, self.kind, _ = shown[4 + shown[0] * STOP :][:STOP]
+        game.press("A", 8)
 
     def rest_with(self, seen: Page, row: int) -> None:
         if row == 1 and (seen.at == 2 or (seen.at == 1 and "Everyone had" in seen.about[0])):
