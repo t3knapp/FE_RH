@@ -34,7 +34,11 @@ SCRATCH_DATA static struct Chosen sChosen = { 0 };
 SCRATCH_DATA static u8 sElement = 0; /* picked in the menu, while the target isn't yet */
 SCRATCH_DATA static u8 sTrouble = 0;
 
+extern struct ProcCmd CONST_DATA gProcScr_UnitInfoWindow[];
+
 void ClearBg0Bg1(void);
+struct UnitInfoWindowProc;
+void UnitInfoWindow_OnLoop(struct UnitInfoWindowProc * proc);
 
 s8 Trick_Knows(struct Unit * unit, int job)
 {
@@ -111,9 +115,36 @@ static void ListForCurse(void)
     Smoke_HidesTargets(gActiveUnit, 0);
 }
 
+struct WindowProc
+{
+    PROC_HEADER;
+};
+
+static void DrawNobody(struct WindowProc * proc)
+{
+}
+
+/* A trap has no window, so nobody stands in it either. */
+static void Window_Hide(void)
+{
+    struct WindowProc * window = Proc_Find(gProcScr_UnitInfoWindow);
+
+    window->proc_idleCb = (ProcFunc) DrawNobody;
+    ClearBg0Bg1();
+}
+
+static void Window_Show(struct Unit * unit)
+{
+    struct WindowProc * window = Proc_Find(gProcScr_UnitInfoWindow);
+
+    window->proc_idleCb = (ProcFunc) UnitInfoWindow_OnLoop;
+    RefreshUnitHpStatusInfoWindow(unit);
+}
+
 static void Picking_Begin(ProcPtr proc)
 {
     StartUnitHpStatusInfoWindow(proc);
+    Window_Hide();
     StartSubtitleHelp(proc, GetStringFromIndex(sElement != ELEMENT_NONE ? MSG_ENCHANT_WHERE : MSG_CURSE_WHO));
 }
 
@@ -129,9 +160,9 @@ static u8 Picking_LookAt(ProcPtr proc, struct SelectTarget * target)
         ChangeActiveUnitFacing(target->x, target->y);
 
     if (target->uid != 0)
-        RefreshUnitHpStatusInfoWindow(GetUnit(target->uid));
+        Window_Show(GetUnit(target->uid));
     else
-        ClearBg0Bg1();
+        Window_Hide();
 
     return 0;
 }
