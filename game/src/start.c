@@ -61,6 +61,9 @@ static void NewRun(void)
     CpuFill16(0, &gWantedRun, sizeof(gWantedRun));
 
     Tell_run_begin(0);
+
+    if (gRun.step != STEP_NONE)
+        Run_Save(); /* so that switching off on the first screen comes back to the same run */
 }
 
 void Start_FromTitle(ProcPtr proc)

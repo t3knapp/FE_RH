@@ -1,39 +1,323 @@
-/* The first screens of a run and the map of a circuit. Stand-ins for now. */
+/* The map of a circuit (PATH.md, "What you know"). Seven stops with the ways between them, and below, what is
+   known about the one under the hand. Who waits there is only shown for the next round. */
 
 #include "road.h"
+#include "bm.h"
+#include "bmio.h"
+#include "chapterdata.h"
 #include "bmitem.h"
+#include "bmudisp.h"
+#include "bmlib.h"
+#include "ctc.h"
+#include "fontgrp.h"
+#include "hardware.h"
+#include "icon.h"
+#include "soundwrapper.h"
+#include "constants/songs.h"
+#include "uiutils.h"
+#include "functions.h"
+
+#define COLUMN_OF(place) ((place) / 3)
+#define NODE_X(place) (40 + COLUMN_OF(place) * 72)
+#define NODE_Y(place) ((place) == STOP_BIG ? 40 : 16 + (place) % 3 * 24)
+
+#define BOX_TOP 10 /* in tiles, the box with the words */
+#define BOX_HIGH 10
+#define FIGHTERS_Y 136
+#define FIGHTERS_APART(count) ((count) > 5 ? 4 : 5) /* in tiles, so that MUSTER_MOST fit */
+
+#define DOT_TILE 0x200
+#define FAINT_TILE 0x201
+#define PIP_TILE 0x202
+#define DOTS 7
+
+#define THEIRS 0xD000 /* the palettes of figures on the map */
+#define GRAY 0xF000
+#define DARKEST 16
+
+struct RoadMap
+{
+    u8 at; /* the stop under the hand */
+    u8 circuit;
+    struct Stop stops[STOPS];
+    struct Muster muster; /* who waits there. count is 0 unless it is next */
+};
+
+/* What is on the screen. Tests read it. */
+SCRATCH_DATA struct RoadMap gRoadMap = { 0 };
+
+struct RoadProc
+{
+    PROC_HEADER;
+    u8 dark;
+};
+
+/* A look for each type of team, and for each prize */
+static CONST_DATA u8 sLooks[] = { JOB_SPEAR, JOB_ARCHER, JOB_SHIELD, JOB_TRAPPER, JOB_BLADE, JOB_HERO };
+
+static CONST_DATA u8 sPrizes[] = {
+    ITEM_GOLDGEM, ITEM_HEROCREST, ITEM_BOOSTER_SKL, ITEM_CHESTKEY, ITEM_REDGEM, ITEM_VULNERARY,
+};
+
+static CONST_DATA u16 sDangers[] = { 0, MSG_DANGER_1, MSG_DANGER_2, MSG_DANGER_3 };
+
+/* On a way from or to the stop under the hand, on any other way, and for danger */
+static CONST_DATA u32 sDots[3][8] = {
+    { 0, 0, 0x00033000, 0x00333300, 0x00333300, 0x00033000, 0, 0 },
+    { 0, 0, 0, 0x000FF000, 0x000FF000, 0, 0, 0 },
+    { 0, 0x00FFFF00, 0x0F9999F0, 0x0F9999F0, 0x0F9999F0, 0x0F9999F0, 0x00FFFF00, 0 },
+};
+
+/* Whether they can still fight there */
+static bool IsAhead(int place)
+{
+    int round = gRun.won % BOUTS_A_CIRCUIT;
+
+    return COLUMN_OF(place) == round ? Road_IsOpen(place) : COLUMN_OF(place) > round;
+}
+
+static void Words(int x, int y, int color, const char * text)
+{
+    int width = (GetStringTextLen(text) + 7) / 8;
+
+    PutDrawText(NULL, TILEMAP_LOCATED(gBG0TilemapBuffer, x, y), color, 0, width, text);
+}
+
+static void Say(int x, int y, int color, int message)
+{
+    Words(x, y, color, GetStringFromIndex(message));
+}
+
+/* ---------------------------------------------------------------- the box */
+
+static void Box_Draw(void)
+{
+    const struct Stop * stop = &gRoadMap.stops[gRoadMap.at];
+    int y = BOX_TOP + 1;
+
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 1, y), 28, BOX_HIGH - 3, 0);
+
+    /* Only the words at the top stay as they are */
+    ResetTextFont();
+    Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
+    Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
+
+    Say(2, y, TEXT_COLOR_SYSTEM_GOLD, stop->boss ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type]);
+    Say(12, y, TEXT_COLOR_SYSTEM_WHITE, GetROMChapterStruct(stop->arena)->chapTitleTextId);
+
+    if (stop->boss)
+        Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, gRoadWords.bossRules[stop->boss]);
+    else
+    {
+        Say(2, y + 2, TEXT_COLOR_SYSTEM_WHITE, sDangers[stop->danger]);
+        Say(12, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
+    }
+
+    if (gRoadMap.muster.count != 0)
+        Say(2, y + 4, TEXT_COLOR_SYSTEM_GREEN, gRoadWords.demands[stop->demand]);
+    else
+        Say(2, y + 4, TEXT_COLOR_SYSTEM_GRAY, IsAhead(gRoadMap.at) ? MSG_ROAD_LATER : MSG_ROAD_SHUT);
+
+    BG_EnableSyncByMask(BG0_SYNC_BIT);
+}
+
+/* The hand comes to a stop */
+static void LookAt(int place)
+{
+    int i, apart;
+
+    gRoadMap.at = place;
+
+    if (Road_IsOpen(place))
+        Road_Muster(&gRoadMap.muster, gRun.won + 1, place);
+    else
+        gRoadMap.muster.count = 0;
+
+    Box_Draw();
+
+    apart = FIGHTERS_APART(gRoadMap.muster.count);
+
+    for (i = 0; i < gRoadMap.muster.count; i++)
+        DrawIcon(TILEMAP_LOCATED(gBG0TilemapBuffer, 3 + i * apart, FIGHTERS_Y / 8),
+            GetItemIconId(gRoadMap.muster.rivals[i].items[0]), OAM2_PAL(4));
+}
+
+/* ---------------------------------------------------------------- every frame */
+
+/* Whether the team can still come this way */
+static bool IsWay(int from, int to)
+{
+    int round = gRun.won % BOUTS_A_CIRCUIT;
+
+    if (to != STOP_BIG && !ROAD_LEADS(from, to))
+        return FALSE;
+
+    if (COLUMN_OF(from) == 0)
+        return round == 0 || (from == gRun.round1 && (round == 1 || to == gRun.round2));
+
+    return round == 0 || (round == 1 ? ROAD_LEADS(gRun.round1, from) : from == gRun.round2);
+}
+
+static void PutWay(int from, int to)
+{
+    int x = NODE_X(from) + 42;
+    int y = NODE_Y(from) + 4;
+    int wide = NODE_X(to) - 10 - x;
+    int high = NODE_Y(to) + 4 - y;
+    int tile = from == gRoadMap.at || to == gRoadMap.at ? DOT_TILE : FAINT_TILE;
+    int i;
+
+    for (i = 0; i < DOTS; i++)
+        PutSprite(6, x + wide * i / DOTS, y + high * i / DOTS, gObject_8x8, OAM2_CHR(tile) | OAM2_LAYER(2));
+}
+
+/* About 90 sprites. The game has room for 128 and hangs past that, so only once a frame. */
+static void Road_Show(void)
+{
+    int i, j;
+    const struct Muster * muster = &gRoadMap.muster;
+
+    DisplayUiHand(NODE_X(gRoadMap.at) - 2, NODE_Y(gRoadMap.at));
+
+    for (i = 0; i < STOPS; i++)
+    {
+        const struct Stop * stop = &gRoadMap.stops[i];
+
+        PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
+            sLooks[stop->type]);
+
+        for (j = 0; j < stop->danger && !stop->boss; j++)
+            PutSprite(5, NODE_X(i) + 34, NODE_Y(i) + 9 - j * 6, gObject_8x8, OAM2_CHR(PIP_TILE) | OAM2_LAYER(2) | THEIRS);
+
+        for (j = i + 1; i < STOP_BIG && j < STOPS; j++)
+            if (COLUMN_OF(j) == COLUMN_OF(i) + 1 && IsWay(i, j))
+                PutWay(i, j);
+    }
+
+    for (i = 0; i < muster->count; i++)
+        PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS, muster->rivals[i].job);
+
+    SyncUnitSpriteSheet();
+}
+
+static void Road_Draw(ProcPtr proc)
+{
+    int i;
+    struct RoadProc * road = proc;
+
+    SetupBackgrounds(NULL);
+    SetBlendDarken(DARKEST);
+    SetBlendTargetA(1, 1, 1, 1, 1);
+    SetBlendBackdropA(1);
+    road->dark = DARKEST;
+
+    ApplySystemGraphics();
+    LoadUiFrameGraphics();
+    StartMuralBackground(proc, NULL, -1);
+    ResetUnitSprites();
+    ApplyUnitSpritePalettes();
+    RegisterDataMove(sDots, OBJ_CHR_ADDR(DOT_TILE), sizeof(sDots));
+
+    gRoadMap.circuit = CIRCUIT_OF(gRun.won + 1);
+
+    for (i = 0; i < STOPS; i++)
+    {
+        Road_StopAt(&gRoadMap.stops[i], gRoadMap.circuit, i);
+        DrawIcon(TILEMAP_LOCATED(gBG0TilemapBuffer, NODE_X(i) / 8 + 2, NODE_Y(i) / 8),
+            GetItemIconId(sPrizes[gRoadMap.stops[i].prize]), OAM2_PAL(4));
+    }
+
+    DrawUiFrame2(0, BOX_TOP, 30, BOX_HIGH, 0);
+
+    for (i = 0; !Road_IsOpen(i); i++)
+        ;
+
+    LookAt(i);
+    SetDispEnable(1, 1, 1, 1, 1);
+    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT | BG3_SYNC_BIT);
+}
+
+static void Road_Lighten(struct RoadProc * proc)
+{
+    Road_Show();
+    SetBlendDarken(--proc->dark);
+
+    if (proc->dark == 0)
+        Proc_Break(proc);
+}
+
+static void Road_Darken(struct RoadProc * proc)
+{
+    Road_Show();
+    SetBlendDarken(++proc->dark);
+
+    if (proc->dark == DARKEST)
+        Proc_Break(proc);
+}
+
+static int Neighbor(int place, int keys)
+{
+    if (keys & DPAD_LEFT)
+        return place == STOP_BIG ? 4 : place >= 3 ? place - 3 : place;
+    if (keys & DPAD_RIGHT)
+        return place == STOP_BIG ? place : place >= 3 ? STOP_BIG : place + 3;
+    if (place == STOP_BIG)
+        return place;
+    if (keys & DPAD_UP)
+        return place % 3 == 0 ? place + 2 : place - 1;
+    if (keys & DPAD_DOWN)
+        return place % 3 == 2 ? place - 2 : place + 1;
+    return place;
+}
+
+static void Road_Choose(struct RoadProc * proc)
+{
+    int to = Neighbor(gRoadMap.at, gKeyStatusPtr->repeatedKeys);
+
+    if (to != gRoadMap.at)
+    {
+        PlaySoundEffect(SONG_SE_SYS_CURSOR_UD1);
+        LookAt(to);
+    }
+    else if (gKeyStatusPtr->newKeys & A_BUTTON)
+    {
+        if (Road_IsOpen(to))
+        {
+            int round = gRun.won % BOUTS_A_CIRCUIT;
+
+            PlaySoundEffect(SONG_SE_SYS_WINDOW_SELECT1);
+            gRun.stop = to;
+            if (round == 0)
+                gRun.round1 = to;
+            if (round == 1)
+                gRun.round2 = to;
+            Proc_Break(proc);
+        }
+        else
+            PlaySoundEffect(SONG_6C);
+    }
+
+    Road_Show();
+}
+
+static void Road_Leave(ProcPtr proc)
+{
+    EndMuralBackground();
+    SetDispEnable(0, 0, 0, 0, 0);
+    ResetUnitSprites();
+}
+
+static CONST_DATA struct ProcCmd sProc_Road[] = {
+    PROC_CALL(Road_Draw),
+    PROC_REPEAT(Road_Lighten),
+    PROC_REPEAT(Road_Choose),
+    PROC_REPEAT(Road_Darken),
+    PROC_CALL(Road_Leave),
+    PROC_SLEEP(1),
+    PROC_END
+};
 
 void Road_Open(ProcPtr proc)
 {
-    int i = 0;
-
-    while (!Road_IsOpen(i))
-        i++;
-
-    gRun.stop = i;
-    if (gRun.won % BOUTS_A_CIRCUIT == 0)
-        gRun.round1 = i;
-}
-
-void Start_House(ProcPtr proc)
-{
-}
-
-void Start_Weapon(ProcPtr proc)
-{
-    UnitAddItem(Team_Add(PID_LORD, JOB_LORD), MakeNewItem(ITEM_SWORD_STEEL));
-}
-
-void Start_Fighters(ProcPtr proc)
-{
-    int i, j;
-
-    for (i = 0; i < 2; i++)
-    {
-        struct Unit * unit = Team_Add(gRoster[i].person, gRoster[i].job);
-
-        for (j = 0; j < 2; j++)
-            if (gRoster[i].items[j] != 0)
-                UnitAddItem(unit, MakeNewItem(gRoster[i].items[j]));
-    }
+    Proc_StartBlocking(sProc_Road, proc);
 }

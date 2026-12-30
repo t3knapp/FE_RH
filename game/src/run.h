@@ -69,8 +69,8 @@ struct Run
     u8 house;
     u8 size;  /* how many are on the team, the noble included */
     u8 named; /* PRIZE_ the player named for the big bout, or PRIZE_NONE */
-    u8 round1; /* the stop fought in this circuit's first round, to draw the way */
-    u8 spare;
+    u8 round1; /* the stops fought in this circuit's first two rounds, to draw the way */
+    u8 round2;
     u16 coins;
     u16 rack[RACK_SIZE]; /* spare items with their uses, as units carry them. No gaps, 0 behind the last */
     struct Mate mates[TEAM_MOST];
@@ -146,6 +146,8 @@ struct Recruit
     u8 items[2]; /* what they bring at level 1 */
 };
 
+#define ROSTER_MOST 24
+
 extern CONST_DATA struct Recruit gRoster[];
 extern const u8 gRosterSize;
 
@@ -153,7 +155,7 @@ extern const u8 gRosterSize;
 
 #define STOPS 7     /* a circuit's: 0 to 2 in the first round, 3 to 5 in the second, and the big bout */
 #define STOP_BIG 6
-#define MUSTER_MOST 8
+#define MUSTER_MOST 7 /* as many fit on the map's screen */
 
 struct Stop
 {

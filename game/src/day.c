@@ -112,6 +112,21 @@ void Day_KeepTeam(ProcPtr proc)
 {
 }
 
+/* The original heals the whole team each time a map loads, in two places. These two leave that out, and
+   Team_Settle has done the rest. */
+void Day_KeepWounds(void)
+{
+}
+
+void Day_ClearSand(void)
+{
+    int i;
+
+    for (i = FACTION_GREEN + 1; i < FACTION_PURPLE; i++)
+        if (UNIT_IS_VALID(GetUnit(i)))
+            ClearUnit(GetUnit(i));
+}
+
 /* The original takes some chapter numbers for chance meetings on its world map. */
 u32 Day_MapKind(void)
 {

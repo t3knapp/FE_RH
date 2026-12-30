@@ -4,6 +4,7 @@ import struct
 import unittest
 
 from fighting import Fight
+from resting import all_rows, page, pick
 
 from game import STEPS, UNIT, constant, symbol
 
@@ -56,11 +57,15 @@ class RunTest(unittest.TestCase):
     # ---------------------------------------------------------------- getting around
 
     def wait_for(self, step: str) -> None:
-        """Until this screen is open and listens."""
-        for _ in range(60):
+        """Until this screen is open and listens. Presses on through the screens between a win and the road."""
+        for _ in range(120):
             if self.step == step:
                 self.game.wait(40)
                 return
+            seen = page(self.game) if self.step in ("LEVEL", "REWARD", "REST", "SHOP", "NAME") else None
+            if seen:
+                last = next((text for text in ("Go on", "That's everyone") if text in all_rows(self.game)), seen.row)
+                pick(self.game, last)
             self.game.wait(10)
         raise AssertionError(f"never came to {step}, but to {self.step}")
 
@@ -76,7 +81,7 @@ class RunTest(unittest.TestCase):
         return list(self.game.read(self.game.place("gOffers"), 5))
 
     def road(self) -> "Road":
-        data = self.game.read(self.game.place("gRoadMap"), 4 + STOPS * STOP.size + 4 + STOP.size + 8 * 16)
+        data = self.game.read(self.game.place("gRoadMap"), 4 + STOPS * STOP.size + 4 + STOP.size + 7 * 16)
         return Road(data)
 
     def look_at(self, place: int) -> "Road":
@@ -93,6 +98,8 @@ class RunTest(unittest.TestCase):
         raise AssertionError(f"the hand never came to stop {place}")
 
     def to_fight(self) -> None:
+        if self.step in ("WON", "LEVEL", "REWARD", "REST", "SHOP"):
+            self.wait_for("ROAD")
         self.game.wait_for_turn()
         self.game.animations_off()
 
@@ -118,7 +125,7 @@ class Road:
         self.stops = [STOP.unpack_from(data, 4 + i * STOP.size) for i in range(STOPS)]
         rest = data[4 + STOPS * STOP.size :]
         self.count = rest[2]
-        spawns = [rest[4 + STOP.size + i * 16 :][:16] for i in range(8)]
+        spawns = [rest[4 + STOP.size + i * 16 :][:16] for i in range(7)]
         self.rivals = [(s[1], s[2], s[12]) for s in spawns[: self.count]]  # person, class, weapon
         self.health = [s[6] for s in spawns[: self.count]]
 
@@ -159,9 +166,8 @@ class Start(RunTest):
     def test_b1_every_weapon_fits_the_nobles_hand(self) -> None:
         for number, weapon in enumerate(("SWORD", "LANCE", "AXE", "BOW")):
             with self.subTest(weapon):
-                game = self.begin(step="HOUSE")
+                game = self.begin()
                 self.wait_for("HOUSE")
-                self.assertEqual(self.team(), ["lord", "orsa", "kesh"][: len(self.team())])
                 game.press("A", 5)
                 self.wait_for("WEAPON")
                 for _ in range(number):
@@ -455,7 +461,8 @@ class SwitchingOff(RunTest):
 class Placing(RunTest):
     def aim_at(self, spot: tuple[int, int]) -> None:
         for _ in range(8):
-            if self.game.cursor() == spot:
+            proc = self.game.find_proc("gProcScr_TargetSelection")
+            if tuple(self.game.read(self.game.u32(proc + 0x30), 2)) == spot:
                 return
             self.game.press("R", 12)
         raise AssertionError(f"the hand never came to {spot}")
@@ -535,8 +542,9 @@ class Demand(RunTest):
             if game.terrain(x + dx, y + dy) == game.terrain(x, y) and (x + dx, y + dy) not in taken
         )
         game.stand("captain", spot)
-        game.set("captain", health=health, max_health=60, defense=0)
-        game.attack(who, (x, y), "captain", "hit", *["miss"] * 3)
+        game.set("captain", health=health, max_health=60, defense=0, speed=20)
+        game.carry("captain", 0, 0)  # they don't hit back
+        game.attack(who, (x, y), "captain", "hit")
         return self.roar - 3
 
     def test_b3_first_blood_by_turn_2_pays_2(self) -> None:

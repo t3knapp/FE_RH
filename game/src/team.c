@@ -3,6 +3,8 @@
 #include "run.h"
 #include "bmitem.h"
 
+void Day_ClearSand(void);
+
 struct Unit * Team_Get(int place)
 {
     return place >= 0 && place < gRun.size ? GetUnit(FACTION_BLUE + 1 + place) : NULL;
@@ -97,9 +99,7 @@ void Team_Settle(void)
 {
     int i, j;
 
-    for (i = FACTION_GREEN + 1; i < FACTION_PURPLE; i++) /* everyone who isn't ours */
-        if (UNIT_IS_VALID(GetUnit(i)))
-            ClearUnit(GetUnit(i));
+    Day_ClearSand();
 
     for (i = gRun.size - 1; i >= 0; i--)
     {
