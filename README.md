@@ -8,7 +8,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 |:---:|:---:|
 | *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
 
-> **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The balance can still change too.
+> **Version 1 is out.** A whole run can be played from the first bout to freedom. It is being playtested now. The art is still stand-ins from the original game, and new art comes next.
 
 ## Installation
 
@@ -27,7 +27,7 @@ You need your own legally obtained copy of Fire Emblem: The Sacred Stones (US).
 
 ![Top-down sketches of ten small arenas, with pits, fire lanes, bridges, flooding floors and moving walls](docs/arena/arenas.png)
 
-*Early arena sketches. Not every arena or rule in them is in version 1.*
+*Early arena sketches*
 
 ## Directory
 
