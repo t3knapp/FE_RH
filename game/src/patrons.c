@@ -11,6 +11,7 @@
 #include "gear.h"
 #include "moving.h"
 #include "page.h"
+#include "powers.h"
 #include "quarters.h"
 #include "rest.h"
 #include "road.h"
@@ -105,10 +106,28 @@ static int KnownAs(int patron)
     return i;
 }
 
+/* Nobody can be spared where nobody leads, as at the Beast Pit. */
+static bool HasCaptain(void)
+{
+    struct Muster muster;
+    int i;
+
+    Road_Muster(&muster, gRun.won + 1, gRun.stop);
+
+    for (i = 0; i < muster.count; i++)
+        if (GetCharacterData(muster.rivals[i].person)->attributes & CA_BOSS)
+            return TRUE;
+
+    return FALSE;
+}
+
 static bool FitsTheBout(int patron)
 {
     switch (patron)
     {
+    case PATRON_WIDOW:
+        return HasCaptain();
+
     case PATRON_GENERAL:
         return gRun.size > 1;
 
@@ -476,6 +495,10 @@ static void Beast_Comes(ProcPtr proc)
     if (unit == NULL)
         return;
 
+    /* It may have the place of a rival who fell, and none of their troubles */
+    CpuFill16(0, Fighter_Of(unit), sizeof(struct Fighter));
+    STRUCK(unit) = 0;
+
     Beast_Arm(unit, CIRCUIT_OF(gRun.won + 1) == 1 ? TIER_COMMON : TIER_UNCOMMON);
     unit->statusIndex = UNIT_STATUS_BERSERK;
     unit->statusDuration = LOOSE_TURNS;
@@ -486,10 +509,28 @@ static void Beast_Comes(ProcPtr proc)
     News_Say(NULL, MSG_NEWS_BEAST, 0);
 }
 
-static CONST_DATA struct ProcCmd sProc_Beast[] = {
+s8 Bout_IsWon(void * info);
+s8 Bout_IsLost(void * info);
+
+/* What comes down at the end of a round still counts for it, and may win the bout. */
+static void RoundIsOver(ProcPtr proc)
+{
+    if (Bout_IsWon(NULL) || Bout_IsLost(NULL))
+        return;
+
+    if (Deal_IsOn(PATRON_TRADER))
+        Beast_Comes(proc);
+    else
+    {
+        gDeal.state = DEAL_BROKEN;
+        News_Say(NULL, MSG_NEWS_MERCHANT, 0);
+    }
+}
+
+static CONST_DATA struct ProcCmd sProc_RoundOver[] = {
     PROC_SLEEP(1),
-    PROC_WHILE(Floor_IsFalling), /* or it could stand where a hole is next */
-    PROC_CALL(Beast_Comes),
+    PROC_WHILE(Floor_IsFalling), /* or the beast could stand where a hole is next */
+    PROC_CALL(RoundIsOver),
     PROC_YIELD,
     PROC_CALL(News_Show),
     PROC_YIELD,
@@ -499,15 +540,11 @@ static CONST_DATA struct ProcCmd sProc_Beast[] = {
 /* The rivals have gone, and our next turn is still to be counted. */
 void Patron_RoundOver(ProcPtr proc)
 {
-    if (Deal_IsOn(PATRON_TRADER) && !gDeal.slips && gPlaySt.chapterTurnNumber == BEAST_COMES - 1)
-        Proc_StartBlocking(sProc_Beast, proc);
+    int turn = gPlaySt.chapterTurnNumber;
 
-    if (Deal_IsOn(PATRON_MERCHANT) && gPlaySt.chapterTurnNumber == WINE_TURNS)
-    {
-        gDeal.state = DEAL_BROKEN;
-        News_Say(NULL, MSG_NEWS_MERCHANT, 0);
-        News_Show(proc);
-    }
+    if ((Deal_IsOn(PATRON_TRADER) && !gDeal.slips && turn == BEAST_COMES - 1)
+        || (Deal_IsOn(PATRON_MERCHANT) && turn == WINE_TURNS))
+        Proc_StartBlocking(sProc_RoundOver, proc);
 }
 
 /* ---------------------------------------------------------------- the end of it */

@@ -487,6 +487,7 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Practice posts: when? | Once in the run, at a rest of your choice, and you still do one thing there | "One free lesson" | Easy |
 | A friend at the gate: when? | Once, on the way from the first round of a circuit to the second. The arena there can be the one you just fought in | That is the only place where a road can be missing | Easy |
 | The infirmary cot in the Crowdpleaser's house | It can't be picked there | Nobody in that house has wounds of their own | Easy |
+| The Widow, before the Beast Pit | She stays away. No captain leads there, so nobody could be spared and the prize would be free | Each deal has to have a catch | Easy |
 | Which patrons stay away from the Crowdpleaser? | The Physician and the Censor | There the roar is everyone's health, and nobody falls | Easy |
 
 ## Join 5
