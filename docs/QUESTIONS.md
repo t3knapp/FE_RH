@@ -47,6 +47,21 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 1c The floor and the Trapper
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| When does a pushed pillar fall? In the demo it fell at once | After the rivals' turn, with stripes until then | The design says the floor acts once a turn, after the rivals, and shows it ahead | Some work, and the stripes would lose their point |
+| Is pushing your whole action? | Yes, like an attack | 12 damage to everyone in a row is worth one | Easy |
+| Does the pillar's own tile hurt too? | Yes. All striped tiles do the same | One rule for stripes: be somewhere else | Easy |
+| A pillar does 12, spikes 9 and a snare 3, and people in the first fight have 10 to 19 health | Kept, as the design has them | They must stay under it for a whole turn. The playtest will tell if it is too much | Easy: numbers in `tables/floor.toml` |
+| If both sides fall to one pillar, who is counted first? | The rivals. So the roar they pay can still save one of ours | The kinder order | Easy: swap two lines |
+| If the last rival and your noble fall together? | The bout is lost | The noble must not fall | Easy |
+| Three traps at most: for each Trapper, or for the team? | The team | Simple to see, and two Trappers would fill the floor | Easy |
+| How long does a snare hold? | The rest of that turn, and the whole next one. They still hit whoever is beside them | If it only ended the walk, the rival would be free before you could use it | Easy: one number |
+| Do our own people set off our traps? | No. Rivals who fly don't either | Traps should be fun to place, not a chore to remember | Easy |
+| Can traps be seen? | You see them, the rivals never do | The design says rivals can't see them | Easy |
+| Can you take the walk back after hiding a trap? | No. You can still attack, push or brace | Otherwise one Trapper could look everywhere first | Easy |
+| What happens to a trap under a falling pillar? | It is gone | It is under a pile of stone | Easy |
+
 ## 1d Rivals who plan
 
 | Question | What we chose | Why | To change it |

@@ -7,7 +7,9 @@ Every file can hold any of these, and a name may be used only once over all file
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, and help for a message name
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
     [set.name]           tile set numbers  where tiles are cut from
-    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME
+    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it
+    [drawing.name]       colors, rows      a drawing of ours, 16 by 16. "." lets the tile show through
+    [terrain.NAME]       cost, defense     changes to a kind of ground, for whoever doesn't fly
     [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME
 """
 
@@ -22,7 +24,7 @@ from compiler import Symbol
 from rom import Rom
 
 Table = dict[str, Any]
-SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "fight")
+SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "terrain", "fight")
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 EVERY_WEAPON = 181  # rank A. The next one up, S, gives a bonus of its own
@@ -91,8 +93,15 @@ def check(tables: Table) -> None:
         unknown = set(entry) - {"slot", *ITEM_FIELDS}
         if unknown:
             raise SystemExit(f"item {name}: {', '.join(unknown)} means nothing. Known: {', '.join(ITEM_FIELDS)}")
+    for name, drawing in tables["drawing"].items():
+        rows = drawing["rows"].split()
+        if len(rows) != 16 or {len(row) for row in rows} != {16} or {*"".join(rows)} - {".", *drawing["colors"]}:
+            raise SystemExit(f"drawing {name}: it needs 16 rows of 16, with a color for every letter")
     for name, tile in tables["tile"].items():
-        if tile["set"] not in tables["set"]:
+        if "on" in tile:
+            if "on" in tables["tile"].get(tile["on"], {"on": ""}) or set(tile["draw"]) - tables["drawing"].keys():
+                raise SystemExit(f"tile {name}: it must be drawn on a tile of the game's, with drawings that exist")
+        elif tile["set"] not in tables["set"]:
             raise SystemExit(f"tile {name}: there is no set called {tile['set']}")
 
 

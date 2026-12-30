@@ -1,6 +1,11 @@
 id = 1 # never reuse one: a suspended fight remembers it
 title = "ARENA_COLONNADE"
 backdrop = 0 # what is behind a battle
+also = [
+    "rubble", "pillar_marked",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "rubble_marked", "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+]
 map = """
 1-------------2
 |.............|
