@@ -495,6 +495,8 @@ class News(Unlocks):
                     if page(fight):
                         break
                     fight.press("A", 10)
+                self.assertIn("Noble", " ".join(all_rows(fight)))  # what became of each comes first
+                fight.press("A", 40)
                 seen = wait_page(fight)
                 text = " ".join(all_rows(fight))
                 self.assertEqual("Thief" in text and "Junk Heap" in text, opened)
