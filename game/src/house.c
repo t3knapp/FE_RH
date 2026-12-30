@@ -245,6 +245,7 @@ static struct Unit * Meet(int row)
     sGuest.spd = job->baseSpd;
     sGuest.def = job->baseDef;
     sGuest.res = job->baseRes;
+    sGuest.maxHP = sGuest.curHP = job->baseHP;
 
     return &sGuest;
 }
@@ -283,8 +284,7 @@ static void Fighters_Beside(int row)
         return;
 
     SayFace(Meet(row));
-    Say(MSG_STATS_HEALTH);
-    SayNumber(GetClassData(Offered(row)->job)->baseHP);
+    Level_SayHealth(Meet(row));
 
     if (gRun.house == HOUSE_BEASTMASTER)
     {

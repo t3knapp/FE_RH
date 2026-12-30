@@ -16,6 +16,7 @@ int Stage_GroundName(int x, int y); /* MSG_ for the box in the corner, or 0 */
 int Stage_Rule(void);               /* MSG_ of one line about the stage, or 0 */
 s8 Gate_Rattles(int x, int y);      /* beasts come out of there as our next turn begins */
 s8 Light_IsOn(int x, int y);
+bool Light_Next(int * left, int * top, int * right, int * bottom); /* its tiles on the next turn, the last included */
 
 /* ---------------------------------------------------------------- the Beast Pit */
 

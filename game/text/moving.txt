@@ -60,7 +60,7 @@ The lanes take turns burning.
 The low ground floods and dries.
 
 ## RULE_LIONS_CHAIN
-The lion bites the weakest nearby.
+The lion bites. Winches move it.
 
 ## RULE_SINKING_FLOOR
 The edge falls away, ring by ring.

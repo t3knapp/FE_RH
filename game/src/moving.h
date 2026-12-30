@@ -39,6 +39,9 @@ int Moving_GroundName(int x, int y);
 /* MSG_ of one line about what the arena does, or 0 */
 int Moving_Rule(void);
 
+/* Whether Memory Lane is another arena from the next turn on, and which part of it changes */
+bool Memory_Next(int * left, int * top, int * right, int * bottom);
+
 /* How bad it is to stand there when the floor acts next */
 enum
 {

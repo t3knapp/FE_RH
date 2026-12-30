@@ -41,7 +41,7 @@ Your best from the last win.
 Cut meat, and beasts go for it.
 
 ## RULE_HALL_OF_MIRRORS
-In at one mirror, out at its pair.
+Step in: out at the other mirror.
 
 ## RULE_BIG_STAGE
 Hold the light alone for 1 roar.

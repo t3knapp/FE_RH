@@ -663,7 +663,7 @@ class BeforeABout(RunTest):
             rule = next(
                 (
                     r
-                    for r in ("FIRE_LANES", "CISTERN", "LIONS_CHAIN", "SINKING_FLOOR")
+                    for r in ("COLONNADE", "FIRE_LANES", "CISTERN", "LIONS_CHAIN", "SINKING_FLOOR")
                     if constant(f"ARENA_{r}") == arena
                 ),
                 "",

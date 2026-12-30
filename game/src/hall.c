@@ -1,6 +1,7 @@
 /* The hall of champions (hall.h): who enters, who comes back, and the laurel they wear. */
 
 #include "hall.h"
+#include "houses.h"
 #include "beasts.h"
 #include "bosses.h"
 #include "deeds.h"
@@ -133,7 +134,7 @@ static int Deal(int * who)
 {
     struct Dice dice;
     u8 open[HALL_MOST];
-    int i, circuit, count = 0;
+    int i, first, circuit, count = 0;
 
     *who = 0;
 
@@ -149,7 +150,9 @@ static int Deal(int * who)
     if (Dice_Roll(&dice, HERO_ONE_IN) != 0)
         return 0;
 
-    circuit = 1 + Dice_Roll(&dice, BOUTS / BOUTS_A_CIRCUIT);
+    /* They wait in a blood bout, and the Crowdpleaser's first circuit has none (DealCircuit in road.c) */
+    first = gRun.house == HOUSE_CROWDPLEASER ? 2 : 1;
+    circuit = first + Dice_Roll(&dice, BOUTS / BOUTS_A_CIRCUIT + 1 - first);
     *who = 1 + open[Dice_Roll(&dice, count)];
     return circuit;
 }

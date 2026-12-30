@@ -15,8 +15,6 @@ Ate:
 nothing yet
 ## BELLY_AND
 , 
-## GIVE_EATS
-Eats it, for good. Food: 
 ## GIVE_EATS_STONE
 Eats it: each meal is a new form.
 ## FOOD_FOR

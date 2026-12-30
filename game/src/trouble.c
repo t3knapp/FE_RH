@@ -190,6 +190,17 @@ void Harm_Later(struct Unit * unit, struct Unit * by, int damage, int how)
     Queue(COMING_HARM, unit, by, damage > 0 ? damage : 0, how);
 }
 
+int Harm_Waiting(struct Unit * unit)
+{
+    int i, sum = 0;
+
+    for (i = 0; i < sComingCount; i++)
+        if (sComing[i].what == COMING_HARM && sComing[i].unit == IndexOf(unit))
+            sum += sComing[i].amount;
+
+    return sum;
+}
+
 void Heal_Later(struct Unit * unit, int amount)
 {
     if (amount > 0)

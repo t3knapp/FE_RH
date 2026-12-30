@@ -178,8 +178,8 @@ move.
 Brace
 
 ## RULE_BRACE_ABOUT
-In place of an attack. The command
-that others know as Wait.
+Choose Wait in the menu, in place
+of an attack. That is Brace.
 
 ## RULE_BRACE_1
 What it does
@@ -310,8 +310,8 @@ or theirs.
 Taking one
 
 ## RULE_SAND_1_ABOUT
-End a move on it and pick Take.
-Then you can still attack.
+Pick Take or Wait there. If you
+attack from there, it stays.
 
 ## RULE_SAND_2
 Knocked loose

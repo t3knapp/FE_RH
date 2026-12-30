@@ -75,6 +75,7 @@ void Beast_Arm(struct Unit * unit, int tier); /* gives it claws of a TIER_, and 
 int Food_Of(int item);         /* FORM_, or FORM_NONE if nobody eats it. The Dragonstone is no food of any kind */
 bool Beast_CanEat(int item);   /* the Dragonstone too */
 int Food_Tier(int item);       /* TIER_ that the claws get from it */
+int Claws_Might(int item);    /* what claws add to an attack. Any other weapon's too */
 
 /* Both take a struct Mate, for recruits have one before they are on a team. */
 int Beast_Ate(const struct Mate * mate, int which); /* FORM_, the last thing first */
@@ -114,6 +115,8 @@ void Beast_Leaves(struct Unit * unit, struct Strike * strike);
 /* ---------------------------------------------------------------- on pages */
 
 void Form_Name(int form);                     /* says it */
+int Form_Message(int form);                   /* its name, MSG_ */
+void Form_SayShort(int form);                 /* its name and what it does, on one line */
 void Form_Say(int form, bool asLegend);       /* what it does, in two lines */
 void Beast_SayBelly(const struct Mate * mate); /* everything in it, on one line. What became a form is green */
 

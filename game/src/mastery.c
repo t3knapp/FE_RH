@@ -1,6 +1,7 @@
 /* Practice with a kind of weapon. mastery.h, and docs/arena/TEAM.md. */
 
 #include "mastery.h"
+#include "powers.h"
 #include "beasts.h"
 #include "builds.h"
 #include "extra.h"
@@ -117,7 +118,12 @@ static void RunsThrough(struct Strike * strike)
 
     behind = GetUnit(gBmMapUnit[y][x]);
 
-    if (behind != NULL)
+    if (behind == NULL)
+        return;
+
+    if (Charge_SparesTwin(from, to, behind))
+        Extra_HalfHit(from, behind, to->xPos, to->yPos, TRUE);
+    else
         Extra_PlainHit(from, behind, to->xPos, to->yPos);
 }
 

@@ -129,6 +129,7 @@ class OnTheSand(Loot):
     def test_b18_rivals_walk_past_what_the_fallen_left(self) -> None:
         self.only("lord", "rival")
         self.game.stand("lord", (1, 8))
+        self.game.end_turn()  # on the first they keep their distance
         self.game.stand("rival", (12, 8))
         x = 12 - self.move_of("rival")
         self.put(STEEL_AXE, (x, 8))
@@ -220,15 +221,18 @@ class Gifts(Loot):
 
     def test_b8_its_message_waits_for_the_one_about_what_we_picked_up(self) -> None:
         self.only("lord", "captain", "rival")
-        self.game.stand("captain", (13, 1))
-        self.hold("captain")
-        self.put(STEEL_AXE, (4, 5))
+        self.hold("rival")
         self.roar = 7
-        self.game.stand("rival", (5, 5))
-        self.game.set("rival", health=1, speed=0)
-        self.game.aim("lord", (4, 5), "rival")
+        self.game.stand("captain", (5, 5))
+        self.game.set("captain", health=1, speed=0)
+        self.game.aim("lord", (4, 5), "captain")
         self.game.dice("hit")
         self.game.press("A", 10)
+        for _ in range(60):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(5)
+        self.game.choose("Finish them")
         shown, before = 0, 0
         for _ in range(500):
             now = self.popups()

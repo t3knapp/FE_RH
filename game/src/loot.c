@@ -365,6 +365,9 @@ void Sand_SeesMoveEnd(ProcPtr proc)
 
     if (UNIT_FACTION(unit) == FACTION_BLUE)
     {
+        if (gActionData.unitActionType == UNIT_ACTION_COMBAT) /* they could have picked Take, and didn't */
+            return;
+
         if (!Gear_HasHandsFor(unit, item))
             return;
 

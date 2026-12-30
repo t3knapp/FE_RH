@@ -50,10 +50,6 @@ Pay 2 roar for a certain
 critical on a rival who is
 off balance.
 
-## BAR_SURE_CRIT_POOR
-You can't spend the last 2
-roar.
-
 ## BAR_CHANT_POOR
 You can't spend the last 2
 roar.

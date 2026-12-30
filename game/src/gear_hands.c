@@ -377,10 +377,45 @@ static void SayMeal(void)
         return;
     }
 
-    Say(MSG_GIVE_EATS);
     SayColor(TEXT_COLOR_SYSTEM_GREEN);
-    Form_Name(Food_Of(sHanding.item));
+    Form_SayShort(Food_Of(sHanding.item));
     SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
+/* What its claws do now, and after this meal */
+static void SayClaws(struct Unit * unit)
+{
+    int claws = Beast_Claws(unit);
+    int tier = Food_Tier(sHanding.item);
+
+    SayLine(2);
+    Say(MSG_GIVE_CLAWS);
+    SayNumber(Claws_Might(claws));
+
+    if (tier <= claws >> 8 || Claws_Might(ITEM_INDEX(claws) | tier << 8) == Claws_Might(claws))
+        return;
+
+    Say(MSG_GIVE_CLAWS_TO);
+    SayColor(TEXT_COLOR_SYSTEM_GREEN);
+    SayNumber(Claws_Might(ITEM_INDEX(claws) | tier << 8));
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
+static void SayBeast(struct Unit * unit)
+{
+    int i;
+
+    SayFace(unit);
+    SayClaws(unit);
+
+    for (i = 0; i < 2; i++)
+        if (Beast_Ate(Team_Mate(unit), i) != FORM_NONE)
+        {
+            SayLine(3 + i);
+            if (i == 0)
+                Say(MSG_BELLY);
+            Form_Name(Beast_Ate(Team_Mate(unit), i));
+        }
 }
 
 static void Give_About(int row)
@@ -392,6 +427,9 @@ static void Give_About(int row)
         SayNumber(sHanding.price);
         Say(MSG_COINS);
     }
+
+    if (IsMember(row) && CanTake(Team_Get(row)) == EATS)
+        Say(MSG_GIVE_GONE);
 
     SayLine(1);
     if (IsMember(row) && CanTake(Team_Get(row)) == EATS)
@@ -423,7 +461,9 @@ static void Give_Beside(int row)
 {
     int i;
 
-    if (IsMember(row))
+    if (IsMember(row) && CanTake(Team_Get(row)) == EATS)
+        SayBeast(Team_Get(row));
+    else if (IsMember(row))
     {
         SayFace(Team_Get(row));
         SayWhatTheyHold(Team_Get(row));

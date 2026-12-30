@@ -2,5 +2,5 @@
 
 [numbers]
 BLOOD_CAPTAIN = 130 # a blood bout's captain in the first circuit, on top of BLOOD_TEAM
-BLOOD_TEAM_LATER = 114 # BLOOD_TEAM from the second circuit on, where a team has a trait and the bout is harder anyway
-BLOOD_CAPTAIN_LATER = 130 # and their captain on top of that
+BLOOD_TEAM_LATER = 106 # BLOOD_TEAM from the second circuit on, where a team has a trait and the bout is harder anyway
+BLOOD_CAPTAIN_LATER = 122 # and their captain on top of that

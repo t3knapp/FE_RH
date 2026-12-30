@@ -107,6 +107,21 @@ s8 Light_IsOn(int x, int y)
     return gPlaySt.chapterIndex == ARENA_BIG_STAGE && ABS(x - middle[0]) <= 1 && ABS(y - middle[1]) <= 1;
 }
 
+/* Where it goes once this turn is over */
+bool Light_Next(int * left, int * top, int * right, int * bottom)
+{
+    const u8 * middle = sMiddles[gPlaySt.chapterTurnNumber % ARRAY_COUNT(sMiddles)];
+
+    if (gPlaySt.chapterIndex != ARENA_BIG_STAGE)
+        return FALSE;
+
+    *left = middle[0] - 1;
+    *top = middle[1] - 1;
+    *right = middle[0] + 1;
+    *bottom = middle[1] + 1;
+    return TRUE;
+}
+
 static bool AnyoneInLight(int side)
 {
     int i;
@@ -130,9 +145,17 @@ void Light_RivalsDone(ProcPtr proc)
     theirs = AnyoneInLight(FACTION_RED);
 
     if (theirs && !ours)
+    {
         Cheer(1);
+        News_Say(NULL, MSG_LIGHT_PAYS_THEM, 0);
+    }
     else if (ours && !theirs && gCrowd.attacked)
+    {
         Crowd_Cheer(1);
+        News_Say(NULL, MSG_LIGHT_PAYS_US, 0);
+    }
+    else if (ours && !theirs)
+        News_Say(NULL, MSG_LIGHT_PAYS_NOT, 0);
 }
 
 void Favorite_Musters(struct Muster * muster)

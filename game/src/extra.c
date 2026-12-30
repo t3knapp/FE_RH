@@ -63,7 +63,7 @@ static void Foresee(struct Forecast * forecast, struct Unit * by, struct Unit * 
     gBattleStats = stats;
 }
 
-void Extra_PlainHit(struct Unit * by, struct Unit * unit, int fromX, int fromY)
+static void PlainHit(struct Unit * by, struct Unit * unit, int fromX, int fromY, int parts, int most)
 {
     struct Forecast forecast;
 
@@ -72,8 +72,23 @@ void Extra_PlainHit(struct Unit * by, struct Unit * unit, int fromX, int fromY)
 
     Foresee(&forecast, by, unit, fromX, fromY);
 
+    forecast.damage /= parts;
+
+    if (forecast.damage > most)
+        forecast.damage = most;
+
     if (forecast.damage > 0)
         Harm_Later(unit, by, forecast.damage, HARM_SPLASH);
+}
+
+void Extra_PlainHit(struct Unit * by, struct Unit * unit, int fromX, int fromY)
+{
+    PlainHit(by, unit, fromX, fromY, 1, unit->maxHP);
+}
+
+void Extra_HalfHit(struct Unit * by, struct Unit * unit, int fromX, int fromY, bool lives)
+{
+    PlainHit(by, unit, fromX, fromY, 2, lives ? unit->curHP - 1 - Harm_Waiting(unit) : unit->maxHP);
 }
 
 void Extra_Strike(struct Unit * by, struct Unit * unit)

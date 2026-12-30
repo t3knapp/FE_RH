@@ -68,7 +68,10 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
             && Gear_HasHandsFor(by, sKneeling.item))
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
+        {
             Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);
+            sKneeling.waits = 3; /* and that it is ours is said */
+        }
     }
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
@@ -145,12 +148,30 @@ static void Kneel_Answered(ProcPtr proc)
     ClearBg0Bg1();
 }
 
+static CONST_DATA struct PopupInstruction sPopupOurs[] = {
+    POPUP_SOUND(SONG_5C),
+    POPUP_ITEM_ICON,
+    POPUP_SPACE(1),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_ITEM_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_CAPTAIN_WEAPON),
+    POPUP_END
+};
+
+#define OURS_FRAMES 100
+
 static void Kneel_HandOver(ProcPtr proc)
 {
     if (sKneeling.waits == 2)
     {
         UnitAddItem(GetUnit(sKneeling.by), sKneeling.item);
         Sand_SaysGot(proc, sKneeling.item);
+    }
+    else if (sKneeling.waits == 3)
+    {
+        SetPopupItem(sKneeling.item);
+        NewPopup_Simple(sPopupOurs, OURS_FRAMES, 0, proc);
     }
 
     sKneeling.waits = 0;

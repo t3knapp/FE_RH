@@ -103,6 +103,36 @@ void Rack_Remove(int place)
     gRun.rack[RACK_SIZE - 1] = 0;
 }
 
+/* Who died in an earlier bout of this run, for its last page. 0 behind the last */
+RUN_DATA static u8 sDead[DEAD_MOST] = { 0 };
+
+static void Dead_Remember(int person)
+{
+    int i;
+
+    for (i = 0; i < DEAD_MOST; i++)
+        if (sDead[i] == 0)
+        {
+            sDead[i] = person;
+            return;
+        }
+}
+
+int Dead_Count(void)
+{
+    int count = 0;
+
+    while (count < DEAD_MOST && sDead[count] != 0)
+        count++;
+
+    return count;
+}
+
+int Dead_At(int which)
+{
+    return sDead[which];
+}
+
 /* After a won bout. The dead leave, and their gear stays. Whoever the crowd let live is hurt. */
 void Team_Settle(void)
 {
@@ -120,6 +150,7 @@ void Team_Settle(void)
                 if (unit->items[j] != 0 && !Is_Claw(unit->items[j]))
                     Gear_Keep(unit->items[j]);
 
+            Dead_Remember(unit->pCharacterData->number);
             Team_Remove(unit);
             continue;
         }

@@ -422,6 +422,8 @@ class Eating(BeastFight):
     def test_b63_only_the_beastmaster_and_only_beside(self) -> None:
         game = self.begin(wick=AT, lord=(1, 4), rival=(12, 2))
         self.beast("wick", "Spider")
+        two = bytes([constant("ITEM_SWORD_STEEL"), 30, constant("ITEM_SWORD_STEEL"), 30])
+        game.write(game.unit_address("lord") + 30, two.ljust(10, b"\0"))  # their last weapon isn't food
         self.assertNotIn("Feed", self.commands("lord"))
         self.assertIn("Feed", self.commands("lord", (2, 4)))
         self.assertNotIn("Feed", self.commands("wick"))

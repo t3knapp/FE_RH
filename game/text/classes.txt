@@ -88,9 +88,9 @@ hurt by a blow.
 ## POWER_GREAT_KNIGHT_B
 ridden before the hit.
 ## POWER_GREAT_KNIGHT_LEGEND_A
-Hits everyone in the line
+The charge goes on: half to
 ## POWER_GREAT_KNIGHT_LEGEND_B
-they charge.
+the two behind the first.
 ## POWER_PALADIN_A
 Moves again after attacking,
 ## POWER_PALADIN_B

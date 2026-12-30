@@ -280,8 +280,7 @@ class Spending(Bar):
         for _ in range(5):
             game.press("B", 20)
         game.walk("kesh", *self.places["kesh"])
-        game.choose("Sure crit")
-        self.assertIn("Sure crit", game.menu())
+        self.assertNotIn("Sure crit", game.menu())
         self.assertEqual(self.bar, 2)
 
     def sure_crit(self, *dice: str) -> None:

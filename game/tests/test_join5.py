@@ -9,7 +9,7 @@ from unittest import mock
 from building import BuildFight, BuildTest, person_of
 from fighting import Fight
 from resting import page, too_long
-from saving import COPIES, HERO, Hero, Record, bits, hall_of, in_save
+from saving import COPIES, EVERYTHING, HERO, Hero, Record, bits, hall_of, in_save
 from test_challenges import Challenges
 from test_hall import VESPER
 from test_quarters import QUARTERS
@@ -214,6 +214,32 @@ class SecondRun(RunTest):
             game.write(scratch, before)
             game.power_cycle()
         self.assertEqual(found, {1: {1}, 2: {1, 2}}, "the Collector, and then the Beast Pit too")
+
+
+class NoBloodNoHero(RunTest):
+    def test_b43_nobody_from_the_hall_waits_where_the_crowdpleaser_has_no_blood_bout(self) -> None:
+        """Their first circuit has none (B54, B100). In the later ones somebody still comes back"""
+        game = Fight()
+        game.record = replace(EVERYTHING, runs=9, hall=hall_of(VESPER))
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        for house, where in (("CROWDPLEASER", {0, 2, 3}), ("WARLORD", {0, 1, 2, 3})):
+            game.start_run(1, "ROAD", 1, house=house)
+            game.wait(60)
+            found = set()
+            for seed in range(1, 41):
+                game.write(game.place("gRun"), struct.pack("<I", seed))
+                found.add(game.call("Hall_Circuit") & 0xFF)
+            game.write(game.place("gRun"), struct.pack("<I", 1))
+            with self.subTest(house=house):
+                self.assertEqual(found, where)
+            game.power_cycle()
+
+    def test_b54_blood_bouts_have_numbers_of_their_own_after_the_first_circuit(self) -> None:
+        """The first circuit's are as they were measured, and the later ones gentler"""
+        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (114, 130))
+        self.assertLess(constant("BLOOD_TEAM_LATER"), constant("BLOOD_TEAM"))
+        self.assertLess(constant("BLOOD_CAPTAIN_LATER"), constant("BLOOD_CAPTAIN"))
 
 
 if __name__ == "__main__":

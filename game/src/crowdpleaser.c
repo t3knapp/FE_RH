@@ -68,6 +68,11 @@ bool Bar_GiftIsDue(void)
     return !gBar.on || gBar.dipped;
 }
 
+int Bar_ShrugsOff(int health)
+{
+    return (health - 1) / SOLID;
+}
+
 int Bar_HealthOf(struct Unit * unit)
 {
     return Bar_Covers(unit) ? gBar.health[Build_Place(unit)] * unit->curHP / BAR_FULL : unit->curHP;

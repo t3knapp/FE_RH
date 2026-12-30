@@ -95,6 +95,9 @@ s8 Throw_LandsAt(int x, int y);
 /* Four corners around a tile where something lands next, so that it looks like nothing that lies there. fixes2.c */
 void Mark_Put(int x, int y);
 
+/* The same four corners around a whole piece of the arena, the last tiles included */
+void Frame_Put(int left, int top, int right, int bottom);
+
 /* The crowd throws something. It blinks where it lands until our next turn begins. */
 void Throw_At(int x, int y, int item, int from);
 

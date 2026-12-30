@@ -1,4 +1,5 @@
-/* The Twins: down one, and they get up again as our next turn begins, unless the other goes down too. bosses.h */
+/* The Twins: down one, and they get up again as our next turn begins, unless the other goes down too. One who goes down
+   on the rivals' turn stays there for the whole of our next one. bosses.h */
 
 #include "bosses.h"
 #include "builds.h"
@@ -23,6 +24,7 @@ struct Twin
     u8 unit; /* 0: this bout has none */
     u8 wasDown : 1; /* before this fall */
     u8 isDown : 1;  /* and gets up again */
+    u8 isLate : 1;  /* went down on the rivals' own turn, so not before our turn after the next */
     u16 weapon; /* as it fell on the sand, or 0 if they had none left to lose */
     u8 x, y;    /* where it lies */
 };
@@ -104,9 +106,10 @@ void Twins_SeeFall(struct Fall * fall)
     if (other->unit != 0 && Is_OnSand(GetUnit(other->unit)))
     {
         twin->isDown = TRUE;
+        twin->isLate = gPlaySt.faction == FACTION_RED;
         fall->spared = TRUE;
         LosesWeapon(twin, fall->unit);
-        News_Say(fall->unit, MSG_TWIN_DOWN, 0);
+        News_Say(fall->unit, twin->isLate ? MSG_TWIN_DOWN_LATE : MSG_TWIN_DOWN, 0);
         return;
     }
 
@@ -163,8 +166,12 @@ void Twins_SideBegins(u8 * side)
         return;
 
     for (i = 0; i < TWINS; i++)
-        if (sTwins[i].isDown)
+    {
+        if (sTwins[i].isLate)
+            sTwins[i].isLate = FALSE;
+        else if (sTwins[i].isDown)
             GetsUp(&sTwins[i]);
+    }
 }
 
 void Twins_HaveMore(u8 * more)

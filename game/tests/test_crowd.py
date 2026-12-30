@@ -413,10 +413,7 @@ class SureCrit(Crowd):
         game = self._face_to_face()
         self.roar = 2
         game.walk("lord", 3, 6)
-        game.choose("Sure crit")
-        game.screenshot("crowd_sure_crit_too_poor")
-        self.assertEqual(game.message, "SURE_CRIT_POOR")
-        self.assertEqual(self.roar, 2)
+        self.assertNotIn("Sure crit", game.menu(), "never offered to who can't pay")
 
     def test_b88_changing_your_mind_is_free(self) -> None:
         game = self._face_to_face()

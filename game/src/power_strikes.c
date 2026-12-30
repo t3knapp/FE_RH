@@ -17,7 +17,6 @@
 #define MOST_HEALTH 63 /* that the game can store for ours */
 #define BISHOP_HEALS 5
 #define BISHOP_REACH 2
-#define CHARGE_TILES 2 /* behind the one a legendary Great Knight hits */
 
 SCRATCH_DATA static u8 sDrained = 0; /* what a Druid gets back for the action that is on */
 SCRATCH_DATA static u8 sDowned = 0;  /* who of ours downed someone in this action, on our turn */
@@ -134,6 +133,26 @@ static void AlsoHits(struct Unit * from, struct Unit * to, struct Unit * rival)
     Powers_Stays(NULL);
 }
 
+/* Two Twins never go down in one charge, or the fight would be over at once. */
+bool Charge_SparesTwin(struct Unit * from, struct Unit * to, struct Unit * behind)
+{
+    return Power_IsLegend(from, JOB_GREAT_KNIGHT) && Twin_Is(to->pCharacterData->number)
+        && Twin_Is(behind->pCharacterData->number);
+}
+
+/* A charge that goes on through the line */
+static void RunsInto(struct Unit * from, struct Unit * to, struct Unit * rival)
+{
+    if (rival == NULL)
+        return;
+
+    STRUCK(rival) |= BIT_OF(from) | WAS_HIT;
+    Powers_Stays(from);
+    Extra_HalfHit(from, rival, from->xPos + rival->xPos - to->xPos, from->yPos + rival->yPos - to->yPos,
+        Charge_SparesTwin(from, to, rival));
+    Powers_Stays(NULL);
+}
+
 /* Half the damage, and all that the hit leaves */
 static void SplashFrom(struct Strike * strike, struct Unit * rival)
 {
@@ -196,7 +215,7 @@ static void Spread(struct Strike * strike)
     if (!strike->hittingBack && Power_IsLegend(from, JOB_GREAT_KNIGHT)
         && RECT_DISTANCE(from->xPos, from->yPos, to->xPos, to->yPos) == 1)
         for (i = 1; i <= CHARGE_TILES; i++)
-            AlsoHits(from, to,
+            RunsInto(from, to,
                 RivalAt(to->xPos + i * (to->xPos - from->xPos), to->yPos + i * (to->yPos - from->yPos)));
 
     if (Power_IsLegend(from, JOB_SAGE))
