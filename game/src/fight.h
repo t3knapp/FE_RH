@@ -41,6 +41,8 @@ struct Blow
     u8 alwaysHits;
     u8 paidCrit; /* 1b sets it, with crit at 100 and alwaysHits */
     u8 halved;   /* set this instead of halving the damage, so that nothing halves a hit twice */
+    u8 times;    /* what a critical multiplies the damage by. 2, unless someone raises it */
+    u8 endures;  /* set it if a blow that would fell them leaves them at 1. Once an exchange */
 };
 
 /* TRUE if a hit now would knock them off balance. It goes by the tile in the battle unit, not by the map, so
@@ -59,6 +61,12 @@ struct Strike
     u8 paidCrit;
     u8 hittingBack;
     u8 felled;
+    u8 helping;    /* someone joined in on a teammate's attack. extra.h */
+    u8 endured;    /* it would have felled them, but for Blow.endures */
+    u8 item;       /* the weapon, without its uses. It may have broken since */
+    u8 full;       /* the damage, also what went beyond their health */
+    u8 fromHealth; /* as it was when the strike fell */
+    u8 toHealth;
 };
 
 enum
@@ -66,6 +74,7 @@ enum
     HARM_STRIKE,
     HARM_TRAP,
     HARM_FLOOR,
+    HARM_EXTRA, /* someone was next to a blow, or a teammate joined in. extra.h */
 };
 
 /* moment fall: someone's health is 0, before they leave the sand. 1a tells it for strikes, 1c for the rest.
