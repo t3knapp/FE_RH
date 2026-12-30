@@ -140,8 +140,9 @@ class Plans(Rivals):
             game.walk("kesh", 9, 2)
             self.assertIn("Attack", game.menu())
         with Game.start("first") as game:
-            game.end_turn()
-            self.assertGreater(sum(self.hurt(game, who) for who in OURS), 0)
+            game.end_turn()  # they may miss, but someone should have come close enough to try
+            ours, theirs = [u.at for u in game.units("blue")], [u.at for u in game.units("red")]
+            self.assertEqual(min(between(a, b) for a in ours for b in theirs), 1)
 
     def test_b79_every_rival_acts_once_before_our_next_turn(self) -> None:
         game = self.fight(
