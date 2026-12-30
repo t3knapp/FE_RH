@@ -174,7 +174,7 @@ class Pilot(Journey):
         """With a staff, whoever has lost the most and can be reached"""
         if not any(item in STAVES for item, _ in unit.items):
             return False
-        hurt = [u for u in self.standing("blue") if u.slot != unit.slot and u.max_health - u.health >= 8]
+        hurt = [u for u in self.standing("blue") if u.slot != unit.slot and self.needs_healing(u)]
         taken = {u.at for u in self.standing("blue red") if u.slot != unit.slot}
         reach = self.reach(unit)
         for friend in sorted(hurt, key=lambda u: u.health - u.max_health):
@@ -197,6 +197,9 @@ class Pilot(Journey):
             self.press("A", 40)
             return True
         return False
+
+    def needs_healing(self, unit: Unit) -> bool:
+        return unit.max_health - unit.health >= 8
 
     def reach(self, unit: Unit) -> set[tuple[int, int]]:
         self.point(*unit.at)

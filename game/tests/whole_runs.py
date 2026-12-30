@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""How many whole runs does a decent computer player win, with each house? Nine bouts to freedom in the real game.
+
+python3 game/tests/whole_runs.py path/to/game.gba [runs for each house, 12] [the first seed, 0] [houses, all four]
+python3 game/tests/whole_runs.py add [file, build/measure/whole.jsonl]      adds up what was played
+
+The player is measure.py's: it weighs attacks by the game's own sums, keeps out of reach, drinks, heals and buys
+encores. Between bouts it fills the team, trains, patches up and buys weapons, and leaves every choice of class, name,
+pack and road to chance. It never uses a class's commands, tricks, charms, traps or the floor, so a person should win
+more. The Warlord stays at three people, for each empty place makes the noble stronger. All houses play the same seeds.
+"""
+
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from measure import PLACE, Days, Pilot, add_up, build, constants, describe, item_names
+from random_fights import Oddity
+from resting import Page
+
+from game import HERE, HOUSES, TITLE, Unit
+
+FOUND = Path(os.environ.get("ROAR_FOUND", PLACE / "whole.jsonl"))
+ORDER = ("WARLORD", "STANDARD_BEARER", "BEASTMASTER", "CROWDPLEASER")
+BOUTS = 9
+GUARDS = "CROWDPLEASER"
+
+
+class WholePilot(Pilot):
+    """And what only one house needs to know"""
+
+    house = ""
+
+    def needs_healing(self, unit: Unit) -> bool:
+        """There it guards, so it is for whoever has no guard yet"""
+        if self.house == GUARDS:
+            return not self.call("Bar_IsGuarded", self.unit_address_of(unit.slot)) & 1
+        return super().needs_healing(unit)
+
+    def encore(self) -> bool:
+        """Roar is life in that house, so the last six are not for sale unless it ends the bout"""
+        if self.house == GUARDS and self.roar < (3 if len(self.standing("red")) == 1 else 7):
+            return False
+        return super().encore()
+
+
+class WholeDays(Days):
+    """Any house, up to the ninth bout"""
+
+    def __init__(self, game: Pilot, dice: random.Random, house: str) -> None:
+        super().__init__(game, dice)
+        self.house = house
+        self.most = 3 if house == "WARLORD" else 4
+        self.titles: Counter[str] = Counter()
+
+    def on(self, seen: Page) -> None:
+        game, title = self.game, seen.title
+        self.titles[f"{game.step}: {title}"] += 1
+        team = list(game.units("blue"))
+        if game.step == "HOUSE":
+            self.pick(seen, HOUSES.index(self.house) - 1)
+        elif title.startswith("Take"):
+            taken = game.read(game.place("gOffers") + 7, 1)[0]
+            free = [i for i in range(5) if i != seen.at]
+            self.pick(seen, seen.at if taken == 0 else self.dice.choice(free) if taken == 1 else seen.count - 1)
+        elif title.startswith("Time for one") and len(team) >= self.most and len(team) < 4:
+            low = sum(u.health * 2 < u.max_health for u in team)
+            self.rest_with(seen, 2 if low else 1)
+        elif "joins" in title and len(team) >= self.most:
+            self.pick(seen, 3)
+        else:
+            super().on(seen)
+
+    def rest_with(self, seen: Page, row: int) -> None:
+        if row == 1 and seen.at in (1, 2) and "Everyone had" in seen.about[0]:
+            row = 2
+        if row == seen.at:
+            self.game.press("A", 8)
+        else:
+            self.move_to(row)
+
+
+def one_run(job: tuple[str, int]) -> list[dict[str, object]]:
+    house, seed = job
+    game = WholePilot()
+    game.house = house
+    found: list[dict[str, object]] = []
+    days = WholeDays(game, random.Random(seed), house)
+    try:
+        game.wait(TITLE)
+        game.start_run(seed + 5000)
+        for bout in range(1, BOUTS + 1):
+            days.pass_by()
+            game.wait_for_turn()
+            game.animations_off()
+            team = [describe(game, u) for u in game.units("blue")]
+            result = game.bout()
+            where = {"bout": bout, "danger": days.danger, "arena": days.arena, "kind": days.kind}
+            found.append({"house": house, "seed": seed, **where, **result, "team": team})
+            if not result["won"]:
+                game.screenshot(f"whole_{house}_{seed}")
+                break
+            for _ in range(80):
+                if bout == BOUTS or game.day_is_on():
+                    break
+                game.press("A", 10)
+    except (Oddity, AssertionError, StopIteration) as wrong:
+        game.screenshot(f"whole_{house}_{seed}")
+        found.append({"house": house, "seed": seed, "wrong": f"{type(wrong).__name__} {wrong}"[:300]})
+    finally:
+        game.close()
+    if os.environ.get("ROAR_TITLES"):
+        print(house, seed, dict(days.titles), flush=True)
+    return found
+
+
+def report(rows: list[dict[str, object]]) -> None:
+    arenas = {n: name[6:] for name, n in constants().items() if name.startswith("ARENA_") and name != "ARENA_ROWS"}
+    for house in ORDER:
+        of = [r for r in rows if r["house"] == house]
+        broke = [r for r in of if "wrong" in r]
+        fights = [r for r in of if "won" in r]
+        runs = len({r["seed"] for r in of}) - len(broke)
+        if not fights:
+            continue
+        free = sum(bool(r["won"]) for r in fights if r["bout"] == BOUTS)
+        print(f"\n== {house}: {free} of {runs} runs won, {len(broke)} broke off")
+        for bout in range(1, BOUTS + 1):
+            add_up(f"  bout {bout}", [r for r in fights if r["bout"] == bout])
+    road = [r for r in rows if "won" in r and int(str(r["bout"])) % 3]
+    print("\n== Bouts on the road")
+    for circuit in (1, 2, 3):
+        for danger in (1, 2, 3):
+            of = [r for r in road if (int(str(r["bout"])) + 2) // 3 == circuit and r["danger"] == danger]
+            add_up(f"  circuit {circuit}, danger {danger}", of)
+    for arena in sorted({int(str(r["arena"])) for r in road}):
+        add_up(f"  {arenas.get(arena, arena)}", [r for r in road if r["arena"] == arena])
+    for kind, name in enumerate(("melee", "captain's bout")):
+        add_up(f"  {name}", [r for r in road if r["kind"] == kind])
+
+
+def main() -> None:
+    if sys.argv[1] == "add":
+        file = Path(sys.argv[2]) if len(sys.argv) > 2 else FOUND
+        report([json.loads(line) for line in file.read_text().splitlines()])
+        return
+    count, first = (int(n) for n in (*sys.argv[2:4], *("12", "0")[len(sys.argv[2:4]) :]))
+    houses = sys.argv[4:] or ORDER
+    assert item_names()
+    jobs = [(house, seed) for seed in range(first, first + count) for house in houses]
+    rows = []
+    with ProcessPoolExecutor(int(os.environ.get("ROAR_CORES", "4"))) as pool, FOUND.open("a") as notes:
+        for run in pool.map(one_run, jobs):
+            rows += run
+            notes.writelines(json.dumps(row) + "\n" for row in run)
+            notes.flush()
+            last = run[-1]
+            ending = last.get("wrong") or f"{'free' if last['won'] else 'lost'} in bout {last['bout']}"
+            print(last["house"], last["seed"], ending, flush=True)
+    report(rows)
+
+
+if __name__ == "__main__":
+    if os.environ.get("ROAR_MEASURES") or sys.argv[1] == "add":
+        main()
+    else:
+        rom = Path(sys.argv[1]).resolve()
+        if not os.environ.get("ROAR_BUILT"):
+            build(rom)
+        inside = PLACE / "tree/game/tests"
+        for ours in (HERE / "tests").glob("*.py"):
+            shutil.copy(ours, inside)
+        env = {**os.environ, "ROAR_MEASURES": "1", "ROAR_FOUND": str(FOUND), "FE8_ROM": str(rom)}
+        sys.exit(subprocess.run([sys.executable, inside / "whole_runs.py", *sys.argv[1:]], env=env).returncode)

@@ -78,6 +78,9 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
         if (Floor_WillSoak(x, y))
             damage += SOAKED_DAMAGE;
 
+        if (Bar_Covers(unit)) /* the Crowdpleaser's: what it costs the bar, which is both their health and the run */
+            damage = Bar_Shows(unit, damage, FALSE);
+
         if (hit > 100)
             hit = 100;
         if (rival->spd - unit->spd >= 4)
@@ -98,15 +101,18 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
     {
         int harm = Moving_Kind() == MOVES_FIRE ? FIRE_DAMAGE : BITE_DAMAGE;
 
+        if (Bar_Covers(unit))
+            harm = Bar_ShowsHarm(unit, harm, HARM_FLOOR);
+
         sum += harm * 100;
         worst += harm;
     }
 
-    risk = sum * RISK_PERCENT / 100;
+    risk = sum * RISK_PERCENT / 100 * (Bar_Covers(unit) ? BAR_WORTH : 1);
 
     if (worst >= unit->curHP)
     {
-        int dear = unit->pCharacterData->number == PID_LORD ? LOSING_THE_NOBLE
+        int dear = unit->pCharacterData->number == PID_LORD || Bar_Covers(unit) ? LOSING_THE_NOBLE
             : gCrowd.roar - 1 >= Crowd_LivesAt() ? LOSING_SOMEONE / 2 : LOSING_SOMEONE;
 
         /* from just possible to as good as sure */
