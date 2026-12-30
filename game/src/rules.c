@@ -32,7 +32,7 @@ SCRATCH_DATA static u8 sStrikeCount = 0;
 SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
 SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
 SCRATCH_DATA static u8 sLanded[2] = { 0 };  /* actor, target: how many of their strikes landed in this exchange */
-SCRATCH_DATA static u8 sEndured[2] = { 0 }; /* actor, target: stayed up through a blow that would have felled them */
+SCRATCH_DATA static u8 sEndured[2] = { 0 }; /* actor, target: a bit for each Blow.endures that kept them up */
 SCRATCH_DATA static u8 sUnbalanced[2] = { 0 }; /* actor, target: off balance once the exchange is over */
 
 void Old_BattleApplyGameStateUpdates(void);
@@ -42,6 +42,11 @@ void Old_CpPerform_PerformAction(ProcPtr proc);
 #define IS_PRACTICE (gBattleStats.config & BATTLE_CONFIG_SIMULATE)
 #define IS_SOMEONE(bu) (((bu)->unit.index & 0x3F) != 0) /* a wall that can be broken has no number */
 #define SIDE(bu) ((bu) == &gBattleTarget)
+
+s8 Rules_HasEndured(struct BattleUnit * who, int how)
+{
+    return sEndured[SIDE(who)] >> how & 1;
+}
 
 /* One side's sums, for a fight and for the weapon lists alike. There, the other side is nobody. */
 void Rules_Sums(struct BattleUnit * bu, struct BattleUnit * other)
@@ -235,9 +240,9 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         if (Bar_Covers(&to->unit))
             gBattleStats.damage = Bar_Takes(&to->unit, full, crit);
 
-        if (blow.endures && gBattleStats.damage >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
+        if (blow.endures && gBattleStats.damage >= hpBefore && (blow.endures == ENDURES_ALWAYS || !Rules_HasEndured(to, blow.endures)))
         {
-            sEndured[SIDE(to)] = TRUE;
+            sEndured[SIDE(to)] |= 1 << blow.endures;
             endured = blow.endures;
             gBattleStats.damage = Bar_Covers(&to->unit) ? 0 : hpBefore - 1;
         }
@@ -381,7 +386,7 @@ static void AllStrikes(void)
     gBattleHitIterator->info |= BATTLE_HIT_INFO_BEGIN;
     gSecondStrike.count = 0;
     sLanded[0] = sLanded[1] = 0;
-    sEndured[0] = sEndured[1] = FALSE;
+    sEndured[0] = sEndured[1] = 0;
 
     if (Attack(&gBattleActor, &gBattleTarget, 0))
     {

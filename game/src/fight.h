@@ -77,6 +77,9 @@ struct Blow
    or while listening to blow. */
 s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to);
 
+/* TRUE if this Blow.endures kept them up already in this exchange. Only while listening to blow */
+s8 Rules_HasEndured(struct BattleUnit * who, int how);
+
 /* moment strike: one strike is over, landed or not. It is told again for each strike. 1a tells it. */
 struct Strike
 {

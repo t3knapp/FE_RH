@@ -8,3 +8,4 @@ listen answer Bar_Answer
 listen marks Bar_PutMarks
 wrap AddUnitHp Bar_AddHealth
 wrap SetUnitHp Bar_SetHealth
+wrap TryAddUnitToHealTargetList Bar_ListHeal

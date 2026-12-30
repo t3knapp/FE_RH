@@ -10,8 +10,10 @@
 #include "weapons.h"
 #include "bmitem.h"
 #include "bmmap.h"
+#include "bmtarget.h"
 #include "bmudisp.h"
 #include "ctc.h"
+#include "uiselecttarget.h"
 #include "fontgrp.h"
 #include "hardware.h"
 #include "popup.h"
@@ -38,6 +40,7 @@ SCRATCH_DATA static u8 sTurnMatters = 0;
 
 void Old_AddUnitHp(struct Unit * unit, int amount);
 void Old_SetUnitHp(struct Unit * unit, int value);
+void Old_TryAddUnitToHealTargetList(struct Unit * unit);
 
 bool Bar_IsHouse(void)
 {
@@ -248,10 +251,10 @@ bool Bar_TurnMatters(void)
    turn. */
 void Bar_LastChance(struct Blow * blow)
 {
-    if (blow->endures || !Bar_Covers(&blow->to->unit))
+    if (!Bar_Covers(&blow->to->unit) || (blow->endures && !Rules_HasEndured(blow->to, blow->endures)))
         return;
 
-    if (Fighter_Of(&blow->from->unit)->owes)
+    if (Fighter_Of(&blow->from->unit)->owes && !Rules_HasEndured(blow->to, ENDURES_OWED))
         blow->endures = ENDURES_OWED;
     else if (Relic_SavesTeam(FALSE))
         blow->endures = ENDURES_SAVED;
@@ -317,6 +320,15 @@ void Bar_AddHealth(struct Unit * unit, int amount)
         Bar_Guard(unit);
     else
         Old_AddUnitHp(unit, amount);
+}
+
+/* Whom a staff can heal, near or far */
+void Bar_ListHeal(struct Unit * unit)
+{
+    if (!Bar_Covers(unit) || UNIT_FACTION(gSubjectUnit) != FACTION_BLUE)
+        Old_TryAddUnitToHealTargetList(unit);
+    else if (!(unit->state & US_RESCUED) && Can_BeMended(unit))
+        AddTarget(unit->xPos, unit->yPos, unit->index, 0);
 }
 
 /* Only the Elixir does this in a bout. It is worth more than a Vulnerary, so there is a sip for everyone. */

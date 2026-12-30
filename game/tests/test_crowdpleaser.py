@@ -561,6 +561,7 @@ class Guards(Bar):
                 self.assertTrue(self.is_guarded("kesh"))
                 self.assertEqual(self.is_guarded("lord"), staff == "FORTIFY")
                 at = game.unit_address("orsa")
+                game.call("Bar_Guard", at)  # asked like this, the list has them in it too
                 can = game.call("CanUnitUseItem", at, item("STAFF_" + staff) | 5 << 8)
                 self.assertEqual(can, int(staff == "PHYSIC"), "the noble is left, or nobody")
                 game.close()
