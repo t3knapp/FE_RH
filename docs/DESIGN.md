@@ -44,6 +44,7 @@
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
 - **The working rules: [Low Blows](arena/LOW_BLOWS.md)** with the version 1 roar rules. It combines the two sets Tyler played first, Encore ("seems kinda fun", but too free) and Dirty Tricks ("Yeah dirty tricks sounds good"). Off balance is in on trial: "Keep off balance for now, we will try it out".
 - **Played and liked on top of that:** [Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2) with a Lord and Chants ("seems good! Fights are hard haha"), [five arenas](arena/BAD_FOOTING.md) ("Dude those levels are sick") and [a stage for each boss](arena/BOSS_STAGES.md) ("Those are all awesome").
+- **Decided, 2026-12-30:** attacks can miss ("You should be able to miss."). Every demo and simulation so far had a graze for half damage in place of a miss, so their numbers need a new run.
 - **Decided, small rulings:** a disarmed archer can't shoot. A paid critical earns no roar for being a critical.
 - **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md), and poison weapons are out.
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj). No rule, arena or item in version 1 needs it.
@@ -168,8 +169,8 @@ Working title: **The Roar**.
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*
 
 - **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other.
-- **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances of a graze and a critical before the player commits.
-- **B81:** Nobody misses. A failed hit roll is a graze for half damage, which can't be a critical and can't unbalance.
+- **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances to hit and to land a critical before the player commits.
+- **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). Proposed: there is no graze. The chance to hit comes from the two fighters' skill and stays between 50% and 100%. An attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
 - **B82:** An attacker at least 4 faster than the target strikes twice.
 - **B83:** Each fighter hits back at most once during the other side's turn. A fighter off balance, or out of reach, doesn't hit back at all.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
@@ -296,7 +297,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 | **Tables** (text files in the repo) | Fighters, classes, arenas, bouts, schools, prices | Sure. The siege prototype works this way |
 | **Bout builder** | Fills an arena from the tables and the run's seed | New. The game builds units from short records we can write at run time |
 | **Arena machinery** | Fire, falling pillars, flooding, gates, a floor that drops away | Likely. The game has timed fire, arrow and gas traps and tile changes. The prototype changed tiles mid-battle |
-| **Fight rules** | Graze, one hit back, Brace, off balance, sure criticals | Likely. All inside the damage calculation, which the prototype already changed for skills |
+| **Fight rules** | Hit and miss, one hit back, Brace, off balance, sure criticals | Likely. All inside the damage calculation, which the prototype already changed for skills |
 | **Encore** | A second action for roar | Likely. The game's dancers already give someone a second move |
 | **Tricks and troubles** | Hidden traps, enchanted weapons, curses, several troubles at once | Medium. The game has mines and light runes, but keeps one condition per unit, so several need our own storage |
 | **Rivals who plan** | Set someone up and finish them, and step off a marked tile | **The hard part.** The computer has to pick its order of moves, not only its targets |

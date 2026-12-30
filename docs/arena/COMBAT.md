@@ -87,7 +87,7 @@ Questions the simulator raised. Tyler answered the first two on 2026-12-29.
 Checked by hand against the table in [GROWTH.md](GROWTH.md). It counts solid hits. Three things follow:
 
 - **Damage can be 0.** Armor that beats an attack stops it completely, criticals included, so a legend really cannot be hurt by an ordinary gladiator. The simulator and the mockups still deal at least 1.
-- **Grazes don't spoil the monster moments.** Two strikes down an ordinary circuit 1 gladiator (20 health) even if both graze, for a legend (14 and 14) and for a champion (11 and 11). In bout 1, grazes make fights a little longer than the table says.
+- **Written when a bad roll was a graze.** With misses this needs checking again: a legend who misses twice downs nobody. Grazes don't spoil the monster moments. Two strikes down an ordinary circuit 1 gladiator (20 health) even if both graze, for a legend (14 and 14) and for a champion (11 and 11). In bout 1, grazes make fights a little longer than the table says.
 - **Dirty Tricks deals fixed damage,** such as 14 for coming undone. That is most of a beginner's health and little to a legend. If Tyler picks that set, those numbers must grow with the trickster.
 
 # Encore
@@ -212,6 +212,6 @@ Keeping normal turns removes the riskiest piece of the first version.
 - **Stamina** spent on moves and attacks. One more number to watch, and the roar already does this job.
 - **Showing every enemy's full plan.** Turns it into a puzzle, and leaves the crowd little to gamble on.
 
-## Never answered
+## Answered
 
-**Is no missing at all right, or do you want some luck back?** Every set Tyler has played since has grazes in place of misses, so that is the working rule. It is on [the list for Tyler](../SIGNOFF.md).
+**Is no missing at all right, or do you want some luck back?** Tyler, 2026-12-30: "You should be able to miss." So attacks can miss, and wherever this page says graze it describes the sets as they were played. What replaces the graze is proposed in [SIGNOFF.md](../SIGNOFF.md).

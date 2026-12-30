@@ -71,10 +71,10 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 | Down an unhurt rival in a single attack | the Ox | Armor can't bring their damage below 5 |
 | Down someone two levels higher | Giantslayer | +4 damage to anyone with more health |
 | Win a duel | the Peerless | +15 critical with no ally within two tiles |
-| Attack three times and take no damage | the Ghost | Hits on them are 20 points likelier to be a graze |
+| Attack three times and take no damage | the Ghost | Attacks on them are 15 points likelier to miss |
 | Take five hits and stay up | the Wall | -3 damage from each hit after the first in a turn |
 | Down two in one turn, counting counterattacks | the Reaper | After downing someone on your turn, hit back at every attacker until your next turn, not only once |
-| Finish a captain | the Executioner | Captains fear you: their hits on you are 15 points likelier to be a graze |
+| Finish a captain | the Executioner | Captains fear you: their attacks on you are 15 points likelier to miss |
 | Pick up a weapon and win the fight with it | the Scavenger | Weapons from the sand hit for +3 |
 | Heal two teammates who are under a third health | the Kind | Healing also gives +2 defense for a turn |
 | Strike the last blow in three bouts running | the Closer | +3 damage while two or fewer rivals are standing |
@@ -85,7 +85,7 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 - **The Beloved** raised the starting roar. The roar always starts at 3, or an encore is there on turn one, which Tyler found "too free".
 
 - **The Ox** needed shoving, which is undecided. If shoving comes in, the old version can come back: shove two rivals into hazards, and shoves go two tiles.
-- **The Ghost and the Executioner** made rivals miss. Nobody misses now, a bad roll is a graze for half damage.
+- **The Ghost and the Executioner** make rivals miss, now that attacks can (Tyler, 2026-12-30). For a while they caused grazes instead.
 - **The Reaper** moved again after downing someone, which is nearly the Assassin's power.
 - **The Kind** needed a full team of four with all three teammates hurt.
 - **The Closer** gave roar at the moment the fight ended, too late to use.

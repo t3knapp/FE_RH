@@ -25,7 +25,7 @@ All proposals. Tyler hasn't reacted to any of them.
 | Rule | Working number |
 |---|---|
 | The bar | 0 to 10. A new run starts at 10 |
-| A graze on you | Costs nothing |
+| A miss | Costs nothing. The simulated runs below had grazes, which cost nothing either |
 | A solid hit on you | 2, or nothing if it does less than a fifth of that fighter's health |
 | A critical on you | 3 |
 | Each new turn | 1, or 2 if nobody attacked |

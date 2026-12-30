@@ -4,7 +4,7 @@
 
 **Yes.** Every design page was read again and brought in line with what Tyler decided. What is left is this page: six things to settle before the first real fight, a proposal for that fight, and a longer list that can wait.
 
-Nothing here is decided until Tyler says so. Each item has a recommendation.
+Nothing here is decided until Tyler says so. Each item has a recommendation. Item 2 is answered.
 
 ## Before the first real fight
 
@@ -18,9 +18,17 @@ Nothing here is decided until Tyler says so. Each item has a recommendation.
 
 Tyler, 2026-12-28: "not sure about shoving but maybe can be convinced if you show me". [The demo that showed it](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
 
-### 2. No missing: keep it?
+### 2. Missing: answered
 
-**Recommend: keep.** A bad roll is a graze for half damage, and nobody ever misses. Every demo you played works this way. The question "do you want some luck back?" was asked once and never answered.
+**Decided by Tyler, 2026-12-30: "You should be able to miss."** A miss does nothing.
+
+What follows from it is a proposal:
+
+- **Grazes go.** Hit or miss is one thing to read on the forecast, and a graze on top would be a third. I recommend dropping them.
+- **Most attacks land.** A beginner hits an equal about 80% of the time, and nobody ever drops below 50%. Dodging should not become a way to be untouchable.
+- **A set-up can't fizzle.** An attack on someone off balance, held or frozen always hits. So does a critical you paid roar for. Luck decides whether you get the opening, not whether the finish lands.
+
+Every demo and simulation so far used grazes, so the win rates on these pages need a new run before they mean anything.
 
 ### 3. Can one fighter set up and finish alone?
 
@@ -58,7 +66,7 @@ Approving says the direction is right and the first fight can be built. It doesn
 **In it, because these are the core**
 
 - Your whole team moves, then theirs. Teams start close.
-- The forecast, grazes in place of misses, striking twice when faster.
+- The forecast, hits and misses, striking twice when faster.
 - The weapon triangle, and off balance. This is where you judge whether off balance stays.
 - Everyone hits back once a turn. Brace.
 - Base criticals.

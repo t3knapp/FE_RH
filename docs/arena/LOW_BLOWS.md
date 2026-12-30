@@ -16,15 +16,17 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 ## The rules in one place
 
 1. **Your whole team moves, then theirs.** Teams start close.
-2. **Attack minus defense,** down to 0. A bad roll is a graze for half. Four or more faster strikes twice.
+2. **Attack minus defense,** down to 0. An attack can miss (Tyler, 2026-12-30: "You should be able to miss."). The demo still has the older rule, a graze for half damage. Four or more faster strikes twice.
 3. **Everyone hits back once a turn.** Brace halves the next hit and keeps your balance.
 4. **Criticals** deal double. The chance is skill plus class, up to 75%.
-5. **Off balance:** a solid hit with the winning weapon, or on someone caught between two enemies. They can't hit back, and the next blow is 30 points likelier to be a critical, or certain for 3 roar. It ends when they are hit or move. It works on you too.
+5. **Off balance:** a hit with the winning weapon, or on someone caught between two enemies. They can't hit back, and the next blow is 30 points likelier to be a critical, or certain for 3 roar. It ends when they are hit or move. It works on you too.
 6. **Tricks:** the Trapper sets a trap and can still attack. The Enchanter and the Hexer do a trick **or** attack, as in the [class library](classes/classes.md).
 7. **Troubles:** held, burning, frozen, shocked, cracked, blinded, lured. The third different one undoes them for 14 damage, then they start clean. Burning is as it was in Dirty Tricks: 5 a turn for two turns, never adding up.
 8. **Encore:** once a turn, needs 4 roar and costs 3.
 
 **Roar:** as in [CROWD.md](CROWD.md), without the demand, gifts, coins and kneeling captains. One difference: here a sprung trap always pays. In the agreed rules it pays only if someone of yours attacked that turn.
+
+**Proposed with missing:** no grazes at all, a chance to hit between 50% and 100%, and an attack on someone off balance, held or frozen always hits. The results below were played with grazes and need a new run.
 
 ## Is it fair without poison?
 

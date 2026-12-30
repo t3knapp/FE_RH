@@ -2,6 +2,14 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - Attacks can miss
+
+- **Decided by Tyler:** "You should be able to miss." It answers the question of whether no missing at all is right
+- **Why:** not given. The question offered "some luck back"
+- **Alternatives rejected:** a graze for half damage in place of every miss, which all demos and simulations had until now
+- **Proposed by Claude, not decided:** no grazes at all, a chance to hit between 50% and 100%, and attacks that always hit someone off balance, held or frozen ([SIGNOFF.md](SIGNOFF.md))
+- **Follows from it:** the simulator's results were all played with grazes and need a new run
+
 ## 2026-12-29 - Charms version 1
 
 - **Decided by Tyler:** all eight charms outside the packs stay. Asked whether to cut or change any, Tyler said "Kk sounds good"
