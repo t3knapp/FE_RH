@@ -1,0 +1,33 @@
+#ifndef CROWD_H
+#define CROWD_H
+
+/* The crowd: one pot of roar from 0 to 10, and what it buys. The rules are in docs/arena/CROWD.md. */
+
+#include "fight.h"
+
+#define ROAR_START 3
+#define ROAR_MAX 10
+#define ROAR_LIVES 5 /* from here on, whoever of ours falls lives */
+#define ROAR_ENCORE_NEEDS 4
+#define ROAR_ENCORE_COSTS 3
+#define ROAR_CRIT_COSTS 3
+
+struct Crowd
+{
+    u8 roar;
+    u8 attacked;   /* someone of ours has attacked since our turn began */
+    u8 encoreUsed; /* this turn */
+    u8 sureCrit;   /* our active fighter's next attack is to be a paid critical. Paid when it lands */
+};
+
+extern struct Crowd gCrowd;
+
+/* Changes the roar, within its limits. */
+void Crowd_Cheer(int change);
+
+/* Shows how the crowd judged whoever of ours fell last, and keeps proc waiting meanwhile. Does nothing if
+   nobody was judged since. After a strike this happens by itself. After any other harm, call it after
+   Fighter_Falls. */
+void Crowd_ShowVerdict(ProcPtr proc);
+
+#endif

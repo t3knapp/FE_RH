@@ -1,0 +1,17 @@
+# crowd.c
+listen bout_begin Crowd_BoutBegins
+listen side_begin Crowd_SideBegins
+listen strike Crowd_SeesStrike
+listen trap_sprung Crowd_SeesTrap
+listen fall Crowd_SeesFall
+map_command gEncoreCommand 10
+
+# crowd_crit.c
+listen blow Crit_ChangesBlow 90 # behind whoever else changes the chances
+wrap MakeTargetListForWeapon Crit_ListTargets
+wrap StartSemiCenteredOrphanMenu Crit_OpenMenu
+unit_command gSureCritCommand 10
+
+# crowd_meter.c
+wrap StartBMapMain Meter_StartMap
+wrap RestartBattleMap Meter_RestartMap

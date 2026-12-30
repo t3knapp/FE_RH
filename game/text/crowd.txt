@@ -1,0 +1,28 @@
+## VERDICT_LIVES
+ falls. The crowd says: live!
+
+## VERDICT_DIES
+ falls. The crowd says: die.
+
+## ENCORE_HELP
+Pay 3 roar, and someone who
+has gone goes again.
+
+## ENCORE_WHO
+Choose who goes again.
+
+## ENCORE_USED
+One encore a turn is all
+the crowd will pay for.
+
+## ENCORE_POOR
+An encore costs 3 roar, and
+the crowd wants at least 4.
+
+## SURE_CRIT_HELP
+Pay 3 roar for a certain
+critical on a rival who is
+off balance.
+
+## SURE_CRIT_POOR
+A sure critical costs 3 roar.

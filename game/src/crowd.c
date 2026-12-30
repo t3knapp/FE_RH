@@ -1,0 +1,249 @@
+/* What the crowd likes, whom it saves, and the encore. crowd_crit.c has the sure critical, crowd_meter.c what
+   is on screen. */
+
+#include "crowd.h"
+#include "bm.h"
+#include "bmmap.h"
+#include "bmudisp.h"
+#include "playerphase.h"
+#include "popup.h"
+#include "soundwrapper.h"
+#include "uimenu.h"
+#include "uiselecttarget.h"
+#include "bb.h"
+#include "constants/songs.h"
+
+extern struct ProcCmd CONST_DATA sProcScr_CombatAction[];
+
+RUN_DATA struct Crowd gCrowd = { 0 };
+
+enum
+{
+    VERDICT_NONE,
+    VERDICT_DIES,
+    VERDICT_LIVES,
+};
+
+SCRATCH_DATA static u8 sVerdict = 0;
+
+void Crowd_Cheer(int change)
+{
+    int roar = gCrowd.roar + change;
+
+    if (roar < 0)
+        roar = 0;
+    if (roar > ROAR_MAX)
+        roar = ROAR_MAX;
+
+    gCrowd.roar = roar;
+}
+
+/* ---------------------------------------------------------------- what the crowd likes */
+
+void Crowd_BoutBegins(void)
+{
+    gCrowd.roar = ROAR_START;
+    gCrowd.attacked = FALSE;
+    gCrowd.encoreUsed = FALSE;
+    gCrowd.sureCrit = FALSE;
+    sVerdict = VERDICT_NONE;
+}
+
+void Crowd_SideBegins(const u8 * side)
+{
+    gCrowd.sureCrit = FALSE;
+
+    if (*side != FACTION_BLUE)
+        return;
+
+    if (gPlaySt.chapterTurnNumber > 1)
+        Crowd_Cheer(gCrowd.attacked ? -1 : -2);
+
+    gCrowd.attacked = FALSE;
+    gCrowd.encoreUsed = FALSE;
+}
+
+void Crowd_SeesStrike(const struct Strike * strike)
+{
+    if (UNIT_FACTION(strike->from) != FACTION_BLUE || strike->hittingBack)
+        return;
+
+    gCrowd.attacked = TRUE;
+
+    if (strike->paidCrit && gCrowd.sureCrit)
+        Crowd_Cheer(-ROAR_CRIT_COSTS);
+    gCrowd.sureCrit = FALSE;
+
+    if (UNIT_FACTION(strike->to) != FACTION_RED)
+        return;
+    if (strike->landed && strike->crit && !strike->paidCrit)
+        Crowd_Cheer(1);
+    if (strike->felled)
+        Crowd_Cheer(1);
+}
+
+/* What traps and falling stone do while the rivals move pays only if we attacked, so hiding earns nothing. */
+static bool HarmPays(void)
+{
+    return gPlaySt.faction == FACTION_BLUE || gCrowd.attacked;
+}
+
+void Crowd_SeesTrap(const struct Sprung * sprung)
+{
+    if (UNIT_FACTION(sprung->unit) == FACTION_RED && HarmPays())
+        Crowd_Cheer(1);
+}
+
+/* ---------------------------------------------------------------- the verdict */
+
+#define VERDICT_FRAMES 100
+
+static CONST_DATA struct PopupInstruction sPopupLives[] = {
+    POPUP_SOUND(SONG_5A),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_VERDICT_LIVES),
+    POPUP_END
+};
+
+static CONST_DATA struct PopupInstruction sPopupDies[] = {
+    POPUP_SOUND(SONG_5C),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_VERDICT_DIES),
+    POPUP_END
+};
+
+void Crowd_ShowVerdict(ProcPtr proc)
+{
+    if (sVerdict == VERDICT_NONE)
+        return;
+
+    NewPopup_Simple(sVerdict == VERDICT_LIVES ? sPopupLives : sPopupDies, VERDICT_FRAMES, 0, proc);
+    sVerdict = VERDICT_NONE;
+}
+
+void Crowd_SeesFall(struct Fall * fall)
+{
+    if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
+    {
+        fall->spared = gCrowd.roar >= ROAR_LIVES;
+        Fighter_Of(fall->unit)->wounded = fall->spared;
+        sVerdict = fall->spared ? VERDICT_LIVES : VERDICT_DIES;
+        SetPopupUnit(fall->unit);
+
+        if (fall->how == HARM_STRIKE)
+            Crowd_ShowVerdict(Proc_Find(sProcScr_CombatAction));
+    }
+    else if (fall->how != HARM_STRIKE && HarmPays())
+        Crowd_Cheer(1); /* Crowd_SeesStrike pays for the others */
+}
+
+/* ---------------------------------------------------------------- the encore */
+
+static bool HasGone(struct Unit * unit)
+{
+    return UNIT_IS_VALID(unit) && (unit->state & US_UNSELECTABLE)
+        && !(unit->state & (US_HIDDEN | US_DEAD | US_NOT_DEPLOYED));
+}
+
+static void ListWhoHasGone(void)
+{
+    int i;
+
+    InitTargets(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+    for (i = FACTION_BLUE + 1; i < FACTION_GREEN; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (HasGone(unit))
+            AddTarget(unit->xPos, unit->yPos, unit->index, 0);
+    }
+}
+
+static void GoAgain(struct Unit * unit)
+{
+    Crowd_Cheer(-ROAR_ENCORE_COSTS);
+    gCrowd.encoreUsed = TRUE;
+
+    unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED | US_HAS_MOVED_AI);
+    RefreshUnitSprites();
+    SetCursorMapPosition(unit->xPos, unit->yPos);
+    PlaySoundEffect(SONG_5A);
+
+    PlayerPhase_Suspend(); /* or switching off would take it back */
+}
+
+static u8 Encore_Picked(ProcPtr proc, struct SelectTarget * target)
+{
+    GoAgain(GetUnit(target->uid));
+    return TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_CLEARBGS;
+}
+
+static u8 Encore_LetGo(ProcPtr proc, struct SelectTarget * target)
+{
+    return TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_SE_6B | TARGETSELECTION_ACTION_CLEARBGS;
+}
+
+static void Encore_Ask(ProcPtr proc)
+{
+    StartSubtitleHelp(proc, GetStringFromIndex(MSG_ENCORE_WHO));
+}
+
+static u8 Encore_LookAt(ProcPtr proc, struct SelectTarget * target)
+{
+    return 0;
+}
+
+extern void SubtitleMapSelect_End(ProcPtr proc);
+
+static CONST_DATA struct SelectInfo sEncorePick = {
+    .onInit = Encore_Ask,
+    .onEnd = SubtitleMapSelect_End,
+    .onSwitchIn = Encore_LookAt,
+    .onSelect = Encore_Picked,
+    .onCancel = Encore_LetGo,
+};
+
+static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    ListWhoHasGone();
+
+    if (GetSelectTargetCount() == 0)
+        return MENU_NOTSHOWN;
+
+    return gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed ? MENU_ENABLED : MENU_DISABLED;
+}
+
+static u8 Encore_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    struct Unit * here;
+
+    if (item->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, gCrowd.encoreUsed ? MSG_ENCORE_USED : MSG_ENCORE_POOR);
+        return MENU_ACT_SND6B;
+    }
+
+    here = GetUnit(gBmMapUnit[gBmSt.playerCursor.y][gBmSt.playerCursor.x]);
+
+    if (here != NULL && UNIT_FACTION(here) == FACTION_BLUE && HasGone(here))
+        GoAgain(here);
+    else
+    {
+        ListWhoHasGone();
+        NewTargetSelection(&sEncorePick);
+    }
+
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+CONST_DATA struct MenuItemDef gEncoreCommand = {
+    .name = " Encore",
+    .helpMsgId = MSG_ENCORE_HELP,
+    .isAvailable = Encore_IsAvailable,
+    .onSelected = Encore_Chosen,
+};
