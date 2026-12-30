@@ -21,6 +21,7 @@
 
 #define ROWS 5
 #define ABOUT_LINES 2
+#define TALL_LINES 3
 #define SIDE_LINES 5
 
 /* Everything in tiles of 8 dots */
@@ -30,6 +31,7 @@
 #define LIST_NARROW 20
 #define ABOUT_TOP 14
 #define ABOUT_HIGH 6
+#define TALLER 2 /* a tall page: so much higher is the lower box */
 
 #define ICON_WIDE 2
 #define ROW_LEFT (2 + ICON_WIDE)
@@ -43,11 +45,12 @@
 #define ARROW_COLORS 3
 
 /* Each line is kept as letters too, for tests to read */
-#define LINES (1 + ROWS + ABOUT_LINES + SIDE_LINES)
+#define LINES (1 + ROWS + ABOUT_LINES + SIDE_LINES + 1)
 #define LINE_TITLE 0
 #define LINE_ROWS 1
 #define LINE_ABOUT (LINE_ROWS + ROWS)
 #define LINE_SIDE (LINE_ABOUT + ABOUT_LINES)
+#define LINE_THIRD (LINE_SIDE + SIDE_LINES) /* the third about the row, of a tall page */
 #define LETTERS 48
 #define NEW_LINE 1 /* in the words of the game */
 
@@ -66,6 +69,10 @@ SCRATCH_DATA struct PageSeen gPageSeen = { 0 };
 SCRATCH_DATA static struct Text sTexts[LINES] = { 0 };
 SCRATCH_DATA static u8 sLine = 0, sFirstLine = 0, sColor = 0, sStartAt = 0, sGoTo = 0;
 SCRATCH_DATA static u16 sRedLines = 0;
+SCRATCH_DATA static u8 sTaller = 0; /* TALLER on a tall page, or 0 */
+
+#define ROWS_NOW (sTaller ? ROWS - 1 : ROWS)
+#define SIDE_NOW (sTaller ? SIDE_LINES - 1 : SIDE_LINES)
 
 struct PageProc
 {
@@ -83,7 +90,9 @@ static u16 * LinePlace(int line)
     if (line < LINE_ABOUT)
         return TILEMAP_LOCATED(gBG0TilemapBuffer, ROW_LEFT, LIST_TOP + 1 + (line - LINE_ROWS) * 2);
     if (line < LINE_SIDE)
-        return TILEMAP_LOCATED(gBG0TilemapBuffer, 2, ABOUT_TOP + 1 + (line - LINE_ABOUT) * 2);
+        return TILEMAP_LOCATED(gBG0TilemapBuffer, 2, ABOUT_TOP - sTaller + 1 + (line - LINE_ABOUT) * 2);
+    if (line == LINE_THIRD)
+        return TILEMAP_LOCATED(gBG0TilemapBuffer, 2, ABOUT_TOP - sTaller + 1 + ABOUT_LINES * 2);
 
     return TILEMAP_LOCATED(gBG0TilemapBuffer, LIST_NARROW + 1, LIST_TOP + 1 + (line - LINE_SIDE) * 2);
 }
@@ -117,7 +126,7 @@ static void SayWords(const char * words)
 
 void SayLine(int line)
 {
-    StartLine(sFirstLine + line);
+    StartLine(sFirstLine == LINE_ABOUT && line == ABOUT_LINES ? LINE_THIRD : sFirstLine + line);
 }
 
 void SayColor(int color)
@@ -264,6 +273,7 @@ static void MakeTexts(void)
         InitText(&sTexts[LINE_ABOUT + i], ABOUT_WIDE);
     for (i = 0; i < SIDE_LINES; i++)
         InitText(&sTexts[LINE_SIDE + i], SIDE_WIDE);
+    InitText(&sTexts[LINE_THIRD], sTaller ? ABOUT_WIDE : 1);
 }
 
 static void DrawAll(struct PageProc * proc)
@@ -272,16 +282,17 @@ static void DrawAll(struct PageProc * proc)
     int i, coins;
 
     sListWide = page->side ? LIST_NARROW : LIST_WIDE;
+    sTaller = page->tall ? TALLER : 0;
     gPageSeen.count = page->count();
 
     if (proc->at >= gPageSeen.count)
         proc->at = gPageSeen.count - 1;
     if (proc->top > proc->at)
         proc->top = proc->at;
-    if (proc->top < proc->at - (ROWS - 1))
-        proc->top = proc->at - (ROWS - 1);
-    if (proc->top > 0 && proc->top > gPageSeen.count - ROWS)
-        proc->top = gPageSeen.count > ROWS ? gPageSeen.count - ROWS : 0;
+    if (proc->top < proc->at - (ROWS_NOW - 1))
+        proc->top = proc->at - (ROWS_NOW - 1);
+    if (proc->top > 0 && proc->top > gPageSeen.count - ROWS_NOW)
+        proc->top = gPageSeen.count > ROWS_NOW ? gPageSeen.count - ROWS_NOW : 0;
 
     CpuFill16(0, gPageSeen.lines, sizeof(gPageSeen.lines));
     sRedLines = 0;
@@ -292,10 +303,10 @@ static void DrawAll(struct PageProc * proc)
     BG_Fill(gBG1TilemapBuffer, 0);
     MakeTexts();
 
-    DrawUiFrame2(0, LIST_TOP, sListWide, LIST_HIGH, 0);
+    DrawUiFrame2(0, LIST_TOP, sListWide, LIST_HIGH - sTaller, 0);
     if (page->side)
-        DrawUiFrame2(LIST_NARROW, LIST_TOP, LIST_WIDE - LIST_NARROW, LIST_HIGH, 0);
-    DrawUiFrame2(0, ABOUT_TOP, LIST_WIDE, ABOUT_HIGH, 0);
+        DrawUiFrame2(LIST_NARROW, LIST_TOP, LIST_WIDE - LIST_NARROW, LIST_HIGH - sTaller, 0);
+    DrawUiFrame2(0, ABOUT_TOP - sTaller, LIST_WIDE, ABOUT_HIGH + sTaller, 0);
 
     StartLine(LINE_TITLE);
     if (page->sayTitle != NULL)
@@ -308,7 +319,7 @@ static void DrawAll(struct PageProc * proc)
     PutNumber(TILEMAP_LOCATED(gBG0TilemapBuffer, 27, 0), TEXT_COLOR_SYSTEM_BLUE, coins);
     PutSpecialChar(TILEMAP_LOCATED(gBG0TilemapBuffer, 28, 0), TEXT_COLOR_SYSTEM_GOLD, TEXT_SPECIAL_G);
 
-    for (i = 0; i < ROWS && proc->top + i < gPageSeen.count; i++)
+    for (i = 0; i < ROWS_NOW && proc->top + i < gPageSeen.count; i++)
     {
         StartLine(LINE_ROWS + i);
         PutText(&sTexts[LINE_ROWS + i], LinePlace(LINE_ROWS + i)); /* first, for prices go on top */
@@ -320,10 +331,12 @@ static void DrawAll(struct PageProc * proc)
     page->about(proc->at);
     for (i = 0; i < ABOUT_LINES; i++)
         PutText(&sTexts[LINE_ABOUT + i], LinePlace(LINE_ABOUT + i));
+    if (sTaller)
+        PutText(&sTexts[LINE_THIRD], LinePlace(LINE_THIRD));
 
     if (page->side)
     {
-        for (i = 0; i < SIDE_LINES; i++)
+        for (i = 0; i < SIDE_NOW; i++)
             PutText(&sTexts[LINE_SIDE + i], LinePlace(LINE_SIDE + i));
         sFirstLine = LINE_SIDE;
         SayLine(0);
@@ -409,8 +422,8 @@ static void Page_Waits(struct PageProc * proc)
 
     if (proc->top > 0)
         DisplayUiVArrow(sListWide * 4 - 8, LIST_TOP * 8 - 2, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, TRUE);
-    if (proc->top + ROWS < gPageSeen.count)
-        DisplayUiVArrow(sListWide * 4 - 8, ABOUT_TOP * 8 - 6, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, FALSE);
+    if (proc->top + ROWS_NOW < gPageSeen.count)
+        DisplayUiVArrow(sListWide * 4 - 8, (ABOUT_TOP - sTaller) * 8 - 6, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, FALSE);
 
     if (gKeyStatusPtr->repeatedKeys & DPAD_UP)
         Move(proc, -1);

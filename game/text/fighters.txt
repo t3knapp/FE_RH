@@ -1,0 +1,217 @@
+# Everyone's quirk and origin: src/quirks.c. A quirk has 34 letters at most
+
+## QUIRK_ORSA
+Never knocked off balance.
+
+## HELP_ORSA
+Dockworker, sold for a
+debt.
+Never knocked off balance.
+
+## QUIRK_KESH
++10 critical to the unhurt.
+
+## HELP_KESH
+Fought duels on stage, for
+real.
++10 critical to the
+unhurt.
+
+## QUIRK_WICK
+Hits more surely, by 15.
+
+## HELP_WICK
+Threw knives at a
+blindfolded friend.
+Hits more surely, by 15.
+
+## QUIRK_TEVAL
++3 damage with no friend beside.
+
+## HELP_TEVAL
+Deserter from the legion.
++3 damage with no friend
+beside.
+
+## QUIRK_YSTRA
+Takes weapons from 2 tiles away.
+
+## HELP_YSTRA
+Trick shot from the army's
+own show.
+Takes weapons from 2 tiles
+away.
+
+## QUIRK_CAEL
+First heal of a bout: +1 roar.
+
+## HELP_CAEL
+Priest who asked too many
+questions.
+First heal of a bout: +1
+roar.
+
+## QUIRK_MOTH
++2 damage with 5 roar or more.
+
+## HELP_MOTH
+Ate fire on a pleasure
+boat.
++2 damage with 5 roar or
+more.
+
+## QUIRK_SEN
+Walks right through rivals.
+
+## HELP_SEN
+Tightrope walker from a
+harbor.
+Walks right through
+rivals.
+
+## QUIRK_VEY
+Strikes twice when 3 faster.
+
+## HELP_VEY
+Fenced on deck in a storm.
+Strikes twice when 3
+faster.
+
+## QUIRK_DUNMAR
+Starts every bout at full health.
+
+## HELP_DUNMAR
+Won their freedom once.
+Came back.
+Starts every bout at full
+health.
+
+## QUIRK_BRAM
+Hits harder in a crowd of rivals.
+
+## HELP_BRAM
+Tent hand who held the
+crowd back.
+Hits harder in a crowd of
+rivals.
+
+## QUIRK_CORIN
+2 tiles further on the first turn.
+
+## HELP_CORIN
+Ship's marine, sold with
+the ship.
+2 tiles further on the
+first turn.
+
+## QUIRK_BERRIN
+3 less damage while unhurt.
+
+## HELP_BERRIN
+Admiral's champion, until
+a loss.
+3 less damage while
+unhurt.
+
+## QUIRK_MIREL
+Healing someone heals them 5 too.
+
+## HELP_MIREL
+Field surgeon who fought
+duels.
+Healing others heals them
+too, by 5.
+
+## QUIRK_IDRIS
++4 damage to captains and bosses.
+
+## HELP_IDRIS
+Parade guard who struck an
+officer.
++4 damage to captains and
+bosses.
+
+## QUIRK_NETTLE
++3 damage to anyone stuck.
+
+## HELP_NETTLE
+Army scout, caught
+poaching.
++3 damage to anyone stuck.
+
+## QUIRK_SABRA
+Never takes a critical hit.
+
+## HELP_SABRA
+Told fortunes, and picked
+pockets.
+Never takes a critical
+hit.
+
+## QUIRK_ROOK
++2 damage when hitting back.
+
+## HELP_ROOK
+Fought in pits for stolen
+purses.
++2 damage when hitting
+back.
+
+## QUIRK_TULLY
+Their weapon never wears out.
+
+## HELP_TULLY
+A smith who sold swords
+twice.
+Their weapon never wears
+out.
+
+## QUIRK_QUILL
++2 damage per trouble on a rival.
+
+## HELP_QUILL
+Expelled for a fight in
+the library.
++2 damage for each trouble
+on them.
+
+## QUIRK_VESPER
+Rivals beside them do 2 less.
+
+## HELP_VESPER
+Preached from the wrong
+book.
+Rivals beside them do 2
+less.
+
+## QUIRK_MARREK
+Friends beside them hit better.
+
+## HELP_MARREK
+A captain once, and a
+chaplain.
+Friends beside them hit
+better.
+
+## QUIRK_ASH
++2 damage per friend who fell.
+
+## HELP_ASH
+The last of three teams.
++2 damage per friend who
+has fallen.
+
+## QUIRK_LARK
+Their encore costs 2 roar.
+
+## HELP_LARK
+Sang in temples, stole the
+plate.
+Their encore costs 2 roar.
+
+## QUIRK_CAPTAIN
+Led a team once, and has a name.
+
+## HELP_ONCE_CAPTAIN
+A captain whom you spared.
+They fight for you now.

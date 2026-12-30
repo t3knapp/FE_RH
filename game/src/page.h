@@ -2,7 +2,7 @@
 #define PAGE_H
 
 /* A full screen with a list to pick from: a title, up to five rows at once that scroll, two lines about the
-   row the hand is on, and a box at the side. Everything between two fights is made of these.
+   row the hand is on, and a box at the side. A tall one has a third line, and room for one row less. Everything between two fights is made of these.
 
    A page is a table of functions. They say what is on it with the Say functions, and what a pick does. */
 
@@ -13,6 +13,7 @@ struct Page
     u16 title; /* MSG_ */
     void (*sayTitle)(void); /* instead, if it isn't always the same. May be NULL */
     u8 side;   /* TRUE if the box at the side is wanted. The list is narrower then */
+    u8 tall;   /* TRUE for three lines about the row. Four rows and four lines at the side are left then */
     int (*count)(void);
     void (*row)(int row);   /* says one row */
     void (*about)(int row); /* says two lines about it, with SayLine(1) between them */

@@ -14,42 +14,49 @@ id = 5
 name = "Teval"
 class = "Shield"
 face = 0x05
+help = "HELP_TEVAL"
 
 [person.ystra]
 id = 6
 name = "Ystra"
 class = "Archer"
 face = 0x0A
+help = "HELP_YSTRA"
 
 [person.cael]
 id = 7
 name = "Cael"
 class = "Surgeon"
 face = 0x07
+help = "HELP_CAEL"
 
 [person.moth]
 id = 8
 name = "Moth"
 class = "Mage"
 face = 0x21
+help = "HELP_MOTH"
 
 [person.sen]
 id = 9
 name = "Sen"
 class = "Trapper"
 face = 0x0C
+help = "HELP_SEN"
 
 [person.vey]
 id = 10
 name = "Vey"
 class = "Blade"
 face = 0x1E
+help = "HELP_VEY"
 
 [person.dunmar]
 id = 11
 name = "Dunmar"
 class = "Crusher"
 face = 0x0E
+help = "HELP_DUNMAR"
 
 # Rivals
 [person.rival_guard]

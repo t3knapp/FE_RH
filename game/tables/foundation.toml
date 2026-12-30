@@ -73,18 +73,21 @@ id = 2
 name = "Orsa"
 class = "Crusher"
 face = 0x2B
+help = "HELP_ORSA"
 
 [person.kesh]
 id = 3
 name = "Kesh"
 class = "Blade"
 face = 0x2A
+help = "HELP_KESH"
 
 [person.wick]
 id = 4
 name = "Wick"
 class = "Trapper"
 face = 0x24
+help = "HELP_WICK"
 
 [person.captain]
 id = 0x80
