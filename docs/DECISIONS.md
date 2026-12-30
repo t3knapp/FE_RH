@@ -7,7 +7,8 @@
 - **Decided by Tyler:** "You should be able to miss." It answers the question of whether no missing at all is right
 - **Why:** not given. The question offered "some luck back"
 - **Alternatives rejected:** a graze for half damage in place of every miss, which all demos and simulations had until now
-- **Proposed by Claude, not decided:** no grazes at all, a chance to hit between 50% and 100%, and attacks that always hit someone off balance, held or frozen ([SIGNOFF.md](SIGNOFF.md))
+- **Also decided by Tyler, same day:** "Idk, let's lean on the FE feeling for hit and miss % to start". So the chance to hit is the game's own rule: weapon hit plus twice skill, minus twice the target's speed, 15 either way for the triangle, rolled the game's way. Claude's first proposal, about 80% against an equal and never under 50%, is turned down
+- **Proposed by Claude, not decided:** attacks always hit someone off balance, held or frozen, and so does a paid critical. Luck, dodging ground and weapon weight are left out ([SIGNOFF.md](SIGNOFF.md))
 - **Follows from it:** the simulator's results were all played with grazes and need a new run
 
 ## 2026-12-29 - Charms version 1

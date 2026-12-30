@@ -71,7 +71,7 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 | Down an unhurt rival in a single attack | the Ox | Armor can't bring their damage below 5 |
 | Down someone two levels higher | Giantslayer | +4 damage to anyone with more health |
 | Win a duel | the Peerless | +15 critical with no ally within two tiles |
-| Attack three times and take no damage | the Ghost | Attacks on them are 15 points likelier to miss |
+| Attack three times and take no damage | the Ghost | +15 avoid: attacks on them are 15 points likelier to miss |
 | Take five hits and stay up | the Wall | -3 damage from each hit after the first in a turn |
 | Down two in one turn, counting counterattacks | the Reaper | After downing someone on your turn, hit back at every attacker until your next turn, not only once |
 | Finish a captain | the Executioner | Captains fear you: their attacks on you are 15 points likelier to miss |

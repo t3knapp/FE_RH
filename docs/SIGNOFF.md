@@ -18,15 +18,30 @@ Nothing here is decided until Tyler says so. Each item has a recommendation. Ite
 
 Tyler, 2026-12-28: "not sure about shoving but maybe can be convinced if you show me". [The demo that showed it](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj).
 
-### 2. Missing: answered
+### 2. Missing: answered, with one part open
 
-**Decided by Tyler, 2026-12-30: "You should be able to miss."** A miss does nothing.
+**Decided by Tyler, 2026-12-30:** "You should be able to miss." And on how often: "Idk, let's lean on the FE feeling for hit and miss % to start".
 
-What follows from it is a proposal:
+**So the game's own rule is the rule,** and grazes are gone:
 
-- **Grazes go.** Hit or miss is one thing to read on the forecast, and a graze on top would be a third. I recommend dropping them.
-- **Most attacks land.** A beginner hits an equal about 80% of the time, and nobody ever drops below 50%. Dodging should not become a way to be untouchable.
-- **A set-up can't fizzle.** An attack on someone off balance, held or frozen always hits. So does a critical you paid roar for. Luck decides whether you get the opening, not whether the finish lands.
+- **Chance to hit** = the weapon's hit, plus twice your skill, minus twice the target's speed.
+- **The triangle** gives the winning weapon 15 more and the losing one 15 less.
+- **The dice are the game's own.** It rolls twice and averages, so a shown 80 really lands about 92 times in 100, and a shown 30 about 18.
+
+| Fight 1, with steel | Shown | Really lands |
+|---|---|---|
+| Your Blade's sword against a rival | 79 | about 91% |
+| Your Crusher's axe against a rival | 65 | about 76% |
+| A rival's lance against your Blade | 64 | about 74% |
+| A rival's lance against your Shield | 72 | about 84% |
+
+*Arithmetic from the class library and the game's weapon numbers, not played. Rivals are the fight 1 ones: 3 speed, about 3 skill. Before the triangle.*
+
+**What we leave out of the game's rule, as proposals:** luck, which our fighters don't have. Ground that helps you dodge, which the arenas don't have. And a weapon's weight slowing you down.
+
+**Something to watch:** fast fighters get hard to hit late in a run, as in Fire Emblem. A level 9 Swordmaster would be missed by ordinary rivals more often than not. That is the feeling you asked for, and the dodge tank we first cut. Judge it by playing.
+
+**Still open: can a set-up miss?** I recommend no. An attack on someone off balance, held or frozen always hits, and so does a critical you paid roar for. The game itself already works this way for a petrified unit: attacks on it always hit and get 30 more critical chance, which is our off balance almost word for word.
 
 Every demo and simulation so far used grazes, so the win rates on these pages need a new run before they mean anything.
 

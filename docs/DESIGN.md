@@ -44,7 +44,7 @@
 - **Decided:** whole teams take turns and fights are short. Weapon triangle, speed and special weapons stay. Everyone can crit, some classes are built around it, and a certain crit must cost something. No support bonds.
 - **The working rules: [Low Blows](arena/LOW_BLOWS.md)** with the version 1 roar rules. It combines the two sets Tyler played first, Encore ("seems kinda fun", but too free) and Dirty Tricks ("Yeah dirty tricks sounds good"). Off balance is in on trial: "Keep off balance for now, we will try it out".
 - **Played and liked on top of that:** [Full Voice](https://claude.ai/artifact/35isvWiq2BRt43FEsQn4c2) with a Lord and Chants ("seems good! Fights are hard haha"), [five arenas](arena/BAD_FOOTING.md) ("Dude those levels are sick") and [a stage for each boss](arena/BOSS_STAGES.md) ("Those are all awesome").
-- **Decided, 2026-12-30:** attacks can miss ("You should be able to miss."). Every demo and simulation so far had a graze for half damage in place of a miss, so their numbers need a new run.
+- **Decided, 2026-12-30:** attacks can miss ("You should be able to miss."), and the chances follow Fire Emblem's own rules to start ("let's lean on the FE feeling for hit and miss % to start"). Every demo and simulation so far had a graze for half damage in place of a miss, so their numbers need a new run.
 - **Decided, small rulings:** a disarmed archer can't shoot. A paid critical earns no roar for being a critical.
 - **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md), and poison weapons are out.
 - **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj). No rule, arena or item in version 1 needs it.
@@ -170,7 +170,7 @@ Working title: **The Roar**.
 
 - **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other.
 - **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances to hit and to land a critical before the player commits.
-- **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). Proposed: there is no graze. The chance to hit comes from the two fighters' skill and stays between 50% and 100%. An attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
+- **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). There is no graze. The chance is the game's own, from [the library](library/stats.md) (Tyler: "let's lean on the FE feeling for hit and miss % to start"): the weapon's hit plus twice the attacker's skill, minus twice the target's speed, with 15 more for the winning weapon of the triangle and 15 less for the losing one, kept between 0 and 100. The game rolls it its own way, so a shown chance above 50 lands more often than shown. Proposed, and open: an attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
 - **B82:** An attacker at least 4 faster than the target strikes twice.
 - **B83:** Each fighter hits back at most once during the other side's turn. A fighter off balance, or out of reach, doesn't hit back at all.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
