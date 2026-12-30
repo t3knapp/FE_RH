@@ -67,10 +67,10 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn)
 void Bout_Load(void)
 {
     gBout.hadRivals = FALSE;
-    gBout.kind = fight->kind;
 
     if (gBout.fight == FIGHT_OF_RUN)
     {
+        gBout.kind = BOUT_MELEE;
         Run_FillArena();
         gBout.hadRivals = TRUE;
     }
@@ -78,6 +78,8 @@ void Bout_Load(void)
     {
         const struct Fight * fight = &gFights[gBout.fight];
         int i;
+
+        gBout.kind = fight->kind;
 
         for (i = 0; i < fight->count; i++)
         {
