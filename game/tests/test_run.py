@@ -459,6 +459,19 @@ class SwitchingOff(RunTest):
 
 
 class Placing(RunTest):
+    def test_the_arena_fades_in_whole(self) -> None:
+        """As test_join1 asks of the first fight: nobody and no roar over black."""
+        from PIL import Image
+
+        self.begin(step="READY")
+        for i in range(60):
+            self.game.wait(3)
+            with Image.open(self.game.screenshot("run_opening")) as picture:
+                grey = picture.convert("L").histogram()
+            if any(grey[64:]):
+                self.assertGreater(sum(grey[1:]), sum(grey) / 2, f"{i * 3} frames in")
+        self.assertTrue(self.game.find_proc("sProc_Place"))
+
     def aim_at(self, spot: tuple[int, int]) -> None:
         for _ in range(8):
             proc = self.game.find_proc("gProcScr_TargetSelection")
