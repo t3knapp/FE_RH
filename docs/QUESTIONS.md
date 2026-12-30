@@ -475,8 +475,9 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Do they turn up when you recruit, before they came back as a rival? | Not while they can still come back. Beat them and spare them, and they can | Otherwise the same person could be on both teams | Leave it |
 | What do they bring when they join you? | Their class, epithets and build, at the level a recruit has | "Spare them and they can turn up when you recruit" | Easy |
 | The Old Champion was beaten. Do they stay in the hall? | Yes, with "Beaten once more, and retired". They never come back, on the road or as a boss | You still want to see the name | Easy |
+| The Old Champion was a captain you spared once. Do they also lead a team on that run's road? | No. Their name goes to nobody that run, so the last circuit has no Two Captains then | Otherwise you could spare them on the way, and bring them along against themselves | Leave it |
 | You win with a Warlord alone. Who is the Old Champion then? | The best fighter of the last team that had one | The design says so | Leave it |
-| Do beasts enter the hall? | Yes. They come back with claws one grade better, but without what they had grown into | They fought too. There was no room to save what they ate | Hard |
+| Do beasts enter the hall? | Yes. On the road they come back with claws one grade better than their team's, and as the Old Champion with the claws they won with. What they had grown into isn't kept | They fought too. There was no room to save what they ate | Hard |
 | Where can you look at the hall? | On the team page, under "Hall of champions", and once at the end of a run you won | It has to be easy to find, and in no one's way | Easy |
 | How hard are they? | A test team won 8 of 24 bouts against them in the first circuit, and 14 of 24 of the same bouts with an ordinary captain. In later circuits that team lost all of them either way, so we don't know the difference there | 24 bouts are few. They show that it is harder, not by how much | Easy: `HERO_MORE` in `game/tables/hall.toml` |
 

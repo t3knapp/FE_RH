@@ -1,6 +1,7 @@
 /* Captains with names (captains.h). Everything here comes from the run's seed and from gSpared. */
 
 #include "captains.h"
+#include "bosses.h"
 #include "deeds.h"
 #include "hall.h"
 #include "quirks.h"
@@ -21,10 +22,15 @@ static void KeepName(u8 * names)
     int circuit = Hall_Circuit(), person = Hall_Returns();
     int i, at;
 
-    if (circuit == 0 || !Is_OnceCaptain(person))
+    if (Road_CaptainIsOld()) /* and that of the Old Champion is one that nobody reads: road.c deals no Two Captains there */
+    {
+        person = gChampion.person;
+        at = (BOUTS / BOUTS_A_CIRCUIT - 1) * NAMES_A_CIRCUIT + SECOND_NAME;
+    }
+    else if (circuit == 0 || !Is_OnceCaptain(person))
         return;
-
-    at = (circuit - 1) * NAMES_A_CIRCUIT + Road_BloodAt(circuit);
+    else
+        at = (circuit - 1) * NAMES_A_CIRCUIT + Road_BloodAt(circuit);
 
     for (i = 0; names[i] != person - PID_ENZO; i++)
         ;

@@ -8,6 +8,7 @@
 #include "gear.h"
 #include "hall.h"
 #include "houses.h"
+#include "quirks.h"
 #include "bmitem.h"
 
 #define ROAD_STOPS 6 /* without the big one */
@@ -190,6 +191,8 @@ static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood, bool 
 
 /* No type twice in a circuit. A blood bout is never a scratch team, and a run never starts against the Killers or the
    Giant. Both rounds need someone for a captain's bout. Whoever comes from the hall needs a team that anyone can lead. */
+/* If the Old Champion was a captain once, the last circuit has no Two Captains. So it has a name to spare, and nobody
+   else has theirs (captains.c). */
 static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int blood, bool hasHero)
 {
     u8 pool[TEAM_BOSS - TEAM_LONG_REACH];
@@ -214,6 +217,8 @@ static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int 
         for (i = 0; i < ROAD_STOPS; i++)
         {
             if (circuit == 1 && i < FIRST_ROUND && (types[i] == TEAM_KILLERS || types[i] == TEAM_GIANT))
+                good = FALSE;
+            if (types[i] == TEAM_TWO_CAPTAINS && circuit == BOUTS / BOUTS_A_CIRCUIT && Road_CaptainIsOld())
                 good = FALSE;
             if (i != blood && CAPTAIN_WINS(types[i]))
                 wins[i / FIRST_ROUND]++;
@@ -305,6 +310,11 @@ bool Road_HasOldChampion(void)
     const struct BossFight * boss = BossOf(3);
 
     return boss != NULL && boss->boss == BOSS_OLD_CHAMPION;
+}
+
+bool Road_CaptainIsOld(void)
+{
+    return Road_HasOldChampion() && Is_OnceCaptain(gChampion.person);
 }
 
 static void DealCircuit(struct Stop * stops, int circuit)

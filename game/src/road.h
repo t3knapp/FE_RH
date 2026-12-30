@@ -63,6 +63,7 @@ extern CONST_DATA struct RoadWords gRoadWords;
 bool Road_IsOpen(int place);
 
 bool Road_HasOldChampion(void); /* the run's last boss is the Old Champion */
+bool Road_CaptainIsOld(void); /* and they were a captain with a name before they joined the player */
 int Road_BloodAt(int circuit);  /* the stop of its blood bout */
 
 void Road_Open(ProcPtr proc);    /* the map. Sets gRun.stop */

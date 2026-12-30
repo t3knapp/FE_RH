@@ -47,7 +47,9 @@ static void Remember(struct Hero * hero, struct Unit * unit)
     hero->as.stats[4] = unit->def;
     hero->as.stats[5] = unit->res;
 
-    if (!Is_Beast(unit)) /* a beast keeps its forms there, which are no classes */
+    if (Is_Beast(unit)) /* it keeps its forms there, which are no classes */
+        hero->as.second = Beast_Claws(unit) >> 8;
+    else
     {
         hero->as.second = mate->second;
         hero->as.legend = mate->legend;
@@ -93,7 +95,7 @@ void Hall_Enter(void)
 
     for (i = 0; i < HALL_MOST; i++)
     {
-        if (hall[i].isBest && stop.boss == BOSS_OLD_CHAMPION)
+        if (stop.boss == BOSS_OLD_CHAMPION && hall[i].as.person == gChampion.person) /* from every team they won with */
             hall[i].isRetired = TRUE;
         if (best != 0) /* a noble who won alone leaves the last ones as they are */
             hall[i].isBest = FALSE;

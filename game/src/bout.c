@@ -71,7 +71,7 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn)
     unit->res = spawn->stats[5];
 
     if (Beast_KindOf(unit) != BEAST_NONE)
-        Beast_Arm(unit, TIER_COMMON);
+        Beast_Arm(unit, spawn->person == PID_OLD_CHAMPION && gBout.fight == FIGHT_OF_RUN ? gChampion.second : TIER_COMMON);
 
     return unit;
 }

@@ -3,6 +3,7 @@ docs/arena/PROGRESSION.md and BOSSES.md have the rules."""
 
 import struct
 import unittest
+from dataclasses import replace
 from typing import Any
 from unittest import mock
 
@@ -86,6 +87,15 @@ class Winners(Unlocks):
         self.assertEqual(found.stats, (orsa.max_health, *orsa.stats))
         self.assertEqual(found.items, (SWORD_STEEL, 0, 0, 0))
         self.assertEqual([EPITHETS[n] for n in found.epithets], ["WALL", "GHOST"])
+
+    def test_b39_a_beast_with_the_tier_of_its_claws(self) -> None:
+        fight = self.last_bout()
+        at = fight.unit_address("orsa")
+        fight.write(at + 4, struct.pack("<I", symbol("gClassData") + (constant("JOB_GREAT_HOUND") - 1) * 0x54))
+        fight.write(at + 0x1E, bytes([item("FANGS"), 4]))
+        self.finish(fight)
+        found = next(one for one in fight.known().heroes if one.person == person_of("orsa"))
+        self.assertEqual((found.job, found.items[0], found.second), (constant("JOB_GREAT_HOUND"), item("FANGS"), 4))
 
     def test_b39_they_are_still_there_after_switching_off_and_enter_once(self) -> None:
         fight = self.last_bout()
@@ -245,6 +255,19 @@ class OnTheRoad(HallRoad):
                 there += 1
                 self.assertEqual(self.led(seed), [])
         self.assertGreater(there, 0)
+
+    def test_b78_who_was_a_captain_once_leads_no_other_team_then(self) -> None:
+        """Or the player could spare them there, and bring them along against themselves"""
+        enzo = constant("PID_ENZO")
+        self.hall(replace(VESPER, person=enzo, best=1))
+        old = [seed for seed in SEEDS if self.is_old(seed)]
+        self.assertGreater(len(old), 5)
+        for seed in old:
+            for circuit in (1, 2, 3):
+                for place in range(BIG):
+                    team = self.ask(seed, circuit * 3 - 2 + place // 3, place)
+                    names = [team.name] + ([team.second] if team.kind == "TWO_CAPTAINS" else [])
+                    self.assertNotIn(0, names, f"run {seed}, circuit {circuit}, stop {place}")
 
     def is_old(self, seed: int) -> bool:
         self.game.write(self.game.place("gRun"), struct.pack("<I", seed))
@@ -477,8 +500,8 @@ class OldChampion(RunTest):
 
     BEST = hero("vesper", "SWORDMASTER", first="BLADE", items=("SWORD_KILLER", "VULNERARY"), best=1, level=10)
 
-    def old_run(self, step: str, won: int) -> Fight:
-        record = Record(points=80, ended=1, runs=9, hall=hall_of(self.BEST), told=(0xFFFFFFFF,) * 4)
+    def old_run(self, step: str, won: int, *hall: Hero) -> Fight:
+        record = Record(points=80, ended=1, runs=9, hall=hall_of(*(hall or (self.BEST,))), told=(0xFFFFFFFF,) * 4)
         change = mock.patch.object(Game, "record", record)
         change.start()
         self.addCleanup(change.stop)
@@ -521,8 +544,20 @@ class OldChampion(RunTest):
         self.assertEqual(len(laurels(game)), 4)
         game.screenshot("hall_old_card")
 
+    def test_b78_a_beast_has_the_claws_it_left_with(self) -> None:
+        for tier in (2, 5):
+            with self.subTest(tier=tier):
+                beast = replace(hero("bramble", "GREAT_HOUND", first="HOUND", items=("FANGS",), best=1), second=tier)
+                game = self.old_run("ROAD", 8, beast)
+                self.wait_for("ROAD")
+                game.press("A", 5)
+                self.to_fight()
+                claws = game.read(game.unit_address("old_champion") + 0x1E, 2)
+                self.assertEqual(tuple(claws), (item("FANGS"), tier))
+
     def test_b78_beaten_they_retire(self) -> None:
-        game = self.old_run("ROAD", 8)
+        """Also from an earlier team of theirs"""
+        game = self.old_run("ROAD", 8, self.BEST, VESPER)
         self.wait_for("ROAD")
         game.press("A", 5)
         self.to_fight()
@@ -531,7 +566,7 @@ class OldChampion(RunTest):
             if game.known().won:
                 break
             game.press("A", 10)
-        self.assertEqual([one.retired for one in game.known().heroes if one.person == self.BEST.person], [1])
+        self.assertEqual([one.retired for one in game.known().heroes if one.person == self.BEST.person], [1, 1])
 
 
 class ThePage(Unlocks):

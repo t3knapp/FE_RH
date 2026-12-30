@@ -26,7 +26,7 @@ struct Champion
     u8 person;
     u8 job;    /* JOB_ of what they look like */
     u8 first;  /* JOB_ of the class they began as, and of the powers they added, as in struct Mate */
-    u8 second;
+    u8 second; /* a beast has no second class. Here is the TIER_ of its claws */
     u8 legend;
     u8 level;
     u8 stats[6]; /* health, power, skill, speed, defense, resistance */
