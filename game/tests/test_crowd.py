@@ -38,6 +38,14 @@ class Crowd(unittest.TestCase):
                 return "up" if x & 0x2000 else "down"
         return "none"
 
+    def plate(self) -> bytes:
+        """What the meter's plate, with the word and the number, looks like now. Empty if it isn't on the screen."""
+        sprites = self.game.read(0x07000000, 1024)
+        for y, x, look in (struct.unpack_from("<3H", sprites, i * 8) for i in range(128)):
+            if look & 0x3FF == 0x18 and y & 0x300 != 0x200 and y & 0xFF < 16 and x & 0x1FF == 104:
+                return self.game.read(0x06010300, 128) + self.game.read(0x06010700, 128)
+        return b""
+
     # ---------------------------------------------------------------- telling a moment ourselves
 
     def tell(self, moment: str, what: bytes = b"\0" * 16) -> bytes:
@@ -124,6 +132,16 @@ class Meter(Crowd):
             game.wait(4)
             self.assertEqual(self.finger(), points, f"roar {roar}")
             game.screenshot(f"crowd_roar_{roar}")
+
+    def test_b6_the_number_is_shown(self) -> None:
+        game = self.begin()
+        seen = set()
+        for roar in range(11):
+            self.roar = roar
+            game.wait(4)
+            seen.add(self.plate())
+        self.assertNotIn(b"", seen)
+        self.assertEqual(len(seen), 11, "each roar should look different")
 
     def test_b6_survives_switching_off(self) -> None:
         game = self.begin()
@@ -248,17 +266,26 @@ class Verdict(Crowd):
             if game.unit(who).state & (DEAD | NOT_DEPLOYED):
                 break
             game.wait(4)
-        for i in range(8):
-            game.wait(12)
-            game.screenshot(f"crowd_verdict_{who}_{roar}_{i}")
+        game.wait(20)
+        self.verdict = game.message
+        where, held = game.side, 0
+        while game.find_proc("ProcScr_Popup") and held < 300:
+            game.wait(10)
+            held += 10
+            if held % 40 == 0:
+                game.screenshot(f"crowd_verdict_{who}_{roar}_{held}")
+        self.assertGreaterEqual(held, 60, "the verdict should stay long enough to read")
+        self.assertEqual((game.side, where), (RED, RED), "the fight should wait for it")
         return game
 
     def test_b9_below_5_they_die(self) -> None:
         game = self._fells("kesh", 4)
+        self.assertEqual(self.verdict, "VERDICT_DIES")
         self.assertTrue(game.unit("kesh").state & DEAD)
 
     def test_b9_at_5_they_live_and_leave_the_sand(self) -> None:
         game = self._fells("kesh", 5)
+        self.assertEqual(self.verdict, "VERDICT_LIVES")
         game.wait_for_turn()
         kesh = game.unit("kesh")
         self.assertTrue(kesh.alive)
@@ -400,7 +427,7 @@ class SureCrit(Crowd):
         game.choose("Attack")
         game.press("A", 40)
         self.assertLess(game.forecast()[0].crit, 100)
-        game.strike("hit", "miss")
+        game.strike("sure", "miss")  # off balance, so only the critical is rolled
         self.assertEqual(self.roar, 3)
 
     def test_b88_rivals_cant_buy_one(self) -> None:
