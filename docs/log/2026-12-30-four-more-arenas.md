@@ -9,6 +9,7 @@ Piece 4a of [BUILD_PLAN.md](../BUILD_PLAN.md): B16, B17, and the captain's bouts
 - **Captain's bouts:** one stop of each round is won once the captain is down. They bring one more rival. The road map says what wins each bout.
 - **A line under the menu** before a bout says what the arena does.
 
+- **Measured** after merging join 3 for the last time: ordinary second bouts are won 80% of the time by the computer player, all of them before. The Collector stays at 80%. See [CIRCUIT_1_REAL.md](../devtools/CIRCUIT_1_REAL.md).
 - **Found by the review, fixed:** with six rivals, two began on the same tile. And rivals walked into fire to pick up a gift.
 
 ## Good to know

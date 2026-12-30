@@ -214,6 +214,12 @@ class Pilot(Journey):
         """Riders may go on after an attack, and so may a few powers. They stop where they are."""
         others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED))
         rider = next((u for u in others if u.state & (PICKED_UP | CANTOING)), None)
+        if (
+            rider and not rider.state & CANTOING
+        ):  # or an A meant for the arena's own moment picked them up: put them down
+            for _ in range(2):
+                self.press("B", 15)
+            rider = next((u for u in self.units("blue") if u.slot == rider.slot and u.state & PICKED_UP), None)
         if rider:
             self.point(*rider.at)
             self.press("A", 40)
@@ -323,6 +329,7 @@ class Days:
         self.game, self.dice = game, dice
         self.bought = 0
         self.danger = 0  # of the bout we go to
+        self.arena = self.kind = 0  # and its ARENA_ and BOUT_
 
     def pick(self, seen: Page, row: int) -> None:
         for _ in range((row - seen.at) % seen.count):
@@ -362,7 +369,7 @@ class Days:
         else:  # one stop of the first round has no road to it
             press = "D" if at + blood == 5 else self.dice.choice("DDUA")
         if press == "A":
-            self.danger = dangers[at]
+            self.arena, _, self.danger, _, _, _, self.kind, _ = shown[4 + at * STOP :][:STOP]
         game.press(press, 8)
 
     def on(self, seen: Page) -> None:
@@ -477,7 +484,9 @@ def run_to_the_big_one(seed: int) -> list[dict[str, object]]:
                 found.append({"seed": seed, "team": [describe(game, u) for u in game.units("blue")]})
                 break
             result = game.bout()
-            found.append({"seed": seed, "bout": bout, "danger": days.danger, **result})
+            found.append(
+                {"seed": seed, "bout": bout, "danger": days.danger, "arena": days.arena, "kind": days.kind, **result}
+            )
             if not result["won"]:
                 break
             for _ in range(80):
@@ -571,6 +580,14 @@ def add_up(name: str, results: list[dict[str, object]]) -> None:
     )
 
 
+def by_stop(fights: list[dict[str, object]]) -> dict[tuple[int, int], list[dict[str, object]]]:
+    """By where they were, and what won them"""
+    groups: dict[tuple[int, int], list[dict[str, object]]] = {}
+    for fight in fights:
+        groups.setdefault((int(str(fight["arena"])), int(str(fight["kind"]))), []).append(fight)
+    return groups
+
+
 def main() -> None:
     what, numbers = sys.argv[1], sys.argv[2:]
     TEAMS.mkdir(parents=True, exist_ok=True)
@@ -584,6 +601,10 @@ def main() -> None:
                 for danger in (1, 2, 3):
                     of = [r for run in found for r in run if (r.get("bout"), r.get("danger")) == (bout, danger)]
                     add_up(f"bout {bout}, danger {danger}", of)
+            arenas = {n: name for name, n in constants().items() if name.startswith("ARENA_") and name != "ARENA_ROWS"}
+            fought = [r for run in found for r in run if "won" in r]
+            for (arena, kind), of in sorted(by_stop(fought).items()):
+                add_up(f"{arenas.get(arena, arena)}{', captain' if kind else ''}", of)
             for run in found:
                 last = run[-1]
                 print(last["seed"], last.get("wrong") or last.get("team") or f"lost bout {last['bout']}")

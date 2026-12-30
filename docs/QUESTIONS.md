@@ -326,6 +326,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Can rivals turn a winch? | No | The design page leaves it out for now | Some work |
 | Do rivals step into fire to pick something up? | No, only to attack. The Collector does, for what he wants to show | Greed is his weakness, and theirs is only a sword on the sand | Easy: one line |
 | How do rivals treat water? | They wade in if it is worth it, and count 3 more damage for each of yours who could reach them there | Water hurts nobody by itself. Avoiding it at any price would lock half the arena | Easy |
+| May the moving arenas make the second bout harder? | Yes, nothing was tuned. The computer player won 80% of ordinary second bouts, and all of them before | The second playtest found the road fights easy, and 20 fights are few. It never uses the floor against rivals, and you will. See [CIRCUIT_1_REAL.md](devtools/CIRCUIT_1_REAL.md) | Easy: fire and bite damage are two numbers |
 | How often is a bout won by downing the captain alone? | One stop in each round of three. Never a blood bout, never in a run's first round | Often enough to plan the road by, and the first bouts stay plain | Easy |
 | Isn't that much easier? | They bring one more rival | You don't need to down them all, so there is one more in the way. Not simulated | Easy: one line |
 | Where do you see what wins? | At the top right of the road map, for the stop under the hand | The box below was full | Easy |
