@@ -85,6 +85,8 @@ So fight 1 of a run has strength 0.5. The fixed first fight above keeps its own 
 
 The design aims for 80% in the big fights, so the Collector keeps their strengths. The other bosses aren't measured yet.
 
+**In the game a rival has at most 99 health,** as many as the screen shows. Only captains in the last bouts reach that. The strongest should have about 115, so the last bout is a little easier than the simulator says.
+
 Margins: about ±8 points on 96 fights, ±10 on 48, and ±7 on 150. The control is the row before the rule, with the same seeds. What varied is only the rule, the starting spots and the strength in the table. The simple player uses no Encore, no pushes and no items, so a person should do better.
 
 ## How it was measured

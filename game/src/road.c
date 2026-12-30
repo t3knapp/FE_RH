@@ -312,8 +312,8 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
     }
 
     /* Someone set up must still stand, and whoever steps forward must live. docs/devtools/STURDY_SIMS.md */
-    n[0] = (n[0] * RIVAL_HEALTH + 50) / 100 + Dice_Roll(dice, 3) - 1;
-    n[1] = (n[1] * RIVAL_ATTACK + 50) / 100 + Dice_Roll(dice, 3) - 1;
+    n[0] = STURDY_HEALTH(n[0]) + Dice_Roll(dice, 3) - 1;
+    n[1] = STURDY_ATTACK(n[1]) + Dice_Roll(dice, 3) - 1;
 
     CpuFill16(0, spawn, sizeof(*spawn));
     spawn->faction = FACTION_RED;
@@ -321,7 +321,7 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
     spawn->job = kind->job;
     spawn->level = bout;
     spawn->items[0] = n[1] >= kind->heavyMight ? kind->heavy : kind->light;
-    spawn->stats[0] = Clamp(n[0], 63);
+    spawn->stats[0] = Clamp(n[0], RIVAL_HEALTH_MOST);
     spawn->stats[1] = Clamp(n[1] - (n[1] >= kind->heavyMight ? kind->heavyMight : kind->lightMight), 31);
     spawn->stats[2] = Clamp(n[4], 31);
     spawn->stats[3] = Clamp(n[2], 31);

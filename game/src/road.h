@@ -47,4 +47,9 @@ void Start_House(ProcPtr proc);  /* the first screens of a run */
 void Start_Weapon(ProcPtr proc);
 void Start_Fighters(ProcPtr proc);
 
+/* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
+#define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
+#define STURDY_ATTACK(n) (((n) * RIVAL_ATTACK + 50) / 100)
+#define RIVAL_HEALTH_MOST 99 /* as many as the screen shows. Ours can only have 63, because the save has no more room */
+
 #endif

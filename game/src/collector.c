@@ -5,6 +5,7 @@
 #include "floor.h"
 #include "crowd.h"
 #include "run.h"
+#include "road.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmbattle.h"
@@ -620,8 +621,8 @@ void Collector_Musters(struct Muster * muster)
     boss->items[1] = ITEM_LANCE_STEEL;
     boss->items[2] = ITEM_AXE_STEEL;
     boss->items[3] = 0;
-    boss->stats[0] = n[0];
-    boss->stats[1] = n[1] - STEEL_MIGHT;
+    boss->stats[0] = STURDY_HEALTH(n[0]);
+    boss->stats[1] = STURDY_ATTACK(n[1]) - STEEL_MIGHT;
     boss->stats[2] = n[4];
     boss->stats[3] = n[2];
     boss->stats[4] = n[3];
