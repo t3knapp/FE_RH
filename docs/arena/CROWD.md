@@ -50,7 +50,7 @@ Roar doesn't carry over to the next fight. Chants, which you buy to change these
 
 **Dropped:** +1 once everyone has attacked. No playable fight had it, and it punishes tricksters, who often skip attacking.
 
-**Not played yet:** the demand, gifts, captains who kneel, and coins.
+**Not played yet:** gifts, captains who kneel, and coins. The demand is in [Full Voice](CHANTS.md).
 
 ## The demand
 
@@ -87,7 +87,7 @@ A captain who owes you will not hurt the first of your fighters they bring down:
 
 ## Shove (undecided)
 
-Tyler is not sure about this one. If it goes, or is kept for certain classes and weapons only, the hazards stay, and Burn, Pin and enemies walking into danger carry them.
+Tyler is not sure about this one: "not sure about shoving but maybe can be convinced if you show me". Nothing in version 1 needs it. The [five arenas](BAD_FOOTING.md) and the [boss stages](BOSS_STAGES.md) work without it, through pillars to push over, traps, and rivals held on a marked tile. What follows is the idea as first written, in case it comes in.
 
 Every fighter can **shove** someone next to them, friend or enemy, one tile straight away instead of attacking.
 
@@ -115,14 +115,14 @@ When anyone falls, their weapon stays on that tile with the uses it had left. Wa
 | **Endurance** | Lasting as many waves as you dare. After each, stay or leave | Push your luck: pay grows each wave |
 | **Standards** | Holding two of three flags for two turns | Splitting up |
 | **Re-enactment** | Winning with the odd gear you are handed | A puzzle, and your own weapons are spared |
-| **Sea battle** | Clearing the other ship | Shove heaven |
+| **Sea battle** | Clearing the other ship | Fighting on the edge. Waits for the choice on shoving |
 
 The first four are in from the start. The rest unlock.
 
 ## How one turn might go
 
-Turn 3 in the Fire Lanes. Roar is 4, so if anyone falls now they die. Bram, your heavy, is next to their archer, who stands beside a lane about to burn. The safe play is to pull hurt Kesh back behind Bram.
+Turn 3 in the Fire Lanes. Roar is 4, so if anyone falls now they die. The safe play is to pull hurt Kesh back behind Bram.
 
-Instead Bram shoves the archer into the lane: a shove into a hazard, roar 5. The thumb flips up. Now Kesh, on 6 health, can go for the captain, because if it fails Kesh lives. Kesh lands it: roar 6, captain on their knees. The crowd wants blood. Two more roar is two more coins, and Kesh would get that steel sword. But you're one spared captain short.
+Instead Bram's axe catches their spear. Axe beats lance, so the spear is off balance, and Ystra's arrow finishes it: roar 5, and the thumb flips up. Now Kesh, on 6 health, can go for the captain, because if it fails Kesh lives. Kesh lands it: roar 6, captain on their knees. The crowd wants blood. Two more roar is two more coins, and Kesh would get that steel sword. But you're one spared captain short.
 
 That is the game.

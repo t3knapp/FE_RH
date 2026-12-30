@@ -8,66 +8,51 @@ At the start of each circuit you see its whole map: two rounds of three fights, 
 
 ```mermaid
 graph TD
-  A["Market, then Long Reach<br>danger 1, coins"] --> D
+  A["Long Reach<br>danger 1, a recruit"] --> D
   A --> E
-  B["Smith, then a scratch team<br>danger 1, coins"] --> D
+  B["A scratch team<br>danger 1, consumables"] --> D
   B --> F
-  C["Yard, then Iron Wall<br>danger 3, a charm"] --> E
+  C["Iron Wall, a blood bout<br>danger 3, an elite pack"] --> E
   C --> F
-  D["Surgeon, then Killers<br>danger 2, a weapon"] --> G
-  E["Tavern, then the Pack<br>danger 2, coins"] --> G
-  F["Market, then Casters<br>danger 1, a fighter"] --> G
-  G["The Governor's Games<br>Varr school"]
+  D["The Killers<br>danger 2, a pack"] --> G
+  E["The Pack<br>danger 2, training"] --> G
+  F["Casters<br>danger 1, a recruit"] --> G
+  G["The Governor's Games<br>The Collector"]
 ```
 
-Six routes a circuit. Every step is one choice with two halves: **where you stop, and who you fight after.**
+Six routes a circuit. Every step is one choice with two halves: **who you fight, and what kind of reward it pays.**
 
-## Stops
+## Between fights
 
-You don't get to do everything any more. You get the stop on the road you took. That is the agency: a road with an easy fight may have no surgeon on it.
+**You don't get to do everything.** After each win you take the reward that road promised, and one rest action: recruit, train or patch up ([BREAK.md](BREAK.md)). Every rest sells basics, and the bigger shop opens before each big fight ([RUN.md](RUN.md)).
 
-**Older draft.** Rests now cover the surgeon, the yard and hiring ([BREAK.md](BREAK.md)), and one shop before each big fight covers the market and the smith ([RUN.md](RUN.md)). That leaves the tavern and unmarked stops.
+That replaces the older stops. The market, smith, surgeon and yard are gone, because the rest actions and the shops do their jobs. Two ideas from that draft are still open, as proposals:
 
-| Stop | What you can do there |
-|---|---|
-| **Market** | Buy fighters, weapons, items |
-| **Smith** | Mend anything at half price. Temper one weapon |
-| **Surgeon** | Heal fully, clear wounds |
-| **Yard** | One lesson: an extra mark for one fighter |
-| **Tavern** | A patron's deal, always. Rumors: see the big fight in full |
-| **Unmarked** | An event with a choice. Could be good, could cost you |
+- **The tavern,** where a patron always has a deal, and rumors show the big fight in full.
+- **Unmarked stops,** with an event and a choice. Two examples of about twelve: a guard with a grudge (pay 5 coins, or your best weapon goes missing until after the fight), and an old gladiator who teaches someone an epithet's skill and takes a level from them in return.
 
-**Wherever you are, free:** each fighter trains, everyone recovers a third of their health, and you can mend at full price. You also get one rest action: recruit, train or patch up ([draft](BREAK.md)). It would replace the yard, the surgeon and hiring here.
-
-**At every rest** you can buy a vulnerary or a basic weapon. **Before each big fight** there is always a bigger shop for gear and mending ([RUN.md](RUN.md)).
+Where those two sit on the map now that stops are gone is not designed.
 
 ## What you know
 
 - **On the map, for every fight:** the arena, the team type, the danger and the prize.
 - **For the next round only:** the actual fighters, their weapons, and the crowd's demand.
-- **The big fight:** which school, from day one. The rest you learn at the tavern or on the day.
+- **The big fight:** which boss, and the rule they bend, from day one ([BOSSES.md](BOSSES.md)).
 
-## Danger and prizes
+## Danger and rewards
 
-**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays (a recruit, gear or training), and after a win you keep one of three offers of that kind. See [BREAK.md](BREAK.md). The prizes and purses below, and the marks at the Yard and the old gladiator, are the older draft. [REWARDS.md](REWARDS.md) has the newer one.
+**Decided by Tyler, 2026-12-28:** the map shows the *kind* of reward each fight pays, and after a win you keep one of three offers of that kind. The kinds, and how many of each a circuit has, are in [REWARDS.md](REWARDS.md).
 
-| Danger | The fight | The prize |
+| Danger | The fight | What is different about the reward |
 |---|---|---|
-| 1 | A fair fight | Normal purse |
-| 2 | One more enemy, or a better captain | Purse and a half, a weapon, or a fighter |
-| 3 | A **blood bout**: a full team type at its nastiest, or a returning champion | A charm and a double purse |
+| 1 | A fair fight | Nothing |
+| 2 | One more enemy, or a better captain | Its offers roll one fight later on the tier table |
+| 3 | A **blood bout**, also called an elite: a full team type at its nastiest, or a returning champion | An elite pack, the only place a relic can turn up |
 
-Each circuit has exactly one blood bout, on one road. You can always go around it.
-
-## Unmarked stops
-
-Two examples of about twelve:
-
-- **A guard with a grudge.** Pay 5 coins, or your best weapon goes missing until after the fight.
-- **An old gladiator** offers to teach an epithet's skill to someone. In return they take that fighter's last two marks.
+Each circuit has exactly one blood bout, on one road. You can always go around it. Purses are the same for every road fight in a circuit ([RUN.md](RUN.md)). The middle row is a proposal to make danger 2 worth taking.
 
 ## Why this shape
 
 - Six routes is enough to plan around and small enough for a phone screen.
-- You see trouble coming two fights ahead, so training and path choice feed each other: *"The big fight is Varr, all armor. I want the mage recruit on the right road, so I skip the smith."*
+- You see trouble coming two fights ahead, so rewards and path choice feed each other: *"The big fight is the Twins. I want the recruit on the right road, so I skip the pack."*
 - Three circuits with fresh maps each run means the roads never repeat.

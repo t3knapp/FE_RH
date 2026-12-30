@@ -2,6 +2,22 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - Version 1 of the design is called good
+
+- **Decided by Tyler:** "Sure let's call V1 good for now. Before building we need to figure out git"
+- **What it answered:** whether the Collector can stay as it is. The sign-off list had been put to Tyler twice before, so we read it as yes to all of it: no shoving in version 1, no setting up and finishing alone, the first real fight as proposed, normal milestones, and a set-up or a paid critical always landing
+- **Not done by it:** the status in `docs/DESIGN.md` is still `DRAFT`, because only Tyler changes that line. No code until then, and not before git is sorted
+- **Alternatives rejected:** none named
+
+## 2026-12-30 - Attacks can miss
+
+- **Decided by Tyler:** "You should be able to miss." It answers the question of whether no missing at all is right
+- **Why:** not given. The question offered "some luck back"
+- **Alternatives rejected:** a graze for half damage in place of every miss, which all demos and simulations had until now
+- **Also decided by Tyler, same day:** "Idk, let's lean on the FE feeling for hit and miss % to start". So the chance to hit is the game's own rule: weapon hit plus twice skill, minus twice the target's speed, 15 either way for the triangle, rolled the game's way. Claude's first proposal, about 80% against an equal and never under 50%, is turned down
+- **Proposed by Claude, not decided:** attacks always hit someone off balance, held or frozen, and so does a paid critical. Luck, dodging ground and weapon weight are left out ([SIGNOFF.md](SIGNOFF.md))
+- **Follows from it:** the simulator's results were all played with grazes and need a new run
+
 ## 2026-12-29 - Charms version 1
 
 - **Decided by Tyler:** all eight charms outside the packs stay. Asked whether to cut or change any, Tyler said "Kk sounds good"
@@ -44,7 +60,7 @@
 ## 2026-12-29 - A bar and challenges open things
 
 - **Decided by Tyler:** "Yeah mix, lock some of the relics behind challenges". A bar that fills every run opens houses and packs, and challenges open extras. On strength: "unlocks will give options and it's okay if some are stronger naturally"
-- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`)
+- **Proposed by Claude:** the first run, the eleven steps, the points and each challenge (`arena/PROGRESSION.md`). Tyler gave the pace, about 11 runs to open everything, a thumbs-up
 - **Why:** a lost run still gets you somewhere, and challenges are a reason to try a strange build
 - **Alternatives rejected:** only a bar, which can feel like a grind, and only challenges, where you can get stuck
 
