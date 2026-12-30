@@ -24,6 +24,9 @@
 
 extern void SubtitleMapSelect_End(ProcPtr proc);
 
+/* A menu goes where the map's menu was, away from the cursor. */
+#define MENU_SIDE (gBmSt.cursorTarget.x - gBmSt.camera.x)
+
 static void Pay(int costs)
 {
     PlaySoundEffect(SONG_5A);
@@ -340,7 +343,7 @@ static u8 Move_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     if (move->pick == NULL)
     {
         ClearBg0Bg1();
-        StartOrphanMenuAdjusted(&sArmMenu, 0, 1, 1);
+        StartOrphanMenuAdjusted(&sArmMenu, MENU_SIDE, 1, 15);
         return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
     }
 
@@ -382,7 +385,7 @@ static u8 Chant_IsAvailable(const struct MenuItemDef * def, int number)
 static u8 Chant_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     ClearBg0Bg1();
-    StartOrphanMenuAdjusted(&sMoveMenu, 0, 1, 1);
+    StartOrphanMenuAdjusted(&sMoveMenu, MENU_SIDE, 1, 20);
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A;
 }
 

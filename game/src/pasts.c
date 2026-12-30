@@ -81,8 +81,9 @@ int Past_Count(int past)
 {
     int i, count = 0;
 
-    for (i = 0; i < gRun.size; i++)
-        count += Has(Team_Get(i), past);
+    for (i = 0; i < TEAM_MOST; i++)
+        if (Build_At(i) != NULL && !(Build_At(i)->state & US_DEAD))
+            count += Has(Build_At(i), past);
 
     return count;
 }

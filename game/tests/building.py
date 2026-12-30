@@ -104,7 +104,8 @@ class BuildFight(Fight):
     def aim_at(self, who: str) -> None:
         """Move from one possible target to the next until the cursor is on this one, and take them."""
         for _ in range(10):
-            if self.cursor() == self.unit(who).at:
+            picking = self.find_proc("gProcScr_TargetSelection")
+            if picking and tuple(self.read(self.u32(picking + 0x30), 2)) == self.unit(who).at:
                 self.press("A", 40)
                 return
             self.press("R", 12)
