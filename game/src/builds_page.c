@@ -1,6 +1,7 @@
 /* The pages to read who everyone is: the team, one fighter's deeds, and the pasts. From the map's menu and the shop.
    The first page of a run about pasts is here too. */
 
+#include "hall.h"
 #include "builds.h"
 #include "chants.h"
 #include "deeds.h"
@@ -274,6 +275,7 @@ enum
     MORE_CHANTS,
     MORE_PASTS,
     MORE_UNLOCKS,
+    MORE_HALL,
     MORE,
 };
 
@@ -318,7 +320,8 @@ static void Team_Row(int row)
 
     SayColor(TEXT_COLOR_SYSTEM_GOLD);
     Say(row - Members() == MORE_CHANTS ? MSG_CHANTS_TITLE
-        : row - Members() == MORE_PASTS ? MSG_PASTS_TITLE : MSG_UNLOCKS_TITLE);
+        : row - Members() == MORE_PASTS ? MSG_PASTS_TITLE
+        : row - Members() == MORE_UNLOCKS ? MSG_UNLOCKS_TITLE : MSG_HALL_TITLE);
 }
 
 static void Team_About(int row)
@@ -330,6 +333,7 @@ static void Team_About(int row)
     {
         Say(row - Members() == MORE_PASTS ? MSG_TEAM_PASTS_HELP
             : row - Members() == MORE_UNLOCKS ? MSG_TEAM_UNLOCKS_HELP
+            : row - Members() == MORE_HALL ? MSG_TEAM_HALL_HELP
             : Chant_Count() != 0 ? MSG_TEAM_CHANTS_HELP : MSG_TEAM_NO_CHANTS);
         return;
     }
@@ -373,6 +377,8 @@ static int Team_Pick(ProcPtr proc, int row)
         Page_Open(&sPagePasts, proc);
     else if (row - Members() == MORE_UNLOCKS)
         Unlocks_Read(proc);
+    else if (row - Members() == MORE_HALL)
+        Hall_Read(proc);
     else if (Chant_Count() == 0)
         return PAGE_REFUSES;
     else

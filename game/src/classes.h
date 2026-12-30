@@ -105,7 +105,7 @@ void Promote_Open(ProcPtr parent);
 bool Promote_IsDue(void);
 
 /* Someone who joins later has picked already. By the dice of Rest_Dice, which must have been started. */
-void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level);
+void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level, const struct Hero * as);
 
 /* TRUE if this class is open to the player. unlocks.c knows. */
 bool Class_IsOpen(int job);

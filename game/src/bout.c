@@ -26,6 +26,7 @@ bool Run_IsLast(void);
 void Place_Draw(void);
 void Place_Open(ProcPtr scene);
 void End_Open(ProcPtr scene);
+void Hall_TellEnd(ProcPtr scene);
 
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_WonInRun[];
@@ -280,6 +281,8 @@ static CONST_DATA EventListScr Scene_Free[] = {
     TIP(MSG_FREE)
     FADI(16)
     ASMC(End_Open)
+    STAL(1)
+    ASMC(Hall_TellEnd)
     STAL(1)
     ASMC(Unlocks_TellEnd)
     MNTS(0)

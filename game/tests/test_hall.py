@@ -18,7 +18,7 @@ from game import CHARACTER, TITLE, UNIT, Game, constant, symbol
 
 HALL, CHAMPION = 64, 16  # where the hall begins in struct Record, and how big struct Champion is
 HERO_AT = SAID + 5  # struct Muster.hero
-LAUREL = 0x3D  # LAUREL_TILE in hall.h
+LAUREL = (0x3D, 0x203)  # LAUREL_TILE in hall.h, LEAF_TILE in road_map.c
 CHARM = 6  # PRIZE_CHARM
 JOBS = ("first", "second", "legend")
 MATES, MATE = 24, 12
@@ -48,7 +48,7 @@ VESPER = hero("vesper", "SWORDMASTER", first="BLADE", second="GENERAL", legend="
 def laurels(game: Game) -> list[tuple[int, int]]:
     """Where a half of a laurel is drawn"""
     rows = struct.iter_unpack("<4H", game.read(0x07000000, 1024))
-    return [(x & 0x1FF, y & 0xFF) for y, x, tile, _ in rows if tile & 0x3FF == LAUREL and y & 0x300 != 0x200]
+    return [(x & 0x1FF, y & 0xFF) for y, x, tile, _ in rows if tile & 0x3FF in LAUREL and y & 0x300 != 0x200]
 
 
 class Winners(Unlocks):
@@ -338,8 +338,11 @@ class Back(Unlocks):
         fight.wait(40)
         self.assertEqual(len(laurels(fight)), 4, "and on the card")
         fight.screenshot("hall_card")
-        fight.press("R", 60)
+        fight.press("r", 90)
         fight.screenshot("hall_status")
+        fight.press("r", 60)
+        fight.press("L", 120)
+        fight.screenshot("hall_help")
 
     def test_b44_an_ordinary_captain_has_none(self) -> None:
         fight = self.run_bout()
@@ -350,8 +353,11 @@ class Back(Unlocks):
     def test_b43_the_map_shows_them_from_the_start(self) -> None:
         fight = self.meet(VESPER, step="ROAD")
         fight.wait(120)
-        self.assertEqual(len(laurels(fight)), 2)
         fight.screenshot("hall_road")
+        if fight.read(fight.place("gRoadMap"), 1)[0] == self.place:
+            self.assertEqual(len(laurels(fight)), 4, "at the stop, and by the name")
+            fight.press("D", 12)
+        self.assertEqual(len(laurels(fight)), 2, "at the stop alone")
 
     def test_b43_their_epithets_count(self) -> None:
         for name, hit, damage, crit in (("GHOST", -15, 0, 0), ("CLOSER", 0, 3, 0), ("PEERLESS", 0, 0, 15)):
@@ -377,9 +383,8 @@ class Back(Unlocks):
         spot = next(at for at in near if fight.terrain(*at) == 1 or fight.terrain(*at) == fight.terrain(x, y))
         fight.stand("kesh", spot)
         mine, other = fight.aim("kesh", spot, "captain")
-        fight.press("B", 10)
-        fight.press("B", 10)
-        fight.press("B", 10)
+        for _ in range(4):
+            fight.press("B", 30)
         return [(side.damage, side.hit, side.crit) for side in (mine, other)]
 
     def test_b43_the_undying_lives_through_one_blow(self) -> None:

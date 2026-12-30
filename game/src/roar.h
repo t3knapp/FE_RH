@@ -20,6 +20,29 @@
 #define RUN_DATA __attribute__((section(".run")))
 #define SCRATCH_DATA __attribute__((section(".scratch")))
 
+/* A fighter of ours as they were when their team won: what the hall keeps, and who the Old Champion is (bosses.h) */
+struct Champion
+{
+    u8 person;
+    u8 job;    /* JOB_ of what they look like */
+    u8 first;  /* JOB_ of the class they began as, and of the powers they added, as in struct Mate */
+    u8 second;
+    u8 legend;
+    u8 level;
+    u8 stats[6]; /* health, power, skill, speed, defense, resistance */
+    u8 items[4]; /* ITEM_ */
+};
+
+struct Hero
+{
+    struct Champion as; /* person is 0 for an empty place */
+    u8 epithets[2];     /* EPITHET_ */
+    u8 isBest;          /* of the last team that won, the noble aside */
+    u8 isRetired;       /* beaten as the Old Champion: they never come back (B78) */
+};
+
+#define HALL_MOST 12
+
 /* What outlives a run. Only ever add at the end: old saves are read into newer versions of this, with
    zeros for whatever they didn't know yet. save.c keeps two copies, each with room for 1,064 bytes.
 
@@ -43,7 +66,9 @@ struct Record
     u8 counted;  /* and how many of its wins did. RUN_IS_OVER once it has ended, so that nothing counts twice */
     u8 spare;
 
-    /* Next: the hall (5b), twelve entries. Then patrons and quarters (5c). */
+    struct Hero hall[HALL_MOST]; /* hall.c. The newest first, no gaps */
+
+    /* Next: patrons and quarters (5c). */
 };
 
 extern struct Record gRecord;

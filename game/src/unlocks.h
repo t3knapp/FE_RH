@@ -98,6 +98,7 @@ int Challenge_Progress(int challenge, int * of);
 
 /* Start was pressed with Select held: the run that was suspended ends here. */
 void Trials_GiveUp(void);
+int Trials_Downs(int person); /* how many rivals this one of the team, not the noble, brought down in this run */
 
 /* ---------------------------------------------------------------- unlocks_page.c */
 

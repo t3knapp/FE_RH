@@ -1,5 +1,6 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
+#include "hall.h"
 #include "houses.h"
 #include "options.h"
 #include "pasts.h"
@@ -86,6 +87,7 @@ void Start_FromTitle(ProcPtr proc)
 {
     gBmSt.lock = 0; /* a lost fight leaves this set, and the next one would never start */
     Record_Load();
+    Hall_FindChampion();
     Unlock_CatchUp();
 
     if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))

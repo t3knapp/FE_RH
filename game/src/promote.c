@@ -239,7 +239,7 @@ static void Become(struct Unit * unit, struct Mate * mate, int due, int job)
     }
 }
 
-void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level)
+void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level, const struct Hero * as)
 {
     static CONST_DATA u8 steps[] = { FIRST_LEVEL, SECOND_LEVEL };
     int i, due;
@@ -249,7 +249,9 @@ void Promote_Recruit(struct Unit * unit, struct Mate * mate, int level)
     {
         Level_Reach(unit, steps[i]);
         due = DueFor(unit, mate);
-        if (due != DUE_NOTHING)
+        if (due != DUE_NOTHING && as != NULL)
+            Become(unit, mate, due, due == DUE_FIRST ? as->as.job : as->as.second);
+        else if (due != DUE_NOTHING)
             Become(unit, mate, due, offers[Rest_Roll(Class_Offers(unit, mate, offers))]);
     }
 
