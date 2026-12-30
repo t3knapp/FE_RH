@@ -165,6 +165,13 @@ static bool NextPending(void)
 {
     int i;
 
+    for (i = 0; i < ARRAY_COUNT(gRest.pending) && gRest.pending[i] == 0; i++)
+        ;
+
+    /* It isn't saved until it is handed over, so switching off leaves it where it was */
+    if (i == ARRAY_COUNT(gRest.pending))
+        gRest.pending[0] = Gear_TakeSurplus();
+
     for (i = 0; i < ARRAY_COUNT(gRest.pending); i++)
     {
         if (gRest.pending[i] != 0)

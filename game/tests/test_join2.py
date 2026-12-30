@@ -59,7 +59,7 @@ class FullHands(Joined2):
         game.press("A")
         seen = wait_page(game, "Who takes it")
         self.assertIn("Steel Axe", seen.about[0])
-        self.assertIn("Rack", seen.rows[3])
+        self.assertIn("rack: 4 of 4", seen.rows[3])
         self.assertEqual(game.things(), before)
         pick(game, "Orsa")  # she has one axe, and room for another
         self.assertIn((STEEL_AXE, 5), game.unit("orsa").items)

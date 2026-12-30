@@ -1,6 +1,7 @@
 /* The team between bouts, and the rack. The noble is always the first. */
 
 #include "run.h"
+#include "gear.h"
 #include "bmitem.h"
 
 void Day_ClearSand(void);
@@ -109,7 +110,7 @@ void Team_Settle(void)
         {
             for (j = 0; j < UNIT_ITEM_COUNT; j++)
                 if (unit->items[j] != 0)
-                    Rack_Add(unit->items[j]);
+                    Gear_Keep(unit->items[j]);
 
             Team_Remove(unit);
             continue;

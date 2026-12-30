@@ -74,6 +74,48 @@ void Gear_Tidy(void)
         }
 }
 
+int Gear_TakeSurplus(void)
+{
+    int i, j, item;
+
+    for (i = 0; i < Team_Size(); i++)
+        for (j = UNIT_ITEM_COUNT - 1; j >= 0; j--)
+        {
+            item = Team_Get(i)->items[j];
+
+            if (item != 0 && Gear_Held(Team_Get(i), Gear_KindOf(item)) > Gear_Room(Gear_KindOf(item)))
+            {
+                UnitRemoveItem(Team_Get(i), j);
+                return item;
+            }
+        }
+
+    return 0;
+}
+
+/* The team keeps this, whoever had it. If the rack is full, the player is asked about it on the day's first page. With
+   nowhere for that either, somebody holds on to it. */
+void Gear_Keep(int item)
+{
+    int i;
+
+    if (Rack_Add(item))
+        return;
+
+    Rest_Look(); /* or this rest's first page would forget it */
+
+    for (i = 0; i < ARRAY_COUNT(gRest.pending); i++)
+        if (gRest.pending[i] == 0)
+        {
+            gRest.pending[i] = item;
+            return;
+        }
+
+    for (i = 0; i < Team_Size(); i++)
+        if (UnitAddItem(Team_Get(i), item))
+            return;
+}
+
 /* ---------------------------------------------------------------- tiers and prices */
 
 struct Ware

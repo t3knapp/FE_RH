@@ -203,9 +203,18 @@ static void Level_About(int row)
     SayStats(unit, &sGains[row]);
 }
 
+/* What found no place after the bout comes next. Lessons show this page too, and have nothing to do with it. */
+static int Level_Back(ProcPtr proc)
+{
+    if (gRun.step == STEP_LEVEL)
+        Gear_GivePending(proc);
+
+    return PAGE_CLOSES;
+}
+
 static int Level_Pick(ProcPtr proc, int row)
 {
-    return PAGE_CLOSES;
+    return Level_Back(proc);
 }
 
 static CONST_DATA struct Page sPageGains = {
@@ -214,7 +223,7 @@ static CONST_DATA struct Page sPageGains = {
     .row = Level_Row,
     .about = Level_About,
     .pick = Level_Pick,
-    .back = Page_CloseAlways,
+    .back = Level_Back,
 };
 
 static void ShowGains(ProcPtr parent)

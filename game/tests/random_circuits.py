@@ -98,7 +98,8 @@ class Traveller(Player):
         self.game.leave_title()
         self.game.wait(20)
         after = self.game.step, self.game.belongings()
-        if after != before:
+        # The last page of a screen may only say what was done. Then the next screen comes
+        if after[1] != before[1] or not 0 <= STEPS.index(after[0]) - STEPS.index(before[0]) <= 1:
             raise Oddity(f"switched off with {before}, and came back to {after}")
 
     def day(self) -> None:
