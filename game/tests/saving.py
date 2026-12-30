@@ -35,7 +35,7 @@ class Record:
     spare: int = 0
 
     def pack(self) -> bytes:
-        numbers = []
+        numbers: list[int] = []
         for value in astuple(self):
             numbers += value if isinstance(value, tuple) else (value,)
         return LAYOUT.pack(*numbers)
