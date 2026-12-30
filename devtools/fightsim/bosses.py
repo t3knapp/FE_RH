@@ -29,6 +29,7 @@ from warlord import KINDS, pick
 WHERE = {3: ("Beast Pit", "Collector"), 6: ("Collector", "Twins", "Favorite"), 9: ("Twins", "Favorite", "Old Champion")}
 GRIP, MOST = {3: 1, 6: 2}, 5  # damage each weapon gives the Collector, and how many they hold
 GATES = {0: ((6, 2), (6, 4)), 1: ((7, 2), (7, 4)), 2: ((3, 0), (3, 6))}  # * where each pair of beasts comes from, on this small board
+DROPS = {"as written": (2, 1), "sooner": (1, 1), "two a turn": (2, 2), "sooner, two a turn": (1, 2)}  # the first of five turns with weapons, and how many each
 CLAWS = 8  # * as strong as steel
 DROP = 4  # * what your side thinks a weapon in the Collector's hands is worth to deny, where a healthy fighter is worth 20
 # How tough each boss must be to be as hard as the ordinary big fight for typical teams. From --even-out,
@@ -112,13 +113,14 @@ class BossFight(runs.RunFight):
 class Collector(BossFight):
     grip = 2
     held = ()  # what they picked up, the newest last
-    mark = None  # where the next one lands
+    mark = None  # where the next ones land
+    first, each = DROPS["as written"]
     boss = property(lambda s: s.units[s.mine])
 
-    def place(s):
+    def place(s, but=()):
         """* A random free tile nearer to one of yours, or nearer to the Collector."""
         boss, mine = s.boss, s.live(False)
-        free = beside(s, 0, 0)
+        free = [p for p in beside(s, 0, 0) if p not in but]
         near = lambda p: (min(abs(p[0] - u.x) + abs(p[1] - u.y) for u in mine) - abs(p[0] - boss.x) - abs(p[1] - boss.y)) if mine else 0
         fit = [p for p in free if (near(p) < 0) == (s.roar >= 5) and near(p)]
         return s.rnd.choice(fit or free)
@@ -127,9 +129,17 @@ class Collector(BossFight):
         if s.boss.hp <= 0:
             s.mark = None
             return
-        if s.mark:
-            s.sand += ((*s.mark, s.rnd.choice(("sword", "axe", "lance"))),)
-        s.mark = s.place() if s.turn < 6 else None
+        if s.turn == s.first == 1:
+            s.mark = s.places()
+        for p in s.mark or ():
+            s.sand += ((*p, s.rnd.choice(("sword", "axe", "lance"))),)
+        s.mark = s.places() if s.first - 1 <= s.turn < s.first + 4 else None
+
+    def places(s):
+        out = ()
+        for _ in range(s.each):
+            out += (s.place((*out, *(w[:2] for w in s.sand)) if s.each > 1 or s.first < 2 else ()),)
+        return out
 
     def tiles(s, u):
         tiles = super().tiles(u)
@@ -357,8 +367,9 @@ def their_team(r, name, fight, tough, champion=None):
     return theirs
 
 
-def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None):
-    """name: a boss, or "ordinary" for the usual big fight. bar: the life a Crowdpleaser's team walks in with, instead of health."""
+def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None, drops="as written", health=1):
+    """name: a boss, or "ordinary" for the usual big fight. bar: the life a Crowdpleaser's team walks in with, instead of health.
+    drops: how the Collector's weapons land, see DROPS. health: how many times their own the Old Champion has."""
     case = runs.CASES[case]._replace(ahead=runs.CASES["thinks ahead"].ahead)
     yours = [mastery.unit(f, fight, case, i == 0) for i, f in enumerate(team)]
     if bar:
@@ -367,7 +378,10 @@ def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, h
     if name == "ordinary":
         units = stages.board(r, yours, fight, tough)
     else:
-        units = stages.seat(r, yours, their_team(r, name, fight, tough, champion))
+        theirs = their_team(r, name, fight, tough, champion)
+        if health != 1:
+            theirs[0] = (theirs[0][0], round(theirs[0][1] * health), *theirs[0][2:])
+        units = stages.seat(r, yours, theirs)
     f = (CROWD if bar else FIGHTS)[name](units, BossRules(True), seed * 7 + 1, planner)
     runs.ready(f, team, case)
     if name == "Beast Pit":
@@ -379,6 +393,8 @@ def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, h
         f.roar, f.crits = bar, Crits(sure_cost=Shared.COST)
     f.grip = GRIP.get(fight, 2)
     f.hide, f.careless = hide, careless
+    if name == "Collector":
+        f.first, f.each = DROPS[drops]
     return lives.crown(f, len(team), fight) if warlord else f
 
 
@@ -443,13 +459,13 @@ def through(rows):
     return mean(q["through"] for q in rows)
 
 
-def match(pool, teams, fight, name, target, n=5):
+def match(pool, teams, fight, name, target, n=5, **options):
     """How tough this boss must be for these teams to win this often."""
     low, high, seen = .4, 2.4, {}
     for i in range(n + 2):
         middle = round((low + high) / 2, 2)
         if middle not in seen:
-            seen[middle] = through(play(pool, teams, fight, name, middle, first=500_000))
+            seen[middle] = through(play(pool, teams, fight, name, middle, first=500_000, **options))
         low, high = (middle, high) if seen[middle] > target else (low, middle)
     best = min(reversed(seen), key=lambda t: abs(seen[t] - target))
     return best, seen[best]
@@ -491,6 +507,8 @@ if __name__ == "__main__":
     cli.add_argument("--fight", type=int, choices=WHERE, nargs="+", default=list(WHERE))
     cli.add_argument("--hide", type=int, default=0, help="turns your side only keeps away")
     cli.add_argument("--careless", action="store_true", help="your side ignores loose weapons")
+    cli.add_argument("--drops", choices=DROPS, default="as written", help="how the Collector's weapons land")
+    cli.add_argument("--health", type=float, default=1, help="how many times their own health the Old Champion has")
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again")
     args = cli.parse_args()
     with Pool() as pool:
@@ -502,4 +520,4 @@ if __name__ == "__main__":
         if args.even_out:
             print_match(pool, teams)
         else:
-            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless)
+            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, health=args.health)
