@@ -88,6 +88,41 @@ class Source:
             yield self.pieces[number * 32 :][:32].ljust(32, b"\0"), both, corner & 0xC00
 
 
+Dot = tuple[int, int]  # a color, and what fog makes of it
+
+
+def quarters(corners: Iterator[tuple[bytes, bytes, int]], drawings: list[Table]) -> Iterator[tuple[list[Dot], int]]:
+    """For each quarter of a tile, with our drawings on it: the 64 dots of its picture, and how it is flipped."""
+    for i, (picture, both, flip) in enumerate(corners):
+        dots = []
+        for at in range(64):
+            ink = picture[at // 2] >> 4 * (at % 2) & 15
+            dot: Dot = (struct.unpack_from("<H", both, ink * 2)[0], struct.unpack_from("<H", both, 32 + ink * 2)[0])
+            x, y = at % 8, at // 8
+            x, y = (7 - x if flip & 0x400 else x) + i % 2 * 8, (7 - y if flip & 0x800 else y) + i // 2 * 8
+            for drawing in drawings:
+                letter = drawing["rows"].split()[y][x]
+                if letter != ".":
+                    parts = [n >> 3 for n in bytes.fromhex(drawing["colors"][letter])]
+                    bright, dark = (sum(n * share // 4 << 5 * j for j, n in enumerate(parts)) for share in (4, 3))
+                    dot = bright, dark
+            dots.append(dot)
+        yield dots, flip
+
+
+def pack(groups: list[set[Dot]]) -> list[list[Dot]]:
+    """Few palettes that have every group of colors together in one. Their first color is never seen."""
+    palettes: list[list[Dot]] = []
+    for group in sorted(groups, key=lambda group: (-len(group), sorted(group))):
+        fits = [p for p in palettes if len({*p, *group}) <= 15]
+        if fits:
+            best = max(fits, key=lambda p: len(group & {*p}))
+            best += sorted(group - {*best})
+        else:
+            palettes.append(sorted(group))
+    return palettes
+
+
 def tile_set(
     name: str,
     used: set[str],
@@ -97,23 +132,45 @@ def tile_set(
     terrains: dict[str, int],
 ) -> tuple[bytes, bytes, bytes]:
     """The pieces, the tiles and the colors of an arena."""
-    pieces: dict[bytes, int] = {bytes(32): 0}
-    colors: dict[bytes, int] = {}
-    corners, grounds = bytearray(TILES * 8), bytearray(TILES)
+    found: dict[str, list[tuple[list[Dot], int]]] = {}
+    grounds = bytearray(TILES)
     for tile in sorted(used):
-        entry, number = tables["tile"][tile], numbers[tile]
-        for i, (picture, both, flip) in enumerate(sources[entry["set"]].corners(entry["tile"])):
-            value = pieces.setdefault(picture, len(pieces)) | flip | colors.setdefault(both, len(colors)) << 12
-            struct.pack_into("<H", corners, number * 8 + i * 2, value)
-        grounds[number] = terrains[entry["terrain"]]
-    if len(pieces) > PIECES or len(colors) > COLORS:
-        raise SystemExit(f"{name}: too many different tiles. {len(pieces)} pieces and {len(colors)} palettes")
-    palettes = [*colors, *[bytes(64)] * (COLORS - len(colors))]
-    return (
-        b"".join(pieces),
-        bytes(corners + grounds),
-        b"".join(b[:32] for b in palettes) + b"".join(b[32:] for b in palettes),
+        entry = tables["tile"][tile]
+        base = tables["tile"][entry["on"]] if "on" in entry else entry
+        drawings = [tables["drawing"][n] for n in entry.get("draw", [])]
+        found[tile] = [*quarters(sources[base["set"]].corners(base["tile"]), drawings)]
+        grounds[numbers[tile]] = terrains[base["terrain"]]
+
+    palettes = pack([{*dots} for tile in found.values() for dots, _ in tile])
+    pieces: dict[bytes, int] = {bytes(32): 0}
+    corners = bytearray(TILES * 8)
+    for tile, parts in found.items():
+        for i, (dots, flip) in enumerate(parts):
+            number = next(n for n, palette in enumerate(palettes) if {*dots} <= {*palette})
+            inks = [palettes[number].index(dot) + 1 for dot in dots]
+            picture = bytes(a | b << 4 for a, b in zip(inks[::2], inks[1::2], strict=True))
+            value = pieces.setdefault(picture, len(pieces)) | flip | number << 12
+            struct.pack_into("<H", corners, numbers[tile] * 8 + i * 2, value)
+    if len(pieces) > PIECES or len(palettes) > COLORS or max(map(len, palettes)) > 15:
+        raise SystemExit(f"{name}: too many different tiles. {len(pieces)} pieces and {len(palettes)} palettes")
+    palettes += [[]] * (COLORS - len(palettes))
+    colors = b"".join(
+        struct.pack("<16H", *([0, *(dot[fog] for dot in palette)] + [0] * 16)[:16])
+        for fog in (0, 1)
+        for palette in palettes
     )
+    return b"".join(pieces), bytes(corners + grounds), colors
+
+
+def write_grounds(rom: Rom, symbols: dict[str, Symbol], tables: Table, terrains: dict[str, int]) -> None:
+    """What a kind of ground costs to cross, and how well it covers. Whoever flies has tables of their own."""
+    for name, entry in tables["terrain"].items():
+        for table, symbol in symbols.items():
+            at = symbol.address + terrains[name]
+            if table.startswith("TerrainTable_MovCost_") and "Fly" not in table and "cost" in entry:
+                rom.write(at, bytes([max(rom.read(at, 1)[0], entry["cost"])]))
+            elif table in ("TerrainTable_Def_Common", "TerrainTable_Res_Common") and "defense" in entry:
+                rom.write(at, bytes([entry["defense"]]))
 
 
 def title(rom: Rom, symbols: dict[str, Symbol], text: bytes) -> bytes:
@@ -151,6 +208,7 @@ def write(
     sources = {name: Source(rom, parts, entry) for name, entry in tables["set"].items()}
     terrains, numbers = terrain_numbers(decomp), numbering(tables)
     pattern = rom.read(chapters, CHAPTER)
+    write_grounds(rom, symbols, tables, terrains)
 
     rom.write_u32(parts + EVENTS * 4, ours["gArenaEvents"])
     rom.write_u32(parts + CHANGES * 4, ours["gArenaChanges"])
