@@ -55,4 +55,4 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
-**Made with AI.** Tyler directs the design and plays it. The code, the design pages and the texts were written with [Claude Code](https://claude.com/claude-code), using two models: Claude Opus 5.6 for the design, the building and the fixes, and Claude Fable 5.2 for the playtests. The working rules are in [CLAUDE.md](CLAUDE.md): design first, then small milestones, each with tests before code and a review.
+**Made with AI.** Tyler directs the design and plays it. The code, the design pages and the texts were written with [Claude Code](https://claude.com/claude-code), using two models: Claude Opus 5.6 for most of the design and all of the building and fixes, and Claude Fable 5.2 for the playtests and some early balance work. The working rules are in [CLAUDE.md](CLAUDE.md): design first, then small milestones, each with tests before code and a review.
