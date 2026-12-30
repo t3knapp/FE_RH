@@ -1,6 +1,6 @@
 # Design
 
-**Status:** DRAFT
+**Status:** APPROVED - TK 12/29/26
 
 <!-- Only Tyler changes this to APPROVED. No implementation code until then. -->
 
