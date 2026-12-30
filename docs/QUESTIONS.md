@@ -83,6 +83,23 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 2b Rests, rewards and shop
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| A training reward gives 100, 60 or 40 exp. Does a small one use up someone's lesson for the circuit? | Yes, any extra lesson does | "Nobody gains more than one extra lesson a circuit" reads that way. It does make "40 for everyone" weak, because nobody can train at a rest after it | Easy: count exp in place of lessons |
+| Which stats does your noble tend to raise? | Power most, then skill, speed and defense, resistance least | No page says. They have no class yet, so it is a guess between Spear and Blade | Easy: `tables/foundation.toml` |
+| What do gear packs and consumables hold before their own pieces are built? | A pack is two weapons that someone can use. Consumables are a Vulnerary and a weapon. The big shop's extra item is an Elixir | The themed packs, relics and new items come in 3c and 3d | They replace it |
+| What makes a blood bout's pack better, with no relics yet? | It rolls as if the fight were two later. Danger 2 rolls one later, as the design says | It has to be worth the harder fight | Easy: one number |
+| Recruit, look at the three, take nobody. Is the rest action gone? | Yes | Otherwise you would always look first and then choose something else | Easy |
+| How many can you swap in from one roll when your team is full? | All three, if as many leave | The design lets you make room by letting someone go, and names no limit | Easy |
+| Can someone who died or left turn up as a recruit? | Only when there are not three others left | Dead is dead, but there are just ten fighters so far | Easy, once there are more |
+| What class is a late recruit? | Their starting class, with the right level | Class changes come with 3a | 3a does it |
+| Going on from the shop with someone who has no weapon | With coins for steel it asks first. Then they get a training weapon for free | It might be a mistake. The design gives the free weapon to someone with no coins, but refusing to go on would be a trap | Easy |
+| Are the free weapons called training weapons? | Wood Sword, Lance, Axe and Bow, and Spark, Glow and Gloom for magic | "Training Sword" is too wide for the box in battle | Easy: `text/shop.txt` |
+| How long do basic weapons last? | 15 uses, the plain tomes and the Heal staff too | The design says 15 for steel | Easy: `tables/rest.toml` |
+| Plain tomes are weaker here than steel, though the design has them equal | Left as in the original for now | Tomes hit resistance, which is low, and 3c sets the numbers of all weapons | Easy |
+| Trading during a fight can leave someone with three weapons | They can use them that fight. Afterwards what is too much goes to the rack | Blocking a trade in the middle of a fight would need its own message and rules | Some work |
+| A swap when hands and rack are full | The old item is lost, and the page says so first | Nobody should have to sell or sort to move on | Easy |
+
 ## 2c Loot, captains, the Collector
 
 ## Join 2

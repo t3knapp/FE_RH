@@ -54,6 +54,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 2b Rests, rewards and shop
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Behind every page between two fights | The original's stone mural, moving slowly | A room under the stands, maybe one for the rest and one for the shop |
+| The shop | A plain list | A shopkeeper's face, and a line from them |
+| Rare names, in blue | The menu's own blue, which is dark on a blue window | A lighter blue. Red for relics is missing too |
+| Recruits | A small borrowed face and a list | Faces of their own, and a larger picture |
+| Training weapons | The pictures of iron weapons and plain tomes | Wooden ones |
+
 ## 2c Loot, captains, the Collector
 
 ## 3a Levels and classes
