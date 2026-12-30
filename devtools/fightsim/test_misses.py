@@ -118,6 +118,24 @@ class Miss(unittest.TestCase):
         self.assertEqual({k: v for k, v in f.notes.items() if "hit" in k or "miss" in k}, {"your misses": 1, "their hits": 1})
 
 
+class Axes(unittest.TestCase):
+    def test_an_axe_perk_can_add_hit_instead_of_shoving(self):
+        for perk, step, chance, place in (("shove", 2, 65, 3), ("+10 hit", 2, 75, 2), ("+15 hit", 2, 80, 2), ("+20 hit", 2, 85, 2), ("+15 hit", 1, 65, 2)):
+            f = fight("axe", step, ((1, 2),), ((2, 2),))
+            f.misses, f.axe = Misses(), perk
+            you, b = f.units
+            b.k = "fists"
+            self.assertEqual((f.chance(you, b), f.chance(b, you)), (chance, 75), perk)
+            f.act(you, (0, 1, 2, b))
+            self.assertEqual(b.x, place, perk)
+
+    def test_only_axes_get_it(self):
+        f = fight("sword", 2, ((1, 2),), ((2, 2),))
+        f.misses, f.axe = Misses(), "+20 hit"
+        f.units[1].k = "fists"
+        self.assertEqual(f.chance(*f.units), 75)
+
+
 class Planning(unittest.TestCase):
     def test_a_hit_that_cannot_land_promises_nothing_behind_either(self):
         """Two rivals in a line, the one in front too fast to hit. Running through is worth no more than any other lance."""
