@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** the design, approved by Tyler on 2026-12-30. The balance simulator. The foundation of the hack: build, checks, tests in the real game, and the Colonnade with two teams in it. The first real fight (wave 1): fight rules, the crowd, pillars and traps, and rivals who plan, joined and playable start to finish
+- **Done:** the design, approved by Tyler on 2026-12-30. The balance simulator. The foundation of the hack: build, checks, tests in the real game, and the Colonnade with two teams in it. The first real fight (wave 1): fight rules, the crowd, pillars and traps, and rivals who plan, joined and playable start to finish. One whole circuit (wave 2): a run with its road, rests, rewards and shop, loot on the sand, captains, and the Collector as the first boss. After it the run goes on, up to nine bouts, but the later big bouts have no boss of their own yet
 - **In progress:** building version 1, by [BUILD_PLAN.md](BUILD_PLAN.md). The simulator's main results again, with hit and miss in place of grazes
-- **Next:** a test pass by Fable on the first real fight. Then wave 2, one circuit: the run and its road, rests, rewards and the shop, loot and the first boss
+- **Next:** a test pass by Fable on the whole circuit. Then wave 3, builds: levels and classes, tricks and troubles, weapons and packs, consumables and charms, pasts and Chants
 - **Blocked:** nothing
 
 ## Log

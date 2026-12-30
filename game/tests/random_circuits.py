@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Whole circuits played by chance, from the first screen of a run to the first turn behind the first big bout. Looks for
-freezes, and adds up money, gear, wounds and levels on the way. Every join from the second on runs this.
+"""Whole circuits played by chance, from the first screen of a run to the first turn behind the first big bout. Looks
+for freezes, and adds up money, gear, wounds and levels on the way. Every join from the second on runs this.
 
 FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py [how many, 20] [the first seed, 0]
 

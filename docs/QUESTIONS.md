@@ -142,6 +142,12 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## Join 2
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Hands and rack are full after a bout, or a dead fighter's gear doesn't fit. Is the rest lost? | **No, this changes the answer under 2a.** After the page about levels, the game asks who takes each thing. You can leave it behind | Picking up weapons fills hands quickly. In the first 20 circuits played by chance, gear was lost without a word | Easy |
+| What does the map say about a big bout that has no boss yet? | "Their best. No tricks. Only strong." | You should know the rule from the first day, also when there is none. 4b replaces it | 4b does it |
+| The road said "Item pack" and "Supplies", and naming a prize said "A gear pack" and "Consumables" | Gear pack and Consumables everywhere | One thing, one name | Easy: `text/road.txt` |
+
 ## 3a Levels and classes
 
 ## 3b Tricks and troubles

@@ -1,11 +1,11 @@
-"""One whole circuit in the real game, where the pieces of wave 2 meet: B2, B10, B12, B18, B26, B28 to B30, B40, B50, B53,
-B68, B70, B73 and B98. random_circuits.py plays them by chance."""
+"""One whole circuit in the real game, where the pieces of wave 2 meet: B2, B10 to B12, B20, B26, B28 to
+B30, B40, B50, B68, B70, B73, B74 and B98. random_circuits.py plays them by chance."""
 
 import struct
 import unittest
 
 from random_circuits import Journey
-from resting import all_rows, go_to, hold, page, pick, rack, wait_page
+from resting import all_rows, hold, page, pick, wait_page
 
 from game import TITLE, UNIT, constant, names, symbol
 
