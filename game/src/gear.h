@@ -60,7 +60,11 @@ int Gear_RollTier(int fight);
    Not one of the count in taken, unless there is nothing else. Above the tier only if they can use nothing lower. */
 int Gear_RollWeapon(int tier, struct Unit * unit, const u16 * taken, int count);
 
-/* The same for the bigger shop: none of the basics, which are there anyway. */
+/* For anyone, and never one of those that are taken: rather one above its tier. 0 if this team can use no other. */
+int Gear_RollOther(int tier, const u16 * taken, int count);
+
+/* The same for the bigger shop, but nothing above its tier while they can use something: none of the basics, which
+   are there anyway. */
 int Gear_RollStock(int tier, const u16 * taken, int count);
 
 /* Asks who takes something. It is paid for as it changes hands. B goes back without buying. */
