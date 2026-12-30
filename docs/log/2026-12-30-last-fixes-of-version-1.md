@@ -7,7 +7,7 @@
 - New: a page before the very first run, "Sure?" before the first Chant and the quarters, a line for rivals who strike twice on their turn, and the Giant's three health bars wherever one looks.
 - No weapon stands twice in the shop or in "Odds and ends". Only a team that can use very few weapons ever saw that.
 - From the backlog: a quick A no longer closes the last pages. The Dead One over a hole was already right.
-- No numbers of the balance changed.
+- No numbers of the balance changed. The computer player won 18 of 48 whole runs, and 18 of 48 before.
 
 ## What we learned
 
