@@ -95,6 +95,16 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 3c Weapons, packs and relics
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Icons of the 16 new weapons and the four Fine ones | The icon of the weapon each one looks like | Icons of their own. The Guard, Gilded and Fine axes all show the steel axe |
+| New weapons in the battle picture | An old weapon's picture. [ITEMS.md](arena/ITEMS.md) says which | Something golden for the Show-Offs, a real net, a rusty spell for Rust |
+| Relics in the battle picture | Their own look from the original | Nothing, though Excalibur's wind could show who it moves |
+| Icons of charms and consumables | Icons of old items that come close | Their own, above all the Powder Keg, the Rose and the Bowl |
+| The chain of Gleipnir, on the map | Nothing shows but the damage | A chain between the two |
+| Relic red | The red of a game palette | Fine as it is |
+| The packs | Plain rows of text | A small picture for each of the thirteen |
+
 ## 3d Consumables and charms
 
 ## 3e Pasts, Chants, epithets, mastery
