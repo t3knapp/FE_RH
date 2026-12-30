@@ -2,6 +2,7 @@
    that kind before a big bout. docs/arena/REWARDS.md */
 
 #include "rest.h"
+#include "consumables.h"
 #include "gear.h"
 #include "packs.h"
 #include "page.h"
@@ -11,7 +12,7 @@
 
 #define OFFERS ARRAY_COUNT(gRest.offers)
 
-/* ---------------------------------------------------------------- three offers of consumables */
+/* ---------------------------------------------------------------- what it is */
 
 /* Rolls go by the fight. A dangerous one rolls as if it were a fight later, and an elite one two. */
 static int RollAs(void)
@@ -31,93 +32,15 @@ static int Prize(void)
     return stop.prize;
 }
 
-static void RollGear(void)
-{
-    u16 taken[OFFERS * 2];
-    int i, count = 0;
-
-    Rest_Dice(ROLL_REWARD, 0);
-
-    for (i = 0; i < OFFERS; i++)
-    {
-        /* Consumables always has a Vulnerary. The other half is a weapon until piece 3d */
-        gRest.offers[i][0] = MakeNewItem(ITEM_VULNERARY);
-        gRest.offers[i][1] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
-    }
-}
-
 static int Offers_Count(void)
 {
     return OFFERS;
-}
-
-static void Gear_Row(int row)
-{
-    Gear_SayInItsColor(gRest.offers[row][0]);
-    Say(MSG_REWARD_AND);
-    Gear_SayInItsColor(gRest.offers[row][1]);
-}
-
-/* How hard it hits, and who could use it */
-static void Gear_About(int row)
-{
-    int i, j, users;
-
-    for (i = 0; i < 2; i++)
-    {
-        int item = gRest.offers[row][i];
-
-        SayLine(i);
-        SayItem(item);
-
-        if (Gear_KindOf(item) != GEAR_WEAPON)
-        {
-            Say(MSG_REWARD_ANYONE);
-            continue;
-        }
-
-        if (GetItemAttributes(item) & IA_WEAPON)
-        {
-            Say(MSG_REWARD_MIGHT);
-            SayNumber(GetItemMight(item));
-        }
-
-        Say(MSG_REWARD_FOR);
-
-        for (j = 0, users = 0; j < Team_Size(); j++)
-            if (Gear_CanUse(Team_Get(j), item))
-            {
-                if (users++ != 0)
-                    Say(MSG_REWARD_AND);
-                SayName(Team_Get(j));
-            }
-    }
-}
-
-static int Gear_Pick(ProcPtr proc, int row)
-{
-    gRest.pending[0] = gRest.offers[row][0];
-    gRest.pending[1] = gRest.offers[row][1];
-    gRest.done |= DONE_REWARD;
-    Run_Save();
-
-    Gear_GivePending(proc);
-    return PAGE_CLOSES;
 }
 
 static int Reward_Back(ProcPtr proc)
 {
     return PAGE_REFUSES;
 }
-
-static CONST_DATA struct Page sPageGear = {
-    .title = MSG_REWARD_TITLE,
-    .count = Offers_Count,
-    .row = Gear_Row,
-    .about = Gear_About,
-    .pick = Gear_Pick,
-    .back = Reward_Back,
-};
 
 /* ---------------------------------------------------------------- three ways to train */
 
@@ -186,17 +109,10 @@ void Reward_Open(ProcPtr parent)
     }
     else if (Prize() == PRIZE_TRAINING && Train_IsPossible())
         Page_Open(&sPageLessons, parent);
-    else if (Prize() != PRIZE_CONSUMABLES)
-        Packs_Open(RollAs(), Prize() == PRIZE_ELITE_PACK, parent);
+    else if (Prize() == PRIZE_CONSUMABLES || Prize() == PRIZE_CHARM)
+        Kit_Open(Prize(), RollAs(), parent);
     else
-    {
-        if (gRest.offers[0][0] == 0)
-        {
-            RollGear();
-            Run_Save();
-        }
-        Page_Open(&sPageGear, parent);
-    }
+        Packs_Open(RollAs(), Prize() == PRIZE_ELITE_PACK, parent);
 }
 
 /* ---------------------------------------------------------------- naming it, before a big bout */
@@ -212,6 +128,7 @@ static CONST_DATA struct Name sPrizes[] = {
     { PRIZE_TRAINING, MSG_NAME_PRIZE_TRAINING, MSG_NAME_PRIZE_TRAINING_HELP },
     { PRIZE_PACK, MSG_NAME_PRIZE_PACK, MSG_NAME_PRIZE_PACK_HELP },
     { PRIZE_CONSUMABLES, MSG_NAME_PRIZE_KIT, MSG_NAME_PRIZE_KIT_HELP },
+    { PRIZE_CHARM, MSG_NAME_PRIZE_CHARM, MSG_NAME_PRIZE_CHARM_HELP },
 };
 
 static int Name_Count(void)

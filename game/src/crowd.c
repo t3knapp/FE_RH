@@ -262,6 +262,7 @@ static void GoAgain(struct Unit * unit)
     PlaySoundEffect(SONG_5A);
 
     Crowd_Pay(costs);
+    Tell_encore(unit);
     Crowd_AfterPaying();
 }
 

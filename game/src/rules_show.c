@@ -1,6 +1,7 @@
 /* What the fight rules put on the screen: marks over fighters, and the second strike under the forecast. */
 
 #include "rules.h"
+#include "consumables.h"
 #include "crowd.h"
 #include "trouble.h"
 #include "bksel.h"
@@ -138,7 +139,10 @@ void Rules_PutMarks(void)
     }
 
     if (gCrowd.watching)
+    {
         Trouble_PutRest(anyTrouble);
+        Smoke_Show();
+    }
 
     Tell_marks(0);
 

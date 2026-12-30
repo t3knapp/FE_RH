@@ -1,6 +1,7 @@
 /* The rules of the famous weapons. docs/arena/RELICS.md. Garm needs none: its numbers are in tables/weapons.toml. */
 
 #include "relics.h"
+#include "charms.h"
 #include "classes.h"
 #include "weapons.h"
 #include "trouble.h"
@@ -276,8 +277,6 @@ SCRATCH_DATA static struct Wind
 
 extern struct ProcCmd CONST_DATA gProcScr_TargetSelection[];
 
-bool Old_TryMakeCantoUnit(ProcPtr proc);
-
 void Wind_SeesStrike(struct Strike * strike)
 {
     if (strike->item == ITEM_ANIMA_EXCALIBUR && !strike->hittingBack && UNIT_FACTION(strike->from) == FACTION_BLUE)
@@ -360,9 +359,9 @@ void Wind_Blows(ProcPtr proc)
         Proc_StartBlocking(sProc_Wind, proc);
 }
 
-/* The game asks here whether someone may go on after what they did. TRUE if so, and then gActiveUnit does. It is the way
-   that riders have, so whoever the wind carries can walk and nothing else. */
-bool Wind_Carries(ProcPtr proc)
+/* May someone go on after what they did? If so, gActiveUnit does. It is the way that riders have, so whoever the wind
+   carries can walk and nothing else. */
+void Wind_Carries(struct GoesOn * ask)
 {
     struct Unit * unit;
 
@@ -373,11 +372,12 @@ bool Wind_Carries(ProcPtr proc)
         if (sWind.isFresh)
             gActiveUnit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED);
 
-        return FALSE;
+        ask->isOver = TRUE;
+        return;
     }
 
-    if (sWind.carries == 0)
-        return Power_GoesOn(proc) || Old_TryMakeCantoUnit(proc);
+    if (sWind.carries == 0 || ask->goesOn)
+        return;
 
     unit = GetUnit(sWind.carries);
     sWind.moving = sWind.carries;
@@ -394,9 +394,8 @@ bool Wind_Carries(ProcPtr proc)
     SetCursorMapPosition(unit->xPos, unit->yPos);
     StartMu(unit);
     SetAutoMuDefaultFacing();
-    Proc_Goto(proc, 1);
-
-    return TRUE;
+    Proc_Goto(ask->proc, 1);
+    ask->goesOn = TRUE;
 }
 
 void Relics_BoutBegins(void)

@@ -16,15 +16,13 @@ from concurrent.futures import ProcessPoolExecutor
 
 from building import EPITHETS, dress_up
 from fighting import Fight
-from random_fights import Oddity, Player
+from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import page
 
 from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSE = 3
-ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir
-CHARMS = range(0xDE, 0xEC)  # everything else that can be had so far is a weapon or a staff
 MOST_PRESSES = 1500  # on all screens between two bouts
 LAST_WORDS = ("Go on", "That's everyone")
 
@@ -139,9 +137,10 @@ class Traveller(Player):
         if not 1 <= len(team) <= 4 or len({u.person for u in team}) != len(team):
             raise Oddity(f"a team of {team}")
         for u in team:
-            tools = sum(item in ITEMS for item, _ in u.items)
-            charms = sum(item in CHARMS for item, _ in u.items)
-            if tools > 1 or charms > 1 or len(u.items) - tools - charms > 2 or not u.items:
+            carried = [item for item, _ in u.items]
+            tools, charms = (sum(item in kind.values() for item in carried) for kind in (CONSUMABLES, CHARMS))
+            most = 3 if CHARMS["BIG_BELT"] in carried else 2
+            if tools > 1 or charms > 1 or len(carried) - tools - charms > most or not carried:
                 raise Oddity(f"{u} carries {u.items}")
 
     def weaken(self) -> None:

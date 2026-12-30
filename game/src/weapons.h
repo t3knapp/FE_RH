@@ -22,6 +22,9 @@ extern struct Arms gArms;
 /* The TROUBLE_ that a hit with this leaves, or -1. */
 int Weapon_Trouble(int item);
 
+/* Whether this strike is about to pay for a Show-Off. True only until weapons.c has seen the strike. */
+s8 Weapon_ShowsOff(struct Strike * strike);
+
 /* Knocks the weapon out of a rival's hand. It lies on the sand beside them, and they are disarmed: 4 less attack, and no
    shooting or casting, until they pick a weapon up. FALSE if it stays where it is: a captain's, a relic, nothing in
    hand, or loose already. Ours always hold on to theirs. */

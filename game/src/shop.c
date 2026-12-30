@@ -2,6 +2,7 @@
    docs/arena/RUN.md, Money */
 
 #include "rest.h"
+#include "consumables.h"
 #include "builds.h"
 #include "chants.h"
 #include "gear.h"
@@ -38,7 +39,7 @@ static void LayOut(void)
 
     for (i = 0; i < STOCK - 1; i++)
         gRest.stock[i] = Gear_RollStock(Gear_RollTier(gRest.after), gRest.stock, i);
-    gRest.stock[i] = MakeNewItem(ITEM_ELIXIR); /* piece 3d brings more */
+    gRest.stock[i] = Kit_Roll(Gear_RollTier(gRest.after), NULL, 0);
 
     Run_Save();
 }
@@ -367,12 +368,26 @@ static CONST_DATA struct Page sPageShop = {
     .isOver = Shop_IsOver,
 };
 
-void Shop_Open(ProcPtr parent)
+static void OpenShop(ProcPtr parent)
 {
-    Rest_Look();
     LayOut();
     sGoesOn = FALSE;
     Page_Open(&sPageShop, parent);
+}
+
+/* Switched off while someone had a weapon too many, it is asked about first. */
+static CONST_DATA struct ProcCmd sProc_Shop[] = {
+    PROC_CALL(Gear_GivePending),
+    PROC_YIELD,
+    PROC_CALL(OpenShop),
+    PROC_YIELD,
+    PROC_END,
+};
+
+void Shop_Open(ProcPtr parent)
+{
+    Rest_Look();
+    Proc_StartBlocking(sProc_Shop, parent);
 }
 
 /* ---------------------------------------------------------------- what the items do in a fight */

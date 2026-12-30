@@ -32,6 +32,8 @@ replace GetUnitWeaponReachBits Reach_Bits
 wrap GenerateUnitCompleteAttackRange Reach_FromEverywhere
 wrap GenerateUnitStandingReachRange Reach_FromHere
 wrap AttackCommandUsability Ride_CanAttack
+listen goes_on Again_GoesOn 30 # before relics.c, which hands the turn to somebody else
+listen goes_on Ride_GoesOn 45
 
 # power_commands.c
 listen healed Powers_SeeHeal

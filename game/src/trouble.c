@@ -2,6 +2,7 @@
    what is on the screen. */
 
 #include "trouble.h"
+#include "charms.h"
 #include "floor.h"
 #include "run.h"
 #include "bm.h"
@@ -453,6 +454,7 @@ void Trouble_TurnBegins(ProcPtr proc)
         struct Unit * unit = GetUnit(i);
         struct Fighter * fighter;
         struct Unit * by;
+        int fire;
 
         if (!IsStanding(unit))
             continue;
@@ -460,13 +462,15 @@ void Trouble_TurnBegins(ProcPtr proc)
         fighter = Fighter_Of(unit);
         by = Floor_Whose(fighter->burnedBy);
 
+        fire = fighter->burning ? Harm_Now(BURNING_DAMAGE) : fighter->singed ? SINGE_DAMAGE : 0;
+
+        if (fire != 0 && Charm_DrinksFire(unit))
+            Heal_Later(unit, fire);
+        else if (fire != 0)
+            Harm_Later(unit, by, fire, HARM_TROUBLE);
+
         if (fighter->burning)
-        {
-            Harm_Later(unit, by, Harm_Now(BURNING_DAMAGE), HARM_TROUBLE);
             fighter->burning--;
-        }
-        else if (fighter->singed)
-            Harm_Later(unit, by, SINGE_DAMAGE, HARM_TROUBLE);
 
         fighter->singed = FALSE;
     }

@@ -2,6 +2,7 @@
    what follows. */
 
 #include "tricks.h"
+#include "consumables.h"
 #include "trouble.h"
 #include "classes.h"
 #include "floor.h"
@@ -31,6 +32,7 @@ struct Chosen
 };
 
 SCRATCH_DATA static struct Chosen sChosen = { 0 };
+SCRATCH_DATA static u8 sFree = 0; /* whoever goes on once their trick is done */
 SCRATCH_DATA static u8 sElement = 0; /* picked in the menu, while the target isn't yet */
 SCRATCH_DATA static u8 sTrouble = 0;
 
@@ -48,6 +50,7 @@ s8 Trick_Knows(struct Unit * unit, int job)
 void Tricks_Forget(void)
 {
     sChosen.from = 0;
+    sFree = 0;
 }
 
 void Tricks_Do(void)
@@ -71,6 +74,21 @@ void Tricks_Do(void)
         Trap_Enchant(sChosen.x, sChosen.y, trick.element, trick.from);
 
     Tell_trick(&trick);
+}
+
+s8 Trick_IsFree(struct Unit * unit)
+{
+    return sFree != 0 && sFree == (u8) unit->index;
+}
+
+s8 Trick_WasFree(struct Unit * unit)
+{
+    if (!Trick_IsFree(unit))
+        return FALSE;
+
+    sFree = 0;
+    gBmSt.taken_action |= TAKEN_ACTION_TRICK;
+    return TRUE;
 }
 
 /* ------------------------------------------------------------------------------------------------- whom */
@@ -112,6 +130,7 @@ static void ListForCurse(void)
 {
     InitTargets(gActiveUnit->xPos, gActiveUnit->yPos);
     ListUnits(FACTION_RED);
+    Smoke_HidesTargets(gActiveUnit, 0);
 }
 
 struct WindowProc
@@ -182,15 +201,9 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
     cost.free = FALSE;
     Tell_trick_cost(&cost);
 
-    if (cost.free)
-    {
-        /* the menu comes back, as it does after a visit to the supplies, but walking back is over */
-        Tricks_Do();
-        gBmSt.taken_action |= TAKEN_ACTION_TRICK;
-        gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
-    }
-    else
-        gActionData.unitActionType = UNIT_ACTION_WAIT;
+    /* A free one is an action all the same, so that whatever harm it does is over before they choose again */
+    sFree = cost.free ? gActiveUnitId : 0;
+    gActionData.unitActionType = UNIT_ACTION_WAIT;
 
     return TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_ENDFAST | TARGETSELECTION_ACTION_CLEARBGS;
 }
@@ -264,7 +277,7 @@ static u8 Open(const struct MenuDef * menu)
 static s8 CanTrick(int job)
 {
     return Trick_Knows(gActiveUnit, job) && !(gActiveUnit->state & (US_HAS_MOVED | US_CANTOING))
-        && !(gBmSt.taken_action & TAKEN_ACTION_TRICK);
+        && !(gBmSt.taken_action & TAKEN_ACTION_TRICK) && !(*Charm_NotesOf(gActiveUnit) & HAND_BUSY);
 }
 
 static u8 CanEnchant(const struct MenuItemDef * def, int number)
