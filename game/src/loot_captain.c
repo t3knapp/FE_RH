@@ -1,6 +1,7 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "bosses.h"
 #include "beasts.h"
 #include "teams.h"
 #include "classes.h"
@@ -133,7 +134,7 @@ static void Kneel_Ask(ProcPtr proc)
     LoadUiFrameGraphics();
     ResetTextFont();
     ClearBg0Bg1();
-    StartSubtitleHelp(proc, GetStringFromIndex(MSG_CAPTAIN_KNEELS));
+    StartSubtitleHelp(proc, GetStringFromIndex(Twin_Is(sKneeling.person) ? MSG_TWINS_KNEEL : MSG_CAPTAIN_KNEELS));
     StartMenu(&sThumb, proc);
 }
 
@@ -183,7 +184,7 @@ void Captain_SeesFall(struct Fall * fall)
     struct Unit * unit = fall->unit;
     int i;
 
-    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit))
+    if (UNIT_FACTION(unit) != FACTION_RED || !Captain_Is(unit) || fall->spared)
         return;
 
     sKneeling.waits = 1;
@@ -194,7 +195,7 @@ void Captain_SeesFall(struct Fall * fall)
     sKneeling.y = unit->yPos;
     sKneeling.item = 0;
 
-    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0; i++)
+    for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0 && !Fighter_Of(unit)->disarmed; i++)
         if (GetItemAttributes(unit->items[i]) & IA_WEAPON)
             sKneeling.item = Weapon_AsLoot(unit->items[i]);
 

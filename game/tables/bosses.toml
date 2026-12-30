@@ -1,0 +1,398 @@
+# The four other bosses and their stages. docs/arena/BOSSES.md and BOSS_STAGES.md have the rules, and
+# docs/devtools/BOSS_FIGHTS.md how the numbers were found.
+
+[numbers]
+PIT_SECOND_TURN = 3 # more beasts come as this turn begins
+PIT_LAST_TURN = 5
+PIT_BEASTS = 6
+PIT_PAIR = 2
+MEATS = 3 # hang in the yard
+
+FAVORITE_START = 3 # of their own roar
+FAVORITE_LIT = 4 # from here on they go twice
+FAVORITE_COSTS = 3
+FAVORITE_MOST = 10
+
+CHAMPION_HEALTH = 2 # times as much as they left with
+CHAMPION_ATTACK = 6 # more
+
+# How strong everyone is, in hundredths of an ordinary gladiator of that bout, before STURDY_HEALTH and STURDY_ATTACK.
+# LAST is for the big fight of the last circuit
+PIT_STRENGTH = 100
+TWINS_STRENGTH = 143
+TWINS_STRENGTH_LAST = 140
+FAVORITE_STRENGTH = 153
+FAVORITE_STRENGTH_LAST = 142
+CHAMPION_TEAM = 145 # those beside the Old Champion
+
+[person.pit_hound]
+id = 0x90
+name = "Hound"
+class = "Hound"
+
+[person.pit_spider]
+id = 0x91
+name = "Spider"
+class = "Spider"
+
+[person.pit_dead]
+id = 0x92
+name = "Dead one"
+class = "Dead one"
+
+[person.pit_bones]
+id = 0x93
+name = "Bones"
+class = "Bones"
+
+[person.pit_eye]
+id = 0x94
+name = "Eye"
+class = "Eye"
+
+[person.pit_winged]
+id = 0x95
+name = "Winged"
+class = "Winged"
+
+[person.pit_horned]
+id = 0x96
+name = "Horned"
+class = "Horned"
+
+[person.castor]
+id = 0x97
+name = "Castor"
+class = "Spear"
+captain = true
+
+[person.pol]
+id = 0x9D
+name = "Pol"
+class = "Crusher"
+captain = true
+
+[person.favorite]
+id = 0x9E
+name = "The Favorite"
+class = "Hero"
+captain = true
+
+[person.old_champion]
+id = 0x9F
+name = "Champion"
+class = "Swordmaster"
+captain = true
+
+[tile.gate]
+on = "sand"
+draw = ["gate"]
+
+[tile.gate_rattles]
+on = "sand"
+draw = ["gate", "gate_glow"]
+
+[tile.meat]
+on = "sand"
+draw = ["meat"]
+terrain = "WALL_REGULAR"
+
+[tile.bait]
+on = "sand"
+draw = ["bait"]
+terrain = "WALL_REGULAR"
+
+[tile.mirror_1]
+on = "sand"
+draw = ["mirror"]
+
+[tile.mirror_2]
+on = "sand"
+draw = ["mirror", "mirror_gold"]
+
+[tile.statue]
+on = "sand"
+draw = ["statue"]
+terrain = "WALL_REGULAR"
+
+[tile.statue_marked]
+on = "sand"
+draw = ["statue", "stripes"]
+terrain = "WALL_REGULAR"
+
+[tile.sand_lit]
+on = "sand"
+draw = ["light"]
+
+[tile.sand_lit_snare]
+on = "sand"
+draw = ["light", "snare"]
+
+[tile.sand_lit_spikes]
+on = "sand"
+draw = ["light", "spikes"]
+
+[tile.sand_lit_marked]
+on = "sand"
+draw = ["light", "stripes"]
+
+[tile.sand_lit_marked_snare]
+on = "sand"
+draw = ["light", "stripes", "snare"]
+
+[tile.sand_lit_marked_spikes]
+on = "sand"
+draw = ["light", "stripes", "spikes"]
+
+[tile.rubble_lit]
+on = "rubble"
+draw = ["light"]
+
+[tile.rubble_lit_snare]
+on = "rubble"
+draw = ["light", "snare"]
+
+[tile.rubble_lit_spikes]
+on = "rubble"
+draw = ["light", "spikes"]
+
+[tile.rubble_lit_marked]
+on = "rubble"
+draw = ["light", "stripes"]
+
+[tile.rubble_lit_marked_snare]
+on = "rubble"
+draw = ["light", "stripes", "snare"]
+
+[tile.rubble_lit_marked_spikes]
+on = "rubble"
+draw = ["light", "stripes", "spikes"]
+
+[drawing.gate]
+colors = { o = "303848", g = "8890a8", k = "181420" }
+rows = """
+................
+.oooooooooooooo.
+.oggggggggggggo.
+.ogkkgkkgkkgkgo.
+.ogkkgkkgkkgkgo.
+.oggggggggggggo.
+.ogkkgkkgkkgkgo.
+.ogkkgkkgkkgkgo.
+.oggggggggggggo.
+.ogkkgkkgkkgkgo.
+.ogkkgkkgkkgkgo.
+.oggggggggggggo.
+.ogkkgkkgkkgkgo.
+.oggggggggggggo.
+.oooooooooooooo.
+................
+"""
+
+[drawing.gate_glow]
+colors = { r = "d83020", y = "f8d038" }
+rows = """
+rrrrrrrrrrrrrrrr
+r..............r
+r..............r
+r..yr.yr.yr.r..r
+r..ry.ry.ry.y..r
+r..............r
+r..yr.yr.yr.r..r
+r..ry.ry.ry.y..r
+r..............r
+r..yr.yr.yr.r..r
+r..ry.ry.ry.y..r
+r..............r
+r..yr.yr.yr.r..r
+r..............r
+r..............r
+rrrrrrrrrrrrrrrr
+"""
+
+[drawing.meat]
+colors = { o = "303848", g = "8890a8", m = "a02828", l = "d86058", w = "f0e0c8" }
+rows = """
+oggggggggggggggo
+og.....gg.....go
+og.....oo.....go
+og....ommo....go
+og...ommmmo...go
+og...omlmmo...go
+og..ommlmmmo..go
+og..omllwmmo..go
+og..omlwwwmo..go
+og..ommlwmmo..go
+og..ommmmmmo..go
+og...ommmmo...go
+og....ommo....go
+og.....oo.....go
+og............go
+oo............oo
+"""
+
+[drawing.bait]
+colors = { o = "303848", m = "a02828", l = "d86058", w = "f0e0c8" }
+rows = """
+................
+................
+..oo............
+.owwo..ooooo....
+.owwwoommmmmoo..
+..owwwmmllmmmmo.
+...oommllllmmmmo
+...ommmllwwlmmmo
+...ommmlwwwlmmmo
+...ommmllwwlmmmo
+....ommmllllmmo.
+..m..oommmmmoo..
+.mmm...ooooo.m..
+..m.........mm..
+................
+................
+"""
+
+[drawing.mirror]
+colors = { o = "303848", f = "8890a8", b = "88b8d0", w = "e8f0f8" }
+rows = """
+...oooooooooo...
+..offffffffffo..
+.offbbbbbbbbffo.
+.ofbbbbbbbbwbfo.
+.ofbbbbbbbwwbfo.
+.ofbbbbbbwwbbfo.
+.ofbbbbbwwbbbfo.
+.ofbbbbwwbbbbfo.
+.ofbbbwwbbbwbfo.
+.ofbbwwbbbwwbfo.
+.ofbwwbbbwwbbfo.
+.ofbwbbbwwbbbfo.
+.offbbbbbbbbffo.
+..offffffffffo..
+...oooooooooo...
+................
+"""
+
+[drawing.mirror_gold]
+colors = { y = "f8d038" }
+rows = """
+................
+...yyyyyyyyyy...
+..yy........yy..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..y..........y..
+..yy........yy..
+...yyyyyyyyyy...
+................
+................
+"""
+
+[drawing.statue]
+colors = { o = "503018", y = "f8d038", l = "f8f0a8", b = "b88020", s = "8890a8" }
+rows = """
+......oooo......
+.....olyyyo.....
+.....olyybo.....
+......oyyo......
+....oolyyboo....
+...olyyyyyybo...
+...oyolyybobo...
+...oyolyybobo...
+...oboyyybobo...
+....oolyybo.o...
+.....oyybyo.....
+.....oyoobo.....
+.....oyoobo.....
+...oooooooooo...
+...ossssssssso..
+...oooooooooooo.
+"""
+
+[drawing.light]
+colors = { l = "f8f8f8" }
+rows = """
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+l.l.l.l.l.l.l.l.
+.l.l.l.l.l.l.l.l
+"""
+
+# For tests, and to try each boss alone. The numbers are those of the first circuit each can turn up in
+[fight.beast_pit]
+arena = "butchers_yard"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["BOW_STEEL"] },
+]
+red = [
+    { who = "pit_hound", hp = 29, pow = 7, skl = 7, spd = 12, def = 4, res = 2, items = [] },
+    { who = "pit_spider", hp = 29, pow = 7, skl = 4, spd = 7, def = 6, res = 2, items = [] },
+    { who = "pit_bones", hp = 29, pow = 7, skl = 4, spd = 8, def = 9, res = 2, items = [] },
+    { who = "pit_dead", hp = 32, pow = 9, skl = 3, spd = 4, def = 3, res = 3, items = [] },
+    { who = "pit_winged", hp = 29, pow = 7, skl = 4, spd = 10, def = 6, res = 2, items = [] },
+    { who = "pit_horned", hp = 32, pow = 10, skl = 5, spd = 7, def = 4, res = 2, items = [] },
+]
+
+[fight.twins]
+arena = "hall_of_mirrors"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["BOW_STEEL"] },
+]
+red = [
+    { who = "castor", hp = 50, pow = 10, skl = 9, spd = 9, def = 8, res = 2, items = ["LANCE_STEEL"] },
+    { who = "pol", hp = 50, pow = 10, skl = 9, spd = 9, def = 8, res = 2, items = ["AXE_STEEL"] },
+]
+
+[fight.favorite]
+arena = "big_stage"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["BOW_STEEL"] },
+]
+red = [
+    { who = "favorite", hp = 50, pow = 9, skl = 9, spd = 9, def = 8, res = 2, items = ["SWORD_STEEL"] },
+    { who = "rival", hp = 30, pow = 5, skl = 6, spd = 6, def = 5, res = 1, items = ["LANCE_STEEL"] },
+    { who = "rival_brute", hp = 34, pow = 5, skl = 5, spd = 5, def = 4, res = 1, items = ["AXE_STEEL"] },
+    { who = "rival_archer", hp = 27, pow = 6, skl = 7, spd = 6, def = 4, res = 1, items = ["BOW_STEEL"] },
+]
+
+[fight.old_champion]
+arena = "memory_lane"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["BOW_STEEL"] },
+]
+red = [
+    { who = "old_champion", hp = 80, pow = 14, skl = 15, spd = 16, def = 8, res = 4, items = ["SWORD_STEEL"] },
+    { who = "rival", hp = 36, pow = 8, skl = 9, spd = 9, def = 8, res = 2, items = ["LANCE_STEEL"] },
+    { who = "rival_brute", hp = 40, pow = 9, skl = 8, spd = 8, def = 7, res = 2, items = ["AXE_STEEL"] },
+    { who = "rival_archer", hp = 33, pow = 8, skl = 10, spd = 9, def = 6, res = 2, items = ["BOW_STEEL"] },
+]

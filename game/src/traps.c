@@ -86,6 +86,11 @@ void Trap_Remove(int x, int y)
 
 s8 Trap_CanHide(int x, int y)
 {
+    int ground = Floor_GroundAt(x, y);
+
+    if (ground == GROUND_GATE || ground == GROUND_MIRROR_1 || ground == GROUND_MIRROR_2)
+        return FALSE;
+
     return gBmMapUnit[y][x] == 0 && Floor_IsOpen(x, y) && Trap_At(x, y) == TRAP_KIND_NONE && FindRoom() != NULL;
 }
 
@@ -367,6 +372,25 @@ void Traps_StopWalk(struct Unit * unit, int x, int y)
     Old_UnitApplyWorkingMovementScript(unit, x, y);
 }
 
+void Rival_GoesAgain(int steps)
+{
+    if (steps == GOES_ANEW)
+        sWalker = 0;
+    else
+    {
+        if (sWalker != gActiveUnitId)
+            sStepsTaken = 0;
+
+        sWalker = gActiveUnitId;
+        sStepsTaken += steps;
+    }
+
+    /* The list of rivals goes one back, so they are the next */
+    gAiState.unitIt--;
+    sGoesAgain = gActiveUnitId;
+    Fighter_Of(gActiveUnit)->braced = FALSE;
+}
+
 struct SpringProc
 {
     PROC_HEADER;
@@ -496,7 +520,7 @@ void Traps_SaveBetweenRivals(ProcPtr proc)
     struct Unit * unit = sGoesAgain != 0 ? GetUnit(sGoesAgain) : NULL;
 
     if (unit != NULL)
-        unit->state &= ~US_HAS_MOVED_AI;
+        unit->state &= ~(US_HAS_MOVED_AI | US_UNSELECTABLE); /* and the game goes past whoever is gray */
 
     if (UNIT_FACTION(gActiveUnit) == FACTION_BLUE)
         gActionData.suspendPointType = SUSPEND_POINT_BSKPHASE;

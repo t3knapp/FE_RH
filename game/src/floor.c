@@ -5,6 +5,7 @@
    and every tile can be drawn from them. */
 
 #include "floor.h"
+#include "bosses.h"
 #include "crowdpleaser.h"
 #include "moving.h"
 #include "bm.h"
@@ -34,6 +35,9 @@
     { TILE_##name, TILE_##name##_SNARE, TILE_##name##_SPIKES, \
       TILE_##name##_MARKED, TILE_##name##_MARKED_SNARE, TILE_##name##_MARKED_SPIKES }
 
+/* No trap can be hidden there, and nothing comes down on it */
+#define PLAIN(name) { TILE_##name, TILE_##name, TILE_##name, TILE_##name, TILE_##name, TILE_##name }
+
 static CONST_DATA u16 sTiles[GROUND_OTHER][6] = {
     DRAWN(SAND),
     DRAWN(RUBBLE),
@@ -43,6 +47,17 @@ static CONST_DATA u16 sTiles[GROUND_OTHER][6] = {
     DRAWN(LANE_2),
     DRAWN(LOW),
     DRAWN(WATER),
+    { TILE_STATUE, TILE_STATUE, TILE_STATUE,
+      TILE_STATUE_MARKED, TILE_STATUE_MARKED, TILE_STATUE_MARKED },
+    PLAIN(GATE),
+    PLAIN(MIRROR_1),
+    PLAIN(MIRROR_2),
+};
+
+/* The same in the light of the Big Stage */
+static CONST_DATA u16 sLitTiles[][6] = {
+    [GROUND_SAND] = DRAWN(SAND_LIT),
+    [GROUND_RUBBLE] = DRAWN(RUBBLE_LIT),
 };
 
 /* The other way around, one more than the ground, by tile: this is asked for the whole map at once, and searching
@@ -63,6 +78,14 @@ static CONST_DATA u8 sGrounds[] = {
     [TILE_LANE_2_FIRE / 4] = GROUND_LANE_2 + 1,
     IS_GROUND(LOW, GROUND_LOW),
     IS_GROUND(WATER, GROUND_WATER),
+    [TILE_STATUE / 4] = GROUND_STATUE + 1,
+    [TILE_STATUE_MARKED / 4] = GROUND_STATUE + 1,
+    [TILE_GATE / 4] = GROUND_GATE + 1,
+    [TILE_GATE_RATTLES / 4] = GROUND_GATE + 1,
+    [TILE_MIRROR_1 / 4] = GROUND_MIRROR_1 + 1,
+    [TILE_MIRROR_2 / 4] = GROUND_MIRROR_2 + 1,
+    IS_GROUND(SAND_LIT, GROUND_SAND),
+    IS_GROUND(RUBBLE_LIT, GROUND_RUBBLE),
 };
 
 #define SPOT(x, y) ((y) << 4 | (x))
@@ -101,21 +124,51 @@ s8 Floor_IsOpen(int x, int y)
 {
     int ground = Floor_GroundAt(x, y);
 
-    return ground != GROUND_PILLAR && ground != GROUND_OTHER;
+    return ground != GROUND_PILLAR && ground != GROUND_STATUE && ground != GROUND_OTHER;
+}
+
+s8 Floor_FreeNear(int * x, int * y)
+{
+    int tileX, tileY, nearest = 0;
+    int fromX = *x, fromY = *y;
+
+    for (tileY = 0; tileY < gBmMapSize.y; tileY++)
+    {
+        for (tileX = 0; tileX < gBmMapSize.x; tileX++)
+        {
+            int distance = RECT_DISTANCE(fromX, fromY, tileX, tileY) + 1;
+
+            if (gBmMapUnit[tileY][tileX] != 0 || !Floor_IsOpen(tileX, tileY) || (nearest != 0 && distance >= nearest))
+                continue;
+
+            nearest = distance;
+            *x = tileX;
+            *y = tileY;
+        }
+    }
+
+    return nearest != 0;
 }
 
 void Floor_Draw(int x, int y)
 {
     int ground = Floor_GroundAt(x, y);
     int striped = IS_MARKED(x, y) || (sPreview[y] & BIT(x));
+    int look;
 
     if (ground == GROUND_OTHER)
         return;
 
+    look = Trap_At(x, y) + (striped ? 3 : 0);
+
     if (striped && Moving_IsAflame())
         gBmMapBaseTiles[y][x] = ground == GROUND_LANE_1 ? TILE_LANE_1_FIRE : TILE_LANE_2_FIRE;
+    else if (ground == GROUND_GATE && Gate_Rattles(x, y))
+        gBmMapBaseTiles[y][x] = TILE_GATE_RATTLES;
+    else if (ground <= GROUND_RUBBLE && Light_IsOn(x, y))
+        gBmMapBaseTiles[y][x] = sLitTiles[ground][look];
     else
-        gBmMapBaseTiles[y][x] = sTiles[ground][Trap_At(x, y) + (striped ? 3 : 0)];
+        gBmMapBaseTiles[y][x] = sTiles[ground][look];
 
     gBmMapTerrain[y][x] = GetTrueTerrainAt(x, y);
 }
@@ -150,6 +203,11 @@ void Floor_Breaks(int x, int y)
     Floor_Draw(x, y);
 }
 
+void Floor_Sweep(void)
+{
+    CpuFill16(0, sRubble, sizeof(sRubble));
+}
+
 void Floor_Forget(void)
 {
     CpuFill16(0, gMarkedRows, sizeof(gMarkedRows));
@@ -162,7 +220,9 @@ void Floor_Forget(void)
 
 static s8 IsUpright(int x, int y)
 {
-    return Floor_GroundAt(x, y) == GROUND_PILLAR && !IS_MARKED(x, y);
+    int ground = Floor_GroundAt(x, y);
+
+    return (ground == GROUND_PILLAR || ground == GROUND_STATUE) && !IS_MARKED(x, y);
 }
 
 /* Stripe everything that comes down if this pillar goes this way. */
@@ -249,6 +309,9 @@ static u8 Choosing_Push(ProcPtr proc, struct SelectTarget * target)
     {
         for (x = 0; x < gBmMapSize.x; x++)
         {
+            if ((sPreview[y] & BIT(x)) && !IS_MARKED(x, y) && Floor_GroundAt(x, y) == GROUND_STATUE)
+                Favorite_LosesStatue();
+
             /* where two pillars land, the first to be pushed counts */
             if (!(sPreview[y] & BIT(x)) || IS_MARKED(x, y) || sPushedCount == MOST_MARKS)
                 continue;
@@ -449,7 +512,8 @@ static void Fall_Begin(struct FallProc * proc)
 
     if (kind == MOVES_NOT)
         Fall_Pillars();
-    else
+
+    if (Moving_IsAlive())
         Moving_Acts();
 
     Floor_DrawAll();
@@ -522,7 +586,7 @@ static void Fall_End(struct FallProc * proc)
 {
     sPushedCount = 0;
 
-    if (Moving_Kind() != MOVES_NOT)
+    if (Moving_IsAlive())
     {
         Moving_Next();
         Floor_DrawAll();
@@ -574,7 +638,7 @@ void Floor_Falls(ProcPtr proc)
     }
 
     /* Nothing to see, but a turn has gone by */
-    if (Moving_Kind() != MOVES_NOT)
+    if (Moving_IsAlive())
     {
         Moving_Acts();
         Moving_Next();

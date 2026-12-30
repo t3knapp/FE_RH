@@ -1,0 +1,37 @@
+id = 12 # never reuse one: a suspended fight remembers it
+title = "ARENA_MEMORY_LANE"
+backdrop = 0
+# The Colonnade, then the Fire Lanes, then the Sinking Floor.
+also = [
+    "pillar_marked", "hole",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "rubble", "rubble_marked", "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+    "lane_1", "lane_1_marked", "lane_1_snare", "lane_1_spikes", "lane_1_marked_snare", "lane_1_marked_spikes", "lane_1_fire",
+    "lane_2", "lane_2_marked", "lane_2_snare", "lane_2_spikes", "lane_2_marked_snare", "lane_2_marked_spikes", "lane_2_fire",
+]
+map = """
+1-------------2
+|.............|
+|.............|
+|.....P.P.....|
+|......P......|
+|......P......|
+|.............|
+|.....P.P.....|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"P" = "pillar"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+red = [[13, 6], [13, 4], [11, 7], [12, 8], [10, 2], [13, 8], [13, 2], [12, 5]]

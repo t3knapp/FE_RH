@@ -38,6 +38,7 @@ struct Plan
     u8 x, y;
     u8 target; /* 0: only walk */
     u8 slot;
+    u8 busy; /* with something other than the fight */
 };
 
 #define OURS 16 /* the most there can be, as in fight.h */
@@ -116,6 +117,7 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     errand->unit = rival;
     errand->found = FALSE;
     errand->first = FALSE;
+    errand->busy = FALSE;
 
     if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
         Tell_errand(errand);
@@ -123,7 +125,7 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     /* Only an attack is worth getting hurt for, or what they want above all: that is how the Collector is lured */
     if (errand->found
         && Floor_Danger(errand->x, errand->y) > (errand->first ? WorstDanger(rival) : SafestDanger(rival)))
-        errand->found = errand->first = FALSE;
+        errand->found = errand->first = errand->busy = FALSE;
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -352,6 +354,9 @@ static void BestAttack(struct Unit * rival, struct Plan * best)
     best->worth = 0;
     best->soon = SOONEST_SPARE;
 
+    if (errand.busy)
+        return;
+
     for (danger = DANGER_NONE; danger <= worst && best->target == 0; danger++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
@@ -440,6 +445,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
 
     plan->x = rival->xPos;
     plan->y = rival->yPos;
+    plan->busy = FALSE;
 
     GenerateExtendedMovementMapOnRange(rival->xPos, rival->yPos, GetUnitMovementCost(rival));
 
@@ -470,6 +476,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     {
         plan->x = errand.x;
         plan->y = errand.y;
+        plan->busy = errand.busy;
         return;
     }
 
@@ -600,6 +607,6 @@ void Rivals_Decide(void)
     }
 
     Walk(gActiveUnit, &plan);
-    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid;
+    Fighter_Of(gActiveUnit)->braced = !Fighter_Of(gActiveUnit)->solid && !plan.busy;
     AiSetDecision(plan.x, plan.y, AI_ACTION_NONE, 0, 0, 0, 0);
 }

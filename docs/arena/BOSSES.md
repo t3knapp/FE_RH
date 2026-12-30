@@ -22,6 +22,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **They replace the school twists** in [TEAMS.md](TEAMS.md). One rule a fight is enough.
 - **Target:** a typical team wins about 80% of big fights, as in [RUN.md](RUN.md). The simulator sets health and stats to reach it.
 - **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). **The Old Champion gets twice the health and 6 more attack** than they left with, which makes them about as hard as an ordinary last fight (84% won against 79%). So "no extra boost" below no longer holds. **The Collector stays as written:** nothing tried makes racing for the weapons pay, so the weapons are bait, because you know where the Collector is going. Tyler, 2026-12-30: "Sure let's call V1 good for now." It was played again with misses, and holds ([MISS_SIMS.md](../devtools/MISS_SIMS.md)): the Old Champion is at 86% against 79%. **What changed is the Twins against a Warlord alone,** see the next section.
+- **In the real game** they were too hard with the simulator's numbers, so all are softer now ([BOSS_FIGHTS.md](../devtools/BOSS_FIGHTS.md)). What was chosen while building is in [QUESTIONS.md](../QUESTIONS.md) under 4b.
 
 ## Who can turn up where
 
@@ -116,11 +117,11 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 | **You down one of theirs** | **-1** |
 | At 4 or more | The Favorite goes twice on their next turn, never more. It costs them 3 |
 
-- Their meter sits next to yours. **At 4 their name lights up, so you have a whole turn to answer the double turn.**
+- Their meter sits next to yours. **At 4 it turns red and says "x2", so you have a whole turn to answer the double turn.**
 - Only the Favorite gets extra turns, not the teammates.
 - **Your own roar works as always,** and your fallen still live at 5.
 
-**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down one of their teammates while the name is lit and the meter falls to 3, which cancels it. Or brace, block, and get out of reach.
+**What you can do about it:** left alone, they go twice on turn 2 and again on turn 5. Down one of their teammates while it is red and the meter falls to 3, which cancels it. Or brace, block, and get out of reach.
 
 **Their team:** three ordinary fighters. They are your way of taking the crowd back. **Arena:** the Podium in the second big fight, the Grand Colosseum in the last.
 

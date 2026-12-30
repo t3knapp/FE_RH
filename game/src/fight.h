@@ -151,6 +151,7 @@ struct Errand
     struct Unit * unit;
     u8 found;
     u8 first;
+    u8 busy; /* with first: they only go there, and attack nobody */
     u8 x, y;
 };
 

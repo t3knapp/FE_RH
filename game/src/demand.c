@@ -62,6 +62,7 @@ static bool IsUp(struct Unit * unit)
 static bool IsLastRival(struct Unit * unit)
 {
     int i;
+    u8 more = FALSE;
 
     if (gBout.kind == BOUT_CAPTAIN)
         return (unit->pCharacterData->attributes & CA_BOSS) != 0;
@@ -70,7 +71,8 @@ static bool IsLastRival(struct Unit * unit)
         if (GetUnit(i) != unit && IsUp(GetUnit(i)))
             return FALSE;
 
-    return TRUE;
+    Tell_more_rivals(&more);
+    return !more;
 }
 
 void Demand_SeesFall(struct Fall * fall)

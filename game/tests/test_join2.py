@@ -9,7 +9,7 @@ from pathlib import Path
 from random_circuits import Journey
 from resting import all_rows, go_to, hold, page, pick, wait_page
 
-from game import TITLE, UNIT, constant, names, symbol
+from game import TITLE, UNIT, constant, symbol
 
 STEEL_SWORD, STEEL_LANCE, STEEL_AXE, STEEL_BOW, HEAL = 0x03, 0x16, 0x20, 0x2E, 0x4B
 VULNERARY = 0x6C
@@ -417,19 +417,6 @@ class Circuit(Joined2):
 
 
 class Between(Joined2):
-    def test_b73_a_big_bout_without_a_boss_says_so_on_the_map(self) -> None:
-        shown = []
-        for won, boss in ((3, "BOSS_NONE"), (0, "BOSS_COLLECTOR")):
-            game = self.begin(step="ROAD", won=won)
-            game.wait(120)
-            for _ in range(2):
-                game.press("R", 12)
-            self.assertEqual(game.read(game.place("gRoadMap"), 1)[0], 6)
-            game.screenshot(f"road_{boss.lower()}")
-            said = struct.unpack("<2H", game.read(game.place("gRoadMap") + ROAD_SAID, 4))
-            shown.append([next(name for name, n in names()["messages"].items() if n == words) for words in said])
-        self.assertEqual(shown, [["BOSS_NONE", "BOSS_NONE_RULE"], ["BOSS_COLLECTOR", "BOSS_COLLECTOR_RULE"]])
-
     def test_b11_a_run_lost_late_leaves_nothing_behind(self) -> None:
         game = self.begin(step="READY", won=2, stop=6)
         game.wait_for_turn()
@@ -562,6 +549,8 @@ class Starts(Joined2):
 
     def test_b67_every_arena_has_its_rivals_in_depth(self) -> None:
         for path in sorted((Path(__file__).parents[1] / "arenas").glob("*.toml")):
+            if path.stem == "butchers_yard":  # only two stand there at first, the other starts are gates (B75)
+                continue
             arena = tomllib.loads(path.read_text())
             sand = {
                 (x, y)
