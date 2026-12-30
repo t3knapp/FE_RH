@@ -13,7 +13,7 @@ from resting import hold, item
 from test_classes import HEALTH, Powers
 from test_packs import PACKS, TIERS, Packs
 
-from game import constant
+from game import constant, symbol
 
 REWARDS = Path(__file__).parents[2] / "docs/arena/REWARDS.md"
 MOST_IRON = 10  # uses of looted iron
@@ -195,6 +195,23 @@ class WhereTheyFell(Together):
         self.assertEqual(game.unit("wick").at, (4, 4))
         self.assertEqual(self.health("rival"), HEALTH // 2)
         self.assertNotEqual(game.unit("rival").at, (4, 4))
+
+    def test_b22_choosing_the_fallen_shows_nobodys_health(self) -> None:
+        """The game's health window has nobody to show for someone who fell. It drew whatever an earlier routine had left
+        in its memory, and a long bout leaves things there that stop the game."""
+        game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+        self.make("wick", "Hexer", "Necromancer")
+        game.set("rival", health=1)
+        game.attack("lord", (3, 4), "rival", "hit")
+        game.walk("wick", 3, 5)
+        routines, size, who = symbol("sProcArray"), 0x6C, 0x2C
+        for slot in range(routines, routines + 64 * size, size):
+            if game.u32(slot) == 0:  # not in use. These bytes are from a bout that stopped
+                game.write(slot + who, struct.pack("<I", 0x08070002))
+        game.choose("Raise")
+        game.press("A", 30)
+        game.settle()
+        self.assertEqual(self.health("rival"), HEALTH // 2)
 
 
 class Yoke(Together):

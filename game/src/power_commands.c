@@ -292,7 +292,10 @@ void Powers_LayToRest(void)
 
 static void Picking_Begin(ProcPtr proc)
 {
-    StartUnitHpStatusInfoWindow(proc);
+    /* Only with somebody to show from the start: until then it draws whatever its memory held before. */
+    if (sCommand == DO_HEAL)
+        StartUnitHpStatusInfoWindow(proc);
+
     StartSubtitleHelp(proc, GetStringFromIndex(sCommand == DO_HEAL ? MSG_HEAL_WHO : sCommand == DO_RAISE ? MSG_RAISE_WHO
         : MSG_GET_UP_WHO));
 }
@@ -307,10 +310,8 @@ static u8 Picking_LookAt(ProcPtr proc, struct SelectTarget * target)
 {
     ChangeActiveUnitFacing(target->x, target->y);
 
-    if (target->uid != 0)
+    if (sCommand == DO_HEAL)
         RefreshUnitHpStatusInfoWindow(GetUnit(target->uid));
-    else
-        ClearBg0Bg1();
 
     return 0;
 }
