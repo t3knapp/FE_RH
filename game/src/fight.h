@@ -35,7 +35,13 @@ struct Blow
     s16 hit, damage, crit;
     u8 alwaysHits;
     u8 paidCrit; /* 1b sets it, with crit at 100 and alwaysHits */
+    u8 halved;   /* set this instead of halving the damage, so that nothing halves a hit twice */
 };
+
+/* TRUE if a hit now would knock them off balance. It goes by the tile in the battle unit, not by the map, so
+   it is right in a practice battle too. Only between the numbers of a battle: right after BattleGenerate...,
+   or while listening to blow. */
+s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to);
 
 /* moment strike: one strike is over, landed or not. It is told again for each strike. 1a tells it. */
 struct Strike
@@ -66,6 +72,9 @@ struct Fall
     u8 how;           /* HARM_ */
     u8 spared;
 };
+
+/* Tells fall, then takes them off the sand: dead, or alive and out of this fight. Call it for anyone at 0. */
+void Fighter_Falls(struct Unit * unit, struct Unit * by, int how);
 
 /* moment trap_sprung: a unit stepped on a hidden trap. 1c tells it. */
 struct Sprung

@@ -1,0 +1,7 @@
+# rules.c
+replace BattleGenerate Rules_Exchange
+replace BattleGetFollowUpOrder Rules_StrikesTwice
+wrap BattleApplyGameStateUpdates Rules_AfterExchange
+replace KillUnitOnCombatDeath Rules_FellInBattle
+replace SwitchPhases Rules_NextSide
+replace BmMain_UpdateTraps Rules_SideDone
