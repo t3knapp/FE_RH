@@ -543,7 +543,7 @@ class Starts(Joined2):
                 (x, y)
                 for y, row in enumerate(arena["map"].strip("\n").split("\n"))
                 for x, tile in enumerate(row)
-                if arena["key"].get(tile) == "sand"
+                if arena["key"].get(tile) in ("sand", "lane_1", "lane_2", "low")  # dry on turn 1
             }
             ours, theirs = ([tuple(at) for at in arena["starts"][side]] for side in ("blue", "red"))
             for move in (5, 6):
@@ -569,7 +569,7 @@ class Starts(Joined2):
         return reached
 
     def test_b67_the_one_in_front_is_there_with_any_number_of_rivals(self) -> None:
-        front = {"COLONNADE": (10, 2), "FIRE_LANES": (10, 2), "CISTERN": (9, 2), "LIONS_CHAIN": (9, 2)}
+        front = {"COLONNADE": (10, 2), "FIRE_LANES": (9, 2), "CISTERN": (9, 2), "LIONS_CHAIN": (9, 3)}
         front |= {"SINKING_FLOOR": (10, 2), "TROPHY_HALL": (10, 2)}
         counts = set()
         for won, stop in ((0, 0), (0, 1), (0, 2), (2, 6), (4, 3), (4, 4), (4, 5)):

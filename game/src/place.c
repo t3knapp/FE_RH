@@ -1,6 +1,7 @@
 /* Before a run's bout: who stands on which of our starting places (RUN.md, "The day between"). */
 
 #include "run.h"
+#include "moving.h"
 #include "bm.h"
 #include "bb.h"
 #include "bmmap.h"
@@ -139,6 +140,7 @@ static u8 Fight_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     struct PlaceProc * proc = Proc_Find(sProc_Place);
 
     proc->next = NEXT_FIGHT;
+    EndSubtitleHelp();
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -148,6 +150,7 @@ static u8 Trade_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     struct PlaceProc * proc = Proc_Find(sProc_Place);
 
     proc->next = NEXT_WHO;
+    EndSubtitleHelp();
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
@@ -159,7 +162,7 @@ static CONST_DATA struct MenuItemDef sCommands[] = {
 };
 
 static CONST_DATA struct MenuDef sMenu = {
-    .rect = { 1, 14, 11, 0 },
+    .rect = { 1, 12, 11, 0 },
     .menuItems = sCommands,
     .onHelpBox = MenuStdHelpBox,
 };
@@ -172,7 +175,12 @@ static void Place_Step(struct PlaceProc * proc)
         return;
 
     if (proc->next == NEXT_MENU)
+    {
         StartMenu(&sMenu, proc);
+
+        if (Moving_Rule() != 0)
+            StartSubtitleHelp(proc, GetStringFromIndex(Moving_Rule()));
+    }
     else if (proc->next == NEXT_FIGHT)
         Proc_Break(proc);
     else

@@ -171,7 +171,7 @@ def write_grounds(rom: Rom, symbols: dict[str, Symbol], tables: Table, terrains:
         for table, symbol in symbols.items():
             at = symbol.address + terrains[name]
             if table.startswith("TerrainTable_MovCost_") and "Fly" not in table and "cost" in entry:
-                rom.write(at, bytes([max(rom.read(at, 1)[0], entry["cost"])]))
+                rom.write(at, bytes([entry["cost"]]))
             elif table in ("TerrainTable_Def_Common", "TerrainTable_Res_Common") and "defense" in entry:
                 rom.write(at, bytes([entry["defense"]]))
             elif table == "TerrainTable_Avo_Common" and "avoid" in entry:

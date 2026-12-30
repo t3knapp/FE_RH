@@ -63,6 +63,9 @@ static bool IsLastRival(struct Unit * unit)
 {
     int i;
 
+    if (gBout.kind == BOUT_CAPTAIN)
+        return (unit->pCharacterData->attributes & CA_BOSS) != 0;
+
     for (i = FACTION_RED + 1; i <= FACTION_RED + STARTS_RED; i++)
         if (GetUnit(i) != unit && IsUp(GetUnit(i)))
             return FALSE;

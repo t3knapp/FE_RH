@@ -144,6 +144,15 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4a Arenas
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Fire lanes | A grate across the sand, and one still picture of flames | Vents in the floor, and flames that move |
+| Low ground and water | Flat brown and flat blue, with a few waves | Steps down into a pool, and water that moves |
+| The hole at the edge | Plain black | A broken rim, and depth below it |
+| The lion | A face on a tile. It never moves | A lion that prowls and leaps at whoever it bites, and a chain that shows how far it goes |
+| Winches | A small wheel on a tile | A wheel that turns |
+| What the floor sounds like | Sounds the game uses for traps and falling stone | A roar, a splash, a whoosh |
+
 ## 4b Bosses
 
 ## 4c Fighters and teams
