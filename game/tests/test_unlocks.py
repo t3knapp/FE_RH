@@ -296,7 +296,7 @@ class Locked(Unlocks, Packs):
 
 class FirstPages(Unlocks):
     def test_b38_a_closed_house_says_what_opens_it_and_how_far_that_is(self) -> None:
-        self.earlier(points=5)
+        self.earlier(points=5, told=(0xFFFFFFFF,) * 4)
         game = self.new_run()
         go_to(game, "Beastmaster")
         seen = wait_page(game)
@@ -454,9 +454,11 @@ class News(Unlocks):
         fight = BuildFight.start("first")
         self.addCleanup(fight.close)
         self.lose(fight)
-        for _ in range(30):
+        while fight.map_is_up():
             fight.press("A", 10)
             self.assertIsNone(page(fight))
+        fight.wait(100)
+        self.assertIsNone(page(fight))
         self.assertEqual(fight.known().points, 9)
 
 

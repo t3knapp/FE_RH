@@ -4,6 +4,7 @@
 #include "road.h"
 #include "classes.h"
 #include "crowd.h"
+#include "unlocks.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmsave.h"
@@ -37,7 +38,8 @@ static void Day_Open(ProcPtr proc)
         break;
 
     case STEP_CHANT:
-        Start_Chant(proc);
+        if (!Unlock_IsFirstRun())
+            Start_Chant(proc);
         break;
 
     case STEP_WON:
@@ -79,6 +81,19 @@ static void Day_Promotes(ProcPtr proc)
         Promote_Open(proc);
 }
 
+/* Before anything else, once a win is seen to: what it opened. And at the start of a run what is still untold. */
+static void Day_TellsNews(ProcPtr proc)
+{
+    if (gRun.step == STEP_HOUSE || (gRun.step > STEP_WON && gRun.step <= STEP_READY))
+        Unlocks_TellNews(proc);
+}
+
+static void Day_FirstChant(ProcPtr proc)
+{
+    if (gRun.step > STEP_WON && gRun.step <= STEP_READY && Start_ChantIsDue())
+        Start_Chant(proc);
+}
+
 static void Day_Next(ProcPtr proc)
 {
     if (gRun.step == STEP_READY)
@@ -104,6 +119,10 @@ static CONST_DATA struct ProcCmd sProc_Day[] = {
     PROC_NAME("DAY"),
     PROC_SLEEP(1),
 PROC_LABEL(0),
+    PROC_CALL(Day_TellsNews),
+    PROC_YIELD,
+    PROC_CALL(Day_FirstChant),
+    PROC_YIELD,
     PROC_CALL(Day_Promotes),
     PROC_YIELD,
     PROC_CALL(Day_Open),

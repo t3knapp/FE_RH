@@ -82,6 +82,7 @@ class WithRelics(Challenges):
         for pasts, yes in ((("SAILOR", "SOLDIER"), False), (("SAILOR", "SOLDIER", "DUELIST"), True)):
             with self.subTest(pasts):
                 fight = self.bout()
+                fight.noble_was("SOLDIER")  # beside Orsa the sailor and Kesh the duelist
                 for past in pasts:
                     fight.past(past)
                 self.does(fight, "THREE_PASTS", False)
@@ -97,7 +98,7 @@ class WithRelics(Challenges):
                 if shared:
                     fight.past("SAILOR", big=True)  # every axe reaches a second one
                 self.strike(fight)
-                fight.wait(200)
+                fight.wait(400)
                 self.does(fight, "TWO_AT_ONCE", yes)
 
     def test_b72_gleipnir_not_with_two_attacks(self) -> None:

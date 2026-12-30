@@ -1,6 +1,7 @@
 /* One bout: who stands where, and when it is over. */
 
 #include "run.h"
+#include "unlocks.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -255,6 +256,7 @@ static CONST_DATA EventListScr Scene_Free[] = {
     ASMC(Bout_Forget)
     TIP(MSG_FREE)
     FADI(16)
+    ASMC(Unlocks_TellEnd)
     MNTS(0)
     ENDA
 };
@@ -263,6 +265,7 @@ static CONST_DATA EventListScr Scene_Lost[] = {
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
     FADI(16)
+    ASMC(Unlocks_TellEnd)
     MNTS(0)
     ENDA
 };

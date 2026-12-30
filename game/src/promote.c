@@ -10,6 +10,7 @@
 #include "page.h"
 #include "power_words.h"
 #include "rest.h"
+#include "unlocks.h"
 #include "fontgrp.h"
 
 #define HEALTH_MOST 63
@@ -44,7 +45,7 @@ SCRATCH_DATA static struct Promotion sNow = { 0 };
 
 bool Class_IsOpen(int job)
 {
-    return TRUE;
+    return Unlock_IsOpen(LOCK_CLASS, job);
 }
 
 /* ---------------------------------------------------------------- what is due */
@@ -71,7 +72,8 @@ static int DueFor(struct Unit * unit, const struct Mate * mate)
         return unit->level >= SECOND_LEVEL ? DUE_SECOND : DUE_NOTHING;
 
     case 2:
-        return unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST ? DUE_LEGEND : DUE_NOTHING;
+        return unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST && Unlock_IsOpen(LOCK_LEGENDS, 0)
+            ? DUE_LEGEND : DUE_NOTHING;
     }
 
     return DUE_NOTHING;

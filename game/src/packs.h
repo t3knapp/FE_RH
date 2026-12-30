@@ -27,8 +27,9 @@ enum
     PACK_KINDS,
 };
 
-/* Whether this pack can turn up. Piece 5a decides: until there are unlocks, all do. */
+/* Whether this pack can turn up. unlocks.c knows. */
 bool Pack_IsOpen(int pack);
+void Pack_SayName(int pack); /* on a page */
 
 /* Fills gRest.packs and gRest.offers, by the odds after this fight, 1 to 8. */
 void Packs_Roll(int fight, int isElite);

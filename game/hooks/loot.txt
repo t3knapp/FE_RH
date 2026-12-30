@@ -22,6 +22,7 @@ listen acted Throw_Tells 60
 
 # loot_captain.c
 moment captain_finished # struct Unit * who had brought them down, or NULL: the player had them finished
+moment captain_spared   # the player let one go
 listen bout_begin Captain_BoutBegins 10
 listen fall Captain_PaysBack 10 # before the crowd has its say
 listen fall Captain_SeesFall 70

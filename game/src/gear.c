@@ -367,7 +367,7 @@ static bool Fits(int i, int tier, const struct Wish * wish)
     if (gWares[i].tier != tier || IsTaken(item, wish->taken, wish->count) || (wish->noBasics && i < BASICS))
         return FALSE;
 
-    if (Gear_KindOf(item) != GEAR_WEAPON)
+    if (Gear_KindOf(item) != GEAR_WEAPON || !Pack_IsOpen(gWares[i].pack))
         return FALSE;
 
     if (wish->unit != NULL)

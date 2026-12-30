@@ -9,6 +9,7 @@
 #include "page.h"
 #include "pasts.h"
 #include "road.h"
+#include "unlocks.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmlib.h"
@@ -128,8 +129,37 @@ static CONST_DATA struct Page sPagePasts = {
 
 /* At the start of a run: who the noble was */
 
+void Past_SayName(int past)
+{
+    Say(sPastNames[past]);
+}
+
+static void Start_Row(int row)
+{
+    SayColor(Unlock_IsOpen(LOCK_PAST, row + 1) ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
+    Past_SayName(row + 1);
+}
+
+/* Of one that is locked, what opens it and what two of them do */
+static void Start_About(int row)
+{
+    if (Unlock_IsOpen(LOCK_PAST, row + 1))
+    {
+        Pasts_About(row);
+        return;
+    }
+
+    Unlock_SayOpener(gLocks[Unlock_RowOf(LOCK_PAST, row + 1)].opener);
+    SayLine(1);
+    SayColor(TEXT_COLOR_SYSTEM_GRAY);
+    Say(sPastAbout[row + 1][0]);
+}
+
 static int Start_Pick(ProcPtr proc, int row)
 {
+    if (!Unlock_IsOpen(LOCK_PAST, row + 1))
+        return PAGE_REFUSES;
+
     Past_OfNoble(row + 1);
     return PAGE_CLOSES;
 }
@@ -137,8 +167,8 @@ static int Start_Pick(ProcPtr proc, int row)
 static CONST_DATA struct Page sPageStart = {
     .title = MSG_PAST_TITLE,
     .count = Pasts_Count,
-    .row = Pasts_Row,
-    .about = Pasts_About,
+    .row = Start_Row,
+    .about = Start_About,
     .pick = Start_Pick,
 };
 
@@ -242,6 +272,7 @@ enum
 {
     MORE_CHANTS,
     MORE_PASTS,
+    MORE_UNLOCKS,
     MORE,
 };
 
@@ -285,7 +316,8 @@ static void Team_Row(int row)
     }
 
     SayColor(TEXT_COLOR_SYSTEM_GOLD);
-    Say(row - Members() == MORE_CHANTS ? MSG_CHANTS_TITLE : MSG_PASTS_TITLE);
+    Say(row - Members() == MORE_CHANTS ? MSG_CHANTS_TITLE
+        : row - Members() == MORE_PASTS ? MSG_PASTS_TITLE : MSG_UNLOCKS_TITLE);
 }
 
 static void Team_About(int row)
@@ -296,6 +328,7 @@ static void Team_About(int row)
     if (unit == NULL)
     {
         Say(row - Members() == MORE_PASTS ? MSG_TEAM_PASTS_HELP
+            : row - Members() == MORE_UNLOCKS ? MSG_TEAM_UNLOCKS_HELP
             : Chant_Count() != 0 ? MSG_TEAM_CHANTS_HELP : MSG_TEAM_NO_CHANTS);
         return;
     }
@@ -337,6 +370,8 @@ static int Team_Pick(ProcPtr proc, int row)
         Deeds_Open(proc, unit);
     else if (row - Members() == MORE_PASTS)
         Page_Open(&sPagePasts, proc);
+    else if (row - Members() == MORE_UNLOCKS)
+        Unlocks_Read(proc);
     else if (Chant_Count() == 0)
         return PAGE_REFUSES;
     else

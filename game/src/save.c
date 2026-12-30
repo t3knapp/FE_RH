@@ -118,6 +118,12 @@ u8 Save_IsValidSuspend(int slot)
     return head.mark == RUN_MARK && head.shape == gRunShape;
 }
 
+/* Only at the title: brings back what is ours of the suspended fight, and nothing of the game's. */
+bool Save_LookAtRun(void)
+{
+    return IsValidSuspendSave(SAVE_ID_SUSPEND) && ReadRun(gSuspendSaveIdOffset);
+}
+
 /* ---------------------------------------------------------------- the record */
 
 static u8 * RecordAt(int copy)

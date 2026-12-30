@@ -72,6 +72,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     Crowd_Pay(SPARE_COSTS);
+    Tell_captain_spared(0);
 
     if (gSparedCount < MOST_SPARED)
     {

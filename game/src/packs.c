@@ -8,6 +8,7 @@
 #include "page.h"
 #include "rest.h"
 #include "run.h"
+#include "unlocks.h"
 #include "weapons.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -46,7 +47,12 @@ static CONST_DATA struct Theme sThemes[PACK_KINDS] = {
 
 bool Pack_IsOpen(int pack)
 {
-    return TRUE;
+    return Unlock_IsOpen(LOCK_PACK, pack);
+}
+
+void Pack_SayName(int pack)
+{
+    Say(sThemes[pack].name);
 }
 
 /* ---------------------------------------------------------------- rolling */
@@ -78,7 +84,7 @@ static bool IsWanted(const struct Ware * ware, int count)
 
 static bool Belongs(const struct Ware * ware, int pack, int tier, const u16 * things, int count)
 {
-    if (ware->tier != tier || (pack == PACK_JUNK_HEAP ? !IsJunk(ware) : ware->pack != pack))
+    if (ware->tier != tier || !Unlock_IsOpen(LOCK_ITEM, ware->item) || (pack == PACK_JUNK_HEAP ? !IsJunk(ware) : ware->pack != pack))
         return FALSE;
 
     return !IsIn(ware->item, things, count) && IsWanted(ware, count);
