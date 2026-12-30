@@ -44,7 +44,15 @@ TOUGH = {
     ("Favorite", 9): 1.6,
 }
 
-GRAZES, MISSES = TOUGH, {**TOUGH, ("Beast Pit", 3): 1.18}  # the same for hits that can miss
+GRAZES, MISSES = TOUGH, {
+    ("Beast Pit", 3): 1.18,
+    ("Collector", 3): 1.55,
+    ("Collector", 6): 1.73,
+    ("Twins", 6): 1.54,
+    ("Favorite", 6): 1.65,
+    ("Twins", 9): 1.52,
+    ("Favorite", 9): 1.63,
+}  # the same for hits that can miss
 
 
 def use(rule):

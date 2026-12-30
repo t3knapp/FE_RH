@@ -1,5 +1,7 @@
 # Weapon mastery
 
+> Played with grazes. What changes now that hits can miss: [MISS_SIMS.md](MISS_SIMS.md).
+
 2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion.** On 2026-12-29 Tyler answered "Kk sounds good" when asked whether a new class's weapon should start with some practice already, read as a yes to that. These results are without it, see [Fixes tried](#fixes-tried).
 
 **The rule tested:** after 3 fights with a kind of weapon, +2 damage with it. After 6, a perk too: swords +10 critical chance, lances +5 damage when hitting back, axes shove the rival one tile after the exchange (or unbalance them against something solid), bows ignore up to 3 defense. The sizes of the perks are guesses. Magic gets the +2 but has no perk yet.

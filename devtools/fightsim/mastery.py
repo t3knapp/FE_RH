@@ -39,7 +39,7 @@ BRINGS = {c["name"]: tuple(w.lower() for w in c["weapons"] if w != "Staff") for 
 # How tough the rivals of each fight are now that everyone has steel. From --tune
 TOUGH = (.62, .76, 1.42, 1.17, 1.48, 1.67, 1.4, 1.29, 1.58)
 
-GRAZES, MISSES = TOUGH, (.62, .76, 1.42, 1.17, 1.48, 1.67, 1.4, 1.29, 1.58)  # the same for hits that can miss
+GRAZES, MISSES = TOUGH, (.64, .83, 1.44, 1.23, 1.48, 1.67, 1.33, 1.26, 1.6)  # the same for hits that can miss. From --tune --rule misses
 RULES = {"grazes": None, "misses": Misses(), "misses, always possible": Misses(sure=False)}
 
 
@@ -376,7 +376,9 @@ def print_runs(pool, names, n, harder, first=0):
 chants.TEAMS |= {"bows": (("Archer", "Sniper", "Ranger", "Sniper"), ("Archer", "Ranger", "Sniper", "Ranger"), ("Archer", "Warrior", "Sniper", "Warrior"), None)}
 TEAMS = {"sword": "swords", "lance": "lances", "axe": "axes", "bow": "bows"}  # three who hold the weapon, and one of any kind
 chants.TOUGH["bows"] = (1.21, 1.65, 1.52)  # from chants.even_out
-PERKS = [{kind: chants.TOUGH[kind] for kind in TEAMS.values()} for _ in range(2)]  # with grazes, and with misses
+# How tough rivals are for these teams, with grazes and with misses. * Only PLACES were evened out for misses
+PERKS = ({kind: chants.TOUGH[kind] for kind in TEAMS.values()},
+         {"swords": (1.33, 1.61, 1.52), "lances": (1.21, 1.52, 1.33), "axes": (1.15, 1.46, 1.33), "bows": (1.21, 1.55, 1.46)})
 PLACES = (5, 7)  # fights 6 and 9. The stand-in gear there is about steel already
 
 
