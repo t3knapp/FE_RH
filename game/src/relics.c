@@ -161,6 +161,12 @@ void Relics_SeeStrike(struct Strike * strike)
 {
     struct Fighter * fighter = Fighter_Of(strike->to);
 
+    /* Only the first strike has all the roar in it. If that misses, the second is a plain one and costs nothing. */
+    int isAllIn = gArms.allIn && strike->item == ITEM_LIGHT_IVALDI && !strike->hittingBack;
+
+    if (isAllIn)
+        gArms.allIn = FALSE;
+
     if (!strike->landed)
         return;
 
@@ -194,9 +200,8 @@ void Relics_SeeStrike(struct Strike * strike)
         break;
 
     case ITEM_LIGHT_IVALDI:
-        if (gArms.allIn && !strike->hittingBack)
+        if (isAllIn)
         {
-            gArms.allIn = FALSE;
             gArms.gaveAll = TRUE;
             Crowd_Cheer(-gCrowd.roar);
         }

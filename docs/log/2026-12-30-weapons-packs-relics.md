@@ -11,6 +11,8 @@ Piece 3c of [BUILD_PLAN.md](../BUILD_PLAN.md): B96 and B97.
 - **Looted iron** has at most 10 uses left.
 - All 90 weapons were played in the battle picture, near and far and with a critical. Nothing got stuck, and each looked right.
 
+- **Found by the review, fixed:** Ivaldi took the roar for a plain second strike. Elites paid relics at the next circuit's odds. A disarmed rival, or the Collector, could walk off with your relic for good.
+
 ## Good to know
 
 - `gWares` in `gear.c` says which pack and tier an item belongs to. Add new items there.
@@ -22,6 +24,6 @@ Piece 3c of [BUILD_PLAN.md](../BUILD_PLAN.md): B96 and B97.
 
 ## What is next
 
-- 3d makes the charms and consumables work. 3a adds Sieglinde's rule.
+- 3d makes the charms and consumables work. 3a adds Sieglinde's rule, and 3e has to ask `Relic_CountsTwice` for Vidofnir.
 - Nothing here is simulated. The strongest suspects are Show-Offs on a Hero, and mending weapons from the Junk Heap.
 - Tyler's rows are in [QUESTIONS.md](../QUESTIONS.md) under 3c.

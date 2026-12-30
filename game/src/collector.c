@@ -6,6 +6,7 @@
 #include "crowd.h"
 #include "run.h"
 #include "road.h"
+#include "relics.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmbattle.h"
@@ -261,6 +262,12 @@ void Collector_BoutEnds(void)
 
 /* ------------------------------------------------------------------------------------------- what they do */
 
+/* A relic stays with the team, so it is nothing for a case. */
+static s8 IsForShow(int item)
+{
+    return IsWeapon(item) && !Relic_Is(item);
+}
+
 /* The nearest weapon that they can reach comes before anything else. */
 void Collector_Wants(struct Errand * errand)
 {
@@ -273,7 +280,7 @@ void Collector_Wants(struct Errand * errand)
     {
         int x = gSand[i].x, y = gSand[i].y;
 
-        if (gSand[i].item == 0 || !IsWeapon(gSand[i].item) || !Rival_CanStopAt(errand->unit, x, y))
+        if (gSand[i].item == 0 || !IsForShow(gSand[i].item) || !Rival_CanStopAt(errand->unit, x, y))
             continue;
 
         if (errand->found && gBmMapMovement[y][x] >= nearest)
@@ -295,7 +302,7 @@ void Collector_SeesMoveEnd(struct SandEnd * end)
     struct OnSand * thing = end->thing;
     int item = thing->item;
 
-    if (collector == NULL || !IsWeapon(item))
+    if (collector == NULL || !IsForShow(item))
         return;
 
     if (end->unit == collector)

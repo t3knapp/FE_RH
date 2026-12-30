@@ -204,7 +204,8 @@ static int RollRelic(void)
 
 void Packs_Roll(int fight, int isElite)
 {
-    int i, j, pack, relic = 0, circuit = CIRCUIT_OF(fight) - 1;
+    int i, j, pack, relic = 0;
+    int circuit = CIRCUIT_OF(gRest.after) - 1; /* not of the fight that it rolls as */
 
     Rest_Dice(ROLL_REWARD, 0);
 
