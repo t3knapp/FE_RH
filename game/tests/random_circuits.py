@@ -2,7 +2,9 @@
 """Whole circuits played by chance, from the first screen of a run to the first turn behind the first big bout. Looks
 for freezes, and adds up money, gear, wounds and levels on the way. Every join from the second on runs this.
 
-FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py [how many, 20] [the first seed, 0]
+FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py [how many, 20] [the first seed, 0] [late]
+
+late: the second and the third circuit in place of the first, with a team that has classes, legends, relics and charms.
 
 Rivals are weakened, or hardly any circuit would be won this way. Every fifth one has them at full strength. Needs a
 finished build.
@@ -17,17 +19,28 @@ from concurrent.futures import ProcessPoolExecutor
 from building import EPITHETS, dress_up
 from fighting import Fight
 from keeping import CLAWS, claws, kind_of
-from random_fights import Oddity, Player
-from resting import page
+from random_fights import CHARMS, CONSUMABLES, Oddity, Player
+from resting import item, page
+from test_classes import WEAPONS
 
 from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
-PURSE = 3
-ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir
-CHARMS = range(0xDE, 0xEC)  # everything else that can be had so far is a weapon or a staff
+PURSES = (3, 5, 7)  # by circuit
 MOST_PRESSES = 1500  # on all screens between two bouts
 LAST_WORDS = ("Go on", "That's everyone")
+RELIC_OF = {
+    item(WEAPONS[kind]): [item(name) for name in names]
+    for kind, names in {
+        "Sword": ("SWORD_AUDHULMA", "SWORD_SIEGLINDE"),
+        "Lance": ("LANCE_SIEGMUND", "LANCE_VIDOFNIR"),
+        "Axe": ("AXE_GARM",),
+        "Bow": ("BOW_NIDHOGG",),
+        "Anima": ("ANIMA_EXCALIBUR",),
+        "Light": ("LIGHT_IVALDI",),
+        "Dark": ("DARK_GLEIPNIR",),
+    }.items()
+}
 
 Things = Counter[tuple[int, int]]  # which and its uses, and how many
 
@@ -85,13 +98,14 @@ class Journey(Fight):
 class Traveller(Player):
     game: Journey
 
-    def __init__(self, seed: int) -> None:
+    def __init__(self, seed: int, late: bool = False) -> None:
         self.seed = seed
+        self.start = 3 + 3 * (seed % 2) if late else 0
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
         self.game = Journey()
         self.game.wait(TITLE)
-        self.game.start_run(seed + 1)
+        self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
 
     def switch_off(self) -> None:
         """And on again. Nothing is lost, and nothing is there twice."""
@@ -140,11 +154,12 @@ class Traveller(Player):
         if not 1 <= len(team) <= 4 or len({u.person for u in team}) != len(team):
             raise Oddity(f"a team of {team}")
         for u in team:
-            tools = sum(item in ITEMS for item, _ in u.items)
-            charms = sum(item in CHARMS for item, _ in u.items)
-            if kind_of(u.job) and [item for item, _ in u.items] != [claws(kind_of(u.job))]:
+            carried = [item for item, _ in u.items]
+            tools, charms = (sum(item in kind.values() for item in carried) for kind in (CONSUMABLES, CHARMS))
+            most = 3 if CHARMS["BIG_BELT"] in carried else 2
+            if kind_of(u.job) and carried != [claws(kind_of(u.job))]:
                 raise Oddity(f"{u} carries {u.items}")
-            if tools > 1 or charms > 1 or len(u.items) - tools - charms > 2 or not u.items:
+            if tools > 1 or charms > 1 or len(carried) - tools - charms > most or not carried:
                 raise Oddity(f"{u} carries {u.items}")
 
     def weaken(self) -> None:
@@ -188,6 +203,16 @@ class Traveller(Player):
             if game.level(new.slot) != level + gains:
                 raise Oddity(f"{new} went from level {level} to {game.level(new.slot)}")
 
+    def arm(self) -> None:
+        """A strong build for everyone, once: a relic for whoever can use one, a consumable and a charm"""
+        self.classes()
+        for u in list(self.game.units("blue")):
+            relics = [RELIC_OF[thing] for thing, _ in u.items if thing in RELIC_OF]
+            if relics:
+                self.game.write(self.game.unit_address_of(u.slot) + 30, bytes([self.dice.choice(relics[0]), 0xFF]))
+        self.fill_the_hands()
+        dress_up(self.game, self.dice)
+
     def play(self) -> str:
         game = self.game
         while True:
@@ -195,8 +220,10 @@ class Traveller(Player):
             game.wait_for_turn()
             if self.seed % 4:
                 game.animations_off()
-            if game.won == 3:
+            if game.won == self.start + 3:
                 return f"through, with {len(list(game.units('blue')))} of ours"
+            if self.start and game.won == self.start:
+                self.arm()
             if self.seed % 5:
                 self.weaken()
             if self.seed % 3 == 0:
@@ -205,10 +232,12 @@ class Traveller(Player):
             self.seen[f"bouts for the {HOUSES[game.run()[7]]}"] += 1
             coins, number = game.coins, game.won + 1
             ending = self.bout()
+            if number == 9 and ending == "FREE":
+                return "free"
             if ending != "BOUT_WON":
                 break
             tickets = 12 in game.read(game.place("gChants"), 3)  # Season Tickets
-            if (game.won, game.coins) != (number, coins + PURSE + game.roar * (1 + tickets)):
+            if (game.won, game.coins) != (number, coins + PURSES[(number - 1) // 3] + game.roar * (1 + tickets)):
                 raise Oddity(f"bout {number} with {coins} coins and {game.roar} roar: {game.won}, {game.coins}")
             self.rest()
             self.seen["bouts with everyone's deeds counted"] += 1
@@ -228,8 +257,8 @@ class Traveller(Player):
         return f"{ending} in bout {number}"
 
 
-def circuit(seed: int) -> tuple[int, str, bool, Counter[str]]:
-    player = Traveller(seed)
+def circuit(seed: int, late: bool = False) -> tuple[int, str, bool, Counter[str]]:
+    player = Traveller(seed, late)
     try:
         return seed, player.play(), True, player.seen
     except (Oddity, AssertionError) as wrong:
@@ -242,10 +271,11 @@ def circuit(seed: int) -> tuple[int, str, bool, Counter[str]]:
 def main() -> None:
     count = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    late = "late" in sys.argv
     seen: Counter[str] = Counter()
     fine = True
     with ProcessPoolExecutor(4) as pool:
-        for seed, ending, good, did in pool.map(circuit, range(first, first + count)):
+        for seed, ending, good, did in pool.map(circuit, range(first, first + count), [late] * count):
             print(f"{'ok    ' if good else 'FAILED'} {seed}: {ending}", flush=True)
             seen += did
             fine &= good

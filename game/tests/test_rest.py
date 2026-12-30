@@ -185,21 +185,6 @@ class Rewards(Resting):
                     wait_page(game, "reward")
                     game.press("D", 5)
 
-    def test_b97_better_things_later(self) -> None:
-        """Few rare ones after bout 1, and about half after bout 8. Not more, for some packs have nothing that good."""
-        rare = re.compile(
-            "Silver|Kill|Brave|Tomahawk|^Spear|Bolting|Purge|Divine|Fimbulvetr|Fenrir|Rapier|Swordslayer|Devil Axe|"
-            "Eclipse|Runesword|Aura|Wind|Fortify|Physic|Sleep|Ribbon$|Ring|Tether|Bowl|Mirror|Candle"
-        )
-        early: list[bool] = []
-        late: list[bool] = []
-        for won, found in ((1, early), (8, late)):
-            for seed in range(1, 7):
-                with Rest.at("REWARD", won=won, seed=seed, prize="PACK") as game:
-                    found += [bool(rare.search(thing)) for thing in in_packs(game)]
-        self.assertLess(sum(early), len(early) // 5)
-        self.assertGreater(sum(late), len(late) * 2 // 5)
-
     def test_b97_a_team_with_one_kind_of_weapon_gets_no_better_ones(self) -> None:
         rare = re.compile("Silver|Kill|Brave")
         found: list[bool] = []

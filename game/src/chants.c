@@ -5,6 +5,7 @@
 #include "chants_own.h"
 #include "builds.h"
 #include "gear.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmmind.h"
 #include "ctc.h"
@@ -128,6 +129,10 @@ int Chants_EncoreCosts(struct Unit * unit)
 void Chants_Acted(ProcPtr proc)
 {
     if (gChants.encored == 0 || gActiveUnit->index != gChants.encored)
+        return;
+
+    /* They can still attack, and come here again */
+    if (Trick_IsFree(gActiveUnit))
         return;
 
     switch (gActionData.unitActionType)

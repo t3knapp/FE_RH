@@ -7,7 +7,7 @@ from keeping import BIG, KINDS, claws, diet, feed, kind_of, mate, tier
 from resting import Page, Rest, all_rows, go_to, hold, item, pick, rack, set_coins, wait_page
 from test_run import RunTest
 
-from game import TITLE, Game, constant
+from game import HOUSES, TITLE, Game, constant
 
 SWORD, LANCE, AXE = 0x03, 0x16, 0x20
 LEVEL = 8  # in struct Unit
@@ -210,6 +210,12 @@ class Meals(Keeper):
                 wait_page(self.game, "Who takes")
             self.assertEqual([len(u.items) for u in self.game.units("blue")], [1, 1, 1], name)
             self.game.close()
+
+    def test_b50_the_tall_plume_is_for_whoever_feeds(self) -> None:
+        game = self.rest()
+        for house, fits in ("BEASTMASTER", True), ("WARLORD", False):
+            game.write(game.place("gRun") + 7, bytes([HOUSES.index(house)]))
+            self.assertEqual(bool(game.call("Charm_Fits", item("TALL_PLUME"))), fits, house)
 
     def test_b63_claws_are_nothing_to_move_or_mend(self) -> None:
         game = self.rest("SHOP")

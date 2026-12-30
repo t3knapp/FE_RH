@@ -10,7 +10,7 @@ import random
 import struct
 from dataclasses import dataclass
 
-from game import CHARACTER, Game, constant, symbol
+from game import CHARACTER, Game, constant, names, symbol
 
 ACTOR, TARGET = "gBattleActor", "gBattleTarget"
 FIGHTER = 16  # bytes in struct Fighter
@@ -95,8 +95,8 @@ class Fight(Game):
         return frozenset(name for name, (_, at, bit, size) in TROUBLES.items() if fighter[at] >> bit & (1 << size) - 1)
 
     def call(self, function: str, *numbers: int) -> int:
-        """Call one of our own functions, for what a script can't bring about. The game's routine for one frame is
-        swapped for a few steps that do it. Says what the function answered."""
+        """Call a function of ours or of the game, for what a script can't bring about. The game's routine for one frame
+        is swapped for a few steps that do it. Says what the function answered."""
         code, data, main = 0x0203FF00, 0x0203FF40, symbol("gMainCallback")
         assert not any(self.read(code, 0x80)), "this memory should be free"
         old = self.u32(main)
@@ -105,7 +105,7 @@ class Fight(Game):
         steps = [0xB510, 0x4C09, 0x6820, 0x6861, 0x68A2, 0x68E3, 0x6924, 0xF000, 0xF808, 0x4C05, 0x6160, 0x69A0]
         steps += [0x69E1, 0x6001, 0xBC10, 0xBC02, 0x4708, 0x4720, 0, 0]
         four = (*numbers, 0, 0, 0, 0)[:4]
-        self.write(data, struct.pack("<8I", *four, self.place(function) | 1, 0, main, old))
+        self.write(data, struct.pack("<8I", *four, routine(function) | 1, 0, main, old))
         self.write(code, struct.pack("<20HI", *steps, data))
         self.write(main, struct.pack("<I", code | 1))
         for _ in range(60):  # some take more than one frame
@@ -177,6 +177,11 @@ class Fight(Game):
             self.press("A", 4)
         self.dice(*dice)
         self.wait_for_turn()
+
+
+def routine(name: str) -> int:
+    """One of ours, or else the game's."""
+    return names()["places"].get(name) or symbol(name)
 
 
 def seeds(strikes: tuple[str, ...]) -> tuple[int, int, int]:

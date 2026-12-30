@@ -4,6 +4,7 @@
 #include "powers.h"
 #include "beasts.h"
 #include "houses.h"
+#include "charms.h"
 #include "floor.h"
 #include "relics.h"
 #include "bm.h"
@@ -227,22 +228,26 @@ void Reach_FromHere(struct Unit * unit, int reach)
 
 /* ----------------------------------------------------------------------------------------------- riding on */
 
-bool Power_GoesOn(ProcPtr proc)
+/* An Assassin has earned another turn. Before anyone else goes on, because gActiveUnit is somebody else after that. */
+void Again_GoesOn(struct GoesOn * ask)
 {
     if (Power_GoesAgain()) /* the player picks whom to move next, as after an encore */
-        return FALSE;
+        ask->isOver = TRUE;
+}
+
+void Ride_GoesOn(struct GoesOn * ask)
+{
+    if (ask->goesOn || ask->isOver)
+        return;
 
     if (gActionData.unitActionType != UNIT_ACTION_COMBAT || !Is_OurPerson(gActiveUnit) || !Is_OnSand(gActiveUnit)
         || (gActiveUnit->state & (US_HAS_MOVED | US_BIT16)) || !Power_Has(gActiveUnit, JOB_PALADIN))
-        return FALSE;
-
-    if (ShouldCallEndEvent())
-        return FALSE;
+        return;
 
     gActionData.moveCount = 0; /* their full distance, however far they came */
 
     if (!CanUnitMove())
-        return FALSE;
+        return;
 
     gPowers.rodeFrom = Power_IsLegend(gActiveUnit, JOB_PALADIN) ? gActionData.targetIndex : 0;
 
@@ -253,9 +258,8 @@ bool Power_GoesOn(ProcPtr proc)
     EndAllMus();
     StartMu(gActiveUnit);
     SetAutoMuDefaultFacing();
-    Proc_Goto(proc, 1);
-
-    return TRUE;
+    Proc_Goto(ask->proc, 1);
+    ask->goesOn = TRUE;
 }
 
 static bool HasSecondAttack(void)

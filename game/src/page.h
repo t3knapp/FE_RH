@@ -48,7 +48,7 @@ void SayLine(int line);
 void SayColor(int color);
 void SayAt(int x);        /* go on this many dots from the left */
 void Say(int message);    /* its first line */
-void SaySecond(int message);
+void SaySecond(int message); /* its second line, if it has one */
 void SayNumber(int number);
 void SayItem(int item);  /* its picture, if at the start of a row, and its name */
 void SayPrice(int coins); /* at the end of a row */

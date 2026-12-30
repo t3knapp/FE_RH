@@ -7,20 +7,23 @@ It half knows what it does: it walks people somewhere and picks any command. In 
 now and then switches off. Every fourth fight has battle animations on. Of every three, one is with an Enchanter and a
 Hexer, and one a strong team's against the Collector. Every second one gives the team pasts, names, practice and
 Chants, and two of every four classes, half of them legends. In one of every five
-the others are beasts, and one of the three houses is on. Needs a finished build.
+the others are beasts, and one of the three houses is on. Everyone who isn't a beast carries a consumable and a charm.
+Needs a finished build.
 """
 
 import random
 import sys
+import tomllib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 from building import dress_up
 from fighting import Fight
 from keeping import BIG, FORMS, KINDS, TROUBLES, claws, feed
 from test_classes import CLASSES, MATE, MATES, START, WEAPONS, job
 
-from game import DEAD, HOUSES, MOVED, constant, names, symbol
+from game import DEAD, HOUSES, MOVED, UNIT, constant, names, symbol
 
 GONE = DEAD | 0x1 | 0x8 | 0x20  # dead, hidden, not on the sand, carried
 MOST_TURNS = 25
@@ -40,7 +43,15 @@ LIKED = (
     "Raise",
     "Get up",
     "Element",
+    "Item",
+    "Swap",
 )
+TABLES = Path(__file__).parent.parent / "tables"
+CONSUMABLES, CHARMS = (
+    {name: row["slot"] for name, row in tomllib.loads((TABLES / file).read_text())["item"].items()}
+    for file in ("consumables.toml", "charms.toml")
+)
+CONSUMABLES["VULNERARY"] = 0x6C  # the original's
 
 
 class Oddity(Exception):
@@ -66,6 +77,7 @@ class Player:
         self.game.write(self.game.place("gRun") + 7, bytes([self.dice.randrange(1, 4)]))
         if seed % 5 == 1:
             self.pack()
+        self.fill_the_hands()
 
     def classes(self) -> None:
         """Everyone has promoted along a way of their own."""
@@ -111,8 +123,16 @@ class Player:
                 stone=dice.random() < 0.3,
             )
 
+    def fill_the_hands(self) -> None:
+        for unit in self.game.units("blue"):
+            things = [self.dice.choice(list(CONSUMABLES.values())), self.dice.choice(list(CHARMS.values()))]
+            at = symbol("gUnitArrayBlue") + (unit.slot - 1) * UNIT + 30
+            for i, thing in enumerate(things, start=len(unit.items)):
+                if i < 5:
+                    self.game.write(at + 2 * i, bytes([thing, 1]))
+
     def over(self) -> bool:
-        return self.game.message.startswith("BOUT_")
+        return self.game.message.startswith("BOUT_") or self.game.message == "FREE"
 
     def look(self) -> None:
         """What must hold whenever it is our turn."""

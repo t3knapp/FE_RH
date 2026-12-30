@@ -1,6 +1,7 @@
 /* Eating in a fight: off the sand, and out of the noble's hands. docs/arena/HOUSES.md */
 
 #include "beasts.h"
+#include "consumables.h"
 #include "houses.h"
 #include "loot.h"
 #include "powers.h"
@@ -125,11 +126,12 @@ static bool IsMedicine(int item)
 
 static bool IsFor(struct Unit * unit, int item)
 {
-    if (!Is_OurBeast(unit) || !Is_OnSand(unit)
-        || RECT_DISTANCE(unit->xPos, unit->yPos, gActiveUnit->xPos, gActiveUnit->yPos) != 1)
+    if (!Is_OurBeast(unit) || !Is_OnSand(unit) || !Charm_Reaches(gActiveUnit, unit->xPos, unit->yPos))
         return FALSE;
 
-    return Beast_CanEat(item) || (IsMedicine(item) && unit->curHP < unit->maxHP);
+    /* Medicine is an item, and a hand that has done its work holds no second one */
+    return Beast_CanEat(item)
+        || (IsMedicine(item) && unit->curHP < unit->maxHP && !(*Charm_NotesOf(gActiveUnit) & HAND_BUSY));
 }
 
 static void ListFor(int item)
@@ -186,6 +188,7 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
     struct Unit * unit = GetUnit(target->uid);
     int item = gActiveUnit->items[sSlot];
     int amount = A_Third(unit->maxHP);
+    bool isFree = ITEM_INDEX(item) == ITEM_RAW_STEAK;
 
     gActionData.unitActionType = UNIT_ACTION_WAIT;
 
@@ -201,12 +204,19 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
 
         if (ITEM_INDEX(item) == ITEM_ELIXIR)
             amount = unit->maxHP;
+        if (isFree)
+            amount = (unit->maxHP + 1) / 2;
+        else if (Charm_HasSpareHand(gActiveUnit))
+        {
+            Charm_UseSpareHand(gActiveUnit);
+            isFree = TRUE;
+        }
     }
 
-    if (ITEM_INDEX(item) == ITEM_RAW_STEAK)
+    if (isFree)
     {
-        /* free: the menu comes back */
-        unit->curHP += (unit->maxHP + 1) / 2;
+        /* the menu comes back */
+        unit->curHP += amount;
         if (unit->curHP > unit->maxHP)
             unit->curHP = unit->maxHP;
 

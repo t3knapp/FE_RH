@@ -60,10 +60,6 @@ bool Power_IsNeverHitBack(struct Unit * unit);
 /* Until it is called with NULL, how far a weapon reaches is asked for this one. A Sniper's bow goes further. */
 void Reach_Of(struct Unit * unit);
 
-/* Someone of ours is done. An Assassin may have earned another turn, and that is seen to here. TRUE if a Paladin moves
-   again: the player's turn has jumped there. */
-bool Power_GoesOn(ProcPtr proc);
-
 /* Takes the one a riding Paladin has attacked off the game's list of targets. */
 void Power_RidesPast(struct Unit * unit);
 

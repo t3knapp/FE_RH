@@ -152,6 +152,7 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
     blow->alwaysHits = FALSE;
     blow->paidCrit = FALSE;
     blow->halved = FALSE;
+    blow->sharer = 0;
     blow->times = 2;
     blow->endures = FALSE;
     blow->already = sLanded[SIDE(from)];
@@ -196,8 +197,8 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 {
     struct Blow blow;
     struct Strike * strike;
-    int hpBefore = to->unit.curHP;
-    int full = 0;
+    int hpBefore = to->unit.curHP, item = ITEM_INDEX(from->weapon); /* it may break */
+    int full = 0, shared = 0;
     int element = ELEMENT_NONE;
     s8 landed, crit = FALSE, unbalances, endured = FALSE;
 
@@ -225,6 +226,9 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
             gBattleStats.damage = BATTLE_MAX_DAMAGE;
 
         full = gBattleStats.damage;
+
+        if (blow.sharer != 0)
+            shared = (crit ? blow.damage * blow.times : blow.damage) - full;
 
         if (blow.endures && full >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
         {
@@ -278,12 +282,14 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         strike->paidCrit = blow.paidCrit;
         strike->hittingBack = from == &gBattleTarget;
         strike->felled = to->unit.curHP == 0;
+        strike->item = item;
         strike->element = element;
         strike->endured = endured;
-        strike->item = GetItemIndex(from->weaponBefore);
         strike->full = full;
         strike->fromHealth = from->unit.curHP;
         strike->toHealth = hpBefore;
+        strike->sharer = landed ? blow.sharer : 0;
+        strike->shared = shared;
         strike->first = from == &gBattleActor && gSecondStrike.count == 1;
         strike->already = blow.already;
     }
@@ -382,6 +388,18 @@ static void AllStrikes(void)
     gBattleHitIterator->info |= BATTLE_HIT_INFO_END;
 }
 
+static s8 MayAnswer(void)
+{
+    struct Answer answer;
+
+    answer.unit = &gBattleTarget;
+    answer.by = &gBattleActor;
+    answer.no = FALSE;
+    Tell_answer(&answer);
+
+    return !answer.no;
+}
+
 void Rules_Exchange(struct Unit * actor, struct Unit * target)
 {
     struct Fighter actorBefore, targetBefore;
@@ -427,7 +445,7 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     actorNow->braced = FALSE;
 
     if (targetNow != NULL && ((targetNow->hasHitBack && !always) || targetNow->offBalance
-        || Power_IsNeverHitBack(actor) || Beast_IsNotHitBack(&gBattleActor, &gBattleTarget)))
+        || Power_IsNeverHitBack(actor) || !MayAnswer() || Beast_IsNotHitBack(&gBattleActor, &gBattleTarget)))
     {
         gBattleTarget.weapon = 0;
         gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */

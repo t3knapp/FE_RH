@@ -36,6 +36,9 @@ Elite pack
 ## PRIZE_CONSUMABLES
 Consumables
 
+## PRIZE_CHARM
+A charm
+
 ## BOSS_COLLECTOR
 The Collector
 

@@ -440,6 +440,27 @@ class Eating(BeastFight):
         self.assertIn("Wait", game.menu())
         game.screenshot("steak")
 
+    def test_b49_a_spare_hand_gives_the_first_medicine_for_free(self) -> None:
+        game = self.begin(wick=AT, lord=(2, 4), rival=(12, 2))
+        self.beast("wick", "Spider")
+        game.set("wick", health=10)
+        things = bytes([constant("ITEM_VULNERARY"), 3, constant("ITEM_SPARE_HAND"), 1])
+        game.write(game.unit_address("lord") + 30, things.ljust(10, b"\0"))
+        self.hand(0, AT, ends=False)
+        self.assertEqual((self.health("wick"), game.unit("lord").items[0][1]), (24, 2))
+        self.assertFalse(game.unit("lord").state & 2, "the noble can still act")
+        self.assertIn("Wait", game.menu())
+        self.assertNotIn("Feed", game.menu(), "no second item in the same turn")
+
+    def test_b49_a_tall_plume_feeds_across_a_corner(self) -> None:
+        game = self.begin(wick=(3, 5), lord=(2, 4), rival=(12, 2))
+        self.beast("wick", "Spider")
+        game.set("wick", health=10)
+        things = bytes([constant("ITEM_VULNERARY"), 3, constant("ITEM_TALL_PLUME"), 1])
+        game.write(game.unit_address("lord") + 30, things.ljust(10, b"\0"))
+        self.hand(0, (3, 5))
+        self.assertEqual(self.health("wick"), 24)
+
     def test_b65_eating_in_a_fight_changes_no_form(self) -> None:
         game = self.begin(wick=(2, 4), rival=(12, 2))
         self.beast("wick", "Hound", forms=("LEECH",))

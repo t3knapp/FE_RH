@@ -3,6 +3,7 @@
 
 #include "beasts.h"
 #include "builds.h"
+#include "charms.h"
 #include "powers.h"
 #include "trouble.h"
 #include "bmitem.h"
@@ -213,7 +214,7 @@ void Beasts_ShortenSteps(struct Steps * steps)
         struct Unit * unit = GetUnit(i);
 
         if (Is_OurBeast(unit) && Beast_KindOf(unit) == BEAST_SPIDER && Is_OnSand(unit)
-            && Is_Beside(unit, steps->unit->xPos, steps->unit->yPos))
+            && Charm_Reaches(unit, steps->unit->xPos, steps->unit->yPos))
         {
             steps->movement = steps->movement > SPIDER_STEPS ? steps->movement - SPIDER_STEPS : 0;
             return;

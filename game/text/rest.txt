@@ -91,12 +91,6 @@ Gone for good, with their gear.
 Choose your reward
 ## REWARD_AND
 , 
-## REWARD_FOR
- for 
-## REWARD_MIGHT
-, might 
-## REWARD_ANYONE
- for anyone
 ## REWARD_ONE
 A long lesson for one
 ## REWARD_ONE_HELP
@@ -129,3 +123,7 @@ One of three packs with a theme.
 Consumables
 ## NAME_PRIZE_KIT_HELP
 A Vulnerary, and more with it.
+## NAME_PRIZE_CHARM
+A charm
+## NAME_PRIZE_CHARM_HELP
+One of three. It never breaks.

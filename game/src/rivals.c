@@ -2,6 +2,7 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "charms.h"
 #include "trouble.h"
 #include "bmidoten.h"
 #include "bmitem.h"
@@ -171,7 +172,8 @@ static bool8 InRange(struct Unit * target, int x, int y, int item)
 {
     int distance = RECT_DISTANCE(target->xPos, target->yPos, x, y);
 
-    return distance >= GetItemMinRange(item) && distance <= GetItemMaxRange(item);
+    return distance >= GetItemMinRange(item) && distance <= GetItemMaxRange(item)
+        && !Smoke_Stops(item, x, y, target->xPos, target->yPos);
 }
 
 /* What one of ours being off balance is worth to a rival who is still to act. */

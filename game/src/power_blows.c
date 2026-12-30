@@ -1,6 +1,7 @@
 /* What class powers do to the numbers of a blow. docs/arena/classes/classes.md has the rules. */
 
 #include "powers.h"
+#include "charms.h"
 #include "crowd.h"
 #include "trouble.h"
 #include "bmitem.h"
@@ -34,11 +35,6 @@ bool Is_OnSand(struct Unit * unit)
 {
     return unit != NULL && UNIT_IS_VALID(unit) && unit->curHP != 0
         && !(unit->state & (US_DEAD | US_NOT_DEPLOYED | US_RESCUED));
-}
-
-bool Is_Beside(struct Unit * helper, int x, int y)
-{
-    return RECT_DISTANCE(helper->xPos, helper->yPos, x, y) == 1;
 }
 
 /* Someone in this blow stands where the battle says, and may not have walked there yet. */
@@ -78,7 +74,7 @@ static int Cover(struct Unit * unit)
     {
         struct Unit * mate = GetUnit(i);
 
-        if (!Is_OnSand(mate) || mate->index == unit->index || !Is_Beside(mate, unit->xPos, unit->yPos))
+        if (!Is_OnSand(mate) || mate->index == unit->index || !Charm_Reaches(mate, unit->xPos, unit->yPos))
             continue;
 
         if (Power_IsLegend(mate, JOB_GENERAL))
@@ -103,7 +99,7 @@ static bool HasValkyrie(struct Unit * unit)
 
         if (Is_OnSand(mate) && mate->index != unit->index
             && (Power_IsLegend(mate, JOB_VALKYRIE)
-                || (Is_Beside(mate, unit->xPos, unit->yPos) && Power_Has(mate, JOB_VALKYRIE))))
+                || (Charm_Reaches(mate, unit->xPos, unit->yPos) && Power_Has(mate, JOB_VALKYRIE))))
             return TRUE;
     }
 

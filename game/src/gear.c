@@ -2,6 +2,7 @@
 
 #include "gear.h"
 #include "beasts.h"
+#include "consumables.h"
 #include "packs.h"
 #include "rest.h"
 #include "run.h"
@@ -18,9 +19,12 @@ int Gear_KindOf(int item)
     return GetItemAttributes(item) & IA_UNBREAKABLE ? GEAR_CHARM : GEAR_ITEM;
 }
 
-int Gear_Room(int kind)
+int Gear_RoomOf(struct Unit * unit, int kind)
 {
-    return kind == GEAR_WEAPON ? 2 : 1;
+    if (kind != GEAR_WEAPON)
+        return 1;
+
+    return Charm_Has(unit, ITEM_BIG_BELT) ? 3 : 2;
 }
 
 int Gear_Held(struct Unit * unit, int kind)
@@ -52,6 +56,9 @@ bool Gear_TeamCanUse(int item)
 {
     int i;
 
+    if (Gear_KindOf(item) == GEAR_CHARM)
+        return Charm_Fits(item);
+
     for (i = 0; i < Team_Size(); i++)
         if (Gear_CanUse(Team_Get(i), item))
             return TRUE;
@@ -74,7 +81,7 @@ void Gear_Tidy(void)
 
             kind = Gear_KindOf(item);
 
-            if (Gear_Held(Team_Get(i), kind) > Gear_Room(kind) && Rack_Add(item))
+            if (Gear_Held(Team_Get(i), kind) > Gear_RoomOf(Team_Get(i), kind) && Rack_Add(item))
                 UnitRemoveItem(Team_Get(i), j);
         }
 }
@@ -88,7 +95,7 @@ int Gear_TakeSurplus(void)
         {
             item = Team_Get(i)->items[j];
 
-            if (item != 0 && Gear_Held(Team_Get(i), Gear_KindOf(item)) > Gear_Room(Gear_KindOf(item)))
+            if (item != 0 && Gear_Held(Team_Get(i), Gear_KindOf(item)) > Gear_RoomOf(Team_Get(i), Gear_KindOf(item)))
             {
                 UnitRemoveItem(Team_Get(i), j);
                 return item;
@@ -257,12 +264,7 @@ int Gear_TierOf(int item)
         if (gWares[i].item == ITEM_INDEX(item))
             return gWares[i].tier;
 
-    if (ITEM_INDEX(item) == ITEM_VULNERARY)
-        return TIER_COMMON;
-    if (ITEM_INDEX(item) == ITEM_ELIXIR)
-        return TIER_RARE;
-
-    return TIER_NONE;
+    return Kit_TierOf(item);
 }
 
 static CONST_DATA u8 sPrices[] = { 0, PRICE_COMMON, PRICE_UNCOMMON, PRICE_RARE, PRICE_LEGENDARY, 0 };
@@ -501,7 +503,7 @@ void Gear_ArmTheBareHanded(void)
                 break;
 
         /* Two staves would leave no room for it */
-        if (Gear_Held(unit, GEAR_WEAPON) >= Gear_Room(GEAR_WEAPON))
+        if (Gear_Held(unit, GEAR_WEAPON) >= Gear_RoomOf(unit, GEAR_WEAPON))
         {
             int i;
 

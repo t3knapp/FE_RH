@@ -51,6 +51,7 @@ enum
     PRIZE_PACK,
     PRIZE_ELITE_PACK,
     PRIZE_CONSUMABLES,
+    PRIZE_CHARM, /* only for a big bout */
     PRIZE_KINDS,
 };
 
