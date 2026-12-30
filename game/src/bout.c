@@ -1,0 +1,174 @@
+/* One bout: who stands where, and when it is over. */
+
+#include "roar.h"
+#include "bm.h"
+#include "bmsave.h"
+#include "bmmap.h"
+#include "bmtrick.h"
+#include "bmudisp.h"
+#include "chapterdata.h"
+#include "event.h"
+#include "eventinfo.h"
+#include "eventcall.h"
+#include "EAstdlib.h"
+#include "constants/event-flags.h"
+
+RUN_DATA struct Bout gBout = { 0 };
+
+/* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
+static CONST_DATA u8 sRivalPlan[4] = { 0, 0, 0, 0 };
+
+struct Unit * Bout_Spawn(const struct Spawn * spawn)
+{
+    struct UnitDefinition def;
+    struct Unit * unit;
+    int i;
+
+    CpuFill16(0, &def, sizeof(def));
+    def.charIndex = spawn->person;
+    def.classIndex = spawn->job;
+    def.allegiance = spawn->faction == FACTION_RED ? 2 : 0;
+    def.level = spawn->level;
+    def.xPosition = spawn->x;
+    def.yPosition = spawn->y;
+
+    for (i = 0; i < 4; i++)
+    {
+        def.items[i] = spawn->items[i];
+        def.ai[i] = sRivalPlan[i];
+    }
+
+    unit = LoadUnit(&def);
+
+    if (unit == NULL)
+        return NULL;
+
+    unit->maxHP = unit->curHP = spawn->stats[0];
+    unit->pow = spawn->stats[1];
+    unit->skl = spawn->stats[2];
+    unit->spd = spawn->stats[3];
+    unit->def = spawn->stats[4];
+    unit->res = spawn->stats[5];
+
+    return unit;
+}
+
+/* Scenes call these. */
+
+void Bout_Load(void)
+{
+    const struct Fight * fight = &gFights[gBout.fight];
+    int i;
+
+    gBout.hadRivals = FALSE;
+
+    for (i = 0; i < fight->count; i++)
+    {
+        Bout_Spawn(&fight->spawns[i]);
+
+        if (fight->spawns[i].faction == FACTION_RED)
+            gBout.hadRivals = TRUE;
+    }
+
+    RefreshEntityBmMaps();
+    RefreshUnitSprites();
+    Tell_bout_begin(0);
+}
+
+/* A finished bout is over: Start should begin a new one, not offer the last move again. */
+void Bout_Forget(void)
+{
+    Tell_bout_end(0);
+    InvalidateSuspendSave(SAVE_ID_SUSPEND);
+}
+
+/* The game asks these after everything anybody does. */
+
+s8 Bout_IsWon(struct EventInfo * info)
+{
+    int i;
+
+    if (!gBout.hadRivals)
+        return FALSE;
+
+    for (i = FACTION_RED + 1; i < FACTION_RED + 0x33; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (UNIT_IS_VALID(unit) && !(unit->state & US_DEAD))
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
+s8 Bout_IsLost(struct EventInfo * info)
+{
+    struct Unit * lord = GetUnitFromCharId(PID_LORD);
+
+    return lord != NULL && (lord->state & US_DEAD) != 0;
+}
+
+#define TIP(msg) \
+    TUTORIALTEXTBOXSTART \
+    SVAL(EVT_SLOT_B, 0xffffffff) \
+    TEXTSHOW(msg) \
+    TEXTEND \
+    REMA
+
+/* Runs when a check written in C says yes. */
+#define WHEN(flag, scene, func) \
+    _EvtParams2(EVT_LIST_CMD_E, (flag)), (EventListScr)(scene), (EventListScr)(func),
+
+static CONST_DATA EventListScr Scene_Opening[] = {
+    FADI(4) /* the screen is black already, but figures would stand on it */
+    ASMC(Bout_Load)
+    FADU(16)
+    ENDA
+};
+
+static CONST_DATA EventListScr Scene_Won[] = {
+    ASMC(Bout_Forget)
+    TIP(MSG_BOUT_WON)
+    FADI(16)
+    MNTS(0)
+    ENDA
+};
+
+static CONST_DATA EventListScr Scene_Lost[] = {
+    ASMC(Bout_Forget)
+    TIP(MSG_BOUT_LOST)
+    FADI(16)
+    MNTS(0)
+    ENDA
+};
+
+static CONST_DATA EventListScr sNever[] = { END_MAIN };
+static CONST_DATA EventListScr * sNoTutorial[] = { 0 };
+static CONST_DATA u8 sNoTraps[] = { TRAP_NONE };
+
+/* Losing comes first: the bout is lost when both fall at once. */
+static CONST_DATA EventListScr sWhenAnything[] = {
+    WHEN(EVFLAG_GAMEOVER, Scene_Lost, Bout_IsLost)
+    WHEN(EVFLAG_WIN, Scene_Won, Bout_IsWon)
+    END_MAIN
+};
+
+CONST_DATA struct ChapterEventGroup gArenaEvents = {
+    .turnBasedEvents = sNever,
+    .characterBasedEvents = sNever,
+    .locationBasedEvents = sNever,
+    .miscBasedEvents = sWhenAnything,
+    .specialEventsWhenUnitSelected = sNever,
+    .specialEventsWhenDestSelected = sNever,
+    .specialEventsAfterUnitMoved = sNever,
+    .tutorialEvents = sNoTutorial,
+    .traps = sNoTraps,
+    .extraTrapsInHard = sNoTraps,
+    .playerUnitsInNormal = 0,
+    .playerUnitsInHard = 0,
+    .beginningSceneEvents = Scene_Opening,
+    .endingSceneEvents = Scene_Won,
+};
+
+CONST_DATA struct MapChange gArenaChanges[] = { { -1 } };

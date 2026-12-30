@@ -1,0 +1,18 @@
+# text.c
+replace GetStringFromIndex Words_Get
+replace GetStringFromIndexInBuffer Words_GetInBuffer
+
+# save.c
+wrap WriteSuspendSave Save_WriteSuspend
+wrap ReadSuspendSave Save_ReadSuspend
+wrap IsValidSuspendSave Save_IsValidSuspend
+
+# start.c
+replace StartSaveMenu Start_FromTitle
+replace GameCtrlStartIntroMonologue Start_SkipStory
+replace BmMain_StartIntroFx Start_NoChapterTitle
+
+# Our own moments. Others listen to them.
+moment run_begin    # a new run, before anything is on the map
+moment bout_begin   # everyone stands on the sand, and nothing has happened yet
+moment bout_end     # won or lost, before the closing words

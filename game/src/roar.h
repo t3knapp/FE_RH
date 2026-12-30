@@ -1,0 +1,76 @@
+#ifndef ROAR_H
+#define ROAR_H
+
+/* What every part of the hack shares. README.md tells how the parts fit together. */
+
+#include "global.h"
+#include "proc.h"
+#include "bmunit.h"
+#include "constants/items.h"
+
+#include "generated.h"
+
+/* Our own memory. The rest of the game's is taken, so every variable says where it lives.
+
+   RUN_DATA      saved with a suspended fight and back when it resumes. Cleared when a new run starts
+   SCRATCH_DATA  forgotten when the game is switched off, and never cleared for you
+
+   Write "= { 0 }" behind each, or the compiler puts it somewhere else and the build stops. No other
+   starting value will be there. What outlives a run goes in struct Record, below. */
+#define RUN_DATA __attribute__((section(".run")))
+#define SCRATCH_DATA __attribute__((section(".scratch")))
+
+/* What outlives a run. Only ever add at the end: old saves are read into newer versions of this, with
+   zeros for whatever they didn't know yet. */
+struct Record
+{
+    u32 runs; /* how many were started */
+};
+
+extern struct Record gRecord;
+
+void Record_Load(void);
+void Record_Save(void);
+
+/* Someone to put on the sand. */
+struct Spawn
+{
+    u8 faction; /* FACTION_BLUE or FACTION_RED */
+    u8 person;  /* PID_ */
+    u8 job;     /* JOB_ */
+    u8 level;
+    u8 x, y;
+    s8 stats[6]; /* health, power, skill, speed, defense, resistance */
+    u8 items[4];
+};
+
+/* One fight, as the tables have it. */
+struct Fight
+{
+    u8 arena; /* ARENA_, which is also the chapter's number */
+    u8 count;
+    const struct Spawn * spawns;
+};
+
+extern CONST_DATA struct Fight gFights[];
+
+/* The bout that is on. */
+struct Bout
+{
+    u8 fight;     /* FIGHT_ */
+    u8 hadRivals; /* an arena with nobody in it can't be won */
+};
+
+extern struct Bout gBout;
+
+/* Start from the title: which fight. Tests write here before they press Start. It is FIGHT_ plus one,
+   and 0 is the usual start. */
+extern u8 gWantedFight;
+
+struct Unit * Bout_Spawn(const struct Spawn * spawn);
+
+/* The game's own functions that its headers leave out */
+void StartSaveMenu(ProcPtr proc);
+void InitRN(int seed);
+
+#endif

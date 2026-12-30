@@ -1,0 +1,29 @@
+id = 1 # never reuse one: a suspended fight remembers it
+title = "ARENA_COLONNADE"
+backdrop = 0 # what is behind a battle
+map = """
+1-------------2
+|.............|
+|.............|
+|.....P.P.....|
+|......P......|
+|......P......|
+|.............|
+|.....P.P.....|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"P" = "pillar"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5]]
+red = [[10, 4], [9, 5], [9, 3], [11, 3], [10, 6]]

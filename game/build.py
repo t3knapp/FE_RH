@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build the hack from your own copy of the game.
+
+    python3 build.py path/to/game.gba      writes build/the-roar.gba and build/the-roar.ups
+    python3 build.py --check               compiles everything without the game, to find mistakes
+
+The input file is only read, never changed. README.md says what to install first.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import sys
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE / "tools"))
+import arenas  # noqa: E402
+import compiler  # noqa: E402
+import hooks  # noqa: E402
+import tables  # noqa: E402
+import words  # noqa: E402
+from rom import CLEAN_SHA1, SIZE, Rom, make_ups  # noqa: E402
+
+CLASSES = HERE.parent / "docs/arena/classes/data/classes.json"
+MENU_ITEM = 36
+ATTACK, END = 3, 1  # our commands go behind this many in the unit menu, and before this many in the map menu
+
+
+def files(folder: str, ending: str) -> list[Path]:
+    return sorted((HERE / folder).glob(f"*.{ending}"))
+
+
+def run_shape() -> int:
+    """Changes with everything we compile. A suspended fight from another version might not fit, so it is dropped."""
+    everything = b"".join(
+        p.read_bytes() for p in (*files("src", "[ch]"), *files("tables", "toml"), *files("arenas", "toml"))
+    )
+    return zlib.crc32(everything)
+
+
+def read_game(path: Path) -> bytes:
+    data = path.read_bytes()
+    found = hashlib.sha1(data).hexdigest()
+    if found != CLEAN_SHA1:
+        raise SystemExit(
+            "This is not an unchanged US copy of Fire Emblem: The Sacred Stones.\n"
+            f"  its SHA-1:  {found}\n  needed:     {CLEAN_SHA1}"
+        )
+    assert len(data) == SIZE
+    return data
+
+
+def write_header(constants: dict[str, int], plugs: hooks.Hooks, out: Path) -> None:
+    lines = ["/* Written by build.py. Do not edit. */", "#ifndef GENERATED_H", "#define GENERATED_H", ""]
+    # Some of our items keep the name the decomp has for them
+    lines += [f"#undef {name}\n#define {name} {value}" for name, value in constants.items()]
+    lines += ["", hooks.moments_header(plugs), "", "#endif", ""]
+    (out / "generated.h").write_text("\n".join(lines))
+
+
+def write_text(text: dict[str, bytes], out: Path) -> None:
+    lines = ["/* Written by build.py from text/. Do not edit. */"]
+    lines += [f"static const char Text_{name}[] = {{ {', '.join(map(str, data))} }};" for name, data in text.items()]
+    lines += ["", "const char * const gOurText[] = {", *(f"    Text_{name}," for name in text), "};", ""]
+    (out / "words.c").write_text("\n".join(lines))
+
+
+def add_commands(rom: Rom, menu: int, ours: list[int], first: int | None) -> None:
+    """Add commands to one of the game's menus, behind its first few or else before the last one."""
+    if not ours:
+        return
+    items, start = [], rom.u32(menu + 8)
+    while rom.read(start, MENU_ITEM) != bytes(MENU_ITEM):
+        items.append(rom.read(start, MENU_ITEM))
+        start += MENU_ITEM
+    place = len(items) - END if first is None else first
+    items[place:place] = [rom.read(address, MENU_ITEM) for address in ours]
+    rom.write_u32(menu + 8, rom.append(b"".join(items) + bytes(MENU_ITEM)))
+
+
+def plug_in(rom: Rom, symbols: dict[str, compiler.Symbol], ours: dict[str, int], plugs: hooks.Hooks) -> None:
+    for game, mine in {**plugs.replace, **plugs.wrap}.items():
+        address, size, kind = symbols[game]
+        if kind != "code":
+            raise SystemExit(f"{game} is {kind}, which can't be hooked")
+        if game in plugs.wrap:
+            at = ours[f"Old_{game}"] & ~1
+            rom.write(at, hooks.way_back(rom.read(address, size), address, at))
+        rom.write(address, hooks.jump(address, size, ours[mine]))
+    add_commands(rom, symbols["gUnitActionMenuDef"].address, [ours[n] for _, n in plugs.unit_commands], ATTACK)
+    add_commands(rom, symbols["gMapMenuDef"].address, [ours[n] for _, n in plugs.map_commands], None)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("rom", type=Path, nargs="?")
+    parser.add_argument("--check", action="store_true", help="only compile. Needs no game")
+    parser.add_argument("--decomp", type=Path, default=os.environ.get("FE8_DECOMP", HERE / "build/fireemblem8u"))
+    args = parser.parse_args()
+    if not args.rom and not args.check:
+        parser.error("say where your copy of the game is")
+    game = b"" if args.check else read_game(args.rom)
+
+    out = HERE / "build"
+    out.mkdir(exist_ok=True)
+    decomp = Path(args.decomp).resolve()
+    symbols = compiler.read_symbols(HERE / "symbols.txt")
+    table = tables.read(files("tables", "toml"), CLASSES)
+    arena = arenas.read(files("arenas", "toml"), table)
+    text = {**words.read(files("text", "txt")), **tables.names(table)}
+    message = {name: words.FIRST + i for i, name in enumerate(text)}
+    plugs = hooks.read(files("hooks", "txt"))
+    for name in (*plugs.replace, *plugs.wrap):
+        if name not in symbols:
+            raise SystemExit(f"the game has no function called {name}")
+
+    constants = {
+        "MSG_FIRST": words.FIRST,
+        **{f"MSG_{name}": number for name, number in message.items()},
+        **tables.constants(table),
+        **arenas.constants(arena, table),
+    }
+    write_header(constants, plugs, out)
+    write_text(text, out)
+    (out / "fights.c").write_text(tables.fights_code(table, arena))
+    (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
+    (out / "way_back.s").write_text(hooks.way_back_code(plugs))
+    made = [out / name for name in ("words.c", "fights.c", "moments.c", "way_back.s")]
+    code, ours = compiler.compile_all([*files("src", "c"), *made], decomp, HERE / "src", out, symbols)
+    wanted = [*plugs.replace.values(), *plugs.wrap.values(), *(n for _, n in plugs.unit_commands + plugs.map_commands)]
+    for name in wanted:
+        if name not in ours:
+            raise SystemExit(f"hooks/ names {name}, which is not in src/")
+    names = {name: at for name, at in ours.items() if 0x02000000 <= at < 0x04000000 or at >= compiler.BASE}
+    (out / "names.json").write_text(json.dumps({"messages": message, "constants": constants, "places": names}))
+    if args.check:
+        print(f"Compiled: {len(code):,} bytes")
+        return
+
+    rom = Rom(game)
+    assert rom.append(code) == compiler.BASE
+    tables.write(rom, symbols, table, message)
+    arenas.write(rom, symbols, ours, arena, table, message, decomp)
+    plug_in(rom, symbols, ours, plugs)
+    rom.write(symbols["gDefeatTalkList"].address, b"\xff\xff")  # nobody has last words from the original story
+
+    data = bytes(rom.data)
+    (out / "the-roar.gba").write_bytes(data)
+    (out / "the-roar.ups").write_bytes(make_ups(game, data))
+    print(f"Wrote {out / 'the-roar.gba'} and its patch ({len(data) - len(game):,} bytes added)")
+
+
+if __name__ == "__main__":
+    main()

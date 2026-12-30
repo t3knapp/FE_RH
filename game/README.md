@@ -1,0 +1,61 @@
+# The hack
+
+Builds *The Roar* from your own copy of Fire Emblem: The Sacred Stones (US). **The game file, patches and pictures of the game never go into this repository.** It is public.
+
+## What to install
+
+On Linux, with Python 3.11 or newer:
+
+```
+apt install binutils-arm-none-eabi gcc-arm-none-eabi libmgba-dev gcc
+pip install ruff mypy pillow
+sh game/get_tools.sh
+```
+
+The last one fetches the headers and source of the [decomp](https://github.com/FireEmblemUniverse/fireemblem8u) and the [compiler](https://github.com/pret/agbcc) into `game/build/fireemblem8u`. Read the source there to learn how the original game does something.
+
+## Use it
+
+| To | Run |
+|---|---|
+| Build | `python3 game/build.py path/to/game.gba` writes `game/build/the-roar.gba` and `the-roar.ups` |
+| Check everything | `python3 game/check.py path/to/game.gba` |
+| Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
+| Check without the game | `python3 game/check.py --no-game`, as GitHub does |
+
+## How a piece plugs in
+
+A piece is a set of files with its own name. `build.py` picks them up, so there is no list to edit.
+
+| File | What goes in | Explained in |
+|---|---|---|
+| `src/<piece>.c` | Code | `src/roar.h` |
+| `hooks/<piece>.txt` | Which game functions it replaces or wraps, which moments it listens to, its menu commands | `tools/hooks.py` |
+| `text/<piece>.txt` | Words. `## NAME` becomes `MSG_NAME` | `text/foundation.txt` |
+| `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
+| `arenas/<name>.toml` | A map drawn in letters, and where teams start | `arenas/colonnade.toml` |
+| `tests/test_<piece>.py` | Tests that play the real game | `tests/game.py` |
+
+**Rules that keep pieces from breaking each other**
+
+- **One function, one hook.** The build stops if two pieces hook the same game function. When a second piece needs it, the first makes a `moment` there and the second listens.
+- **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
+- **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,536.
+- **What outlives a run goes at the end of `struct Record`.** Nothing in it ever moves, so new versions can read old saves.
+- **A fight is named `ARENA_`, a person `PID_`, a class `JOB_`, an item `ITEM_`, a tile `TILE_`,** all from the tables. The original game's own names come from the decomp's headers.
+- **A tile is only in an arena that uses it.** List tiles that code lays down later under `also`.
+
+**Limits:** 5 sets of 15 colors and 1,024 small pieces per arena. 255 people. Health to 63 and stats to 31.
+
+## Writing a test
+
+```python
+from game import Game
+
+with Game.start("first") as game:          # a fight from tables/, straight from the title
+    game.act("kesh", (9, 2), "Wait")       # walk, then a command by name
+    game.screenshot("kesh_waits")          # a picture in build/shots
+    self.assertEqual(game.unit("kesh").at, (9, 2))
+```
+
+Each game starts in a third of a second, so give each test its own. To test something that depends on dice, set them: write to `gRNSeeds`. Never change the rules for a test.
