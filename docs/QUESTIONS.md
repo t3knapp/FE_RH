@@ -97,11 +97,23 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 3e Pasts, Chants, epithets, mastery
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What does an axe get after 6 fights of practice? | +10 hit | Shoving is out, and the shove didn't help in the tests anyway. +10 puts axes level with the other weapons, +15 puts them ahead | Easy: one number |
+| What does a lance get? | An attack also hits the rival right behind, for a plain hit | The first idea, +5 when hitting back, did nothing. This one is level with swords and bows | Some work |
+| How much practice does a new class's weapon start with? | 2 fights | With 3, three in four fighters drop their old weapon at once. With 2 it is about half | Easy: one number |
+
 ## Join 3
 
 ## 4a Arenas
 
 ## 4b Bosses
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| May a Warlord alone meet the Twins in the second big fight? | No, only the Collector or the Favorite | They win 45% there, against 59% for an ordinary big fight, and 1 in 5 of those fights never ends | Easy |
+| How strong is the Old Champion? | Twice the health and 6 more attack than they left with | As they left, a typical team beats them 95% of the time | Easy: two numbers |
+| Racing the Collector for weapons doesn't pay in the tests. Change it? | No, it stays as written | Sooner, more or stronger weapons didn't help. They work as bait instead, and a person may race better than the computer | Some work |
 
 ## 4c Fighters and teams
 
