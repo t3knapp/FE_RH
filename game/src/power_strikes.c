@@ -342,6 +342,19 @@ static void Bless(struct Unit * by)
     }
 }
 
+/* A Hero's down is worth more */
+static bool IsHeros(struct Fall * fall)
+{
+    return UNIT_FACTION(fall->unit) == FACTION_RED && fall->by != NULL && Is_OurPerson(fall->by)
+        && gPlaySt.faction == FACTION_BLUE && Power_Has(fall->by, JOB_HERO) && Twins_DownPays(fall->unit);
+}
+
+void Powers_WillPay(struct FallPays * pays)
+{
+    if (IsHeros(&pays->fall))
+        pays->roar++;
+}
+
 void Powers_SeeFall(struct Fall * fall)
 {
     struct Unit * by = fall->by;
@@ -362,7 +375,7 @@ void Powers_SeeFall(struct Fall * fall)
     if (gPlaySt.faction != FACTION_BLUE)
         return;
 
-    if (Power_Has(by, JOB_HERO) && Twins_DownPays(fall->unit))
+    if (IsHeros(fall))
         Crowd_Cheer(1);
 
     sDowned = by->index;

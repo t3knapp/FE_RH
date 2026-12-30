@@ -175,8 +175,7 @@ void Bars_ShowInBox(struct PlayerInterfaceProc * proc, struct Unit * unit)
 
 /* ---------------------------------------------------------------- where a box covers the fewest */
 
-/* How many fighters are under this, in dots from the corner of the screen */
-static int CountUnder(int left, int top, int right, int bottom)
+int Fighters_Under(int left, int top, int right, int bottom)
 {
     int i, count = 0;
 
@@ -210,7 +209,7 @@ void Menu_FindRoom(struct MenuRect * rect, int high, int x, int y)
     {
         int left = places[i][0] * 8, top = places[i][1] * 8;
         int right = left + rect->w * 8, bottom = top + high * 8;
-        int under = CountUnder(left, top, right, bottom);
+        int under = Fighters_Under(left, top, right, bottom);
 
         if (x + 16 > left && x < right && y + 16 > top && y - 16 < bottom)
             under += NEVER;
@@ -238,7 +237,7 @@ void Words_FindRoom(void)
 
     for (i = 0; i < ARRAY_COUNT(tops); i++)
     {
-        int under = CountUnder(WORDS_LEFT, tops[i] - 8, WORDS_RIGHT, tops[i] + WORDS_HIGH);
+        int under = Fighters_Under(WORDS_LEFT, tops[i] - 8, WORDS_RIGHT, tops[i] + WORDS_HIGH);
 
         if (under < least)
         {

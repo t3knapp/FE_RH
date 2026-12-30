@@ -2,3 +2,4 @@ moment demand_met # what the crowd asked for was done
 listen bout_begin Demand_Begins
 listen fall Demand_SeesFall
 listen strike Demand_SeesStrike
+listen fall_pays Demand_WillPay

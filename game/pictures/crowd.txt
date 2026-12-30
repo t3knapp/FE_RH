@@ -71,20 +71,20 @@ GbbbbbbbKbbbbbbG
 GbbbbbbbbbbbbbbG
 Kggggggggggggggg
 
-## HEART_LOW
+## HEART_LOW  # pale, or it would be lost on the red
 KGGGGGGGGGGGGGGG
 GRRRRRRRRRRRRRRG
 GRRRRRRRRRRRRRRG
 GRRRRRRRRRRRRRRG
 GRRRKKKRRRKKKRRG
-GRRKwRRKRKRRRKRG
-GRRKwRRRKRRRRKRG
-GRRKRRRRRRRRRKRG
-GrRKRRRRRRRRrKRG
-GRrRKRRRRRRrKRrG
-GrRrRKRRRRrKRrRG
-GRrRrRKRRrKRrRrG
-GrrrrrrKrKrrrrrG
+GRRKwwwKwKwwwKRG
+GRRKwwwwKwwwwKRG
+GRRKwwwwwwwwwKRG
+GrRKwwwwwwwwhKRG
+GRrRKwwwwwwhKRrG
+GrRrRKwwwwhKRrRG
+GRrRrRKwwhKRrRrG
+GrrrrrrKhKrrrrrG
 GrrrrrrrKrrrrrrG
 GrrrrrrrrrrrrrrG
 Kggggggggggggggg
