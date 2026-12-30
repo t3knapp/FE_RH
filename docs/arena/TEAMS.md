@@ -2,7 +2,7 @@
 
 Tyler, 2026-12-28: "For variety we can develop some enemy team architypes as well as random teams to make it feel fresh ( long range fighters, big armor, mobility focused, all crit etc)"
 
-How these teams fight here doesn't depend on shoving, which is undecided. The fight rules are in [LOW_BLOWS.md](LOW_BLOWS.md). Rivals who use tricks aren't designed yet, so the Coven and the Netters wait for that.
+How these teams fight here doesn't depend on shoving, which is undecided. The fight rules are in [LOW_BLOWS.md](LOW_BLOWS.md). In version 1 the trickster teams are plain casters, as [BUILD_PLAN.md](../BUILD_PLAN.md) says. What was built, with its numbers, is under [As built](#as-built).
 
 ## Team types
 
@@ -42,6 +42,33 @@ About **one fight in three** is a random team: four or five fighters thrown toge
 - Always one who fights up close and at most two who fight from range.
 - One is a wild card: a class two circuits early, or someone holding a trick weapon.
 - They pay normal coins but leave the most interesting weapons on the sand.
+
+## As built
+
+Version 1 has all ten types and the scratch teams. The numbers are proposals, and most are in `game/tables/teams.toml`.
+
+| Team | What it does in the game |
+|---|---|
+| **The Coven** | Casters and at most one healer. From the second circuit their captain's magic drains health |
+| **Netters** | From the second circuit their captain throws a net |
+| **The Menagerie** | One handler and three beasts. When the handler falls, the beasts are loose: they attack whoever is nearest, each other too, and the crowd likes it |
+| **The Two Captains** | Each has a quarter more health and attack than a captain usually has. When one falls, the other does 4 more damage and takes 3 more |
+| **The Giant** | Three health bars, each 60% of a usual captain's health. One blow never goes through to the next bar. Two keepers at 70% strength |
+| **The Mirror** | The classes of your own team, with the strength that is usual for the bout |
+
+| Trait | What it does |
+|---|---|
+| **Veterans** | 8% more of everything |
+| **Well fed** | 20% more health |
+| **Showmen** | Your roar starts 1 lower |
+| **Desperate** | +3 damage from anyone under half health |
+| **Hired help** | One of them comes from another type |
+
+- **A captain has a name and an epithet:** the Ox, Giantslayer, the Ghost or the Wall. Each does for them what it does for your people. No name comes twice in a run, unless you spared them.
+- **"Down their captain" never comes with** the Giant, the Two Captains or the Menagerie. It would skip what is special about them.
+- **A scratch team costs what any team costs** at that bout. With four people, each has a little less health. The wild card holds a trick weapon in the first two circuits, or has a class that others only get later.
+- **Old faces:** every third circuit has one scratch team with two gladiators exactly as strong as in the second bout of the run.
+- Schools have no favorite types yet.
 
 ## Schools and types
 

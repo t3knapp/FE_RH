@@ -2,10 +2,11 @@
 
 [numbers]
 GIANT_BARS = 3
+TRICKSTERS_STRENGTH = 90 # the Coven and the Netters, in hundredths: few people have much resistance
 VETERANS = 108 # in hundredths of the others' health, attack, speed, defense and skill
 WELL_FED = 120 # in hundredths of the others' health
-TWO_CAPTAINS_STRENGTH = 125 # in hundredths of a captain's, for each of them. They have nobody else with them
-GIANT_HEALTH = 75 # one of the bars, in hundredths of a captain's health
+TWO_CAPTAINS_STRENGTH = 110 # in hundredths of a captain's, for each of them. They have nobody else with them
+GIANT_HEALTH = 70 # one of the bars, in hundredths of a captain's health
 KEEPER_STRENGTH = 70 # the Giant's two keepers, in hundredths
 BACK_STRENGTH = 110 # a captain whom the player spared, and who is back, in hundredths
 
@@ -13,21 +14,25 @@ BACK_STRENGTH = 110 # a captain whom the player spared, and who is back, in hund
 id = 0x98
 name = "Hexer"
 class = "Hexer"
+small_face = 3
 
 [person.rival_healer]
 id = 0x99
 name = "Surgeon"
 class = "Surgeon"
+small_face = 3
 
 [person.rival_beast]
 id = 0x9A
 name = "Beast"
 class = "Hound"
+small_face = 4
 
 [person.rival_keeper]
 id = 0x9B
 name = "Keeper"
 class = "Trapper"
+small_face = 3
 
 [person.captain_two]
 id = 0x9C
@@ -35,3 +40,4 @@ name = "Captain"
 class = "Hero"
 captain = true
 help = "HELP_CAPTAIN"
+small_face = 1

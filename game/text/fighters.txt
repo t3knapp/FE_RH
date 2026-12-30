@@ -114,13 +114,13 @@ a loss.
 unhurt.
 
 ## QUIRK_MIREL
-Healing someone heals them 5 too.
+Healing others heals Mirel by 5.
 
 ## HELP_MIREL
 Field surgeon who fought
 duels.
-Healing others heals them
-too, by 5.
+Healing others heals Mirel
+by 5.
 
 ## QUIRK_IDRIS
 +4 damage to captains and bosses.

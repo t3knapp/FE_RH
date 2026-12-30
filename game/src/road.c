@@ -630,6 +630,8 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 
     if (CIRCUIT_OF(bout) > 1 && type != TEAM_SCRATCH && type != TEAM_BOSS)
         muster->trait = DealTrait(&dice, type, muster->count);
+    if (type == TEAM_COVEN || type == TEAM_NETTERS)
+        making.strength = making.strength * TRICKSTERS_STRENGTH / 100;
     if (muster->trait == TRAIT_VETERANS)
         making.strength = making.strength * VETERANS / 100;
     if (muster->trait == TRAIT_WELL_FED)

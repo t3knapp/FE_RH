@@ -45,7 +45,7 @@ def too_long(game: Game) -> list[str]:
     texts = game.read(game.place("sTexts"), LINES * TEXT)
     over = [i for i in range(LINES) if texts[i * TEXT + 2] > texts[i * TEXT + 4] * 8]
     lines = (
-        [seen.title, *(seen.rows + [""] * ROWS)[:ROWS], *seen.about[:2], *seen.beside, seen.about[2]] if seen else []
+        [seen.title, *(seen.rows + [""] * ROWS)[:ROWS], *seen.about[:2], *seen.beside, *seen.about[2:]] if seen else []
     )
     return [lines[i] for i in over]
 

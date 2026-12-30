@@ -63,13 +63,16 @@ help = "HELP_DUNMAR"
 id = 0x85
 name = "Guard"
 class = "Shield"
+small_face = 3
 
 [person.rival_caster]
 id = 0x86
 name = "Caster"
 class = "Mage"
+small_face = 3
 
 [person.rival_runner]
 id = 0x87
 name = "Runner"
 class = "Trapper"
+small_face = 3
