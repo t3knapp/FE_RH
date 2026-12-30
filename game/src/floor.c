@@ -22,7 +22,6 @@
 #include "uiselecttarget.h"
 #include "constants/songs.h"
 
-#define ROWS 24
 #define MOST_MARKS 24
 #define MOST_HURT 32
 #define BIT(x) (1 << (x))
@@ -45,18 +44,14 @@ static CONST_DATA u16 sTiles[GROUND_OTHER][6] = {
       TILE_PILLAR_MARKED, TILE_PILLAR_MARKED, TILE_PILLAR_MARKED },
 };
 
-/* Who pushed what is about to come down on a tile. */
-struct Pushed
-{
-    u8 x, y;
-    u8 by;
-};
+#define SPOT(x, y) ((y) << 4 | (x))
 
-RUN_DATA static u32 sRubble[ROWS] = { 0 };
-RUN_DATA static struct Pushed sPushed[MOST_MARKS] = { 0 };
+RUN_DATA static u16 sRubble[ARENA_ROWS] = { 0 };
+RUN_DATA static u8 sPushedAt[MOST_MARKS] = { 0 }; /* what is about to come down there */
+RUN_DATA static u8 sPushedBy[MOST_MARKS] = { 0 }; /* was pushed by them */
 RUN_DATA static u8 sPushedCount = 0;
 
-SCRATCH_DATA static u32 sPreview[ROWS] = { 0 }; /* stripes while choosing a pillar */
+SCRATCH_DATA static u32 sPreview[ARENA_ROWS] = { 0 }; /* stripes while choosing a pillar */
 SCRATCH_DATA static u8 sHurt[MOST_HURT] = { 0 };
 SCRATCH_DATA static u8 sHurtCount = 0;
 
@@ -232,9 +227,8 @@ static u8 Choosing_Push(ProcPtr proc, struct SelectTarget * target)
             if (!(sPreview[y] & BIT(x)) || IS_MARKED(x, y) || sPushedCount == MOST_MARKS)
                 continue;
 
-            sPushed[sPushedCount].x = x;
-            sPushed[sPushedCount].y = y;
-            sPushed[sPushedCount].by = gActiveUnitId;
+            sPushedAt[sPushedCount] = SPOT(x, y);
+            sPushedBy[sPushedCount] = gActiveUnitId;
             sPushedCount++;
         }
 
@@ -408,8 +402,8 @@ static void Fall_Hurt(struct FallProc * proc)
     int i;
 
     for (i = 0; i < sPushedCount; i++)
-        if (sPushed[i].x == unit->xPos && sPushed[i].y == unit->yPos)
-            by = Floor_Whose(sPushed[i].by);
+        if (sPushedAt[i] == SPOT(unit->xPos, unit->yPos))
+            by = Floor_Whose(sPushedBy[i]);
 
     proc->next++;
 

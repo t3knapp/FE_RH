@@ -20,6 +20,7 @@ COLORS = 5  # palettes a map can have. Five darker ones for fog follow them
 PIECES = 1024  # 8x8 pieces a map can have
 TILES = 1024
 EVENTS, CHANGES, FIRST_FREE = 1, 2, 3  # places in the game's table of map parts
+MOST = 16  # tiles across and down that a run remembers rubble for, ARENA_ROWS in src/fight.h
 TITLE_ROOM = 196  # the game centers its titles in this much of the picture
 TITLE = 12  # bytes in one entry of its table of titles
 KEPT_CHAPTERS = (5, 6, 0x38)  # the game treats these in a special way
@@ -33,6 +34,8 @@ def read(paths: list[Path], tables: Table) -> dict[str, Table]:
         rows = arena["map"].strip("\n").splitlines()
         if len({len(row) for row in rows}) != 1 or len(rows) < 10 or len(rows[0]) < 15:
             raise SystemExit(f"{path.name}: every row must be as wide, and the map at least 15 by 10")
+        if len(rows) > MOST or len(rows[0]) > MOST:
+            raise SystemExit(f"{path.name}: the map can't be more than {MOST} wide or high")
         for key in {k for row in rows for k in row} - arena["key"].keys():
             raise SystemExit(f"{path.name}: the key doesn't say what {key!r} is")
         for tile in (*arena["key"].values(), *arena.get("also", [])):

@@ -173,6 +173,21 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 3b Tricks and troubles
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How much does fixed damage grow? (B93 left it open) | Half again in the second circuit and double in the third: snare 3, 5, 6. Spikes 9, 14, 18. Fire and sparks 5, 8, 10. Coming undone 14, 21, 28 | Rivals' health grows by about as much, so a trap stays worth the same. Not tested in the simulator yet | Easy: two numbers |
+| Do the 5 more from Crack and the 2 more from an enchantment grow too? | No | They add to a weapon's hit, and weapons get better by themselves | Easy |
+| How long does each trouble last? | Held and frozen: one turn of theirs. The others: two. The turn in which it happens doesn't count | "Most last two of the rival's turns", and a snare holds "for a turn" | Easy: two numbers |
+| Can a captain be stopped over and over? | Only the first time costs them a turn. After that a trap only ends the walk they are on. Frost on your own turn still makes them easy to hit and counts as a trouble, but it is gone when their turn begins | Else one Trapper with an Enchanter could hold a captain all fight. Snares had this rule already, now frost does too | Easy |
+| What does a spark do? | 5 damage to the nearest of their own within 2 tiles, who is shocked too. It doesn't jump on from there | The page says it jumps to one rival nearby. If the second one counts as shocked, sparks help you undo them | Easy |
+| Does a spark still jump from someone the hit just felled? | Yes | A strong hit shouldn't cost you the spark | Easy |
+| What does an enchanted trap do to those beside it? | They get the element's trouble, but not the trap's damage or snare | The page says it "hits everyone beside it too" and gives no number | Easy |
+| Does hitting back use up an enchanted hit? | Yes. A miss doesn't | The next two hits, whoever starts it | Easy: one line |
+| Can the Enchanter enchant their own weapon? | Yes | Else they are no use when alone | Easy |
+| Can your own fighters be lured, or come undone? | No | The design says so until there are rivals with tricks. A lure on your own fighter would take them out of your hands | Later piece |
+| How do you see troubles? | A small mark beside the fighter: flame, snowflake, bolt, broken shield, crossed eye, heart. The info screen says what each does | A fighter can have several at once | Easy, see ART.md |
+| When can you have an Enchanter or a Hexer? | **Not yet in a run.** They only turn up in a test fight | They unlock as you play, and that and later recruits belong to later pieces | Later piece |
+
 ## 3c Weapons, packs and relics
 
 ## 3d Consumables and charms

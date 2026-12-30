@@ -32,7 +32,8 @@ enum
 };
 
 /* Held and frozen last for the next turn of whoever has it, the others for two of them. Where it happens in a turn
-   of their own, that turn doesn't count. Given again, it starts afresh and counts once.
+   of their own, that turn doesn't count. Given again, it starts afresh and counts once. A captain can lose only one
+   turn a bout to held and frozen.
 
    by can be NULL. FALSE if it did nothing: they are down, someone who listens to trouble refused it, or it is a lure
    on one of ours. Someone who was just felled still sends the spark on. */

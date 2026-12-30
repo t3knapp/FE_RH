@@ -3,7 +3,7 @@
 #include "fight.h"
 
 RUN_DATA struct Fighter gFighters[2 * MOST_FIGHTERS] = { 0 };
-RUN_DATA u32 gMarkedRows[24] = { 0 };
+RUN_DATA u32 gMarkedRows[ARENA_ROWS] = { 0 };
 
 struct Fighter * Fighter_Of(struct Unit * unit)
 {
