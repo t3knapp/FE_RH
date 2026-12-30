@@ -1,0 +1,3 @@
+# 2026-12-30 - Four fixes, tested
+
+Tyler asked for four fixes to be simulated. The Old Champion needs twice the health and 6 more attack. A lance that also hits the rival right behind is a good perk. A new class's weapon should start with 2 fights of practice, because with 3 nearly everybody switches. Nothing tried makes the race for the Collector's weapons pay. Results are in [BOSS_SIMS.md](../devtools/BOSS_SIMS.md#fixes-tried) and [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md#fixes-tried). All were played with grazes. Next: Fire Emblem hit and miss in the simulator, then the main results again.

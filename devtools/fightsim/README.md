@@ -25,7 +25,7 @@ python3 runs.py 200                  # whole runs of nine fights, and how many f
 python3 runs.py 200 --shop --case "saves roar" "thinks ahead"   # part of that, with a shop that sells good gear
 python3 chants.py 100 --only Boo Scars   # Chants, with and without each one, for random teams and teams that want it
 python3 lives.py 100 --only Duelist  # Past Lives on today's classes, with two and three sharing. --runs plays whole runs, for Scholar
-python3 mastery.py 400               # weapon mastery over whole runs, with steel as the floor. --perks weighs the four perks, --harder makes the rivals tougher
+python3 mastery.py 400               # weapon mastery over whole runs, with steel as the floor. --perks weighs the four perks, and with --lances what a lance could do instead, --harder makes the rivals tougher
 python3 bosses.py 150 --kind typical --fight 3   # the bosses against teams that really reach them. --hide 2 only keeps away for two turns
 python3 -m unittest                  # the checks
 ```

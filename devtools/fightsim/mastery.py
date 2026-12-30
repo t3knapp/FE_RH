@@ -292,6 +292,7 @@ ARMS = {
     "mastery, new weapon": dict(classes="new"),
     "mastery, same weapon": dict(classes="same"),
     "head start": dict(head=3),
+    "head start of 2": dict(head=2),
     "head start, new weapon": dict(head=3, classes="new"),
     "head start, same weapon": dict(head=3, classes="same"),
 }
