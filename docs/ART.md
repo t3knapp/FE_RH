@@ -245,3 +245,11 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The five quarters | A list of words | A small picture of each |
 | The loose beast | It is simply there, with a line of words | A gate that opens, and a roar |
 | The friend's way | A dotted way and green words on the map | A figure at the gate |
+
+## Fixes 5
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The page before the first run | Five lines of text | An opening of its own, with a picture of the arena |
+| A captain who kneels | Their usual figure on the map | A kneeling one |
+| Beasts in the item window | No portrait | One for each kind of beast |

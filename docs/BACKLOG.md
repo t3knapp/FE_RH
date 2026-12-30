@@ -32,7 +32,6 @@ The report is in pull request 52, and these are its numbers.
   - Rivals don't know our hidden traps and step on them only by chance. The guide says so.
   - The forecast doesn't say why a number is what it is.
 - **When our weapon breaks in the rivals' turn,** we have not seen whether the game says so. In our own turn it does.
-- **A Dead One that falls over the sunken edge gets up over the hole** and stands there (`Beast_GetsUp` in `beast_blows.c` doesn't ask what killed them). Found by a fight by chance, `random_fights.py 1 6`. It would do better to stay down there, or to get up on the nearest ground.
 - **From the review of fixes 3:** the guide says everyone gets the same for a win, and training and lessons differ. "Whole again" goes by full health and not by the candle. These have no test of their own, only pictures: the "x2", the numbers left out of the stat screen, the hand when you choose who goes again, and the element shown in green.
 - **From the review of join 4:**
   - A pillar that empties one of the Giant's bars leaves the Giant at 1 health in place of the next full bar.
@@ -40,12 +39,21 @@ The report is in pull request 52, and these are its numbers.
   - When one attack brings down both Twins, the line that says one of them is down is left out.
   - The computer player of `whole_runs.py` underrates fire and the lion in later circuits.
 - **From the playtest of a whole run, not fixed:**
-  - "During 'The captain kneels' the other units vanish" (finding 3). We could not make it happen: about 16 set-ups by hand (with and without battle scenes, on either side's turn, a charge that fells the captain first or second, on the Fire Lanes, the captain last), and 155 times in whole runs with the scenes off. Everyone stayed. The tester's picture (wave-4-08) shows only the one who had moved.
   - "Train" stays in the list of a rest, in gray, when nobody can train.
   - After the page about freedom comes "Choose your house" at once, without the title screen.
 
 ## From the review of join 5
 
-- **A quick A can close the page about what became of everyone** before it is read. A short wait before it takes a button would help. The script that plays runs in a row met it once.
 - **A "first run" means two things.** The fixed bosses go by runs begun, patrons and the first Chant by runs that counted. Give up the very first run before a win, and the next one has random bosses but still no patrons.
 - **No test reads the last pages of a team of five** for lines that are too long.
+
+## From the last fixes of version 1
+
+- **A blue tile that could not be chosen** (bug 8 of the [last playtest](playtests/version-1.md), seen once). It never came back: we compared the blue tiles with those the game accepts at more than 2,000 moments, in whole runs with all four houses. The one odd tile we met was the computer player pointing at a tile where a team mate stood. Worth a picture and the turn if it shows up again.
+- **From the review:**
+  - B on "Your weapon" goes back to the house, and in the very first run the opening page shows again on the way.
+  - "Sure?" starts on Yes, so two quick presses of A still choose.
+  - The bigger shop can have an empty place if the team can use very few weapons.
+  - Reset the game with the buttons while a captain kneels in the rivals' turn, and a second picture of the captain might stand there until the question is answered. Seen only in the code.
+  - The line "On their turn: 2 hits" shows under the small forecast. The large one has no room for it.
+  - The short wait of the hall's page and of "Now open" has no test of its own.

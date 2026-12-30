@@ -549,3 +549,16 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Where does someone from the hall wait in a Crowdpleaser's run? | In the second or third circuit, never the first | They wait in a blood bout, and that house has none in its first circuit since Fixes 4 | Leave it, unless that blood bout comes back |
 | Your save from version 0.5 | It loads, and what it counted stays. A run you were in the middle of starts over, and houses, classes and items are locked until you earn them | A run in progress has another shape now. Nothing was locked in 0.5, so there was nothing to keep | Leave it |
 | **We changed older tests again** | The Merchant's test keeps the captain on the sand, for in a captain's bout it was over without them. The test of later blood bouts knows their new number | One stood on a bout that the road no longer deals there, the other followed a number. Neither checks less than before | Say so if you want to be asked after all |
+
+## Fixes 5, the last of version 1
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What does the page before the very first run say? | Five plain lines: win 9 bouts to go free, each bout says who you must beat, your fallen live at roar 5 and up, where the Guide is, and that Options can skip battle scenes | The tester's first ten minutes had no opening words. The story is yours to write | Easy: `game/text/fixes5.txt` |
+| When does the game ask "Sure?" | Before the first Chant and before the quarters. Not in the shop | Those two are for the whole run, and a stray press picked them | Easy |
+| Which answer does the hand start on? | Yes | Two presses for someone who knows what they want. "No, look again" would stop a quick double press too | Easy: one number |
+| The last pages can't be closed for a second | The opening page, what became of everyone, who enters the hall, and what is now open | A quick A closed them unread | Easy: one number |
+| A fast rival strikes twice, but only on their own turn. How does the forecast say so? | A line below it: "On their turn: 2 hits" | On your turn they hit back once, and that is what the numbers above are | Easy |
+| How do you learn that a Giant has three health bars? | The road says "Giant, 3 bars", a line says so before turn 1, the health box shows "x3", and the forecast says how many come after | The tester lost a run to it without knowing | Easy |
+| A gift earned with the last blow | Isn't thrown, and nobody announces it | It would land a turn after the bout is over | Some work, if you would rather have it |
+| Where do questions and the kneeling menu show? | Where they cover the fewest fighters. The captain stays in sight | They covered the people you decide about | Easy |
