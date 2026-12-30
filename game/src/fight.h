@@ -57,6 +57,7 @@ struct Blow
     u8 halved;   /* set this instead of halving the damage, so that nothing halves a hit twice */
     u8 times;    /* what a critical multiplies the damage by. 2, unless someone raises it */
     u8 endures;  /* set it if a blow that would fell them leaves them at 1. Once an exchange */
+    u8 already;  /* strikes of from's that landed earlier in this exchange. Only to read */
 };
 
 /* TRUE if a hit now would knock them off balance. It goes by the tile in the battle unit, not by the map, so
@@ -75,8 +76,7 @@ struct Strike
     u8 paidCrit;
     u8 hittingBack;
     u8 felled;
-    u8 element; /* 3b: ELEMENT_ that was on the weapon and landed */
-    u8 helping;    /* someone joined in on a teammate's attack. extra.h */
+    u8 element;    /* 3b: ELEMENT_ that was on the weapon and landed */
     u8 endured;    /* it would have felled them, but for Blow.endures */
     u8 item;       /* the weapon, without its uses. It may have broken since */
     u8 full;       /* the damage, also what went beyond their health */

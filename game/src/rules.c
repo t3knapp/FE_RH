@@ -25,6 +25,8 @@ SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
 SCRATCH_DATA static u8 sStrikeCount = 0;
 SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
 SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
+SCRATCH_DATA static u8 sLanded[2] = { 0 };  /* actor, target: how many of their strikes landed in this exchange */
+SCRATCH_DATA static u8 sEndured[2] = { 0 }; /* actor, target: stayed up through a blow that would have felled them */
 SCRATCH_DATA static u8 sUnbalanced[2] = { 0 }; /* actor, target: off balance once the exchange is over */
 
 void Old_BattleApplyGameStateUpdates(void);
@@ -138,6 +140,9 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
     blow->alwaysHits = FALSE;
     blow->paidCrit = FALSE;
     blow->halved = FALSE;
+    blow->times = 2;
+    blow->endures = FALSE;
+    blow->already = sLanded[SIDE(from)];
 
     if (IS_SOMEONE(to))
     {
@@ -170,7 +175,7 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
 
 static int DamageOf(struct Blow * blow, s8 crit)
 {
-    int damage = crit ? blow->damage * 2 : blow->damage;
+    int damage = crit ? blow->damage * blow->times : blow->damage;
 
     return blow->halved ? (damage + 1) / 2 : damage;
 }
@@ -180,7 +185,8 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     struct Blow blow;
     struct Strike * strike;
     int hpBefore = to->unit.curHP;
-    s8 landed, crit = FALSE, unbalances;
+    int full = 0;
+    s8 landed, crit = FALSE, unbalances, endured = FALSE;
 
     Weigh(&blow, from, to);
     unbalances = Blow_Unbalances(from, to);
@@ -204,6 +210,16 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 
         if (gBattleStats.damage > BATTLE_MAX_DAMAGE)
             gBattleStats.damage = BATTLE_MAX_DAMAGE;
+
+        full = gBattleStats.damage;
+
+        if (blow.endures && full >= hpBefore && !sEndured[SIDE(to)])
+        {
+            sEndured[SIDE(to)] = endured = TRUE;
+            gBattleStats.damage = hpBefore - 1;
+        }
+
+        sLanded[SIDE(from)]++;
 
         if (gBattleStats.damage != 0)
             from->nonZeroDamage = TRUE;
@@ -241,6 +257,12 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         strike->paidCrit = blow.paidCrit;
         strike->hittingBack = from == &gBattleTarget;
         strike->felled = to->unit.curHP == 0;
+        strike->element = 0;
+        strike->endured = endured;
+        strike->item = GetItemIndex(from->weaponBefore);
+        strike->full = full;
+        strike->fromHealth = from->unit.curHP;
+        strike->toHealth = hpBefore;
     }
 
     if (from->unit.curHP == 0 || to->unit.curHP == 0)
@@ -322,6 +344,8 @@ static void AllStrikes(void)
     ClearBattleHits();
     gBattleHitIterator->info |= BATTLE_HIT_INFO_BEGIN;
     gSecondStrike.count = 0;
+    sLanded[0] = sLanded[1] = 0;
+    sEndured[0] = sEndured[1] = FALSE;
 
     if (Attack(&gBattleActor, &gBattleTarget, 0))
     {
@@ -375,6 +399,7 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
         gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */
     }
 
+    sLanded[0] = sLanded[1] = 0;
     Remember(&gBattleActor, &gBattleTarget);
     Remember(&gBattleTarget, &gBattleActor);
     Show(&gBattleActor, &gBattleTarget);
