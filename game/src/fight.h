@@ -155,6 +155,14 @@ struct Errand
     u8 x, y;
 };
 
+/* moment rival_stays: a rival finds nothing better than the tile they are on. If that is where their errand sent them, do
+   what they came for. The game would skip them: it never performs a move to the same tile. */
+struct Stays
+{
+    struct Unit * unit;
+    u8 moved; /* set it if they are somewhere else now. Then they look around once more */
+};
+
 /* Whether a rival can end a move there. Only while listening to errand. */
 s8 Rival_CanStopAt(struct Unit * rival, int x, int y);
 
