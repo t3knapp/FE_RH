@@ -225,6 +225,20 @@ class KnockedLoose(Weapons):
         self.assertEqual(self.sand(fight), [])
         self.assertEqual([i for i, _ in fight.unit("rival").items], [item("BOW_STEEL")])
 
+    def test_b28_they_leave_what_ours_dropped(self) -> None:
+        """It comes back to the team after the bout."""
+        fight = self.nidhogg("BOW_STEEL")
+        fight.write(fight.place("gSand") + 5, b"\1")  # the noble's
+        fight.stand("kesh", (1, 1))
+        fight.pass_turn("miss")
+        self.assertEqual(fight.state("rival", "disarmed"), 1)
+        self.assertEqual(len(self.sand(fight)), 1)
+
+    def test_b96_a_relic_stays_in_their_hand(self) -> None:
+        fight = self.nidhogg("AXE_GARM")
+        self.assertEqual((fight.state("rival", "disarmed"), self.sand(fight)), (0, []))
+        self.assertEqual([i for i, _ in fight.unit("rival").items], [item("AXE_GARM")])
+
     def test_a_captain_holds_on(self) -> None:
         fight = self.use("BOW_NIDHOGG", rival={"health": 60, "max_health": 60})
         fight.is_captain("rival", True)
