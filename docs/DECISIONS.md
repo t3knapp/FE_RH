@@ -2,6 +2,11 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-29 - Charms version 1
+
+- **Decided by Tyler:** all eight charms outside the packs stay. Asked whether to cut or change any, Tyler said "Kk sounds good"
+- **Still proposals:** where charms come from, which are in the first run, and the small print ([CHARMS.md](arena/CHARMS.md)). Nothing is simulated yet
+
 ## 2026-12-29 - Consumables version 1
 
 - **Decided by Tyler:** the twelve consumables and what each one does: "Yeah let's try those out, they seem fine"

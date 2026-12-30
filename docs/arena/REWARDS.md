@@ -1,6 +1,6 @@
 # Rewards: levels, item packs and consumables
 
-The packs are in [PACKS.md](PACKS.md), version 1. So are the [consumables](CONSUMABLES.md), and the [relics](RELICS.md) are "in a good spot". The [charms](CHARMS.md) outside the packs are a proposal. This page holds the levels, the tiers and how rewards roll.
+The packs are in [PACKS.md](PACKS.md), version 1. So are the [consumables](CONSUMABLES.md), and the [relics](RELICS.md) are "in a good spot". The [charms](CHARMS.md) outside the packs are version 1 too. This page holds the levels, the tiers and how rewards roll.
 
 ## What Tyler said
 
