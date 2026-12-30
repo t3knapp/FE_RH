@@ -600,8 +600,8 @@ class CaptainsBouts(RunTest):
 
         return next(name for name, n in names()["messages"].items() if n == number)
 
-    def captains_stop(self, won: int) -> int:
-        self.begin(seed=1, step="ROAD", won=won)
+    def captains_stop(self, won: int, seed: int = 1) -> int:
+        self.begin(seed=seed, step="ROAD", won=won)
         self.wait_for("ROAD")
         place = self.kinds().index(1, 0 if won % 3 == 0 else 3)
         self.game.close()
@@ -623,20 +623,23 @@ class CaptainsBouts(RunTest):
         self.assertEqual(self.won, 4)
 
     def test_b3_everyone_has_a_place_of_their_own_however_many_there_are(self) -> None:
-        stop = self.captains_stop(3)
-        self.assertGreater(self.road_danger(stop), 1, "so that there are six")
-        game = self.begin(seed=1, step="READY", won=3, stop=stop)
+        for seed in range(1, 20):
+            stop = self.captains_stop(3, seed)
+            danger, kind = self.danger_and_type(stop, seed)
+            if danger > 1 and kind != 0:  # a scratch team has five at most
+                break
+        game = self.begin(seed=seed, step="READY", won=3, stop=stop)
         game.wait_for_turn()
         places = [unit.at for unit in game.units("red")]
         self.assertEqual(len(places), 6)
         self.assertEqual(len({*places}), 6)
 
-    def road_danger(self, stop: int) -> int:
-        self.begin(seed=1, step="ROAD", won=3)
+    def danger_and_type(self, stop: int, seed: int) -> tuple[int, int]:
+        self.begin(seed=seed, step="ROAD", won=3)
         self.wait_for("ROAD")
-        danger = self.road().dangers[stop]
+        danger, kind = self.road().dangers[stop], self.road().types[stop]
         self.game.close()
-        return danger
+        return danger, kind
 
     def test_b19_everyone_but_the_captain_is_not_enough(self) -> None:
         game = self.begin(seed=1, step="READY", won=3, stop=self.captains_stop(3))

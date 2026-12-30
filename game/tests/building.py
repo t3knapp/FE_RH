@@ -10,7 +10,7 @@ import unittest
 
 from fighting import Fight
 
-from game import DEAD, TITLE, UNIT, Game, constant, symbol
+from game import CHARACTER, DEAD, TITLE, UNIT, Game, constant, symbol
 
 SWORD_STEEL, LANCE_STEEL, AXE_STEEL, BOW_STEEL = 0x03, 0x16, 0x20, 0x2E
 FIRE, HEAL = 0x38, 0x4B
@@ -38,6 +38,11 @@ class BuildFight(Fight):
         for at in (1, 2) if big else (1,):  # shared, big
             place = self.place("gPasts") + at
             self.write(place, bytes([self.read(place, 1)[0] | bit]))
+
+    def becomes(self, whom: str, who: str) -> None:
+        """Someone else takes their place, with the same class, numbers and things"""
+        there = symbol("gCharacterData") + (person_of(who) - 1) * CHARACTER
+        self.write(self.unit_address(whom), there.to_bytes(4, "little"))
 
     def noble_was(self, name: str) -> None:
         self.write(self.place("gPasts"), bytes([PASTS.index(name)]))
@@ -136,6 +141,7 @@ class BuildTest(unittest.TestCase):
         fight.stand("kesh", (2, 7))
         fight.plain("kesh", ours, **changes.get("kesh", {}))
         fight.plain("rival", theirs, **changes.get("rival", {}))
+        fight.write(fight.place("gPasts") + 1, b"\0\0")  # nobody shares a past until the test says so
         return fight
 
     def attack(self, fight: BuildFight, *dice: str) -> None:

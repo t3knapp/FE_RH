@@ -59,14 +59,9 @@ class Quirks(BuildTest):
         fight.write(fight.place("gRun") + SIZE, b"\3")
         for place in range(3):  # a fixed fight's people aren't a run's until they began as something
             fight.write(fight.place("gRun") + MATES + place * MATE + STARTED, bytes([constant("JOB_TRAPPER")]))
-        self.becomes(fight, "kesh", who)
+        fight.becomes("kesh", who)
         self.who = who
         return fight
-
-    def becomes(self, fight: BuildFight, whom: str, who: str) -> None:
-        if whom != who:
-            there = symbol("gCharacterData") + (person(who) - 1) * CHARACTER
-            fight.write(fight.unit_address(whom), struct.pack("<I", there))
 
     def look(self, fight: BuildFight, at: str = "rival", to: tuple[int, int] = (3, 7)):
         seen = fight.aim(self.who, to, at)
@@ -176,7 +171,7 @@ class Quirks(BuildTest):
         self.assertEqual(self.adds("vesper", side=1), (-2, 0, 0))
         fight = self.plays("vesper")  # a rival beside Vesper who strikes somebody else
         fight.stand("vesper", (12, 5))
-        self.becomes(fight, "orsa", "tully")
+        fight.becomes("orsa", "tully")
         fight.plain("tully", SWORD_STEEL)
         fight.stand("tully", (4, 5))
         self.who = "tully"
@@ -187,7 +182,7 @@ class Quirks(BuildTest):
     def test_marrek_steadies_whoever_stands_beside(self) -> None:
         fight = self.plays("wick", rival={"speed": 25})
         away = self.look(fight)[0].hit
-        self.becomes(fight, "orsa", "marrek")
+        fight.becomes("orsa", "marrek")
         fight.stand("marrek", (3, 6))
         self.assertEqual(self.look(fight)[0].hit - away, 10)
 
@@ -210,8 +205,8 @@ class Quirks(BuildTest):
         for who, falls in (("orsa", 0), ("tully", 1)):
             with self.subTest(who):
                 fight = self.plays("tully", ours=SWORD_STEEL, theirs=0x16)  # their lance beats a sword
-                self.becomes(fight, "orsa", "bram")
-                self.becomes(fight, "tully", who)
+                fight.becomes("orsa", "bram")
+                fight.becomes("tully", who)
                 fight.set_state(who, "offBalance", 0)
                 fight.stand(who, (3, 7))
                 fight.pass_turn("hit", "miss")
@@ -225,7 +220,7 @@ class Quirks(BuildTest):
                 fight.stand(who, (7, 4))
                 ways = []
                 for name in (who, "tully"):
-                    self.becomes(fight, self.who, name)
+                    fight.becomes(self.who, name)
                     self.who = name
                     if who == "sen":  # a corner of the arena shut in by two rivals
                         fight.stand(name, (2, 2))
@@ -240,7 +235,7 @@ class Quirks(BuildTest):
                 self.assertGreater(ways[0], ways[1])
                 if more:
                     fight.pass_turn()
-                    self.becomes(fight, "tully", who)
+                    fight.becomes("tully", who)
                     fight.stand(who, (7, 4))
                     fight.point(7, 4)
                     fight.press("A", 40)

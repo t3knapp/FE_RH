@@ -48,5 +48,5 @@ They lead the others.
 ## BEASTS_LOOSE
 The beasts turn on everyone!
 
-## ROAD_SPACE
- 
+## ROAD_COMMA
+, 

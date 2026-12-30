@@ -21,6 +21,11 @@ SEEDS = (1, 2, 3, 7, 11, 12345)
 
 
 class RunTest(unittest.TestCase):
+    def is_of_a_plain_type(self) -> bool:
+        """Whether the team is one of the four types who are only what the simulator's tables say"""
+        self.game.call("Road_Here", 0x0203FF80)
+        return 1 <= self.game.read(0x0203FF81, 1)[0] <= 4
+
     def begin(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0) -> Fight:
         self.game = Fight()
         self.addCleanup(self.game.close)
@@ -433,10 +438,13 @@ class Between(RunTest):
         scale = constant("FIGHT_1_STRENGTH") / 100
         self.assertEqual(scale, 0.5)  # 0.65 until rivals became sturdier, see B67
         captains = 0
-        for seed in (1, 2, 3):
+        for seed in range(1, 9):
             for stop in range(3):
                 game = self.begin(seed, "READY", stop=stop)
                 self.to_fight()
+                if not self.is_of_a_plain_type():  # test_teams.py looks at the others
+                    game.close()
+                    continue
                 rivals = list(game.units("red"))
                 for u in rivals[1:]:
                     jobs[u.job] = next(kind for kind in kinds if constant(f"PID_{kind.upper()}") == u.person)
@@ -613,7 +621,7 @@ class Demand(RunTest):
         for seed in range(1, 40):
             game = self.begin(seed, "READY")
             self.to_fight()
-            if game.read(game.place("gDemand"), 1)[0] == number:
+            if game.read(game.place("gDemand"), 1)[0] == number and self.is_of_a_plain_type():
                 game.write(symbol("gPlaySt") + 0x10, bytes([turn, 0]))
                 self.rivals = [self.name(u.person) for u in game.units("red")]
                 return game

@@ -25,7 +25,7 @@
 
 #define BOX_TOP 10 /* in tiles, the box with the words */
 #define BOX_HIGH 10
-#define DANGER_X 9 /* in tiles, at the top */
+#define DANGER_X 10 /* in tiles, at the top */
 #define GOAL_X 17
 #define PRIZE_X 18 /* and in the box */
 #define TRAIT_X 21
@@ -114,7 +114,7 @@ static void AddTo(char * text, int message)
     GetStringFromIndexInBuffer(message, text);
 }
 
-/* "Enzo the Ox", or "Enzo and Vance" */
+/* "Enzo, the Ox", or "Enzo and Vance" */
 static void Captain_Draw(int x, int y)
 {
     const struct Muster * muster = &gRoadMap.muster;
@@ -122,7 +122,7 @@ static void Captain_Draw(int x, int y)
     char text[48];
 
     GetStringFromIndexInBuffer(GetCharacterData(PID_ENZO + muster->name)->nameTextId, text);
-    AddTo(text, two ? MSG_ROAD_AND : MSG_ROAD_SPACE);
+    AddTo(text, two ? MSG_ROAD_AND : MSG_ROAD_COMMA);
     AddTo(text, two ? GetCharacterData(PID_ENZO + muster->second)->nameTextId : Epithet_Name(muster->epithet));
 
     Words(x, y, muster->isBack ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_GOLD, text);

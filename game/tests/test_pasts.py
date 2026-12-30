@@ -58,15 +58,15 @@ class HowMany(BuildTest):
     def test_b95_two_share_and_three_have_the_big_one(self) -> None:
         for noble, people, expected in (
             ("PRIEST", ("orsa", "kesh", "wick"), (False, False)),
-            ("THIEF", ("orsa", "kesh", "wick"), (True, False)),
-            ("THIEF", ("orsa", "sen", "wick"), (True, True)),
-            ("THIEF", ("vey", "sen", "wick"), (True, True)),
+            ("THIEF", ("orsa", "kesh", "tully"), (True, False)),
+            ("THIEF", ("orsa", "nettle", "tully"), (True, True)),
+            ("THIEF", ("sabra", "nettle", "rook"), (True, True)),
         ):
             with self.subTest(noble, people=people):
                 self.assertEqual(self.bits(self.team_of(noble, *people)), expected)
 
     def test_b95_a_fall_changes_nothing(self) -> None:
-        fight = self.team_of("THIEF", "orsa", "sen", "wick")
+        fight = self.team_of("THIEF", "orsa", "nettle", "tully")
         lord = fight.unit_address("lord")
         self.assertEqual(fight.call("Past_Reach", lord), 2)
         slot = 3
@@ -76,8 +76,8 @@ class HowMany(BuildTest):
 
     def test_b95_three_scholars_teach_everyone(self) -> None:
         for people, expected in (
-            (("orsa", "kesh", "wick"), (100, 0, 100, 0)),
-            (("cael", "kesh", "wick"), (100, 100, 100, 100)),
+            (("orsa", "ash", "wick"), (100, 0, 100, 0)),
+            (("cael", "ash", "wick"), (100, 100, 100, 100)),
         ):
             with self.subTest(people):
                 fight = self.team_of("SCHOLAR", *people)
@@ -173,13 +173,13 @@ class Duelists(BuildTest):
         fight = self.duel()
         self.assertEqual(self.difference(fight, lambda: fight.past("DUELIST", big=True)), (0, 0, 20))
         fight = self.duel()
-        fight.plain("wick", SWORD_STEEL)
-        fight.stand("wick", (4, 5))
-        before = fight.aim("wick", (4, 6), "rival")[0].crit
+        fight.plain("orsa", SWORD_STEEL)
+        fight.stand("orsa", (4, 5))
+        before = fight.aim("orsa", (4, 6), "rival")[0].crit
         for _ in range(4):
             fight.press("B", 30)
         fight.past("DUELIST", big=True)
-        self.assertEqual(fight.aim("wick", (4, 6), "rival")[0].crit, before + 10)
+        self.assertEqual(fight.aim("orsa", (4, 6), "rival")[0].crit, before + 10)
 
     def test_b94_only_with_swords(self) -> None:
         fight = self.duel(AXE_STEEL)
@@ -201,10 +201,11 @@ class Thieves(BuildTest):
     def test_b94_a_thief_fights_with_whatever_lies_there(self) -> None:
         fight = self.duel(SWORD_STEEL)
         fight.past("THIEF")
-        fight.stand("wick", (4, 4))  # a Trapper, who can use no axe
-        fight.write(fight.unit_address("wick") + 30, bytes(10))
+        fight.becomes("wick", "lark")  # who was a thief. Still a Trapper, who can use no axe
+        fight.stand("lark", (4, 4))
+        fight.write(fight.unit_address("lark") + 30, bytes(10))
         self.drop(fight, AXE_STEEL, (4, 6))
-        fight.walk("wick", 4, 6)
+        fight.walk("lark", 4, 6)
         fight.choose("Take")
         self.assertIn("Attack", fight.menu())
 
@@ -212,6 +213,8 @@ class Thieves(BuildTest):
         """Damage and critical with a sword off the sand, against one from home"""
         fight = self.duel()
         fight.past("THIEF", big=big)
+        if who == "lark":
+            fight.becomes("wick", who)
         fight.plain(who, SWORD_STEEL)
         fight.stand(who, (4, 4))
         plain = fight.aim(who, (4, 6), "rival")[0]
@@ -230,7 +233,7 @@ class Thieves(BuildTest):
         return [(s.damage - plain.damage, s.crit - plain.crit) for s in seen]
 
     def test_b94_the_first_hit_with_it_is_stronger(self) -> None:
-        self.assertEqual(self.first_hits(big=False, who="wick"), [(5, 20), (0, 0)])
+        self.assertEqual(self.first_hits(big=False, who="lark"), [(5, 20), (0, 0)])
 
     def test_b94_with_three_for_everyone(self) -> None:
         self.assertEqual(self.first_hits(big=True, who="orsa"), [(5, 20), (0, 0)])
@@ -252,6 +255,8 @@ class Thieves(BuildTest):
 class Brawlers(BuildTest):
     def bonus(self, big: bool, who: str, health: int) -> int:
         fight = self.duel()
+        if who == "rook":  # who was a brawler. In Orsa's place
+            fight.becomes("orsa", who)
         fight.plain(who, SWORD_STEEL, health=health)
         fight.stand(who, (4, 5))
         before = fight.aim(who, (4, 6), "rival")[0].damage
@@ -261,7 +266,7 @@ class Brawlers(BuildTest):
         return fight.aim(who, (4, 6), "rival")[0].damage - before
 
     def test_b94_two_brawlers_hit_harder_under_half_health(self) -> None:
-        self.assertEqual([self.bonus(False, "orsa", h) for h in (19, 20)], [5, 0])
+        self.assertEqual([self.bonus(False, "rook", h) for h in (19, 20)], [5, 0])
 
     def test_b94_with_three_everyone_does_under_three_quarters(self) -> None:
         self.assertEqual([self.bonus(True, "wick", h) for h in (29, 30)], [5, 0])
@@ -374,7 +379,8 @@ class SecondDemand(BuildTest):
         if big:
             fight.past("PERFORMER", big=True)
         fight.roar = 3
-        self.attack(fight, "hit")
+        fight.becomes("kesh", "teval")  # no performer, or the down would pay one more
+        fight.attack("teval", (3, 7), "rival", "hit")
         return fight.read(fight.place("gDemand"), 1)[0], fight.roar - 3
 
     def test_b94_with_three_performers_the_crowd_wants_more(self) -> None:
