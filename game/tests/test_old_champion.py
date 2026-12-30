@@ -120,7 +120,7 @@ class Champion(RunTest):
         self.assertEqual([item for item, _ in boss.items], CHAMPION_ITEMS)
         health, power, *rest = CHAMPION_STATS
         self.assertEqual(boss.max_health, 2 * health)
-        self.assertEqual(boss.stats, (power + 6, *rest))
+        self.assertEqual(boss.stats, (power + constant("CHAMPION_ATTACK"), *rest))
         self.assertGreaterEqual(len(list(game.units("red"))), 4)
         game.screenshot("old_champion_in_a_run")
 

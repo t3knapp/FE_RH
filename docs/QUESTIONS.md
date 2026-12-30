@@ -337,7 +337,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | May a Warlord alone meet the Twins in the second big fight? | No, only the Collector or the Favorite | They win 45% there, against 59% for an ordinary big fight, and 1 in 5 of those fights never ends | Easy |
-| How strong is the Old Champion? | Twice the health and 6 more attack than they left with | As they left, a typical team beats them 95% of the time | Easy: two numbers |
+| How strong is the Old Champion? | Twice the health and 2 more attack than they left with. The design had 6 more | In the simulator 6 was right. In the real game they downed someone with nearly every blow, and a simple player won 46% | Easy: two numbers |
 | Racing the Collector for weapons doesn't pay in the tests. Change it? | No, it stays as written | Sooner, more or stronger weapons didn't help. They work as bait instead, and a person may race better than the computer | Some work |
 | Where does the Favorite's meter say that they go twice? | A plate beside your roar turns red and says "x2" | The design lights up their name, but no name is on screen during a fight. The plate always is | Easy |
 | When is the Beast Pit? | Only in the first big fight, as in [BOSSES.md](arena/BOSSES.md) | The last pair, a Winged and a Horned one, belongs to it. So the first big fight is this or the Collector | Easy: one number to let it come later |
