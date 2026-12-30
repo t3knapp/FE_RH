@@ -403,7 +403,8 @@ class Between(RunTest):
         self.assertEqual(self.won, 0)
 
     def test_b67_one_setting_scales_every_rival_of_the_first_bout(self) -> None:
-        """Health, attack, speed and defense, from the simulator's tables and what makes each kind different."""
+        """Health, attack, speed and defense, from the simulator's tables and what makes each kind different. Then half
+        again the health and three quarters of the attack, but never less than their weapon does by itself."""
         kinds = {  # health, attack, speed, defense, and what iron does
             "rival_blade": (-1, -1, 2, -1, 5),
             "rival_brute": (2, 2, -1, 0, 8),
@@ -435,6 +436,7 @@ class Between(RunTest):
                     health, attack, speed, defense = (
                         max(0, int(n * scale + 0.5) + more) for n, more in zip(row, shape, strict=True)
                     )
+                    health, attack = int(health * 1.5 + 0.5), int(attack * 0.75 + 0.5)
                     with self.subTest(seed=seed, stop=stop, who=jobs[u.job], captain=i == 0):
                         self.assertLessEqual(abs(u.max_health - health), 1)
                         self.assertLessEqual(abs(u.stats[0] + might - max(attack, might)), 1)

@@ -2,7 +2,9 @@
 B30, B40, B50, B68, B70, B73, B74 and B98. random_circuits.py plays them by chance."""
 
 import struct
+import tomllib
 import unittest
+from pathlib import Path
 
 from random_circuits import Journey
 from resting import all_rows, hold, page, pick, wait_page
@@ -473,6 +475,125 @@ class Between(Joined2):
         wait_page(game, "Growing")
         self.assertEqual([len(u.items) for u in game.units("blue")], [1, 1, 2])
         self.assertIn((STEEL_AXE, 20), game.unit("kesh").items)
+
+    def test_b67_later_bouts_have_sturdier_rivals_too(self) -> None:
+        """Bout 5: the simulator's 148 hundredths, then half again the health and three quarters of the attack."""
+        kinds = {"rival_blade": (-1, -1), "rival_brute": (2, 2), "rival": (0, 0), "rival_guard": (4, 0)}
+        kinds |= {"rival_archer": (-3, 0), "rival_caster": (-4, -1), "rival_runner": (-3, -2)}
+        might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 5}  # iron, steel, Fire
+        for stop in range(3, 6):
+            game = self.begin(step="READY", won=4, stop=stop)
+            game.wait_for_turn()
+            killers = min(u.max_health for u in game.units("red"))
+            for u in list(game.units("red"))[1:]:
+                kind = next(k for k in kinds if constant(f"PID_{k.upper()}") == u.person)
+                health, attack = kinds[kind]
+                with self.subTest(stop=stop, who=kind, thinnest=killers):
+                    health = int((int(24 * 1.48 + 0.5) + health) * 1.5 + 0.5)
+                    attack = int((int(13 * 1.48 + 0.5) + attack) * 0.75 + 0.5)
+                    self.assertIn(u.max_health - health, (-7, -6, -5, -1, 0, 1), "the Killers are 6 thinner")
+                    self.assertLessEqual(abs(u.stats[0] + might[u.items[0][0]] - attack), 1)
+
+
+class Starts(Joined2):
+    """docs/devtools/STURDY_SIMS.md: one rival is in reach on turn 1, and only one or two others can answer."""
+
+    def test_b67_every_arena_has_its_rivals_in_depth(self) -> None:
+        for path in sorted((Path(__file__).parents[1] / "arenas").glob("*.toml")):
+            arena = tomllib.loads(path.read_text())
+            sand = {
+                (x, y)
+                for y, row in enumerate(arena["map"].strip("\n").split("\n"))
+                for x, tile in enumerate(row)
+                if arena["key"].get(tile) == "sand"
+            }
+            ours, theirs = ([tuple(at) for at in arena["starts"][side]] for side in ("blue", "red"))
+            for move in (5, 6):
+                with self.subTest(path.stem, move=move):
+                    steps = set().union(*(self.walk(sand - set(theirs), at, move) for at in ours[:4]))
+                    near = [i for i, at in enumerate(theirs[:5]) if self.beside(at) & steps]
+                    self.assertEqual(near, [4])
+                    answers = [
+                        sum(bool(self.beside(step) & self.walk(sand - {step}, at, 5)) for at in theirs[:4])
+                        for step in self.beside(theirs[4]) & steps
+                    ]
+                    self.assertLessEqual(min(answers), 2)
+
+    @staticmethod
+    def beside(at: tuple[int, int]) -> set[tuple[int, int]]:
+        x, y = at
+        return {(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)}
+
+    def walk(self, sand: set[tuple[int, int]], at: tuple[int, int], move: int) -> set[tuple[int, int]]:
+        reached = {at}
+        for _ in range(move):
+            reached |= set().union(*(self.beside(step) for step in reached)) & sand
+        return reached
+
+    def test_b67_the_one_in_front_is_there_with_any_number_of_rivals(self) -> None:
+        front = {"COLONNADE": (10, 2), "FIRE_LANES": (10, 2), "CISTERN": (9, 2), "LIONS_CHAIN": (9, 2)}
+        front |= {"SINKING_FLOOR": (10, 2), "TROPHY_HALL": (10, 2)}
+        counts = set()
+        for won, stop in ((0, 0), (0, 1), (0, 2), (2, 6), (4, 3), (4, 4), (4, 5)):
+            game = self.begin(step="READY", won=won, stop=stop)
+            game.wait_for_turn()
+            arena = game.read(symbol("gPlaySt") + 0x0E, 1)[0]
+            name = next(name for name in front if constant(f"ARENA_{name}") == arena)
+            rivals = list(game.units("red"))
+            counts.add(len(rivals))
+            with self.subTest(name, rivals=len(rivals)):
+                self.assertIn(front[name], [u.at for u in rivals])
+                self.assertNotEqual(rivals[0].at, front[name], "the captain stays back")
+        self.assertGreater(len(counts), 1)
+
+
+class Menus(Joined2):
+    """What the first playtest changed, in a run."""
+
+    def test_b40_giving_up_ends_the_run_and_start_begins_another(self) -> None:
+        game = self.begin(step="READY", won=1, stop=3)
+        game.wait_for_turn()
+        self.assertNotIn("Supply", self.menu_of("lord"))
+        self.map_menu("Give up")
+        game.press("L", 10)
+        game.press("A", 10)
+        self.until_title()
+        game.leave_title()
+        self.assertIn("house", wait_page(game).title.lower())
+        self.assertEqual((game.won, game.coins), (0, 0))
+
+    def test_b40_a_suspended_bout_goes_on(self) -> None:
+        game = self.begin(step="READY", won=1, stop=3)
+        game.wait_for_turn()
+        before = game.things(), [(u.person, u.at, u.health) for u in game.units("red")]
+        self.map_menu("Suspend")
+        game.press("A", 10)
+        self.until_title()
+        game.leave_title()
+        game.wait_for_turn()
+        self.assertEqual((game.step, game.won), ("FIGHT", 1))
+        self.assertEqual((game.things(), [(u.person, u.at, u.health) for u in game.units("red")]), before)
+
+    def menu_of(self, who: str) -> list[str]:
+        self.game.walk(who, *self.game.unit(who).at)
+        there = list(self.game.menu())
+        for _ in range(3):
+            self.game.press("B", 30)
+        return there
+
+    def map_menu(self, command: str) -> None:
+        self.game.point(*self.game._empty_spot())
+        self.game.press("A", 40)
+        self.game.choose(command)
+        self.game.wait(240)
+
+    def until_title(self) -> None:
+        for _ in range(40):
+            if not self.game.map_is_up():
+                self.game.wait(300)
+                return
+            self.game.press("A", 20)
+        self.fail("the title never came")
 
 
 if __name__ == "__main__":
