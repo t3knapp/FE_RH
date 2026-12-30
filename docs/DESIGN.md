@@ -112,7 +112,7 @@ Everything from here down is for step 9. It follows the decisions and proposals 
 
 A roguelike hack of Fire Emblem: The Sacred Stones (US), for Tyler to play on a phone. You are a lesser noble, enslaved by an empire, who builds a team of three or four gladiators and fights for freedom. A run takes about an hour. Short fights on one-screen arenas, in front of a crowd that decides what you earn and who lives.
 
-Working title: **The Roar**.
+Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working title to the colosseum"). It was The Roar before.
 
 **Four ideas carry it**
 

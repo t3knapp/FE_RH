@@ -100,4 +100,4 @@ The four pieces of wave 1 run side by side, so what they tell each other is fixe
 
 ## Never in the repository
 
-The game file, patches, built games, screenshots, and anything taken from the game's art, music or text. Patches and pictures go in the project files. Every thread checks `git status` and the size of its changes before each commit.
+The game file, patches, built games, screenshots, and anything taken from the game's art, music or text. The only exception is the two screenshots in the main readme, which Tyler asked for. Patches and pictures go in the project files. Every thread checks `git status` and the size of its changes before each commit.

@@ -1,25 +1,27 @@
-# The Roar
+# The Colosseum
 
-*Working title.* A gladiator roguelike, being designed as a hack of Fire Emblem: The Sacred Stones (GBA).
+*Working title.* A gladiator roguelike, made as a romhack of Fire Emblem: The Sacred Stones (GBA).
 
-You are a lesser noble enslaved by an empire. Build a small team of gladiators and win a run of short fights in front of a crowd that decides who lives. Win the last fight and you go free. Lose, and start again with more unlocked.
+You are a lesser noble enslaved by an empire, and the only way out is through the arena. Build a small team of gladiators and fight nine short bouts in front of a crowd that decides who lives. Between bouts you choose your road, your gear and what your fighters become, and every third bout is against a boss who bends the rules. Win the last one and you go free. Lose, and start again with more unlocked.
 
-> **Status: being built.** The first real fight can be played, from your own copy of the original game ([how](game/README.md)). Everything around it is still design, plus a simulator for testing its balance.
+| ![A captain kneels between two burning lanes, and a menu asks whether to finish or spare them](docs/pictures/captain-kneels.png) | ![A map of the road ahead, with three first fights to choose from and a boss at the end](docs/pictures/road.png) |
+|:---:|:---:|
+| *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
 
-## What makes it different
+> **Version 1 is out.** A whole run can be played from the first bout to freedom, with four noble houses, 28 classes and five bosses. It is being playtested now. The art is still stand-ins from the original game, and new art comes next. The name and the balance can still change too.
 
-- **The crowd is a third player.** Bold play makes it roar and waiting makes it go quiet. You can spend the roar on an extra move or a sure critical, or save it, because it takes a loud crowd to spare your fallen.
-- **Short fights, small teams.** Three or four fighters on an arena that fits one screen. Your whole team moves, then theirs.
-- **Weak recruits grow into monsters.** You steer them through class choices, scarce weapons and the pasts they share.
-- **Every run is a new road.** You pick the next fight by its arena, its rivals and its reward, and a rule-bending boss waits at the end of each stretch.
+## Features
 
-It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, speed and critical hits. All of this can still change.
+- **The crowd is a third player.** Bold play makes it roar and waiting makes it go quiet. Spend the roar on an extra move or a sure critical, or save it, because it takes a loud crowd to spare your fallen.
+- **Four noble houses.** Fight almost alone, lead from the middle, feed beasts the gear you win, or live off the roar itself.
+- **Weak recruits grow into monsters.** You steer them through 28 classes, scarce weapons and the pasts they share.
+- **Nine bouts to freedom.** Three or four fighters on an arena that fits one screen, and a new road every run.
 
 ![Top-down sketches of ten small arenas, with pits, fire lanes, bridges, flooding floors and moving walls](docs/arena/arenas.png)
 
-*Early arena sketches. Some rules in the key, such as shoving, may not make the first version.*
+*Early arena sketches. Not every arena or rule in them is in version 1.*
 
-## Where to look
+## Directory
 
 | | |
 |---|---|
@@ -27,26 +29,16 @@ It keeps the parts of Fire Emblem that make a turn tense: the weapon triangle, s
 | [Arena pages](docs/arena/) | One page per system: the crowd, fights, houses, classes, items, bosses |
 | [Progress](docs/PROGRESS.md) | What is done and what comes next |
 | [Decisions](docs/DECISIONS.md) | What was decided, when and why |
-| [Fight simulator](devtools/fightsim/) | Plays thousands of fights to test balance, with [reports](docs/devtools/) |
 | [Sacred Stones library](docs/library/) | Stats and rules of the original game, for reference |
 
-## Try the simulator
+## A fan project
 
-It needs Python 3.11 or newer and nothing else.
+This is an unofficial, free, personal fan project. It is not affiliated with or endorsed by Nintendo or Intelligent Systems, who own Fire Emblem and its art. There are no game files here, no ROM and no patch, so please don't add any. The two screenshots above are the only pictures of the game.
 
-```
-cd devtools/fightsim
-python3 encore.py
-```
+## Credits
 
-This plays 5,000 random fights under a few versions of one rule and compares them. The [simulator's readme](devtools/fightsim/README.md) lists everything else it can do.
+- [The Sacred Stones decompilation](https://github.com/FireEmblemUniverse/fireemblem8u) by the Fire Emblem Universe community, which the code is written against
+- [agbcc](https://github.com/pret/agbcc) by pret, the compiler
+- [mGBA](https://mgba.io), which plays the game in our automatic tests
 
-## No game files
-
-There is no ROM, patch or game art here, so please don't add any. Once there is a build, playing it will take your own copy of the US version.
-
-This is a personal fan project, not connected to or endorsed by Nintendo or Intelligent Systems.
-
-## How it is made
-
-The design and code are made with [Claude Code](https://claude.com/claude-code), an AI coding tool. The working rules are in [CLAUDE.md](CLAUDE.md): design first, then small milestones, each with a plan, tests before code, and a review.
+Developed with assistance from Claude Opus 5.6 and Claude Fable 5.2.

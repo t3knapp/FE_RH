@@ -115,7 +115,7 @@ I switch between phone and PC, and sessions start fresh. Keep state in the repo,
 
 <!-- Fill in during the design session. Keep it short. -->
 
-**Project:** The Roar (working title), a gladiator arena roguelike hack of Fire Emblem: The Sacred Stones (US, GBA), for Tyler to play on a phone.
+**Project:** The Colosseum (working title, The Roar until 2026-12-30), a gladiator arena roguelike hack of Fire Emblem: The Sacred Stones (US, GBA), for Tyler to play on a phone.
 
 **Stack:** C against the headers of the `fireemblem8u` decomp, compiled with `agbcc` and put together by one Python build script. Python 3.11 or newer for tools and tests. Delivered as a UPS patch. The design tools in `devtools/` are plain Python with nothing to install.
 

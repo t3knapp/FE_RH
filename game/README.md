@@ -1,6 +1,6 @@
 # The hack
 
-Builds *The Roar* from your own copy of Fire Emblem: The Sacred Stones (US). **The game file, patches and pictures of the game never go into this repository.** It is public.
+Builds *The Colosseum* (working title) from your own copy of Fire Emblem: The Sacred Stones (US). **The game file, patches and pictures of the game never go into this repository.** It is public. The only exception is the two screenshots in the main readme, which Tyler asked for.
 
 ## What to install
 
