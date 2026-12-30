@@ -22,6 +22,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 1b The crowd
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The crowd's thumb | The original's pointing hand: finger up for live, finger down for die | A thumb, up and down |
+| The roar meter | The game's small digits on a plain dark plate, with "ROAR" in dots | A frame that fits the arena, maybe a bar that fills to 10 |
+| The verdict | A plain box of text and two ordinary sounds | The stands, a thumb, and a crowd that cheers or boos |
+| An encore | An ordinary sound | A cheer, and a glow on whoever goes again |
+
 ## 1c The floor and the Trapper
 
 ## 1d Rivals who plan

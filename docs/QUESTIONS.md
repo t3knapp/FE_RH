@@ -22,6 +22,16 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 1b The crowd
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Everyone of yours is down, but the crowd let some of them live. Is the bout lost? | Yes, and the run with it | Nobody is left to win it. Living at 5 roar saves people, not a lost fight | Easy |
+| A fast fighter strikes twice. Is a paid critical both strikes? | Only the first | "One attack" could mean either. The simulator that the price of 3 comes from has it as one | Easy |
+| Does a missed attack count as attacking, for the crowd? | Yes | You took the risk, and the dice shouldn't cost you roar twice | Easy: one word |
+| Does a critical that does no damage please the crowd? | Yes | The rule says "you land a critical", and says nothing of damage | Easy: one word |
+| Rivals downed by a falling pillar | Paid like a trap: 1 roar, and on their turn only if you attacked | The page says "traps and fire", and a pillar is the same kind of thing | Easy |
+| Where are the two things you can buy? | Encore is in the menu on empty ground, or on someone who has gone. Sure crit is under Attack, only when a rival off balance is in reach | No new buttons to learn. Both are gray with a reason when you can't afford them | Some work |
+| The roar isn't shown during battle animations | Only on the map, at the top middle | You choose on the map, and the battle screen has no free spot | Some work |
+
 ## 1c The floor and the Trapper
 
 ## 1d Rivals who plan
