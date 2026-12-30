@@ -203,6 +203,10 @@ class Player:
                 break
             game.point(*game._empty_spot())
             game.press("A", 40)
+            for _ in range(20):  # someone who can still move goes there first
+                if game.find_proc("sProc_Menu"):
+                    break
+                game.wait(5)
             if game.menu() == ["Wait"]:  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")

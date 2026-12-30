@@ -23,7 +23,8 @@ from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSE = 3
-ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir. Everything else that can be had so far is a weapon or a staff
+ITEMS = (0x6C, 0x6D)  # Vulnerary and Elixir
+CHARMS = range(0xDE, 0xEC)  # everything else that can be had so far is a weapon or a staff
 MOST_PRESSES = 1500  # on all screens between two bouts
 LAST_WORDS = ("Go on", "That's everyone")
 
@@ -56,9 +57,6 @@ class Journey(Fight):
         """Two rivals can be of one kind. Then the one who still stands."""
         first = super().unit(who)
         return next((u for u in self.units() if u.person == first.person and u.alive), first)
-
-    def unit_address_of(self, slot: int) -> int:
-        return symbol("gUnitArrayBlue") + (slot - 1) * UNIT
 
     def level(self, slot: int) -> int:
         return self.read(symbol("gUnitArrayBlue") + (slot - 1) * UNIT + 8, 1)[0]
@@ -142,7 +140,8 @@ class Traveller(Player):
             raise Oddity(f"a team of {team}")
         for u in team:
             tools = sum(item in ITEMS for item, _ in u.items)
-            if tools > 1 or len(u.items) - tools > 2 or not u.items:
+            charms = sum(item in CHARMS for item, _ in u.items)
+            if tools > 1 or charms > 1 or len(u.items) - tools - charms > 2 or not u.items:
                 raise Oddity(f"{u} carries {u.items}")
 
     def weaken(self) -> None:
