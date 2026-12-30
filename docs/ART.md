@@ -93,6 +93,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 3b Tricks and troubles
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Marks for burning, frozen, shocked, cracked, blinded and lured | Six pictures of 8 by 8 dots that Claude drew | An artist's hand. They are very small, so the shapes matter more than the colors |
+| An enchanted weapon or trap | The same flame, snowflake or bolt, low on the left or in the middle of the trap | A glow on the weapon in battle |
+| Casting an enchantment or a curse | Only a sound, and then the mark | A short effect on the map for each |
+| A spark that jumps, fire that burns | The plain flash of someone hurt | A bolt between the two, and a flame |
+| Coming undone | A plain box with words, then the flash | The biggest moment of the tricks. It should look like one |
+
 ## 3c Weapons, packs and relics
 
 ## 3d Consumables and charms

@@ -42,7 +42,8 @@ struct Fighter
 struct Fighter * Fighter_Of(struct Unit * unit);
 
 /* Tiles that the floor changes next. 1c fills in. One bit a tile, x from the lowest bit. */
-extern u32 gMarkedRows[24];
+#define ARENA_ROWS 16 /* no arena is higher or wider. tools/arenas.py checks */
+extern u32 gMarkedRows[ARENA_ROWS];
 #define IS_MARKED(x, y) ((gMarkedRows[y] >> (x)) & 1)
 
 /* moment blow: one side's numbers against the other, for the forecast, for the rivals' choices and for the
