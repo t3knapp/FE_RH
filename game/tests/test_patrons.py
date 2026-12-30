@@ -251,7 +251,7 @@ class Merchant(PatronTest):
                 for who in ("lord", "orsa", "kesh"):
                     game.set(who, health=60, max_health=60, defense=30, resistance=30, power=0)
                 self.turn(game, 5)
-                *others, last = game.units("red")
+                last, *others = game.units("red")  # the captain stays, or theirs is over already
                 for unit in others:
                     game.write(game.unit_address_of(unit.slot) + 12, b"\5\0\0\0")
                 rival = game.unit_address_of(last.slot)

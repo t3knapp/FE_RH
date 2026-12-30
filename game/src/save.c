@@ -17,7 +17,7 @@
 
 #define RUN_MARK 0x31525552    /* "RUR1" */
 #define RECORD_MARK 0x32434552 /* "REC2" */
-#define FIRST_RECORD_MARK 0x31434552 /* "REC1": how versions up to 0.4 wrote it, one copy with struct SavedHead */
+#define FIRST_RECORD_MARK 0x31434552 /* "REC1": how versions up to 0.5 wrote it, one copy with struct SavedHead */
 
 extern u8 run_start[], run_end[];
 extern const u32 gRunShape;
@@ -169,7 +169,7 @@ static int NewestRecord(struct RecordHead * head)
     return isWhole ? 0 : -1;
 }
 
-/* One that a version up to 0.4 left */
+/* One that a version up to 0.5 left */
 static void LoadFirstRecord(void)
 {
     struct SavedHead head;
@@ -189,7 +189,7 @@ void Record_Save(void)
 {
     struct RecordHead head;
     int newest = NewestRecord(&head);
-    int copy = newest == 1 ? 0 : 1; /* with none, the second, for the first may hold one from version 0.4 */
+    int copy = newest == 1 ? 0 : 1; /* with none, the second, for the first may hold one from version 0.5 */
 
     head.turn = newest >= 0 ? head.turn + 1 : 1;
     head.mark = RECORD_MARK;

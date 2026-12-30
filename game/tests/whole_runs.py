@@ -9,6 +9,10 @@ encores. Between bouts it goes where there is the least danger, fills the team, 
 nobody runs out of weapons, and leaves every choice of class, name and pack to chance. It never uses a class's commands,
 tricks, charms, traps or the floor, so a person should win more. The Warlord stays at three people, or as many as
 ROAR_WARLORDS says, for each empty place makes the noble stronger. All houses play the same seeds.
+
+What earlier runs left is ROAR_SAVE: "new" for a very first run, which only has the Warlord, "open" with everything
+unlocked and nobody in the hall (as it is without it), "hall" with everything and twelve champions. ROAR_DEALS says how
+many of ten patrons' offers are taken, 0 without it.
 """
 
 import json
@@ -20,18 +24,36 @@ import subprocess
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from pathlib import Path
 
 from keeping import kind_of
 from measure import PLACE, STOP, Days, Pilot, add_up, build, constants, describe, item_names
+from random_circuits import a_hall
 from random_fights import Oddity
 from resting import Page, page
+from saving import EVERYTHING, Record
+from test_patrons import PATRONS, STATES
+from test_quarters import QUARTERS
 
 from game import HERE, HOUSES, TITLE, Unit, constant, symbol
 
 FOUND = Path(os.environ.get("ROAR_FOUND", PLACE / "whole.jsonl"))
+SAVE = os.environ.get("ROAR_SAVE", "open")
+DEALS = int(os.environ.get("ROAR_DEALS", "0"))
 ORDER = ("WARLORD", "STANDARD_BEARER", "BEASTMASTER", "CROWDPLEASER")
 BOUTS = 9
+BOSSES = (
+    "COLLECTOR",
+    "PIT_HOUND",
+    "PIT_SPIDER",
+    "PIT_DEAD",
+    "PIT_BONES",
+    "PIT_EYE",
+    "CASTOR",
+    "FAVORITE",
+    "OLD_CHAMPION",
+)
 GUARDS = "CROWDPLEASER"
 STEEL_PRICE, ENOUGH_BLOWS = 5, 9
 BASICS = (  # always for sale, at the end of the list
@@ -68,6 +90,7 @@ class WholeDays(Days):
         self.titles: Counter[str] = Counter()
         self.want: tuple[int, int] | None = None  # whose hands are nearly empty, and the row of what they need
         self.rounds = 0  # in one shop
+        self.offers = random.Random(dice.random())  # dice of their own, so that the rest of the run stays the same
 
     def on(self, seen: Page) -> None:
         game, title = self.game, seen.title
@@ -88,6 +111,8 @@ class WholeDays(Days):
             game.press("A", 8)
         elif title.startswith("What makes room"):
             self.pick(seen, self.least_left(seen))
+        elif game.step == "PATRON" and "Take the deal" in seen.rows:
+            self.pick(seen, seen.rows.index("Take the deal") + int(self.offers.randrange(10) >= DEALS))
         elif game.step == "HOUSE":
             self.pick(seen, HOUSES.index(self.house) - 1)
         elif title.startswith("Take"):
@@ -155,24 +180,40 @@ class WholeDays(Days):
             self.move_to(row)
 
 
+def boss_of(game: WholePilot) -> str:
+    """Whose big fight it is, or nothing"""
+    there = {unit.person for unit in game.units("red")}
+    return next((name for name in BOSSES if constant(f"PID_{name}") in there), "")
+
+
+def quarters_of(game: WholePilot) -> str:
+    return QUARTERS[game.read(game.place("gQuarters"), 1)[0]]
+
+
 def one_run(job: tuple[str, int]) -> list[dict[str, object]]:
     house, seed = job
     game = WholePilot()
     game.house = house
+    game.record = {
+        "new": Record(),
+        "open": replace(EVERYTHING, runs=9),
+        "hall": replace(EVERYTHING, runs=9, hall=a_hall(random.Random(seed))),
+    }[SAVE]
     found: list[dict[str, object]] = []
     days = WholeDays(game, random.Random(seed), house)
     try:
         game.wait(TITLE)
         game.start_run(seed + 5000)
-        if seed % 2:  # the first run always has the same three bosses, and later ones don't
-            game.write(game.place("gRecord"), (9).to_bytes(4, "little"))
         for bout in range(1, BOUTS + 1):
             days.pass_by()
+            patron, state = game.read(game.place("gDeal"), 2)
+            deal = PATRONS[patron] if STATES[state] == "TAKEN" else ""
             game.wait_for_turn()
             game.animations_off()
             team = [describe(game, u) for u in game.units("blue")]
+            where: dict[str, object] = {"bout": bout, "danger": days.danger, "arena": days.arena, "kind": days.kind}
+            where |= {"boss": boss_of(game), "deal": deal, "quarters": quarters_of(game)}
             result = game.bout()
-            where = {"bout": bout, "danger": days.danger, "arena": days.arena, "kind": days.kind}
             found.append({"house": house, "seed": seed, **where, **result, "team": team})
             if not result["won"]:
                 game.screenshot(f"whole_{house}_{seed}")
@@ -181,6 +222,7 @@ def one_run(job: tuple[str, int]) -> list[dict[str, object]]:
                 if bout == BOUTS or game.day_is_on():
                     break
                 game.press("A", 10)
+            found[-1]["kept"] = STATES[game.read(game.place("gDeal") + 1, 1)[0]] == "KEPT"
     except (Oddity, AssertionError, StopIteration) as wrong:
         game.screenshot(f"whole_{house}_{seed}")
         found.append({"house": house, "seed": seed, "wrong": f"{type(wrong).__name__} {wrong}"[:300]})
@@ -214,6 +256,12 @@ def report(rows: list[dict[str, object]]) -> None:
         add_up(f"  {arenas.get(arena, arena)}", [r for r in road if r["arena"] == arena])
     for kind, name in enumerate(("melee", "captain's bout")):
         add_up(f"  {name}", [r for r in road if r["kind"] == kind])
+    for what in ("deal", "boss", "quarters"):
+        print(f"\n== By {what}")
+        for name in sorted({str(r.get(what, "")) for r in rows if "won" in r}):
+            of = [r for r in rows if "won" in r and r.get(what, "") == name]
+            kept = f", {sum(bool(r.get('kept')) for r in of)} kept" if name and what == "deal" else ""
+            add_up(f"  {name or 'none'}{kept}", of)
 
 
 def main() -> None:

@@ -130,6 +130,7 @@ def a_hall(dice: random.Random) -> bytes:
 
 class Traveller(Player):
     game: Journey
+    agrees = 0.3  # to a patron's deal
 
     def __init__(self, seed: int, late: bool = False, whole: bool = False) -> None:
         self.seed = seed
@@ -151,17 +152,27 @@ class Traveller(Player):
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
 
+    def switches_off(self, title: str) -> bool:
+        return self.dice.random() < 0.02
+
     def switch_off(self) -> None:
         """And on again. Nothing is lost, and nothing is there twice."""
         before = self.game.step, self.game.belongings()
+        was_paid = self.has_paid()
         self.seen["switched off between bouts"] += 1
         self.game.power_cycle()
         self.game.leave_title()
         self.game.wait(20)
         after = self.game.step, self.game.belongings()
         # The last page of a screen may only say what was done. Then the next screen comes
+        if self.has_paid() and not was_paid:  # and that was the page of a patron, who pays as it opens
+            after = after[0], before[1]
         if after[1] != before[1] or not 0 <= STEPS.index(after[0]) - STEPS.index(before[0]) <= 1:
             raise Oddity(f"switched off with {before}, and came back to {after}")
+
+    def has_paid(self) -> bool:
+        """The patron, for the last bout"""
+        return self.game.read(self.game.place("gDeal") + 10, 1)[0] != 0
 
     def day(self) -> None:
         """Any choice on any screen, until an arena opens."""
@@ -176,7 +187,7 @@ class Traveller(Player):
             if seen:
                 if long := too_long(game):
                     raise Oddity(f"too long: {long}")
-                if dice.random() < 0.02:
+                if self.switches_off(seen.title):
                     self.switch_off()
                     continue
                 if self.house and game.step == "HOUSE":
@@ -184,7 +195,7 @@ class Traveller(Player):
                         game.press("D", 4)
                     game.press("A", 8)
                     continue
-                if "Take the deal" in seen.rows and dice.random() < 0.3:  # or most would be turned down
+                if "Take the deal" in seen.rows and dice.random() < self.agrees:  # or most would be turned down
                     for _ in range((seen.rows.index("Take the deal") - seen.at) % seen.count):
                         game.press("D", 4)
                     game.press("A", 8)
