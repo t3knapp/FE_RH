@@ -294,16 +294,24 @@ void Hop_Goes(ProcPtr parent)
 
 /* ---------------------------------------------------------------- the Spare Hand */
 
-/* A staff or an item is done, and they go on from the menu, where they stand. */
+/* A staff, an item or a free trick is done, and they go on from the menu, where they stand. */
 void Hand_GoesOn(struct GoesOn * ask)
 {
     struct Unit * unit = ask->unit;
     int action = gActionData.unitActionType;
+    s8 wasFree = Trick_WasFree(unit);
 
-    if (ask->goesOn || ask->isOver || !IsOnTheSand(unit) || (action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !Charm_HasSpareHand(unit))
+    if (ask->goesOn || ask->isOver || !IsOnTheSand(unit))
         return;
 
-    Charm_UseSpareHand(unit);
+    if (!wasFree)
+    {
+        if ((action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !Charm_HasSpareHand(unit))
+            return;
+
+        Charm_UseSpareHand(unit);
+    }
+
     unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED);
     gBmSt.taken_action |= BM_TAKEN_ACTION_SUPPLY; /* going back means to wait now */
     gActionData.unitActionType = 0;

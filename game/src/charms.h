@@ -13,6 +13,9 @@ s8 Charm_Has(struct Unit * unit, int item); /* ITEM_RED_RIBBON and so on. A unit
    Plume the corners too. For everything that a class, a staff or an item does for "teammates beside them". */
 s8 Charm_Reaches(struct Unit * helper, int x, int y);
 
+/* Calls this with everyone beside them in that sense, for the lists of the original. */
+void Charm_ForEachBeside(struct Unit * helper, void (* func)(struct Unit * unit));
+
 /* The health somebody has whom by has raised, or got back on their feet: all of it with the Grave Candle, or else
    what it would have been. */
 int Charm_RaisedHealth(struct Unit * by, struct Unit * unit, int health);

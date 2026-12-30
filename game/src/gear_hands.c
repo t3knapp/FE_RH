@@ -301,9 +301,10 @@ static int HandedOver(void)
         gRest.pending[i] = 0;
     }
 
+    Gear_Tidy(); /* without the Big Belt, the third weapon leaves too */
     Run_Save();
 
-    sHanding.done = !sHanding.won || !NextPending();
+    sHanding.done = (!sHanding.won && !sHanding.moved) || !NextPending();
     return PAGE_STAYS;
 }
 
@@ -506,9 +507,27 @@ static CONST_DATA u16 sGoesTo[] = {
     [TO_NOBODY] = MSG_ROOM_TO_NOBODY,
 };
 
+static CONST_DATA u16 sGoesToShort[] = {
+    [TO_OWNER] = MSG_ROOM_TO_OWNER,
+    [TO_RACK] = MSG_THEN_TO_RACK,
+    [TO_NOBODY] = MSG_THEN_IT_IS_LOST,
+};
+
+/* What a charm or an item does takes both lines, so where it goes is said beside the list */
+static bool Room_TakesBothLines(int item)
+{
+    return Gear_KindOf(item) != GEAR_WEAPON && ITEM_INDEX(item) != ITEM_VULNERARY;
+}
+
 static void Room_About(int row)
 {
     int item = Team_Get(sHanding.toMember)->items[Room_Slot(row)];
+
+    if (Room_TakesBothLines(item))
+    {
+        Gear_SayRule(item);
+        return;
+    }
 
     SayNumbers(item);
     SayLine(1);
@@ -519,9 +538,19 @@ static void Room_About(int row)
 
 static void Room_Beside(int row)
 {
+    int item = Team_Get(sHanding.toMember)->items[Room_Slot(row)];
+
     SayFace(Team_Get(sHanding.toMember));
     SayLine(2);
     SayName(Team_Get(sHanding.toMember));
+
+    if (Room_TakesBothLines(item))
+    {
+        SayLine(3);
+        Say(sGoesToShort[Room_Goes(item)]);
+        SayLine(4);
+        SaySecond(sGoesToShort[Room_Goes(item)]);
+    }
 }
 
 static int Room_Pick(ProcPtr proc, int row)

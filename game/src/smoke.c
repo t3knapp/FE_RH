@@ -4,6 +4,7 @@
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
+#include "bmtarget.h"
 #include "bmudisp.h"
 #include "ctc.h"
 #include "floor.h"
@@ -12,12 +13,15 @@
 #include "rules.h"
 #include "uiselecttarget.h"
 
+void TryAddUnitToSleepTargetList(struct Unit * unit);
+void ForEachUnitInMagBy2Range(void (* func)(struct Unit * unit));
+
 #define MOST_SMOKE 4 /* as many of ours as there are */
 
 struct Smoke
 {
     u8 x, y; /* one more than the tile in the middle. 0 for none */
-};
+} __attribute__((packed)); /* or each takes four bytes */
 
 RUN_DATA static struct Smoke sSmoke[MOST_SMOKE] = { 0 };
 
@@ -98,6 +102,15 @@ void Smoke_HidesTargets(struct Unit * unit, int item)
 
     for (i = 0; i < count; i++)
         AddTarget(kept[i].x, kept[i].y, kept[i].uid, kept[i].extra);
+}
+
+/* The Sleep staff, the only one that is meant for rivals. Otherwise as in the original. */
+void Smoke_ListForSleep(struct Unit * unit)
+{
+    gSubjectUnit = unit;
+    BmMapFill(gBmMapRange, 0);
+    ForEachUnitInMagBy2Range(TryAddUnitToSleepTargetList);
+    Smoke_HidesTargets(unit, 0);
 }
 
 /* ---------------------------------------------------------------- how it looks */

@@ -10,6 +10,7 @@ Piece 3d of version 1: B49, B99, and the consumables of B53.
 - `game/src/charms.h` is what other pieces ask: who carries which charm, how far "beside" reaches, and what smoke stops.
 - Going on after an action (Spare Hand, the wind of Excalibur, riders) is one moment, `goes_on`. Whoever is first gets it.
 - Pictures found two things the tests didn't: smoke hid everyone in it, and a friend healed with the Spare Hand was gone from the map until the turn ended. Both are fixed, and the second has a test.
+- A fresh review found seven things to fix. Each got a test that failed first. Among them: a trick made free by the Spare Hand could undo troubles and lose the harm, and a Big Belt that changed hands left its third weapon behind.
 
 ## What is next
 

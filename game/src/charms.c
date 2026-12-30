@@ -19,6 +19,8 @@
 #include "bmmap.h"
 #include "constants/classes.h"
 
+void TryAddUnitToBarrierTargetList(struct Unit * unit);
+
 RUN_DATA static u8 sNotes[MOST_FIGHTERS] = { 0 };
 
 u8 * Charm_NotesOf(struct Unit * unit)
@@ -248,27 +250,37 @@ bool Charm_Fits(int item)
 
 /* ---------------------------------------------------------------- the Tall Plume */
 
-static s8 IsHurtFriend(struct Unit * unit, struct Unit * other)
+void Charm_ForEachBeside(struct Unit * helper, void (* func)(struct Unit * unit))
 {
-    return other != NULL && !(other->state & US_RESCUED) && AreUnitsAllied(unit->index, other->index)
-        && GetUnitCurrentHp(other) < GetUnitMaxHp(other);
+    int x, y;
+
+    BmMapFill(gBmMapRange, 0);
+    InitTargets(helper->xPos, helper->yPos);
+
+    for (y = helper->yPos - 1; y <= helper->yPos + 1; y++)
+        for (x = helper->xPos - 1; x <= helper->xPos + 1; x++)
+            if (x >= 0 && y >= 0 && x < gBmMapSize.x && y < gBmMapSize.y && gBmMapUnit[y][x] != 0
+                && Charm_Reaches(helper, x, y))
+                func(GetUnit(gBmMapUnit[y][x]));
+}
+
+static void AddHurt(struct Unit * unit)
+{
+    if (!(unit->state & US_RESCUED) && AreUnitsAllied(gSubjectUnit->index, unit->index)
+        && GetUnitCurrentHp(unit) < GetUnitMaxHp(unit))
+        AddTarget(unit->xPos, unit->yPos, unit->index, 0);
 }
 
 /* Whom a staff for the next tile can heal */
 void Charms_ListAdjacentHeal(struct Unit * unit)
 {
-    int x, y;
+    gSubjectUnit = unit;
+    Charm_ForEachBeside(unit, AddHurt);
+}
 
-    BmMapFill(gBmMapRange, 0);
-    InitTargets(unit->xPos, unit->yPos);
-
-    for (y = unit->yPos - 1; y <= unit->yPos + 1; y++)
-        for (x = unit->xPos - 1; x <= unit->xPos + 1; x++)
-        {
-            if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y || !Charm_Reaches(unit, x, y))
-                continue;
-
-            if (gBmMapUnit[y][x] != 0 && IsHurtFriend(unit, GetUnit(gBmMapUnit[y][x])))
-                AddTarget(x, y, gBmMapUnit[y][x], 0);
-        }
+/* And whom the Barrier staff can help */
+void Charms_ListBarrier(struct Unit * unit)
+{
+    gSubjectUnit = unit;
+    Charm_ForEachBeside(unit, TryAddUnitToBarrierTargetList);
 }

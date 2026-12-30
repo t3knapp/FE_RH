@@ -124,3 +124,9 @@ stats, not three.
 1 attack and
 defense for each
 spared captain.
+## THEN_TO_RACK
+That one goes
+to the rack.
+## THEN_IT_IS_LOST
+Rack is full.
+It is lost!

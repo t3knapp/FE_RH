@@ -4,6 +4,7 @@
    The game saves right before an action and does it again when it resumes, so what was chosen goes in gActionData. */
 
 #include "consumables.h"
+#include "weapons.h"
 #include "crowd.h"
 #include "floor.h"
 #include "gear.h"
@@ -45,7 +46,7 @@ struct Dose
     u8 firewater : 1; /* the rest of the fight */
     u8 hoplon : 1;    /* the same */
     u8 water : 2;     /* rivals' turns still to come */
-};
+} __attribute__((packed)); /* or each takes four bytes */
 
 RUN_DATA static struct Dose sDoses[MOST_FIGHTERS] = { 0 };
 RUN_DATA static u8 sBouquet = 0; /* the next one felled this turn pays more */
@@ -100,15 +101,15 @@ void Doses_StopCrit(struct Blow * blow)
         blow->crit = 0;
 }
 
-/* Nothing for a critical that was paid for, or a Bouquet would buy an encore and pay for it. That one uses up the
-   flowers no less than any other would: they wait for the next. */
+/* Nothing for a critical that was paid for, or a Bouquet would buy an encore and pay for it. The flowers wait for the
+   next one. It doesn't add to a Show-Off either: the two pay 2 together. */
 void Doses_SeeStrike(struct Strike * strike)
 {
     if (!sBouquet || !strike->felled || strike->paidCrit || !IsOurs(strike->from) || IsOurs(strike->to))
         return;
 
     sBouquet = FALSE;
-    Crowd_Cheer(BOUQUET_ROAR);
+    Crowd_Cheer(BOUQUET_ROAR - Weapon_ShowsOff(strike));
 }
 
 /* ---------------------------------------------------------------- who and where */

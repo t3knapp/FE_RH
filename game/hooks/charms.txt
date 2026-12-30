@@ -12,6 +12,7 @@ listen strike Charms_SeeStrike
 listen encore Charms_SeeEncore
 listen trick_cost Charms_FreeTrick
 replace MakeTargetListForAdjacentHeal Charms_ListAdjacentHeal
+replace MakeTargetListForBarrier Charms_ListBarrier
 
 # charm_moves.c
 listen strike Hop_SeesStrike
