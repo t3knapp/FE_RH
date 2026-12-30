@@ -32,3 +32,5 @@ The report is in pull request 52, and these are its numbers.
   - Rivals don't know our hidden traps and step on them only by chance. The guide says so.
   - The forecast doesn't say why a number is what it is.
 - **When our weapon breaks in the rivals' turn,** we have not seen whether the game says so. In our own turn it does.
+- **A Dead One that falls over the sunken edge gets up over the hole** and stands there (`Beast_GetsUp` in `beast_blows.c` doesn't ask what killed them). Found by a fight by chance, `random_fights.py 1 6`. It would do better to stay down there, or to get up on the nearest ground.
+- **From the review of fixes 3:** the guide says everyone gets the same for a win, and training and lessons differ. "Whole again" goes by full health and not by the candle. These have no test of their own, only pictures: the "x2", the numbers left out of the stat screen, the hand when you choose who goes again, and the element shown in green.
