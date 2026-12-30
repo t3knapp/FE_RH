@@ -162,26 +162,40 @@ static bool8 InRange(struct Unit * target, int x, int y, int item)
     return distance >= GetItemMinRange(item) && distance <= GetItemMaxRange(item);
 }
 
-/* Someone who doesn't act yet gains the most from a target being off balance. The runner-up is for when that
-   someone is the one who sets it up. */
+/* What one of ours being off balance is worth to a rival who is still to act. */
 struct Gain
 {
-    int most, second;
-    u8 who;
+    s16 more;
+    u8 onlyX, onlyY; /* the one tile they could do it from. With several, no one can take them all: NO_TILE */
 };
 
-SCRATCH_DATA static struct Gain sGains[OURS] = { 0 };
+#define NO_TILE 0xFF
 
-static int GainForOthers(struct Unit * rival, int id)
+/* By rival, then by target. The game's own room for whatever is worked out at once. */
+#define GAINS ((struct Gain(*)[OURS])gGenericBuffer)
+
+/* The most that someone else gains if this rival sets the target up from here. */
+static int GainForOthers(struct Unit * rival, int id, int x, int y)
 {
-    struct Gain * gain = &sGains[id - 1];
+    int i, most = 0;
 
-    return gain->who == (u8)rival->index ? gain->second : gain->most;
+    for (i = 0; i < OURS; i++)
+    {
+        struct Gain * gain = &GAINS[i][id - 1];
+
+        if (i == (rival->index & 0x3F) - 1 || (gain->onlyX == x && gain->onlyY == y))
+            continue;
+
+        if (gain->more > most)
+            most = gain->more;
+    }
+
+    return most;
 }
 
 /* Puts the best attack on this target in best, if it beats what is there. Tiles that the floor changes next only
-   count when marked is TRUE. */
-static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked)
+   count when marked is TRUE, and what a set-up does for the others when withOthers is. */
+static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked, bool8 withOthers)
 {
     struct Unit * target = GetUnit(id);
     int slot, x, y;
@@ -214,7 +228,7 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
                     soon = SOONEST_FINISH;
                 else if (Blow_Unbalances(&gBattleActor, &gBattleTarget))
                 {
-                    int gain = GainForOthers(rival, id);
+                    int gain = !withOthers ? 0 : GainForOthers(rival, id, x, y);
 
                     worth += gBattleActor.battleEffectiveHitRate * (UNBALANCING + gain) / 100;
 
@@ -251,45 +265,68 @@ static void BestAttack(struct Unit * rival, struct Plan * best)
     for (marked = FALSE; marked <= TRUE && best->target == 0; marked++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
-            WeighTarget(rival, id, best, marked);
+            WeighTarget(rival, id, best, marked, TRUE);
     }
 }
 
-/* How much more this one would do to each of ours if they were off balance. */
-static void AddGains(struct Unit * rival)
+/* Whether they can attack the target from here, without standing on a marked tile. */
+static bool8 CanAttackFrom(struct Unit * rival, struct Unit * target, int x, int y)
 {
-    int id;
+    int slot;
+
+    if (!CanStopAt(rival, x, y) || IS_MARKED(x, y))
+        return FALSE;
+
+    for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
+    {
+        if (CanUnitUseWeapon(rival, rival->items[slot]) && InRange(target, x, y, rival->items[slot]))
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+/* How much more this one would do to each of ours if they were off balance. */
+static void FillGains(struct Unit * rival)
+{
+    int id, x, y;
 
     for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
     {
-        struct Gain * gain = &sGains[id - 1];
-        struct Fighter * fighter = Fighter_Of(GetUnit(id));
+        struct Unit * target = GetUnit(id);
+        struct Gain * gain = &GAINS[(rival->index & 0x3F) - 1][id - 1];
+        struct Fighter * fighter = Fighter_Of(target);
         struct Plan now, then;
-        int more;
+        int tiles = 0;
 
-        if (!OnTheSand(GetUnit(id)) || fighter->offBalance)
+        if (!OnTheSand(target) || fighter->offBalance)
             continue;
 
         now.target = then.target = 0;
-        WeighTarget(rival, id, &now, FALSE);
+        WeighTarget(rival, id, &now, FALSE, FALSE);
 
         if (now.target == 0)
             continue;
 
         fighter->offBalance = TRUE;
-        WeighTarget(rival, id, &then, FALSE);
+        WeighTarget(rival, id, &then, FALSE, FALSE);
         fighter->offBalance = FALSE;
 
-        more = then.worth - now.worth;
+        gain->more = then.worth - now.worth;
+        gain->onlyX = gain->onlyY = NO_TILE;
 
-        if (more > gain->most)
+        for (y = 0; y < gBmMapSize.y; y++)
         {
-            gain->second = gain->most;
-            gain->most = more;
-            gain->who = rival->index;
+            for (x = 0; x < gBmMapSize.x; x++)
+            {
+                if (CanAttackFrom(rival, target, x, y))
+                {
+                    gain->onlyX = tiles == 0 ? x : NO_TILE;
+                    gain->onlyY = tiles == 0 ? y : NO_TILE;
+                    tiles++;
+                }
+            }
         }
-        else if (more > gain->second)
-            gain->second = more;
     }
 }
 
@@ -381,14 +418,14 @@ static void PickNext(struct Plan * best)
     u8 * next = gAiState.unitIt;
 
     best->target = 0;
-    CpuFill16(0, sGains, sizeof(sGains));
+    CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
 
     for (place = gAiState.unitIt; *place != 0; place++)
     {
         if (OnTheSand(GetUnit(*place)))
         {
             ShowReach(GetUnit(*place));
-            AddGains(GetUnit(*place));
+            FillGains(GetUnit(*place));
         }
     }
 
@@ -433,6 +470,7 @@ void Rivals_Decide(void)
     if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
     {
         ShowReach(gActiveUnit);
+        CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
         BestAttack(gActiveUnit, &plan);
     }
     else
