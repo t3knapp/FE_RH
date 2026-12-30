@@ -4,6 +4,7 @@ moment strike       # struct Strike: a strike is over
 moment fall         # struct Fall: someone is at 0 health
 moment trap_sprung  # struct Sprung: someone stepped on a hidden trap
 moment side_begin   # u8: FACTION_BLUE or FACTION_RED, whose turn starts. 1a tells it
-moment rivals_done  # the rivals have all acted, and our turn hasn't begun. 1a tells it, and the floor acts
+moment rivals_done  # ProcPtr: the rivals have all acted, and our turn hasn't begun. 1a tells it, and the floor acts.
+                    # The turn waits for anything started with Proc_StartBlocking on what it is given
 
 listen bout_begin Fighters_Forget 10
