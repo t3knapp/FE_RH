@@ -43,6 +43,8 @@ So you tower over the crowd, and captains can still kill you. That gap is the po
 | 3 | 100% | 89% | 58% | 31% |
 | 6 and 9 | 100% | 100% | 100% | 100% |
 
+**In the game now** (2026-12-30, [CIRCUIT_1_REAL.md](../devtools/CIRCUIT_1_REAL.md)): rivals got sturdier, and nobody in a run has exactly these numbers. Against someone from the first big fight all ten starters lose more often than they win.
+
 **Fight 1 rivals are weaker: a working number.** In the fight simulator, a team of these gladiators beat every bout 1 team almost every time. So fight 1 rivals and their captain have **0.65 times** the ordinary circuit 1 numbers: about 13 health, 6 attack, 3 speed and 2 defense. You can beat one of them one on one, but they come four or five at a time. It is one setting, meant to be changed after playing. Ordinary gladiators are back by bout 3. Bout 2 has not been tested.
 
 **Later rivals have to keep up.** In full team fights the simulator needed rivals at about one and a half times their written strength from level 3 on to keep things close. That is not decided.

@@ -258,6 +258,18 @@ class Hopping(Together):
                 self.assertEqual(abs(now[0] - at[0]) + abs(now[1] - at[1]), far)
 
 
+class BigBelt(Together):
+    def test_b49_a_third_weapon_from_the_sand_only_with_the_belt(self) -> None:
+        """Whoever has two leaves a weapon where it lies, and the Big Belt has room for one more."""
+        for charm, weapons in (("YOKE", 2), ("BIG_BELT", 3)):
+            with self.subTest(charm=charm):
+                game = self.begin(lord=(3, 4), rival=(12, 8))
+                hold(game, "lord", (SWORD_STEEL, 20), (SWORD_STEEL, 19), (item(charm), 1))
+                game.call("Sand_Drop", 3, 5, 0x1400 + SWORD_STEEL, 1)
+                game.act("lord", (3, 5))
+                self.assertEqual([kind for kind, _ in game.unit("lord").items].count(SWORD_STEEL), weapons)
+
+
 class Newcomers(BuildTest):
     def test_b22_two_classes_fit_on_the_page_of_recruits(self) -> None:
         """Later in a circuit they have two. Words that run out of their line spoil the letters of others."""

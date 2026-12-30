@@ -93,6 +93,20 @@ class Start(RunTest):
         self.assertEqual([u.items for u in units[1:]], [[(claws("Hound"), 1)], [(claws("Spider"), 1)]])
         self.assertEqual([u.max_health for u in units], [17, 15, 18])
 
+    def test_b1_back_to_the_house_and_into_another(self) -> None:
+        game = self.to_fighters()
+        for step in ("PAST", "WEAPON", "HOUSE"):
+            game.press("B", 5)
+            self.wait_for(step)
+        wait_page(game, "house")
+        pick(game, "Warlord")
+        wait_page(game, "weapon")
+        for step in ("PAST", "FIGHTERS"):
+            game.press("A", 5)
+            self.wait_for(step)
+        rows = wait_page(game, "up to two").rows
+        self.assertFalse([row for row in rows if any(kind in row for kind in KINDS)], rows)
+
     def test_b63_the_pack_goes_into_a_bout_and_out_again(self) -> None:
         self.to_fighters()
         for _ in range(3):
@@ -348,6 +362,14 @@ class Recruits(Keeper):
                     self.assertEqual(len(eaten["forms"]), (won + 1 >= 3) + (won + 1 >= 6))
                     self.assertEqual(newest.items, [(claws(kind_of(newest.job)), 1 if won < 4 else 2)])
                     game.close()
+
+    def test_b63_b70_three_beasts_of_different_kinds(self) -> None:
+        for seed in range(1, 7):
+            game = self.rest(seed=seed)
+            pick(game, "Recruit")
+            rows = wait_page(game, "joins").rows[:3]
+            self.assertEqual(len({row.split()[-1] for row in rows}), 3, rows)
+            game.close()
 
     def test_b63_no_beast_for_the_other_houses(self) -> None:
         game = Day()

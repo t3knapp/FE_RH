@@ -43,6 +43,12 @@ class WayBack(unittest.TestCase):
         place = (2 + 4 & ~3) + (load & 0xFF) * 4
         self.assertEqual(struct.unpack_from("<I", made, place)[0], 0x12345678)
 
+    def test_a_number_that_looks_like_a_jump_back_is_still_a_number(self) -> None:
+        """Whether an address of ours does depends on how much code we have, so any change could stop the build."""
+        start = code(0xB510, 0x4803, *self.PLAIN[2:], 0xBD10, 0)
+        made = hooks.way_back(start + struct.pack("<I", 0x0801E7F8), GAME, OURS)
+        self.assertIn(struct.pack("<I", 0x0801E7F8), made)
+
     def test_a_call_still_finds_its_function(self) -> None:
         start = code(0xB510, 0x1C04, 0xF000, 0xF87E, 0x3003, 0x3004, 0xBD10, 0)  # calls 0x100 further on
         made = hooks.way_back(start, GAME, OURS)

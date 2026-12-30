@@ -10,7 +10,7 @@ struct Rest
 {
     u16 pending[4];   /* won, and not handed out yet */
     u16 offers[3][3]; /* the reward: what each of the three holds. 0 for nothing */
-    u8 recruits[3];   /* PID_ of the roll, 0 once they joined */
+    u8 recruits[3];   /* PID_ of the roll, with HAS_JOINED once they did */
     u8 madeFor;       /* what the roll above was made for: FOR_, or 0 if none is on */
     u16 stock[4];     /* the bigger shop: three weapons and something else. 0 once sold */
     u8 stockFor;      /* the fight it was laid out before */
@@ -28,6 +28,8 @@ enum
     DONE_ACTION = 4,
 };
 
+#define HAS_JOINED 0x80
+
 extern struct Rest gRest;
 
 /* Clears what was left of the last rest, if this is a new one. Every screen asks this first. */
@@ -35,6 +37,10 @@ void Rest_Look(void);
 
 int A_Third(int health); /* rounded up */
 int Team_Size(void);
+
+/* fixes2.c: what a win paid, for the closing words, and those words */
+void Pay_Is(int purse, int roar);
+bool Pay_Say(char * to);
 
 /* The run's dice for one purpose, ROLL_, and one of its uses in this rest. Then roll away. Always the same for the
    same run, so that switching off never brings anything better. */
