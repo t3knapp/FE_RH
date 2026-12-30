@@ -21,6 +21,7 @@ from fighting import Fight
 from keeping import CLAWS, claws, kind_of
 from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import item, page, too_long
+from saving import Record
 from test_classes import WEAPONS
 
 from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
@@ -96,6 +97,9 @@ class Journey(Fight):
         return self.coins, self.things(), [(u.person, u.max_health, self.level(u.slot)) for u in self.units("blue")]
 
 
+BEFORE_LEVELS = ("Now open", "Your first Chant")  # pages that can come first of all after a win
+
+
 class Traveller(Player):
     game: Journey
 
@@ -105,6 +109,9 @@ class Traveller(Player):
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
         self.game = Journey()
+        if seed % 4 != 3:  # what earlier runs opened. Every fourth has everything
+            points = self.dice.choice((0, 7, 20, 44, 79))
+            self.game.record = Record(points=points, done=self.dice.getrandbits(17), ended=seed % 4)
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
 
@@ -186,9 +193,14 @@ class Traveller(Player):
         before = {u.person: (u, game.level(u.slot)) for u in game.units("blue") if u.person not in fallen}
         things = game.things()
         for _ in range(200):
-            if game.step == "LEVEL" and page(game):
+            seen = page(game)
+            if seen and seen.title in BEFORE_LEVELS:
+                self.seen[f"page: {seen.title}"] += 1
+                if long := too_long(game):
+                    raise Oddity(f"too long: {long}")
+            elif game.step == "LEVEL" and seen:
                 break
-            game.wait(10) if game.day_is_on() else game.press("A", 10)
+            game.wait(10) if game.day_is_on() and not seen else game.press("A", 10)
         else:
             raise Oddity("no page came after the win")
         if game.things() != things:
@@ -250,7 +262,10 @@ class Traveller(Player):
             for _ in range(60):
                 if not game.map_is_up():
                     break
-                game.press("A", 15)
+                seen = page(game)
+                game.press("B" if seen else "A", 15)
+                if seen:
+                    self.seen[f"page: {seen.title}"] += 1
             else:
                 raise Oddity("the lost bout never ended")
             game.leave_title()

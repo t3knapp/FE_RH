@@ -8,6 +8,7 @@
 #include "page.h"
 #include "rest.h"
 #include "run.h"
+#include "unlocks.h"
 #include "weapons.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -46,7 +47,24 @@ static CONST_DATA struct Theme sThemes[PACK_KINDS] = {
 
 bool Pack_IsOpen(int pack)
 {
-    return TRUE;
+    return Unlock_IsOpen(LOCK_PACK, pack);
+}
+
+u32 Pack_AllOpen(void)
+{
+    u32 open = ~0u;
+    int i;
+
+    for (i = 0; i < gLockCount; i++)
+        if (gLocks[i].kind == LOCK_PACK && !Unlock_HasRow(i))
+            open &= ~(1u << gLocks[i].what);
+
+    return open;
+}
+
+void Pack_SayName(int pack)
+{
+    Say(sThemes[pack].name);
 }
 
 /* ---------------------------------------------------------------- rolling */
@@ -63,7 +81,7 @@ static bool IsIn(int item, const u16 * things, int count)
 /* The heap has weapons and tomes of any open pack, but no staves. Its charm is rolled for itself. */
 static bool IsJunk(const struct Ware * ware)
 {
-    return Pack_IsOpen(ware->pack) && ware->tier <= TIER_LEGENDARY && (GetItemAttributes(ware->item) & IA_WEAPON);
+    return ware->tier <= TIER_LEGENDARY && (GetItemAttributes(ware->item) & IA_WEAPON) && Pack_IsOpen(ware->pack);
 }
 
 /* Anyone's to use. But for a pack of beasts the noble gets the first thing, and the others can be food. */
@@ -79,6 +97,9 @@ static bool IsWanted(const struct Ware * ware, int count)
 static bool Belongs(const struct Ware * ware, int pack, int tier, const u16 * things, int count)
 {
     if (ware->tier != tier || (pack == PACK_JUNK_HEAP ? !IsJunk(ware) : ware->pack != pack))
+        return FALSE;
+
+    if (tier == TIER_RELIC && !Unlock_IsOpen(LOCK_ITEM, ware->item))
         return FALSE;
 
     return !IsIn(ware->item, things, count) && IsWanted(ware, count);

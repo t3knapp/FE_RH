@@ -378,6 +378,7 @@ struct Wish
     const u16 * taken;  /* none of these */
     int count;
     bool noBasics;
+    u32 packs; /* those that are open, a bit each */
 };
 
 static bool Fits(int i, int tier, const struct Wish * wish)
@@ -387,7 +388,7 @@ static bool Fits(int i, int tier, const struct Wish * wish)
     if (gWares[i].tier != tier || IsTaken(item, wish->taken, wish->count) || (wish->noBasics && i < BASICS))
         return FALSE;
 
-    if (Gear_KindOf(item) != GEAR_WEAPON)
+    if (Gear_KindOf(item) != GEAR_WEAPON || !(wish->packs >> gWares[i].pack & 1))
         return FALSE;
 
     if (wish->unit != NULL)
@@ -423,6 +424,8 @@ static int RollDownFrom(int tier, struct Wish * wish)
     const u16 * taken = wish->taken;
     int count = wish->count;
     int item = 0, at;
+
+    wish->packs = Pack_AllOpen();
 
     for (;;)
     {

@@ -54,7 +54,7 @@ int Beast_KindOf(struct Unit * unit); /* BEAST_, on either side. By their class 
 bool Is_Beast(struct Unit * unit);
 bool Is_OurBeast(struct Unit * unit); /* one of our people, as Is_OurPerson has it */
 int Beast_Job(int kind, bool isBig);
-bool Beast_IsOpen(int kind); /* whether recruits can be of this kind. All are, until piece 5a */
+bool Beast_IsOpen(int kind); /* whether recruits can be of this kind */
 
 /* Its trick, as Power_Say knows it: the class of the small one. 0 for people */
 int Beast_Trick(struct Unit * unit);
@@ -85,6 +85,13 @@ void Beast_SetLegend(struct Mate * mate, int form);
 
 bool Beast_HasForm(struct Unit * unit, int form); /* one of ours, borrowed forms too */
 bool Beast_IsLegendForm(struct Unit * unit, int form);
+
+/* moment ate: one of our beasts has eaten something that it can become. Not the Dragonstone */
+struct Meal
+{
+    struct Unit * unit;
+    u8 food; /* FORM_ */
+};
 
 /* It eats this: its claws and its belly change at once. Beast_Eats heals a third of its health too. */
 void Beast_Digests(struct Unit * unit, struct Mate * mate, int item);

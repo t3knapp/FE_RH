@@ -1,0 +1,169 @@
+# What earlier runs opened: src/unlocks_page.c. At most 34 letters a line
+
+## UNLOCKS_TITLE
+Unlocks
+
+## TEAM_UNLOCKS_HELP
+What is open, and what opens more.
+
+## UNLOCKS_NEWS
+Now open
+
+## UNLOCKS_NEXT
+What comes next
+
+## UNLOCKS_ALL
+All unlocks
+
+## UNLOCKS_LATER
+Still to come
+
+## UNLOCKS_LEGENDS
+Legends
+
+# "Opens at 14 points. You have 9."
+## UNLOCKS_AT
+Opens at 
+
+## UNLOCKS_YOU_HAVE
+ points. You have 
+
+## UNLOCKS_STOP
+.
+
+## UNLOCKS_BY_CHALLENGE
+A challenge opens it.
+
+## UNLOCKS_OPEN
+Open
+
+## UNLOCKS_NOT_YET
+Not yet
+
+## UNLOCKS_OF
+ of 
+
+## UNLOCKS_WITH
+With it: 
+
+## UNLOCKS_AND
+, 
+
+## UNLOCKS_A_CLASS
+, a class
+
+## UNLOCKS_A_PAST
+, a past
+
+## UNLOCKS_A_PACK
+, a pack
+
+## UNLOCKS_A_CHANT
+, a Chant
+
+## UNLOCKS_A_BEAST
+, a beast
+
+## UNLOCKS_HOW
+A win: 1 point. A run's end: 2.
+
+# The news: what it is, and why it opened
+## UNLOCKED_HOUSE
+A house, from your next run on.
+
+## UNLOCKED_CLASS
+A class: they can join you now.
+
+## UNLOCKED_PAST
+A past, for your next noble too.
+
+## UNLOCKED_PACK
+A pack: it can be a prize now.
+
+## UNLOCKED_ITEM
+It can turn up now.
+
+## UNLOCKED_CHANT
+A Chant that big shops can have.
+
+## UNLOCKED_BEAST
+A beast that can join you now.
+
+## UNLOCKED_PERSON
+A fighter who can join you now.
+
+## UNLOCKED_LEGENDS
+From level 9, with two names.
+
+## UNLOCKED_BY_BAR
+Opened at 
+
+## UNLOCKED_POINTS
+ points.
+
+## UNLOCKED_BY_CHALLENGE
+A challenge you met opened it.
+
+# The challenges, two lines each
+## CHALLENGE_THREE_PASTS
+Win a fight with three pasts
+shared at once.
+
+## CHALLENGE_TWO_AT_ONCE
+Bring two rivals down
+with one attack.
+
+## CHALLENGE_FULL_ROAR
+Win a fight with the roar at 10.
+
+## CHALLENGE_SAVED_THREE
+The crowd saves your people
+three times in one run.
+
+## CHALLENGE_AROUND_NOBLE
+Standard Bearer: three beside you
+each down a rival in one fight.
+
+## CHALLENGE_FOUR_FOODS
+Beastmaster: one beast eats four
+different foods in one run.
+
+## CHALLENGE_NOBODY_FELL
+Win a big fight in which nobody
+of yours falls.
+
+## CHALLENGE_OFF_THE_SAND
+End a fight with a weapon that
+you picked up off the sand.
+
+## CHALLENGE_NO_ROAR_SPENT
+Win a big fight without spending
+any roar.
+
+## CHALLENGE_ALL_SPARED
+Spare every captain that you beat
+in one circuit.
+
+## CHALLENGE_FREEDOM
+Win your freedom once.
+
+## CHALLENGE_FIVE_SPARED
+Spare five captains, over any
+number of runs.
+
+## CHALLENGE_LAST_STANDING
+Begin a fight with three or more,
+and win it with one standing.
+
+## CHALLENGE_THREE_DEMANDS
+Do what the crowd asks for in
+three fights of one run.
+
+## CHALLENGE_BEAT_WINGED
+Win a fight against a Winged one.
+
+## CHALLENGE_BEAT_HORNED
+Win a fight against a Horned one.
+
+## CHALLENGE_FIGHT_SIX
+Win fight 6 once.

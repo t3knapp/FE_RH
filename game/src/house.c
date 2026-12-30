@@ -8,6 +8,7 @@
 #include "quirks.h"
 #include "rest.h"
 #include "road.h"
+#include "unlocks.h"
 #include "bmitem.h"
 
 /* ---------------------------------------------------------------- the house */
@@ -26,8 +27,19 @@ static int House_Count(void)
     return ARRAY_COUNT(sHouses);
 }
 
+void House_SayName(int house)
+{
+    Say(sHouses[house - 1].name);
+}
+
+static bool House_IsOpen(int row)
+{
+    return Unlock_IsOpen(LOCK_HOUSE, row + 1);
+}
+
 static void House_Row(int row)
 {
+    SayColor(House_IsOpen(row) ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
     Say(sHouses[row].name);
 }
 
@@ -35,12 +47,20 @@ static void House_About(int row)
 {
     Say(sHouses[row].power);
     SayLine(1);
+    if (!House_IsOpen(row))
+    {
+        Unlock_SayOpener(gLocks[Unlock_RowOf(LOCK_HOUSE, row + 1)].opener);
+        return;
+    }
     SayColor(TEXT_COLOR_SYSTEM_GRAY);
     Say(sHouses[row].burden);
 }
 
 static int House_Pick(ProcPtr proc, int row)
 {
+    if (!House_IsOpen(row))
+        return PAGE_REFUSES;
+
     gRun.house = row + 1;
     return PAGE_CLOSES;
 }

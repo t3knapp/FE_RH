@@ -6,6 +6,7 @@
 #include "page.h"
 #include "rest.h"
 #include "road.h"
+#include "unlocks.h"
 #include "fontgrp.h"
 
 static CONST_DATA u16 sWords[CHANTS][3] = {
@@ -103,6 +104,7 @@ static void First_About(int row)
 static int First_Pick(ProcPtr proc, int row)
 {
     Chant_Learn(sFirstOffers[row], 0);
+    Run_Save(); /* in the first run no step of the day ends here */
     return PAGE_CLOSES;
 }
 
@@ -114,6 +116,12 @@ static CONST_DATA struct Page sPageFirst = {
     .pick = First_Pick,
 };
 
+/* Before anyone has swung a sword the first run has enough to pick, so there it comes after fight 1. */
+bool Start_ChantIsDue(void)
+{
+    return Unlock_IsFirstRun() && gRun.won != 0 && Chant_Count() == 0;
+}
+
 /* Never one of the best: those are to be found, not begun with. */
 void Start_Chant(ProcPtr proc)
 {
@@ -122,7 +130,7 @@ void Start_Chant(ProcPtr proc)
     int i, count = 0;
 
     for (i = CHANT_NONE + 1; i < CHANTS; i++)
-        if (Chant_Tier(i) <= TIER_UNCOMMON)
+        if (Chant_Tier(i) <= TIER_UNCOMMON && Unlock_IsOpen(LOCK_CHANT, i))
             left[count++] = i;
 
     Dice_Start(&dice, ROLL_CHANT, 0);
@@ -142,7 +150,7 @@ void Start_Chant(ProcPtr proc)
 
 static bool CanTurnUp(int chant, int tier)
 {
-    return Chant_Tier(chant) == tier && !Chant_Has(chant) && chant != gChants.offers[0] && chant != gChants.offers[1];
+    return Chant_Tier(chant) == tier && Unlock_IsOpen(LOCK_CHANT, chant) && !Chant_Has(chant) && chant != gChants.offers[0] && chant != gChants.offers[1];
 }
 
 /* One of that tier, or CHANT_NONE */

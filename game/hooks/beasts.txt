@@ -1,6 +1,7 @@
 # The Beastmaster's beasts: src/beasts.c, beast_blows.c, beast_meals.c. src/beasts.h explains
 
 # beasts.c
+moment ate # struct Meal: one of our beasts has eaten something
 replace GetItemMight Claws_Might
 listen bout_end Beasts_BoutEnds
 

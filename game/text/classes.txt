@@ -258,6 +258,9 @@ lies ahead.
 ## AHEAD_MORE
 Pasts, names and Chants
 
+## AHEAD_NO_LEGENDS
+Legends open once you win fight 6.
+
 ## AHEAD_MORE_HELP
 Who everyone was, their names, and
 what your Chants do.

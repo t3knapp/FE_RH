@@ -77,6 +77,7 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     int i;
 
     Crowd_Pay(SPARE_COSTS);
+    Tell_captain_spared(0);
 
     for (i = 0; i < gSparedCount && gSpared[i].person != sKneeling.person; i++)
         ;

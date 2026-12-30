@@ -69,6 +69,7 @@ void Start_Past(ProcPtr proc);   /* builds_page.c */
 void Start_Fighters(ProcPtr proc);
 int Start_Back(ProcPtr proc);    /* for B on any of them but the first */
 void Start_Chant(ProcPtr proc);  /* chants_page.c */
+bool Start_ChantIsDue(void);     /* the same. In the very first run, once a fight is won */
 
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
