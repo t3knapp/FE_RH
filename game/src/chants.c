@@ -7,6 +7,7 @@
 #include "builds.h"
 #include "gear.h"
 #include "trouble.h"
+#include "quirks.h"
 #include "bm.h"
 #include "bmmind.h"
 #include "ctc.h"
@@ -130,6 +131,9 @@ int Chants_EncoreCosts(struct Unit * unit)
 
     if (Chant_Has(CHANT_HEADLINER))
         costs = unit->pCharacterData->number == PID_LORD ? ENCORE_CHEAP : ENCORE_DEAR;
+
+    if (Quirk_Is(unit, PID_LARK) && costs > LARK_COSTS)
+        costs = LARK_COSTS;
 
     if (Chant_Has(CHANT_STAGEHANDS) && costs > ENCORE_CHEAP)
     {

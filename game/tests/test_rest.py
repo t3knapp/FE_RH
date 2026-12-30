@@ -361,7 +361,7 @@ class Action(Resting):
         seen = wait_page(game, "Who joins")
         name = seen.rows[0].split()[0]
         stats = [int(n) for n in re.findall(r"\d+", seen.about[0])]
-        health, weapon = int(seen.beside[3].split()[1]), seen.beside[4]
+        health, weapon = int(seen.beside[2].split()[1]), seen.beside[3]
         game.press("A", 6)
         wait_page(game, "Who joins")
         unit = game.unit(name)

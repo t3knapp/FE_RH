@@ -341,6 +341,27 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 4c Fighters and teams
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Who are the 24 fighters? The design named ten | 14 new names, and an origin, two pasts and a quirk for everyone. They are in [FIGHTERS.md](arena/FIGHTERS.md) | You need people to come to know. **Please read the list and rename whomever you like** | Easy: two tables |
+| The ten who had pasts already | Most have other ones now. Kesh was a duelist and a performer, Orsa a sailor and a soldier | Twelve fighters have to suit the first run, which has only four pasts | Easy |
+| Orsa's quirk was about shoving | Orsa is never knocked off balance | There is no shoving in version 1, and it still says "heavy" | Easy |
+| Ystra picks up weapons without stopping. Everyone does by now | Ystra takes them from two tiles away | It keeps the idea | Easy |
+| Dunmar's class is "your choice" in the design | Crusher | A choice needs a page of its own | Some work |
+| What are the special captain, the last one standing and the crowd's darling called? | Marrek, Ash and Lark | They needed names | Easy |
+| How strong are quirks? | Small: 2 to 4 damage, or a rule bent a little | Class and pasts should decide what a team is | Easy. Not simulated |
+| Trickster teams wait for rivals who use tricks | The Coven is plain casters whose captain drains health from the second circuit on. The Netters' captain throws a net | The plan says plain casters for version 1 | Later work: rivals who curse |
+| What can a captain's epithet be? | The Ox, Giantslayer, the Ghost or the Wall, with the same effect as for your people | Those four mean something on a rival, and you can read them on the map | Easy to add one |
+| How does a spared captain come back? | Every second recruit roll has one, if you have spared any. Otherwise they lead one team in each later circuit, a tenth stronger, and owe you one | The design says both can happen and gives no numbers | Easy |
+| Does a spared captain keep the class they had? | Yes. One from the Giant, the Mirror or a returned one joins as the nearest starting class | Everyone on a team starts as one of the ten | Easy |
+| How many bars does the Giant have, and how big? | Three, each 85% of a usual captain's health. A blow never goes through to the next bar | With less, a plain team beat them every time in five turns | Easy: `game/tables/teams.toml` |
+| What wins against the Giant, Two Captains and the Menagerie? | Always down them all. A captain's bout is never one of those | Downing one of two, or the handler, would skip what is special about them | Easy |
+| The Mirror is "one level up" | The same classes as your team, with the usual strength of that bout. A team that is bigger than usual has less health each | Copying your weapons and charms too would punish good finds | Some work |
+| Four or five in a scratch team, but the first two bouts are tuned for three rivals | Four with less health each, so the team costs the same | "Built to a points budget" | Easy |
+| Old faces in the third circuit | One scratch team there has two gladiators exactly as strong as in the second bout | You notice how far you have come | Easy |
+| Where is there room for the captain's name on the map? | Under the team's name. The danger went to the top line, the trait is beside what the crowd wants | The box was full | Some work |
+| Schools with favorite types (Varr, Oline, Sable, Imperial) | Not in version 1 | They would only be a word on the map | Some work |
+
 ## 4d Standard Bearer and Beastmaster
 
 The Warlord is in here too.

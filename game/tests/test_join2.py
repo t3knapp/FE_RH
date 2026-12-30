@@ -16,7 +16,7 @@ VULNERARY = 0x6C
 CROWDS = 2  # FROM_COLLECTORS_CROWD
 DEAD_AND_GONE = b"\x05\0\0\0"
 RACK = 14  # in struct Run
-ROAD_SAID = 184  # in struct RoadMap: the first words of the box, and those below
+ROAD_SAID = 192  # in struct RoadMap: the first words of the box, and those below
 
 
 class Joined2(unittest.TestCase):
@@ -303,7 +303,7 @@ class Circuit(Joined2):
 
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
-        game = self.begin(seed=19)  # one whose rewards all come on pages of their own
+        game = self.begin(seed=14)  # one whose rewards all come on pages of their own
         for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
             self.come_to(step)
             self.look(step.lower())
@@ -491,6 +491,25 @@ class Between(Joined2):
                 self.assertEqual(shown, [], f"{i * 3} frames in")
                 game.wait(3)
 
+    def plain(self, bout: int) -> list[tuple[int, int]]:
+        """Three seeds and stops with a team of one of the four types that are nothing but the simulator's numbers and
+        with a trait that doesn't change them. One of them is a blood bout. test_teams.py looks at the others."""
+        game = self.begin(step="ROAD", won=bout - 1)
+        found: list[tuple[int, int]] = []
+        game.wait(60)
+        for seed in range(1, 200):
+            game.write(game.place("gRun"), struct.pack("<I", seed))
+            for stop in range(3, 6):
+                game.call("Road_Muster", 0x0203FE00, bout, stop)
+                kind, danger = game.read(0x0203FE00 + 5, 2)
+                trait = game.read(0x0203FE00 + 12 + 7 * 16 + 3, 1)[0]
+                numbers_only = 1 <= kind <= 4 and trait in (3, 4)  # showmen and desperate, in road.h
+                if numbers_only and (danger == 3) == (len(found) == 2) and len(found) < 3:
+                    found.append((seed, stop))
+        game.close()
+        self.assertEqual(len(found), 3)
+        return found
+
     def test_b67_later_bouts_have_sturdier_rivals_too(self) -> None:
         """The simulator's numbers times its strength, then half again the health and three quarters of the attack."""
         kinds = {"BLADE": (-1, -1), "CRUSHER": (2, 2), "SPEAR": (0, 0), "SHIELD": (4, 0)}
@@ -498,8 +517,8 @@ class Between(Joined2):
         might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 8}  # iron, steel, Fire
         rows = {5: (148, (24, 13), (33, 16)), 8: (126, (30, 19), (45, 23))}  # strength, ordinary, captain
         for bout, (usual, ordinary, captain) in rows.items():
-            for stop in range(3, 6):
-                game = self.begin(step="READY", won=bout - 1, stop=stop)
+            for seed, stop in self.plain(bout):
+                game = self.begin(seed, "READY", bout - 1, stop)
                 game.wait_for_turn()
                 game.call("Road_StopAt", 0x0203FE00, (bout + 2) // 3, stop)
                 blood = game.read(0x0203FE00 + 2, 1)[0] == 3  # its danger

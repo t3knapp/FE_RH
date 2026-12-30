@@ -2,9 +2,13 @@
    the rivals at each stop (TEAMS.md). Nothing is remembered. Asked twice, it answers the same. road_map.c draws. */
 
 #include "road.h"
+#include "beasts.h"
+#include "captains.h"
+#include "bmitem.h"
 
 #define ROAD_STOPS 6 /* without the big one */
 #define FIRST_ROUND 3
+#define SCRATCH_STOPS 2 /* in each circuit */
 #define FROM_NOWHERE(to) (5 - (to)) /* the one stop of the first round without a road to it, see ROAD_LEADS */
 #define COUNT(list) ((int) (sizeof(list) / sizeof(*(list))))
 
@@ -53,7 +57,17 @@ enum
     KIND_HEAVY,
     KIND_BOW,
     KIND_MAGE,
-    KIND_RUNNER,
+    KIND_RUNNER, /* a scratch team has any of those up to here */
+    KIND_HEXER,
+    KIND_HEALER,
+    KIND_NETTER,
+    KIND_HANDLER,
+    KIND_GIANT,
+    KIND_KEEPER,
+    KIND_HOUND, /* from here on beasts */
+    KIND_SPIDER,
+    KIND_DEAD_ONE,
+    KIND_BONES,
     KINDS,
 };
 
@@ -75,13 +89,24 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
     { PID_RIVAL_ARCHER, JOB_ARCHER, ITEM_BOW_IRON, ITEM_BOW_STEEL, 6, 9, { -3, 0, 0, -1, 1, 0 } },
     { PID_RIVAL_CASTER, JOB_MAGE, ITEM_TRAINING_ANIMA, ITEM_ANIMA_FIRE, 5, 8, { -4, -1, 0, -2, 0, 3 } },
     { PID_RIVAL_RUNNER, JOB_TRAPPER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -3, -2, 3, -1, 0, 0 } },
+    { PID_RIVAL_HEXER, JOB_HEXER, ITEM_TRAINING_DARK, ITEM_DARK_FLUX, 7, 10, { -4, -1, -1, -2, 0, 3 } },
+    { PID_RIVAL_HEALER, JOB_SURGEON, ITEM_STAFF_HEAL, ITEM_STAFF_HEAL, 0, 0, { -5, 0, 0, -2, 0, 3 } },
+    { PID_RIVAL, JOB_SPEAR, ITEM_WEIGHTED_NET, ITEM_WEIGHTED_NET, 0, 0, { 0, 0, 1, 0, 1, 0 } },
+    { PID_RIVAL_KEEPER, JOB_TRAPPER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { 0, 0, 0, 0, 0, 0 } },
+    { PID_RIVAL_BRUTE, JOB_WARRIOR, ITEM_AXE_IRON, ITEM_AXE_STEEL, 8, 11, { 0, 3, -3, 0, -1, 0 } },
+    { PID_RIVAL_KEEPER, JOB_TRAPPER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -3, -2, 1, -1, 0, 0 } },
+    { PID_RIVAL_BEAST, JOB_HOUND, ITEM_FANGS, ITEM_FANGS, 7, 10, { -2, 0, 3, -1, 0, 0 } },
+    { PID_RIVAL_BEAST, JOB_SPIDER, ITEM_STINGER, ITEM_STINGER, 7, 10, { 0, 0, 0, 1, 0, 0 } },
+    { PID_RIVAL_BEAST, JOB_DEAD_ONE, ITEM_ROTTEN_CLAWS, ITEM_ROTTEN_CLAWS, 7, 10, { 5, 1, -3, 0, -1, -1 } },
+    { PID_RIVAL_BEAST, JOB_BONES, ITEM_BONE_BLADE, ITEM_BONE_BLADE, 7, 10, { -1, 0, 1, 0, 1, 0 } },
 };
 
-#define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE)
+#define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE || (kind) == KIND_HEXER)
 #define MOST_SHOOTERS 2 /* in a scratch team */
 #define BLOOD_CAPTAIN 130 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
 
-/* Who is in each type of team. The first two after the captain are always from the first list. */
+/* Who is in each type of team. The first two after the captain are always from the first list. The Menagerie's others
+   are beasts too. The Mirror and scratch teams aren't here. */
 struct Type
 {
     u8 signature[3];
@@ -91,24 +116,36 @@ struct Type
 
 static CONST_DATA struct Type sTypes[] = {
     [TEAM_LONG_REACH] = { { KIND_BOW, KIND_MAGE, KIND_BOW }, { KIND_HEAVY, KIND_MAGE, KIND_LANCE }, KIND_BOW },
-    [TEAM_IRON_WALL] = { { KIND_HEAVY, KIND_HEAVY, KIND_HEAVY }, { KIND_AXE, KIND_BOW, KIND_MAGE }, KIND_HEAVY },
+    [TEAM_IRON_WALL] = { { KIND_HEAVY, KIND_HEAVY, KIND_HEAVY }, { KIND_AXE, KIND_BOW, KIND_HEALER }, KIND_HEAVY },
     [TEAM_PACK] = { { KIND_SWORD, KIND_RUNNER, KIND_RUNNER }, { KIND_SWORD, KIND_LANCE, KIND_RUNNER }, KIND_SWORD },
     [TEAM_KILLERS] = { { KIND_SWORD, KIND_AXE, KIND_BOW }, { KIND_SWORD, KIND_AXE, KIND_BOW }, KIND_SWORD },
+    [TEAM_COVEN] = { { KIND_HEXER, KIND_HEXER, KIND_MAGE }, { KIND_HEXER, KIND_LANCE, KIND_HEALER }, KIND_HEXER },
+    [TEAM_NETTERS] = { { KIND_RUNNER, KIND_MAGE, KIND_RUNNER }, { KIND_SWORD, KIND_LANCE, KIND_AXE }, KIND_NETTER },
+    [TEAM_MENAGERIE] = { { KIND_HOUND, KIND_SPIDER, KIND_BONES }, { KIND_DEAD_ONE, KIND_HOUND, KIND_SPIDER }, KIND_HANDLER },
+    [TEAM_TWO_CAPTAINS] = { { KIND_AXE, KIND_LANCE, KIND_HEAVY }, { 0 }, KIND_SWORD },
+    [TEAM_GIANT] = { { KIND_KEEPER, KIND_KEEPER, KIND_KEEPER }, { KIND_KEEPER, KIND_KEEPER, KIND_KEEPER }, KIND_GIANT },
 };
 
-static void Shuffle(struct Dice * dice, u8 * list, int size)
+#define FILLERS_FROM 3 /* everyone before is the captain or has a signature. The first of these can be hired help */
+
+/* A scratch team's wild card is one of these in place of what the kind usually is: a later class, or a trick weapon */
+struct Wild
 {
-    int i;
+    u8 job, weapon;
+};
 
-    for (i = size - 1; i > 0; i--)
-    {
-        int j = Dice_Roll(dice, i + 1);
-        u8 kept = list[i];
+static CONST_DATA struct Wild sWild[KIND_RUNNER] = {
+    { JOB_SWORDMASTER, ITEM_MATADOR }, { JOB_BERSERKER, ITEM_TORCH_AXE }, { JOB_PALADIN, ITEM_SALT_LANCE },
+    { JOB_GENERAL, ITEM_SALT_LANCE }, { JOB_SNIPER, ITEM_FIRE_ARROWS }, { JOB_SAGE, ITEM_FROSTBITE },
+};
 
-        list[i] = list[j];
-        list[j] = kept;
-    }
-}
+#define WILD_PLACE 1 /* who the wild card is. The captain is an ordinary one */
+#define SCRATCH_LEAST 4
+#define SCRATCH_MOST 5
+#define OLD_FACES 2 /* so many of them in the third circuit are as they were at this bout (B59) */
+#define OLD_BOUT 2
+#define IRON_ATTACK 7 /* nobody hits for less than their weapon does */
+#define LEAST_HEALTH 6
 
 /* ---------------------------------------------------------------- a circuit's stops */
 
@@ -129,29 +166,48 @@ static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood)
         b = Dice_Roll(dice, ROAD_STOPS);
     } while (a == b || a == blood || b == blood || !RecruitsFit(a, b));
 
-    Shuffle(dice, rest, COUNT(rest));
+    Dice_Shuffle(dice, rest, COUNT(rest));
 
     for (i = 0; i < ROAD_STOPS; i++)
         stops[i].prize = i == blood ? PRIZE_ELITE_PACK : i == a || i == b ? PRIZE_RECRUIT : rest[next++];
 }
 
-/* No type twice in a circuit. A blood bout is never a scratch team, and a run never starts against the Killers. */
+/* Whether a bout against them can be won with the captain. The Giant and one of two would be too few, and nobody would
+   see beasts without their handler */
+#define CAPTAIN_WINS(type) ((type) != TEAM_GIANT && (type) != TEAM_TWO_CAPTAINS && (type) != TEAM_MENAGERIE)
+
+/* No type twice in a circuit. A blood bout is never a scratch team, and a run never starts against the Killers or the
+   Giant. Both rounds need someone for a captain's bout. */
 static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int blood)
 {
-    u8 types[ROAD_STOPS] = {
-        TEAM_SCRATCH, TEAM_SCRATCH, TEAM_LONG_REACH, TEAM_IRON_WALL, TEAM_PACK, TEAM_KILLERS,
-    };
+    u8 pool[TEAM_BOSS - TEAM_LONG_REACH];
+    u8 types[ROAD_STOPS];
     int i;
     bool good;
 
+    for (i = 0; i < COUNT(pool); i++)
+        pool[i] = TEAM_LONG_REACH + i;
+
     do
     {
-        Shuffle(dice, types, ROAD_STOPS);
+        int wins[2] = { 0, 0 };
+
+        Dice_Shuffle(dice, pool, COUNT(pool));
+        for (i = 0; i < ROAD_STOPS; i++)
+            types[i] = i < SCRATCH_STOPS ? TEAM_SCRATCH : pool[i];
+        Dice_Shuffle(dice, types, ROAD_STOPS);
+
         good = types[blood] != TEAM_SCRATCH;
 
-        if (circuit == 1)
-            for (i = 0; i < FIRST_ROUND; i++)
-                good = good && types[i] != TEAM_KILLERS;
+        for (i = 0; i < ROAD_STOPS; i++)
+        {
+            if (circuit == 1 && i < FIRST_ROUND && (types[i] == TEAM_KILLERS || types[i] == TEAM_GIANT))
+                good = FALSE;
+            if (i != blood && CAPTAIN_WINS(types[i]))
+                wins[i / FIRST_ROUND]++;
+        }
+
+        good = good && wins[0] != 0 && wins[1] != 0;
     } while (!good);
 
     for (i = 0; i < ROAD_STOPS; i++)
@@ -168,7 +224,7 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
     for (i = 0; i < COUNT(arenas); i++)
         arenas[i] = sArenas[i];
 
-    Shuffle(dice, arenas, COUNT(arenas));
+    Dice_Shuffle(dice, arenas, COUNT(arenas));
 
     for (i = 0; i < FIRST_ROUND; i++)
         stops[i].arena = arenas[i];
@@ -252,7 +308,7 @@ static void DealCircuit(struct Stop * stops, int circuit)
 
         do
             place = i + Dice_Roll(&dice, FIRST_ROUND);
-        while (place == blood);
+        while (place == blood || !CAPTAIN_WINS(stops[place].type));
 
         stops[place].kind = BOUT_CAPTAIN;
     }
@@ -309,101 +365,357 @@ static int Clamp(int n, int most)
     return n < 0 ? 0 : n > most ? most : n;
 }
 
-static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int number, bool captain, int strength, int type)
+/* What decides how strong one rival is, beside the tables */
+struct Making
 {
-    const struct Kind * kind = &sKinds[number];
+    int bout;
+    int strength; /* in hundredths */
+    int health;   /* of what the strength gives, in hundredths */
+    int type;
+};
+
+static int Might(int item)
+{
+    return GetItemData(item)->might;
+}
+
+/* Another weapon. Their attack stays the same, but a weapon always does its own damage */
+static void Hold(struct Spawn * spawn, int item)
+{
+    spawn->stats[1] = Clamp(spawn->stats[1] + Might(spawn->items[0]) - Might(item), 31);
+    spawn->items[0] = item;
+}
+
+static void MakeRival(struct Dice * dice, struct Spawn * spawn, const struct Making * making, const struct Kind * kind,
+    bool captain)
+{
+    int bout = making->bout, strength = making->strength;
     const u8 * row = captain ? sCaptain[bout - 1] : sOrdinary[bout - 1];
     int n[6];
     int i;
+    bool heavy;
 
     for (i = 0; i < 5; i++)
         n[i] = (row[i] * strength + 50) / 100 + kind->shape[i];
 
     n[5] = (row[3] * strength + 50) / 100 / 3 + kind->shape[5];
 
-    if (type == TEAM_KILLERS) /* thin, and out for a critical, which goes by skill */
+    if (making->type == TEAM_KILLERS) /* thin, and out for a critical, which goes by skill */
     {
         n[0] -= KILLERS_LESS_HEALTH;
         n[4] += KILLERS_MORE_SKILL;
     }
 
+    n[0] = n[0] * making->health / 100;
+
     /* Someone set up must still stand, and whoever steps forward must live. docs/devtools/STURDY_SIMS.md */
     n[0] = STURDY_HEALTH(n[0]) + Dice_Roll(dice, 3) - 1;
     n[1] = STURDY_ATTACK(n[1]) + Dice_Roll(dice, 3) - 1;
+
+    /* There are no heavy claws. How good they are goes by the circuit: teams.c */
+    heavy = kind->person == PID_RIVAL_BEAST ? CIRCUIT_OF(bout) > 1 : n[1] >= kind->heavyMight;
 
     CpuFill16(0, spawn, sizeof(*spawn));
     spawn->faction = FACTION_RED;
     spawn->person = captain ? PID_CAPTAIN : kind->person;
     spawn->job = kind->job;
     spawn->level = captain ? bout + CAPTAIN_LEVELS : bout;
-    spawn->items[0] = n[1] >= kind->heavyMight ? kind->heavy : kind->light;
+    spawn->items[0] = heavy ? kind->heavy : kind->light;
     spawn->stats[0] = Clamp(n[0], RIVAL_HEALTH_MOST);
-    spawn->stats[1] = Clamp(n[1] - (n[1] >= kind->heavyMight ? kind->heavyMight : kind->lightMight), 31);
+    spawn->stats[1] = Clamp(n[1] - (heavy ? kind->heavyMight : kind->lightMight), 31);
     spawn->stats[2] = Clamp(n[4], 31);
     spawn->stats[3] = Clamp(n[2], 31);
     spawn->stats[4] = Clamp(n[3], 31);
     spawn->stats[5] = Clamp(n[5], 31);
 }
 
+/* Someone of any class, for the Mirror and for whoever is back */
+static void KindOfJob(struct Kind * kind, int job)
+{
+    static CONST_DATA u8 kinds[] = {
+        [ITYPE_SWORD] = KIND_SWORD, [ITYPE_LANCE] = KIND_LANCE, [ITYPE_AXE] = KIND_AXE, [ITYPE_BOW] = KIND_BOW,
+        [ITYPE_ANIMA] = KIND_MAGE, [ITYPE_LIGHT] = KIND_MAGE, [ITYPE_DARK] = KIND_HEXER,
+    };
+    int i, type = Job_WeaponType(job), claws = Claws_Of(job);
+
+    for (i = KIND_HOUND; i < KINDS; i++)
+        if (sKinds[i].job == job)
+        {
+            *kind = sKinds[i];
+            return;
+        }
+
+    if (claws != 0)
+    {
+        *kind = sKinds[KIND_SPIDER];
+        kind->job = job;
+        kind->light = kind->heavy = claws;
+        return;
+    }
+
+    *kind = sKinds[type < 0 ? KIND_HEALER : kinds[type]];
+    kind->job = job;
+
+    if (type == ITYPE_LIGHT)
+    {
+        kind->light = ITEM_TRAINING_LIGHT;
+        kind->lightMight = Might(ITEM_TRAINING_LIGHT);
+        kind->heavy = ITEM_LIGHT_LIGHTNING;
+        kind->heavyMight = Might(ITEM_LIGHT_LIGHTNING);
+    }
+}
+
+static int DealTrait(struct Dice * dice, int type, int count)
+{
+    int trait;
+
+    do
+        trait = 1 + Dice_Roll(dice, TRAITS - 1);
+    while (trait == TRAIT_HIRED_HELP && (!Captain_CanLead(type) || count <= FILLERS_FROM));
+
+    return trait;
+}
+
+/* What someone costs: their health, and their attack twice (B56) */
+static int Points(const struct Spawn * spawn)
+{
+    return spawn->stats[0] + 2 * (spawn->stats[1] + Might(spawn->items[0]));
+}
+
+static int UsualPoints(int bout, bool captain)
+{
+    const u8 * row = captain ? sCaptain[bout - 1] : sOrdinary[bout - 1];
+    int attack = STURDY_ATTACK((row[1] * sStrength[bout - 1] + 50) / 100);
+
+    return STURDY_HEALTH((row[0] * sStrength[bout - 1] + 50) / 100) + 2 * (attack < IRON_ATTACK ? IRON_ATTACK : attack);
+}
+
+/* A team of more than the usual number still costs what the usual one does. They have less health each. */
+static void Fit(struct Muster * muster, int usual)
+{
+    int i, cost = 0;
+    int most = UsualPoints(muster->bout, TRUE) + (usual - 1) * UsualPoints(muster->bout, FALSE);
+    bool canGive = TRUE;
+
+    for (i = 0; i < muster->count; i++)
+        cost += Points(&muster->rivals[i]);
+
+    while (cost > most && canGive)
+    {
+        canGive = FALSE;
+
+        for (i = 0; i < muster->count && cost > most; i++)
+            if (muster->rivals[i].stats[0] > LEAST_HEALTH)
+            {
+                muster->rivals[i].stats[0]--;
+                cost--;
+                canGive = TRUE;
+            }
+    }
+}
+
+/* The first scratch team on the third circuit's map has old faces */
+static bool HasOldFaces(int circuit, int place)
+{
+    struct Stop stops[STOPS];
+    int i;
+
+    DealCircuit(stops, circuit);
+
+    for (i = 0; stops[i].type != TEAM_SCRATCH; i++)
+        ;
+
+    return circuit == 3 && i == place;
+}
+
+/* How many there are: three at first, for a team of three. Danger adds one more. */
+static int UsualCount(const struct Muster * muster)
+{
+    return (muster->bout < BOUTS_A_CIRCUIT ? 3 : 4) + (muster->place != STOP_BIG && muster->stop.danger > 1);
+}
+
+static int CountOf(const struct Muster * muster)
+{
+    /* In a captain's bout they don't all have to go down, so there is one more in the way */
+    int count = UsualCount(muster) + (muster->stop.kind == BOUT_CAPTAIN);
+
+    switch (muster->stop.type)
+    {
+    case TEAM_SCRATCH:
+        return HasOldFaces(CIRCUIT_OF(muster->bout), muster->place) || count > SCRATCH_MOST ? SCRATCH_MOST
+            : count < SCRATCH_LEAST ? SCRATCH_LEAST : count;
+
+    case TEAM_MENAGERIE:
+        return count < 4 ? 4 : count;
+
+    case TEAM_MIRROR:
+        return count < gRun.size ? gRun.size : count;
+
+    case TEAM_TWO_CAPTAINS:
+        return 2;
+
+    case TEAM_GIANT:
+        return muster->stop.danger > 1 ? 4 : 3;
+
+    default:
+        return count;
+    }
+}
+
+struct Picking
+{
+    struct Dice * dice;
+    int type, trait;
+    int shooters;
+    u32 met; /* one bit for each KIND_ */
+};
+
+/* KIND_ of the next one. isOld: one of the old faces, who are all plain fighters */
+static int PickKind(struct Picking * now, int place, bool isOld)
+{
+    const struct Type * type = &sTypes[now->type];
+    int kind;
+
+    if (now->type == TEAM_SCRATCH || now->type == TEAM_BOSS)
+    {
+        do
+            kind = place == 0 ? Dice_Roll(now->dice, KIND_HEAVY + 1) : Dice_Roll(now->dice, KIND_RUNNER);
+        while ((SHOOTS(kind) && now->shooters == MOST_SHOOTERS) || (isOld && (kind == KIND_HEAVY || kind == KIND_MAGE))
+            || (now->type == TEAM_BOSS && place != 0 && (now->met & 1 << kind)));
+    }
+    else if (place == 0)
+        return type->captain;
+    else if (place == FILLERS_FROM && now->trait == TRAIT_HIRED_HELP)
+    {
+        do
+            kind = TEAM_LONG_REACH + Dice_Roll(now->dice, TEAM_NETTERS);
+        while (kind == now->type);
+
+        kind = sTypes[kind].signature[Dice_Roll(now->dice, 3)];
+    }
+    else if (place < FILLERS_FROM)
+        kind = type->signature[Dice_Roll(now->dice, 3)];
+    else
+        do
+            kind = type->filler[Dice_Roll(now->dice, 3)];
+        while (kind == KIND_HEALER && (now->met & 1 << KIND_HEALER)); /* one is enough */
+
+    if (place != 0)
+        now->met |= 1 << kind;
+
+    now->shooters += SHOOTS(kind);
+    return kind;
+}
+
 void Road_Muster(struct Muster * muster, int bout, int place)
 {
     struct Dice dice;
-    int i, shooters = 0;
-    u32 met = 1 << KIND_HEAVY; /* the simulator's bosses never had one of those with them */
-    int strength = sStrength[bout - 1];
+    struct Spared * back;
+    struct Making making;
+    struct Picking picking;
+    int i, type, oldFrom;
 
     CpuFill16(0, muster, sizeof(*muster));
     muster->bout = bout;
     muster->place = place;
     Road_StopAt(&muster->stop, CIRCUIT_OF(bout), place);
+    muster->count = CountOf(muster);
+    type = muster->stop.type;
+    back = Captain_Announce(muster);
+
+    making.bout = bout;
+    making.strength = sStrength[bout - 1];
+    making.health = 100;
+    making.type = type;
     if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
-        strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
+        making.strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
     else if (place != STOP_BIG && muster->stop.danger == 3)
-        strength = strength * BLOOD_TEAM / 100;
+        making.strength = making.strength * BLOOD_TEAM / 100;
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
 
-    /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */
-    muster->count = bout < BOUTS_A_CIRCUIT ? 3 : 4;
-    if (place != STOP_BIG && muster->stop.danger > 1)
-        muster->count++;
+    if (CIRCUIT_OF(bout) > 1 && type != TEAM_SCRATCH && type != TEAM_BOSS)
+        muster->trait = DealTrait(&dice, type, muster->count);
+    if (type == TEAM_COVEN || type == TEAM_NETTERS)
+        making.strength = making.strength * TRICKSTERS_STRENGTH / 100;
+    if (muster->trait == TRAIT_VETERANS)
+        making.strength = making.strength * VETERANS / 100;
+    if (muster->trait == TRAIT_WELL_FED)
+        making.health = WELL_FED;
 
-    if (muster->stop.kind == BOUT_CAPTAIN) /* they don't all have to go down, so there is one more in the way */
-        muster->count++;
+    picking.dice = &dice;
+    picking.type = type;
+    picking.trait = muster->trait;
+    picking.shooters = 0;
+    picking.met = 1 << KIND_HEAVY; /* the simulator's bosses never had one of those with them */
+
+    oldFrom = type == TEAM_SCRATCH && HasOldFaces(CIRCUIT_OF(bout), place) ? muster->count - OLD_FACES : muster->count;
 
     for (i = 0; i < muster->count; i++)
     {
-        int type = muster->stop.type;
-        int kind;
+        struct Making now = making;
+        struct Kind kind;
+        int number = KINDS;
 
-        if (type == TEAM_SCRATCH || type == TEAM_BOSS)
+        if (type == TEAM_MIRROR)
+            KindOfJob(&kind, Team_Get(i % gRun.size)->pClassData->number);
+        else if (i == 0 && back != NULL)
         {
-            do
-                kind = i == 0 ? KIND_SWORD + Dice_Roll(&dice, KIND_HEAVY + 1) : Dice_Roll(&dice, KIND_RUNNER);
-            while ((SHOOTS(kind) && shooters == MOST_SHOOTERS) || (type == TEAM_BOSS && i != 0 && (met & 1 << kind)));
-
-            if (i != 0) /* whoever stands beside a boss is one of a kind */
-                met |= 1 << kind;
+            KindOfJob(&kind, SPARED_JOB(back));
+            now.strength = now.strength * BACK_STRENGTH / 100;
         }
-        else if (i == 0)
-            kind = sTypes[type].captain;
-        else if (i <= 2)
-            kind = sTypes[type].signature[Dice_Roll(&dice, 3)];
         else
-            kind = sTypes[type].filler[Dice_Roll(&dice, 3)];
+        {
+            number = PickKind(&picking, i, i >= oldFrom);
+            kind = sKinds[number];
+        }
 
-        shooters += SHOOTS(kind);
-        MakeRival(&dice, &muster->rivals[i], bout, kind, i == 0,
-            i == 0 && muster->stop.danger == 3 && place != STOP_BIG ? strength * BLOOD_CAPTAIN / 100 : strength, type);
+        if (i == 0 && muster->stop.danger == 3 && place != STOP_BIG)
+            now.strength = now.strength * BLOOD_CAPTAIN / 100;
+
+        if (type == TEAM_TWO_CAPTAINS)
+            now.strength = now.strength * TWO_CAPTAINS_STRENGTH / 100;
+        else if (number == KIND_GIANT)
+            now.health = now.health * GIANT_HEALTH / 100;
+        else if (number == KIND_KEEPER)
+            now.strength = now.strength * KEEPER_STRENGTH / 100;
+
+        if (i >= oldFrom)
+        {
+            now.bout = OLD_BOUT;
+            now.strength = sStrength[OLD_BOUT - 1];
+        }
+
+        MakeRival(&dice, &muster->rivals[i], &now, &kind, i == 0 || type == TEAM_TWO_CAPTAINS);
+
+        if (type == TEAM_SCRATCH && i == WILD_PLACE)
+        {
+            if (Dice_Roll(&dice, 2) == 0)
+                muster->rivals[i].job = sWild[number].job;
+            else
+                Hold(&muster->rivals[i], sWild[number].weapon);
+        }
     }
+
+    if (type == TEAM_TWO_CAPTAINS)
+        muster->rivals[1].person = PID_CAPTAIN_TWO;
+
+    /* The Coven drains, once the player has seen one that doesn't */
+    if (type == TEAM_COVEN && CIRCUIT_OF(bout) > 1 && back == NULL)
+        Hold(&muster->rivals[0], ITEM_DARK_NOSFERATU);
+
+    if (type == TEAM_SCRATCH || type == TEAM_MENAGERIE || type == TEAM_MIRROR)
+        Fit(muster, UsualCount(muster));
 
     Tell_muster(muster);
 }
 
 CONST_DATA struct RoadWords gRoadWords = {
-    { MSG_TEAM_SCRATCH, MSG_TEAM_LONG_REACH, MSG_TEAM_IRON_WALL, MSG_TEAM_PACK, MSG_TEAM_KILLERS, MSG_TEAM_BOSS },
+    { MSG_TEAM_SCRATCH, MSG_TEAM_LONG_REACH, MSG_TEAM_IRON_WALL, MSG_TEAM_PACK, MSG_TEAM_KILLERS, MSG_TEAM_COVEN,
+      MSG_TEAM_NETTERS, MSG_TEAM_MENAGERIE, MSG_TEAM_TWO_CAPTAINS, MSG_TEAM_GIANT, MSG_TEAM_MIRROR, MSG_TEAM_BOSS },
     { MSG_PRIZE_NONE, MSG_PRIZE_RECRUIT, MSG_PRIZE_TRAINING, MSG_PRIZE_PACK, MSG_PRIZE_ELITE_PACK, MSG_PRIZE_CONSUMABLES,
       MSG_PRIZE_CHARM },
     { MSG_BOSS_NONE, MSG_BOSS_COLLECTOR },
     { MSG_BOSS_NONE_RULE, MSG_BOSS_COLLECTOR_RULE },
     { MSG_PRIZE_NONE, MSG_DEMAND_FIRST_BLOOD, MSG_DEMAND_LAST_BLOW, MSG_DEMAND_ALL_BLOOD },
+    { MSG_PRIZE_NONE, MSG_TRAIT_VETERANS, MSG_TRAIT_WELL_FED, MSG_TRAIT_SHOWMEN, MSG_TRAIT_DESPERATE, MSG_TRAIT_HIRED_HELP },
 };

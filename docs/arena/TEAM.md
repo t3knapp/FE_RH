@@ -18,16 +18,16 @@ A human team trains, dresses and buys as described below. The Beastmaster's mons
 
 **Two ways to get people:** recruit at a rest, or take a road that pays a recruit. A captain you spared can turn up in either roll (proposed).
 
-Six examples:
+**All 24, with their pasts, are in [FIGHTERS.md](FIGHTERS.md).** Six of them:
 
 | Fighter | Origin | Starts as | Quirk |
 |---|---|---|---|
-| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier (waits for shoving, and needs a new quirk if that is dropped) |
+| Orsa | Dockworker, sold for debt | Crusher | Never knocked off balance (it was about shoving, which version 1 doesn't have) |
 | Teval | Deserter from the legion | Shield | Fights better beside nobody |
-| Little Sen | Street acrobat | Trapper | Can walk through enemies |
-| Ystra | Poacher | Archer | Picks up weapons without stopping |
-| Brother Cael | Defrocked priest | Surgeon | Healing also raises roar the first time |
-| Dunmar | Won their freedom once, came back | Your choice | Never hurt: starts every bout at full health |
+| Sen | Tightrope walker | Trapper | Can walk through enemies |
+| Ystra | Trick shot from the army's show | Archer | Takes weapons from two tiles away (anyone who ends a move on one takes it, so not stopping meant little) |
+| Cael | Priest who asked too many questions | Surgeon | Healing also raises roar the first time |
+| Dunmar | Won their freedom once, came back | Crusher | Never hurt: starts every bout at full health |
 
 ## Growing a fighter
 

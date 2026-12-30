@@ -117,6 +117,7 @@ enum
     ROLL_LOOT,
     ROLL_BOSS,
     ROLL_CHANT, /* 3e: what the crowd offers to sing */
+    ROLL_NAMES, /* 4c: the captains' names and epithets, and where those come back whom the player spared */
 };
 
 struct Dice
@@ -126,6 +127,7 @@ struct Dice
 
 void Dice_Start(struct Dice * dice, int purpose, int which);
 int Dice_Roll(struct Dice * dice, int below);
+void Dice_Shuffle(struct Dice * dice, u8 * list, int size);
 
 /* ---------------------------------------------------------------- the team */
 
@@ -201,6 +203,11 @@ struct Muster
     u8 count;
     struct Stop stop;
     struct Spawn rivals[MUSTER_MOST]; /* x and y are filled in later, from the arena */
+    u8 name;    /* who the captain is: the person PID_ENZO + name */
+    u8 second;  /* the same for the other one of Two Captains */
+    u8 epithet; /* EPITHET_ of the captain, deeds.h */
+    u8 trait;   /* TRAIT_, road.h */
+    u8 isBack;  /* the player spared this captain in an earlier circuit */
 };
 
 void Road_Muster(struct Muster * muster, int bout, int place);

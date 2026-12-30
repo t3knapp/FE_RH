@@ -3,12 +3,14 @@
 
 #include "rest.h"
 #include "beasts.h"
+#include "captains.h"
 #include "classes.h"
 #include "gear.h"
 #include "houses.h"
 #include "mastery.h"
 #include "page.h"
 #include "pasts.h"
+#include "quirks.h"
 #include "run.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -17,7 +19,7 @@
 
 /* Everyone who was on the team in some bout, a bit for each place in Team_Roster. Someone who died or left does not
    turn up again while there are others. */
-RUN_DATA static u16 sKnown = 0;
+RUN_DATA static u32 sKnown = 0;
 
 void Recruit_KnowTheTeam(void)
 {
@@ -54,6 +56,13 @@ static void Prepare(struct Unit * unit, struct Mate * mate)
         unit->items[unit->items[1] == 0 ? 1 : 2] = MakeNewItem(ITEM_VULNERARY);
 }
 
+static int StartJob(int person)
+{
+    struct Spared * spared = Spared_Of(person);
+
+    return spared != NULL ? Spared_StartJob(spared) : GetCharacterData(person)->defaultClass;
+}
+
 /* One of the rolled as they would join. */
 SCRATCH_DATA static struct Unit sRecruit = { 0 };
 SCRATCH_DATA static struct Mate sRecruitMate = { 0 };
@@ -66,7 +75,7 @@ static struct Unit * Meet(int row)
 
     CpuFill16(0, unit, sizeof(*unit));
     unit->pCharacterData = GetCharacterData(gRest.recruits[row]);
-    unit->pClassData = job = GetClassData(unit->pCharacterData->defaultClass);
+    unit->pClassData = job = GetClassData(StartJob(gRest.recruits[row]));
     unit->level = 1;
     unit->maxHP = job->baseHP;
     unit->pow = job->basePow;
@@ -140,6 +149,8 @@ static void Recruit_About(int row)
         Beast_SayBelly(&sRecruitMate);
     else
         Level_SayStats(unit);
+    SayLine(2);
+    Quirk_Say(gRest.recruits[row]);
     SayLine(1);
     if (sRecruitMate.second != 0) /* two class names don't fit in the row */
     {
@@ -160,12 +171,9 @@ static void Recruit_Beside(int row)
     unit = Meet(row);
     SayFace(unit);
     SayLine(2);
-    Say(MSG_LEVEL);
-    SayNumber(unit->level);
-    SayLine(3);
     Say(MSG_LEVEL_HEALTH);
     SayNumber(unit->maxHP);
-    SayLine(4);
+    SayLine(3);
     SayItem(unit->items[0]);
 }
 
@@ -176,12 +184,20 @@ SCRATCH_DATA static u8 sPicked = 0; /* the row of who joins, or NOBODY */
 static void Joins(int row)
 {
     int person = gRest.recruits[row];
-    struct Unit * unit = Team_Add(person, GetCharacterData(person)->defaultClass);
+    struct Spared * spared = Spared_Of(person);
+    struct Unit * unit = Team_Add(person, StartJob(person));
     const struct ClassData * before = unit->pClassData;
 
     Prepare(unit, Team_Mate(unit));
     if (unit->pClassData != before)
         Mastery_ClassChanged(unit, before);
+
+    if (spared != NULL) /* the crowd remembers what it called them */
+    {
+        Team_Mate(unit)->epithets[0] = Captain_Epithet(person - PID_ENZO);
+        spared->job |= SPARED_GONE;
+    }
+
     gRest.recruits[row] |= HAS_JOINED;
     Run_Save();
 }
@@ -280,6 +296,7 @@ static int Recruit_Back(ProcPtr proc)
 static CONST_DATA struct Page sPageRecruit = {
     .title = MSG_RECRUIT_TITLE,
     .side = TRUE,
+    .tall = TRUE,
     .count = Recruit_Count,
     .row = Recruit_Row,
     .about = Recruit_About,
@@ -334,6 +351,22 @@ static int RollPerson(bool known, bool other)
     return roster[i].person;
 }
 
+/* A captain whom the player spared, by the run's dice, or 0. They don't join beasts. */
+static int RollCaptain(void)
+{
+    u8 open[MOST_SPARED];
+    int i, count = 0;
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+        return 0;
+
+    for (i = 0; i < gSparedCount; i++)
+        if (Spared_Of(gSpared[i].person) != NULL)
+            open[count++] = gSpared[i].person;
+
+    return count == 0 || Rest_Roll(2) == 0 ? 0 : open[Rest_Roll(count)];
+}
+
 void Recruit_Open(int madeFor, ProcPtr parent)
 {
     int i;
@@ -353,6 +386,10 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 
         gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE, FALSE);
     }
+
+    i = RollCaptain();
+    if (i != 0)
+        gRest.recruits[0] = i;
 
     gRest.madeFor = madeFor;
     Run_Save();

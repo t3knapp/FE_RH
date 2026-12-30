@@ -3,6 +3,7 @@ B3, B4, B10, B12, B18, B20, B28, B54, B58, B70, B74 and B79."""
 
 import struct
 import unittest
+from collections import defaultdict
 
 from building import HEAL, BuildTest
 from fighting import Fight, Side
@@ -15,10 +16,12 @@ from test_rest import Resting
 from test_rivals import Rivals, between
 from test_run import RunTest
 
-from game import STEPS, UNIT, constant, symbol
+from game import CHARACTER, STEPS, UNIT, Game, constant, symbol
 
 VULNERARY = 0x6C
 TWO = bytes([STEEL_SWORD, 20, STEEL_SWORD, 19]) + bytes(6)
+RECRUITS = 26  # in struct Rest
+JOB = 2  # in struct Spawn
 
 
 def words(game: Fight) -> str:
@@ -310,8 +313,8 @@ class Roads(RunTest):
         self.assertFalse(any(3 in dangers for dangers in first))
         self.assertTrue(all(1 in dangers for dangers in first), "there is always an easier one")
 
-    def musters(self, bout: int, places: range) -> list[tuple[int, list[tuple[int, ...]]]]:
-        """The danger and every rival but the captain, many runs over. Health comes first"""
+    def musters(self, bout: int, places: range) -> list[tuple[int, list[tuple[int, int, int]]]]:
+        """The danger and every rival but the captain, many runs over: health, and the team's type and their class"""
         found = []
         game = self.begin(1, "ROAD", bout - 1)
         self.wait_for("ROAD")
@@ -321,16 +324,23 @@ class Roads(RunTest):
             for place in places:
                 game.call("Road_Muster", room, bout, place)
                 data = game.read(room, 12 + 7 * 16)  # struct Muster
-                found.append((data[6], [tuple(data[12 + i * 16 :][6:12]) for i in range(1, data[2])]))
+                rivals = [data[12 + i * 16 :] for i in range(1, data[2])]
+                found.append((data[6], [(rival[6], data[5], rival[JOB]) for rival in rivals]))
         game.close()
         return found
 
     def test_b54_everyone_in_a_blood_bout_is_stronger(self) -> None:
         dealt = self.musters(2, range(3, 6))
-        health = {danger: [rival[0] for d, rivals in dealt if d == danger for rival in rivals] for danger in (1, 2, 3)}
-        mean = {danger: sum(found) / len(found) for danger, found in health.items()}
-        self.assertGreater(mean[3], 1.08 * mean[1])
-        self.assertLess(abs(mean[2] - mean[1]), 0.05 * mean[1], "danger 2 is one more of the same")
+        health = defaultdict(list)
+        for danger, rivals in dealt:
+            for much, *kind in rivals:
+                if 1 <= kind[0] <= 6:  # the types that are only made by the tables, whatever the danger
+                    health[danger, *kind].append(much)
+        mean = {who: sum(found) / len(found) for who, found in health.items()}
+        for danger, least, most in ((3, 1.08, 1.25), (2, 0.95, 1.05)):  # danger 2 is one more of the same
+            times = [mean[who] / mean[1, *who[1:]] for who in mean if who[0] == danger and (1, *who[1:]) in mean]
+            self.assertGreater(len(times), 4)
+            self.assertTrue(least < sum(times) / len(times) < most, (danger, times))
 
     def test_b74_the_collectors_team_is_a_little_softer(self) -> None:
         """They had 45 health on average when the circuit was played. docs/devtools/CIRCUIT_1_REAL.md has the rest."""
@@ -516,6 +526,10 @@ class Recruits(Resting):
             with self.subTest(seed=seed, rows=seen.rows):
                 self.assertEqual(len(set(jobs)), 3)
             game.close()
+
+    def job_of(self, game: Game, person: int) -> int:
+        """The class they start as"""
+        return game.read(symbol("gCharacterData") + (person - 1) * CHARACTER + 5, 1)[0]
 
     def test_b70_whoever_joined_still_has_a_name(self) -> None:
         game = self.rest("REST")

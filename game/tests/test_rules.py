@@ -17,6 +17,7 @@ class Rules(unittest.TestCase):
         """Kesh stands two steps from one rival with the same stats. Everyone else of theirs is gone."""
         fight = Fight.start("first")
         self.addCleanup(fight.close)
+        fight.write(fight.place("gPasts") + 1, b"\0")  # Kesh and Wick would share two of them
         fight.remove(*(who for who in EVERYONE if who != "rival"))
         fight.stand("rival", (4, 7))
         fight.stand("kesh", (2, 7))

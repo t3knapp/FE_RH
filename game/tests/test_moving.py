@@ -600,8 +600,8 @@ class CaptainsBouts(RunTest):
 
         return next(name for name, n in names()["messages"].items() if n == number)
 
-    def captains_stop(self, won: int) -> int:
-        self.begin(seed=1, step="ROAD", won=won)
+    def captains_stop(self, won: int, seed: int = 1) -> int:
+        self.begin(seed=seed, step="ROAD", won=won)
         self.wait_for("ROAD")
         place = self.kinds().index(1, 0 if won % 3 == 0 else 3)
         self.game.close()
@@ -631,14 +631,14 @@ class CaptainsBouts(RunTest):
         self.assertEqual(len({*places}), 6)
 
     def stop_with_six(self) -> tuple[int, int]:
-        """A captain's bout that is dangerous too: one more rival for each."""
+        """A captain's bout that is dangerous too: one more rival for each. A scratch team has five at most."""
         for seed in range(1, 30):
             self.begin(seed=seed, step="ROAD", won=3)
             self.wait_for("ROAD")
             stop = self.kinds().index(1)
-            danger = self.road().dangers[stop]
+            danger, kind = self.road().dangers[stop], self.road().types[stop]
             self.game.close()
-            if danger == 2:
+            if danger == 2 and kind != 0:
                 return seed, stop
         raise AssertionError("no such stop")
 

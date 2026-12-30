@@ -8,7 +8,7 @@ import unittest
 
 from fighting import Fight
 
-from game import Unit, constant, symbol
+from game import TITLE, Unit, constant, symbol
 
 ALL_PILLARS = {(6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)}
 RIVALS = ("captain", "rival", "rival_brute", "rival_blade", "rival_archer")
@@ -156,7 +156,15 @@ class Pillars(Floor):
         self.game.wait_for_turn()
         self.assertLessEqual(ALL_PILLARS, self.ground(WALL))
         self.assertEqual(self.game.u32(self.game.place("gRecord")), 2, "Start should begin a new run")
-        self.assertEqual(self.ground(RUBBLE) | self.marked(), set(), "the new arena is whole")
+        self.assertEqual(self.ground(RUBBLE), set(), "the new arena is whole")
+        seed, _, _, stop = struct.unpack("<I3B", self.game.read(self.game.place("gRun"), 7))
+        with Fight() as fresh:
+            marked = self.marked()  # the Lion's Chain has some from the start
+            fresh.wait(TITLE)
+            fresh.start_run(seed, "READY", 0, stop)
+            fresh.wait_for_turn()
+            self.game = fresh
+            self.assertEqual(marked, self.marked(), "as if nothing had been before")
 
     def test_b16_everyone_falling_at_once_ends_the_bout_too(self) -> None:
         self.only("lord", "captain")

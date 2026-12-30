@@ -73,44 +73,53 @@ id = 2
 name = "Orsa"
 class = "Crusher"
 face = 0x2B
+help = "HELP_ORSA"
 
 [person.kesh]
 id = 3
 name = "Kesh"
 class = "Blade"
 face = 0x2A
+help = "HELP_KESH"
 
 [person.wick]
 id = 4
 name = "Wick"
 class = "Trapper"
 face = 0x24
+help = "HELP_WICK"
 
 [person.captain]
 id = 0x80
 name = "Captain"
 class = "Hero"
 captain = true
+help = "HELP_CAPTAIN"
+small_face = 1
 
 [person.rival]
 id = 0x81
 name = "Lancer"
 class = "Spear"
+small_face = 3
 
 [person.rival_brute]
 id = 0x82
 name = "Brute"
 class = "Crusher"
+small_face = 3
 
 [person.rival_blade]
 id = 0x83
 name = "Duelist"
 class = "Blade"
+small_face = 3
 
 [person.rival_archer]
 id = 0x84
 name = "Archer"
 class = "Archer"
+small_face = 3
 
 # An arena with nobody but the noble, to walk around in.
 [fight.empty]

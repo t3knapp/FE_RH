@@ -11,6 +11,7 @@
 #include "classes.h"
 #include "crowdpleaser.h"
 #include "pasts.h"
+#include "quirks.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -137,7 +138,7 @@ s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to)
 
     fighter = Fighter_Of(&to->unit);
 
-    if (fighter->braced || fighter->offBalance)
+    if (fighter->braced || fighter->offBalance || Quirk_Is(&to->unit, PID_ORSA))
         return FALSE;
 
     if (from->wTriangleHitBonus > 0)
@@ -353,7 +354,8 @@ s8 Rules_StrikesTwice(struct BattleUnit ** from, struct BattleUnit ** to)
     if (GetItemWeaponEffect(gBattleActor.weaponBefore) == WPN_EFFECT_HPHALVE)
         return FALSE;
 
-    return gBattleActor.battleSpeed - gBattleTarget.battleSpeed >= TWICE;
+    return gBattleActor.battleSpeed - gBattleTarget.battleSpeed
+        >= (Quirk_Is(&gBattleActor.unit, PID_VEY) ? VEY_FASTER : TWICE);
 }
 
 static void Remember(struct BattleUnit * from, struct BattleUnit * to)

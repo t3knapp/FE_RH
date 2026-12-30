@@ -164,6 +164,19 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4c Fighters and teams
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The 14 new fighters | Faces of people from the original | Faces of their own |
+| The 21 captains who can join | The same. As rivals they have no face at all | Faces of their own, on both sides |
+| The Giant | A Warrior like any other | Someone twice the size, and health bars you can count |
+| Losing a health bar | The health is full again, and a line says how many are left | A stagger, and a bar that breaks |
+| The Menagerie's handler and the Giant's keepers | A Trapper | A whip or a chain |
+| The Mirror | Your classes in red | Your own people's looks, reversed |
+| The second of Two Captains going wild | Only the numbers | A red glow |
+| Traits | One word on the map | A small sign for each |
+| Rivals' small badges | The original's badges for nobody in particular: a helmet for rivals, a dragon for captains | A badge for each team type |
+| Tall figures on the road map | A general's feathers reach into the line below | A little more room, or figures that all fit |
+
 ## 4d Standard Bearer and Beastmaster
 
 | What | Stand-in now | What it needs |

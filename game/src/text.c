@@ -4,6 +4,7 @@
 #include "roar.h"
 #include "crowdpleaser.h"
 #include "rest.h"
+#include "teams.h"
 #include "trouble.h"
 #include "bmlib.h"
 
@@ -16,20 +17,20 @@ extern const char * const gOurText[];
 void CallARM_DecompText(const char * src, char * dst);
 void SetMsgTerminator(signed char * str);
 
-/* Arenas have one goal in their tables, but the bout decides. */
-static int GoalOfBout(int index)
+/* Arenas have one goal in their tables, but the bout decides. And a run's captains have names of their own. */
+static int OfBout(int index)
 {
     if (gBout.kind == BOUT_CAPTAIN && index == MSG_GOAL)
         return MSG_GOAL_CAPTAIN;
     if (gBout.kind == BOUT_CAPTAIN && index == MSG_GOAL_LONG)
         return MSG_GOAL_CAPTAIN_LONG;
 
-    return index;
+    return Team_Words(index);
 }
 
 char * Words_GetInBuffer(int index, char * buffer)
 {
-    index = Bar_Words(GoalOfBout(index));
+    index = Bar_Words(OfBout(index));
 
     if (index < MSG_FIRST && (u32) gMsgTable[index] < ROM_START)
         index = (int) gMsgTable[index];
@@ -61,7 +62,7 @@ char * Words_GetInBuffer(int index, char * buffer)
 
 char * Words_Get(int index)
 {
-    index = Bar_Words(GoalOfBout(index));
+    index = Bar_Words(OfBout(index));
 
     if (index != sActiveMsg)
     {

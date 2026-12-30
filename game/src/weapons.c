@@ -3,6 +3,7 @@
 #include "weapons.h"
 #include "crowdpleaser.h"
 #include "relics.h"
+#include "quirks.h"
 #include "charms.h"
 #include "trouble.h"
 #include "crowd.h"
@@ -79,7 +80,7 @@ void Weapons_Hit(struct BattleUnit * from, struct BattleUnit * to)
 
     gBattleHitIterator->hpChange = gBattleStats.damage;
 
-    if (landed || (from->weaponAttributes & (IA_UNCOUNTERABLE | IA_MAGIC)))
+    if ((landed || (from->weaponAttributes & (IA_UNCOUNTERABLE | IA_MAGIC))) && !Quirk_Is(&from->unit, PID_TULLY))
     {
         from->weapon = GetItemAfterUse(from->weapon);
 

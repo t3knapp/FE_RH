@@ -2,6 +2,7 @@
 
 #include "loot.h"
 #include "beasts.h"
+#include "teams.h"
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
@@ -58,10 +59,12 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
     Crowd_Cheer(FINISH_ROAR);
     Tell_captain_finished(by);
+    Team_CaptainFinished(sKneeling.person);
 
     if (sKneeling.item != 0)
     {
-        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && !Is_Beast(by) && Gear_HasHandsFor(by, sKneeling.item))
+        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && !Is_Beast(by)
+            && Gear_HasHandsFor(by, sKneeling.item))
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
             Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);
@@ -72,6 +75,8 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
+    int i;
+
     if (item->availability == MENU_DISABLED)
     {
         MenuFrozenHelpBox(menu, MSG_BAR_CANT_SPARE);
@@ -80,7 +85,10 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
     Crowd_Pay(Crowd_Price(SPARE_COSTS));
 
-    if (gSparedCount < MOST_SPARED)
+    for (i = 0; i < gSparedCount && gSpared[i].person != sKneeling.person; i++)
+        ;
+
+    if (i == gSparedCount && gSparedCount < MOST_SPARED) /* nobody twice */
     {
         gSpared[gSparedCount].person = sKneeling.person;
         gSpared[gSparedCount].job = sKneeling.job;
@@ -179,7 +187,7 @@ void Captain_SeesFall(struct Fall * fall)
         return;
 
     sKneeling.waits = 1;
-    sKneeling.person = unit->pCharacterData->number;
+    sKneeling.person = Team_RealPerson(unit->pCharacterData->number);
     sKneeling.job = unit->pClassData->number;
     sKneeling.by = fall->by != NULL && UNIT_FACTION(fall->by) == FACTION_BLUE ? fall->by->index : 0;
     sKneeling.x = unit->xPos;

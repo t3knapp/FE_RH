@@ -12,7 +12,26 @@ enum
     TEAM_IRON_WALL,
     TEAM_PACK,
     TEAM_KILLERS,
+    TEAM_COVEN,
+    TEAM_NETTERS,
+    TEAM_MENAGERIE,    /* beasts who turn on everyone once their handler falls. teams.c has what types do in a bout */
+    TEAM_TWO_CAPTAINS, /* and nobody else. The second goes wild once the first falls */
+    TEAM_GIANT,        /* one with GIANT_BARS health bars */
+    TEAM_MIRROR,       /* the classes of the player's team */
     TEAM_BOSS,
+    TEAM_KINDS,
+};
+
+/* From the second circuit on, what is special about a team that is of a type */
+enum
+{
+    TRAIT_NONE,
+    TRAIT_VETERANS,   /* a little better at everything */
+    TRAIT_WELL_FED,   /* more health */
+    TRAIT_SHOWMEN,    /* the roar starts 1 lower */
+    TRAIT_DESPERATE,  /* stronger under half health */
+    TRAIT_HIRED_HELP, /* one of them is from another type */
+    TRAITS,
 };
 
 /* What the crowd asks for */
@@ -27,11 +46,12 @@ enum
 /* What the road calls things */
 struct RoadWords
 {
-    u16 types[6];
+    u16 types[TEAM_KINDS];
     u16 prizes[PRIZE_KINDS];
     u16 bosses[2];
     u16 bossRules[2];
     u16 demands[4];
+    u16 traits[TRAITS];
 };
 
 extern CONST_DATA struct RoadWords gRoadWords;

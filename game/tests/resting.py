@@ -6,7 +6,7 @@ from typing import Self
 
 from game import STEPS, TITLE, Game, constant, names
 
-LETTERS, ROWS = 48, 5
+LETTERS, ROWS, LINES = 48, 5, 14
 TEXT = 8  # struct Text: where its next letter goes is byte 2, how many tiles it has byte 4
 
 
@@ -30,21 +30,24 @@ def page(game: Game) -> Page | None:
     """The page that waits for a button, if there is one."""
     if "gPageSeen" not in names()["places"] or not game.find_proc("sProc_Page"):
         return None
-    data = game.read(game.place("gPageSeen"), 4 + 13 * LETTERS)
+    data = game.read(game.place("gPageSeen"), 4 + LINES * LETTERS)
     at, top, count, ready = data[:4]
     if not ready:
         return None
-    lines = [data[4 + i * LETTERS :][:LETTERS].split(b"\0")[0].decode("ascii") for i in range(13)]
-    return Page(at, count, lines[0], lines[1 : 1 + min(ROWS, count)], lines[6:8], lines[8:], top)
+    lines = [data[4 + i * LETTERS :][:LETTERS].split(b"\0")[0].decode("ascii") for i in range(LINES)]
+    about = lines[6:8] + ([lines[13]] if lines[13] else [])  # some pages have a third line there
+    return Page(at, count, lines[0], lines[1 : 1 + min(ROWS, count)], about, lines[8:13], top)
 
 
 def too_long(game: Game) -> list[str]:
     """The lines whose words run out of their room. The rest of such a line is drawn over the letters of other lines."""
     seen = page(game)
-    texts = game.read(game.place("sTexts"), 13 * TEXT)
-    over = [i for i in range(13) if texts[i * TEXT + 2] > texts[i * TEXT + 4] * 8]
-    lines = [seen.title, *(seen.rows + [""] * ROWS)[:ROWS], *seen.about, *seen.beside] if seen else []
-    return [lines[i] for i in over if lines]
+    texts = game.read(game.place("sTexts"), LINES * TEXT)
+    over = [i for i in range(LINES) if texts[i * TEXT + 2] > texts[i * TEXT + 4] * 8]
+    lines = (
+        [seen.title, *(seen.rows + [""] * ROWS)[:ROWS], *seen.about[:2], *seen.beside, *seen.about[2:]] if seen else []
+    )
+    return [lines[i] for i in over]
 
 
 def wait_page(game: Game, title: str = "") -> Page:

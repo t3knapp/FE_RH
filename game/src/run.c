@@ -32,6 +32,20 @@ int Dice_Roll(struct Dice * dice, int below)
     return (Stir(dice->state) >> 8) % below;
 }
 
+void Dice_Shuffle(struct Dice * dice, u8 * list, int size)
+{
+    int i;
+
+    for (i = size - 1; i > 0; i--)
+    {
+        int j = Dice_Roll(dice, i + 1);
+        u8 kept = list[i];
+
+        list[i] = list[j];
+        list[j] = kept;
+    }
+}
+
 /* ---------------------------------------------------------------- in and out of a bout */
 
 /* Everyone on the sand, ours at the starts of this arena in the order of the team */
