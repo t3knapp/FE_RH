@@ -8,7 +8,8 @@ Every file can hold any of these, and a name may be used only once over all file
                                            captain = true
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
     [set.name]           tile set numbers  where tiles are cut from
-    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it
+    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it,
+                                           and its terrain too if that differs
     [drawing.name]       colors, rows      a drawing of ours, 16 by 16. "." lets the tile show through
     [terrain.NAME]       cost, defense, avoid  changes to a kind of ground, for whoever doesn't fly
     [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME. With kind = "captain" it is won

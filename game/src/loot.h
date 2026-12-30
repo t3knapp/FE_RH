@@ -44,11 +44,17 @@ struct OnSand * Sand_At(int x, int y); /* NULL if there is nothing */
 /* On that tile, or the nearest free one beside it. FALSE if there is no room at all. */
 s8 Sand_Drop(int x, int y, int item, int from, int owner);
 
+/* The same, but never on that tile itself. */
+s8 Sand_DropBeside(int x, int y, int item, int from, int owner);
+
 /* A weapon or whatever else in the first free hand. FALSE if both are full. */
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing);
 
 /* "Got" and what it is, in a box. */
 void Sand_SaysGot(ProcPtr proc, int item);
+
+/* The same for someone else. */
+void Sand_SaysTaken(ProcPtr proc, struct Unit * unit, int item);
 
 /* moment sand_end: someone's move ended on something. It is told before anyone takes it. Whoever deals with it
    some other way sets handled, and has taken it off the sand. */

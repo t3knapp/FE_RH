@@ -16,6 +16,9 @@ enum
 /* TRUE for sand and rubble: whatever can be stood on and has a drawing with a trap in it. */
 s8 Floor_IsOpen(int x, int y);
 
+/* Something that stood there is in pieces: rubble from now on. */
+void Floor_Breaks(int x, int y);
+
 /* Redraw one tile, once what is on it changed. RenderBmMap shows it. */
 void Floor_Draw(int x, int y);
 

@@ -80,13 +80,13 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static CONST_DATA struct MenuItemDef sChoices[] = {
     {
-        .name = " Finish them",
+        .name = "Finish them",
         .helpMsgId = MSG_FINISH_HELP,
         .isAvailable = MenuAlwaysEnabled,
         .onSelected = Finish_Chosen,
     },
     {
-        .name = " Spare them",
+        .name = "Spare them",
         .helpMsgId = MSG_SPARE_HELP,
         .isAvailable = MenuAlwaysEnabled,
         .onSelected = Spare_Chosen,

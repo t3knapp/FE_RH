@@ -195,6 +195,7 @@ static CONST_DATA EventListScr Scene_Opening[] = {
 };
 
 static CONST_DATA EventListScr Scene_Won[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_WON)
     FADI(16)
@@ -204,6 +205,7 @@ static CONST_DATA EventListScr Scene_Won[] = {
 
 /* The game loads the next arena by itself. day.c comes in between, and says which one it is. */
 static CONST_DATA EventListScr Scene_WonInRun[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Won)
     TIP(MSG_BOUT_WON)
     FADI(16)
@@ -212,6 +214,7 @@ static CONST_DATA EventListScr Scene_WonInRun[] = {
 };
 
 static CONST_DATA EventListScr Scene_Free[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Won)
     ASMC(Bout_Forget)
     TIP(MSG_FREE)

@@ -139,7 +139,7 @@ def tile_set(
         base = tables["tile"][entry["on"]] if "on" in entry else entry
         drawings = [tables["drawing"][n] for n in entry.get("draw", [])]
         found[tile] = [*quarters(sources[base["set"]].corners(base["tile"]), drawings)]
-        grounds[numbers[tile]] = terrains[base["terrain"]]
+        grounds[numbers[tile]] = terrains[entry.get("terrain", base["terrain"])]
 
     palettes = pack([{*dots} for tile in found.values() for dots, _ in tile])
     pieces: dict[bytes, int] = {bytes(32): 0}

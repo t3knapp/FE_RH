@@ -120,6 +120,13 @@ void Floor_Lay(void)
 {
     CpuFill16(0, sPreview, sizeof(sPreview));
     DrawAll();
+    Tell_floor_laid(0);
+}
+
+void Floor_Breaks(int x, int y)
+{
+    sRubble[y] |= BIT(x);
+    Floor_Draw(x, y);
 }
 
 void Floor_Forget(void)

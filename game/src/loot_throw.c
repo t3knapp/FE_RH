@@ -1,6 +1,7 @@
 /* What the crowd throws. It blinks where it lands until our next turn begins, so everyone can see it coming. */
 
 #include "loot.h"
+#include "collector.h"
 #include "crowd.h"
 #include "floor.h"
 #include "bm.h"
@@ -154,6 +155,17 @@ static CONST_DATA struct PopupInstruction sPopupGift[] = {
     POPUP_END
 };
 
+static CONST_DATA struct PopupInstruction sPopupRain[] = {
+    POPUP_SOUND(SONG_5A),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_ITEM_NAME,
+    POPUP_SPACE(1),
+    POPUP_ITEM_ICON,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_RAIN_BEGINS),
+    POPUP_END
+};
+
 /* Once whoever made the crowd shout is done. */
 void Throw_Tells(ProcPtr proc)
 {
@@ -161,12 +173,16 @@ void Throw_Tells(ProcPtr proc)
 
     for (i = 0; i < MOST_THROWN; i++)
     {
-        if (gThrown[i].item == 0 || gThrown[i].told || gThrown[i].from != FROM_GIFT)
+        if (gThrown[i].item == 0 || gThrown[i].told)
             continue;
 
         gThrown[i].told = TRUE;
+
+        if (gThrown[i].from != FROM_GIFT && !Collector_IsFirstThrow())
+            continue;
+
         SetPopupItem(gThrown[i].item);
-        NewPopup_Simple(sPopupGift, GIFT_FRAMES, 0, proc);
+        NewPopup_Simple(gThrown[i].from == FROM_GIFT ? sPopupGift : sPopupRain, GIFT_FRAMES, 0, proc);
         return;
     }
 }

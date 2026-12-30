@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "collector.h"
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -60,9 +61,9 @@ static s8 HasRoom(int x, int y, int distance)
     return Floor_IsOpen(x, y) && Sand_At(x, y) == NULL && (distance == 0 || gBmMapUnit[y][x] == 0);
 }
 
-s8 Sand_Drop(int x, int y, int item, int from, int owner)
+static s8 DropFrom(int distance, int x, int y, int item, int from, int owner)
 {
-    int i, distance, dx, dy;
+    int i, dx, dy;
 
     for (i = 0; i < MOST_SAND && gSand[i].item != 0; i++)
         ;
@@ -70,7 +71,7 @@ s8 Sand_Drop(int x, int y, int item, int from, int owner)
     if (i == MOST_SAND || item == 0)
         return FALSE;
 
-    for (distance = 0; distance < gBmMapSize.x + gBmMapSize.y; distance++)
+    for (; distance < gBmMapSize.x + gBmMapSize.y; distance++)
     {
         for (dy = -distance; dy <= distance; dy++)
         {
@@ -92,10 +93,23 @@ s8 Sand_Drop(int x, int y, int item, int from, int owner)
     return FALSE;
 }
 
+s8 Sand_Drop(int x, int y, int item, int from, int owner)
+{
+    return DropFrom(0, x, y, item, from, owner);
+}
+
+s8 Sand_DropBeside(int x, int y, int item, int from, int owner)
+{
+    return DropFrom(1, x, y, item, from, owner);
+}
+
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 {
     if (!UnitAddItem(unit, thing->item))
         return FALSE;
+
+    if (thing->from == FROM_COLLECTORS_CROWD && UNIT_FACTION(unit) == FACTION_BLUE)
+        Collector_SeesTaken(unit, thing->item);
 
     thing->item = 0;
     return TRUE;
@@ -118,7 +132,8 @@ void Sand_SeesFall(struct Fall * fall)
         int item = unit->items[i];
 
         if ((ours && !(GetItemAttributes(item) & IA_WEAPON))
-            || !Sand_Drop(unit->xPos, unit->yPos, item, FROM_FALLEN, ours ? unit->index : 0))
+            || !Sand_Drop(unit->xPos, unit->yPos, item,
+                ours && Collector_TakesBack(unit, item) ? FROM_COLLECTORS_CROWD : FROM_FALLEN, ours ? unit->index : 0))
         {
             i++;
             continue;
@@ -175,12 +190,13 @@ static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 }
 
 CONST_DATA struct MenuItemDef gTakeCommand = {
-    .name = " Take",
+    .name = "Take",
     .helpMsgId = MSG_TAKE_HELP,
     .isAvailable = Take_IsAvailable,
     .onSelected = Take_Chosen,
 };
 
+/* Someone took something: also for the Collector. */
 static CONST_DATA struct PopupInstruction sPopupTaken[] = {
     POPUP_SOUND(SONG_5C),
     POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
@@ -195,6 +211,13 @@ static CONST_DATA struct PopupInstruction sPopupTaken[] = {
 };
 
 #define POPUP_FRAMES 80
+
+void Sand_SaysTaken(ProcPtr proc, struct Unit * unit, int item)
+{
+    SetPopupUnit(unit);
+    SetPopupItem(item);
+    NewPopup_Simple(sPopupTaken, POPUP_FRAMES, 0, proc);
+}
 
 /* Not the game's own box for this: that one hands the thing over too, and as good as new. */
 void Sand_SaysGot(ProcPtr proc, int item)
@@ -236,9 +259,7 @@ void Sand_SeesMoveEnd(ProcPtr proc)
     else if (end.thing->from == FROM_GIFT)
     {
         Sand_Give(unit, end.thing);
-        SetPopupUnit(unit);
-        SetPopupItem(item);
-        NewPopup_Simple(sPopupTaken, POPUP_FRAMES, 0, proc);
+        Sand_SaysTaken(proc, unit, item);
     }
 }
 
@@ -335,6 +356,11 @@ char * Sand_GroundName(int terrain)
         MSG_KIND_TOME, MSG_KIND_TOME, MSG_KIND_TOME };
     struct OnSand * thing = Sand_At(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
     int kind;
+
+    kind = Collector_CaseAt(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+    if (kind != CASE_NONE)
+        return GetStringFromIndex(kind == CASE_FULL ? MSG_CASE_FULL : MSG_CASE_EMPTY);
 
     if (thing == NULL)
         return GetStringFromIndex(gUnknown_0880D374[terrain]);
