@@ -113,6 +113,7 @@ class BossFight(runs.RunFight):
 
 class Collector(BossFight):
     grip = 2
+    prize = 0  # roar for each weapon your side takes
     held = ()  # what they picked up, the newest last
     mark = None  # where the next ones land
     first, each = DROPS["as written"]
@@ -158,6 +159,8 @@ class Collector(BossFight):
             here = here[: MOST - len(s.held)]
             s.held += tuple(w[2] for w in here)
             u.pow += s.grip * len(here)
+        else:
+            s.cheer(s.prize * len(here))
         name = "grabbed" if u.foe else "taken"
         s.notes[name] = s.notes.get(name, 0) + len(here)
         s.sand = tuple(w for w in s.sand if w not in here)
@@ -368,9 +371,9 @@ def their_team(r, name, fight, tough, champion=None):
     return theirs
 
 
-def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None, drops="as written", grip=None, health=1, attack=0):
+def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, hide=0, careless=False, champion=None, planner=True, bar=None, drops="as written", grip=None, prize=0, health=1, attack=0):
     """name: a boss, or "ordinary" for the usual big fight. bar: the life a Crowdpleaser's team walks in with, instead of health.
-    drops: how the Collector's weapons land, see DROPS. grip: what each adds to their damage. health, attack: how many times their own health the Old Champion has, and how much more attack."""
+    drops: how the Collector's weapons land, see DROPS. grip: what each adds to their damage, prize: the roar you get for taking one. health, attack: how many times their own health the Old Champion has, and how much more attack."""
     case = runs.CASES[case]._replace(ahead=runs.CASES["thinks ahead"].ahead)
     yours = [mastery.unit(f, fight, case, i == 0) for i, f in enumerate(team)]
     if bar:
@@ -397,7 +400,8 @@ def battle(team, fight, name, tough, seed, case="thinks ahead", warlord=False, h
     f.hide, f.careless = hide, careless
     if name == "Collector":
         f.first, f.each = DROPS[drops]
-        f.dear = DROP * f.grip // GRIP.get(fight, 2)
+        f.prize = prize
+        f.dear = DROP * f.grip // GRIP.get(fight, 2) + prize * f.ahead
     return lives.crown(f, len(team), fight) if warlord else f
 
 
@@ -512,6 +516,7 @@ if __name__ == "__main__":
     cli.add_argument("--careless", action="store_true", help="your side ignores loose weapons")
     cli.add_argument("--drops", choices=DROPS, default="as written", help="how the Collector's weapons land")
     cli.add_argument("--grip", type=int, help="damage each weapon gives the Collector")
+    cli.add_argument("--prize", type=int, default=0, help="roar for each weapon your side takes")
     cli.add_argument("--attack", type=int, default=0, help="how much more attack the Old Champion has")
     cli.add_argument("--health", type=float, default=1, help="how many times their own health the Old Champion has")
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again, for the rules as written")
@@ -525,4 +530,4 @@ if __name__ == "__main__":
         if args.even_out:
             print_match(pool, teams)
         else:
-            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, grip=args.grip, health=args.health, attack=args.attack)
+            print_bosses(pool, teams, champions(pool, 40) if 9 in args.fight else [], hide=args.hide, careless=args.careless, drops=args.drops, grip=args.grip, prize=args.prize, health=args.health, attack=args.attack)
