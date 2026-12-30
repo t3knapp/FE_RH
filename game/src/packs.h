@@ -29,6 +29,7 @@ enum
 
 /* Whether this pack can turn up. unlocks.c knows. */
 bool Pack_IsOpen(int pack);
+u32 Pack_AllOpen(void); /* a bit for each, to ask only once for a whole roll */
 void Pack_SayName(int pack); /* on a page */
 
 /* Fills gRest.packs and gRest.offers, by the odds after this fight, 1 to 8. */
