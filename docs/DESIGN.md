@@ -268,7 +268,7 @@ Working title: **The Roar**.
 
 - **B61:** The Warlord's noble has the bonus in HOUSES.md for each empty place on the team when the bout begins, and none with a team of four. It doubles from the day the noble becomes a champion. They may start with two, one or no fighters.
 - **B66:** The player picks the noble's weapon at the start of a run, in every house.
-- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain. *Proposed 2026-12-30, after the first playtest: on top of that, every ordinary rival in all nine fights has half again the health and three quarters of the attack ([numbers](devtools/STURDY_SIMS.md)).*
+- **B67:** One setting scales the health, attack, speed and defense of every fight 1 rival. It starts at 0.65 of an ordinary circuit 1 gladiator or captain. *Proposed 2026-12-30, after the first playtest: on top of that, every ordinary rival in all nine fights has half again the health and three quarters of the attack ([numbers](devtools/STURDY_SIMS.md)). That makes fight 1 harder, so its setting is 0.5 instead of 0.65.*
 - **B62:** A teammate in the eight tiles around the Standard Bearer's noble when a hit lands, theirs or a rival's, has all the noble's class powers too, but never a legend version. The same power twice does nothing. A power used once a turn is once for the whole team, and one used once a fight is once each.
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.

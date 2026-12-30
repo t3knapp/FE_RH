@@ -63,6 +63,30 @@ The teams of 220 runs that got to each fight, played once each way with the same
 - **Fight 1 gets harder,** 11 points. Its rivals are so weak that the floor under their attack cancels most of the cut, and only the extra health is left. If fight 1 of a run turns out too hard, lower its strength, not the rule. The fixed first fight in the game doesn't have this problem, because of its starting spots.
 - **Fight 9 gets longer:** 4.5 turns, and 7 in the longest tenth. That is a boss fight, and the bosses have rules of their own.
 
+## In a run
+
+Added when the pieces of wave 2 were joined. In a run, three rivals meet a team of three, on any of five arenas. A simple computer player that takes the best-looking hit played the first fight of a run in the real game.
+
+| First fight of a run | Won | Turns | Yours who fell, in a fight |
+|---|---|---|---|
+| Before the rule, strength 0.64 | 43 of 48 (90%) | 2.6 | 0.6 |
+| With the rule and in depth, strength 0.64 | 76 of 96 (79%) | 4.4 | 1.2 |
+| **With the rule and in depth, strength 0.5: the game now** | **88 of 96 (92%)** | **4.0** | **0.7** |
+
+So fight 1 of a run has strength 0.5. The fixed first fight above keeps its own numbers.
+
+**The Collector,** in the simulator with 150 typical teams each, everyone sturdier but no starting spots:
+
+| Won | Fight 3 | Fight 6 |
+|---|---|---|
+| Ordinary big fight, before | 87% | 87% |
+| Collector, before | 93% | 87% |
+| **Collector with the rule** | **81%** | **87%** |
+
+The design aims for 80% in the big fights, so the Collector keeps their strengths. The other bosses aren't measured yet.
+
+Margins: about ±8 points on 96 fights, ±10 on 48, and ±7 on 150. The control is the row before the rule, with the same seeds. What varied is only the rule, the starting spots and the strength in the table. The simple player uses no Encore, no pushes and no items, so a person should do better.
+
 ## How it was measured
 
 - **Control:** the same fight with the rivals and the starting spots of the playtest, v0.2. In the nine fights, the same teams with the same dice.

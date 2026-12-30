@@ -416,7 +416,7 @@ class Between(RunTest):
         }
         jobs = {}  # a captain's kind shows in their class
         scale = constant("FIGHT_1_STRENGTH") / 100
-        self.assertLessEqual(abs(scale - 0.65), 0.011)
+        self.assertEqual(scale, 0.5)  # 0.65 until rivals became sturdier, see B67
         captains = 0
         for seed in (1, 2, 3):
             for stop in range(3):

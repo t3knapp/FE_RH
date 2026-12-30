@@ -162,6 +162,11 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Hands and rack are full after a bout, or a dead fighter's gear doesn't fit. Is the rest lost? | **No, this changes the answer under 2a.** After the page about levels, the game asks who takes each thing. You can leave it behind | Picking up weapons fills hands quickly. In the first 20 circuits played by chance, gear was lost without a word | Easy |
 | What does the map say about a big bout that has no boss yet? | "Their best. No tricks. Only strong." | You should know the rule from the first day, also when there is none. 4b replaces it | 4b does it |
 | The road said "Item pack" and "Supplies", and naming a prize said "A gear pack" and "Consumables" | Gear pack and Consumables everywhere | One thing, one name | Easy: `text/road.txt` |
+| With sturdier rivals a run's first fight got harder: a simple computer player won 79%, and 90% before. Leave it? | No. The setting in B67 went from 0.65 to 0.5, and the same player wins 92% | A run shouldn't end in its first fight one time in five | Easy: one number, `FIGHT_1_STRENGTH` |
+| Does the Collector get sturdier too, with half again the health and three quarters of the attack? | Yes, like every rival | In the simulator that gives 81% won in the first big bout, and the design aims for 80% | Easy |
+| Who stands in front, where you can reach them on turn 1? | The last of the rivals, never the captain, in every arena | The captain in front would fall first | Easy |
+| The noble's menu still had the original's "Supply" | It is gone | It is a second store of gear that our rack doesn't know. What went in there would have been lost | Easy |
+| Two older tests had to change. `CLAUDE.md` says to ask first | The test of B67 now expects the sturdier numbers and 0.5. The tests of the fixed first fight ask for it by name, since Start opens a run now, and expect steel to last 15 uses, as in 2b | They followed rules that changed. None checks less than before | Say so if you want to be asked after all |
 
 ## 3a Levels and classes
 

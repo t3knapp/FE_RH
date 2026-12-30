@@ -2,7 +2,7 @@
 
 [numbers]
 FIGHT_OF_RUN = 0xFF # in gBout.fight: not from a table, but whoever waits at the stop that was picked
-FIGHT_1_STRENGTH = 64 # health, attack, speed and defense of fight 1's rivals, in hundredths of ordinary ones (B67)
+FIGHT_1_STRENGTH = 50 # health, attack, speed and defense of fight 1's rivals, in hundredths of ordinary ones (B67)
 RIVAL_HEALTH = 150 # in hundredths, for every bout, after the strength and what makes a kind different
 RIVAL_ATTACK = 75 # the same, with the weapon counted. But a weapon always does its own damage: docs/devtools/STURDY_SIMS.md
 KILLERS_LESS_HEALTH = 4
