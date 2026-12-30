@@ -4,7 +4,8 @@
 FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the first seed, 0]
 
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
-now and then switches off. Every fourth fight has battle animations on. Needs a finished build.
+now and then switches off. Every fourth fight has battle animations on, and every third is a strong
+team's against the Collector. Needs a finished build.
 """
 
 import random
@@ -29,7 +30,10 @@ class Player:
         self.seed = seed
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
-        self.game = Fight.start("first", animations=seed % 4 == 0)
+        self.game = Fight.start("collector" if seed % 3 == 2 else "first", animations=seed % 4 == 0)
+        if seed % 3 == 2:  # strong, or no fight is ever won this way
+            for who in ("lord", "orsa", "kesh", "wick"):
+                self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
 
     def over(self) -> bool:
         return self.game.message.startswith("BOUT_")
@@ -105,7 +109,7 @@ class Player:
             else:
                 return
             offered = self.game.menu()
-            liked = [c for c in ("Attack", "Sure crit", "Push", "Trap", "Encore") if c in offered]
+            liked = [c for c in ("Attack", "Sure crit", "Push", "Trap", "Encore", "Take", "Smash") if c in offered]
             command = self.dice.choice(liked if liked and self.dice.random() < 0.8 else offered)
             self.seen[command if command.isprintable() and command.isascii() else "another"] += 1
             self.game.choose(command)
