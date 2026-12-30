@@ -31,6 +31,7 @@ int Crowd_CheerOnTop(int change);
 
 /* Someone is about to do what the player or the rival chose. */
 void Crowd_ActionBegins(void);
+void Crowd_ActionEnds(ProcPtr proc);
 
 /* Spend roar, because the player chose to. moment roar_paid follows. */
 void Crowd_Pay(int points);

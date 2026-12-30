@@ -35,20 +35,26 @@ enum
 
 SCRATCH_DATA static u8 sVerdict = 0;
 
-/* What the attack that is on may still pay */
+/* An attack of ours is on, and so much it may still pay. No attack is on after the game was switched off. */
 #define ATTACK_PAYS 4
-#define NO_ATTACK 0xFF
 
-SCRATCH_DATA static u8 sMayPay = NO_ATTACK;
+SCRATCH_DATA static bool8 sAttackIsOn = FALSE;
+SCRATCH_DATA static u8 sMayPay = 0;
 
 void Crowd_ActionBegins(void)
 {
-    sMayPay = gPlaySt.faction == FACTION_BLUE && gActionData.unitActionType == UNIT_ACTION_COMBAT ? ATTACK_PAYS : NO_ATTACK;
+    sAttackIsOn = gPlaySt.faction == FACTION_BLUE && gActionData.unitActionType == UNIT_ACTION_COMBAT;
+    sMayPay = ATTACK_PAYS;
+}
+
+void Crowd_ActionEnds(ProcPtr proc)
+{
+    sAttackIsOn = FALSE;
 }
 
 int Crowd_Cheer(int change)
 {
-    if (change > 0 && sMayPay != NO_ATTACK)
+    if (change > 0 && sAttackIsOn)
     {
         if (change > sMayPay)
             change = sMayPay;
@@ -125,14 +131,14 @@ void Crowd_BoutBegins(void)
     gCrowd.encoreUsed = FALSE;
     gCrowd.sureCrit = FALSE;
     gCrowd.watching = TRUE;
-    sMayPay = NO_ATTACK;
+    sAttackIsOn = FALSE;
     sVerdict = VERDICT_NONE;
 }
 
 void Crowd_SideBegins(const u8 * side)
 {
     gCrowd.sureCrit = FALSE;
-    sMayPay = NO_ATTACK;
+    sAttackIsOn = FALSE;
 
     if (*side != FACTION_BLUE)
         return;

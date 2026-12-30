@@ -82,7 +82,7 @@ void Chants_BoutBegins(void)
 static void PayBack(void)
 {
     if (gChants.encored != 0)
-        Crowd_Cheer(gChants.payBack);
+        Crowd_CheerOnTop(gChants.payBack); /* their own roar comes back, whatever attack is on */
 
     gChants.encored = 0;
 }

@@ -38,6 +38,7 @@ struct Feats
 };
 
 RUN_DATA static struct Feats sFeats[TEAM_MOST] = { 0 };
+RUN_DATA static u8 sNoRoom[TEAM_MOST] = { 0 }; /* the rarest deed of this bout that had no room, should a Ghost be spoiled */
 RUN_DATA u8 gNamedLast = 0; /* the last bout gave a name, so this one gives none */
 
 SCRATCH_DATA static struct Unit * sUnhurt = NULL; /* the rival who is attacked had all their health */
@@ -175,29 +176,46 @@ static void Earn(struct Unit * unit, int epithet)
             worst = i;
 
     if (worst >= 0)
+    {
+        int commoner = have[worst] & ~SOON;
+
         have[worst] = epithet | SOON;
+        epithet = commoner;
+    }
+
+    if (sNoRoom[place] == EPITHET_NONE || Rarity(epithet) < Rarity(sNoRoom[place]))
+        sNoRoom[place] = epithet;
 }
 
 /* Not so after all */
 static void Spoil(struct Unit * unit, int epithet)
 {
-    u8 * have = gRun.mates[Build_Place(unit)].epithets;
+    int place = Build_Place(unit), waiting = sNoRoom[place];
+    u8 * have = gRun.mates[place].epithets;
 
-    if (have[1] == (epithet | SOON))
-        have[1] = EPITHET_NONE;
+    if (!Epithet_IsSoon(unit, epithet))
+        return;
 
     if (have[0] == (epithet | SOON))
-    {
         have[0] = have[1];
-        have[1] = EPITHET_NONE;
-    }
+
+    have[1] = EPITHET_NONE;
+    sNoRoom[place] = EPITHET_NONE;
+
+    if (waiting != EPITHET_NONE)
+        Earn(unit, waiting);
 }
 
 /* ---------------------------------------------------------------- the deeds */
 
 void Deeds_BoutBegins(void)
 {
+    int i;
+
     CpuFill16(0, sFeats, sizeof(sFeats));
+    for (i = 0; i < TEAM_MOST; i++)
+        sNoRoom[i] = EPITHET_NONE;
+
     sUnhurt = NULL;
     sLastBlow = -1;
 }
@@ -520,8 +538,13 @@ void Deeds_Names(ProcPtr proc)
 
         if (i != sLastBlow)
             mate->lastBlows = 0;
-        else if (mate->lastBlows < CLOSER_BOUTS && ++mate->lastBlows == CLOSER_BOUTS)
-            Earn(unit, EPITHET_CLOSER);
+        else
+        {
+            if (mate->lastBlows < CLOSER_BOUTS)
+                mate->lastBlows++;
+            if (mate->lastBlows == CLOSER_BOUTS) /* and once more after a bout that gave them no name */
+                Earn(unit, EPITHET_CLOSER);
+        }
 
         if (sFeats[i].scavenged)
             Earn(unit, EPITHET_SCAVENGER);
