@@ -476,6 +476,19 @@ class Between(Joined2):
         self.assertEqual([len(u.items) for u in game.units("blue")], [1, 1, 2])
         self.assertIn((STEEL_AXE, 20), game.unit("kesh").items)
 
+    def test_the_last_bouts_gravestone_is_gone_before_the_next_arena_is_there(self) -> None:
+        """As the roar and the figures: nothing stands on a black screen."""
+        for wounded, tile in ((0, constant("GRAVE_TILE")), (1, constant("HEART_TILE"))):
+            game = self.begin(step="READY", won=1, stop=3)
+            fell = game.place("gFighters") + 8  # where the noble fell in the last bout, and if they were spared
+            game.write(fell - 3, bytes([wounded]))
+            game.write(fell, bytes([9, 5]))
+            for i in range(60):
+                rows = struct.iter_unpack("<4H", game.read(0x07000000, 1024))
+                shown = [y & 0xFF for y, _, look, _ in rows if look & 0x3FF == tile and y & 0xFF < 160]
+                self.assertEqual(shown, [], f"{i * 3} frames in")
+                game.wait(3)
+
     def test_b67_later_bouts_have_sturdier_rivals_too(self) -> None:
         """Bout 5: the simulator's 148 hundredths, then half again the health and three quarters of the attack."""
         kinds = {"rival_blade": (-1, -1), "rival_brute": (2, 2), "rival": (0, 0), "rival_guard": (4, 0)}
