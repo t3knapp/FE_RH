@@ -5,7 +5,7 @@ FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the
 
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
 now and then switches off. Every fourth fight has battle animations on, and every third is a strong
-team's against the Collector. Needs a finished build.
+team's against the Collector. Every second one gives the team pasts, names, practice and Chants. Needs a finished build.
 """
 
 import random
@@ -13,6 +13,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+from building import dress_up
 from fighting import Fight
 
 from game import DEAD, MOVED, symbol
@@ -34,6 +35,8 @@ class Player:
         if seed % 3 == 2:  # strong, or no fight is ever won this way
             for who in ("lord", "orsa", "kesh", "wick"):
                 self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
+        if seed % 2:
+            dress_up(self.game, self.dice)
 
     def over(self) -> bool:
         return self.game.message.startswith("BOUT_")
@@ -121,6 +124,19 @@ class Player:
                 self.game.press("A", 60)
                 return
 
+    def pay(self) -> None:
+        """An encore, a Chant, or a look at the team"""
+        for liked in (("Encore", "Chant", "Chant", "Team"), ("Shields Up", "Boo", "Switch", "Arm Me")):
+            offered = [c for c in liked if self.game.find_proc("sProc_Menu") and c in self.game.menu()]
+            if not offered:
+                break
+            command = self.dice.choice(offered)
+            self.seen[command] += 1
+            self.game.choose(command)
+        for _ in range(3):
+            self.game.press(self.dice.choice("RRA"), 10)
+        self.game.press("A", 60)
+
     def bout(self) -> str:
         """From our first turn to the closing words, or until it takes too long."""
         game, dice = self.game, self.dice
@@ -136,10 +152,7 @@ class Player:
                 elif chance < 0.8:
                     game.point(*game._empty_spot())
                     game.press("A", 40)
-                    if "Encore" in game.menu():
-                        self.seen["Encore"] += 1
-                        game.choose("Encore")
-                        game.press("A", 30)
+                    self.pay()
                 elif chance < 0.97:
                     self.anything()
                 else:

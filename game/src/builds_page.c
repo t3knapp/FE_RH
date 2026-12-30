@@ -43,7 +43,18 @@ static CONST_DATA u16 sPastAbout[PASTS][2] = {
     { MSG_PAST_SCHOLAR_TWO, MSG_PAST_SCHOLAR_THREE },
 };
 
-/* Green for those that somebody on the team has too. */
+static bool IsWithUs(int person)
+{
+    int i;
+
+    for (i = 0; i < TEAM_MOST; i++)
+        if (Build_At(i) != NULL && Build_At(i)->pCharacterData->number == person)
+            return TRUE;
+
+    return FALSE;
+}
+
+/* Green for those that somebody else on the team has too. */
 void SayPasts(int person)
 {
     int i;
@@ -61,8 +72,7 @@ void SayPasts(int person)
             Say(MSG_PAST_AND);
         }
 
-        SayColor(Past_Count(past) > 1 || (Past_Count(past) == 1 && !Team_Has(person)) ? TEXT_COLOR_SYSTEM_GREEN
-                                                                                    : TEXT_COLOR_SYSTEM_WHITE);
+        SayColor(Past_Count(past) > IsWithUs(person) ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
         Say(sPastNames[past]);
     }
 

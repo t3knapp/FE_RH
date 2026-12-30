@@ -5,11 +5,12 @@ fight.past("SAILOR", big=True)        three on the team were sailors
 fight.epithet("kesh", "OX")
 """
 
+import random
 import unittest
 
 from fighting import Fight
 
-from game import DEAD, TITLE, UNIT, constant, symbol
+from game import DEAD, TITLE, UNIT, Game, constant, symbol
 
 SWORD_STEEL, LANCE_STEEL, AXE_STEEL, BOW_STEEL = 0x03, 0x16, 0x20, 0x2E
 FIRE, HEAL = 0x38, 0x4B
@@ -188,6 +189,16 @@ class BuildTest(unittest.TestCase):
 
     def is_down(self, fight: BuildFight, who: str) -> bool:
         return not any(u.person == person_of(who) and not u.state & DEAD and u.health for u in fight.units())
+
+
+def dress_up(game: Game, dice: random.Random) -> None:
+    """Pasts that all of them share, names, practice and Chants, by chance"""
+    game.write(game.place("gPasts") + 1, bytes([dice.randrange(256), dice.randrange(256)]))
+    game.write(game.place("gChants"), bytes(dice.sample(range(1, len(CHANTS)), 3)))
+    for place in range(len(list(game.units("blue")))):
+        names = dice.sample(range(1, len(EPITHETS)), 2)
+        practice = [dice.randrange(7) * 17 for _ in range(2)] + [6]
+        game.write(game.place("gRun") + MATES + place * MATE + 2, bytes(names + practice))
 
 
 def person_of(who: str) -> int:

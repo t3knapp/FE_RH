@@ -77,13 +77,27 @@ static bool Has(struct Unit * unit, int past)
     return Past_Of(person, 0) == past || Past_Of(person, 1) == past;
 }
 
+/* As how many people someone counts for a past */
+static int People(struct Unit * unit, int past)
+{
+    struct PastCounts counts;
+
+    if (!Has(unit, past))
+        return 0;
+
+    counts.unit = unit;
+    counts.people = 1;
+    Tell_past_counts(&counts);
+    return counts.people;
+}
+
 int Past_Count(int past)
 {
     int i, count = 0;
 
     for (i = 0; i < TEAM_MOST; i++)
         if (Build_At(i) != NULL && !(Build_At(i)->state & US_DEAD))
-            count += Has(Build_At(i), past);
+            count += People(Build_At(i), past);
 
     return count;
 }
@@ -146,7 +160,7 @@ void Pasts_BoutBegins(void)
 
         for (i = 0; i < TEAM_MOST; i++)
             if (Build_At(i) != NULL && Build_IsUp(Build_At(i)))
-                count += Has(Build_At(i), past);
+                count += People(Build_At(i), past);
 
         if (count >= 2)
             gPasts.shared |= BIT(past);

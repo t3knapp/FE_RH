@@ -14,11 +14,11 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+from building import EPITHETS, dress_up
 from fighting import Fight
 from random_fights import Oddity, Player
 from resting import page
 
-from building import EPITHETS
 from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
@@ -151,15 +151,6 @@ class Traveller(Player):
         for u in list(self.game.units("blue")):
             self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([15, 15]))  # defenses
 
-    def dress_up(self) -> None:
-        """Pasts that all three share, names, practice and Chants, by chance: every one of them in some bout"""
-        game, dice = self.game, self.dice
-        run = game.place("gRun") + 24  # who is on the team, 12 bytes each
-        game.write(game.place("gPasts") + 1, bytes([dice.randrange(256), dice.randrange(256)]))
-        game.write(game.place("gChants"), bytes(dice.sample(range(1, 13), 3)))
-        for mate in range(len(list(game.units("blue")))):
-            game.write(run + mate * 12 + 2, bytes([*dice.sample(range(1, 13), 2), *(dice.randrange(7) * 17,) * 2, 6]))
-
     def names(self) -> list[str]:
         """What was earned in the bout that was just won"""
         run = self.game.read(self.game.place("gRun") + 24, 48)
@@ -203,7 +194,7 @@ class Traveller(Player):
             if self.seed % 5:
                 self.weaken()
             if self.seed % 3 == 0:
-                self.dress_up()
+                dress_up(game, self.dice)
             names = self.names()
             coins, number = game.coins, game.won + 1
             ending = self.bout()
@@ -214,7 +205,7 @@ class Traveller(Player):
                 raise Oddity(f"bout {number} with {coins} coins and {game.roar} roar: {game.won}, {game.coins}")
             self.rest()
             self.seen["bouts with everyone's deeds counted"] += 1
-            for name in self.names()[len(names) :]:
+            for name in (Counter(self.names()) - Counter(names)).elements():
                 self.seen[f"named {name}"] += 1
         if ending == "BOUT_LOST":
             for _ in range(60):
