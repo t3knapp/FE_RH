@@ -13,6 +13,7 @@
 #include "houses.h"
 #include "loot.h"
 #include "pasts.h"
+#include "quarters.h"
 #include "run.h"
 
 #define SAVED_BY_CROWD 3
@@ -96,6 +97,18 @@ static int Standing(void)
     return count;
 }
 
+/* Someone who fought is gone. Some leave the sand without a fall, when its edge goes. Whoever sat out never was there */
+static bool IsAnyGone(void)
+{
+    int i;
+
+    for (i = 0; i < gRun.size; i++)
+        if (Bench_Stands(i) && !IsUp(Team_Get(i)))
+            return TRUE;
+
+    return FALSE;
+}
+
 /* ---------------------------------------------------------------- the run and its bouts */
 
 void Trials_RunBegins(void)
@@ -166,7 +179,7 @@ void Trials_BoutEnds(void)
     else if (Bout_IsWon(NULL))
     {
         gTrials.manyPasts = ArePastsShared();
-        if (Standing() < gRun.size) /* some leave the sand without a fall, when its edge goes */
+        if (IsAnyGone())
             gTrials.fell = TRUE;
     }
     else if (gRun.won != 0 || Standing() == 0) /* given up in the middle, or the crowd let all of them live */
