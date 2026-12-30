@@ -225,6 +225,7 @@ class Pillars(Floor):
     def test_rubble_takes_three_off_every_hit(self) -> None:
         self.rubble_in_the_first_row()
         self.game.set("lord", power=20)
+        self.game.set_state("captain", "braced", 0)  # rivals with nobody in reach brace, which would halve the hits
         damage = []
         for spot, stand in (((9, 3), (9, 2)), ((10, 2), (9, 2))):
             self.game.stand("captain", spot)
