@@ -110,14 +110,14 @@ class Choosing(House):
                     for _ in range(taken):
                         game.press("A", 6)
                     go_to(game, "alone" if fewer and not taken else "my team")
-                    game.screenshot(f"start_{house}_{taken}")
+                    game.screenshot(f"start_{house.split()[0]}_{taken}")
                     game.press("A", 20)
                     if fewer or taken == 2:
                         self.leave("FIGHTERS")
                         self.assertEqual(len(list(game.units("blue"))), 1 + taken)
                     else:
-                        self.assertEqual(game.step, "FIGHTERS")
-                        self.assertTrue(wait_page(game, title))
+                        self.assertIn("two of them", wait_page(game, title).about[1])
+                        self.assertEqual(len(list(game.units("blue"))), 1)
                     game.close()
 
 

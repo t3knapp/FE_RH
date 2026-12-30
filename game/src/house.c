@@ -173,12 +173,18 @@ static int Fighters_Count(void)
     return OFFERS + 1;
 }
 
+/* Only a Warlord may start with fewer. */
+static bool AreEnough(void)
+{
+    return gOffers.count == TAKES || gRun.house == HOUSE_WARLORD;
+}
+
 static void Fighters_Row(int row)
 {
     if (row == OFFERS)
     {
-        SayColor(TEXT_COLOR_SYSTEM_GOLD);
-        Say(gOffers.count == 0 ? MSG_FIGHTERS_ALONE : MSG_FIGHTERS_GO);
+        SayColor(AreEnough() ? TEXT_COLOR_SYSTEM_GOLD : TEXT_COLOR_SYSTEM_GRAY);
+        Say(gOffers.count == 0 && AreEnough() ? MSG_FIGHTERS_ALONE : MSG_FIGHTERS_GO);
         return;
     }
 
@@ -215,7 +221,7 @@ static void Fighters_About(int row)
         if (gRun.house == HOUSE_WARLORD)
             Warlord_Say(1 + gOffers.count);
         else
-            Say(MSG_FIGHTERS_GO_HELP);
+            Say(AreEnough() ? MSG_FIGHTERS_GO_HELP : MSG_FIGHTERS_TOO_FEW);
         return;
     }
 
@@ -271,7 +277,7 @@ static void GiveBack(int row)
 static int Fighters_Pick(ProcPtr proc, int row)
 {
     if (row == OFFERS)
-        return PAGE_CLOSES;
+        return AreEnough() ? PAGE_CLOSES : PAGE_REFUSES;
 
     if (IsTaken(row))
     {
@@ -292,15 +298,18 @@ static int Fighters_Pick(ProcPtr proc, int row)
     return PAGE_STAYS;
 }
 
-static CONST_DATA struct Page sPageFighters = {
-    .title = MSG_FIGHTERS_TITLE,
-    .side = TRUE,
-    .count = Fighters_Count,
-    .row = Fighters_Row,
-    .about = Fighters_About,
-    .beside = Fighters_Beside,
-    .pick = Fighters_Pick,
-};
+#define PAGE_OF_FIGHTERS(words) { \
+    .title = words, \
+    .side = TRUE, \
+    .count = Fighters_Count, \
+    .row = Fighters_Row, \
+    .about = Fighters_About, \
+    .beside = Fighters_Beside, \
+    .pick = Fighters_Pick, \
+}
+
+static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE);
+static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO);
 
 static void Fighters_Meet(ProcPtr proc)
 {
@@ -329,7 +338,7 @@ static void Fighters_Meet(ProcPtr proc)
         left[which] = left[--count];
     }
 
-    Page_Open(&sPageFighters, proc);
+    Page_Open(gRun.house == HOUSE_WARLORD ? &sPageUpToTwo : &sPageFighters, proc);
 }
 
 static void Fighters_Join(ProcPtr proc)

@@ -71,7 +71,13 @@ Hit
 Uses 
 
 ## FIGHTERS_TITLE
+Take two
+
+## FIGHTERS_UP_TO_TWO
 Take up to two
+
+## FIGHTERS_TOO_FEW
+You start with two of them.
 
 ## FIGHTERS_ALONE
 Go alone

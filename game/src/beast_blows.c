@@ -244,6 +244,11 @@ bool Beast_GetsUp(struct Unit * unit)
 
     sUsed.gotUp |= BIT_FOR(unit);
     unit->curHP = (unit->maxHP + GETS_UP_WITH - 1) / GETS_UP_WITH;
+
+    /* Battle pictures take whoever was struck down off the sand. Whoever is acting comes back by themselves */
+    if (unit != gActiveUnit)
+        unit->state &= ~US_HIDDEN;
+
     News_Say(unit, MSG_GETS_UP, 0);
     return TRUE;
 }

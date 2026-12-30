@@ -308,7 +308,7 @@ The Warlord is in here too.
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | Can a Warlord send someone away? | Yes, at any rest, for free. "Let someone go" is only there for the Warlord | Being alone is the point of that house, and you may have a helper you no longer want | Easy |
-| The Warlord's extra health goes when the bout ends. What if they are hurt by then? | The extra health is what is lost first | Otherwise a wounded Warlord would leave the arena nearly dead | Easy |
+| The Warlord's extra health goes when the bout ends. What if they are hurt by then? | The extra health is what is lost first, and what is left of it goes. A Warlord who comes with 5 and isn't hit leaves with 5 | Otherwise a wounded Warlord would leave the arena nearly dead | Easy |
 | Powers that work once a turn: does each person beside the Standard Bearer get one? | No. They use up the Bearer's own, as with Sieglinde | One power, one use | Easy |
 | What are the beasts called? | Bramble, Rake, Needle, Velvet, Old Tam, Mourn, Rattle, Crook, Gaze, Wisp, Gale, Soot, Tusk and Bellow. Two for each kind | They need names, so that you can mourn one | Easy: `game/tables/beasts.toml` |
 | Winged and Horned ones have to be unlocked. And until unlocks are built? | They already turn up as recruits, but never on the first page | So that they get played. Piece 5a locks them | Easy |

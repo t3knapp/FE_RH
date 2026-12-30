@@ -20,6 +20,7 @@ static CONST_DATA struct Alone sBonus[2][FIGHT_MOST] = {
 
 /* What this bout really added, for some of it can be more than the game can count */
 RUN_DATA static struct Alone sAdded = { 0 };
+RUN_DATA static u8 sCameWith = 0; /* health, before that */
 
 static const struct Alone * BonusWith(int size)
 {
@@ -42,6 +43,7 @@ void Warlord_Begins(void)
         return;
 
     bonus = BonusWith(gRun.size);
+    sCameWith = noble->curHP;
     sAdded.health = Upto(MOST_HEALTH, noble->maxHP, bonus->health);
     sAdded.power = Upto(MOST_STAT, noble->pow, bonus->power);
     sAdded.speed = Upto(MOST_STAT, noble->spd, bonus->speed);
@@ -54,21 +56,25 @@ void Warlord_Begins(void)
     noble->def += sAdded.defense;
 }
 
-/* What was lost in the bout comes out of the extra health first. */
+/* What was lost in the bout comes out of the extra health first, and what is left of that goes. Nobody is worse off for
+   having had it, so whoever was healed keeps all but the extra. */
 void Warlord_Ends(void)
 {
     struct Unit * noble = Team_Get(0);
+    int without;
 
     if (noble == NULL)
         return;
+
+    without = noble->curHP - sAdded.health;
 
     noble->maxHP -= sAdded.health;
     noble->pow -= sAdded.power;
     noble->spd -= sAdded.speed;
     noble->def -= sAdded.defense;
 
-    if (noble->curHP > noble->maxHP)
-        noble->curHP = noble->maxHP;
+    if (sAdded.health != 0 && noble->curHP > sCameWith)
+        noble->curHP = without > sCameWith ? without : sCameWith;
 
     CpuFill16(0, &sAdded, sizeof(sAdded));
 }
