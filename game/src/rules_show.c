@@ -1,6 +1,7 @@
 /* What the fight rules put on the screen: marks over fighters, and the second strike under the forecast. */
 
 #include "rules.h"
+#include "crowd.h"
 #include "bksel.h"
 #include "bmmap.h"
 #include "bmudisp.h"
@@ -73,6 +74,9 @@ static void PutFallenMarks(void)
 {
     s8 anyone = FALSE;
     int i;
+
+    if (!gCrowd.watching) /* between bouts. The next arena is still black then */
+        return;
 
     for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + MOST_FIGHTERS; i++)
     {
