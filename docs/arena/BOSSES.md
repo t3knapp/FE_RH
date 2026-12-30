@@ -90,6 +90,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 **The bent rule: down one, and they get back up at full health unless the other goes down too.**
 
 - A downed Twin gets up **at the start of your next turn.** So you have the rest of your turn, plus any hits you land back on theirs, to down the other one.
+- *Proposal, 2026-12-30:* a Twin you down **on their own turn**, by hitting back, stays down through your whole next turn. Before, they got up again before you could do anything with it.
 - **Only a Twin's first down pays roar.** Otherwise you could knock one over again and again for coins.
 - **Their weapon falls beside them.** Take it and they get up unarmed, for 4 less attack. An archer can't shoot at all.
 - Neither kneels until both are down. Then you finish or spare them as a pair.
