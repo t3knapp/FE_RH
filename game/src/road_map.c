@@ -2,6 +2,7 @@
    known about the one under the hand. Who waits there is only shown for the next round. */
 
 #include "road.h"
+#include "classes.h"
 #include "bm.h"
 #include "bmio.h"
 #include "chapterdata.h"
@@ -51,6 +52,7 @@ struct RoadProc
 {
     PROC_HEADER;
     u8 dark;
+    u8 asksForTeam; /* Start: the page of the team, and then the map again */
 };
 
 /* A look for each type of team, and for each prize */
@@ -300,6 +302,12 @@ static void Road_Choose(struct RoadProc * proc)
         else
             PlaySoundEffect(SONG_6C);
     }
+    else if (gKeyStatusPtr->newKeys & START_BUTTON)
+    {
+        PlaySoundEffect(SONG_SE_SYS_WINDOW_SELECT1);
+        proc->asksForTeam = TRUE;
+        Proc_Break(proc);
+    }
 
     Road_Show();
 }
@@ -311,13 +319,34 @@ static void Road_Leave(ProcPtr proc)
     ResetUnitSprites();
 }
 
+static void Road_Begin(struct RoadProc * proc)
+{
+    proc->asksForTeam = FALSE;
+}
+
+static void Road_OpensTeam(struct RoadProc * proc)
+{
+    if (!proc->asksForTeam)
+    {
+        Proc_End(proc);
+        return;
+    }
+
+    Ahead_Open(proc);
+}
+
 static CONST_DATA struct ProcCmd sProc_Road[] = {
+    PROC_LABEL(0),
+    PROC_CALL(Road_Begin),
     PROC_CALL(Road_Draw),
     PROC_REPEAT(Road_Lighten),
     PROC_REPEAT(Road_Choose),
     PROC_REPEAT(Road_Darken),
     PROC_CALL(Road_Leave),
     PROC_SLEEP(1),
+    PROC_CALL(Road_OpensTeam),
+    PROC_SLEEP(1),
+    PROC_GOTO(0),
     PROC_END
 };
 

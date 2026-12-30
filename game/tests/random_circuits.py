@@ -153,6 +153,10 @@ class Traveller(Player):
         for u in list(self.game.units("blue")):
             self.game.write(symbol("gUnitArrayBlue") + (u.slot - 1) * UNIT + 0x17, bytes([15, 15]))  # defenses
 
+    def learns_faster(self, slot: int) -> bool:
+        """A Scholar's exp beyond that of the bout can fill a second level at once."""
+        return self.game.call("Past_ExtraExp", self.game.unit_address_of(slot)) > 0
+
     def names(self) -> list[str]:
         """What was earned in the bout that was just won"""
         run = self.game.read(self.game.place("gRun") + 24, 48)
@@ -181,7 +185,8 @@ class Traveller(Player):
             rested = min(new.max_health, old.health + 1 + (new.max_health + 2) // 3)
             if new.health != (rested if old.health else half) or game.fell_and_lives(new.slot) != (old.health == 0):
                 raise Oddity(f"{old} rested and is {new}")
-            if game.level(new.slot) != level + 1:
+            gained = game.level(new.slot) - level
+            if gained != 1 and not (gained == 2 and self.learns_faster(new.slot)):
                 raise Oddity(f"{new} went from level {level} to {game.level(new.slot)}")
 
     def play(self) -> str:

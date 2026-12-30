@@ -91,6 +91,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 3a Levels and classes
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The second class at level 6 | Nothing changes in the picture. Only the name on the pages | The champion outfits in docs/arena/classes/looks.md, one color for each second class |
+| Legends | The same figure as before | Something you see across the arena |
+| Someone raised by a Necromancer | The rival's own figure in your blue | A ghostly color |
+| Splash, sweeps and trampling | The rival flashes and loses health | A wave, a swing, hooves |
+| Picking a class | A page of words with the figure's name | The figures side by side, and the new one stepping out |
+
 ## 3b Tricks and troubles
 
 | What | Stand-in now | What it needs |

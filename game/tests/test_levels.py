@@ -203,6 +203,23 @@ class Ahead(Growing):
         game.press("B", 20)
         self.assertIn("Time for", wait_page(game).title, "back where they were")
 
+    def test_b24_and_from_the_road_map(self) -> None:
+        with Rest() as game:
+            game.wait(400)
+            game.start_run(1, "ROAD", 1)
+            game.wait(120)
+            before = game.read(game.place("gRun"), 24)
+            for _ in range(2):  # and again, once the map is back
+                game.press("S", 60)
+                self.assertEqual(wait_page(game, "Your team").count, 4)
+                game.press("B", 120)
+                self.assertIsNone(page(game))
+                self.assertEqual(STEPS[game.read(game.place("gRun") + 4, 1)[0]], "ROAD")
+            game.screenshot("road_after_ahead")
+            self.assertEqual(game.read(game.place("gRun"), 24), before)
+            game.press("A", 60)
+            self.assertNotEqual(STEPS[game.read(game.place("gRun") + 4, 1)[0]], "ROAD", "the way on is still open")
+
     def test_b24_and_in_a_fight(self) -> None:
         with Rest() as game:
             game.wait(400)

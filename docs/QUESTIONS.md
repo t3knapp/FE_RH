@@ -171,6 +171,27 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 3a Levels and classes
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Your noble has no starting class. What do they grow into? | The classes that go with the weapon you picked: a sword noble grows like a Blade, a lance noble like a Spear, and so on | The paths need a start, and the weapon is your choice | Easy |
+| Does a nobody really lose one on one against an ordinary gladiator (B58)? | Six of the ten starters do. The Hexer is even, and the Crusher, Shield and Spear come out ahead | Rivals now have half as much health again but hit a quarter softer, and the classes were made before that | Some work: their numbers, or let it be |
+| Does every legend down that gladiator in one hit? | The Warrior with Berserker does, with a steel axe. Lighter ones need their second strike | The same change to rivals' health | Easy |
+| How strong are recruits who join late? | They arrive with the classes for their level, picked for them, and the page says which. After fight 8 they are still champions, never legends | Legends are meant to be rare and yours | Easy |
+| Can you leave the page where you pick a class? | No, you must pick. You can read about each one first | There is no reason to say no, and nothing to lose by accident | Easy |
+| Whom can a Necromancer raise? | Any fallen rival within 3 tiles, but no captain. One stands at a time for the whole team | Raised captains would be the strongest fighters on the sand | Easy |
+| What does the crowd say when a raised one falls? | Nothing. No verdict, no roar, no weapon on the sand | They are dead already | Easy |
+| What counts as distance for a Great Knight's charge? | What the walk cost, so rough ground counts double | It is the number the game keeps | Some work |
+| When does a Druid heal? | After the exchange, not between strikes | The battle picture has no room for it | Some work |
+| A Mage's fire and a weapon with a trouble of its own? | The weapon's trouble wins | One blow, one trouble | Easy |
+| When do "once a turn" powers come back? | At the start of your turn | So hitting back on the rivals' turn can use them up only once | Easy |
+| A legendary Warrior or Great Knight strikes twice. Do the extra hits come twice? | Yes, with every strike that lands | Being fast should count | Easy |
+| Does a Sage's splash work when hitting back? | Yes, as in the simulator | It was tested that way | Easy |
+| Which element does a Mage Knight start with? | Fire, and frost second for a legend. "Element" in the menu changes it | Fire is the plainest one | Easy |
+| Can a flyer land on a pillar? | No, only pass over it. The tile still shows blue | Blue tiles are drawn before we can ask. The game refuses the step | Some work |
+| Do falling stones hurt flyers? | Yes. The traps on the ground don't | They come from above | Easy |
+| Does a Sniper's longer reach count for other weapons? | Only for bows | It is an archer's skill | Easy |
+| Where do you read the classes that lie ahead? | Start, on any screen between fights, or "Classes" in the map's menu. From there you reach everyone's deeds, pasts and Chants | It fits beside "Team", which has the deeds | Easy |
+
 ## 3b Tricks and troubles
 
 | Question | What we chose | Why | To change it |
