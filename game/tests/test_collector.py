@@ -367,6 +367,61 @@ class Keep(Hall):
         self.assertEqual([item for item, _ in self.game.unit("kesh").items], [STEEL_SWORD])
         self.assertEqual([item for item, _ in self.game.unit("wick").items], [STEEL_SWORD, STEEL_AXE])
 
+    def kill(self, who: str, roar: int) -> None:
+        """The Collector fells one of ours on their turn."""
+        self.game.stand("lord", (1, 1))
+        self.game.stand("collector", (9, 6))
+        self.game.stand(who, (8, 6))
+        self.game.set(who, health=1, defense=0, speed=0)
+        self.game.set("collector", speed=0)
+        self.game.set_state("collector", "held", 2)
+        self.roar = roar
+        self.game.pass_turn("hit")
+        self.no_more_rain()
+
+    def items(self, who: str) -> list[int]:
+        return [item for item, _ in self.game.unit(who).items]
+
+    def test_b74_what_a_dead_fighter_borrowed_costs_nobody_else_theirs(self) -> None:
+        self.ready()
+        self.game.carry("wick", STEEL_AXE)
+        self.take("wick", STEEL_SWORD, (3, 5))
+        self.take("kesh", STEEL_AXE, (4, 6))
+        self.kill("wick", 2)
+        self.win()
+        self.game.settle()
+        self.assertEqual(self.game.message, "BOUT_WON")
+        self.assertEqual(self.items("lord"), [STEEL_SWORD], "their own")
+        self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
+        self.assertEqual(self.items("wick"), [STEEL_AXE], "the borrowed one is gone")
+
+    def test_b74_nobody_gets_a_borrowed_weapon_back(self) -> None:
+        self.ready()
+        self.game.carry("wick", 0, 0)
+        self.take("wick", STEEL_SWORD, (3, 5))
+        self.take("kesh", STEEL_AXE, (4, 6))
+        self.kill("wick", 9)
+        self.win()
+        self.game.settle()
+        self.assertEqual(self.game.message, "BOUT_WON")
+        self.assertEqual((self.items("wick"), self.items("kesh")), ([], [STEEL_SWORD, STEEL_AXE]))
+
+    def test_b74_giving_it_to_a_friend_does_not_hide_it(self) -> None:
+        self.ready()
+        self.take("wick", STEEL_LANCE, (3, 5))
+        self.take("kesh", STEEL_AXE, (4, 6))
+        self.game.write(self.game.unit_address("wick") + 32, bytes(2))
+        self.game.write(self.game.unit_address("lord") + 32, bytes([STEEL_LANCE, 30]))
+        self.win()
+        for _ in range(100):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(5)
+        self.game.wait(20)
+        self.game.choose("Steel Axe")
+        self.game.settle()
+        self.assertEqual(self.items("lord"), [STEEL_SWORD])
+
     def test_b74_with_only_one_nobody_asks(self) -> None:
         self.ready()
         self.take("kesh", STEEL_SWORD, (4, 6))

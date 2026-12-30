@@ -148,8 +148,9 @@ class OnTheSand(Loot):
         for x, y in places:
             self.assertLessEqual(abs(x - 5) + abs(y - 5), 1)
 
-    def test_b18_ours_drop_theirs_too_and_get_it_back_if_they_live(self) -> None:
-        for roar, left in ((5, True), (4, False)):
+    def test_b18_ours_drop_theirs_too_and_have_it_back_once_the_bout_is_over(self) -> None:
+        """Whoever dies as well: their gear stays with the team (BREAK.md), which takes it from them then."""
+        for roar in (5, 4):
             with self.subTest(roar=roar):
                 self.setUp()
                 self.under_the_pillar()
@@ -162,7 +163,7 @@ class OnTheSand(Loot):
                 self.assertEqual(self.game.unit("kesh").items, [])
                 self.tell("bout_end")
                 self.assertEqual(self.sand(), [])
-                self.assertEqual(self.game.unit("kesh").items, [sword] if left else [])
+                self.assertEqual(self.game.unit("kesh").items, [sword])
 
     def test_b18_it_is_still_there_after_switching_off(self) -> None:
         self.only("lord", "rival", "captain")
@@ -215,6 +216,30 @@ class Gifts(Loot):
         self.assertEqual(self.thrown(), [])
         self.assertIn((gift, at), [(item, where) for item, _, where, kind in self.sand() if kind == GIFT])
         self.game.screenshot("loot_gift_landed")
+
+    def test_b8_its_message_waits_for_the_one_about_what_we_picked_up(self) -> None:
+        self.only("lord", "captain", "rival")
+        self.game.stand("captain", (13, 1))
+        self.hold("captain")
+        self.put(STEEL_AXE, (4, 5))
+        self.roar = 7
+        self.game.stand("rival", (5, 5))
+        self.game.set("rival", health=1, speed=0)
+        self.game.aim("lord", (4, 5), "rival")
+        self.game.dice("hit")
+        self.game.press("A", 10)
+        shown, before = 0, 0
+        for _ in range(500):
+            now = self.popups()
+            self.assertLessEqual(now, 1)
+            shown += now > before
+            before = now
+            self.game.wait(2)
+        self.assertEqual((shown, len(self.thrown())), (2, 1))
+
+    def popups(self) -> int:
+        procs, script = symbol("sProcArray"), symbol("ProcScr_Popup")
+        return sum(self.game.u32(procs + i * 0x6C) == script for i in range(64))
 
     def test_b8_seven_is_not_enough(self) -> None:
         self.shout(7)
