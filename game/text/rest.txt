@@ -75,6 +75,10 @@ Who joins you?
 That's everyone
 ## RECRUIT_ENOUGH_HELP
 The others go home.
+## RECRUIT_ALSO
+Also 
+## RECRUIT_ALSO_STOP
+. 
 ## RECRUIT_JOINED
 Joined you
 ## LEAVE_TITLE
