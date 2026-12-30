@@ -7,6 +7,7 @@
 #include "floor.h"
 #include "moving.h"
 #include "bosses.h"
+#include "crowdpleaser.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmmap.h"
@@ -369,11 +370,11 @@ struct Unit * Floor_Whose(int index)
     return unit != NULL && UNIT_IS_VALID(unit) ? unit : NULL;
 }
 
-void Floor_ShowHurt(struct Unit * unit, int damage)
+void Floor_ShowHurt(struct Unit * unit, int damage, int how)
 {
     gActionData.subjectIndex = unit->index;
     HideUnitSprite(unit);
-    BeginUnitCritDamageAnim(unit, damage);
+    BeginUnitCritDamageAnim(unit, Bar_ShowsHarm(unit, damage, how));
 }
 
 void Floor_HurtShown(void)
@@ -401,6 +402,10 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
     harm.damage = damage;
     harm.how = how;
     Tell_harm(&harm);
+
+    if (Bar_Covers(unit))
+        harm.damage = damage = Bar_TakesHarm(unit, harm.damage, how);
+
     left = unit->curHP - harm.damage;
 
     if (damage > 0)
@@ -409,9 +414,12 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
     if (left > 0)
     {
         unit->curHP = left;
+        Bar_Follows(unit);
         return FALSE;
     }
 
+    unit->curHP = 0;
+    Bar_Follows(unit);
     LetFall(proc, unit, by, how);
     return TRUE;
 }
@@ -533,7 +541,7 @@ static int Fall_Damage(struct FallProc * proc)
 
 static void Fall_Show(struct FallProc * proc)
 {
-    Floor_ShowHurt(NextHurt(proc), Fall_Damage(proc));
+    Floor_ShowHurt(NextHurt(proc), Fall_Damage(proc), HARM_FLOOR);
 }
 
 static void Fall_Hurt(struct FallProc * proc)

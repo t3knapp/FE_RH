@@ -52,6 +52,7 @@ extern struct Powers gPowers;
 #define BERSERKER_ROAR 8
 #define WARRIOR_DAMAGE 3
 #define GENERAL_TAKES 3
+#define BAR_COVERS 2 /* times as much for the Crowdpleaser, where a hit costs the same unless it gets really small */
 #define GENERAL_OWN 2
 #define ARROWS_HURT 5
 #define SNIPER_CRIT 10

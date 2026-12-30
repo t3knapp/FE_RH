@@ -6,6 +6,8 @@
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
+#include "crowdpleaser.h"
+#include "gear.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmio.h"
@@ -60,8 +62,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
     if (sKneeling.item != 0)
     {
-        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && GetUnitItemCount(by) < UNIT_ITEM_COUNT
-            && !Is_Beast(by))
+        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && !Is_Beast(by) && Gear_HasHandsFor(by, sKneeling.item))
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
             Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);
@@ -72,7 +73,13 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
-    Crowd_Pay(SPARE_COSTS);
+    if (item->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, MSG_BAR_CANT_SPARE);
+        return MENU_ACT_SND6B;
+    }
+
+    Crowd_Pay(Crowd_Price(SPARE_COSTS));
 
     if (gSparedCount < MOST_SPARED)
     {
@@ -82,6 +89,12 @@ static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     }
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+/* Always, but for a house that lives off the roar */
+static u8 Spare_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    return !Bar_IsOn() || Crowd_Affords(SPARE_COSTS) ? MENU_ENABLED : MENU_DISABLED;
 }
 
 static CONST_DATA struct MenuItemDef sChoices[] = {
@@ -94,7 +107,7 @@ static CONST_DATA struct MenuItemDef sChoices[] = {
     {
         .name = "Spare them",
         .helpMsgId = MSG_SPARE_HELP,
-        .isAvailable = MenuAlwaysEnabled,
+        .isAvailable = Spare_IsAvailable,
         .onSelected = Spare_Chosen,
     },
     { 0 },

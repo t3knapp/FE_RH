@@ -87,7 +87,7 @@ static u8 Crit_IsAvailable(const struct MenuItemDef * def, int number)
     if ((gActiveUnit->state & US_HAS_MOVED) || !AnyoneInReach())
         return MENU_NOTSHOWN;
 
-    return gCrowd.roar >= ROAR_CRIT_COSTS ? MENU_ENABLED : MENU_DISABLED;
+    return Crowd_Affords(ROAR_CRIT_COSTS) ? MENU_ENABLED : MENU_DISABLED;
 }
 
 static u8 Crit_Chosen(struct MenuProc * menu, struct MenuItemProc * item)

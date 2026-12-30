@@ -1,9 +1,11 @@
-/* The roar on screen: a hand that points up when the fallen live and down when they die, and the number. It
-   sits at the top middle, the one spot no window of the game's covers, and behind any window that opens. Beside it is
-   the Favorite's own roar, in the fight against them. */
+/* The roar on screen: a hand that points up when the fallen live and down when they die, and the number. Where the
+   roar is what the team lives off, a heart takes the hand's place. It sits at the top middle, the one spot no window
+   of the game's covers, and behind any window that opens. Beside it is the Favorite's own roar, in the fight against
+   them. */
 
 #include "crowd.h"
 #include "bosses.h"
+#include "crowdpleaser.h"
 #include "bmio.h"
 #include "ctc.h"
 #include "bmlib.h"
@@ -35,10 +37,15 @@ void Old_RestartBattleMap(void);
 #define LIVES 7 /* blue */
 #define DIES 12 /* red */
 
+#define HEART_LEFT 3
+#define HEART_TOP 4
+#define HEART_LOW 3 /* so few left, and the heart is on red */
+
 #define HOP_FRAMES 16
 
 SCRATCH_DATA static u32 sTiles[2 * ROW / 4] = { 0 }; /* u32, or the copy to the screen reads it crooked */
 SCRATCH_DATA static u8 sShown = 0; /* the roar in sTiles, plus one */
+SCRATCH_DATA static u8 sHasHeart = 0; /* what is in sTiles. It stays while a lost run is already forgotten */
 SCRATCH_DATA static u8 sHop = 0;
 SCRATCH_DATA static u32 sTheirTiles[2 * THEIR_WIDE * CHR_SIZE / 4] = { 0 };
 SCRATCH_DATA static u8 sTheirShown = 0; /* the Favorite's, plus one */
@@ -49,6 +56,8 @@ static CONST_DATA u16 sWord[5] = { 0x6226, 0x5555, 0x6576, 0x5555, 0x5255 };
 /* "FOE", and "x2" once they go twice, 11 dots wide */
 static CONST_DATA u16 sFoe[5] = { 0x727, 0x454, 0x656, 0x454, 0x427 };
 static CONST_DATA u16 sTwice[5] = { 0x0E0, 0x510, 0x260, 0x280, 0x5F0 };
+/* 10 dots wide */
+static CONST_DATA u16 sHeart[9] = { 0x186, 0x3CF, 0x3FF, 0x3FF, 0x3FF, 0x1FE, 0x0FC, 0x078, 0x030 };
 
 static CONST_DATA u16 sPlate[] = { 1, OAM0_SHAPE_32x16, OAM1_SIZE_32x16, 0 };
 static CONST_DATA u16 sSquare[] = { 1, OAM0_SHAPE_16x16, OAM1_SIZE_16x16, 0 };
@@ -83,12 +92,19 @@ static void DrawPlate(int roar)
 {
     int x, y;
 
+    sHasHeart = Bar_IsOn();
     CpuFill16(DARK * 0x1111, sTiles, sizeof(sTiles));
 
     /* the hand looks much the same both ways, so the color behind it tells them apart at a glance */
     for (y = 1; y < 15; y++)
         for (x = 1; x < 15; x++)
-            Dot(sTiles, WIDE, x, y, roar >= Crowd_LivesAt() ? LIVES : DIES);
+            Dot(sTiles, WIDE, x, y, (sHasHeart ? roar > HEART_LOW : roar >= Crowd_LivesAt()) ? LIVES : DIES);
+
+    if (sHasHeart)
+        for (y = 0; y < 9; y++)
+            for (x = 0; x < 10; x++)
+                if (sHeart[y] >> (9 - x) & 1)
+                    Dot(sTiles, WIDE, HEART_LEFT + x, HEART_TOP + y, LIGHT);
 
     for (y = 0; y < 5; y++)
         for (x = 0; x < 15; x++)
@@ -188,7 +204,8 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove(sTiles, OBJ_CHR_ADDR(TILE), ROW);
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
-    CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
+    if (!sHasHeart)
+        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
     CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(2));
     PutTheirs();
 }

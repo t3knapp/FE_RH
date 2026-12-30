@@ -4,6 +4,7 @@
 #include "beasts.h"
 #include "bosses.h"
 #include "gear.h"
+#include "crowdpleaser.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -23,6 +24,7 @@ void Run_Won(void);
 bool Run_IsLast(void);
 void Place_Draw(void);
 void Place_Open(ProcPtr scene);
+void End_Open(ProcPtr scene);
 
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_WonInRun[];
@@ -194,7 +196,7 @@ s8 Bout_IsLost(struct EventInfo * info)
 {
     struct Unit * lord = GetUnitFromCharId(PID_LORD);
 
-    return lord != NULL && (lord->state & US_DEAD) != 0;
+    return Bar_IsEmpty() || (lord != NULL && (lord->state & US_DEAD) != 0);
 }
 
 s8 Bout_IsWonInRun(struct EventInfo * info)
@@ -276,14 +278,17 @@ static CONST_DATA EventListScr Scene_Free[] = {
     ASMC(Bout_Forget)
     TIP(MSG_FREE)
     FADI(16)
+    ASMC(End_Open)
     MNTS(0)
     ENDA
 };
 
 static CONST_DATA EventListScr Scene_Lost[] = {
+    ASMC(Bar_SaysLost)
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
     FADI(16)
+    ASMC(End_Open)
     MNTS(0)
     ENDA
 };

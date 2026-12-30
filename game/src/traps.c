@@ -420,7 +420,7 @@ static void Spring_Show(struct SpringProc * proc)
 
     EndAllMus();
     PlaySoundEffect(SONG_B1);
-    Floor_ShowHurt(gActiveUnit, DamageOf(proc->kind));
+    Floor_ShowHurt(gActiveUnit, DamageOf(proc->kind), HARM_TRAP);
 }
 
 /* An enchanted trap goes off all around. */

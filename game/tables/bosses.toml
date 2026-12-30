@@ -16,6 +16,15 @@ FAVORITE_MOST = 10
 CHAMPION_HEALTH = 2 # times as much as they left with
 CHAMPION_ATTACK = 6 # more
 
+# How strong everyone is, in hundredths of an ordinary gladiator of that bout, before STURDY_HEALTH and STURDY_ATTACK.
+# LAST is for the big fight of the last circuit
+PIT_STRENGTH = 100
+TWINS_STRENGTH = 143
+TWINS_STRENGTH_LAST = 140
+FAVORITE_STRENGTH = 153
+FAVORITE_STRENGTH_LAST = 142
+CHAMPION_TEAM = 145 # those beside the Old Champion
+
 [person.pit_hound]
 id = 0x90
 name = "Hound"

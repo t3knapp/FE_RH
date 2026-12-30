@@ -4,6 +4,7 @@
    Only our side carries any. */
 
 #include "charms.h"
+#include "crowdpleaser.h"
 #include "classes.h"
 #include "consumables.h"
 #include "crowd.h"
@@ -119,7 +120,7 @@ void Charms_ShareBlow(struct Blow * blow)
     struct Unit * to = &blow->to->unit;
     int i, lost, half;
 
-    if (blow->halved || blow->damage <= 0 || !IsOurs(to))
+    if (blow->halved || blow->damage <= 0 || !IsOurs(to) || Bar_IsOn())
         return;
 
     /* What they have lost in this exchange so far, somebody else has too */
@@ -173,7 +174,7 @@ void Charms_SeeStrike(struct Strike * strike)
         *Charm_NotesOf(strike->to) |= MIRROR_BROKE;
 
         if (strike->from->curHP != 0)
-            Harm_Later(strike->from, strike->to, strike->damage, HARM_SPLASH);
+            Harm_Later(strike->from, strike->to, Bar_Covers(strike->to) ? strike->full : strike->damage, HARM_SPLASH);
     }
 }
 
@@ -227,7 +228,9 @@ bool Charm_Fits(int item)
 
     switch (ITEM_INDEX(item))
     {
-    case ITEM_YOKE:
+    case ITEM_YOKE: /* no use for a team that shares everything already */
+        return Team_Size() > 1 && !Bar_IsHouse();
+
     case ITEM_LONG_TETHER:
         return Team_Size() > 1;
 
@@ -269,7 +272,7 @@ void Charm_ForEachBeside(struct Unit * helper, void (* func)(struct Unit * unit)
 static void AddHurt(struct Unit * unit)
 {
     if (!(unit->state & US_RESCUED) && AreUnitsAllied(gSubjectUnit->index, unit->index)
-        && GetUnitCurrentHp(unit) < GetUnitMaxHp(unit))
+        && Can_BeMended(unit))
         AddTarget(unit->xPos, unit->yPos, unit->index, 0);
 }
 

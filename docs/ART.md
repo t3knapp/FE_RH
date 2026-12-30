@@ -44,6 +44,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The crowd's thumb | The pointing hand again, now on blue for live and on red for die | Still a thumb |
 | The noble with a lance, an axe or a bow | In battle they turn into other people: a cloaked lord, a bare-chested brute, a green-haired archer | The noble's own moves with each weapon |
 
+## Fixes 2, after the circuit playtest
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Where a weapon is about to land | Four red corners around the tile | Something thrown from the stands, or its shadow |
+| The end of a run | A plain page with everyone's name, class and level | The team walking out free, or an empty arena |
+
 ## 1c The floor and the Trapper
 
 | What | Stand-in now | What it needs |
@@ -184,6 +191,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The Warlord's strength | Numbers only | A glow that grows with each empty place |
 
 ## 4e Crowdpleaser
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The bar on the map | A heart in place of the thumb, on blue, and on red with 3 or less | A bar that you see drain, with the crowd behind it |
+| A guard | A small blue shield on the figure's corner | A mark of our own, and something you see when it stops a hit |
+| The end of the run | The words "The roar is gone." | The arena going quiet |
+| The health number in windows | The roar, and still called HP | The word Roar there |
 
 ## 5a Unlocks and challenges
 

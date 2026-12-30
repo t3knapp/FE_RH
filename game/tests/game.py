@@ -73,10 +73,12 @@ class Unit:
         return not self.state & DEAD
 
 
-HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER")  # HOUSE_ in src/houses.h
+HOUSES = ("", "WARLORD", "BEASTMASTER", "STANDARD_BEARER", "CROWDPLEASER")  # HOUSE_ in src/houses.h
 
 
 class Game:
+    patience = 60  # how often Fight.call looks whether our steps are done, every two frames
+
     def __init__(self) -> None:
         if "FE8_ROM" not in os.environ:
             raise unittest.SkipTest("needs the original game. See check.py")
@@ -290,8 +292,11 @@ class Game:
         for i in range(tries):
             if self.is_our_turn():
                 return
-            self.press("B" if i % 6 == 5 else "A", 20)
-            self.press("B", 5)
+            step = STEPS[self.read(self.place("gRun") + 4, 1)[0] % len(STEPS)]
+            beginning = step in ("WEAPON", "PAST", "FIGHTERS")  # where B goes back
+            self.press("B" if i % 6 == 5 and not beginning else "A", 20)
+            if not beginning:
+                self.press("B", 5)
         self.screenshot("stuck")
         raise AssertionError("the game never gave us a turn")
 

@@ -1,0 +1,87 @@
+/* What is said differently in the Crowdpleaser's house, where a heal is a guard and prices are others. */
+
+#include "crowdpleaser.h"
+
+#define SWAP(name) { MSG_##name, MSG_BAR_##name }
+
+static CONST_DATA struct
+{
+    u16 from;
+    u16 to;
+} sSwaps[] = {
+    SWAP(GOAL_LONG),
+    SWAP(GOAL_CAPTAIN_LONG),
+    SWAP(ENCORE_HELP),
+    SWAP(ENCORE_POOR),
+    SWAP(SURE_CRIT_HELP),
+    SWAP(SURE_CRIT_POOR),
+    SWAP(CHANT_POOR),
+    SWAP(CHANT_SHIELDS_UP_1),
+    SWAP(SHIELDS_UP_HELP),
+    SWAP(CHANT_SWITCH_1),
+    SWAP(SWITCH_HELP),
+    SWAP(CHANT_ARM_ME_1),
+    SWAP(SPARE_HELP),
+    SWAP(ALL_IN_HELP),
+    SWAP(ALL_IN_POOR),
+    SWAP(RULE_LIGHT_IVALDI),
+    SWAP(RULE_STAFF_LATONA),
+    SWAP(GEAR_VULNERARY),
+    SWAP(HELP_VULNERARY),
+    SWAP(RULE_RAW_STEAK),
+    SWAP(USE_RAW_STEAK),
+    SWAP(RULE_ELIXIR),
+    SWAP(USE_ELIXIR),
+    SWAP(RULE_FIREWATER),
+    SWAP(USE_FIREWATER),
+    SWAP(RULE_EMBER_RING),
+    SWAP(USE_EMBER_RING),
+    SWAP(RULE_DEVIL_SWORD),
+    SWAP(RULE_DEVIL_LANCE),
+    SWAP(RULE_AXE_DEVIL),
+    SWAP(RULE_DARK_ECLIPSE),
+    SWAP(RULE_DARK_NOSFERATU),
+    SWAP(RULE_SWORD_RUNESWORD),
+    SWAP(SKILL_UNDYING),
+    SWAP(POWER_SHIELD_B),
+    SWAP(POWER_GENERAL_A),
+    SWAP(POWER_GENERAL_B),
+    SWAP(POWER_SURGEON_A),
+    SWAP(POWER_DRUID_A),
+    SWAP(POWER_DRUID_B),
+    SWAP(POWER_DRUID_LEGEND_A),
+    SWAP(POWER_DRUID_LEGEND_B),
+    SWAP(POWER_BISHOP_A),
+    SWAP(POWER_BISHOP_B),
+    SWAP(POWER_BISHOP_LEGEND_A),
+    SWAP(POWER_BISHOP_LEGEND_B),
+    SWAP(POWER_BERSERKER_A),
+    SWAP(POWER_BERSERKER_B),
+    SWAP(POWER_BERSERKER_LEGEND_A),
+    SWAP(POWER_BERSERKER_LEGEND_B),
+    SWAP(HELP_HEAL),
+    SWAP(PAST_BRAWLER_TWO),
+    SWAP(PAST_BRAWLER_THREE),
+    SWAP(PAST_PRIEST_TWO),
+    SWAP(PAST_PRIEST_THREE),
+    SWAP(REST_PATCH_HELP),
+    SWAP(REST_PATCH_HURT),
+    SWAP(REST_PATCH_FINE),
+    SWAP(HEALTH_TITLE),
+    SWAP(HEALTH_ABOUT),
+    SWAP(BOUT_PAYS),
+};
+
+int Bar_Words(int message)
+{
+    int i;
+
+    if (message < MSG_FIRST || !Bar_IsHouse())
+        return message;
+
+    for (i = 0; i < ARRAY_COUNT(sSwaps); i++)
+        if (sSwaps[i].from == message)
+            return sSwaps[i].to;
+
+    return message;
+}

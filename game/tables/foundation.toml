@@ -94,7 +94,7 @@ captain = true
 
 [person.rival]
 id = 0x81
-name = "Rival"
+name = "Lancer"
 class = "Spear"
 
 [person.rival_brute]

@@ -2,6 +2,7 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "trouble.h"
 #include "moving.h"
@@ -19,6 +20,7 @@
 #define UNBALANCING 100    /* even with nobody left to use it */
 #define IN_THE_OPEN 60     /* for each of ours who could reach them there */
 #define HURT_PERCENT 60    /* their own health counts less than ours */
+#define BESIDE_US 200      /* for someone who only shoots from afar, to stop next to one of ours */
 
 #define WADING 2 /* tiles that they walk further rather than end in the water */
 
@@ -132,6 +134,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     struct BattleHit * strike;
     int damage, hit, crit, dealt, fell, worth;
     int strikes = 0, answers = 0;
+    int health = target->curHP; /* what felling them takes */
 
     BattleGenerateSimulation(rival, target, x, y, slot);
 
@@ -153,19 +156,25 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     if (damage < 0)
         damage = 0;
 
-    fell = ChanceToFell(hit, crit, damage, strikes, target->curHP);
+    if (Bar_Covers(target)) /* a hit costs them points of the roar, which are worth more than health */
+    {
+        damage *= BAR_WORTH;
+        health *= BAR_WORTH;
+    }
+
+    fell = ChanceToFell(hit, crit, damage, strikes, health);
     dealt = strikes * hit * damage * (100 + crit) / 100;
 
-    if (dealt > target->curHP * 100)
-        dealt = target->curHP * 100;
+    if (dealt > health * 100)
+        dealt = health * 100;
 
     worth = ATTACKING + dealt + fell * FELLING / 100;
 
-    if (target->pCharacterData->number == PID_LORD)
+    if (target->pCharacterData->number == PID_LORD || Bar_Covers(target)) /* anyone's end is the run's */
         worth += fell * FELLING_LORD / 100;
 
     /* The practice battle stops when someone falls, but the blow that fells them can still miss. */
-    if (answers == 0 && target->curHP <= damage && gBattleTarget.weapon != 0)
+    if (answers == 0 && health <= damage && gBattleTarget.weapon != 0)
         answers = 1;
 
     if (answers != 0)
@@ -205,6 +214,25 @@ static int Danger(int x, int y)
     }
 
     return count;
+}
+
+/* Whether nothing they carry reaches the next tile. A mage's does. */
+static bool8 OnlyShoots(struct Unit * unit)
+{
+    int item = unit->items[0];
+
+    return item == 0 ? unit->ranks[ITYPE_BOW] != 0 : GetItemMinRange(item) > 1;
+}
+
+static bool8 IsBesideUs(int x, int y)
+{
+    int i;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+        if (OnTheSand(GetUnit(i)) && RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y) == 1)
+            return TRUE;
+
+    return FALSE;
 }
 
 static bool8 InRange(struct Unit * target, int x, int y, int item)
@@ -297,6 +325,9 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int dan
 
                 worth -= Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))
                     + gBmMapMovement[y][x];
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y))
+                    worth -= BESIDE_US;
 
                 if (best->target == 0 || worth > best->worth)
                 {
@@ -463,6 +494,9 @@ static void Walk(struct Unit * rival, struct Plan * plan)
                     continue;
 
                 cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y)) /* rather a few steps back */
+                    cost += 4 * 256;
 
                 if (best == 0 || cost < best)
                 {

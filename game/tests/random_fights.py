@@ -7,7 +7,7 @@ It half knows what it does: it walks people somewhere and picks any command. In 
 now and then switches off. Every fourth fight has battle animations on. Of every eleven, one is with an Enchanter and a
 Hexer, five are a strong team's against the bosses, and four are in the arenas that move. Every second one gives the
 team pasts, names, practice and Chants, and two of every four classes, half of them legends. In one of every five the
-others are beasts, and one of the three houses is on. Everyone who isn't a beast carries a consumable and a charm. Needs
+others are beasts, and one of the four houses is on. Everyone who isn't a beast carries a consumable and a charm. Needs
 a finished build.
 """
 
@@ -87,10 +87,16 @@ class Player:
             dress_up(self.game, self.dice)
         if seed % 4 > 1:
             self.classes()
-        self.game.write(self.game.place("gRun") + 7, bytes([self.dice.randrange(1, 4)]))
+        self.game.write(self.game.place("gRun") + 7, bytes([self.dice.randrange(1, len(HOUSES))]))
         if seed % 5 == 1:
             self.pack()
         self.fill_the_hands()
+        if self.lives_off_the_roar():
+            self.game.call("Bar_BoutBegins")
+            self.seen["with the Crowdpleaser"] += 1
+
+    def lives_off_the_roar(self) -> bool:
+        return self.game.read(self.game.place("gRun") + 7, 1)[0] == HOUSES.index("CROWDPLEASER")
 
     def classes(self) -> None:
         """Everyone has promoted along a way of their own."""
@@ -154,11 +160,14 @@ class Player:
         if roar > 10:
             raise Oddity(f"roar {roar}")
         places: dict[tuple[int, int], int] = {}
+        shared = self.lives_off_the_roar()
         for unit in game.units():
             if unit.state & GONE:
                 continue
             if unit.health == 0:
                 raise Oddity(f"{unit} stands at 0 health")
+            if shared and unit.person < constant("PID_CAPTAIN") and (unit.health, unit.max_health) != (roar, 10):
+                raise Oddity(f"{unit} doesn't have the roar for health, which is {roar}")
             if unit.at in places:
                 raise Oddity(f"{unit} shares a tile with {places[unit.at]:#x}")
             if game.terrain(*unit.at) == 0x1A:
@@ -280,7 +289,7 @@ class Player:
                 mover = game.u32(symbol("gActiveUnit"))
                 game.point(*game.read(mover + 0x10, 2))
                 game.press("A", 40)
-            if game.menu() == ["Wait"]:  # someone still had a move left after their attack
+            if "End" not in game.menu():  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")
                 continue

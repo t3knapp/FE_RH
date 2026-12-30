@@ -2,6 +2,7 @@
    gets a teammate back up, and the Mage Knight picks an element. */
 
 #include "powers.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "deeds.h"
 #include "floor.h"
@@ -51,7 +52,7 @@ void ClearBg0Bg1(void);
 
 static bool ReachesWithHeal(struct Unit * by, struct Unit * unit)
 {
-    if (unit == by || unit->curHP == unit->maxHP)
+    if (unit == by || !Can_BeMended(unit))
         return FALSE;
 
     if (Power_Has(by, JOB_BISHOP))
@@ -148,7 +149,8 @@ static bool FindTile(struct Fighter * fallen, int * x, int * y)
         *y = fallen->fellY - 1 + near[i][1];
 
         if (*x >= 0 && *y >= 0 && *x < gBmMapSize.x && *y < gBmMapSize.y && gBmMapUnit[*y][*x] == 0
-            && !(*x == gActiveUnit->xPos && *y == gActiveUnit->yPos) && Floor_IsOpen(*x, *y))
+            && (*x != gActiveUnit->xPos || *y != gActiveUnit->yPos) /* whoever acts is lifted off that map */
+            && Floor_IsOpen(*x, *y))
             return TRUE;
     }
 
