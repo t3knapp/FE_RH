@@ -6,7 +6,16 @@
 
 **With the simulator's strengths the new bosses were far too hard.** All are softer now.
 
-@TABLE@
+| Big fight | Boss | Won with the simulator's strengths, 24 fights | **Won now, 48 fights** | Turns now | Yours who fell, in a fight |
+|---|---|---|---|---|---|
+| 1 | Collector, the yardstick | | **67%** | 4.8 | 1.6 |
+| 1 | Beast Pit | 17% | **67%** | 5.6 | 1.9 |
+| 2 | Collector, the yardstick | | **69%** | 4.9 | 1.5 |
+| 2 | Twins | 58% | **62%** | 6.5 | 1.3 |
+| 2 | Favorite | 52% (21 fights) | **65%** | 3.7 | 2.0 |
+| 3 | Twins | 21% | **56%** | 8.0 | 2.1 |
+| 3 | Favorite | 29% | **56%** | 4.7 | 2.7 |
+| 3 | Old Champion | 42% | **54%** | 4.2 | 2.2 |
 
 *A simple player's numbers, so read them against each other and not against the 80% we aim for. See "What counts as balanced".*
 
@@ -34,13 +43,15 @@ The health and attack rule for all rivals ([STURDY_SIMS.md](STURDY_SIMS.md)) com
 - **The Old Champion** is the strongest fighter of another team that got to the last fight.
 - **Control:** the Collector, whose numbers were set before and with another, better player ([CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md)).
 - **What varied:** only the numbers in the table above. While tuning, 24 fights each. The final numbers are 48 each, half of them on dice that the tuning never saw.
+- **The first round isn't a clean control:** it was played with 18 to 35 other teams, and before the fixes of the circuit playtest came in. Read it as "far too hard". In 8 of the 24 fights with the Twins my player got stuck at the choice after its win, and those count as won.
 - **Margin:** about ±14 points on 48 fights and ±20 on 24. So two bosses 15 points apart may be equally hard.
-- **What counts as balanced:** the better player beats the Collector 85% of the time in the first circuit, with a decent team. This simple one does it @CONTROL@. So a boss is fine if the simple player wins about as often as against the Collector.
+- **What counts as balanced:** the better player beats the Collector 85% of the time in the first circuit, with a decent team. This simple one does it 67% of the time. So a boss is fine if the simple player wins about as often as against the Collector.
 
 ## Blind spots
 
 - **No stage helps this player,** and most of them can hurt it. A person who uses the meat, the mirrors, the light and the statues wins more.
 - **The gap between this player and a good one is only known for the Collector in the first circuit.** It may be bigger for the Twins, who ask for a plan, and smaller for the Beast Pit.
 - **Later circuits lean on the simulator's teams.** Nobody has played nine bouts in a row in the real game yet. Real teams there may be stronger or weaker.
+- **The last big fight is the hardest for this player,** at 54% to 56%. That fits a last fight, but the Collector is never there, so it has no yardstick.
 - **Only typical teams.** No Warlord alone, no Beastmaster and no Crowdpleaser.
 - **The Old Champion was always a very strong one,** and fights with ten of the powers they could have.
