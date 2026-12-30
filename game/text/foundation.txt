@@ -7,6 +7,13 @@ Beat them all
 Beat every rival. Your
 noble must not fall.
 
+## GOAL_CAPTAIN
+Beat captain
+
+## GOAL_CAPTAIN_LONG
+Beat their captain. Your
+noble must not fall.
+
 ## HELP_PERSON
 A gladiator of the empire.
 

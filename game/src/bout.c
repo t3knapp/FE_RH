@@ -64,6 +64,7 @@ void Bout_Load(void)
     int i;
 
     gBout.hadRivals = FALSE;
+    gBout.kind = fight->kind;
 
     for (i = 0; i < fight->count; i++)
     {
@@ -102,7 +103,10 @@ s8 Bout_IsWon(struct EventInfo * info)
     {
         struct Unit * unit = GetUnit(i);
 
-        if (UNIT_IS_VALID(unit) && !(unit->state & US_DEAD))
+        if (!UNIT_IS_VALID(unit) || (unit->state & US_DEAD))
+            continue;
+
+        if (gBout.kind == BOUT_MELEE || (unit->pCharacterData->attributes & CA_BOSS))
             return FALSE;
     }
 

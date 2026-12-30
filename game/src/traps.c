@@ -359,7 +359,13 @@ static void Spring_Hurt(struct SpringProc * proc)
     }
 
     if (proc->kind == TRAP_KIND_SNARE)
-        Fighter_Of(gActiveUnit)->held = HELD_TURNS;
+    {
+        struct Fighter * fighter = Fighter_Of(gActiveUnit);
+
+        /* a captain tears through every snare but the first, or one Trapper could hold them for the whole fight */
+        fighter->held = (gActiveUnit->pCharacterData->attributes & CA_BOSS) && fighter->snares != 0 ? 1 : HELD_TURNS;
+        fighter->snares++;
+    }
 
     /* They choose again from here. So the list of rivals goes one back, and what the game does at the end of
        someone's turn is skipped. */
@@ -384,7 +390,10 @@ bool Traps_Spring(ProcPtr proc)
 {
     if (gActionData.unitActionType != UNIT_ACTION_TRAPPED || UNIT_FACTION(gActiveUnit) != FACTION_RED
         || Trap_At(gActionData.xMove, gActionData.yMove) == TRAP_KIND_NONE)
-        return TRUE;
+    {
+        Tell_acted(proc);
+        return FALSE; /* wait for whatever a listener started */
+    }
 
     Proc_StartBlocking(sSpring, proc);
     return FALSE;

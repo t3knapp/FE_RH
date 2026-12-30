@@ -13,8 +13,21 @@ extern const char * const gOurText[];
 void CallARM_DecompText(const char * src, char * dst);
 void SetMsgTerminator(signed char * str);
 
+/* Arenas have one goal in their tables, but the bout decides. */
+static int GoalOfBout(int index)
+{
+    if (gBout.kind == BOUT_CAPTAIN && index == MSG_GOAL)
+        return MSG_GOAL_CAPTAIN;
+    if (gBout.kind == BOUT_CAPTAIN && index == MSG_GOAL_LONG)
+        return MSG_GOAL_CAPTAIN_LONG;
+
+    return index;
+}
+
 char * Words_GetInBuffer(int index, char * buffer)
 {
+    index = GoalOfBout(index);
+
     if (index < MSG_FIRST && (u32) gMsgTable[index] < ROM_START)
         index = (int) gMsgTable[index];
 
@@ -36,6 +49,8 @@ char * Words_GetInBuffer(int index, char * buffer)
 
 char * Words_Get(int index)
 {
+    index = GoalOfBout(index);
+
     if (index != sActiveMsg)
     {
         Words_GetInBuffer(index, sMsgString.buffer1);

@@ -1,0 +1,344 @@
+/* What lies on the sand. When someone falls, their weapon stays there, and whoever of ours ends a move on it takes
+   it. */
+
+#include "loot.h"
+#include "bm.h"
+#include "bmitem.h"
+#include "bmmap.h"
+#include "bmmind.h"
+#include "bmudisp.h"
+#include "ctc.h"
+#include "floor.h"
+#include "hardware.h"
+#include "icon.h"
+#include "popup.h"
+#include "soundwrapper.h"
+#include "uimenu.h"
+#include "variables.h"
+#include "constants/songs.h"
+
+#define TAKEN_ACTION_SAND (1 << 5) /* the game uses the first four, traps the next */
+
+/* Room for drawings that the arena leaves free: two rows, so 16 things. And the colors of weather, which no arena
+   has. */
+#define TILE 0x280
+#define COLORS 10
+#define MOST_UPLOADS 4
+
+RUN_DATA struct OnSand gSand[MOST_SAND] = { 0 };
+
+SCRATCH_DATA static u8 sUploads = 0; /* this frame. The game has room for 32 of all kinds */
+
+extern struct PopupInstruction CONST_DATA PopupScr_GotItem[];
+
+void Old_PutUnitSpritesOam(void);
+
+/* ------------------------------------------------------------------------------------------- what is there */
+
+struct OnSand * Sand_At(int x, int y)
+{
+    int i;
+
+    for (i = 0; i < MOST_SAND; i++)
+        if (gSand[i].item != 0 && gSand[i].x == x && gSand[i].y == y)
+            return &gSand[i];
+
+    return NULL;
+}
+
+void Sand_Forget(void)
+{
+    CpuFill16(0, gSand, sizeof(gSand));
+}
+
+/* Where someone falls it may lie under whoever comes next. Beside them it has to be a free tile. */
+static s8 HasRoom(int x, int y, int distance)
+{
+    if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y)
+        return FALSE;
+
+    return Floor_IsOpen(x, y) && Sand_At(x, y) == NULL && (distance == 0 || gBmMapUnit[y][x] == 0);
+}
+
+s8 Sand_Drop(int x, int y, int item, int from, int owner)
+{
+    int i, distance, dx, dy;
+
+    for (i = 0; i < MOST_SAND && gSand[i].item != 0; i++)
+        ;
+
+    if (i == MOST_SAND || item == 0)
+        return FALSE;
+
+    for (distance = 0; distance < gBmMapSize.x + gBmMapSize.y; distance++)
+    {
+        for (dy = -distance; dy <= distance; dy++)
+        {
+            for (dx = -distance; dx <= distance; dx++)
+            {
+                if (ABS(dx) + ABS(dy) != distance || !HasRoom(x + dx, y + dy, distance))
+                    continue;
+
+                gSand[i].item = item;
+                gSand[i].x = x + dx;
+                gSand[i].y = y + dy;
+                gSand[i].from = from;
+                gSand[i].owner = owner;
+                return TRUE;
+            }
+        }
+    }
+
+    return FALSE;
+}
+
+s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
+{
+    if (!UnitAddItem(unit, thing->item))
+        return FALSE;
+
+    thing->item = 0;
+    return TRUE;
+}
+
+/* ------------------------------------------------------------------------------------------------ falling */
+
+/* Ours drop the weapon in their hand, rivals all they have. A captain's is up to the player. */
+void Sand_SeesFall(struct Fall * fall)
+{
+    struct Unit * unit = fall->unit;
+    int ours = UNIT_FACTION(unit) == FACTION_BLUE;
+    int i;
+
+    if (!ours && Captain_Is(unit))
+        return;
+
+    for (i = 0; i < UNIT_ITEM_COUNT && unit->items[i] != 0; )
+    {
+        int item = unit->items[i];
+
+        if ((ours && !(GetItemAttributes(item) & IA_WEAPON))
+            || !Sand_Drop(unit->xPos, unit->yPos, item, FROM_FALLEN, ours ? unit->index : 0))
+        {
+            i++;
+            continue;
+        }
+
+        UnitRemoveItem(unit, i);
+
+        if (ours)
+            return;
+    }
+}
+
+/* What nobody took goes back to whoever of ours dropped it, if they live. */
+void Sand_BoutEnds(void)
+{
+    int i;
+
+    for (i = 0; i < MOST_SAND; i++)
+    {
+        struct Unit * unit = gSand[i].item != 0 && gSand[i].owner != 0 ? GetUnit(gSand[i].owner) : NULL;
+
+        if (unit != NULL && UNIT_IS_VALID(unit) && !(unit->state & US_DEAD))
+            Sand_Give(unit, &gSand[i]);
+    }
+
+    Sand_Forget();
+}
+
+/* ------------------------------------------------------------------------------------------------- taking */
+
+static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    if (Sand_At(gActiveUnit->xPos, gActiveUnit->yPos) == NULL || (gActiveUnit->state & US_CANTOING))
+        return MENU_NOTSHOWN;
+
+    return GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT ? MENU_ENABLED : MENU_DISABLED;
+}
+
+/* It is free: the menu comes back, as it does after a visit to the supplies, but walking back is over. */
+static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    if (item->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, MSG_TAKE_FULL);
+        return MENU_ACT_SND6B;
+    }
+
+    Sand_Give(gActiveUnit, Sand_At(gActiveUnit->xPos, gActiveUnit->yPos));
+    gBmSt.taken_action |= TAKEN_ACTION_SAND;
+    gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
+    PlaySoundEffect(SONG_5A);
+
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_CLEAR;
+}
+
+CONST_DATA struct MenuItemDef gTakeCommand = {
+    .name = " Take",
+    .helpMsgId = MSG_TAKE_HELP,
+    .isAvailable = Take_IsAvailable,
+    .onSelected = Take_Chosen,
+};
+
+static CONST_DATA struct PopupInstruction sPopupTaken[] = {
+    POPUP_SOUND(SONG_5C),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_RIVAL_TAKES),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_ITEM_NAME,
+    POPUP_SPACE(1),
+    POPUP_ITEM_ICON,
+    POPUP_END
+};
+
+#define POPUP_FRAMES 80
+
+/* Not the game's own box for this: that one hands the thing over too, and as good as new. */
+void Sand_SaysGot(ProcPtr proc, int item)
+{
+    SetPopupItem(item);
+    NewPopup_Simple(PopupScr_GotItem, POPUP_FRAMES, 0, proc);
+}
+
+/* Everyone's move ends here. Rivals only care for gifts. */
+void Sand_SeesMoveEnd(ProcPtr proc)
+{
+    struct SandEnd end;
+    struct Unit * unit = gActiveUnit;
+    int item;
+
+    if (!UNIT_IS_VALID(unit) || unit->curHP == 0 || (unit->state & (US_DEAD | US_NOT_DEPLOYED | US_RESCUED)))
+        return;
+
+    end.thing = Sand_At(unit->xPos, unit->yPos);
+
+    if (end.thing == NULL)
+        return;
+
+    end.proc = proc;
+    end.unit = unit;
+    end.handled = FALSE;
+    Tell_sand_end(&end);
+
+    if (end.handled || GetUnitItemCount(unit) == UNIT_ITEM_COUNT)
+        return;
+
+    item = end.thing->item;
+
+    if (UNIT_FACTION(unit) == FACTION_BLUE)
+    {
+        Sand_Give(unit, end.thing);
+        Sand_SaysGot(proc, item);
+    }
+    else if (end.thing->from == FROM_GIFT)
+    {
+        Sand_Give(unit, end.thing);
+        SetPopupUnit(unit);
+        SetPopupItem(item);
+        NewPopup_Simple(sPopupTaken, POPUP_FRAMES, 0, proc);
+    }
+}
+
+/* With nobody to attack, a rival goes for a gift in reach. */
+void Sand_TemptsRival(struct Errand * errand)
+{
+    int i;
+
+    if (errand->found || GetUnitItemCount(errand->unit) == UNIT_ITEM_COUNT)
+        return;
+
+    for (i = 0; i < MOST_SAND; i++)
+    {
+        if (gSand[i].item != 0 && gSand[i].from == FROM_GIFT && Rival_CanStopAt(errand->unit, gSand[i].x, gSand[i].y))
+        {
+            errand->found = TRUE;
+            errand->x = gSand[i].x;
+            errand->y = gSand[i].y;
+            return;
+        }
+    }
+}
+
+/* ------------------------------------------------------------------------------------------------ showing */
+
+void Sand_MapStarts(void)
+{
+    ApplyPalette(item_icon_palette[0], 0x10 + COLORS);
+}
+
+/* Battles and whole screens draw over ours, and don't say so. So look each time. TRUE if the icon is there. */
+static s8 IsDrawn(const u32 * icon, int tile)
+{
+    const u32 * top = OBJ_CHR_ADDR(tile);
+    const u32 * bottom = OBJ_CHR_ADDR(tile + 0x20);
+    int i;
+
+    for (i = 0; i < 2 * CHR_SIZE / 4; i++)
+    {
+        if (top[i] != icon[i] || bottom[i] != icon[2 * CHR_SIZE / 4 + i])
+        {
+            if (sUploads < MOST_UPLOADS)
+            {
+                RegisterDataMove(icon, OBJ_CHR_ADDR(tile), 2 * CHR_SIZE);
+                RegisterDataMove(icon + 2 * CHR_SIZE / 4, OBJ_CHR_ADDR(tile + 0x20), 2 * CHR_SIZE);
+                sUploads++;
+            }
+
+            return FALSE; /* it is there from the next frame on */
+        }
+    }
+
+    return TRUE;
+}
+
+static void Put(int place, int item, int x, int y, int rise)
+{
+    int tile = TILE + place * 2;
+
+    if (!IsDrawn((const u32 *) (item_icon_tiles + GetItemIconId(item) * 4 * CHR_SIZE), tile))
+        return;
+
+    x = x * 16 - gBmSt.camera.x;
+    y = y * 16 - gBmSt.camera.y;
+
+    if (x < -16 || x > DISPLAY_WIDTH || y < -16 || y > DISPLAY_HEIGHT)
+        return;
+
+    CallARM_PushToSecondaryOAM(
+        OAM1_X(0x200 + x), OAM0_Y(0x100 + y - rise), gObject_16x16, OAM2_CHR(tile) | OAM2_PAL(COLORS) | OAM2_LAYER(2));
+}
+
+/* After everyone's figures, so that whoever stands on something hides it. */
+void Sand_Show(void)
+{
+    int i, clock = GetGameClock();
+
+    Old_PutUnitSpritesOam();
+    sUploads = 0;
+
+    for (i = 0; i < MOST_SAND; i++)
+        if (gSand[i].item != 0)
+            Put(i, gSand[i].item, gSand[i].x, gSand[i].y, 0);
+
+    for (i = 0; i < MOST_THROWN; i++)
+        if (gThrown[i].item != 0 && clock % 32 < 20)
+            Put(MOST_SAND + i, gThrown[i].item, gThrown[i].x, gThrown[i].y, 2 + clock % 32 / 5);
+}
+
+/* The box in the corner says what kind of thing lies under the cursor. Its whole name wouldn't fit. */
+char * Sand_GroundName(int terrain)
+{
+    static CONST_DATA u16 kinds[] = { MSG_KIND_SWORD, MSG_KIND_LANCE, MSG_KIND_AXE, MSG_KIND_BOW, MSG_KIND_STAFF,
+        MSG_KIND_TOME, MSG_KIND_TOME, MSG_KIND_TOME };
+    struct OnSand * thing = Sand_At(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+    int kind;
+
+    if (thing == NULL)
+        return GetStringFromIndex(gUnknown_0880D374[terrain]);
+
+    kind = GetItemType(thing->item);
+    return GetStringFromIndex(kind < ARRAY_COUNT(kinds) ? kinds[kind] : MSG_KIND_OTHER);
+}

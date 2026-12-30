@@ -1,0 +1,88 @@
+#ifndef LOOT_H
+#define LOOT_H
+
+/* What lies on the sand, what the crowd throws, and captains who kneel. The rules are in docs/arena/CROWD.md.
+
+   loot.c has what lies there and who takes it, loot_throw.c what is in the air, loot_captain.c the thumb. */
+
+#include "fight.h"
+
+#define MOST_SAND 14
+#define MOST_THROWN 2 /* in the air at once: the gift, and the Collector's */
+
+enum
+{
+    FROM_FALLEN,
+    FROM_GIFT,
+    FROM_COLLECTORS_CROWD, /* the crowd wants all but one of them back */
+};
+
+/* One thing on the sand. */
+struct OnSand
+{
+    u16 item; /* with the uses it has left. 0: nothing here */
+    u8 x, y;
+    u8 from;
+    u8 owner; /* our unit who dropped it, or 0 */
+};
+
+/* One thing that lands soon. */
+struct Thrown
+{
+    u16 item; /* 0: nothing */
+    u8 x, y;
+    u8 from;
+    u8 lands; /* on this turn, as ours begins */
+    u8 told;  /* the player has read about it */
+};
+
+extern struct OnSand gSand[MOST_SAND];
+extern struct Thrown gThrown[MOST_THROWN];
+
+struct OnSand * Sand_At(int x, int y); /* NULL if there is nothing */
+
+/* On that tile, or the nearest free one beside it. FALSE if there is no room at all. */
+s8 Sand_Drop(int x, int y, int item, int from, int owner);
+
+/* A weapon or whatever else in the first free hand. FALSE if both are full. */
+s8 Sand_Give(struct Unit * unit, struct OnSand * thing);
+
+/* "Got" and what it is, in a box. */
+void Sand_SaysGot(ProcPtr proc, int item);
+
+/* moment sand_end: someone's move ended on something. It is told before anyone takes it. Whoever deals with it
+   some other way sets handled, and has taken it off the sand. */
+struct SandEnd
+{
+    ProcPtr proc; /* start whatever the screen should show on this */
+    struct Unit * unit;
+    struct OnSand * thing;
+    u8 handled;
+};
+
+/* TRUE if something can land there: open, and nobody and nothing on it or about to be. */
+s8 Throw_CanLand(int x, int y);
+
+/* The crowd throws something. It blinks where it lands until our next turn begins. */
+void Throw_At(int x, int y, int item, int from);
+
+/* Captains are the people with captain = true in tables/. */
+s8 Captain_Is(struct Unit * unit);
+
+/* Captains whom the player spared, this run. */
+#define MOST_SPARED 8
+
+struct Spared
+{
+    u8 person;
+    u8 job;
+};
+
+extern struct Spared gSpared[MOST_SPARED];
+extern u8 gSparedCount;
+
+/* A spared captain is back as a rival: the first of ours whom they bring down lives, whatever the roar. Call it once
+   the bout has begun. */
+void Captain_Owes(struct Unit * unit);
+
+#endif
