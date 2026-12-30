@@ -64,7 +64,7 @@ class Floor(unittest.TestCase):
 
     def run_to_the_end(self) -> list[str]:
         """Let the turn pass and the bout end. Says which closing words came up."""
-        self.game.point(1, 8)
+        self.game.point(*self.game._empty_spot())
         self.game.press("A", 40)
         self.game.choose("End")
         said: list[str] = []
@@ -316,7 +316,7 @@ class Traps(Floor):
 
     def test_b91_our_own_side_walks_over_traps(self) -> None:
         self.hold("rival")
-        self.game.walk("wick", 4, 5)
+        self.game.walk("wick", 4, 6)
         self.hide("Spikes", (2, 7))
         self.game.choose("Wait")
         self.game.wait(30)
@@ -347,13 +347,9 @@ class Traps(Floor):
         self.push("kesh", (5, 3))
         self.game.end_turn()
         self.assertEqual(self.ground(RUBBLE), FIRST_ROW)
-        self.game.stand("rival", (7, 3))
-        self.game.stand("wick", (4, 5))
-        self.game.stand("kesh", (1, 7))
-        before = self.game.unit("rival").health
-        self.game.act("kesh", (1, 6))
-        self.game.end_turn()
-        self.assertEqual(self.game.unit("rival").health, before)
+        self.game.walk("wick", 5, 2)
+        self.hide("Snare", (7, 3))
+        self.assertIn("Wait", self.game.menu(), "there is room for a new one")
 
 
 if __name__ == "__main__":

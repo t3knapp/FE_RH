@@ -86,11 +86,15 @@ void Bout_Forget(void)
 
 /* The game asks these after everything anybody does. */
 
+s8 Bout_IsLost(struct EventInfo * info);
+
 s8 Bout_IsWon(struct EventInfo * info)
 {
     int i;
 
-    if (!gBout.hadRivals)
+    /* The game plays the scene of every check that says yes. Losing comes first: when both fall at once,
+       the bout is lost. */
+    if (!gBout.hadRivals || Bout_IsLost(info))
         return FALSE;
 
     for (i = FACTION_RED + 1; i < FACTION_RED + 0x33; i++)
@@ -157,7 +161,6 @@ static CONST_DATA EventListScr sNever[] = { END_MAIN };
 static CONST_DATA EventListScr * sNoTutorial[] = { 0 };
 static CONST_DATA u8 sNoTraps[] = { TRAP_NONE };
 
-/* Losing comes first: the bout is lost when both fall at once. */
 static CONST_DATA EventListScr sWhenAnything[] = {
     WHEN(EVFLAG_GAMEOVER, Scene_Lost, Bout_IsLost)
     WHEN(EVFLAG_WIN, Scene_Won, Bout_IsWon)
