@@ -5,3 +5,10 @@ wrap BattleApplyGameStateUpdates Rules_AfterExchange
 replace KillUnitOnCombatDeath Rules_FellInBattle
 replace SwitchPhases Rules_NextSide
 replace BmMain_UpdateTraps Rules_SideDone
+replace ComputeBattleUnitStats Rules_Sums
+replace BattleApplyExpGains Rules_NoLessons
+replace BattleForecastHitCountUpdate Rules_CountStrikes
+replace EffectWait Rules_Brace
+replace CanUnitUseWeapon Rules_CanUse
+wrap ApplyUnitAction Rules_Act
+wrap CpPerform_PerformAction Rules_RivalActs

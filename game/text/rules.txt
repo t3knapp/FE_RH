@@ -1,0 +1,9 @@
+# GAME_ and a number takes the place of one of the game's own messages.
+
+# Wait, and what R says about it
+## GAME_695
+Brace
+
+## GAME_6BF
+The next hit does half, and
+can't throw you off balance.

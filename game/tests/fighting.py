@@ -139,7 +139,7 @@ def seeds(strikes: tuple[str, ...]) -> tuple[int, int, int]:
             return start
 
 
-def _rolls(state: tuple[int, int, int]):  # type: ignore[no-untyped-def]
+def _rolls(state: tuple[int, int, int]):
     a, b, c = state
     while True:
         roll = ((b << 11) + (a >> 5) ^ (c * 2 & 0xFFFF | b >> 15)) & 0xFFFF
@@ -147,7 +147,7 @@ def _rolls(state: tuple[int, int, int]):  # type: ignore[no-untyped-def]
         yield roll * 100 >> 16
 
 
-def _comes_up(kind: str, rolls) -> bool:  # type: ignore[no-untyped-def]
+def _comes_up(kind: str, rolls) -> bool:
     if not kind.startswith("sure"):
         aim = (next(rolls) + next(rolls)) // 2
         if kind == "miss":
