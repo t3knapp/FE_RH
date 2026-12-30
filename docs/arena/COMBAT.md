@@ -1,10 +1,12 @@
 # How a fight works
 
-**Proposal, 2026-12-28.** Tyler: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
+**Where it stands, 2026-12-30:** the working fight rules are [Low Blows](LOW_BLOWS.md) with the roar rules in [CROWD.md](CROWD.md). This page keeps how they came about, the sets Tyler played, and the reasons for the prices. What is still open is on [the list for Tyler](../SIGNOFF.md).
+
+Tyler, 2026-12-28: "I want this to feel somewhat fresh, not just FE combat. Let's think on how much to use, what to scrap and what to add."
 
 **Settled so far:** the first version had sides trade moves one fighter at a time. Tyler leans the other way: "I think all at once would make the fights shorter which I like." So your whole team moves, then theirs.
 
-Where this differs from [CROWD.md](CROWD.md), [BUILDS.md](BUILDS.md) or [TEAM.md](TEAM.md), those files stay as they are until Tyler agrees. The list of what would change is at the end. Try it: [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
+Try the first set: [Encore](https://claude.ai/artifact/XpenbzruYKy2C4EPjUHrZM), a small playable fight.
 
 ## Gameplay sets
 
@@ -210,13 +212,6 @@ Keeping normal turns removes the riskiest piece of the first version.
 - **Stamina** spent on moves and attacks. One more number to watch, and the roar already does this job.
 - **Showing every enemy's full plan.** Turns it into a puzzle, and leaves the crowd little to gamble on.
 
-## If Tyler agrees, this changes
+## Never answered
 
-- **TEAM.md:** the Huntmaster's gift (mark: the first hit unbalances), the Peerless (+15 critical), the Ghost (+20 avoid), the Reaper (counts counterattacks)
-- **BUILDS.md:** showpieces unbalance more easily instead of raising a critical chance, and Red Ribbon already gives up hitting back
-- **ARENAS.md:** starting tiles closer together
-- **DESIGN.md:** new behaviors for the rules above, and milestone 2
-
-## Questions for Tyler
-
-1. Is no missing at all right, or do you want some luck back?
+**Is no missing at all right, or do you want some luck back?** Every set Tyler has played since has grazes in place of misses, so that is the working rule. It is on [the list for Tyler](../SIGNOFF.md).

@@ -21,6 +21,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **You see it coming.** Whatever the boss will do next because of their rule shows on screen the turn before.
 - **They replace the school twists** in [TEAMS.md](TEAMS.md). One rule a fight is enough.
 - **Target:** a typical team wins about 80% of big fights, as in [RUN.md](RUN.md). The simulator sets health and stats to reach it.
+- **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). The Collector's weapons land too late to matter and the Old Champion is too weak as written. Fixes for both are being tested, so their numbers below will change.
 
 ## Who can turn up where
 

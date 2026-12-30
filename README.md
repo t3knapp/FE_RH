@@ -1,26 +1,24 @@
-# Project template
+# The Roar
 
-Starting point for new projects. Click **Use this template** to create a new repo, then open a Claude Code session on it.
+*Working title.* A gladiator arena roguelike, built as a hack of Fire Emblem: The Sacred Stones (GBA).
 
-## How it works
+You are a lesser noble enslaved by an empire. Build a small team of gladiators, win a run of short fights in front of a crowd that decides who lives, and go free if you win the last one. Lose, and start again with more unlocked.
 
-1. **Design session.** Claude reads `CLAUDE.md`, sees `docs/DESIGN.md` is `DRAFT`, and runs a design session. No code until you set the status to `APPROVED`.
-2. **Milestone 0.** Claude proposes the setup for the chosen stack: format hook, pre-commit, GitHub Actions CI, and one passing test.
-3. **Milestones.** Each one goes plan, your approval, tests first, implement, verify, fresh-session review, PR.
+**Status: design.** There is no hack code yet, and there won't be until the design is approved.
 
-## Two manual steps per project
+## Where to look
 
-- Run `pre-commit install` on each machine after Milestone 0.
-- Add a branch protection rule on `main` that requires the CI check to pass.
+- [docs/DESIGN.md](docs/DESIGN.md) - the whole design, and where each part stands
+- [docs/SIGNOFF.md](docs/SIGNOFF.md) - what is left to choose, and the first real fight
+- [docs/arena/](docs/arena/) - one page per system: the crowd, fights, houses, classes, items, progression
+- [docs/PROGRESS.md](docs/PROGRESS.md) - the current state
+- [docs/DECISIONS.md](docs/DECISIONS.md) - what was decided, when and why
+- [devtools/fightsim/](devtools/fightsim/) - a simulator that plays thousands of fights to test balance. Its reports are in [docs/devtools/](docs/devtools/)
 
-## What's here
+## No game files
 
-- `CLAUDE.md` - the rules every session follows
-- `docs/DESIGN.md` - design doc skeleton, starts as `DRAFT`
-- `docs/PROGRESS.md` - where things stand now
-- `docs/log/` - what happened, one file per entry
-- `docs/DECISIONS.md` - decision log
-- `docs/BACKLOG.md` - things noticed but not in scope
-- `.github/pull_request_template.md` - PR checklist with blockers and review notes
+This repository holds no ROM, no patch and nothing taken from the game. To play a build you need your own copy of the US version. Never add a game file here.
 
-Replace this README during the design session.
+## How the work is done
+
+[CLAUDE.md](CLAUDE.md) has the rules: design first, then small milestones, each with a plan, tests before code, a review and a pull request.

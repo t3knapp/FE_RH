@@ -1,6 +1,6 @@
 # Builds, custom weapons and charms
 
-> **Older draft.** The weapons and charms that made it into gear packs are in [PACKS.md](PACKS.md), and the other charms are in [CHARMS.md](CHARMS.md). Those two win where they differ from this. Tempering is proposed to go ([REWARDS.md](REWARDS.md)).
+> **Older draft, kept for its ideas.** The weapons and charms that made it into gear packs are in [PACKS.md](PACKS.md), and the other charms are in [CHARMS.md](CHARMS.md). Those two win where they differ from this. Tempering is gone, because the game has no room for its items ([REWARDS.md](REWARDS.md)). Push and Pull wait for Tyler's choice on shoving. The Sellsword and Netter classes no longer exist.
 
 Tyler, 2026-12-28: "The builds are gonna require custom items and some new mechanics I think."
 

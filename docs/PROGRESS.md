@@ -4,10 +4,10 @@
 
 ## Current state
 
-- **Done:** a draft of the whole game, opening with the order of steps (`docs/DESIGN.md`). The Warlord is finished
-- **In progress:** design session. The class system has its own thread. Fixes to the simulator are in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** settle the fight rules, and Tyler on the shop and purses (`docs/arena/RUN.md`). Beast claws at level 6 need a new test with the packs. The Crowdpleaser waits for those. Pack themes are accepted for version 1 (`docs/arena/PACKS.md`), relics are in a good spot (`docs/arena/RELICS.md`), consumables (`docs/arena/CONSUMABLES.md`) and the other charms (`docs/arena/CHARMS.md`) are accepted for version 1
-- **Blocked:** -
+- **Done:** the design of the whole game (`docs/DESIGN.md`), read through and brought in line with Tyler's decisions on 2026-12-30. The balance simulator, with tests
+- **In progress:** the design session's last step, Tyler's sign-off. Fixes for two bosses and the lance perk are being tested in the Dev tools thread. No code until `docs/DESIGN.md` is approved
+- **Next:** Tyler answers the six items at the top of `docs/SIGNOFF.md` and sets the status to `APPROVED`. Then Milestone 0 (setup), each milestone with a plan first. Remind Tyler to make the repository public when the design phase ends
+- **Blocked:** GitHub's checks can't start until the account's spending limit is lifted or the repository is public. Run the tests locally until then
 
 ## Log
 

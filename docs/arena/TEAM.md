@@ -4,7 +4,7 @@ Names, prices and numbers are placeholders to react to.
 
 ## Your noble and their house
 
-You pick one of **four houses** at the start of a run: the Warlord, the Standard Bearer, the Beastmaster, or the Crowdpleaser, which is still being brainstormed. Each has a power and a burden that make you want a different team from the same recruits. The Warlord is there from the start, and the others unlock later ([PROGRESSION.md](PROGRESSION.md)). See [HOUSES.md](HOUSES.md).
+You pick one of **four houses** at the start of a run: the Warlord, the Standard Bearer, the Beastmaster, or the Crowdpleaser, where [the roar is the team's life](CROWDPLEASER.md). Each has a power and a burden that make you want a different team from the same recruits. The Warlord is there from the start, and the others unlock later ([PROGRESSION.md](PROGRESSION.md)). See [HOUSES.md](HOUSES.md).
 
 A human team trains, dresses and buys as described below. The Beastmaster's monsters are fed instead, and use no gear.
 
@@ -22,7 +22,7 @@ Six examples:
 
 | Fighter | Origin | Starts as | Quirk |
 |---|---|---|---|
-| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier |
+| Orsa | Dockworker, sold for debt | Crusher | Shoves as if two builds heavier (waits for shoving, and needs a new quirk if that is dropped) |
 | Teval | Deserter from the legion | Shield | Fights better beside nobody |
 | Little Sen | Street acrobat | Trapper | Can walk through enemies |
 | Ystra | Poacher | Archer | Picks up weapons without stopping |
@@ -78,9 +78,11 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 | Pick up a weapon and win the fight with it | the Scavenger | Weapons from the sand hit for +3 |
 | Heal two teammates who are under a third health | the Kind | Healing also gives +2 defense for a turn |
 | Strike the last blow in three bouts running | the Closer | +3 damage while two or fewer rivals are standing |
-| Be saved by the crowd's verdict | the Beloved | Bouts you fight in start at +1 roar |
+| Be saved by the crowd's verdict | the Beloved | Their first down each bout pays 1 more roar |
 
-**All twelve are proposals.** Six changed on 2026-12-29 to fit the [current fight rules](LOW_BLOWS.md):
+**All twelve are proposals.** Seven changed to fit the [current fight rules](LOW_BLOWS.md):
+
+- **The Beloved** raised the starting roar. The roar always starts at 3, or an encore is there on turn one, which Tyler found "too free".
 
 - **The Ox** needed shoving, which is undecided. If shoving comes in, the old version can come back: shove two rivals into hazards, and shoves go two tiles.
 - **The Ghost and the Executioner** made rivals miss. Nobody misses now, a bad roll is a graze for half damage.
@@ -110,6 +112,16 @@ Everyone starts at level 1, clearly weak. No level is empty: health and three ot
 | Oddities | Uncommon | 10 | 10 | Weapons with a trick, such as pushing or pinning. See [BUILDS.md](BUILDS.md) |
 | Showpiece | Rare | 8 | 20 | A killer weapon: criticals, and so roar |
 
-Better weapons, and all five tiers, are in [REWARDS.md](REWARDS.md). Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
+Better weapons, and all five tiers, are in [REWARDS.md](REWARDS.md). Oddities and showpieces are the older names for the trick weapons and killer weapons in [PACKS.md](PACKS.md), which wins where they differ. Mending costs half the price. Everything you own came from a shop, a reward, the crowd, or a hand that no longer needed it.
 
-Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md). Trick weapons and the builds they make are in [BUILDS.md](BUILDS.md).
+Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md).
+
+### Weapon mastery (proposed)
+
+**A fighter gets better with a kind of weapon by using it.** This is Claude's suggestion, made when Tyler asked about weapon proficiency. It is not approved. Any fighter can use any tier, and nothing is locked behind a rank.
+
+- **After 3 fights with a kind of weapon:** +2 damage with it.
+- **After 6:** a perk for that kind as well.
+- **A new class's weapon starts with some practice.** Asked whether it should, Tyler said "Kk sounds good" (2026-12-29). How much is being tested.
+
+In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. The lance perk did almost nothing and is being reworked. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md).

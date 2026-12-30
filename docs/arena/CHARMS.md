@@ -23,7 +23,7 @@
 | **Unfinished Book** | Each level you gain raises one more stat, four instead of three | Scholars, and anyone young | Worth little late. About five levels are left if you find it after fight 3 |
 | **Broken Chain** | +1 attack and +1 defense for each captain you have spared this run, up to 3 | Whoever you want to grow into a monster | Sparing costs you 1 roar, and you miss the 2 for finishing them |
 
-**First run:** Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose. The rest unlock.
+**First run:** Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose. The rest unlock: three on the bar and Broken Chain by a challenge ([PROGRESSION.md](PROGRESSION.md)).
 
 **The small print**
 
