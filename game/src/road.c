@@ -28,7 +28,7 @@ struct BossFight
 };
 
 static CONST_DATA struct BossFight sBosses[] = {
-    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { 155, 173 } },
+    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { COLLECTOR_TEAM, COLLECTOR_TEAM_LATER } },
 };
 
 /* health, attack with the weapon counted, speed, defense, skill. From RIVAL and CAPTAIN in warlord.py, on a straight
@@ -79,7 +79,7 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
 
 #define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE)
 #define MOST_SHOOTERS 2 /* in a scratch team */
-#define BLOOD_CAPTAIN 115 /* a blood bout's captain, in hundredths */
+#define BLOOD_CAPTAIN 115 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
 
 /* Who is in each type of team. The first two after the captain are always from the first list. */
 struct Type
@@ -345,6 +345,8 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     Road_StopAt(&muster->stop, CIRCUIT_OF(bout), place);
     if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
         strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
+    else if (place != STOP_BIG && muster->stop.danger == 3)
+        strength = strength * BLOOD_TEAM / 100;
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
 
     /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */

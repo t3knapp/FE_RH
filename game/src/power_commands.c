@@ -150,6 +150,7 @@ static bool FindTile(struct Fighter * fallen, int * x, int * y)
         *y = fallen->fellY - 1 + near[i][1];
 
         if (*x >= 0 && *y >= 0 && *x < gBmMapSize.x && *y < gBmMapSize.y && gBmMapUnit[*y][*x] == 0
+            && (*x != gActiveUnit->xPos || *y != gActiveUnit->yPos) /* whoever acts is lifted off that map */
             && Floor_IsOpen(*x, *y))
             return TRUE;
     }

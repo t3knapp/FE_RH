@@ -9,6 +9,7 @@
 #define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
 #define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
 #define LOSING_THE_NOBLE 4500
+#define PATIENCE 6           /* turns of keeping out of reach */
 #define A_STEP_AWAY 25       /* for whoever waits: don't lose touch */
 
 enum
@@ -26,6 +27,27 @@ struct Pilot
 };
 
 SCRATCH_DATA struct Pilot gPilot = { 0 };
+
+/* In hundredths: how much a person minds danger now. A last rival can only go for one of us, and running about for
+   turns on end wins nothing. */
+static int Pilot_Nerves(void)
+{
+    int i, ours = 0, rivals = 0, minds = 100;
+
+    for (i = 1; i <= OURS; i++)
+    {
+        rivals += OnTheSand(GetUnit(FACTION_BLUE + i)) ? 1 : 0; /* the sides are swapped here */
+        ours += OnTheSand(GetUnit(FACTION_RED + i)) ? 1 : 0;
+    }
+
+    if (rivals == 1 && ours > 1)
+        minds /= ours;
+
+    if (gPlaySt.chapterTurnNumber > PATIENCE)
+        minds = minds * PATIENCE / gPlaySt.chapterTurnNumber / 2;
+
+    return minds;
+}
 
 /* In hundredths of a health point: the most that rivals could do to someone here on their turn */
 static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
@@ -81,7 +103,7 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
         risk += dear * sure / 100;
     }
 
-    return risk;
+    return risk * Pilot_Nerves() / 100;
 }
 
 /* The best place to wait, with gBmMapMovement as ShowReach left it. Says what it is worth, which is never above 0. */

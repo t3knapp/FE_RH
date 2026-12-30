@@ -29,13 +29,14 @@ from random_circuits import MATE, MATES, Journey
 from random_fights import GONE, Oddity
 from resting import Page, page
 
-from game import BUILD, HERE, TITLE, Unit, constant, symbol
+from game import BUILD, DEAD, HERE, MOVED, TITLE, Unit, constant, symbol
 
 PLACE = BUILD / "measure"
 TEAMS = PLACE / "teams"
 MOST_TURNS = 20
 STATS = 0x14  # power, skill, speed, defense, resistance in the game's unit
 VULNERARY, STAVES = 0x6C, (0x4B, 0x4C)
+PICKED_UP, CANTOING = 0x1, 0x40
 
 
 # ---------------------------------------------------------------- a build with the player in it
@@ -208,11 +209,22 @@ class Pilot(Journey):
     def standing(self, side: str) -> list[Unit]:
         return [u for u in self.units(side) if not u.state & GONE and u.health]
 
+    def stay(self) -> None:
+        """Riders may go on after an attack, and so may a few powers. They stop where they are."""
+        others = (u for u in self.units("blue") if u.health and not u.state & (DEAD | MOVED))
+        rider = next((u for u in others if u.state & (PICKED_UP | CANTOING)), None)
+        if rider:
+            self.point(*rider.at)
+            self.press("A", 40)
+            if self.find_proc("sProc_Menu"):
+                self.choose("Wait")
+
     def turn_of_ours(self) -> None:
         healed: set[int] = set()
         for _ in range(16):
             if not self.ready():
                 return
+            self.stay()
             what, slot, to, target, weapon, _ = self.think()
             if what == "nobody":
                 if not self.encore():
@@ -231,6 +243,7 @@ class Pilot(Journey):
             self.go(unit, to)
             self.choose("Wait")
         if self.ready():
+            self.stay()
             turn = self.turn
             self.point(*self._empty_spot())
             self.press("A", 30)
@@ -301,10 +314,14 @@ class Pilot(Journey):
 # ---------------------------------------------------------------- the days between, as a sensible person has them
 
 
+STOP = 8  # bytes: arena, type, danger, prize, boss, demand
+
+
 class Days:
     def __init__(self, game: Pilot, dice: random.Random) -> None:
         self.game, self.dice = game, dice
         self.bought = 0
+        self.danger = 0  # of the bout we go to
 
     def pick(self, seen: Page, row: int) -> None:
         for _ in range((row - seen.at) % seen.count):
@@ -321,11 +338,31 @@ class Days:
             if seen:
                 self.on(seen)
             elif game.step == "ROAD" and game.find_proc("sProc_Road"):
-                game.press(self.dice.choice("DDUA"), 8)
+                self.on_the_road()
             else:
                 game.wait(6)
         game.screenshot("measure_day")
         raise Oddity(f"never got past {game.step}: {page(game)}")
+
+    def on_the_road(self) -> None:
+        """Anywhere, or with ROAR_ROAD=blood to the blood bout"""
+        game = self.game
+        shown = game.read(game.place("gRoadMap"), 4 + 7 * STOP)
+        at, dangers = shown[0], list(shown[6::STOP])
+        if 3 not in dangers:  # not drawn yet
+            game.wait(6)
+            return
+        blood = dangers.index(3)
+        won = game.run()[5]
+        if os.environ.get("ROAR_ROAD") != "blood" or won > 1 or blood < 3:
+            press = self.dice.choice("DDUA")
+        elif won == 1:
+            press = "A" if at == blood else "D"
+        else:  # one stop of the first round has no road to it
+            press = "D" if at + blood == 5 else self.dice.choice("DDUA")
+        if press == "A":
+            self.danger = dangers[at]
+        game.press(press, 8)
 
     def on(self, seen: Page) -> None:
         game, dice, title = self.game, self.dice, seen.title
@@ -438,9 +475,8 @@ def run_to_the_big_one(seed: int) -> list[dict[str, object]]:
                 game.read(0x02000000, 1)
                 found.append({"seed": seed, "team": [describe(game, u) for u in game.units("blue")]})
                 break
-            made = game.run()
             result = game.bout()
-            found.append({"seed": seed, "bout": bout, "stop": made[6], **result})
+            found.append({"seed": seed, "bout": bout, "danger": days.danger, **result})
             if not result["won"]:
                 break
             for _ in range(80):
@@ -544,7 +580,9 @@ def main() -> None:
             count = int(numbers[0]) if numbers else 48
             found = list(pool.map(run_to_the_big_one, range(count)))
             for bout in (1, 2):
-                add_up(f"bout {bout}", [r for run in found for r in run if r.get("bout") == bout])
+                for danger in (1, 2, 3):
+                    of = [r for run in found for r in run if (r.get("bout"), r.get("danger")) == (bout, danger)]
+                    add_up(f"bout {bout}, danger {danger}", of)
             for run in found:
                 last = run[-1]
                 print(last["seed"], last.get("wrong") or last.get("team") or f"lost bout {last['bout']}")

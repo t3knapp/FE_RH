@@ -5,8 +5,9 @@ import struct
 import unittest
 
 from building import HEAL, BuildTest
-from fighting import Fight
+from fighting import Fight, Side
 from resting import go_to, page, pick, wait_page
+from test_classes import CLASSES, WEAPONS, Powers
 from test_collector import CROWD, STEEL_LANCE, Hall
 from test_join1 import TOUGH
 from test_loot import IRON_LANCE, STEEL_AXE, STEEL_SWORD, Loot
@@ -271,6 +272,33 @@ class Roads(RunTest):
         self.assertFalse(any(3 in dangers for dangers in first))
         self.assertTrue(all(1 in dangers for dangers in first), "there is always an easier one")
 
+    def musters(self, bout: int, places: range) -> list[tuple[int, list[tuple[int, ...]]]]:
+        """The danger and every rival but the captain, many runs over. Health comes first"""
+        found = []
+        game = self.begin(1, "ROAD", bout - 1)
+        self.wait_for("ROAD")
+        room = 0x0203FE00
+        for seed in range(1, 41):
+            game.write(game.place("gRun"), struct.pack("<I", seed))
+            for place in places:
+                game.call("Road_Muster", room, bout, place)
+                data = game.read(room, 12 + 7 * 16)  # struct Muster
+                found.append((data[6], [tuple(data[12 + i * 16 :][6:12]) for i in range(1, data[2])]))
+        game.close()
+        return found
+
+    def test_b54_everyone_in_a_blood_bout_is_stronger(self) -> None:
+        dealt = self.musters(2, range(3, 6))
+        health = {danger: [rival[0] for d, rivals in dealt if d == danger for rival in rivals] for danger in (1, 2, 3)}
+        mean = {danger: sum(found) / len(found) for danger, found in health.items()}
+        self.assertGreater(mean[3], 1.08 * mean[1])
+        self.assertLess(abs(mean[2] - mean[1]), 0.05 * mean[1], "danger 2 is one more of the same")
+
+    def test_b74_the_collectors_team_is_a_little_softer(self) -> None:
+        """They had 45 health on average when the circuit was played. docs/devtools/CIRCUIT_1_REAL.md has the rest."""
+        team = [rival[0] for _, rivals in self.musters(3, range(6, 7)) for rival in rivals]
+        self.assertLess(sum(team) / len(team), 43)
+
     def test_nobody_is_called_rival(self) -> None:
         self.begin()
         number = int.from_bytes(
@@ -283,6 +311,76 @@ class Roads(RunTest):
         return words(self.game)
 
 
+# ---------------------------------------------------------------- one on one, and one tile each
+
+
+def odds(ours: Side, hit: int, damage: int, health: tuple[int, int]) -> float:
+    """How often we are the one left, if both take turns to attack and the other always answers."""
+    standing = {health: 1.0}
+    won = lost = 0.0
+    while sum(standing.values()) > 0.001:
+        for we_strike in (True, False, False, True):
+            after: dict[tuple[int, int], float] = {}
+            chance, hurt, crit = (ours.hit / 100, ours.damage, ours.crit / 100) if we_strike else (hit / 100, damage, 0)
+            for (us, them), often in standing.items():
+                ends = ((1 - chance, 0), (chance * (1 - crit), hurt), (chance * crit, 3 * hurt))
+                for share, points in ends:
+                    left = (us, them - points) if we_strike else (us - points, them)
+                    if left[1] <= 0:
+                        won += often * share
+                    elif left[0] <= 0:
+                        lost += often * share
+                    else:
+                        after[left] = after.get(left, 0) + often * share
+            standing = after
+    return won / (won + lost)
+
+
+class Alone(Powers):
+    """Every starter with steel in hand against a rival of the first circuit's last bout, as road.c makes them, before
+    what makes one kind of rival different from another. The bouts before it are easier on purpose (B67)."""
+
+    def test_b58_a_starter_alone_loses_to_a_gladiator(self) -> None:
+        team = constant("COLLECTOR_TEAM") / 100
+        health = round(20 * team * constant("RIVAL_HEALTH") / 100)
+        attack = round(10 * team * constant("RIVAL_ATTACK") / 100)
+        speed, defense, skill = (round(n * team) for n in (4, 3, 4))
+        found = {}
+        for name in (made for made in CLASSES if CLASSES[made]["kind"] == "starter"):
+            base = CLASSES[name]["base"]
+            kind = CLASSES[name]["weapons"][0]
+            game = self.begin(wick=(2, 4), rival=(12, 2))
+            self.make("wick", name, weapon=WEAPONS[kind])
+            game.set("wick", max_health=base["hp"], health=base["hp"], power=base["pow"], speed=base["spd"])
+            game.set("wick", defense=base["def"], skill=base["skl"])
+            game.carry("rival", constant("ITEM_" + WEAPONS[kind]))  # so that neither has the better of it
+            game.set("rival", max_health=health, health=health, speed=speed, defense=defense, skill=skill)
+            game.stand("rival", (4 if kind == "Bow" else 3, 4))
+            ours, _ = self.look("wick", (2, 4), "rival")
+            hit = 70 + 2 * skill - 2 * base["spd"]  # with a steel lance
+            found[name] = round(odds(ours, hit, attack - base["def"], (base["hp"], health)), 2)
+            game.close()
+        self.assertEqual(len(found), 10)
+        self.assertLess(max(found.values()), 0.5, found)
+
+
+class Raised(Powers):
+    def test_b22_nobody_gets_up_on_the_tile_whoever_raises_them_stands_on(self) -> None:
+        """Found by random_circuits.py: whoever is acting isn't on the game's map of who stands where."""
+        game = self.begin(wick=(2, 4), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2), rival_brute=(12, 8))
+        self.make("wick", "Hexer", "Necromancer")
+        game.set("rival", health=1)
+        game.attack("lord", (3, 4), "rival", "hit")
+        game.stand("lord", (1, 8))
+        game.walk("wick", 4, 4)
+        game.choose("Raise")
+        game.press("A", 60)
+        game.wait(60)
+        places = [unit.at for unit in game.units() if unit.alive]
+        self.assertEqual(sum(unit.alive for unit in game.units("blue")), 3)
+        self.assertEqual(len(set(places)), len(places), places)
+
+
 # ---------------------------------------------------------------- the start, pay and the end
 
 
@@ -291,12 +389,13 @@ class Around(RunTest):
         game = self.begin(step="ROAD")
         self.to_fight()
         before = self.coins()
-        game.write(game.place("gCrowd"), b"\4")
+        game.write(game.place("gCrowd"), b"\n")
         for unit in list(game.units("red")):
             game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
         game.act("lord", game.unit("lord").at)
         game.wait(60)
         self.assertEqual(game.message, "BOUT_WON")
+        game.wait(120)  # until all of it is written
         game.screenshot("fixes2_pay")
         paid = self.coins() - before
         roar = game.read(game.place("gCrowd"), 1)[0]

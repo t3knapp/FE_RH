@@ -49,7 +49,7 @@ Where those two sit on the map now that stops are gone is not designed.
 | 2 | One more enemy, or a better captain | Its offers roll one fight later on the tier table |
 | 3 | A **blood bout**, also called an elite: a full team type at its nastiest, or a returning champion | An elite pack, the only place a relic can turn up |
 
-Each circuit has exactly one blood bout, on one road. You can always go around it. Purses are the same for every road fight in a circuit ([RUN.md](RUN.md)). The middle row is a proposal to make danger 2 worth taking.
+Each circuit has exactly one blood bout, on one road. You can always go around it. Purses are the same for every road fight in a circuit ([RUN.md](RUN.md)). The middle row is a proposal to make danger 2 worth taking. It can turn up in the first round too, a blood bout can't. **In a blood bout everyone is 14% stronger** and the captain another 15% on top, also a proposal: a simple computer player wins it 68% of the time, against 92% for the others ([CIRCUIT_1_REAL.md](../devtools/CIRCUIT_1_REAL.md)).
 
 ## Why this shape
 

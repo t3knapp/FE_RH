@@ -22,6 +22,7 @@ The last one fetches the headers and source of the [decomp](https://github.com/F
 | Check everything | `python3 game/check.py path/to/game.gba` |
 | Play 20 fights by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py`, after a build. It looks for freezes |
 | Play 20 whole circuits by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py`, after a build. It also adds up money, gear, wounds and levels. About two and a half minutes |
+| Measure how often fights are won | `python3 game/tests/measure.py path/to/game.gba runs 48`, then the same with `big 2`. A computer player plays whole first circuits in a build of its own. See [CIRCUIT_1_REAL.md](../docs/devtools/CIRCUIT_1_REAL.md) |
 | Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
 | Check without the game | `python3 game/check.py --no-game`, as GitHub does |
 

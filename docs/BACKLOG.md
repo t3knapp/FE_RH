@@ -21,3 +21,5 @@ The report is in pull request 52, and these are its numbers.
 ## Seen while building
 
 - **The noble's menu offers Supply,** the original's store of spare items. In our game that is the rack, which should open between bouts only (piece 2b).
+- **A pillar of the Colonnade may fall without a word.** The circuit playtest found rubble it hadn't made on turn 3 and saw no notice. A rival can push pillars too. Not reproduced: worth a look when 4a makes the floors move.
+- **The mark "x2" covers part of a two-digit might** in the forecast. Probably the original's own look.

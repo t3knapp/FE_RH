@@ -191,7 +191,7 @@ Working title: **The Roar**.
 - **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
 - **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
-- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
+- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit).
 - **B19:** Each bout type ends when its own win condition is met.
 
 **The day between**
