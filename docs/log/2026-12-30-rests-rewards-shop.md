@@ -10,7 +10,7 @@
 
 ## Good to know
 
-- **Free places for items:** the original has 18 kinds that no longer do anything, 0xBC to 0xCD. The seven training weapons use some of them, so they don't count against the 49 new kinds. The game's own code still asks for 0xC1 and 0xCC, so leave those alone.
+- **Free places for items:** the original has 18 kinds that no longer do anything, 0xBC to 0xCD. The seven training weapons use some of them, so they don't count against the 49 new kinds. The game's own code still asks for 0xC1, 0xCC and 0xCD, so leave those alone.
 - **A new kind of weapon has no look in battle.** The original finds it by item number in two places. `LooksLike` in `shop.c` lends the look of another weapon.
 - A page opened from a page starts one frame later, or the same press of A would pick its first row too.
 
