@@ -91,6 +91,7 @@ class Crowd(unittest.TestCase):
         """who and the captain face to face at 3, 6 and 4, 6, with only those in keep besides. Both have 40
         health, and neither strikes twice."""
         game = self.begin(animations=animations)
+        game.is_captain("captain", False)
         game.remove(*sorted(OTHERS - {who} - (keep or set())))
         if who != "lord":
             game.stand("lord", (1, 1))
