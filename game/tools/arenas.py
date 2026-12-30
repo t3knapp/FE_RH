@@ -20,6 +20,8 @@ COLORS = 5  # palettes a map can have. Five darker ones for fog follow them
 PIECES = 1024  # 8x8 pieces a map can have
 TILES = 1024
 EVENTS, CHANGES, FIRST_FREE = 1, 2, 3  # places in the game's table of map parts
+TITLE_ROOM = 196  # the game centers its titles in this much of the picture
+TITLE = 12  # bytes in one entry of its table of titles
 KEPT_CHAPTERS = (5, 6, 0x38)  # the game treats these in a special way
 
 
@@ -114,6 +116,26 @@ def tile_set(
     )
 
 
+def title(rom: Rom, symbols: dict[str, Symbol], text: bytes) -> bytes:
+    """A chapter title, which the game keeps as a picture of 256 by 16. Ours are written in the game's text font."""
+    glyphs, inks = symbols["TextGlyphs_System"].address, (0, 5, 1, 6)  # which title color each font color becomes
+    rows: list[list[int]] = [[] for _ in range(16)]
+    for letter in text.rstrip(b"\0"):
+        glyph = rom.u32(glyphs + letter * 4)
+        for y, row in enumerate(rows):
+            line = rom.u32(glyph + 8 + y * 4)
+            row += [inks[line >> 2 * x & 3] for x in range(rom.read(glyph + 5, 1)[0])]
+    left = max(0, (TITLE_ROOM - len(rows[0])) // 2)
+    rows = [([0] * left + row + [0] * 256)[:256] for row in rows]
+    return bytes(
+        rows[top + y][left + x] | rows[top + y][left + x + 1] << 4
+        for top in (0, 8)
+        for left in range(0, 256, 8)
+        for y in range(8)
+        for x in range(0, 8, 2)
+    )
+
+
 def write(
     rom: Rom,
     symbols: dict[str, Symbol],
@@ -121,6 +143,7 @@ def write(
     arenas: dict[str, Table],
     tables: Table,
     message: dict[str, int],
+    text: dict[str, bytes],
     decomp: Path,
 ) -> None:
     """Each arena takes the place of an original chapter, and brings its own map parts."""
@@ -148,7 +171,9 @@ def write(
         at = chapters + arena["id"] * CHAPTER
         rom.write(at, pattern)
         rom.write(at + 4, bytes([places[0], 0, places[1], places[2], places[3], 0, 0, CHANGES]))
-        rom.write(at + 0x0C, bytes(2))  # no fog, no screen to pick a team
+        rom.write(at + 0x0C, bytes([0, 0, arena["id"], arena["id"]]))  # no fog, no screen to pick a team, the title
+        picture = rom.append(lz77_store(title(rom, symbols, text[arena["title"]])))
+        rom.write_u32(symbols["chap_title_data"].address + arena["id"] * TITLE, picture)
         rom.write(at + 0x10, bytes([0, 0, 0, arena["backdrop"]]))
         rom.write(at + 0x70, struct.pack("<HHB", *[message[arena["title"]]] * 2, EVENTS))
         rom.write(at + 0x88, struct.pack("<HHBBB", message["GOAL_LONG"], message["GOAL"], 0, 0, 0))

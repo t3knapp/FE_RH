@@ -143,7 +143,7 @@ def main() -> None:
     rom = Rom(game)
     assert rom.append(code) == compiler.BASE
     tables.write(rom, symbols, table, message)
-    arenas.write(rom, symbols, ours, arena, table, message, decomp)
+    arenas.write(rom, symbols, ours, arena, table, message, text, decomp)
     plug_in(rom, symbols, ours, plugs)
     rom.write(symbols["gDefeatTalkList"].address, b"\xff\xff")  # nobody has last words from the original story
 

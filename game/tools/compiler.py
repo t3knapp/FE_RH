@@ -8,8 +8,8 @@ from typing import NamedTuple
 BASE = 0x09000000  # the game fills 16 MB, and everything of ours goes after it
 
 # Memory of our own, where the game kept what it sent over a link cable, which we don't have. A run's part is
-# saved with a suspended fight, so each has its size checked. See save.c.
-MEMORY = (("run", 0x0203C624, 0x600), ("scratch", 0x0203CC24, 0xE00))
+# saved with a suspended fight, behind a head of 12 bytes, so its size is the save's limit. See save.c.
+MEMORY = (("run", 0x0203C624, 0x600 - 12), ("scratch", 0x0203CC24, 0xE00))
 
 
 class Symbol(NamedTuple):

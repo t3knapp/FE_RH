@@ -11,7 +11,7 @@
 #include "bmsave.h"
 
 #define RUN_PLACE ((u8 *) gSram + 0x7400)
-#define RUN_ROOM 0x600
+#define RUN_ROOM 0x600 /* compiler.py takes 12 off for the head */
 #define RECORD_PLACE ((u8 *) gSram + 0x691C)
 
 #define RUN_MARK 0x31525552    /* "RUR1" */
@@ -28,6 +28,10 @@ struct SavedHead
     u32 shape; /* the run: which build wrote it. The record: how many bytes it has */
     u32 sum;
 };
+
+/* Too big would run into what the game keeps behind it. compiler.py keeps the run small enough. */
+#define RECORD_ROOM 0x874
+typedef char RecordFits[sizeof(struct Record) + sizeof(struct SavedHead) <= RECORD_ROOM ? 1 : -1];
 
 int GetNextSuspendSaveId(void);
 void Old_WriteSuspendSave(int slot);

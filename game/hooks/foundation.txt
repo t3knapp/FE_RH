@@ -12,6 +12,10 @@ replace StartSaveMenu Start_FromTitle
 replace GameCtrlStartIntroMonologue Start_SkipStory
 replace BmMain_StartIntroFx Start_NoChapterTitle
 
+# bout.c
+replace sub_80837B0 Bout_NobodyLeft # nobody of ours is left after someone acted
+replace CallGameOverEvent Bout_NobodyLeft # the same, after a trap
+
 # Our own moments. Others listen to them.
 moment run_begin    # a new run, before anything is on the map
 moment bout_begin   # everyone stands on the sand, and nothing has happened yet

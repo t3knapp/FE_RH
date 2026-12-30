@@ -40,7 +40,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 
 - **One function, one hook.** The build stops if two pieces hook the same game function. When a second piece needs it, the first makes a `moment` there and the second listens.
 - **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
-- **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,536.
+- **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.
 - **What outlives a run goes at the end of `struct Record`.** Nothing in it ever moves, so new versions can read old saves.
 - **A fight is named `ARENA_`, a person `PID_`, a class `JOB_`, an item `ITEM_`, a tile `TILE_`,** all from the tables. The original game's own names come from the decomp's headers.
 - **A tile is only in an arena that uses it.** List tiles that code lays down later under `also`.

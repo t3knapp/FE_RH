@@ -7,6 +7,9 @@ Beat them all
 Beat every rival. Your
 noble must not fall.
 
+## HELP_PERSON
+A gladiator of the empire.
+
 ## BOUT_WON
 The bout is yours.[A]
 

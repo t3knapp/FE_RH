@@ -15,6 +15,8 @@
 
 RUN_DATA struct Bout gBout = { 0 };
 
+static CONST_DATA EventListScr Scene_Lost[];
+
 /* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
 static CONST_DATA u8 sRivalPlan[4] = { 0, 0, 0, 0 };
 
@@ -107,6 +109,14 @@ s8 Bout_IsLost(struct EventInfo * info)
     struct Unit * lord = GetUnitFromCharId(PID_LORD);
 
     return lord != NULL && (lord->state & US_DEAD) != 0;
+}
+
+/* The original checks for itself whether anyone of ours is left, before it asks us. Without this, its own
+   game over plays when the noble falls last, and the lost fight stays suspended for good. */
+void Bout_NobodyLeft(void)
+{
+    SetFlag(EVFLAG_GAMEOVER);
+    EventEngine_Create((u16 *) Scene_Lost, EV_EXEC_GAMEPLAY);
 }
 
 #define TIP(msg) \

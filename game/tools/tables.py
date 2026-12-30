@@ -4,7 +4,7 @@ Every file can hold any of these, and a name may be used only once over all file
 
     [numbers]            NAME = 3          a number the C code knows by that name
     [class.Name]         slot, stats       on top of docs/arena/classes/data/classes.json
-    [person.name]        id, name, class   someone who can fight, as PID_NAME
+    [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, and help for a message name
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
     [set.name]           tile set numbers  where tiles are cut from
     [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME
@@ -155,7 +155,7 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at + 0x2C, bytes(EVERY_WEAPON if kind in entry["weapons"] else 0 for kind in KINDS))
     for name, person in tables["person"].items():
         at = symbols["gCharacterData"].address + (person["id"] - 1) * CHARACTER
-        rom.write(at, struct.pack("<H", message[f"NAME_{constant(name)}"]))
+        rom.write(at, struct.pack("<HH", message[f"NAME_{constant(name)}"], message[person.get("help", "HELP_PERSON")]))
         rom.write(at + 5, struct.pack("<BHBB", tables["class"][person["class"]]["slot"], person.get("face", 0), 0, 0))
         rom.write(at + 0x0B, bytes([1]) + bytes(8 + 8 + 7))  # level 1, and nothing on top of the class
         rom.write(at + 0x28, struct.pack("<II", 0, 0))  # no traits of the original owner, nor their friends
