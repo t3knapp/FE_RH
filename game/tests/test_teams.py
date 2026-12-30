@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from fighting import Fight
 from resting import item
 
-from game import DEAD, TITLE, UNIT, constant, symbol
+from game import CHARACTER, DEAD, TITLE, UNIT, constant, symbol
 
 TYPES = (
     *("SCRATCH", "LONG_REACH", "IRON_WALL", "PACK", "KILLERS", "COVEN", "NETTERS"),
@@ -16,6 +16,8 @@ TYPES = (
 )
 TRAITS = ("NONE", "VETERANS", "WELL_FED", "SHOWMEN", "DESPERATE", "HIRED_HELP")
 EPITHETS = {2: "OX", 3: "GIANTSLAYER", 5: "GHOST", 6: "WALL"}  # EPITHET_ in deeds.h
+NUMBER = {name: number for number, name in EPITHETS.items()}
+SCRAP = 0x0203FE00  # memory nobody uses
 SPAWN, MUSTER = 16, 4 + 7 * 8  # struct Spawn, and where the muster begins in struct RoadMap
 RIVALS = 12  # in struct Muster
 SAID = RIVALS + 7 * SPAWN  # who the captain is
@@ -104,6 +106,13 @@ class RoadTest(unittest.TestCase):
         name, second, epithet, trait = data[SAID : SAID + 4]
         kind, danger = TYPES[data[5]], data[6]
         return Team(kind, danger, rivals, name, second, EPITHETS.get(epithet, ""), TRAITS[trait], data[RIVALS:])
+
+    def spares(self, whom: list[tuple[int, str]]) -> None:
+        """Captains by their names' numbers, who were spared in the classes they had"""
+        game = self.game
+        data = b"".join(bytes([constant("PID_ENZO") + name, constant(f"JOB_{job}")]) for name, job in whom)
+        game.write(game.place("gSpared"), data or b"\0\0")
+        game.write(game.place("gSparedCount"), bytes([len(whom)]))
 
     def road(self, seeds=SEEDS, circuits=(1, 2, 3)):
         """Every stop on the road of these runs, but for the big bouts"""
@@ -249,6 +258,40 @@ class Scratch(RoadTest):
             self.assertLessEqual(cost, most, team)
             self.assertGreater(cost, most * 0.55, "nor is it a walk in the park")
 
+    def test_b56_a_captain_who_is_back_counts_as_one_of_the_two_shooters(self) -> None:
+        led = 0
+        for seed in range(1, 60):
+            self.spares([])
+            name = self.ask(seed, 1, 0).name
+            self.spares([(name, "ARCHER")])
+            for *_, team in list(self.road([seed], (2, 3))):
+                if team.kind == "SCRATCH" and team.name == name:
+                    led += 1
+                    shooting = sum(r.job in {constant(f"JOB_{j}") for j in SHOOTING} for r in team.rivals)
+                    self.assertLessEqual(shooting, 2, (seed, team))
+        self.assertGreater(led, 10)
+
+    def test_b54_blood_and_traits_make_the_mirror_and_the_beasts_harder_too(self) -> None:
+        """Everyone's health on average, at the fifth bout"""
+        health: dict[tuple[str, object], list[float]] = {}
+        for seed in range(1, 250):
+            for place in range(3, BIG):
+                team = self.ask(seed, 5, place)
+                each = sum(r.health for r in team.rivals) / len(team.rivals)
+                if team.kind in ("MIRROR", "MENAGERIE"):
+                    if team.trait not in ("WELL_FED", "VETERANS"):
+                        health.setdefault((team.kind, team.danger), []).append(each)
+                    elif team.danger < 3:
+                        health.setdefault((team.kind, team.trait), []).append(each)
+                    if team.trait in ("SHOWMEN", "DESPERATE") and team.danger < 3:
+                        health.setdefault((team.kind, "PLAIN"), []).append(each)
+        mean = {what: sum(some) / len(some) for what, some in health.items()}
+        for kind in ("MIRROR", "MENAGERIE"):
+            self.assertGreater(mean[kind, 3], 1.06 * mean[kind, 2], (kind, mean))
+        for kind in ("MIRROR", "MENAGERIE"):
+            self.assertGreater(mean[kind, "WELL_FED"], 1.12 * mean[kind, "PLAIN"], (kind, mean))
+            self.assertGreater(mean[kind, "VETERANS"], 1.02 * mean[kind, "PLAIN"], (kind, mean))
+
     def test_b59_the_third_circuit_has_old_faces_at_their_old_strength(self) -> None:
         for seed in SEEDS:
             old = []
@@ -334,6 +377,95 @@ class InTheBout(RoadTest):
             game.pass_turn()
         after = [u for u in game.units("red") if u.person == constant("PID_RIVAL_BEAST")]
         self.assertLess(sum(u.health for u in after), len(beasts) * 80)
+
+    def test_b55_each_of_two_captains_tells_their_own_epithet(self) -> None:
+        two = (
+            (seed, 4 + place // 3, place, team, other)
+            for seed, _, place, team in list(self.road(range(1, 60), (2,)))
+            if team.kind == "TWO_CAPTAINS"
+            and self.ask(seed, 4 + place // 3, place)  # the run it is about
+            and (other := self.game.call("Captain_Epithet", team.second)) != NUMBER[team.epithet]
+        )
+        seed, bout, place, team, other = next(two)
+        self.game.close()
+        self.game = game = Fight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(seed, "READY", bout - 1, place)
+        game.wait_for_turn()
+        helps = []
+        for who in ("captain", "captain_two"):
+            person = symbol("gCharacterData") + (constant(f"PID_{who.upper()}") - 1) * CHARACTER
+            message = struct.unpack("<H", game.read(person + 2, 2))[0]
+            helps.append(game.call("Team_Words", message))
+        self.assertEqual(helps, [game.call("Epithet_Skill", e) for e in (NUMBER[team.epithet], other)])
+        self.assertNotEqual(*helps)
+
+    def comes_back(self) -> tuple[Fight, int]:
+        """The fourth bout, against a captain whom the player spared in the first circuit, and their name"""
+        for seed in range(1, 80):
+            self.spares([])
+            name = self.ask(seed, 1, 0).name
+            self.spares([(name, "SNIPER")])
+            team = self.ask(seed, 4, 0)
+            if team.name == name and team.kind == "SCRATCH":
+                break
+        self.game.close()
+        self.game = game = Fight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(seed, "ROAD", 3)
+        game.wait(90)
+        self.spares([(name, "SNIPER")])
+        game.press("A", 5)
+        game.wait_for_turn()
+        game.animations_off()
+        return game, name
+
+    def test_b28_a_captain_who_is_back_spares_the_first_of_ours(self) -> None:
+        game, _ = self.comes_back()
+        game.write(game.place("gCrowd"), b"\0")  # no mercy from the crowd
+        for who, lives in (("kesh", True), ("orsa", False)):
+            game.set(who, health=0)
+            told = struct.pack("<2I2B2x", game.unit_address(who), game.unit_address("captain"), 0, 0)
+            game.write(SCRAP, told)
+            game.call("Tell_fall", SCRAP)
+            self.assertEqual(bool(game.read(SCRAP + 9, 1)[0]), lives, who)
+
+    def test_b28_a_captain_who_is_back_is_gone_once_finished(self) -> None:
+        for choice, gone in (("Finish them", True), ("Spare them", False)):
+            game, _ = self.comes_back()
+            for unit in game.units("red"):
+                if unit.person != constant("PID_CAPTAIN"):
+                    game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+            x, y = game.unit("orsa").at
+            spot = next(
+                s
+                for s in ((x + 1, y), (x, y + 1), (x - 1, y))
+                if game.terrain(*s) == game.terrain(x, y) and s not in {u.at for u in game.units()}
+            )
+            game.stand("captain", spot)
+            game.set("captain", health=1, defense=0, speed=0)
+            game.aim("orsa", (x, y), "captain")
+            game.dice("hit")
+            game.press("A", 30)
+            for _ in range(200):
+                if game.find_proc("sProc_Menu"):
+                    break
+                game.wait(5)
+            game.wait(20)
+            self.assertEqual(game.menu(), ["Finish them", "Spare them"])
+            game.choose(choice)
+            for _ in range(300):
+                if game.message == "BOUT_WON":
+                    break
+                game.wait(5)
+            game.wait(60)
+            self.assertEqual(game.message, "BOUT_WON")
+            job = game.read(game.place("gSpared") + 1, 1)[0]
+            self.assertEqual(bool(job & 0x80), gone, choice)
+            game.close()
+            self.setUp()
 
     def test_b55_the_second_captain_goes_wild_when_the_first_falls(self) -> None:
         game = self.fight("TWO_CAPTAINS")
