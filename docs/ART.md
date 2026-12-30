@@ -155,6 +155,17 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4b Bosses
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The Twins, the Favorite and the Old Champion | Plain class figures, and faces from the original | Faces and figures of their own. The Twins should look like twins |
+| Gates in the Butcher's Yard, and one that rattles | A grid in the floor, and the same grid with a red frame | A gate in the wall, with eyes behind it |
+| Hanging meat, and meat on the sand | A small red shape on a rail | A side of beef that swings, then lies there |
+| Mirrors | Pale squares, one pair with a gray frame and one with a golden one | Standing mirrors that show the sand in front of their pair |
+| Golden statues, and one that leans | A small gold figure | The Favorite's own likeness, and a fallen one |
+| The spotlight | A white dither over nine tiles | A round beam from above |
+| The Favorite's meter | A second plate beside ours, "FOE", red with "x2" at 4 | A plate in their colors with their face |
+| Beasts coming out, Twins getting up, going twice | A line of words and a sound | A moment of their own each |
+
 ## 4c Fighters and teams
 
 ## 4d Standard Bearer and Beastmaster

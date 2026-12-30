@@ -29,10 +29,10 @@ struct BossFight
 };
 
 static CONST_DATA struct BossFight sBosses[] = {
-    { BOSS_COLLECTOR, ARENA_TROPHY_HALL, { 155, 173, 0 } },
-    { BOSS_BEAST_PIT, ARENA_BUTCHERS_YARD, { 118, 0, 0 } },
-    { BOSS_TWINS, ARENA_HALL_OF_MIRRORS, { 0, 154, 152 } },
-    { BOSS_FAVORITE, ARENA_BIG_STAGE, { 0, 165, 163 } },
+    { BOSS_COLLECTOR, ARENA_TROPHY_HALL, { 135, 151, 0 } },
+    { BOSS_BEAST_PIT, ARENA_BUTCHERS_YARD, { 90, 0, 0 } },
+    { BOSS_TWINS, ARENA_HALL_OF_MIRRORS, { 0, 140, 125 } },
+    { BOSS_FAVORITE, ARENA_BIG_STAGE, { 0, 145, 125 } },
     { BOSS_OLD_CHAMPION, ARENA_MEMORY_LANE, { 0, 0, 160 } }, /* only their team's. Not dealt like the others */
 };
 

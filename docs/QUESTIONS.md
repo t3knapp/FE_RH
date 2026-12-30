@@ -321,6 +321,15 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | May a Warlord alone meet the Twins in the second big fight? | No, only the Collector or the Favorite | They win 45% there, against 59% for an ordinary big fight, and 1 in 5 of those fights never ends | Easy |
 | How strong is the Old Champion? | Twice the health and 6 more attack than they left with | As they left, a typical team beats them 95% of the time | Easy: two numbers |
 | Racing the Collector for weapons doesn't pay in the tests. Change it? | No, it stays as written | Sooner, more or stronger weapons didn't help. They work as bait instead, and a person may race better than the computer | Some work |
+| Where does the Favorite's meter say that they go twice? | A plate beside your roar turns red and says "x2" | The design lights up their name, but no name is on screen during a fight. The plate always is | Easy |
+| When is the Beast Pit? | Only in the first big fight, as in [BOSSES.md](arena/BOSSES.md) | The last pair, a Winged and a Horned one, belongs to it. So the first big fight is this or the Collector | Easy: one number to let it come later |
+| When does cut meat stop working? | When a beast has eaten it. Beasts that eat do nothing else that turn | The demo's rule. It is the one way to win a turn there | Easy |
+| Twins: whose weapon falls if someone down gets up and goes down again? | Only what they hold. A weapon nobody took goes back to their hand as they get up | Otherwise one Twin could arm your whole team | Easy |
+| Beat the Twins and they kneel. One choice or two? | One choice for the pair | [BOSSES.md](arena/BOSSES.md) says "as a pair" | Easy |
+| Who goes through a mirror? | Anyone, as a command. You may walk on after it, if you have steps left | Walking through by itself would surprise people | Some work |
+| Does the Old Champion bring every power they had? | Not yet. Ten second classes fight as you knew them. Shields, healing, Valkyrie and everything legendary don't | Each power needs rules for the rival's side. The gear, the class and the numbers are always theirs | Some work for each |
+| The Old Champion has no name in the box on screen | It says "Champion", with their class | Names are fixed when the game is built | Some work |
+| Who is the Old Champion until a run can be won and remembered? | Nobody. The boss never comes | The next piece remembers the last winning team | Comes with that piece |
 
 ## 4c Fighters and teams
 
