@@ -133,7 +133,7 @@ class Packs(unittest.TestCase):
 
 class Rolling(Packs):
     def test_b97_three_packs_with_two_or_three_things_of_their_own(self) -> None:
-        game = self.offers((SWORD,), (AXE, BOW), (ANIMA, STAFF))
+        game = self.offers((SWORD,), (AXE, BOW), (ANIMA, DARK, STAFF))  # nobody raises the dead: no Grave Candle
         seen: Counter[str] = Counter()
         third = 0
         for seed in range(120):

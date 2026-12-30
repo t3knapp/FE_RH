@@ -1,6 +1,7 @@
 /* The sure critical: a command below Attack, which offers only rivals who are off balance. It is Attack in
    everything else, and is paid for when the blow falls (Crowd_SeesStrike). */
 
+#include "charms.h"
 #include "crowd.h"
 #include "classes.h"
 #include "weapons.h"
@@ -30,6 +31,7 @@ void Crit_ListTargets(struct Unit * unit, int item)
     Old_MakeTargetListForWeapon(unit, item);
     Reach_Of(NULL);
     Power_RidesPast(unit); /* a Paladin's second attack isn't for the same rival */
+    Smoke_HidesTargets(unit, item);
 
     if (!gCrowd.sureCrit)
         return;

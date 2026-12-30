@@ -36,7 +36,7 @@ struct Ware
 extern CONST_DATA struct Ware gWares[];
 
 int Gear_KindOf(int item);
-int Gear_Room(int kind); /* how many of a kind one person carries */
+int Gear_RoomOf(struct Unit * unit, int kind); /* how many of a kind this one can carry */
 int Gear_Held(struct Unit * unit, int kind);
 void Gear_Tidy(void);
 int Gear_TakeSurplus(void); /* out of the hands of someone with more than they may carry. 0 if nobody has */

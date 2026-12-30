@@ -2,9 +2,11 @@
    gets a teammate back up, and the Mage Knight picks an element. */
 
 #include "powers.h"
+#include "charms.h"
 #include "deeds.h"
 #include "floor.h"
 #include "loot.h"
+#include "tricks.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bmio.h"
@@ -44,11 +46,6 @@ extern const struct MenuDef gUnitActionMenuDef;
 
 void ClearBg0Bg1(void);
 
-/* Not after an attack, and not after another trick */
-static bool IsFree(void)
-{
-    return !(gActiveUnit->state & (US_HAS_MOVED | US_CANTOING));
-}
 
 /* -------------------------------------------------------------------------------------------------- healing */
 
@@ -60,7 +57,7 @@ static bool ReachesWithHeal(struct Unit * by, struct Unit * unit)
     if (Power_Has(by, JOB_BISHOP))
         return RECT_DISTANCE(by->xPos, by->yPos, unit->xPos, unit->yPos) <= BISHOP_REACH;
 
-    return Is_Beside(by, unit->xPos, unit->yPos);
+    return Charm_Reaches(by, unit->xPos, unit->yPos);
 }
 
 static void ListForHeal(void)
@@ -138,7 +135,8 @@ static bool SomeoneHasRisen(void)
     return FALSE;
 }
 
-/* Somewhere to stand for whoever fell there: the same tile, or one beside it. */
+/* Somewhere to stand for whoever fell there: the same tile, or one beside it. Whoever raises them has walked, and isn't on
+   the map of units there yet. */
 static bool FindTile(struct Fighter * fallen, int * x, int * y)
 {
     static CONST_DATA s8 near[5][2] = { { 0, 0 }, { 0, 1 }, { 1, 0 }, { -1, 0 }, { 0, -1 } };
@@ -150,7 +148,7 @@ static bool FindTile(struct Fighter * fallen, int * x, int * y)
         *y = fallen->fellY - 1 + near[i][1];
 
         if (*x >= 0 && *y >= 0 && *x < gBmMapSize.x && *y < gBmMapSize.y && gBmMapUnit[*y][*x] == 0
-            && Floor_IsOpen(*x, *y))
+            && !(*x == gActiveUnit->xPos && *y == gActiveUnit->yPos) && Floor_IsOpen(*x, *y))
             return TRUE;
     }
 
@@ -238,7 +236,7 @@ static void DoRaise(ProcPtr proc, struct Unit * by, int number)
     CpuFill16(0, Fighter_Of(unit), sizeof(struct Fighter));
     gPowers.risen[(unit->index - 1) / 8] |= 1 << (unit->index - 1) % 8;
     FEATS(by)->raised = TRUE;
-    unit->curHP = (unit->maxHP + 1) / 2;
+    unit->curHP = Charm_RaisedHealth(by, unit, (unit->maxHP + 1) / 2);
     unit->state |= US_UNSELECTABLE; /* until our next turn */
     Rises(proc, unit);
 }
@@ -256,7 +254,7 @@ static void DoGetUp(ProcPtr proc, struct Unit * by, struct Unit * unit)
     unit->state &= ~(US_DEAD | US_HIDDEN | US_NOT_DEPLOYED);
     unit->xPos = x;
     unit->yPos = y;
-    unit->curHP = (unit->maxHP + 1) / 2;
+    unit->curHP = Charm_RaisedHealth(by, unit, (unit->maxHP + 1) / 2);
     Rises(proc, unit);
 }
 
@@ -294,7 +292,10 @@ void Powers_LayToRest(void)
 
 static void Picking_Begin(ProcPtr proc)
 {
-    StartUnitHpStatusInfoWindow(proc);
+    /* Only with somebody to show from the start: until then it draws whatever its memory held before. */
+    if (sCommand == DO_HEAL)
+        StartUnitHpStatusInfoWindow(proc);
+
     StartSubtitleHelp(proc, GetStringFromIndex(sCommand == DO_HEAL ? MSG_HEAL_WHO : sCommand == DO_RAISE ? MSG_RAISE_WHO
         : MSG_GET_UP_WHO));
 }
@@ -309,10 +310,8 @@ static u8 Picking_LookAt(ProcPtr proc, struct SelectTarget * target)
 {
     ChangeActiveUnitFacing(target->x, target->y);
 
-    if (target->uid != 0)
+    if (sCommand == DO_HEAL)
         RefreshUnitHpStatusInfoWindow(GetUnit(target->uid));
-    else
-        ClearBg0Bg1();
 
     return 0;
 }
@@ -328,7 +327,7 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
         sTarget = target->extra;
 
     PlaySoundEffect(SONG_AA);
-    gActionData.unitActionType = UNIT_ACTION_WAIT;
+    Trick_Costs();
 
     return TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_ENDFAST | TARGETSELECTION_ACTION_CLEARBGS;
 }
@@ -363,7 +362,7 @@ static u8 IfAnyone(void)
 
 static u8 CanHeal(const struct MenuItemDef * def, int number)
 {
-    if (!IsFree() || !Power_Has(gActiveUnit, JOB_SURGEON))
+    if (!Trick_IsOffered() || !Power_Has(gActiveUnit, JOB_SURGEON))
         return MENU_NOTSHOWN;
 
     ListForHeal();
@@ -378,7 +377,7 @@ static u8 ChooseHeal(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 CanRaise(const struct MenuItemDef * def, int number)
 {
-    if (!IsFree() || !Power_Has(gActiveUnit, JOB_NECROMANCER) || SomeoneHasRisen()
+    if (!Trick_IsOffered() || !Power_Has(gActiveUnit, JOB_NECROMANCER) || SomeoneHasRisen()
         || (FEATS(gActiveUnit)->raised && !Power_IsLegend(gActiveUnit, JOB_NECROMANCER)))
         return MENU_NOTSHOWN;
 
@@ -394,7 +393,7 @@ static u8 ChooseRaise(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 CanGetUp(const struct MenuItemDef * def, int number)
 {
-    if (!IsFree() || !Power_IsLegend(gActiveUnit, JOB_BISHOP) || FEATS(gActiveUnit)->mercy)
+    if (!Trick_IsOffered() || !Power_IsLegend(gActiveUnit, JOB_BISHOP) || FEATS(gActiveUnit)->mercy)
         return MENU_NOTSHOWN;
 
     ListFallen(FACTION_BLUE, BISHOP_REACH);
@@ -471,9 +470,10 @@ static u8 PickSecond(struct MenuProc * menu, struct MenuItemProc * item)
     return Open(&gUnitActionMenuDef);
 }
 
+/* No trick of its own, so also after a free one */
 static u8 CanChooseElement(const struct MenuItemDef * def, int number)
 {
-    return IsFree() && Power_Has(gActiveUnit, JOB_MAGE_KNIGHT) && !FEATS(Power_Keeper(gActiveUnit, JOB_MAGE_KNIGHT))->stormed ? MENU_ENABLED
+    return !(gActiveUnit->state & (US_HAS_MOVED | US_CANTOING)) && Power_Has(gActiveUnit, JOB_MAGE_KNIGHT) && !FEATS(Power_Keeper(gActiveUnit, JOB_MAGE_KNIGHT))->stormed ? MENU_ENABLED
         : MENU_NOTSHOWN;
 }
 

@@ -35,7 +35,7 @@
 #define ROW_LEFT (2 + ICON_WIDE)
 #define TITLE_WIDE 16
 #define ABOUT_WIDE 27
-#define SIDE_WIDE 8
+#define SIDE_WIDE 9 /* the last one lies on the frame, for the end of the longest names */
 
 #define FACE_TILE 0x270
 #define FACE_COLORS 2

@@ -81,7 +81,7 @@ So nobody is handed one. You give up a recruit, a lesson or a pack for it, or yo
 
 ## What happened to the older ones
 
-[BUILDS.md](BUILDS.md) had eight. Five are in packs, and Broken Chain is here in a smaller form: it gave +1 to every stat. **Lead Sandals and Butcher's Hook wait for shoving,** which is undecided.
+[BUILDS.md](BUILDS.md) had eight. Five are in packs, and Broken Chain is here in a smaller form: it gave +1 to every stat. **Lead Sandals and Butcher's Hook are out,** because nobody can be shoved ([QUESTIONS.md](../QUESTIONS.md)).
 
 ## Does it fit in the game?
 

@@ -6,19 +6,22 @@ FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
 now and then switches off. Every fourth fight has battle animations on. Of every seven, one is with an Enchanter and a
 Hexer, one a strong team's against the Collector, and four are in the arenas that move. Every second one gives the team
-pasts, names, practice and Chants, and two of every four classes, half of them legends. Needs a finished build.
+pasts, names, practice and Chants, and two of every four classes, half of them legends. Everyone carries a consumable
+and a charm. Needs a finished build.
 """
 
 import random
 import sys
+import tomllib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 from building import dress_up
 from fighting import Fight
 from test_classes import CLASSES, MATE, MATES, START, WEAPONS, job
 
-from game import DEAD, MOVED, constant, symbol
+from game import DEAD, MOVED, UNIT, constant, symbol
 
 GONE = DEAD | 0x1 | 0x8 | 0x20  # dead, hidden, not on the sand, carried
 MOST_TURNS = 25
@@ -38,7 +41,15 @@ LIKED = (
     "Element",
     "Let out",
     "Pull in",
+    "Item",
+    "Swap",
 )
+TABLES = Path(__file__).parent.parent / "tables"
+CONSUMABLES, CHARMS = (
+    {name: row["slot"] for name, row in tomllib.loads((TABLES / file).read_text())["item"].items()}
+    for file in ("consumables.toml", "charms.toml")
+)
+CONSUMABLES["VULNERARY"] = 0x6C  # the original's
 MOVING = "fire_lanes", "cistern", "lions_chain", "sinking_floor"
 FIGHTS = "first", "tricks", "collector", *MOVING
 
@@ -69,6 +80,7 @@ class Player:
             dress_up(self.game, self.dice)
         if seed % 4 > 1:
             self.classes()
+        self.fill_the_hands()
 
     def classes(self) -> None:
         """Everyone has promoted along a way of their own."""
@@ -87,8 +99,16 @@ class Player:
             mate = game.place("gRun") + MATES + (unit.slot - 1) * MATE
             game.write(mate + START, bytes([job(start["name"]), job(second), legend]))
 
+    def fill_the_hands(self) -> None:
+        for unit in self.game.units("blue"):
+            things = [self.dice.choice(list(CONSUMABLES.values())), self.dice.choice(list(CHARMS.values()))]
+            at = symbol("gUnitArrayBlue") + (unit.slot - 1) * UNIT + 30
+            for i, thing in enumerate(things, start=len(unit.items)):
+                if i < 5:
+                    self.game.write(at + 2 * i, bytes([thing, 1]))
+
     def over(self) -> bool:
-        return self.game.message.startswith("BOUT_")
+        return self.game.message.startswith("BOUT_") or self.game.message == "FREE"
 
     def look(self) -> None:
         """What must hold whenever it is our turn."""
@@ -219,6 +239,10 @@ class Player:
                 if game.find_proc("sProc_Menu"):
                     break
                 game.wait(5)
+            else:  # nobody can stand there, so they stay
+                mover = game.u32(symbol("gActiveUnit"))
+                game.point(*game.read(mover + 0x10, 2))
+                game.press("A", 40)
             if game.menu() == ["Wait"]:  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")

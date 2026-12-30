@@ -123,6 +123,15 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 3d Consumables and charms
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Charms and new consumables, in every list | Item pictures of the original that come closest | One small picture each |
+| Smoke | Two flat clouds a tile that Claude drew. One tile has only one when there is much smoke | Thicker smoke that rolls, still with everyone in it to be seen |
+| A Firebomb or a Powder Keg | The burst of flame of a fire trap on whoever it hits. Nothing flies | Something in the air, and a blast as wide as the red tiles |
+| Salts, Pure Water, Firewater, Bouquet, Hoplon Shield | The white glitter of Pure Water for all of them | One effect each. The Bouquet could be thrown to the stands |
+| Trading places | The two are simply there, with a sound | Two or three steps past each other |
+| The hop of the Rabbit's Foot | One plain step | A jump |
+
 ## 3e Pasts, Chants, epithets, mastery
 
 | What | Stand-in now | What it needs |

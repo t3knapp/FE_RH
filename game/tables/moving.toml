@@ -4,9 +4,9 @@
 FIRE_DAMAGE = 8 # in the first circuit. Harm_Now makes more of it later, and of the bite
 BITE_DAMAGE = 12
 SOAKED_DAMAGE = 3 # more from every hit, for whoever is in the water
-CHAIN_AT_FIRST = 2 # tiles that the lion reaches
-CHAIN_LEAST = 1
-CHAIN_MOST = 4
+LION_REACH = 2 # tiles that the lion reaches
+LION_REACH_LEAST = 1
+LION_REACH_MOST = 4
 
 # Slow to cross
 [terrain.WATER]

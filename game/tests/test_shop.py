@@ -4,6 +4,7 @@ import unittest
 
 from fighting import Fight
 from resting import Rest, all_rows, coins, hold, item, pick, rack, set_coins, wait_page, wait_past
+from test_consumables import PRICES
 
 from game import Game, symbol
 
@@ -40,7 +41,8 @@ class Buying(Shopping):
             with self.subTest(won=won):
                 rows = all_rows(self.shop(won, page="Buy"))
                 self.assertEqual(rows[4:], BASICS)
-                self.assertEqual(rows[3], "Elixir 10")
+                consumable, price = rows[3].rsplit(" ", 1)
+                self.assertEqual(int(price), PRICES[consumable])
                 self.assertTrue(all(int(row.split()[-1]) in CHEAPER for row in rows[:3]))
 
     def test_b53_what_the_bigger_shop_adds_is_no_basic(self) -> None:

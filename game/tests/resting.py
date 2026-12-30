@@ -7,6 +7,7 @@ from typing import Self
 from game import STEPS, TITLE, Game, constant, names
 
 LETTERS, ROWS = 48, 5
+TEXT = 8  # struct Text: where its next letter goes is byte 2, how many tiles it has byte 4
 
 
 @dataclass
@@ -35,6 +36,15 @@ def page(game: Game) -> Page | None:
         return None
     lines = [data[4 + i * LETTERS :][:LETTERS].split(b"\0")[0].decode("ascii") for i in range(13)]
     return Page(at, count, lines[0], lines[1 : 1 + min(ROWS, count)], lines[6:8], lines[8:], top)
+
+
+def too_long(game: Game) -> list[str]:
+    """The lines whose words run out of their room. The rest of such a line is drawn over the letters of other lines."""
+    seen = page(game)
+    texts = game.read(game.place("sTexts"), 13 * TEXT)
+    over = [i for i in range(13) if texts[i * TEXT + 2] > texts[i * TEXT + 4] * 8]
+    lines = [seen.title, *(seen.rows + [""] * ROWS)[:ROWS], *seen.about, *seen.beside] if seen else []
+    return [lines[i] for i in over if lines]
 
 
 def wait_page(game: Game, title: str = "") -> Page:

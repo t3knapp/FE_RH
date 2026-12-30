@@ -1,6 +1,7 @@
 /* Who everyone was before the chains. docs/arena/PAST_LIVES.md has the rules, pasts.h what others can ask. */
 
 #include "pasts.h"
+#include "weapons.h"
 #include "builds.h"
 #include "crowd.h"
 #include "extra.h"
@@ -254,20 +255,6 @@ static void AxeGoesOn(struct Strike * strike)
     Extra_Splash(strike->from, strike->to->xPos, strike->to->yPos, half > left ? half : left);
 }
 
-/* Not a captain's, nor what can't be taken away. */
-static bool KnockLoose(struct Unit * unit)
-{
-    int item = GetUnitEquippedWeapon(unit);
-
-    if (!Build_IsUp(unit) || item == 0 || (GetItemAttributes(item) & IA_UNBREAKABLE) || Captain_Is(unit)
-        || !Sand_DropBeside(unit->xPos, unit->yPos, item, FROM_FALLEN, 0))
-        return FALSE;
-
-    UnitRemoveItem(unit, GetUnitEquippedWeaponSlot(unit));
-    Fighter_Of(unit)->disarmed = TRUE;
-    return TRUE;
-}
-
 /* For a Performer, on our own turn, each once a bout for the whole team */
 static void Applaud(struct Unit * unit, int first)
 {
@@ -308,7 +295,7 @@ void Pasts_SeeStrike(struct Strike * strike)
         Applaud(strike->from, FIRST_CRITICAL);
 
     if (strike->crit && kind == ITYPE_SWORD && Past_IsBig(PAST_DUELIST) && !(gPasts.used & KNOCKED_LOOSE)
-        && KnockLoose(strike->to))
+        && Weapon_KnockLoose(strike->to))
         gPasts.used |= KNOCKED_LOOSE;
 }
 

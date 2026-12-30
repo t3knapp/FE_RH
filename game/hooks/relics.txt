@@ -4,5 +4,6 @@ listen strike Wind_SeesStrike
 listen blow Relics_ChangeBlow
 listen bout_begin Relics_BoutBegins 10
 listen acted Wind_Blows 90 # last: the player chooses
-wrap TryMakeCantoUnit Wind_Carries
+listen goes_on Wind_Carries 40
+listen past_counts Vidofnir_Counts
 unit_command gAllInCommand 12

@@ -2,6 +2,7 @@
 
 #include "weapons.h"
 #include "relics.h"
+#include "charms.h"
 #include "trouble.h"
 #include "crowd.h"
 #include "loot.h"
@@ -213,6 +214,13 @@ void Weapons_Paid(ProcPtr proc)
     sOwed[0] = sOwed[1] = 0;
 }
 
+/* A Show-Off pays for the first one felled in a turn */
+s8 Weapon_ShowsOff(struct Strike * strike)
+{
+    return IsShowOff(strike->item) && strike->felled && !strike->hittingBack && !strike->paidCrit && !gArms.showedOff
+        && UNIT_FACTION(strike->from) == FACTION_BLUE;
+}
+
 void Weapons_SeeStrike(struct Strike * strike)
 {
     if (!strike->landed)
@@ -225,8 +233,7 @@ void Weapons_SeeStrike(struct Strike * strike)
     if (Slows(strike->item))
         Fighter_Of(strike->to)->slowed = SLOWED_TURNS + (gPlaySt.faction == UNIT_FACTION(strike->to));
 
-    if (IsShowOff(strike->item) && strike->felled && !strike->hittingBack && !strike->paidCrit && !gArms.showedOff
-        && UNIT_FACTION(strike->from) == FACTION_BLUE)
+    if (Weapon_ShowsOff(strike))
     {
         gArms.showedOff = TRUE;
         Crowd_Cheer(1);
@@ -302,7 +309,7 @@ s8 Weapon_KnockLoose(struct Unit * unit)
 {
     int slot = GetUnitEquippedWeaponSlot(unit);
 
-    if (UNIT_FACTION(unit) != FACTION_RED || Captain_Is(unit) || Fighter_Of(unit)->disarmed || slot < 0
+    if (UNIT_FACTION(unit) != FACTION_RED || unit->curHP == 0 || Captain_Is(unit) || Fighter_Of(unit)->disarmed || slot < 0
         || Relic_Is(unit->items[slot]))
         return FALSE;
 
@@ -353,8 +360,7 @@ static void AddTroubled(struct Unit * unit)
 void Weapons_ListTroubled(struct Unit * unit)
 {
     gSubjectUnit = unit;
-    BmMapFill(gBmMapRange, 0);
-    ForEachAdjacentUnit(unit->xPos, unit->yPos, AddTroubled);
+    Charm_ForEachBeside(unit, AddTroubled);
 }
 
 void Weapons_Restore(ProcPtr proc)

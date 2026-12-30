@@ -215,7 +215,7 @@ int Moving_Damage(struct Unit * unit)
 void Moving_BoutBegins(void * nothing)
 {
     sActed = 0;
-    sChain = CHAIN_AT_FIRST;
+    sChain = LION_REACH;
 
     if (Moving_Kind() == MOVES_NOT)
         return;
@@ -288,12 +288,12 @@ static u8 CanTurn(int most)
 
 static u8 CanLetOut(const struct MenuItemDef * def, int number)
 {
-    return CanTurn(CHAIN_MOST);
+    return CanTurn(LION_REACH_MOST);
 }
 
 static u8 CanPullIn(const struct MenuItemDef * def, int number)
 {
-    return CanTurn(CHAIN_LEAST);
+    return CanTurn(LION_REACH_LEAST);
 }
 
 static u8 Turn(int by)
