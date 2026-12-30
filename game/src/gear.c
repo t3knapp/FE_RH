@@ -284,6 +284,13 @@ int Gear_Price(int item)
     return Gear_KindOf(item) == GEAR_WEAPON ? price : (price + 1) / 2;
 }
 
+bool Gear_IsForSale(int item)
+{
+    int tier = Gear_TierOf(item);
+
+    return item != 0 && !Is_Claw(item) && Gear_KindOf(item) == GEAR_WEAPON && tier > TIER_NONE && tier < TIER_RELIC;
+}
+
 int Gear_MendPrice(int item)
 {
     if (Gear_KindOf(item) != GEAR_WEAPON || (GetItemAttributes(item) & IA_UNBREAKABLE)

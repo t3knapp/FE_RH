@@ -47,6 +47,9 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
 void Floor_ShowHurt(struct Unit * unit, int damage);
 void Floor_HurtShown(void);
 
+/* Whether what was marked is still coming down. Something else may wait for it */
+bool Floor_IsFalling(void);
+
 /* A unit from the number we wrote down, or NULL if they are gone. */
 struct Unit * Floor_Whose(int index);
 

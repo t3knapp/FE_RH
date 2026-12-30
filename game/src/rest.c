@@ -5,6 +5,8 @@
 #include "run.h"
 #include "chants.h"
 #include "houses.h"
+#include "patrons.h"
+#include "quarters.h"
 #include "fontgrp.h"
 
 RUN_DATA struct Rest gRest = { 0 };
@@ -34,11 +36,26 @@ void Rest_Look(void)
     gRest.after = gRun.won;
 }
 
-/* A win pays the circuit's purse, and a coin for each point of roar left. The last one pays in freedom. */
-void Rest_Purse(void)
+static int Purse(void)
 {
     static CONST_DATA u8 purses[] = { PURSE_1, PURSE_2, PURSE_3 };
 
+    return purses[CIRCUIT_OF(gRun.won) - 1];
+}
+
+static int RoarPays(void)
+{
+    return gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+}
+
+int Rest_WinPays(void)
+{
+    return Purse() + RoarPays();
+}
+
+/* A win pays the circuit's purse, and a coin for each point of roar left. The last one pays in freedom. */
+void Rest_Purse(void)
+{
     int purse, roar;
 
     Pay_Is(0, 0);
@@ -46,8 +63,8 @@ void Rest_Purse(void)
     if (gRun.won >= BOUTS)
         return;
 
-    purse = purses[CIRCUIT_OF(gRun.won) - 1];
-    roar = gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    purse = Purse();
+    roar = RoarPays();
     gRun.coins += purse + roar;
     Pay_Is(purse, roar);
 }
@@ -58,12 +75,40 @@ enum
     TRAIN,
     PATCH_UP,
     LET_GO, /* free, and only for a Warlord */
+    POSTS,  /* free, once a run, with those quarters */
     ACTIONS,
 };
 
+static bool IsThere(int action)
+{
+    return action == LET_GO ? gRun.house == HOUSE_WARLORD && Team_Size() > 1
+        : action == POSTS ? Quarters_Have(QUARTERS_POSTS) && Train_IsPossible() : TRUE;
+}
+
 static int Rest_Count(void)
 {
-    return gRun.house == HOUSE_WARLORD && Team_Size() > 1 ? ACTIONS : ACTIONS - 1;
+    int i, count = 0;
+
+    for (i = 0; i < ACTIONS; i++)
+        count += IsThere(i);
+
+    return count;
+}
+
+/* Which one the row-th is */
+static int ActionAt(int row)
+{
+    int i;
+
+    for (i = 0; !IsThere(i) || row-- != 0; i++)
+        ;
+
+    return i;
+}
+
+static bool IsRefused(int action)
+{
+    return (action == TRAIN && !Train_IsPossible()) || (action == PATCH_UP && Deal_ForbidsPatching());
 }
 
 static bool SomeoneIsHurt(void)
@@ -79,22 +124,24 @@ static bool SomeoneIsHurt(void)
 
 static void Rest_Row(int row)
 {
-    static CONST_DATA u16 names[ACTIONS] = { MSG_REST_RECRUIT, MSG_REST_TRAIN, MSG_REST_PATCH, MSG_REST_LET_GO };
+    static CONST_DATA u16 names[ACTIONS] = { MSG_REST_RECRUIT, MSG_REST_TRAIN, MSG_REST_PATCH, MSG_REST_LET_GO,
+        MSG_QUARTERS_POSTS };
+    int action = ActionAt(row);
 
-    if (row == TRAIN && !Train_IsPossible())
+    if (IsRefused(action))
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
 
-    Say(names[row]);
+    Say(names[action]);
 }
 
 static void Rest_About(int row)
 {
-    switch (row)
+    switch (ActionAt(row))
     {
     case RECRUIT:
         Say(MSG_REST_RECRUIT_HELP);
         SayLine(1);
-        Say(Team_Size() < FIGHT_MOST ? MSG_REST_RECRUIT_ROOM : MSG_REST_RECRUIT_FULL);
+        Say(Team_Size() < Team_Room() ? MSG_REST_RECRUIT_ROOM : MSG_REST_RECRUIT_FULL);
         break;
 
     case TRAIN:
@@ -106,7 +153,14 @@ static void Rest_About(int row)
     case PATCH_UP:
         Say(MSG_REST_PATCH_HELP);
         SayLine(1);
-        Say(SomeoneIsHurt() ? MSG_REST_PATCH_HURT : MSG_REST_PATCH_FINE);
+        Say(Deal_ForbidsPatching() ? MSG_REST_PATCH_FORBIDDEN
+            : SomeoneIsHurt() ? MSG_REST_PATCH_HURT : MSG_REST_PATCH_FINE);
+        break;
+
+    case POSTS:
+        Say(MSG_QUARTERS_POSTS_HERE);
+        SayLine(1);
+        Say(MSG_REST_TRAIN_LIMIT);
         break;
 
     case LET_GO:
@@ -137,7 +191,7 @@ static void Rest_Beside(int row)
 
 static CONST_DATA struct Page sPageHealth;
 
-static void PatchUp(void)
+void Rest_PatchUp(void)
 {
     int i;
 
@@ -150,18 +204,27 @@ static void PatchUp(void)
 
 static int Rest_Pick(ProcPtr proc, int row)
 {
-    if (row == TRAIN && !Train_IsPossible())
+    int action = ActionAt(row);
+
+    if (IsRefused(action))
         return PAGE_REFUSES;
 
-    if (row == LET_GO)
+    if (action == LET_GO)
     {
         Recruit_LetGo(proc);
         return PAGE_STAYS;
     }
 
+    if (action == POSTS)
+    {
+        gQuarters.used = TRUE;
+        Train_Open(100, 1, proc);
+        return PAGE_STAYS;
+    }
+
     gRest.done |= DONE_ACTION;
 
-    switch (row)
+    switch (action)
     {
     case RECRUIT:
         Recruit_Open(FOR_ACTION, proc);
@@ -172,7 +235,7 @@ static int Rest_Pick(ProcPtr proc, int row)
         break;
 
     case PATCH_UP:
-        PatchUp();
+        Rest_PatchUp();
         Run_Save();
         Page_Open(&sPageHealth, proc);
         break;
@@ -230,14 +293,31 @@ static CONST_DATA struct Page sPageHealth = {
     .back = Page_CloseAlways,
 };
 
+/* What was on when the game was switched off */
+static void Rest_GoesOn(ProcPtr proc)
+{
+    if (gRest.lessonPeople != 0)
+        Train_OpenAgain(proc);
+    else if (gRest.madeFor != FOR_NONE)
+        Recruit_OpenAgain(proc);
+}
+
+static void Rest_Asks(ProcPtr proc)
+{
+    if (!(gRest.done & DONE_ACTION))
+        Page_Open(&sPageRest, proc);
+}
+
+static CONST_DATA struct ProcCmd sProc_Rest[] = {
+    PROC_CALL(Rest_GoesOn),
+    PROC_YIELD,
+    PROC_CALL(Rest_Asks),
+    PROC_YIELD,
+    PROC_END,
+};
+
 void Rest_Open(ProcPtr parent)
 {
     Rest_Look();
-
-    if (gRest.lessonPeople != 0)
-        Train_OpenAgain(parent);
-    else if (gRest.madeFor != FOR_NONE)
-        Recruit_OpenAgain(parent);
-    else if (!(gRest.done & DONE_ACTION))
-        Page_Open(&sPageRest, parent);
+    Proc_StartBlocking(sProc_Rest, parent);
 }

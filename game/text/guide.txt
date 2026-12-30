@@ -473,6 +473,34 @@ Level 9
 With two names, one of the two
 powers becomes a legend's.
 
+## RULE_PATRONS
+Patrons
+
+## RULE_PATRONS_ABOUT
+Someone rich may offer a deal
+before a bout. You can say no.
+
+## RULE_PATRONS_1
+Keep your word
+
+## RULE_PATRONS_1_ABOUT
+They pay after the bout. Two kept
+promises, and they offer more.
+
+## RULE_PATRONS_2
+Break it
+
+## RULE_PATRONS_2_ABOUT
+You pay as agreed. They won't come
+back in this run.
+
+## RULE_PATRONS_3
+Read it again
+
+## RULE_PATRONS_3_ABOUT
+"Deal" in this menu has the terms
+during a bout.
+
 ## RULE_POWERS
 What each class can do
 

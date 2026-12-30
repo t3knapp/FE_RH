@@ -4,12 +4,15 @@
 #include "road.h"
 #include "beasts.h"
 #include "captains.h"
+#include "patrons.h"
+#include "quarters.h"
 #include "bmitem.h"
 
 #define ROAD_STOPS 6 /* without the big one */
 #define FIRST_ROUND 3
 #define SCRATCH_STOPS 2 /* in each circuit */
 #define FROM_NOWHERE(to) (5 - (to)) /* the one stop of the first round without a road to it, see ROAD_LEADS */
+#define FAR_FROM_RESTS 0x100 /* so that these dice are nobody else's */
 #define COUNT(list) ((int) (sizeof(list) / sizeof(*(list))))
 
 static CONST_DATA u8 sArenas[] = {
@@ -343,6 +346,12 @@ void Road_Here(struct Stop * stop)
         stop->prize = gRun.named;
 }
 
+bool Road_NeedsFriend(int place)
+{
+    return gRun.won % BOUTS_A_CIRCUIT == 1 && place >= FIRST_ROUND && place < STOP_BIG && !ROAD_LEADS(gRun.round1, place)
+        && Quarters_Have(QUARTERS_FRIEND);
+}
+
 bool Road_IsOpen(int place)
 {
     switch (gRun.won % BOUTS_A_CIRCUIT)
@@ -351,7 +360,7 @@ bool Road_IsOpen(int place)
         return place < FIRST_ROUND;
 
     case 1:
-        return place >= FIRST_ROUND && place < STOP_BIG && ROAD_LEADS(gRun.round1, place);
+        return place >= FIRST_ROUND && place < STOP_BIG && (ROAD_LEADS(gRun.round1, place) || Road_NeedsFriend(place));
 
     default:
         return place == STOP_BIG;
@@ -710,6 +719,21 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         Fit(muster, &making, UsualCount(muster));
 
     Tell_muster(muster);
+}
+
+void Road_MakeOneMore(struct Spawn * spawn, int bout, bool isBeast)
+{
+    struct Dice dice;
+    struct Making making;
+
+    making.bout = bout;
+    making.strength = sStrength[bout - 1] * (isBeast ? 100 : EXTRA_RIVAL) / 100;
+    making.health = 100;
+    making.type = TEAM_SCRATCH;
+
+    Dice_Start(&dice, ROLL_PATRON, FAR_FROM_RESTS + bout);
+    MakeRival(&dice, spawn, &making,
+        &sKinds[isBeast ? KIND_HOUND + Dice_Roll(&dice, KINDS - KIND_HOUND) : Dice_Roll(&dice, KIND_HEAVY + 1)], FALSE);
 }
 
 CONST_DATA struct RoadWords gRoadWords = {

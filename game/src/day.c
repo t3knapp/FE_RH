@@ -4,6 +4,8 @@
 #include "road.h"
 #include "classes.h"
 #include "crowd.h"
+#include "patrons.h"
+#include "quarters.h"
 #include "unlocks.h"
 #include "bm.h"
 #include "bmio.h"
@@ -42,12 +44,20 @@ static void Day_Open(ProcPtr proc)
             Start_Chant(proc);
         break;
 
+    case STEP_QUARTERS:
+        Quarters_Open(proc);
+        break;
+
     case STEP_WON:
         Team_Settle();
         break;
 
     case STEP_LEVEL:
         Rest_Level(proc);
+        break;
+
+    case STEP_DEAL:
+        Patron_Pays(proc);
         break;
 
     case STEP_REWARD:
@@ -64,12 +74,17 @@ static void Day_Open(ProcPtr proc)
 
     case STEP_ROAD:
         gRun.named = PRIZE_NONE;
+        Patron_Forget();
         Road_Open(proc);
         break;
 
     case STEP_NAME:
         if (gRun.stop == STOP_BIG && gRun.won + 1 < BOUTS)
             Reward_Name(proc);
+        break;
+
+    case STEP_PATRON:
+        Patron_Open(proc);
         break;
     }
 }
@@ -99,7 +114,7 @@ static void Day_Next(ProcPtr proc)
     if (gRun.step == STEP_READY)
         return;
 
-    gRun.step = gRun.step == STEP_CHANT ? STEP_ROAD : gRun.step + 1;
+    gRun.step = gRun.step == STEP_QUARTERS ? STEP_ROAD : gRun.step + 1;
     Run_Save();
 
     if (gRun.step != STEP_READY)

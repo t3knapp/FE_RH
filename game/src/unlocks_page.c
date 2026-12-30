@@ -56,6 +56,10 @@ static void SayLocked(const struct Lock * lock)
     case LOCK_LEGENDS:
         Say(MSG_UNLOCKS_LEGENDS);
         break;
+
+    case LOCK_QUARTERS:
+        Say(MSG_UNLOCKS_QUARTERS);
+        break;
     }
 }
 
@@ -115,6 +119,13 @@ static void SayOpenerRow(int opener)
         SayLockedAndKind(lock);
     else
         Say(MSG_UNLOCKS_LATER);
+
+    /* A step of the bar says what else it opens below. A challenge says there what has to be done */
+    if (opener > BAR_STEPS && OpenedBy(opener, 1) != NULL)
+    {
+        Say(MSG_UNLOCKS_AND);
+        SayLocked(OpenedBy(opener, 1));
+    }
 
     SayAt(FAR_RIGHT);
 
@@ -301,6 +312,7 @@ static void News_About(int row)
         [LOCK_BEAST] = MSG_UNLOCKED_BEAST,
         [LOCK_PERSON] = MSG_UNLOCKED_PERSON,
         [LOCK_LEGENDS] = MSG_UNLOCKED_LEGENDS,
+        [LOCK_QUARTERS] = MSG_UNLOCKED_QUARTERS,
     };
     const struct Lock * lock;
 

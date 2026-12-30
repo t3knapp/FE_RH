@@ -4,6 +4,7 @@
 #include "road.h"
 #include "classes.h"
 #include "deeds.h"
+#include "quarters.h"
 #include "bm.h"
 #include "bmio.h"
 #include "chapterdata.h"
@@ -137,8 +138,15 @@ static void Box_Draw(void)
 
     /* Only the words at the top stay as they are */
     ResetTextFont();
-    Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
-    Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 1, 0), DANGER_X - 2, 1, 0);
+
+    if (Road_NeedsFriend(gRoadMap.at))
+        Say(1, 0, TEXT_COLOR_SYSTEM_GREEN, MSG_ROAD_FRIEND);
+    else
+    {
+        Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
+        Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
+    }
 
     gRoadGoal = stop->kind == BOUT_CAPTAIN ? MSG_ROAD_GOAL_CAPTAIN : MSG_ROAD_GOAL_ALL;
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, DANGER_X, 0), 29 - DANGER_X, 1, 0);
@@ -201,8 +209,8 @@ static bool IsWay(int from, int to)
 {
     int round = gRun.won % BOUTS_A_CIRCUIT;
 
-    if (to != STOP_BIG && !ROAD_LEADS(from, to))
-        return FALSE;
+    if (to != STOP_BIG && !ROAD_LEADS(from, to)) /* unless a friend helps, or did */
+        return from == gRun.round1 && (Road_NeedsFriend(to) || (round == 2 && to == gRun.round2));
 
     if (COLUMN_OF(from) == 0)
         return round == 0 || (from == gRun.round1 && (round == 1 || to == gRun.round2));
@@ -281,7 +289,7 @@ static void Road_Draw(ProcPtr proc)
 
     DrawUiFrame2(0, BOX_TOP, 30, BOX_HIGH, 0);
 
-    for (i = 0; !Road_IsOpen(i); i++)
+    for (i = 0; !Road_IsOpen(i) || Road_NeedsFriend(i); i++)
         ;
 
     LookAt(i);
@@ -338,6 +346,8 @@ static void Road_Choose(struct RoadProc * proc)
             int round = gRun.won % BOUTS_A_CIRCUIT;
 
             PlaySoundEffect(SONG_SE_SYS_WINDOW_SELECT1);
+            if (Road_NeedsFriend(to))
+                gQuarters.used = TRUE;
             gRun.stop = to;
             if (round == 0)
                 gRun.round1 = to;

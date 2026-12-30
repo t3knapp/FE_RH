@@ -47,6 +47,7 @@ bool Gear_TeamCanUse(int item);
 
 int Gear_TierOf(int item);
 int Gear_Price(int item);
+bool Gear_IsForSale(int item); /* a weapon that has a price: no relic, no training weapon and no claws */
 int Gear_MendPrice(int item); /* 0 if nothing is worn */
 u16 * Gear_Worn(int row);
 struct Unit * Gear_WornBy(int row); /* who carries it, or NULL for the rack */

@@ -4,6 +4,7 @@
 #include "classes.h"
 #include "builds.h"
 #include "page.h"
+#include "patrons.h"
 #include "power_words.h"
 #include "bm.h"
 #include "bmudisp.h"
@@ -120,6 +121,12 @@ static CONST_DATA struct Topic sGrowth[] = {
     { MSG_RULE_GROWTH_3, MSG_RULE_GROWTH_3_ABOUT },
 };
 
+static CONST_DATA struct Topic sPatrons[] = {
+    { MSG_RULE_PATRONS_1, MSG_RULE_PATRONS_1_ABOUT },
+    { MSG_RULE_PATRONS_2, MSG_RULE_PATRONS_2_ABOUT },
+    { MSG_RULE_PATRONS_3, MSG_RULE_PATRONS_3_ABOUT },
+};
+
 static CONST_DATA struct Rule sRules[] = {
     { MSG_RULE_ROAR, MSG_RULE_ROAR_ABOUT, ARRAY_COUNT(sRoar), sRoar },
     { MSG_RULE_SPEND, MSG_RULE_SPEND_ABOUT, ARRAY_COUNT(sSpend), sSpend },
@@ -135,6 +142,7 @@ static CONST_DATA struct Rule sRules[] = {
     { MSG_RULE_BOUTS, MSG_RULE_BOUTS_ABOUT, ARRAY_COUNT(sBouts), sBouts },
     { MSG_RULE_NAMES, MSG_RULE_NAMES_ABOUT, ARRAY_COUNT(sNames), sNames },
     { MSG_RULE_GROWTH, MSG_RULE_GROWTH_ABOUT, ARRAY_COUNT(sGrowth), sGrowth },
+    { MSG_RULE_PATRONS, MSG_RULE_PATRONS_ABOUT, ARRAY_COUNT(sPatrons), sPatrons },
     { MSG_RULE_POWERS, MSG_RULE_POWERS_ABOUT, 28, NULL },
 };
 
@@ -245,6 +253,7 @@ static CONST_DATA struct MenuItemDef sGuideRows[] = {
     { .name = " Rules", .helpMsgId = MSG_RULES_HELP, .isAvailable = MenuAlwaysEnabled, .onSelected = Rules_Chosen },
     { .name = " Classes", .helpMsgId = MSG_AHEAD_HELP, .isAvailable = Ahead_IsAvailable, .onSelected = Ahead_Chosen },
     { .name = " Team", .helpMsgId = MSG_TEAM_HELP, .isAvailable = MenuAlwaysEnabled, .onSelected = Team_Chosen },
+    { .name = " Deal", .helpMsgId = MSG_DEAL_HELP, .isAvailable = Deal_IsAvailable, .onSelected = Deal_Chosen },
     { 0 },
 };
 

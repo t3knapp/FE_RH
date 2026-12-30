@@ -371,10 +371,10 @@ class Physician(PatronTest):
     def go_to_rest(self, game: Bargain) -> None:
         for _ in range(60):
             seen = page(game)
-            if game.step == "REST" and seen:
+            if game.step == "REST" and seen and "Time for" in seen.title:
                 return
             if seen:
-                last = next((r for r in seen.rows if "everyone" in r and "lesson" not in r), "")
+                last = next((r for r in seen.rows if r == "Leave it behind"), "")
                 pick(game, last) if last else game.press("A", 8)
             game.wait(8)
         raise AssertionError("never came to the rest")

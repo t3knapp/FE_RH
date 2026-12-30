@@ -1,6 +1,7 @@
 /* The run and its dice. */
 
 #include "run.h"
+#include "quarters.h"
 #include "bmsave.h"
 #include "bm.h"
 
@@ -53,7 +54,7 @@ void Run_FillArena(void)
 {
     struct Muster muster;
     const struct Starts * starts = gStarts;
-    int i;
+    int i, placed = 0;
 
     gRun.step = STEP_FIGHT;
 
@@ -65,18 +66,19 @@ void Run_FillArena(void)
         struct Unit * unit = Team_Get(i);
         struct Mate * mate = Team_Mate(unit);
 
-        if (i >= FIGHT_MOST)
+        if (!Bench_Stands(i))
             continue;
 
         if (mate->hurt)
         {
-            unit->curHP = (unit->maxHP + 1) / 2;
+            unit->curHP = Quarters_Are(QUARTERS_COT) ? unit->maxHP : (unit->maxHP + 1) / 2;
             mate->hurt = FALSE; /* for this bout only, unless they fall in it (B10) */
         }
 
         unit->state = 0;
-        unit->xPos = starts->blue[i][0];
-        unit->yPos = starts->blue[i][1];
+        unit->xPos = starts->blue[placed][0];
+        unit->yPos = starts->blue[placed][1];
+        placed++;
     }
 
     Road_Muster(&muster, gRun.won + 1, gRun.stop);
@@ -92,7 +94,7 @@ void Run_FillArena(void)
     }
 }
 
-/* The original puts everybody on the sand once a bout has opened. A fifth on the team watches, or they would count
+/* The original puts everybody on the sand once a bout has opened. Whoever sits out watches, or they would count
    as someone who can still fight. */
 void Run_BenchTheRest(void)
 {
@@ -101,8 +103,9 @@ void Run_BenchTheRest(void)
     Old_UndeployEveryone();
 
     if (gBout.fight == FIGHT_OF_RUN)
-        for (i = FIGHT_MOST; i < gRun.size; i++)
-            Team_Get(i)->state |= US_HIDDEN | US_NOT_DEPLOYED;
+        for (i = 0; i < gRun.size; i++)
+            if (!Bench_Stands(i))
+                Team_Get(i)->state |= US_HIDDEN | US_NOT_DEPLOYED;
 }
 
 bool Run_IsLast(void)

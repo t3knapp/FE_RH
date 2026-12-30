@@ -10,12 +10,26 @@
 #include "mastery.h"
 #include "page.h"
 #include "pasts.h"
+#include "patrons.h"
+#include "quarters.h"
 #include "quirks.h"
 #include "run.h"
 #include "bmitem.h"
 #include "fontgrp.h"
 
-#define ROLLED ARRAY_COUNT(gRest.recruits)
+#define USUAL ARRAY_COUNT(gRest.recruits)
+
+/* The Animal Trader brings a fourth, once */
+static int Rolled(void)
+{
+    return USUAL + (gDeal.fourth != 0);
+}
+
+/* PID_ of the row-th, with HAS_JOINED once they did */
+static u8 * RolledAt(int row)
+{
+    return row < USUAL ? &gRest.recruits[row] : &gDeal.fourth;
+}
 
 /* Everyone who was on the team in some bout, a bit for each place in Team_Roster. Someone who died or left does not
    turn up again while there are others. */
@@ -74,8 +88,8 @@ static struct Unit * Meet(int row)
     int i;
 
     CpuFill16(0, unit, sizeof(*unit));
-    unit->pCharacterData = GetCharacterData(gRest.recruits[row]);
-    unit->pClassData = job = GetClassData(StartJob(gRest.recruits[row]));
+    unit->pCharacterData = GetCharacterData(*RolledAt(row));
+    unit->pClassData = job = GetClassData(StartJob(*RolledAt(row)));
     unit->level = 1;
     unit->maxHP = job->baseHP;
     unit->pow = job->basePow;
@@ -94,17 +108,17 @@ static struct Unit * Meet(int row)
 
 static bool HasJoined(int row)
 {
-    return (gRest.recruits[row] & HAS_JOINED) != 0;
+    return (*RolledAt(row) & HAS_JOINED) != 0;
 }
 
 static bool IsRecruit(int row)
 {
-    return row < ROLLED;
+    return row < Rolled();
 }
 
 static int Recruit_Count(void)
 {
-    return ROLLED + 1;
+    return Rolled() + 1;
 }
 
 static void Recruit_Row(int row)
@@ -116,7 +130,7 @@ static void Recruit_Row(int row)
     else if (HasJoined(row))
     {
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        Say(GetCharacterData(gRest.recruits[row] & ~HAS_JOINED)->nameTextId);
+        Say(GetCharacterData(*RolledAt(row) & ~HAS_JOINED)->nameTextId);
         SayAt(48);
         Say(MSG_RECRUIT_IS_IN);
     }
@@ -150,7 +164,7 @@ static void Recruit_About(int row)
     else
         Level_SayStats(unit);
     SayLine(2);
-    Quirk_Say(gRest.recruits[row]);
+    Quirk_Say(*RolledAt(row));
     SayLine(1);
     if (sRecruitMate.second != 0) /* two class names don't fit in the row */
     {
@@ -158,7 +172,7 @@ static void Recruit_About(int row)
         Say(GetClassData(sRecruitMate.second)->nameTextId);
         Say(MSG_RECRUIT_ALSO_STOP);
     }
-    SayPasts(gRest.recruits[row]);
+    SayPasts(*RolledAt(row));
 }
 
 static void Recruit_Beside(int row)
@@ -183,7 +197,7 @@ SCRATCH_DATA static u8 sPicked = 0; /* the row of who joins, or NOBODY */
 
 static void Joins(int row)
 {
-    int person = gRest.recruits[row];
+    int person = *RolledAt(row);
     struct Spared * spared = Spared_Of(person);
     struct Unit * unit = Team_Add(person, StartJob(person));
     const struct ClassData * before = unit->pClassData;
@@ -198,7 +212,7 @@ static void Joins(int row)
         spared->job |= SPARED_GONE;
     }
 
-    gRest.recruits[row] |= HAS_JOINED;
+    *RolledAt(row) |= HAS_JOINED;
     Run_Save();
 }
 
@@ -277,7 +291,7 @@ static int Recruit_Pick(ProcPtr proc, int row)
     if (HasJoined(row))
         return PAGE_REFUSES;
 
-    if (Team_Size() < FIGHT_MOST)
+    if (Team_Size() < Team_Room())
         Joins(row);
     else
     {
@@ -310,9 +324,9 @@ static bool IsRolled(int place, bool alike)
     int i, j, size;
     const struct Recruit * roster = Team_Roster(&size);
 
-    for (i = 0; i < ROLLED; i++)
+    for (i = 0; i < Rolled(); i++)
         for (j = 0; j < size; j++)
-            if (roster[j].person == gRest.recruits[i] && (j == place || (alike && roster[j].job == roster[place].job)))
+            if (roster[j].person == *RolledAt(i) && (j == place || (alike && roster[j].job == roster[place].job)))
                 return TRUE;
 
     return FALSE;
@@ -371,26 +385,27 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 {
     int i;
 
-    for (i = 0; i < ROLLED; i++)
-        gRest.recruits[i] = 0;
+    for (i = 0; i <= USUAL; i++)
+        *RolledAt(i) = 0;
 
     Recruit_KnowTheTeam();
     Rest_Dice(ROLL_RECRUIT, madeFor << 8);
 
-    for (i = 0; i < ROLLED; i++)
+    for (i = 0; i < USUAL + Deal_BringsFourth(); i++)
     {
         int person = RollPerson(FALSE, TRUE);
 
         if (person == 0)
             person = RollPerson(FALSE, FALSE);
 
-        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE, FALSE);
+        *RolledAt(i) = person != 0 ? person : RollPerson(TRUE, FALSE);
     }
 
     i = RollCaptain();
     if (i != 0)
-        gRest.recruits[0] = i;
+        *RolledAt(0) = i;
 
+    Deal_FourthCame();
     gRest.madeFor = madeFor;
     Run_Save();
     Recruit_OpenAgain(parent);

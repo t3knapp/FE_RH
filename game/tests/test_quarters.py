@@ -82,7 +82,7 @@ class Choice(QuartersTest):
         game = self.at("SHOP")
         with mock.patch.object(Game, "record", None):
             wait_page(game)
-            pick(game, "The team")
+            pick(game, "Your team")
             pick(game, "Unlocks")
             seen = wait_page(game)
             rows = []

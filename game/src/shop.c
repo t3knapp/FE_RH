@@ -7,6 +7,7 @@
 #include "chants.h"
 #include "gear.h"
 #include "page.h"
+#include "quarters.h"
 #include "run.h"
 #include "bmitem.h"
 #include "bmusemind.h"
@@ -154,9 +155,15 @@ static int Mend_Count(void)
     return Gear_WornCount();
 }
 
+/* The first one at each shop is free with a grindstone */
+static bool IsFree(void)
+{
+    return Quarters_Are(QUARTERS_GRINDSTONE) && gQuarters.mendedAt != gRest.after;
+}
+
 static void Mend_Row(int row)
 {
-    int price = Gear_MendPrice(*Gear_Worn(row));
+    int price = IsFree() ? 0 : Gear_MendPrice(*Gear_Worn(row));
 
     SayColor(CanPay(price) ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
     SayItem(*Gear_Worn(row));
@@ -187,12 +194,13 @@ static void Mend_About(int row)
 
 static int Mend_Pick(ProcPtr proc, int row)
 {
-    int price = Gear_MendPrice(*Gear_Worn(row));
+    int price = IsFree() ? 0 : Gear_MendPrice(*Gear_Worn(row));
 
     if (!CanPay(price))
         return PAGE_REFUSES;
 
     gRun.coins -= price;
+    gQuarters.mendedAt = gRest.after;
     *Gear_Worn(row) = MakeNewItem(ITEM_INDEX(*Gear_Worn(row)));
     Run_Save();
     return PAGE_STAYS;
