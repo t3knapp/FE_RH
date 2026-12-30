@@ -223,7 +223,7 @@ struct WantedRun
     u8 step;
     u8 won;
     u8 stop;
-    u8 spare;
+    u8 past; /* who the noble was, PAST_ */
 };
 
 extern struct WantedRun gWantedRun;
