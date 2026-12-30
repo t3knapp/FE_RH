@@ -119,7 +119,10 @@ struct TrickCost
     u8 free;
 };
 
-/* Whether they have just done a free one, and so go on. Only once: charm_moves.c asks as the action ends. */
+/* Whether they have just done a free one, and will go on once everything is told */
+s8 Trick_IsFree(struct Unit * unit);
+
+/* The same, only once: charm_moves.c asks as the action ends. */
 s8 Trick_WasFree(struct Unit * unit);
 
 /* moment steps: how far someone can walk. Change movement. Whoever can't walk at all is seen to afterwards. */

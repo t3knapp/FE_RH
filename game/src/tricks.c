@@ -75,9 +75,14 @@ void Tricks_Do(void)
     Tell_trick(&trick);
 }
 
+s8 Trick_IsFree(struct Unit * unit)
+{
+    return sFree != 0 && sFree == (u8) unit->index;
+}
+
 s8 Trick_WasFree(struct Unit * unit)
 {
-    if (sFree == 0 || sFree != (u8) unit->index)
+    if (!Trick_IsFree(unit))
         return FALSE;
 
     sFree = 0;

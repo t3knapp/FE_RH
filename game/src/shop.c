@@ -368,12 +368,26 @@ static CONST_DATA struct Page sPageShop = {
     .isOver = Shop_IsOver,
 };
 
-void Shop_Open(ProcPtr parent)
+static void OpenShop(ProcPtr parent)
 {
-    Rest_Look();
     LayOut();
     sGoesOn = FALSE;
     Page_Open(&sPageShop, parent);
+}
+
+/* Switched off while someone had a weapon too many, it is asked about first. */
+static CONST_DATA struct ProcCmd sProc_Shop[] = {
+    PROC_CALL(Gear_GivePending),
+    PROC_YIELD,
+    PROC_CALL(OpenShop),
+    PROC_YIELD,
+    PROC_END,
+};
+
+void Shop_Open(ProcPtr parent)
+{
+    Rest_Look();
+    Proc_StartBlocking(sProc_Shop, parent);
 }
 
 /* ---------------------------------------------------------------- what the items do in a fight */
