@@ -2,18 +2,21 @@
 
 import struct
 import unittest
+from typing import cast
 
-from game import DEAD, MOVED, Game, constant, symbol
+from fighting import Fight
+
+from game import DEAD, MOVED, symbol
 
 HIDDEN, NOT_DEPLOYED = 0x1, 0x8
 BLUE, RED = 0, 0x80
 STRIKE, TRAP = 0, 1  # how someone fell, from fight.h
-FAR = {"wick": (2, 4), "rival": (13, 8), "rival_brute": (13, 7), "rival_blade": (13, 6), "rival_archer": (13, 1)}
+OTHERS = {"orsa", "kesh", "wick", "rival", "rival_brute", "rival_blade", "rival_archer"}
 
 
 class Crowd(unittest.TestCase):
-    def begin(self, fight: str = "first", animations: bool = False) -> Game:
-        self.game = Game.start(fight, animations)
+    def begin(self, fight: str = "first", animations: bool = False) -> Fight:
+        self.game = cast(Fight, Fight.start(fight, animations))
         self.addCleanup(self.game.close)
         return self.game
 
@@ -76,33 +79,18 @@ class Crowd(unittest.TestCase):
 
     # ---------------------------------------------------------------- playing
 
-    def put(self, **where: tuple[int, int]) -> None:
-        """Set everyone down where the test needs them. Whoever isn't named stays out of the way. The
-        game looks where everyone is once Wick has walked.""""""
-        for who, at in {**FAR, **where}.items():
-            self.game.write(self.game.unit_address(who) + 0x10, bytes(at))
-        self.game.act("wick", FAR["wick"] if "wick" not in where else where["wick"])
-
-    def stats(self, who: str, **what: int) -> None:
-        places = {"max": 0x12, "health": 0x13, "power": 0x14, "skill": 0x15, "speed": 0x16, "defense": 0x17}
-        for name, value in what.items():
-            self.game.write(self.game.unit_address(who) + places[name], bytes([value]))
-
-    def off_balance(self, who: str) -> None:
-        slot = self.game.unit(who).slot
-        self.game.write(self.game.place("gFighters") + 8 * (slot - 0x81 + 16), b"\1")
-
-    def attack(self, who: str, command: str = "Attack") -> None:
-        """Attack from where they stand, with the first weapon, the first rival offered."""
-        self.game.walk(who, *self.game.unit(who).at)
-        self.game.choose(command)
-        self.game.press("A", 40)  # the weapon
-        self.game.press("A", 30)  # the rival
-        for _ in range(60):
-            self.game.wait(20)
-            if self.game.is_our_turn():
-                return
-        self.fail("the attack never ended")
+    def duel(self, who: str = "lord", keep: set[str] | None = None, animations: bool = False) -> Fight:
+        """who and the captain face to face at 3, 6 and 4, 6, with only those in keep besides. Both have 40
+        health, and neither strikes twice."""
+        game = self.begin(animations=animations)
+        game.remove(*sorted(OTHERS - {who} - (keep or set())))
+        if who != "lord":
+            game.stand("lord", (1, 1))
+        game.stand(who, (3, 6))
+        game.stand("captain", (4, 6))
+        for name in (who, "captain"):
+            game.set(name, max_health=40, health=40, speed=4)
+        return game
 
     def open_map_menu(self, x: int, y: int) -> list[str]:
         self.game.point(x, y)
@@ -214,13 +202,26 @@ class Pay(Crowd):
         self.assertEqual(self.roar, 4)
 
     def test_b7_in_a_real_exchange(self) -> None:
-        self.begin()
-        self.put(lord=(3, 6), captain=(4, 6), orsa=(1, 6), kesh=(1, 7))
-        self.stats("lord", skill=30, power=30)
-        self.stats("captain", speed=0)
-        self.attack("lord")
-        self.assertNotIn(constant("PID_CAPTAIN"), [u.person for u in self.game.units("red")])
-        self.assertIn(self.roar, (4, 5))  # 5 if it was a critical too
+        for dice, health, pays in (("hit", 40, 0), ("miss", 40, 0), ("hit", 1, 1), ("crit", 40, 1), ("crit", 1, 2)):
+            with self.subTest(dice, health=health):
+                game = self.duel()
+                game.set("captain", health=health)
+                game.set("lord", skill=10)  # their chance to crit
+                game.attack("lord", (3, 6), "captain", dice, "miss")
+                self.assertEqual(self.roar, 3 + pays)
+
+    def test_b7_in_a_real_turn(self) -> None:
+        """Hitting back pays nothing, and a turn with an attack costs 1."""
+        game = self.duel()
+        self.roar = 9
+        game.set("captain", speed=4)
+        game.attack("lord", (3, 6), "captain", "hit", "miss")
+        self.assertEqual(self.roar, 9)
+        game.pass_turn("miss", "crit")
+        self.assertEqual(self.roar, 8)
+        self.assertLess(game.unit("captain").health, 32, "our noble should have hit back")
+        game.pass_turn("miss", "miss")
+        self.assertEqual(self.roar, 6)
 
 
 class Verdict(Crowd):
@@ -230,80 +231,137 @@ class Verdict(Crowd):
             self.roar = roar
             self.assertEqual(self.fall("kesh", "rival"), lives, f"roar {roar}")
 
-    def _felled_by_a_rival(self, who: str, roar: int, animations: bool = False) -> None:
+    def _fells(self, who: str, roar: int, animations: bool = False) -> Fight:
         """The captain takes who's last health on the rivals' turn."""
-        game = self.begin(animations=animations)
-        others = {"lord": (1, 1), "orsa": (1, 2), "kesh": (1, 3)}
-        self.put(**{**others, who: (3, 6), "captain": (4, 6)})
-        self.stats(who, health=1, speed=0, defense=0)
-        self.stats("captain", skill=30, power=20)
+        game = self.duel(who, {"orsa"}, animations)
+        game.set(who, health=1)
         self.roar = roar
         game.point(8, 8)
         game.press("A", 40)
         game.choose("End")
-        for i in range(400):
-            if self.game.unit(who).health == 0:
+        for _ in range(60):
+            if game.side == RED:
                 break
-            game.press("A" if i % 2 else "B", 10)
-        for i in range(12):
+            game.press("A", 4)
+        game.dice("hit")
+        for _ in range(600):
+            if game.unit(who).state & (DEAD | NOT_DEPLOYED):
+                break
+            game.wait(4)
+        for i in range(8):
             game.wait(12)
-            game.screenshot(f"crowd_verdict_{who}_{roar}_{i:02}")
+            game.screenshot(f"crowd_verdict_{who}_{roar}_{i}")
+        return game
 
     def test_b9_below_5_they_die(self) -> None:
-        self._felled_by_a_rival("kesh", 4)
-        self.assertTrue(self.game.unit("kesh").state & DEAD)
+        game = self._fells("kesh", 4)
+        self.assertTrue(game.unit("kesh").state & DEAD)
 
     def test_b9_at_5_they_live_and_leave_the_sand(self) -> None:
-        self._felled_by_a_rival("kesh", 5)
-        self.game.wait_for_turn()
-        kesh = self.game.unit("kesh")
+        game = self._fells("kesh", 5)
+        game.wait_for_turn()
+        kesh = game.unit("kesh")
         self.assertTrue(kesh.alive)
         self.assertEqual(kesh.state & (HIDDEN | NOT_DEPLOYED), HIDDEN | NOT_DEPLOYED)
-        wounded = self.game.read(self.game.place("gFighters") + 8 * (kesh.slot - 1) + 5, 1)[0]
-        self.assertEqual(wounded, 1)
-        self.game.point(*kesh.at)
-        self.game.press("A", 40)
-        self.assertIn("End", self.game.menu(), "their tile should be empty")
+        self.assertEqual(game.state("kesh", "wounded"), 1)
+        self.assertIn("End", self.open_map_menu(*kesh.at), "their tile should be empty")
+
+    def test_b9_with_battle_animations(self) -> None:
+        game = self._fells("kesh", 5, animations=True)
+        game.wait_for_turn()
+        self.assertTrue(game.unit("kesh").alive)
+        self.assertEqual(self.finger(), "down", "3 are left after a turn without an attack")
+
+    def test_b9_felled_by_a_hit_back_on_our_own_turn(self) -> None:
+        for roar in (4, 5):
+            with self.subTest(roar=roar):
+                game = self.duel("kesh", {"orsa"})
+                game.set("kesh", health=1)
+                self.roar = roar
+                game.attack("kesh", (3, 6), "captain", "miss", "hit")
+                game.wait_for_turn()
+                kesh = game.unit("kesh")
+                self.assertEqual(kesh.alive, roar == 5)
+                self.assertTrue(kesh.state & HIDDEN, "nobody at 0 health stands on the sand")
+                self.assertIn("End", self.open_map_menu(3, 6))
 
     def test_b11_the_noble_falls_and_lives_and_the_bout_goes_on(self) -> None:
-        self._felled_by_a_rival("lord", 5)
-        self.game.wait_for_turn()
-        self.assertTrue(self.game.unit("lord").alive)
-        self.assertNotEqual(self.game.message, "BOUT_LOST")
-        self.assertEqual(self.game.turn, 2)
+        game = self._fells("lord", 5)
+        game.wait_for_turn()
+        self.assertTrue(game.unit("lord").alive)
+        self.assertEqual((game.message == "BOUT_LOST", game.turn), (False, 2))
 
     def test_b11_the_noble_dies_and_the_run_ends(self) -> None:
-        self._felled_by_a_rival("lord", 4)
-        for _ in range(40):
-            if self.game.message == "BOUT_LOST":
+        game = self._fells("lord", 4)
+        self._bout_is_lost(game)
+
+    def test_b11_nobody_left_standing_is_a_loss(self) -> None:
+        """Even if the crowd let the last one live."""
+        game = self._fells("lord", 5)
+        game.wait_for_turn()
+        game.set("orsa", health=1, speed=0)
+        game.stand("orsa", (3, 6))
+        self.roar = 5
+        game.point(8, 8)
+        game.press("A", 40)
+        game.choose("End")
+        for _ in range(60):
+            if game.side == RED:
+                break
+            game.press("A", 4)
+        game.dice("hit")
+        self._bout_is_lost(game)
+        self.assertTrue(game.unit("orsa").alive)
+
+    def _bout_is_lost(self, game: Fight) -> None:
+        for _ in range(80):
+            if game.message == "BOUT_LOST":
                 return
-            self.game.wait(20)
+            game.wait(10)
         self.fail("the bout went on")
 
 
 class SureCrit(Crowd):
-    def _face_to_face(self, off_balance: bool = True, **stats: int) -> Game:
-        game = self.begin()
-        self.put(lord=(3, 6), captain=(4, 6), orsa=(1, 6), kesh=(1, 7))
-        self.stats("lord", skill=0, **{"power": 4, "speed": 4, **stats})
-        self.stats("captain", max=60, health=60, speed=4, defense=2)
+    def _face_to_face(self, off_balance: bool = True) -> Fight:
+        game = self.duel()
+        game.set("captain", speed=4)
         if off_balance:
-            self.off_balance("captain")
+            game.set_state("captain", "offBalance")
         return game
 
+    def _take_it(self, game: Fight, *dice: str) -> None:
+        game.walk("lord", 3, 6)
+        game.choose("Sure crit")
+        game.press("A", 30)  # the weapon
+        game.strike(*dice)
+
     def test_b88_costs_3_and_always_lands(self) -> None:
-        self._face_to_face()
-        before = self.game.unit("captain").health
-        self.attack("lord", "Sure crit")
+        game = self._face_to_face()
+        game.walk("lord", 3, 6)
+        game.screenshot("crowd_sure_crit_menu")
+        game.choose("Sure crit")
+        game.press("A", 30)
+        ours, _ = game.forecast()
+        self.assertEqual((ours.hit, ours.crit), (100, 100))
+        self.assertEqual(self.roar, 3, "looking is free")
+        game.screenshot("crowd_sure_crit_forecast")
+        before = game.unit("captain").health
+        game.strike("miss", "miss")
         self.assertEqual(self.roar, 0, "3 paid, and nothing earned for the critical")
-        plain = 4 + 8 - 2  # power, steel sword, defense
-        self.assertEqual(before - self.game.unit("captain").health, 2 * plain)
+        self.assertGreater(before - game.unit("captain").health, ours.damage)
 
     def test_b88_pays_1_for_the_down(self) -> None:
-        self._face_to_face()
-        self.stats("captain", health=5)
-        self.attack("lord", "Sure crit")
+        game = self._face_to_face()
+        game.set("captain", health=1)
+        self._take_it(game)
         self.assertEqual(self.roar, 1)
+
+    def test_b88_a_second_strike_is_an_ordinary_one(self) -> None:
+        game = self._face_to_face()
+        game.set("captain", speed=0)
+        self.roar = 9
+        self._take_it(game, "miss", "miss")  # neither die is for the first strike
+        self.assertEqual(self.roar, 6)
 
     def test_b88_only_against_someone_off_balance(self) -> None:
         game = self._face_to_face(off_balance=False)
@@ -311,13 +369,16 @@ class SureCrit(Crowd):
         self.assertNotIn("Sure crit", game.menu())
 
     def test_b88_offers_only_rivals_off_balance(self) -> None:
-        game = self._face_to_face()
-        game.write(game.unit_address("rival") + 0x10, bytes((3, 7)))
-        game.act("kesh", (1, 7))  # so that the game sees where the rival is
-        health = game.unit("rival").health
-        self.attack("lord", "Sure crit")
-        self.assertEqual(game.unit("rival").health, health)
-        self.assertLess(game.unit("captain").health, 60)
+        for off, steady in (("captain", "rival"), ("rival", "captain")):
+            with self.subTest(off):
+                game = self.duel(keep={"rival"})
+                game.stand("rival", (3, 7))
+                game.set("rival", health=30, max_health=30)
+                game.set_state(off, "offBalance")
+                before = game.unit(steady).health
+                self._take_it(game, "miss")
+                self.assertEqual(game.unit(steady).health, before)
+                self.assertEqual(self.roar, 0)
 
     def test_b88_not_with_less_than_3(self) -> None:
         game = self._face_to_face()
@@ -333,15 +394,21 @@ class SureCrit(Crowd):
         game.walk("lord", 3, 6)
         game.choose("Sure crit")
         game.press("A", 40)
-        game.screenshot("crowd_sure_crit_forecast")
         for _ in range(2):
             game.press("B", 40)
         self.assertIn("Attack", game.menu())
         game.choose("Attack")
         game.press("A", 40)
-        game.press("A", 30)
-        game.wait(300)
+        self.assertLess(game.forecast()[0].crit, 100)
+        game.strike("hit", "miss")
         self.assertEqual(self.roar, 3)
+
+    def test_b88_rivals_cant_buy_one(self) -> None:
+        game = self._face_to_face(off_balance=False)
+        game.set_state("lord", "offBalance")
+        self.roar = 10
+        game.pass_turn("hit", "miss")
+        self.assertEqual(self.roar, 8, "only the new turn costs anything")
 
 
 class Encore(Crowd):
