@@ -337,6 +337,21 @@ The Warlord is in here too.
 
 ## 5a Unlocks and challenges
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Does giving up a run count for the bar? | Yes, two points, if at least one bout was won | "A run that ends after at least one finished fight". So giving up is no worse than losing | Easy |
+| You lose the very first bout. Does the run count? | Yes, two points. That bout was finished | Otherwise the worst luck would give nothing at all | Easy |
+| Can you win a point twice by switching off? | No. Each bout and each end counts once | So nobody is tempted to do it | Leave it |
+| The first Chant of a player's very first run | It comes after the first bout won, on a page of its own | A first run starts without one, so that there is less to read | Easy |
+| Who can join you in a first run? | Twelve fighters. The others come once both of their pasts and the class they start as are open | The design opens pasts and classes, but never says when their people come | Easy: give someone a row of their own |
+| Which fighters are earned by a challenge? | Dunmar, Marrek (spare five captains), Ash (win a bout as the last one standing) and Lark (three demands of the crowd in a run) | The design names only Dunmar, and describes the others | Easy |
+| Can captains you spared join before their pasts are open? | Yes | You earned them in the arena | Easy |
+| Season Tickets are for winning a big bout without spending roar. Is sparing a captain spending? | Yes, as with the roar you pay for it | It costs roar | Easy |
+| When does a spared captain count? | When the bout is over, together with its point | A bout that you start over can't count the same captain twice | Leave it |
+| Where is the list of everything locked? | Under "Unlocks" on the team page and at the end of a run | It has to be easy to find, and in no one's way | Easy |
+| How does the list tell a class from a past? | A word behind the name, such as "Hexer, a class" | "Thief" and "Hexer" say nothing by themselves | Easy |
+| What is left out, since the thing itself isn't in version 1? | Vows, testimonies, the other kinds of fights and the twists. Their challenges aren't on the list | A lock with nothing behind it would be a broken promise | They get a row once they are built |
+
 ## 5b The hall and champions
 
 ## 5c Patrons and quarters

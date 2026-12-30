@@ -2,6 +2,14 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - How unlocks are kept
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now"
+- **What outlives a run is saved in two copies,** and saving always writes over the older one. If the power goes out while saving, the other one is still whole. Rejected: one copy, which one bad moment could empty
+- **Nothing in the record ever moves.** New fields go at its end, so a new version can read an old save (B42)
+- **Everything locked is one row in one table,** with what it is and what opens it. The lists, the news and the locks themselves all read that table. Rejected: a rule of its own in each piece
+- **The rows keep their order for good once a version is out,** because the save counts them by their place. New rows go at the end
+
 ## 2026-12-30 - How the hack is put together
 
 - **Decided by Claude,** under Tyler's "Go with your gut for now". Each can be changed later
