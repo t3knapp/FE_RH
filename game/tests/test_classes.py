@@ -433,7 +433,7 @@ class Lances(Powers):
             game.set(who, defense=2)
         hit = self.look("wick", (2, 4), "rival")[0].damage
         game.attack("wick", (2, 4), "rival", "hit", "miss")
-        self.assertEqual(self.lost("rival", "rival_brute", "rival_blade", "rival_archer"), [hit, hit, hit, 0])
+        self.assertEqual(self.lost("rival", "rival_brute", "rival_blade", "rival_archer"), [hit, hit // 2, hit // 2, 0])
 
     def test_b22_a_paladin_rides_on_after_attacking(self) -> None:
         game = self.begin(wick=(1, 4), rival=(4, 4))

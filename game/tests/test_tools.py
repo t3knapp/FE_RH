@@ -79,6 +79,10 @@ class Words(unittest.TestCase):
     def test_encodes_lines_and_codes(self) -> None:
         self.assertEqual(words.encode("X", ["One", "two.[A]"]), b"One\x01two.\x03\0")
 
+    def test_b28_a_line_of_one_space_stays(self) -> None:
+        """Without it the page about hands wrote "andtheir"."""
+        self.assertEqual(words.read([written("## AND\n \n\n# a note\n")]), {"AND": b" \0"})
+
     def test_refuses_long_lines_and_unknown_codes(self) -> None:
         for line in ("x" * 40, "[Blink]"):
             with self.assertRaises(SystemExit):
