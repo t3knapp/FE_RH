@@ -46,6 +46,7 @@ void Crowd_BoutBegins(void)
     gCrowd.attacked = FALSE;
     gCrowd.encoreUsed = FALSE;
     gCrowd.sureCrit = FALSE;
+    gCrowd.watching = TRUE;
     sVerdict = VERDICT_NONE;
 }
 

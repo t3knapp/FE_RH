@@ -46,7 +46,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | A snare | A rope loop, drawn by us | A better loop, with a peg |
 | Spikes | Three blades, drawn by us | Better ones |
 | Being hit by a pillar or a trap | The original's flash for a critical on the map | Dust for a pillar, a snap for a snare |
-| Someone who is held | Nothing shows it | A rope around their feet |
+| Someone who is held | A small rope loop at their feet, drawn by us | A better rope, that moves a little |
 
 ## 1d Rivals who plan
 

@@ -4,7 +4,7 @@
 
 You are a lesser noble enslaved by an empire. Build a small team of gladiators and win a run of short fights in front of a crowd that decides who lives. Win the last fight and you go free. Lose, and start again with more unlocked.
 
-> **Status: in design. There is nothing to play yet.** The hack itself has no code. What is here is the design and a simulator for testing its balance.
+> **Status: being built.** The first real fight can be played, from your own copy of the original game ([how](game/README.md)). Everything around it is still design, plus a simulator for testing its balance.
 
 ## What makes it different
 

@@ -171,6 +171,8 @@ def write_grounds(rom: Rom, symbols: dict[str, Symbol], tables: Table, terrains:
                 rom.write(at, bytes([max(rom.read(at, 1)[0], entry["cost"])]))
             elif table in ("TerrainTable_Def_Common", "TerrainTable_Res_Common") and "defense" in entry:
                 rom.write(at, bytes([entry["defense"]]))
+            elif table == "TerrainTable_Avo_Common" and "avoid" in entry:
+                rom.write(at, bytes([entry["avoid"]]))
 
 
 def title(rom: Rom, symbols: dict[str, Symbol], text: bytes) -> bytes:

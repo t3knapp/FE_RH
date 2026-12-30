@@ -20,6 +20,7 @@ The last one fetches the headers and source of the [decomp](https://github.com/F
 |---|---|
 | Build | `python3 game/build.py path/to/game.gba` writes `game/build/the-roar.gba` and `the-roar.ups` |
 | Check everything | `python3 game/check.py path/to/game.gba` |
+| Play 20 fights by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py`, after a build. It looks for freezes |
 | Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
 | Check without the game | `python3 game/check.py --no-game`, as GitHub does |
 

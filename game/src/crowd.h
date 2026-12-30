@@ -18,6 +18,7 @@ struct Crowd
     u8 attacked;   /* someone of ours has attacked since our turn began */
     u8 encoreUsed; /* this turn */
     u8 sureCrit;   /* our active fighter's next attack is to be a paid critical. Paid when it lands */
+    u8 watching;   /* the first bout has begun, so there is a roar to show */
 };
 
 extern struct Crowd gCrowd;

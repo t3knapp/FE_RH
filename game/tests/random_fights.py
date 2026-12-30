@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Whole fights played by chance, to look for freezes and for things that can't be. Every join runs this.
+
+FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the first seed, 0]
+
+It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
+now and then switches off. Every fourth fight has battle animations on. Needs a finished build.
+"""
+
+import random
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+
+from fighting import Fight
+
+from game import DEAD, MOVED, symbol
+
+GONE = DEAD | 0x1 | 0x8 | 0x20  # dead, hidden, not on the sand, carried
+MOST_TURNS = 25
+
+
+class Oddity(Exception):
+    pass
+
+
+class Player:
+    def __init__(self, seed: int) -> None:
+        self.seed = seed
+        self.dice = random.Random(seed)
+        self.seen: Counter[str] = Counter()
+        self.game = Fight.start("first", animations=seed % 4 == 0)
+
+    def over(self) -> bool:
+        return self.game.message.startswith("BOUT_")
+
+    def look(self) -> None:
+        """What must hold whenever it is our turn."""
+        game = self.game
+        roar = game.read(game.place("gCrowd"), 1)[0]
+        if roar > 10:
+            raise Oddity(f"roar {roar}")
+        places: dict[tuple[int, int], int] = {}
+        for unit in game.units():
+            if unit.state & GONE:
+                continue
+            if unit.health == 0:
+                raise Oddity(f"{unit} stands at 0 health")
+            if unit.at in places:
+                raise Oddity(f"{unit} shares a tile with {places[unit.at]:#x}")
+            if game.terrain(*unit.at) == 0x1A:
+                raise Oddity(f"{unit} stands in a wall")
+            places[unit.at] = unit.slot
+
+    def back_to_the_map(self) -> None:
+        """Out of whatever is open, until the cursor is ours. A freeze ends up here."""
+        for i in range(500):
+            if self.over():
+                return
+            if not self.game.map_is_up():
+                self.game.leave_title()
+            if self.game.is_our_turn():
+                for _ in range(3):  # the cursor moves while someone is picked up, too
+                    self.game.press("B", 15)
+                if self.game.is_our_turn():
+                    return
+            self.game.press("B" if i % 3 else "A", 20)
+        raise Oddity("frozen")
+
+    def anything(self) -> None:
+        for _ in range(self.dice.randrange(5, 40)):
+            self.game.press(self.dice.choices("AUDLRBrlsS", (30, 12, 12, 12, 12, 12, 3, 3, 2, 2))[0], 6)
+
+    def act(self) -> None:
+        """Someone who hasn't gone walks next to a rival, or anywhere, and does whatever the menu offers."""
+        game, dice = self.game, self.dice
+        ready = [u for u in game.units("blue") if not u.state & (GONE | MOVED)]
+        rivals = [u for u in game.units("red") if not u.state & GONE]
+        if not ready or not rivals:
+            return
+        who = dice.choice(ready)
+        game.point(*who.at)
+        game.press("A", 40)
+        rows, moves = game.u32(symbol("gBmMapMovement")), []
+        taken = {u.at for u in game.units() if not u.state & GONE}
+        for y in range(10):
+            for x, cost in enumerate(game.read(game.u32(rows + 4 * y), 15)):
+                if cost < 120 and ((x, y) == who.at or (x, y) not in taken):
+                    moves.append((x, y))
+        if not moves:
+            return
+        near = dice.choice(rivals).at
+        if dice.random() < 0.8:
+            moves = sorted(moves, key=lambda at: abs(at[0] - near[0]) + abs(at[1] - near[1]))[:3]
+        game.point(*dice.choice(moves))
+        game.press("A", 20)
+        self.pick()
+
+    def pick(self) -> None:
+        for _ in range(4):
+            for _ in range(20):
+                if self.game.find_proc("sProc_Menu"):
+                    break
+                self.game.wait(5)
+            else:
+                return
+            offered = self.game.menu()
+            liked = [c for c in ("Attack", "Sure crit", "Push", "Trap", "Encore") if c in offered]
+            command = self.dice.choice(liked if liked and self.dice.random() < 0.8 else offered)
+            self.seen[command if command.isprintable() and command.isascii() else "another"] += 1
+            self.game.choose(command)
+            for _ in range(self.dice.randrange(3)):
+                self.game.press(self.dice.choice("UDLR"), 8)
+            self.game.press("A", 30)
+            if command in ("Attack", "Sure crit"):
+                self.game.press("A", 30)
+                self.game.press("A", 60)
+                return
+
+    def play(self) -> str:
+        game, dice = self.game, self.dice
+        while not self.over() and game.turn <= MOST_TURNS:
+            for _ in range(5):
+                self.back_to_the_map()
+                if self.over():
+                    break
+                self.look()
+                chance = dice.random()
+                if chance < 0.7:
+                    self.act()
+                elif chance < 0.8:
+                    game.point(*game._empty_spot())
+                    game.press("A", 40)
+                    if "Encore" in game.menu():
+                        self.seen["Encore"] += 1
+                        game.choose("Encore")
+                        game.press("A", 30)
+                elif chance < 0.97:
+                    self.anything()
+                else:
+                    self.seen["switched off"] += 1
+                    game.power_cycle()
+                    game.leave_title()
+            self.back_to_the_map()
+            if self.over():
+                break
+            game.point(*game._empty_spot())
+            game.press("A", 40)
+            game.choose("End")
+            if dice.random() < 0.15:  # in the middle of the rivals' turn
+                game.wait(dice.randrange(400))
+                if not self.over():
+                    self.seen["switched off"] += 1
+                    game.power_cycle()
+                    game.leave_title()
+        ending = game.message if self.over() else f"still going on turn {game.turn}"
+        if self.over():  # the title comes back, and a new fight can start
+            for _ in range(60):
+                if not game.map_is_up():
+                    break
+                game.press("A", 15)
+            else:
+                raise Oddity("the bout never ended")
+            game.leave_title()
+            game.wait_for_turn()
+            if game.turn != 1:
+                raise Oddity("Start went back to a finished bout")
+        return ending
+
+
+def fight(seed: int) -> tuple[int, str, bool, Counter[str]]:
+    player = Player(seed)
+    try:
+        return seed, player.play(), True, player.seen
+    except (Oddity, AssertionError) as wrong:
+        player.game.screenshot(f"random_{seed}")
+        return seed, f"{wrong} (turn {player.game.turn}). See random_{seed}.png", False, player.seen
+    finally:
+        player.game.close()
+
+
+def main() -> None:
+    count = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+    first = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    seen: Counter[str] = Counter()
+    fine = True
+    with ProcessPoolExecutor(4) as pool:
+        for seed, ending, good, did in pool.map(fight, range(first, first + count)):
+            print(f"{'ok    ' if good else 'FAILED'} {seed}: {ending}", flush=True)
+            seen += did
+            fine &= good
+    print(", ".join(f"{what} {n}" for what, n in seen.most_common()))
+    sys.exit(not fine)
+
+
+if __name__ == "__main__":
+    main()

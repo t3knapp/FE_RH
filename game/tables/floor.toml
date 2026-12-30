@@ -12,6 +12,7 @@ MOST_TRAPS = 3 # a team's, at once
 [terrain.RUBBLE]
 cost = 2
 defense = 3
+avoid = 0 # our rules have none, and the box in the corner would show one
 
 [tile.rubble]
 set = "palace"

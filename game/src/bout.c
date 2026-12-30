@@ -145,9 +145,8 @@ void Bout_NobodyLeft(void)
     _EvtParams2(EVT_LIST_CMD_E, (flag)), (EventListScr)(scene), (EventListScr)(func),
 
 static CONST_DATA EventListScr Scene_Opening[] = {
-    FADI(4) /* the screen is black already, but figures would stand on it */
+    FADI(4) /* the screen is black already, but figures would stand on it. The game fades in by itself */
     ASMC(Bout_Load)
-    FADU(16)
     ENDA
 };
 

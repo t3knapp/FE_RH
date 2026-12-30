@@ -73,6 +73,12 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## Join 1
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| The last rival and the last of yours go down together, and the crowd lets the noble live. Won or lost? | Won | No rival is left and the noble lives. If the noble dies, or a rival still stands, it is lost | Easy |
+| The original has an option that ends your turn once everyone has gone. It is off, but what if you turn it on? | The turn still waits while you could buy an encore, and ends by itself when you can't | An encore is for exactly that moment | Easy |
+| One test of the floor failed once the rivals were joined in, and `CLAUDE.md` says to ask before touching a test | Changed how it is set up, not what it checks | It measured a rival with nobody in reach. Rivals now brace then, which halves the hit it measured | Say so if you want to be asked after all |
+
 ## 2a Run and road
 
 ## 2b Rests, rewards and shop

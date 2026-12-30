@@ -90,6 +90,9 @@ static void Meter_Show(ProcPtr proc)
 {
     int y = TOP;
 
+    if (!gCrowd.watching)
+        return;
+
     if (gCrowd.roar + 1 != sShown)
     {
         if (sShown != 0)

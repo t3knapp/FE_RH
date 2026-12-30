@@ -6,6 +6,7 @@ spring, and the rivals decide for themselves.
 
 import unittest
 
+from fighting import Fight
 from test_crowd import BLUE, HIDDEN, NOT_DEPLOYED, RED, Crowd
 from test_floor import FIRST_ROW, RUBBLE, Floor
 
@@ -34,7 +35,7 @@ class Joined(Floor, Crowd):
         for _ in range(1500):
             up = self.game.find_proc("ProcScr_Popup") != 0
             if up and not shown:
-                self.game.wait(24)  # until its words are there
+                self.game.wait(40)  # until its words are there
                 said.append(self.game.message)
                 self.game.screenshot(f"join1_{said[-1].lower()}")
             shown = up
@@ -316,7 +317,30 @@ class TheTurn(Joined):
             self.assertEqual(walked, self.game.read(job + 0x12, 1)[0], f"{who} walks once, as far as they can")
 
 
+class TheOpening(Joined):
+    def test_b6_nothing_stands_on_a_black_screen_before_the_arena_is_there(self) -> None:
+        """No figures and no roar over black: everything fades in at once."""
+        from PIL import Image
+
+        self.game.close()
+        self.game = Fight()
+        self.addCleanup(self.game.close)
+        self.game.wait(400)
+        self.game.leave_title()
+        for i in range(60):
+            self.game.wait(3)
+            with Image.open(self.game.screenshot("join1_opening")) as picture:
+                grey = picture.convert("L").histogram()
+            if any(grey[64:]):  # something can be seen, so all of it should be
+                self.assertGreater(sum(grey[1:]), sum(grey) / 2, f"{i * 3} frames in")
+        self.assertEqual(self.roar, 3)
+
+
 class Marks(Joined):
+    def test_b81_no_ground_says_that_it_helps_you_dodge(self) -> None:
+        """It doesn't, so the box in the corner shouldn't show a number for it."""
+        self.assertEqual(self.game.read(symbol("TerrainTable_Avo_Common") + RUBBLE, 1), b"\0")
+
     def test_b91_a_held_fighter_has_a_mark(self) -> None:
         self.game.wait(8)
         before = self.sprites_at("rival")
