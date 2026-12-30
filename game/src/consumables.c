@@ -15,18 +15,20 @@
 #include "bmitem.h"
 #include "bmitemuse.h"
 #include "bmmap.h"
+#include "uimenu.h"
 #include "bmmenu.h"
 #include "bmmind.h"
 #include "bmudisp.h"
 #include "bmusemind.h"
+#include "face.h"
 #include "fontgrp.h"
 #include "functions.h"
 #include "hardware.h"
 #include "playerphase.h"
 #include "popup.h"
 #include "soundwrapper.h"
-#include "uimenu.h"
 #include "uiselecttarget.h"
+#include "uiutils.h"
 #include "bb.h"
 #include "constants/songs.h"
 
@@ -118,7 +120,7 @@ static s8 IsOnTheSand(struct Unit * unit)
 
 static s8 IsShaken(struct Unit * unit)
 {
-    return Trouble_Count(unit) != 0 || Fighter_Of(unit)->offBalance || Fighter_Of(unit)->held;
+    return Trouble_Count(unit) != 0 || Fighter_Of(unit)->offBalance;
 }
 
 /* Smelling Salts: the user, or one of ours beside them */
@@ -137,27 +139,20 @@ static void ListShaken(struct Unit * unit)
     }
 }
 
-static s8 CanHideSpikes(int x, int y)
+static void ListIfOpen(int x, int y)
 {
-    return x >= 0 && y >= 0 && x < gBmMapSize.x && y < gBmMapSize.y && gBmMapUnit[y][x] == 0 && Floor_IsOpen(x, y)
-        && Trap_At(x, y) == TRAP_KIND_NONE;
+    if (x >= 0 && y >= 0 && x < gBmMapSize.x && y < gBmMapSize.y && Trap_CanHide(x, y))
+        AddTarget(x, y, 0, 0);
 }
 
 static void ListBeside(struct Unit * unit)
 {
     InitTargets(unit->xPos, unit->yPos);
 
-    if (!Trap_HasRoom())
-        return;
-
-    if (CanHideSpikes(unit->xPos, unit->yPos - 1))
-        AddTarget(unit->xPos, unit->yPos - 1, 0, 0);
-    if (CanHideSpikes(unit->xPos - 1, unit->yPos))
-        AddTarget(unit->xPos - 1, unit->yPos, 0, 0);
-    if (CanHideSpikes(unit->xPos + 1, unit->yPos))
-        AddTarget(unit->xPos + 1, unit->yPos, 0, 0);
-    if (CanHideSpikes(unit->xPos, unit->yPos + 1))
-        AddTarget(unit->xPos, unit->yPos + 1, 0, 0);
+    ListIfOpen(unit->xPos, unit->yPos - 1);
+    ListIfOpen(unit->xPos - 1, unit->yPos);
+    ListIfOpen(unit->xPos + 1, unit->yPos);
+    ListIfOpen(unit->xPos, unit->yPos + 1);
 }
 
 static void ListRivals(struct Unit * unit)
@@ -226,9 +221,14 @@ static const struct Use * UseOf(int item)
     return NULL;
 }
 
+static s8 HandIsFull(struct Unit * unit)
+{
+    return (*Charm_NotesOf(unit) & HAND_BUSY) != 0;
+}
+
 s8 Items_CanUse(struct Unit * unit, int item)
 {
-    if (Hand_IsFull())
+    if (HandIsFull(unit))
         return FALSE;
 
     switch (ITEM_INDEX(item))
@@ -275,7 +275,7 @@ int Items_WhyNot(struct Unit * unit, int item)
 {
     const struct Use * use = UseOf(item);
 
-    if (Hand_IsFull())
+    if (HandIsFull(unit))
         return MSG_CANT_HAND;
 
     return use != NULL ? use->cant : Old_GetItemCantUseMsgid(unit, item);
@@ -504,7 +504,6 @@ void Items_Use(ProcPtr proc)
     case ITEM_ANTITOXIN:
         Trouble_EndAll(GetUnit(gActionData.targetIndex));
         Fighter_Of(GetUnit(gActionData.targetIndex))->offBalance = FALSE;
-        Fighter_Of(GetUnit(gActionData.targetIndex))->held = FALSE;
         Glitter(proc);
         break;
 
@@ -536,7 +535,6 @@ void Items_Use(ProcPtr proc)
 
     case ITEM_CALTROPS:
         Trap_Hide(gActionData.xOther, gActionData.yOther, TRAP_KIND_SPIKES, unit);
-        RenderBmMap();
         PlaySoundEffect(SONG_B1);
         UsedUp(unit);
         break;

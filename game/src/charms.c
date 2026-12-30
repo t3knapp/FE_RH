@@ -8,24 +8,20 @@
 #include "crowd.h"
 #include "gear.h"
 #include "loot.h"
+#include "rest.h"
+#include "run.h"
 #include "trouble.h"
 #include "bmbattle.h"
 #include "bmitem.h"
 #include "bmtarget.h"
+#include "bmphase.h"
+#include "uiselecttarget.h"
 #include "bmmap.h"
-
-/* What is remembered of each of ours during a bout */
-enum
-{
-    MIRROR_BROKE = 1, /* the first hit has come */
-    HAND_SPENT = 2,
-    HAS_ROSE = 4,     /* they go again this turn, with the Rose */
-    HAS_HOPPED = 8,   /* this turn */
-};
+#include "constants/classes.h"
 
 RUN_DATA static u8 sNotes[MOST_FIGHTERS] = { 0 };
 
-static u8 * NotesOf(struct Unit * unit)
+u8 * Charm_NotesOf(struct Unit * unit)
 {
     int place = (unit->index & 0x3F) - 1;
 
@@ -79,7 +75,7 @@ void Charms_SideBegins(u8 * side)
     int i;
 
     for (i = 0; i < MOST_FIGHTERS; i++)
-        sNotes[i] &= ~(HAS_ROSE | HAS_HOPPED);
+        sNotes[i] &= MIRROR_BROKE | HAND_SPENT;
 }
 
 /* ---------------------------------------------------------------- the numbers of a blow */
@@ -107,7 +103,7 @@ void Charms_ChangeBlow(struct Blow * blow)
         && GetItemUses(weapon) <= BOWL_USES)
         blow->damage += BOWL_DAMAGE;
 
-    if (IsOurs(from) && (*NotesOf(from) & HAS_ROSE) && Charm_Has(from, ITEM_THROWN_ROSE) && blow->from == &gBattleActor)
+    if (IsOurs(from) && (*Charm_NotesOf(from) & HAS_ROSE) && Charm_Has(from, ITEM_THROWN_ROSE) && blow->from == &gBattleActor)
     {
         blow->damage += ROSE_DAMAGE;
         blow->alwaysHits = TRUE;
@@ -169,40 +165,85 @@ void Charms_SeeStrike(struct Strike * strike)
     if (sharer != NULL && strike->shared != 0 && sharer->curHP > 1)
         Harm_Later(sharer, strike->from, strike->shared < sharer->curHP ? strike->shared : sharer->curHP - 1, HARM_SPLASH);
 
-    if (strike->damage != 0 && Charm_Has(strike->to, ITEM_CRACKED_MIRROR) && !(*NotesOf(strike->to) & MIRROR_BROKE))
+    if (strike->damage != 0 && Charm_Has(strike->to, ITEM_CRACKED_MIRROR) && !(*Charm_NotesOf(strike->to) & MIRROR_BROKE))
     {
-        *NotesOf(strike->to) |= MIRROR_BROKE;
+        *Charm_NotesOf(strike->to) |= MIRROR_BROKE;
 
         if (strike->from->curHP != 0)
             Harm_Later(strike->from, strike->to, strike->damage, HARM_SPLASH);
     }
 }
 
+/* A turn of their own, all over again */
 void Charms_SeeEncore(struct Unit * unit)
 {
-    *NotesOf(unit) |= HAS_ROSE;
+    *Charm_NotesOf(unit) &= ~(HAS_SWAPPED | HAND_BUSY);
+    *Charm_NotesOf(unit) |= HAS_ROSE;
 }
 
 /* ---------------------------------------------------------------- what is only had once */
 
-s8 Charm_CanHop(struct Unit * unit)
-{
-    return !(*NotesOf(unit) & HAS_HOPPED);
-}
-
-void Charm_Hops(struct Unit * unit)
-{
-    *NotesOf(unit) |= HAS_HOPPED;
-}
-
 s8 Charm_HasSpareHand(struct Unit * unit)
 {
-    return Charm_Has(unit, ITEM_SPARE_HAND) && !(*NotesOf(unit) & HAND_SPENT);
+    return Charm_Has(unit, ITEM_SPARE_HAND) && !(*Charm_NotesOf(unit) & HAND_SPENT);
 }
 
 void Charm_UseSpareHand(struct Unit * unit)
 {
-    *NotesOf(unit) |= HAND_SPENT;
+    *Charm_NotesOf(unit) |= HAND_SPENT | HAND_BUSY;
+}
+
+/* A trick costs their action like a staff does */
+void Charms_FreeTrick(struct TrickCost * cost)
+{
+    if (cost->free || !Charm_HasSpareHand(cost->from))
+        return;
+
+    Charm_UseSpareHand(cost->from);
+    cost->free = TRUE;
+}
+
+/* ---------------------------------------------------------------- who would want one */
+
+static s8 IsOneOf(struct Unit * unit, const u8 * jobs)
+{
+    for (; *jobs != 0; jobs++)
+        if (unit->pClassData->number == *jobs)
+            return TRUE;
+
+    return FALSE;
+}
+
+/* Every class of ours has the place of the one it looks like */
+static CONST_DATA u8 sHelpers[] = {
+    CLASS_ARMOR_KNIGHT, CLASS_GENERAL, CLASS_GENERAL_F, CLASS_VALKYRIE, CLASS_BISHOP, CLASS_BISHOP_F, 0,
+};
+static CONST_DATA u8 sRaisers[] = { CLASS_NECROMANCER, CLASS_BISHOP, CLASS_BISHOP_F, 0 };
+
+bool Charm_Fits(int item)
+{
+    int i;
+
+    switch (ITEM_INDEX(item))
+    {
+    case ITEM_YOKE:
+    case ITEM_LONG_TETHER:
+        return Team_Size() > 1;
+
+    case ITEM_TALL_PLUME:
+        for (i = 0; i < Team_Size(); i++)
+            if (Team_Get(i)->ranks[ITYPE_STAFF] != 0 || IsOneOf(Team_Get(i), sHelpers))
+                return Team_Size() > 1;
+        return FALSE;
+
+    case ITEM_GRAVE_CANDLE:
+        for (i = 0; i < Team_Size(); i++)
+            if (IsOneOf(Team_Get(i), sRaisers))
+                return TRUE;
+        return FALSE;
+    }
+
+    return TRUE;
 }
 
 /* ---------------------------------------------------------------- the Tall Plume */

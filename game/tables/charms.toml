@@ -1,5 +1,13 @@
-# Charms: docs/arena/CHARMS.md, and the six in PACKS.md. Piece 3c only reserved their places, piece 3d makes them work.
+# Charms: docs/arena/CHARMS.md, and the six in PACKS.md. What each does is in charms.c and
+# charm_moves.c, the Big Belt in gear.c and the Unfinished Book in level.c.
 # One that never breaks (attributes 0x8) and is no weapon (kind 9) counts as a charm: Gear_KindOf in gear.c.
+
+[numbers]
+CHAIN_MOST = 3   # captains that the Broken Chain counts
+BOWL_USES = 3    # a weapon with so many left is good enough for the Beggar's Bowl
+BOWL_DAMAGE = 5
+ROSE_DAMAGE = 4
+TETHER_REACH = 3
 
 [item.RED_RIBBON]
 slot = 0xDE

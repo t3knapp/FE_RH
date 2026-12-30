@@ -2,6 +2,7 @@
    docs/arena/RUN.md, Money */
 
 #include "rest.h"
+#include "consumables.h"
 #include "gear.h"
 #include "page.h"
 #include "run.h"
@@ -36,7 +37,7 @@ static void LayOut(void)
 
     for (i = 0; i < STOCK - 1; i++)
         gRest.stock[i] = Gear_RollStock(Gear_RollTier(gRest.after), gRest.stock, i);
-    gRest.stock[i] = MakeNewItem(ITEM_ELIXIR); /* piece 3d brings more */
+    gRest.stock[i] = Kit_Roll(Gear_RollTier(gRest.after), NULL, 0);
 
     Run_Save();
 }

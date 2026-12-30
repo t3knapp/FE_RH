@@ -1,6 +1,7 @@
 /* The sure critical: a command below Attack, which offers only rivals who are off balance. It is Attack in
    everything else, and is paid for when the blow falls (Crowd_SeesStrike). */
 
+#include "charms.h"
 #include "crowd.h"
 #include "uimenu.h"
 #include "uiselecttarget.h"
@@ -25,6 +26,7 @@ void Crit_ListTargets(struct Unit * unit, int item)
     int i, count = 0;
 
     Old_MakeTargetListForWeapon(unit, item);
+    Smoke_HidesTargets(unit, item);
 
     if (!gCrowd.sureCrit)
         return;

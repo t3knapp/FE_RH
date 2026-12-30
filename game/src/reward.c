@@ -2,6 +2,7 @@
    that kind before a big bout. docs/arena/REWARDS.md */
 
 #include "rest.h"
+#include "consumables.h"
 #include "gear.h"
 #include "page.h"
 #include "run.h"
@@ -39,12 +40,7 @@ static void RollGear(void)
 
     for (i = 0; i < OFFERS; i++)
     {
-        /* Consumables always has a Vulnerary. The other half is a weapon until piece 3d */
-        if (Prize() == PRIZE_CONSUMABLES)
-            gRest.offers[i][0] = MakeNewItem(ITEM_VULNERARY);
-        else
-            gRest.offers[i][0] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
-
+        gRest.offers[i][0] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
         gRest.offers[i][1] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
     }
 }
@@ -204,6 +200,8 @@ void Reward_Open(ProcPtr parent)
     }
     else if (Prize() == PRIZE_TRAINING && Train_IsPossible())
         Page_Open(&sPageLessons, parent);
+    else if (Prize() == PRIZE_CONSUMABLES || Prize() == PRIZE_CHARM)
+        Kit_Open(Prize(), RollAs(), parent);
     else
     {
         if (gRest.offers[0][0] == 0)
@@ -228,6 +226,7 @@ static CONST_DATA struct Name sPrizes[] = {
     { PRIZE_TRAINING, MSG_NAME_PRIZE_TRAINING, MSG_NAME_PRIZE_TRAINING_HELP },
     { PRIZE_PACK, MSG_NAME_PRIZE_PACK, MSG_NAME_PRIZE_PACK_HELP },
     { PRIZE_CONSUMABLES, MSG_NAME_PRIZE_KIT, MSG_NAME_PRIZE_KIT_HELP },
+    { PRIZE_CHARM, MSG_NAME_PRIZE_CHARM, MSG_NAME_PRIZE_CHARM_HELP },
 };
 
 static int Name_Count(void)

@@ -36,3 +36,42 @@ Smoke Bomb
 ## RULE_SMOKE_BOMB
 For a turn, nobody shoots or casts
 into or out of the tiles around.
+## ITEM_SALTS
+Smelling Salts
+## RULE_SALTS
+You or someone beside you sheds
+all troubles, back on balance.
+## RULE_ELIXIR
+Heals all of your health.
+## RULE_PURE_WATER
+Magic does half damage to you
+for two turns.
+## RULE_HOPLON
+Nobody can land a critical
+on you this fight.
+## ASK_SALTS
+Who needs the salts?
+## ASK_CALTROPS
+Hide the spikes where?
+## ASK_THROW
+Throw it where? Red burns.
+## ASK_WHETSTONE
+Which weapon?
+## SHARPENED
+ is sharp again.
+## CANT_SALTS
+Nobody in reach needs that.
+## CANT_AGAIN
+That is working already.
+## CANT_STEAK
+You aren't hungry.
+## CANT_CALTROPS
+There's no room to hide them.
+## CANT_THROW
+No rival is close enough.
+## CANT_WHETSTONE
+Your weapons are sharp.
+## CANT_FIREWATER
+Better not.
+## CANT_HAND
+Your hands are full this turn.

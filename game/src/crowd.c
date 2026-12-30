@@ -2,6 +2,7 @@
    is on screen. */
 
 #include "crowd.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
 #include "bmudisp.h"
@@ -95,6 +96,12 @@ void Crowd_SeesTrap(const struct Sprung * sprung)
 {
     if (UNIT_FACTION(sprung->unit) == FACTION_RED && HarmPays())
         Crowd_Cheer(1);
+}
+
+void Crowd_SeesUndone(const struct Undone * undone)
+{
+    if (UNIT_FACTION(undone->unit) == FACTION_RED && HarmPays())
+        Crowd_Cheer(2);
 }
 
 /* ---------------------------------------------------------------- the verdict */

@@ -67,3 +67,9 @@ Broken Chain
 ## RULE_BROKEN_CHAIN
 1 attack and defense for each
 captain you spared, up to 3.
+## SWAP_WHO
+Swap places with whom?
+## SWAP_HELP
+Trade places with a teammate
+beside you. That is your action,
+unless you wear a Long Tether.

@@ -25,7 +25,7 @@ enum
 extern CONST_DATA u8 gItemLooks[][2]; /* a kind of ours, and whose look in battle it borrows. 0 at the end */
 
 int Gear_KindOf(int item);
-int Gear_Room(int kind); /* how many of a kind one person carries */
+int Gear_RoomOf(struct Unit * unit, int kind); /* how many of a kind this one can carry */
 int Gear_Held(struct Unit * unit, int kind);
 void Gear_Tidy(void);
 int Gear_TakeSurplus(void); /* out of the hands of someone with more than they may carry. 0 if nobody has */
@@ -63,6 +63,7 @@ bool Gear_HasAny(void);
 
 /* What a weapon or an item does, in up to two lines. */
 void Gear_Describe(int item);
+void Gear_SayRule(int item); /* only what is written about it, both lines */
 
 /* Whoever has no weapon they can use, and cannot buy one, gets a training weapon. */
 void Gear_ArmTheBareHanded(void);

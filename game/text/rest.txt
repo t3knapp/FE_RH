@@ -129,3 +129,7 @@ One of three pairs of weapons.
 Consumables
 ## NAME_PRIZE_KIT_HELP
 A Vulnerary, and more with it.
+## NAME_PRIZE_CHARM
+A charm
+## NAME_PRIZE_CHARM_HELP
+One of three. It never breaks.

@@ -6,6 +6,7 @@
 #include "bmmap.h"
 #include "bmudisp.h"
 #include "ctc.h"
+#include "functions.h"
 #include "hardware.h"
 #include "rules.h"
 #include "uiselecttarget.h"

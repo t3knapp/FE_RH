@@ -26,9 +26,14 @@ s8 Charm_DrinksFire(struct Unit * unit);
 s8 Charm_HasSpareHand(struct Unit * unit);
 void Charm_UseSpareHand(struct Unit * unit);
 
-/* The Rabbit's Foot, once a turn. Only between charms.c and charm_moves.c */
-s8 Charm_CanHop(struct Unit * unit);
-void Charm_Hops(struct Unit * unit);
+/* moment goes_on: an action is over, and whoever did it may get to go on, as riders of the original do. Set goesOn
+   once you have seen to it. The first who does has it. Nobody is asked once a fight is won or lost. */
+struct GoesOn
+{
+    ProcPtr proc; /* the player's turn, to jump in with Proc_Goto */
+    struct Unit * unit;
+    u8 goesOn;
+};
 
 /* Whether anyone on the team would get something out of this charm. For whatever offers one. */
 bool Charm_Fits(int item);
@@ -44,5 +49,6 @@ s8 Smoke_Covers(int x, int y);
 /* Nobody shoots or casts into smoke or out of it: from further than the next tile, or with a bow or magic from there
    too. item is the weapon, or 0 for a trick, which is cast. */
 s8 Smoke_Stops(int item, int fromX, int fromY, int toX, int toY);
+void Smoke_HidesTargets(struct Unit * unit, int item); /* takes those whom it hides off the game's list of targets */
 
 #endif

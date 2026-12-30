@@ -1,4 +1,5 @@
 # Charms and trading places: src/charms.c, src/charm_moves.c. src/charms.h explains what others can ask
+moment goes_on     # struct GoesOn: an action is over. Does whoever did it go on?
 moment encore       # struct Unit: one of ours goes again. The roar for it is spent already
 
 # charms.c
@@ -9,10 +10,12 @@ listen blow Charms_ShareBlow 95 # behind whatever else halves it
 listen answer Charms_Answer
 listen strike Charms_SeeStrike
 listen encore Charms_SeeEncore
+listen trick_cost Charms_FreeTrick
 replace MakeTargetListForAdjacentHeal Charms_ListAdjacentHeal
 
 # charm_moves.c
 listen strike Hop_SeesStrike
 listen acted Hop_Goes 20 # before anyone looks where they stand
-wrap TryMakeCantoUnit Hand_GoesOn
+listen goes_on Hand_GoesOn
+wrap TryMakeCantoUnit Someone_GoesOn
 unit_command gSwapCommand 40

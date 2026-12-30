@@ -1,6 +1,7 @@
 /* Handing gear over: who takes it, what makes room for it, and moving it around the team. */
 
 #include "gear.h"
+#include "consumables.h"
 #include "page.h"
 #include "rest.h"
 #include "run.h"
@@ -19,8 +20,23 @@ static void SayStat(int message, int number)
     SayColor(TEXT_COLOR_SYSTEM_WHITE);
 }
 
+void Gear_SayRule(int item)
+{
+    int message = GetItemUseDescId(item);
+
+    Say(message);
+    SayLine(1);
+    SaySecond(message);
+}
+
 void Gear_Describe(int item)
 {
+    if (Kit_TierOf(item) != TIER_NONE && ITEM_INDEX(item) != ITEM_VULNERARY)
+    {
+        Gear_SayRule(item);
+        return;
+    }
+
     if (GetItemAttributes(item) & IA_WEAPON)
     {
         SayStat(MSG_GEAR_MIGHT, GetItemMight(item));
@@ -133,7 +149,7 @@ static int CanTake(struct Unit * unit)
         return GetItemUses(*held) < GetItemMaxUses(*held) ? REFILLS : IS_FULL_ALREADY;
     }
 
-    return Gear_Held(unit, kind) < Gear_Room(kind) ? FITS : NEEDS_ROOM;
+    return Gear_Held(unit, kind) < Gear_RoomOf(unit, kind) ? FITS : NEEDS_ROOM;
 }
 
 static bool IsMember(int row)

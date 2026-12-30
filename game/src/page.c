@@ -48,6 +48,7 @@
 #define LINE_ABOUT (LINE_ROWS + ROWS)
 #define LINE_SIDE (LINE_ABOUT + ABOUT_LINES)
 #define LETTERS 48
+#define NEW_LINE 1 /* in the words of the game */
 
 struct PageSeen
 {
@@ -138,6 +139,17 @@ static char * Digits(int number, char * end)
     while ((number /= 10) != 0);
 
     return end;
+}
+
+void SaySecond(int message)
+{
+    const char * words = GetStringFromIndex(message);
+
+    while (*words != 0 && *words != NEW_LINE)
+        words++;
+
+    if (*words != 0)
+        SayWords(words + 1);
 }
 
 void SayNumber(int number)

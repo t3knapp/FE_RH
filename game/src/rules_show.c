@@ -1,7 +1,9 @@
 /* What the fight rules put on the screen: marks over fighters, and the second strike under the forecast. */
 
 #include "rules.h"
+#include "consumables.h"
 #include "crowd.h"
+#include "trouble.h"
 #include "bksel.h"
 #include "bmmap.h"
 #include "bmudisp.h"
@@ -104,6 +106,7 @@ static void PutFallenMarks(void)
 void Rules_PutMarks(void)
 {
     s8 anyoneHeld = FALSE;
+    s8 anyTrouble = FALSE;
     int i;
 
     Old_PutUnitSpriteIconsOam();
@@ -118,6 +121,7 @@ void Rules_PutMarks(void)
             continue;
 
         fighter = Fighter_Of(unit);
+        anyTrouble |= Trouble_PutMarks(unit);
 
         if (fighter->offBalance)
             PutMark(unit, 1, -5, sBerserkIconSprites[GetGameClock() / 8 % DIZZY_FRAMES], 0);
@@ -132,6 +136,12 @@ void Rules_PutMarks(void)
             PutMark(unit, 0, 9, gObject_16x8, OAM2_CHR(HELD_TILE) | OAM2_LAYER(2));
             anyoneHeld = TRUE;
         }
+    }
+
+    if (gCrowd.watching)
+    {
+        Trouble_PutRest(anyTrouble);
+        Smoke_Show();
     }
 
     if (anyoneHeld) /* each frame, because battles draw over it */

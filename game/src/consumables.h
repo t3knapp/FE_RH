@@ -21,8 +21,21 @@ void Kit_Open(int prize, int fight, ProcPtr parent);
 
 /* smoke.c */
 void Smoke_At(int x, int y);
+void Smoke_Show(void); /* once a frame, for rules_show.c */
 
-/* charm_moves.c: the Spare Hand was used this turn, so no second item or staff */
-s8 Hand_IsFull(void);
+/* charms.c: what is remembered of each of ours during a bout */
+enum
+{
+    MIRROR_BROKE = 1, /* the first hit has come */
+    HAND_SPENT = 2,
+
+    /* and these until the turn is over */
+    HAS_ROSE = 4,     /* they go again, with the Rose */
+    HAS_HOPPED = 8,
+    HAS_SWAPPED = 16, /* by the Tether */
+    HAND_BUSY = 32,   /* it did its work: no second staff, trick or item */
+};
+
+u8 * Charm_NotesOf(struct Unit * unit);
 
 #endif

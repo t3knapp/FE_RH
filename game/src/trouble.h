@@ -52,6 +52,11 @@ void Trouble_EndAll(struct Unit * unit); /* a singe too. Their balance is their 
    to someone who burns already. A weapon that leaves a trouble takes its place (PACKS.md), so don't do both. */
 void Trouble_Singe(struct Unit * unit, struct Unit * by);
 
+/* For rules_show.c, which goes through everyone on the map each frame, and text.c */
+s8 Trouble_PutMarks(struct Unit * unit);
+void Trouble_PutRest(s8 any);
+void Trouble_About(char * to);
+
 /* The trouble that an element leaves */
 int Trouble_OfElement(int element);
 
@@ -67,7 +72,8 @@ int Harm_Now(int damage);
 
 /* Harm and healing for someone who isn't in the exchange on the screen, such as a splash. Each is shown on the map with
    its number, one after the other, once whoever is acting is done and before the moment acted. Whoever falls is told
-   by Fighter_Falls and the moment fallen. how is HARM_, but never HARM_STRIKE: the crowd counts those itself. */
+   by Fighter_Falls and the moment fallen. What is asked for meanwhile goes behind the rest.
+   Harm of 0 is shown too. how is HARM_, but never HARM_STRIKE: the crowd counts those itself. */
 void Harm_Later(struct Unit * unit, struct Unit * by, int damage, int how);
 void Heal_Later(struct Unit * unit, int amount);
 
@@ -103,6 +109,13 @@ struct Trick
     struct Unit * to; /* NULL if it went on a trap */
     u8 element;       /* an enchantment, or ELEMENT_NONE */
     u8 trouble;       /* a curse, if element is ELEMENT_NONE */
+};
+
+/* moment trick_cost: the same trick, right after it was chosen. Set free, and whoever did it can still attack. */
+struct TrickCost
+{
+    struct Unit * from;
+    u8 free;
 };
 
 /* moment steps: how far someone can walk. Change movement. Whoever can't walk at all is seen to afterwards. */

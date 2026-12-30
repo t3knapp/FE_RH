@@ -34,6 +34,15 @@ void Floor_HurtShown(void);
 struct Unit * Floor_Whose(int index);
 
 int Trap_At(int x, int y); /* TRAP_KIND_ */
+
+/* Hides one for whoever set it. FALSE if the team has MOST_TRAPS out, or it can't be hidden there. */
+s8 Trap_CanHide(int x, int y);
+s8 Trap_Hide(int x, int y, int kind, struct Unit * by);
+
+/* An element on a hidden trap: whoever springs it gets the element's trouble, and so do the rivals beside them. */
+void Trap_Enchant(int x, int y, int element, struct Unit * by);
+int Trap_ElementAt(int x, int y); /* ELEMENT_, in trouble.h */
+s8 Trap_Enchanted(int number, int * x, int * y); /* where it is, if the trap of this number is enchanted */
 void Trap_Remove(int x, int y);
 
 #endif

@@ -1,24 +1,23 @@
 /* What moves people without walking: trading places, with the Long Tether from further off, and the Rabbit's Foot. And
    the Spare Hand, which lets someone go on after an item or a staff. */
 
-#include "charms.h"
+#include "consumables.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bmidoten.h"
 #include "bmmap.h"
+#include "uimenu.h"
 #include "bmmenu.h"
 #include "bmmind.h"
 #include "bmudisp.h"
+#include "eventinfo.h"
 #include "bb.h"
 #include "mu.h"
 #include "playerphase.h"
 #include "soundwrapper.h"
-#include "uimenu.h"
 #include "uiselecttarget.h"
 #include "constants/songs.h"
 
-#define TAKEN_ACTION_SWAP (1 << 6) /* traps.c and loot.c have the two before */
-#define TAKEN_ACTION_HAND (1 << 7)
 #define MENU_AGAIN 2 /* the label in gProcScr_PlayerPhase that opens the menu where someone stands */
 
 extern void SubtitleMapSelect_End(ProcPtr proc);
@@ -65,7 +64,7 @@ void Swap_Trade(struct Unit * unit, struct Unit * other)
 static s8 IsTethered(void)
 {
     return Charm_Has(gActiveUnit, ITEM_LONG_TETHER) && gActiveUnit->xPos == gActiveUnitMoveOrigin.x
-        && gActiveUnit->yPos == gActiveUnitMoveOrigin.y && !(gBmSt.taken_action & TAKEN_ACTION_HAND);
+        && gActiveUnit->yPos == gActiveUnitMoveOrigin.y && !(*Charm_NotesOf(gActiveUnit) & (HAS_SWAPPED | HAND_BUSY));
 }
 
 static void ListPartners(void)
@@ -86,7 +85,7 @@ static void ListPartners(void)
 
 static u8 Swap_IsAvailable(const struct MenuItemDef * def, int number)
 {
-    if ((gActiveUnit->state & US_HAS_MOVED) || (gBmSt.taken_action & TAKEN_ACTION_SWAP))
+    if ((gActiveUnit->state & US_HAS_MOVED) || (*Charm_NotesOf(gActiveUnit) & HAS_SWAPPED))
         return MENU_NOTSHOWN;
 
     ListPartners();
@@ -105,7 +104,7 @@ static u8 Swap_Picked(ProcPtr proc, struct SelectTarget * target)
 
     if (isFree)
     {
-        gBmSt.taken_action |= TAKEN_ACTION_SWAP;
+        *Charm_NotesOf(gActiveUnit) |= HAS_SWAPPED;
         gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY; /* the menu comes back, as after a trap */
         HideUnitSprite(gActiveUnit);
         StartMu(gActiveUnit);
@@ -157,7 +156,7 @@ static CONST_DATA s8 sBeside[4][2] = { { -1, 0 }, { 1, 0 }, { 0, 1 }, { 0, -1 } 
 void Hop_SeesStrike(struct Strike * strike)
 {
     if (!strike->landed || strike->hittingBack || !Charm_Has(strike->to, ITEM_RABBITS_FOOT)
-        || !Charm_CanHop(strike->to)
+        || (*Charm_NotesOf(strike->to) & HAS_HOPPED)
         || RECT_DISTANCE(strike->from->xPos, strike->from->yPos, strike->to->xPos, strike->to->yPos) != 1)
         return;
 
@@ -284,7 +283,7 @@ void Hop_Goes(ProcPtr parent)
     if (way < 0)
         return;
 
-    Charm_Hops(unit);
+    *Charm_NotesOf(unit) |= HAS_HOPPED;
     proc = Proc_StartBlocking(sHop, parent);
     proc->unit = unit;
     proc->way = way;
@@ -292,32 +291,39 @@ void Hop_Goes(ProcPtr parent)
 
 /* ---------------------------------------------------------------- the Spare Hand */
 
-/* The game asks this once an action is over, for riders who may ride on. TRUE if they go on. */
-bool Hand_GoesOn(ProcPtr proc)
+/* A staff or an item is done, and they go on from the menu, where they stand. */
+void Hand_GoesOn(struct GoesOn * ask)
 {
-    struct Unit * unit = gActiveUnit;
+    struct Unit * unit = ask->unit;
     int action = gActionData.unitActionType;
 
-    if ((action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !IsOnTheSand(unit)
-        || !Charm_HasSpareHand(unit))
-        return Old_TryMakeCantoUnit(proc);
+    if (ask->goesOn || (action != UNIT_ACTION_STAFF && action != UNIT_ACTION_USE_ITEM) || !Charm_HasSpareHand(unit))
+        return;
 
     Charm_UseSpareHand(unit);
     unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED);
-    gBmSt.taken_action |= TAKEN_ACTION_HAND;
+    gBmSt.taken_action |= BM_TAKEN_ACTION_SUPPLY; /* going back means to wait now */
     gActionData.unitActionType = 0;
 
     BmMapFill(gBmMapRange, 0);
     EndAllMus();
     StartMu(unit);
     SetAutoMuDefaultFacing();
-    Proc_Goto(proc, MENU_AGAIN);
-
-    return TRUE;
+    Proc_Goto(ask->proc, MENU_AGAIN);
+    ask->goesOn = TRUE;
 }
 
-/* The hand that was free has done its work: no second staff or item this turn */
-s8 Hand_IsFull(void)
+/* The game asks this once an action is over, for riders who may ride on. TRUE if they go on. */
+bool Someone_GoesOn(ProcPtr proc)
 {
-    return (gBmSt.taken_action & TAKEN_ACTION_HAND) != 0;
+    struct GoesOn ask;
+
+    ask.proc = proc;
+    ask.unit = gActiveUnit;
+    ask.goesOn = FALSE;
+
+    if (IsOnTheSand(gActiveUnit) && !ShouldCallEndEvent())
+        Tell_goes_on(&ask);
+
+    return ask.goesOn || Old_TryMakeCantoUnit(proc);
 }

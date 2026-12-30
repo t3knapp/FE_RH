@@ -1,6 +1,7 @@
 /* Levels and lessons: what everyone gains after a fight, and what training adds. */
 
 #include "rest.h"
+#include "charms.h"
 #include "gear.h"
 #include "page.h"
 #include "run.h"
@@ -75,7 +76,7 @@ static int GrowthOf(struct Unit * unit, int stat)
     }
 }
 
-/* One health and three different stats, each as likely as its class says. One at its most is passed over. */
+/* One health and three different stats, or four with the Unfinished Book, each as likely as its class says. One at its most is passed over. */
 static void RaiseOnce(struct Unit * unit, struct Gain * gain)
 {
     int i, picked, chances[STATS], sum = 0;
@@ -96,7 +97,7 @@ static void RaiseOnce(struct Unit * unit, struct Gain * gain)
         sum += chances[i];
     }
 
-    for (picked = 0; picked < 3 && sum > 0; picked++)
+    for (picked = 0; picked < (Charm_Has(unit, ITEM_UNFINISHED_BOOK) ? 4 : 3) && sum > 0; picked++)
     {
         int roll = Rest_Roll(sum);
 

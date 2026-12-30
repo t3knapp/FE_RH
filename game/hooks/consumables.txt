@@ -1,0 +1,15 @@
+# What consumables do in a fight: src/consumables.c, src/smoke.c
+listen bout_begin Doses_BoutBegins
+listen side_begin Doses_SideBegins
+listen blow Doses_ChangeBlow
+listen blow Doses_StopCrit 92 # behind whatever gives a better chance
+listen strike Doses_SeeStrike
+wrap CanUnitUseItem Items_CanUse
+wrap GetItemCantUseMsgid Items_WhyNot
+wrap DoItemUse Items_Choose
+wrap ActionStaffDoorChestUseItem Items_Use
+
+# smoke.c
+listen bout_begin Smoke_Clears
+listen side_begin Smoke_SideBegins
+listen answer Smoke_Answer
