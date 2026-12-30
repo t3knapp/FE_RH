@@ -429,6 +429,17 @@ class Eating(BeastFight):
                 self.assertEqual(diet(game, "wick")["belly"], [])
                 game.close()
 
+    def test_b63_a_raw_steak_heals_half_and_costs_nothing(self) -> None:
+        game = self.begin(wick=AT, lord=(2, 4), rival=(12, 2))
+        self.beast("wick", "Spider")
+        game.set("wick", health=10)
+        game.write(game.unit_address("lord") + 30, bytes([constant("ITEM_RAW_STEAK"), 1]).ljust(10, b"\0"))
+        self.hand(0, AT, ends=False)
+        self.assertEqual((self.health("wick"), game.unit("lord").items), (30, []))
+        self.assertFalse(game.unit("lord").state & 2, "the noble can still act")
+        self.assertIn("Wait", game.menu())
+        game.screenshot("steak")
+
     def test_b65_eating_in_a_fight_changes_no_form(self) -> None:
         game = self.begin(wick=(2, 4), rival=(12, 2))
         self.beast("wick", "Hound", forms=("LEECH",))

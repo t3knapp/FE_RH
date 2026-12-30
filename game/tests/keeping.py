@@ -122,8 +122,9 @@ class BeastFight(test_classes.Powers):
         """What is on the sand"""
         return [item for item in self.game.read(self.game.place("gSand"), 14 * 8)[::8] if item]
 
-    def hand(self, slot: int, at: test_classes.Spot) -> None:
-        """The noble feeds whoever stands there the thing in that slot. Everything before it has to be food as well."""
+    def hand(self, slot: int, at: test_classes.Spot, ends: bool = True) -> None:
+        """The noble feeds whoever stands there the thing in that slot. Everything before it has to be food as well.
+        ends: that was their turn"""
         game = self.game
         game.walk("lord", *game.unit("lord").at)
         game.choose("Feed")
@@ -137,7 +138,8 @@ class BeastFight(test_classes.Powers):
             self.assertTrue(proc, "nobody is choosing a target")
             if tuple(game.read(game.u32(proc + 0x30), 2)) == at:
                 game.press("A", 60)
-                game.settle()
+                if ends:
+                    game.settle()
                 return
             game.press("R", 12)
         self.fail(f"nobody to feed on {at}")
