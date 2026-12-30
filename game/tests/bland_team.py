@@ -216,9 +216,9 @@ def main() -> None:
     games = find(bout, kinds, many)
     results: dict[str, list[tuple[str, int, int, int]]] = defaultdict(list)
     with ProcessPoolExecutor() as pool:
-        for name, *rest in pool.map(fight, *zip(*((*one, bout) for one in games), strict=True)):
-            ending, standing, left, turns = rest
-            results[name].append((str(ending), int(standing), int(left), int(turns)))
+        rounds = pool.map(fight, *zip(*((*one, bout) for one in games), strict=True))
+        for name, ending, standing, left, turns in rounds:
+            results[name].append((ending, standing, left, turns))
     print(f"bout {bout}: won, ours standing at the end, health the rivals had left, turns")
     for name in sorted(results, key=TYPES.index):
         some = results[name]
