@@ -289,6 +289,13 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## Join 3
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| An Assassin uses the Spare Hand, then downs someone and gets a second go. Does the Spare Hand work again? | No, once a turn. An encore does bring it back | The card says once a turn, and an encore costs roar | Easy |
+| Does the Spare Hand make Heal, Raise and Get up free too? | Yes, like any trick | They are what a Surgeon, Necromancer or Bishop does instead of attacking | Easy |
+| Which charms does the game offer? | Those someone on the team can use, by their own classes. A power that Sieglinde only shares doesn't count | You could sell Sieglinde or lose its owner, and be left with the charm | Easy |
+| Where does a recruit's second class stand? | In the box below, with their pasts | Two class names don't fit in the row | Easy |
+
 ## 4a Arenas
 
 ## 4b Bosses
