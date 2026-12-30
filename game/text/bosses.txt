@@ -1,0 +1,112 @@
+# The four other bosses and their stages. The box in the corner has room for seven letters
+
+## ARENA_BUTCHERS_YARD
+Butcher's Yard
+
+## ARENA_HALL_OF_MIRRORS
+Hall of Mirrors
+
+## ARENA_BIG_STAGE
+The Big Stage
+
+## ARENA_MEMORY_LANE
+Memory Lane
+
+## BOSS_BEAST_PIT
+The Beast Pit
+
+## BOSS_BEAST_PIT_RULE
+More beasts come on turns 3 and 5.
+
+## BOSS_TWINS
+The Twins
+
+## BOSS_TWINS_RULE
+Both must go down together.
+
+## BOSS_FAVORITE
+The Favorite
+
+## BOSS_FAVORITE_RULE
+At 4 roar, they go twice.
+
+## BOSS_OLD_CHAMPION
+Old Champion
+
+## BOSS_OLD_CHAMPION_RULE
+Your best from the last win.
+
+# Under the menu before a bout, one line each
+## RULE_BUTCHERS_YARD
+Cut meat, and beasts go for it.
+
+## RULE_HALL_OF_MIRRORS
+In at one mirror, out at its pair.
+
+## RULE_BIG_STAGE
+Hold the light alone for 1 roar.
+
+## RULE_MEMORY_LANE
+It changes on turns 3 and 5.
+
+## GROUND_GATE
+Gate
+
+## GROUND_RATTLES
+Rattles
+
+## GROUND_MEAT
+Meat
+
+## GROUND_BAIT
+Bait
+
+## GROUND_MIRROR
+Mirror
+
+## GROUND_STATUE
+Statue
+
+## GROUND_LIGHT
+Light
+
+## GATES_OPEN
+The gates open!
+
+## CUT
+Cut
+
+## HELP_CUT
+The meat falls, and all beasts
+go for it before anything else.
+
+## STEP_THROUGH
+Step in
+
+## HELP_STEP_THROUGH
+Step out of the other mirror,
+and go on from there.
+
+## TWIN_RISES
+ gets up!
+
+## TWIN_RISES_UNARMED
+ gets up unarmed!
+
+## TWIN_DOWN
+ is down until your next turn.
+
+## TWINS_KNEEL
+The Twins kneel. Your call.
+
+## FAVORITE_AGAIN
+ goes twice!
+
+## FLOOR_SHUDDERS
+The floor shudders.
+
+## FLOOR_BURNS
+It's the Fire Lanes now!
+
+## FLOOR_SINKS
+It's the Sinking Floor now!

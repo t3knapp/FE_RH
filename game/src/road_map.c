@@ -2,6 +2,7 @@
    known about the one under the hand. Who waits there is only shown for the next round. */
 
 #include "road.h"
+#include "bosses.h"
 #include "classes.h"
 #include "bm.h"
 #include "bmio.h"
@@ -62,7 +63,12 @@ struct RoadProc
 static CONST_DATA u8 sLooks[] = { JOB_SPEAR, JOB_ARCHER, JOB_SHIELD, JOB_TRAPPER, JOB_BLADE, JOB_HERO };
 
 /* A boss looks as they do on the sand */
-static CONST_DATA u8 sBossLooks[] = { [BOSS_COLLECTOR] = JOB_GENERAL };
+static CONST_DATA u8 sBossLooks[] = {
+    [BOSS_COLLECTOR] = JOB_GENERAL,
+    [BOSS_BEAST_PIT] = JOB_HOUND,
+    [BOSS_TWINS] = JOB_SPEAR,
+    [BOSS_FAVORITE] = JOB_HERO,
+};
 
 static CONST_DATA u8 sPrizes[] = {
     ITEM_GOLDGEM, ITEM_HEROCREST, ITEM_BOOSTER_SKL, ITEM_CHESTKEY, ITEM_REDGEM, ITEM_VULNERARY, ITEM_RED_RIBBON,
@@ -197,7 +203,7 @@ static void Road_Show(void)
         const struct Stop * stop = &gRoadMap.stops[i];
 
         PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
-            stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
+            stop->boss == BOSS_OLD_CHAMPION ? gChampion.job : stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
 
         for (j = 0; j < stop->danger && stop->type != TEAM_BOSS; j++)
             PutSprite(5, NODE_X(i) + 34, NODE_Y(i) + 9 - j * 6, gObject_8x8, OAM2_CHR(PIP_TILE) | OAM2_LAYER(2) | THEIRS);

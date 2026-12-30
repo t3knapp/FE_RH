@@ -29,8 +29,8 @@ struct RoadWords
 {
     u16 types[6];
     u16 prizes[PRIZE_KINDS];
-    u16 bosses[2];
-    u16 bossRules[2];
+    u16 bosses[BOSS_KINDS];
+    u16 bossRules[BOSS_KINDS];
     u16 demands[4];
 };
 
@@ -52,6 +52,10 @@ void Start_Chant(ProcPtr proc);  /* chants_page.c */
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
 #define STURDY_ATTACK(n) (((n) * RIVAL_ATTACK + 50) / 100)
+/* For whoever listens to muster: makes a rival a boss, with the numbers of a captain of that bout and what their
+   weapon does taken off. Without dice. */
+void Road_FillBoss(struct Muster * muster, int place, int person, int job, int item, int might);
+
 #define RIVAL_HEALTH_MOST 99 /* as many as the map shows. The battle screen says ?? above 80. Ours stop at 63, for the save */
 
 #endif

@@ -2,6 +2,7 @@
    is on screen. */
 
 #include "crowd.h"
+#include "bosses.h"
 #include "builds.h"
 #include "chants.h"
 #include "classes.h"
@@ -84,8 +85,11 @@ void Crowd_AfterPaying(void)
 
 /* ---------------------------------------------------------------- what the crowd likes */
 
-static void PayForDown(struct Unit * by)
+static void PayForDown(struct Unit * unit, struct Unit * by)
 {
+    if (!Twins_DownPays(unit))
+        return;
+
     Crowd_Cheer(1);
     Tell_down_paid(by);
 }
@@ -130,7 +134,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     if (strike->landed && strike->crit && !strike->paidCrit)
         Crowd_Cheer(1);
     if (strike->felled)
-        PayForDown(strike->from);
+        PayForDown(strike->to, strike->from);
 }
 
 /* What traps and falling stone do while the rivals move pays only if we attacked, so hiding earns nothing. */
@@ -224,7 +228,7 @@ void Crowd_SeesFall(struct Fall * fall)
             Crowd_ShowVerdict(Proc_Find(sProcScr_CombatAction));
     }
     else if (fall->how != HARM_STRIKE && HarmPays())
-        PayForDown(fall->by); /* Crowd_SeesStrike pays for the others */
+        PayForDown(fall->unit, fall->by); /* Crowd_SeesStrike pays for the others */
 }
 
 /* ---------------------------------------------------------------- the encore */

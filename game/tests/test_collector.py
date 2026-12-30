@@ -463,12 +463,17 @@ class Boss(Hall):
     def setUp(self) -> None:
         self.game = self.begin()
 
-    def test_b73_the_third_bout_of_a_run_is_the_collectors(self) -> None:
-        for seed in (1, 2, 3):
+    def test_b73_the_third_bout_can_be_the_collectors(self) -> None:
+        met = 0
+        for seed in range(1, 12):  # always in a first run, and later the Beast Pit may be there instead
             self.game.power_cycle()
             self.game.start_run(seed, step="READY", won=2, stop=6)
             self.game.wait_for_turn()
             rivals = list(self.game.units("red"))
+            if self.here("collector") is None:
+                self.assertGreater(seed, 1)
+                continue
+            met += 1
             self.assertEqual(len(rivals), 4)
             boss = self.game.unit("collector")
             self.assertEqual([item for item, _ in boss.items], [STEEL_SWORD, STEEL_LANCE, STEEL_AXE])
@@ -479,6 +484,7 @@ class Boss(Hall):
             )
             if seed == 1:
                 self.game.screenshot("collector_in_a_run")
+        self.assertGreaterEqual(met, 3)
 
     def test_b73_no_boss_comes_twice(self) -> None:
         for won in (5, 8):

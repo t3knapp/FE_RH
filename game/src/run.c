@@ -1,6 +1,7 @@
 /* The run and its dice. */
 
 #include "run.h"
+#include "bosses.h"
 #include "bmsave.h"
 #include "bm.h"
 
@@ -71,6 +72,9 @@ void Run_FillArena(void)
     {
         /* The last of them stands in front, however many there are. The others wait further back */
         const u8 * at = starts->red[i == muster.count - 1 ? START_IN_FRONT : i < START_IN_FRONT ? i : i + 1];
+
+        if (Pit_Waits(i))
+            continue;
 
         muster.rivals[i].x = at[0];
         muster.rivals[i].y = at[1];

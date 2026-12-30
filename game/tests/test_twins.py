@@ -127,6 +127,7 @@ class Rising(Hall):
 
 class Weapon(Hall):
     def test_b76_their_weapon_falls_and_they_pick_it_up_again(self) -> None:
+        x, y = self.game.unit("castor").at
         self.fell("castor")
         self.game.settle()
         ((item, at),) = self.sand()
@@ -136,7 +137,7 @@ class Weapon(Hall):
         self.assertEqual(self.sand(), [])
         self.assertEqual(self.game.state("castor", "disarmed"), 0)
         self.assertEqual(self.game.unit("castor").items[0][0], LANCE)
-        self.assertLessEqual(abs(at[0] - 11) + abs(at[1] - 3), 2)
+        self.assertLessEqual(abs(at[0] - x) + abs(at[1] - y), 2)
 
     def test_b76_without_it_they_are_unarmed(self) -> None:
         self.fell("castor")
@@ -189,7 +190,7 @@ class Mirrors(Hall):
         self.game.press("B", 20)
         self.game.walk("kesh", 5, 2)
         self.game.screenshot("mirrors_menu")
-        self.game.choose("Step through")
+        self.game.choose("Step in")
         self.game.settle()
         self.assertEqual(self.game.unit("kesh").at, (9, 7))
         self.game.screenshot("mirrors_out")
@@ -210,7 +211,7 @@ class Mirrors(Hall):
     def test_b76_they_can_attack_after_it(self) -> None:
         self.game.stand("pol", (10, 7))
         self.game.stand("kesh", (5, 3))
-        self.game.act("kesh", (5, 2), "Step through")
+        self.game.act("kesh", (5, 2), "Step in")
         self.game.settle()
         self.game.attack("kesh", (9, 7), "pol", "miss", "miss")
         self.game.point(9, 7)
@@ -221,7 +222,7 @@ class Mirrors(Hall):
         self.game.stand("pol", (9, 7))
         self.game.stand("kesh", (5, 3))
         self.game.walk("kesh", 5, 2)
-        self.assertNotIn("Step through", self.game.menu())
+        self.assertNotIn("Step in", self.game.menu())
 
     def test_b76_they_step_through_too(self) -> None:
         """Pol stands beside a mirror. Across the wall it is far to the noble, and through the mirror near."""
@@ -240,7 +241,7 @@ class Mirrors(Hall):
     def test_b76_nobody_steps_through_twice_for_nothing(self) -> None:
         self.game.remove("orsa", "kesh", "wick")
         self.game.stand("lord", (1, 1))
-        self.game.set("lord", max_health=60, health=60)
+        self.game.set("lord", max_health=60, health=60, defense=31)
         self.hold(0)
         for _ in range(4):
             self.game.end_turn()  # would hang if they went back and forth

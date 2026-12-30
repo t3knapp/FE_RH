@@ -2,6 +2,9 @@
    the rivals at each stop (TEAMS.md). Nothing is remembered. Asked twice, it answers the same. road_map.c draws. */
 
 #include "road.h"
+#include "bosses.h"
+#include "houses.h"
+#include "bmitem.h"
 
 #define ROAD_STOPS 6 /* without the big one */
 #define FIRST_ROUND 3
@@ -21,14 +24,22 @@ static CONST_DATA u8 sStrength[BOUTS] = {
 struct BossFight
 {
     u8 boss;
-    u8 circuits; /* one bit each: where they can turn up (BOSSES.md) */
     u8 arena;
-    u8 strength[2]; /* in the first circuit, and later */
+    u8 strength[3]; /* by circuit. 0: they never turn up there (BOSSES.md) */
 };
 
 static CONST_DATA struct BossFight sBosses[] = {
-    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { 155, 173 } },
+    { BOSS_COLLECTOR, ARENA_TROPHY_HALL, { 155, 173, 0 } },
+    { BOSS_BEAST_PIT, ARENA_BUTCHERS_YARD, { 118, 0, 0 } },
+    { BOSS_TWINS, ARENA_HALL_OF_MIRRORS, { 0, 154, 152 } },
+    { BOSS_FAVORITE, ARENA_BIG_STAGE, { 0, 165, 163 } },
+    { BOSS_OLD_CHAMPION, ARENA_MEMORY_LANE, { 0, 0, 160 } }, /* only their team's. Not dealt like the others */
 };
+
+/* A player's very first run, so that it teaches the crowd */
+static CONST_DATA u8 sFirstRun[] = { BOSS_COLLECTOR, BOSS_TWINS, BOSS_FAVORITE };
+
+#define CHAMPION_ONE_IN 4 /* last fights, if there is one */
 
 /* health, attack with the weapon counted, speed, defense, skill. From RIVAL and CAPTAIN in warlord.py, on a straight
    line between the bouts it has */
@@ -175,12 +186,33 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
     }
 }
 
+static const struct BossFight * FightOf(int boss)
+{
+    int i = 0;
+
+    while (sBosses[i].boss != boss)
+        i++;
+
+    return &sBosses[i];
+}
+
+/* A Warlord may be alone, and alone the Twins are too much for a second big fight (BOSSES.md). It goes by the house and
+   not by who is with them, so that the map never changes. */
+static bool CanMeet(int boss, int circuit)
+{
+    return FightOf(boss)->strength[circuit - 1] != 0 && boss != BOSS_OLD_CHAMPION
+        && !(boss == BOSS_TWINS && circuit == 2 && gRun.house == HOUSE_WARLORD);
+}
+
 /* Never the same boss twice in a run (B73). So the circuits before are dealt first. NULL if nobody is left. */
 static const struct BossFight * BossOf(int circuit)
 {
     const struct BossFight * found = NULL;
     u32 seen = 0;
     int i, now;
+
+    if (gRecord.runs <= 1)
+        return FightOf(sFirstRun[circuit > 1 && gRun.house == HOUSE_WARLORD ? 4 - circuit : circuit - 1]);
 
     for (now = 1; now <= circuit; now++)
     {
@@ -189,7 +221,7 @@ static const struct BossFight * BossOf(int circuit)
         int count = 0;
 
         for (i = 0; i < COUNT(sBosses); i++)
-            if ((sBosses[i].circuits & 1 << now) && !(seen & 1 << i))
+            if (CanMeet(sBosses[i].boss, now) && !(seen & 1 << i))
                 open[count++] = i;
 
         found = NULL;
@@ -201,6 +233,9 @@ static const struct BossFight * BossOf(int circuit)
         i = open[Dice_Roll(&dice, count)];
         seen |= 1 << i;
         found = &sBosses[i];
+
+        if (now == 3 && gChampion.person != 0 && Dice_Roll(&dice, CHAMPION_ONE_IN) == 0)
+            found = FightOf(BOSS_OLD_CHAMPION);
     }
 
     return found;
@@ -342,6 +377,49 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
     spawn->stats[5] = Clamp(n[5], 31);
 }
 
+void Road_FillBoss(struct Muster * muster, int place, int person, int job, int item, int might)
+{
+    const u8 * row = sCaptain[muster->bout - 1];
+    struct Spawn * spawn = &muster->rivals[place];
+    int n[5];
+    int i;
+
+    for (i = 0; i < 5; i++)
+        n[i] = (row[i] * muster->strength + 50) / 100;
+
+    CpuFill16(0, spawn, sizeof(*spawn));
+    spawn->faction = FACTION_RED;
+    spawn->person = person;
+    spawn->job = job;
+    spawn->level = muster->bout + CAPTAIN_LEVELS;
+    spawn->items[0] = item;
+    spawn->stats[0] = Clamp(STURDY_HEALTH(n[0]), RIVAL_HEALTH_MOST);
+    spawn->stats[1] = Clamp(STURDY_ATTACK(n[1]) - might, 31);
+    spawn->stats[2] = Clamp(n[4], 31);
+    spawn->stats[3] = Clamp(n[2], 31);
+    spawn->stats[4] = Clamp(n[3], 31);
+    spawn->stats[5] = Clamp(n[3] / 3, 31);
+}
+
+/* The Old Champion's own people go with their weapon: shots behind bows and magic, walls behind lances */
+static int ChampionsTeam(void)
+{
+    switch (GetItemType(gChampion.items[0]))
+    {
+    case ITYPE_BOW:
+    case ITYPE_ANIMA:
+    case ITYPE_LIGHT:
+    case ITYPE_DARK:
+        return TEAM_LONG_REACH;
+    case ITYPE_LANCE:
+        return TEAM_IRON_WALL;
+    case ITYPE_SWORD:
+        return TEAM_PACK;
+    default:
+        return TEAM_BOSS;
+    }
+}
+
 void Road_Muster(struct Muster * muster, int bout, int place)
 {
     struct Dice dice;
@@ -354,7 +432,9 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     muster->place = place;
     Road_StopAt(&muster->stop, CIRCUIT_OF(bout), place);
     if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
-        strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
+        strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) - 1];
+
+    muster->strength = strength;
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
 
     /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */
@@ -367,7 +447,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 
     for (i = 0; i < muster->count; i++)
     {
-        int type = muster->stop.type;
+        int type = muster->stop.boss == BOSS_OLD_CHAMPION ? ChampionsTeam() : muster->stop.type;
         int kind;
 
         if (type == TEAM_SCRATCH || type == TEAM_BOSS)
@@ -398,7 +478,8 @@ CONST_DATA struct RoadWords gRoadWords = {
     { MSG_TEAM_SCRATCH, MSG_TEAM_LONG_REACH, MSG_TEAM_IRON_WALL, MSG_TEAM_PACK, MSG_TEAM_KILLERS, MSG_TEAM_BOSS },
     { MSG_PRIZE_NONE, MSG_PRIZE_RECRUIT, MSG_PRIZE_TRAINING, MSG_PRIZE_PACK, MSG_PRIZE_ELITE_PACK, MSG_PRIZE_CONSUMABLES,
       MSG_PRIZE_CHARM },
-    { MSG_BOSS_NONE, MSG_BOSS_COLLECTOR },
-    { MSG_BOSS_NONE_RULE, MSG_BOSS_COLLECTOR_RULE },
+    { MSG_BOSS_NONE, MSG_BOSS_COLLECTOR, MSG_BOSS_BEAST_PIT, MSG_BOSS_TWINS, MSG_BOSS_FAVORITE, MSG_BOSS_OLD_CHAMPION },
+    { MSG_BOSS_NONE_RULE, MSG_BOSS_COLLECTOR_RULE, MSG_BOSS_BEAST_PIT_RULE, MSG_BOSS_TWINS_RULE, MSG_BOSS_FAVORITE_RULE,
+      MSG_BOSS_OLD_CHAMPION_RULE },
     { MSG_PRIZE_NONE, MSG_DEMAND_FIRST_BLOOD, MSG_DEMAND_LAST_BLOW, MSG_DEMAND_ALL_BLOOD },
 };

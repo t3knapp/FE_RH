@@ -527,6 +527,8 @@ class Starts(Joined2):
 
     def test_b67_every_arena_has_its_rivals_in_depth(self) -> None:
         for path in sorted((Path(__file__).parents[1] / "arenas").glob("*.toml")):
+            if path.stem == "butchers_yard":  # only two stand there at first, the other starts are gates (B75)
+                continue
             arena = tomllib.loads(path.read_text())
             sand = {
                 (x, y)

@@ -23,6 +23,10 @@ enum
     GROUND_LANE_2,
     GROUND_LOW,
     GROUND_WATER,
+    GROUND_STATUE, /* and these the bosses' stages', bosses.h. A statue is a pillar with a price */
+    GROUND_GATE,
+    GROUND_MIRROR_1,
+    GROUND_MIRROR_2,
     GROUND_OTHER, /* the floor never draws it again */
 };
 
@@ -34,6 +38,12 @@ void Floor_Becomes(int x, int y, int tile);
 
 /* Something that stood there is in pieces: rubble from now on. */
 void Floor_Breaks(int x, int y);
+
+/* No rubble anywhere any more. Draw the arena afterwards. */
+void Floor_Sweep(void);
+
+/* The nearest tile to this one that is open and free. FALSE if there is none. */
+s8 Floor_FreeNear(int * x, int * y);
 
 /* Redraw one tile, once what is on it changed. RenderBmMap shows it. */
 void Floor_Draw(int x, int y);
@@ -61,5 +71,10 @@ void Trap_Enchant(int x, int y, int element, struct Unit * by);
 int Trap_ElementAt(int x, int y); /* ELEMENT_, in trouble.h */
 s8 Trap_Enchanted(int number, int * x, int * y); /* where it is, if the trap of this number is enchanted */
 void Trap_Remove(int x, int y);
+
+/* The rival who has just acted is to act again, before anyone else does. Call it while listening to acted. They have
+   used up so many steps, or none at all if steps is GOES_ANEW. */
+#define GOES_ANEW (-1)
+void Rival_GoesAgain(int steps);
 
 #endif

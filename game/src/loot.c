@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "bosses.h"
 #include "beasts.h"
 #include "moving.h"
 #include "classes.h"
@@ -468,6 +469,9 @@ char * Sand_GroundName(int terrain)
     if (thing == NULL)
     {
         int name = Moving_GroundName(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+        if (name == 0)
+            name = Stage_GroundName(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
 
         return GetStringFromIndex(name != 0 ? name : gUnknown_0880D374[terrain]);
     }

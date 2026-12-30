@@ -2,28 +2,37 @@
 
 import struct
 import unittest
+from typing import cast
 
+from fighting import Fight
 from test_boss_road import CHAMPION_ITEMS, CHAMPION_STATS, champion
-from test_moving import Moving, ring
+from test_moving import OURS, STUCK, Moving, ring
 from test_run import RunTest
 
 from game import constant
 
 PILLARS = {(6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)}
+THEIRS = ("old_champion", "rival", "rival_brute", "rival_archer")
 ODD = {(x, y) for x in (5, 7, 9) for y in range(1, 9)}
 EVEN = {(x, y) for x in (6, 8) for y in range(1, 9)}
 
 
-class MemoryLane(Moving):
+class Lane(Moving):
     """BOSS_STAGES.md: the Colonnade, then the Fire Lanes on turn 3, then the Sinking Floor on turn 5."""
 
-    def begin(self, fight: str = "old_champion", *who: str):
-        game = super().begin(fight, *who)
+    def begin(self, fight: str = "old_champion", *who: str) -> Fight:
+        self.game = game = cast(Fight, Fight.start(fight))
+        self.addCleanup(game.close)
         game.is_captain("old_champion", False)
-        game.remove("old_champion")
+        game.remove(*(one for one in (*OURS, *THEIRS) if one not in who))
+        for one in who:
+            if one in THEIRS:
+                game.set_state(one, "held", STUCK)
         game.stand("lord", (4, 4))
         return game
 
+
+class MemoryLane(Lane):
     def test_b78_three_floors_one_after_the_other(self) -> None:
         game = self.begin("old_champion", "lord", "rival")
         game.stand("rival", (10, 5))
@@ -116,10 +125,10 @@ class Champion(RunTest):
         game.screenshot("old_champion_in_a_run")
 
 
-class Powers(Moving):
+class Powers(Lane):
     def test_b78_class_powers_count_for_them(self) -> None:
         """A Swordmaster's 15 on top of the chance of a critical."""
-        game = Moving.begin(self, "old_champion", "lord", "old_champion", "orsa")
+        game = self.begin("old_champion", "lord", "old_champion", "orsa")
         game.stand("lord", (3, 4))
         game.stand("old_champion", (4, 4))
         _, theirs = game.aim("lord", (3, 4), "old_champion")
