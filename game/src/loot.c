@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "beasts.h"
 #include "moving.h"
 #include "classes.h"
 #include "pasts.h"
@@ -163,7 +164,7 @@ void Sand_SeesFall(struct Fall * fall)
     {
         int item = unit->items[i];
 
-        if ((ours && !(GetItemAttributes(item) & IA_WEAPON))
+        if (Is_Claw(item) || (ours && !(GetItemAttributes(item) & IA_WEAPON))
             || !Sand_Drop(unit->xPos, unit->yPos, ours ? item : Weapon_AsLoot(item),
                 ours && Collector_TakesBack(unit, item) ? FROM_COLLECTORS_CROWD : FROM_FALLEN, ours ? unit->index : 0))
         {
@@ -216,7 +217,7 @@ void Sand_BoutWon(void)
 /* ------------------------------------------------------------------------------------------------- taking */
 
 /* What the active one can take: what they stand on, or the nearest weapon as far as they reach. */
-static struct OnSand * InReach(void)
+struct OnSand * Sand_InReach(void)
 {
     struct OnSand * best = Sand_At(gActiveUnit->xPos, gActiveUnit->yPos);
     int i, nearest = Past_Reach(gActiveUnit) + 1;
@@ -241,7 +242,7 @@ static struct OnSand * InReach(void)
 
 static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
 {
-    if (InReach() == NULL || Is_Risen(gActiveUnit) || (gActiveUnit->state & US_CANTOING))
+    if (Sand_InReach() == NULL || Is_Beast(gActiveUnit) || Is_Risen(gActiveUnit) || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
     return GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT ? MENU_ENABLED : MENU_DISABLED;
@@ -256,7 +257,7 @@ static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
         return MENU_ACT_SND6B;
     }
 
-    Sand_Give(gActiveUnit, InReach());
+    Sand_Give(gActiveUnit, Sand_InReach());
     gBmSt.taken_action |= TAKEN_ACTION_SAND;
     gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
     PlaySoundEffect(SONG_5A);

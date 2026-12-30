@@ -7,6 +7,7 @@
    The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
 
 #include "rules.h"
+#include "beasts.h"
 #include "classes.h"
 #include "pasts.h"
 #include "relics.h"
@@ -444,7 +445,7 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     actorNow->braced = FALSE;
 
     if (targetNow != NULL && ((targetNow->hasHitBack && !always) || targetNow->offBalance
-        || Power_IsNeverHitBack(actor) || !MayAnswer()))
+        || Power_IsNeverHitBack(actor) || !MayAnswer() || Beast_IsNotHitBack(&gBattleActor, &gBattleTarget)))
     {
         gBattleTarget.weapon = 0;
         gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */
@@ -535,6 +536,9 @@ void Rules_AfterExchange(void)
 void Fighter_Falls(struct Unit * unit, struct Unit * by, int how)
 {
     struct Fall fall;
+
+    if (Beast_GetsUp(unit))
+        return;
 
     fall.unit = unit;
     fall.by = by;

@@ -1,0 +1,21 @@
+# The Beastmaster's beasts: src/beasts.c, beast_blows.c, beast_meals.c. src/beasts.h explains
+
+# beasts.c
+replace GetItemMight Claws_Might
+listen bout_end Beasts_BoutEnds
+
+# beast_blows.c
+replace BattleApplyWeaponTriangleEffect Beasts_Triangle
+listen blow Beasts_ChangeBlow
+listen blow Beasts_StopCrit 96 # after everyone who adds a chance
+listen strike Beasts_SeeStrike 60
+listen steps Beasts_ShortenSteps 60 # after whatever halves them
+listen bout_begin Beasts_BoutBegins 10
+listen side_begin Beasts_SideBegins 10
+
+# beast_meals.c
+listen sand_end Beasts_SeeSandEnd 40
+unit_command gEatCommand 4
+unit_command gFeedCommand 7
+wrap TryAddUnitToTradeTargetList Beasts_ListForTrade
+wrap ItemCommandUsability Beasts_CanLookAtItems

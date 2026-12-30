@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from random_circuits import Journey
-from resting import all_rows, hold, page, pick, wait_page
+from resting import all_rows, go_to, hold, page, pick, wait_page
 
 from game import TITLE, UNIT, constant, names, symbol
 
@@ -308,6 +308,8 @@ class Circuit(Joined2):
             self.come_to(step)
             self.look(step.lower())
             self.switch_off()
+            if step == "HOUSE":  # the Warlord has more health in a bout than after it
+                go_to(game, "Standard Bearer")
             for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
                 game.press("A", 10)
             self.leave(step)

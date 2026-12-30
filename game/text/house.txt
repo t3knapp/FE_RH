@@ -7,10 +7,44 @@ Choose your house
 The Warlord
 
 ## HOUSE_WARLORD_POWER
-Alone, or with up to three others.
+Stronger for each empty place.
 
-## HOUSE_NO_POWER_YET
-Their power isn't built yet.
+## HOUSE_WARLORD_BURDEN
+Every helper costs you strength.
+
+## HOUSE_BEASTS
+The Beastmaster
+
+## HOUSE_BEASTS_POWER
+Beasts eat gear and become it.
+
+## HOUSE_BEASTS_BURDEN
+What they eat is gone.
+
+## HOUSE_BEARER
+The Standard Bearer
+
+## HOUSE_BEARER_POWER
+All around you fight like you.
+
+## HOUSE_BEARER_BURDEN
+You have to be up front.
+
+# What the Warlord gains. The numbers go in between
+## WARLORD_NOTHING
+A full team: nothing extra.
+
+## WARLORD_PLUS
+You: +
+
+## WARLORD_HEALTH
+ health, +
+
+## WARLORD_ATTACK
+ attack, +
+
+## WARLORD_SPEED
+ speed & def
 
 ## WEAPON_TITLE
 Your weapon
@@ -37,7 +71,13 @@ Hit
 Uses 
 
 ## FIGHTERS_TITLE
+Take two
+
+## FIGHTERS_UP_TO_TWO
 Take up to two
+
+## FIGHTERS_TOO_FEW
+You start with two of them.
 
 ## FIGHTERS_ALONE
 Go alone

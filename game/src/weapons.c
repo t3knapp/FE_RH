@@ -242,8 +242,15 @@ void Weapons_SeeStrike(struct Strike * strike)
 
 void Weapons_ShortenSteps(struct Steps * steps)
 {
-    if (Fighter_Of(steps->unit)->slowed)
-        steps->movement = HALF_OF(steps->movement);
+    struct Fighter * fighter = Fighter_Of(steps->unit);
+
+    if (!fighter->slowed)
+        return;
+
+    if (fighter->pinned == PINNED_FAST)
+        steps->movement = 0;
+    else
+        steps->movement = fighter->pinned ? steps->movement / 2 : HALF_OF(steps->movement);
 }
 
 void Weapons_CountFallen(struct Fall * fall)
@@ -275,6 +282,8 @@ void Weapons_SideBegins(u8 * side)
 
         if (Fighter_Of(unit)->slowed)
             Fighter_Of(unit)->slowed--;
+        if (!Fighter_Of(unit)->slowed)
+            Fighter_Of(unit)->pinned = 0;
         if (Fighter_Of(unit)->solid)
             Fighter_Of(unit)->solid--;
     }

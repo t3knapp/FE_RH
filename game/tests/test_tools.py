@@ -84,7 +84,7 @@ class Tables(unittest.TestCase):
 
     def test_ours_are_sound(self) -> None:
         found = tables.read(sorted((HERE / "tables").glob("*.toml")), self.CLASSES)
-        self.assertEqual(len(found["class"]), 29, "28 classes and the noble's")
+        self.assertEqual(len(found["class"]), 43, "28 classes, the noble's, and seven beasts in two sizes")
 
     def test_refuses_two_people_with_one_id(self) -> None:
         text = '[person.a]\nid = 9\nname = "A"\nclass = "Blade"\n[person.b]\nid = 9\nname = "B"\nclass = "Blade"'

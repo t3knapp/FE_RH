@@ -1,0 +1,181 @@
+# Beasts: src/beast_words.c, src/beast_meals.c, src/promote.c. Spaces at the end of a line are part of it.
+## BEAST_EATS
+ eats the 
+## EAT_HELP
+Eat what lies here. You
+can still act.
+## FEED_HELP
+Give a beast beside you a
+weapon to eat, or medicine.
+## FEED_WHO
+Which beast is it for?
+## BELLY
+Ate: 
+## BELLY_EMPTY
+nothing yet
+## BELLY_AND
+, 
+## GIVE_EATS
+Eats it, for good. Food: 
+## GIVE_EATS_STONE
+Eats it: each meal is a new form.
+## FOOD_FOR
+Food: 
+## PICK_FORM_TITLE
+It takes a form
+## PICK_FORM_SECOND_TITLE
+It takes a second form
+## PICK_FORM_LEGEND_TITLE
+One form becomes a legend
+## NEW_FORM
+ took a form: 
+## NEW_FORM_LEGEND
+ is a legend now: 
+## AHEAD_FORM_FIRST
+First form in 
+## AHEAD_FORM_SECOND
+Second form in 
+
+## HELP_BEAST
+A beast of the arena. What
+it eats, it becomes.
+
+# Tricks
+## TRICK_HOUND_A
+3 more damage to anyone a teammate
+## TRICK_HOUND_B
+has attacked this turn.
+## TRICK_SPIDER_A
+Rivals beside it move 2 tiles
+## TRICK_SPIDER_B
+less on their turn.
+## TRICK_DEAD_ONE_A
+Gets back up once a fight,
+## TRICK_DEAD_ONE_B
+with a quarter of its health.
+## TRICK_BONES_A
+No critical ever hits it:
+## TRICK_BONES_B
+there is nothing in there.
+## TRICK_EYE_A
+Floats over pits. Strikes from
+## TRICK_EYE_B
+two tiles away, at resistance.
+## TRICK_WINGED_A
+Flies. Arrows do 5 more
+## TRICK_WINGED_B
+damage to it.
+## TRICK_HORNED_A
+1 more damage for each tile
+## TRICK_HORNED_B
+it moved before the attack.
+
+# Forms
+## FORM_BRUTE
+Brute
+## FORM_BRUTE_A
+3 more damage.
+## FORM_BRUTE_LEGEND_A
+Hits everyone beside it.
+## FORM_SHELLCRACKER
+Shellcracker
+## FORM_SHELLCRACKER_A
+Ignores half of the
+## FORM_SHELLCRACKER_B
+target's defense.
+## FORM_SHELLCRACKER_LEGEND_A
+Ignores all of the
+## FORM_SHELLCRACKER_LEGEND_B
+target's defense.
+## FORM_PINNER
+Pinner
+## FORM_PINNER_A
+Whoever it hits moves half
+## FORM_PINNER_B
+as far next turn.
+## FORM_PINNER_LEGEND_A
+Whoever it hits can't move
+## FORM_PINNER_LEGEND_B
+at all next turn.
+## FORM_FRENZIED
+Frenzied
+## FORM_FRENZIED_A
+15 more chance of a critical.
+## FORM_FRENZIED_B
+Criticals do triple damage.
+## FORM_FRENZIED_LEGEND_A
+Criticals also strike everyone
+## FORM_FRENZIED_LEGEND_B
+beside the target.
+## FORM_SPITTER
+Spitter
+## FORM_SPITTER_A
+Strikes from one tile further,
+## FORM_SPITTER_B
+for 2 less damage from there.
+## FORM_SPITTER_LEGEND_A
+Strikes from two tiles further,
+## FORM_SPITTER_LEGEND_B
+for 2 less damage from there.
+## FORM_TURNCOAT
+Turncoat
+## FORM_TURNCOAT_A
+Always wins the triangle against
+## FORM_TURNCOAT_B
+swords, lances and axes.
+## FORM_TURNCOAT_LEGEND_A
+Swords, lances and axes
+## FORM_TURNCOAT_LEGEND_B
+can't hit it back.
+## FORM_NASTY
+Nasty
+## FORM_NASTY_A
+Its first bite each turn leaves
+## FORM_NASTY_B
+the trouble it ate.
+## FORM_NASTY_LEGEND_A
+Every bite leaves the
+## FORM_NASTY_LEGEND_B
+trouble it ate.
+## FORM_RUNED
+Runed
+## FORM_RUNED_A
+Hits resistance
+## FORM_RUNED_B
+instead of defense.
+## FORM_RUNED_LEGEND_A
+Magic does half damage to it.
+## FORM_LEECH
+Leech
+## FORM_LEECH_A
+Heals for half the
+## FORM_LEECH_B
+damage it deals.
+## FORM_LEECH_LEGEND_A
+The rest of the pack
+## FORM_LEECH_LEGEND_B
+heals too.
+
+# Claws and what they are. Item names fit about ten letters
+## ITEM_FANGS
+Fangs
+## ITEM_STINGER
+Stinger
+## ITEM_ROTTEN_CLAWS
+Claws
+## ITEM_BONE_BLADE
+Bone Blade
+## ITEM_EVIL_GLARE
+Glare
+## ITEM_TALONS
+Talons
+## ITEM_HORNS
+Horns
+## HELP_CLAWS
+As good as the best
+thing it ever ate.
+## ITEM_DRAGONSTONE
+Dragonstone
+## RULE_DRAGONSTONE
+A beast that eats it takes the
+form of each meal in a fight.

@@ -1,34 +1,46 @@
 /* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
 
+#include "houses.h"
+#include "beasts.h"
 #include "page.h"
 #include "pasts.h"
+#include "power_words.h"
 #include "rest.h"
 #include "road.h"
 #include "bmitem.h"
 
-/* ---------------------------------------------------------------- the house. Only the Warlord has moved in so far */
+/* ---------------------------------------------------------------- the house */
+
+static CONST_DATA struct
+{
+    u16 name, power, burden;
+} sHouses[] = {
+    [HOUSE_WARLORD - 1] = { MSG_HOUSE_WARLORD, MSG_HOUSE_WARLORD_POWER, MSG_HOUSE_WARLORD_BURDEN },
+    [HOUSE_BEASTMASTER - 1] = { MSG_HOUSE_BEASTS, MSG_HOUSE_BEASTS_POWER, MSG_HOUSE_BEASTS_BURDEN },
+    [HOUSE_STANDARD_BEARER - 1] = { MSG_HOUSE_BEARER, MSG_HOUSE_BEARER_POWER, MSG_HOUSE_BEARER_BURDEN },
+};
 
 static int House_Count(void)
 {
-    return 1;
+    return ARRAY_COUNT(sHouses);
 }
 
 static void House_Row(int row)
 {
-    Say(MSG_HOUSE_WARLORD);
+    Say(sHouses[row].name);
 }
 
 static void House_About(int row)
 {
-    Say(MSG_HOUSE_WARLORD_POWER);
+    Say(sHouses[row].power);
     SayLine(1);
     SayColor(TEXT_COLOR_SYSTEM_GRAY);
-    Say(MSG_HOUSE_NO_POWER_YET);
+    Say(sHouses[row].burden);
 }
 
 static int House_Pick(ProcPtr proc, int row)
 {
-    gRun.house = row;
+    gRun.house = row + 1;
     return PAGE_CLOSES;
 }
 
@@ -136,12 +148,13 @@ SCRATCH_DATA struct Offers gOffers = { 0 };
 
 static const struct Recruit * Offered(int row)
 {
-    int i = 0;
+    int size;
+    const struct Recruit * one = Team_Roster(&size);
 
-    while (gRoster[i].person != gOffers.people[row])
-        i++;
+    while (one->person != gOffers.people[row])
+        one++;
 
-    return &gRoster[i];
+    return one;
 }
 
 static bool IsTaken(int row)
@@ -160,12 +173,18 @@ static int Fighters_Count(void)
     return OFFERS + 1;
 }
 
+/* Only a Warlord may start with fewer. */
+static bool AreEnough(void)
+{
+    return gOffers.count == TAKES || gRun.house == HOUSE_WARLORD;
+}
+
 static void Fighters_Row(int row)
 {
     if (row == OFFERS)
     {
-        SayColor(TEXT_COLOR_SYSTEM_GOLD);
-        Say(gOffers.count == 0 ? MSG_FIGHTERS_ALONE : MSG_FIGHTERS_GO);
+        SayColor(AreEnough() ? TEXT_COLOR_SYSTEM_GOLD : TEXT_COLOR_SYSTEM_GRAY);
+        Say(gOffers.count == 0 && AreEnough() ? MSG_FIGHTERS_ALONE : MSG_FIGHTERS_GO);
         return;
     }
 
@@ -197,9 +216,18 @@ static void Fighters_About(int row)
 {
     if (row == OFFERS)
     {
-        Say(MSG_FIGHTERS_GO_HELP);
-        SayLine(1);
         Say(MSG_FIGHTERS_BACK_HELP);
+        SayLine(1);
+        if (gRun.house == HOUSE_WARLORD)
+            Warlord_Say(1 + gOffers.count);
+        else
+            Say(AreEnough() ? MSG_FIGHTERS_GO_HELP : MSG_FIGHTERS_TOO_FEW);
+        return;
+    }
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        Power_Say(Offered(row)->job, FALSE);
         return;
     }
 
@@ -218,6 +246,17 @@ static void Fighters_Beside(int row)
     SayFace(Meet(row));
     Say(MSG_STATS_HEALTH);
     SayNumber(GetClassData(Offered(row)->job)->baseHP);
+
+    if (gRun.house == HOUSE_BEASTMASTER)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            SayLine(3 + i);
+            SayPast(gOffers.people[row], i);
+        }
+
+        return;
+    }
 
     for (i = 0; i < 2; i++)
         if (Offered(row)->items[i] != 0)
@@ -238,7 +277,7 @@ static void GiveBack(int row)
 static int Fighters_Pick(ProcPtr proc, int row)
 {
     if (row == OFFERS)
-        return PAGE_CLOSES;
+        return AreEnough() ? PAGE_CLOSES : PAGE_REFUSES;
 
     if (IsTaken(row))
     {
@@ -259,37 +298,47 @@ static int Fighters_Pick(ProcPtr proc, int row)
     return PAGE_STAYS;
 }
 
-static CONST_DATA struct Page sPageFighters = {
-    .title = MSG_FIGHTERS_TITLE,
-    .side = TRUE,
-    .count = Fighters_Count,
-    .row = Fighters_Row,
-    .about = Fighters_About,
-    .beside = Fighters_Beside,
-    .pick = Fighters_Pick,
-};
+#define PAGE_OF_FIGHTERS(words) { \
+    .title = words, \
+    .side = TRUE, \
+    .count = Fighters_Count, \
+    .row = Fighters_Row, \
+    .about = Fighters_About, \
+    .beside = Fighters_Beside, \
+    .pick = Fighters_Pick, \
+}
+
+static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE);
+static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO);
 
 static void Fighters_Meet(ProcPtr proc)
 {
     struct Dice dice;
     u8 left[ROSTER_MOST];
-    int i, count = gRosterSize;
+    int i, which, count;
+    const struct Recruit * roster = Team_Roster(&count);
 
     CpuFill16(0, &gOffers, sizeof(gOffers));
     Dice_Start(&dice, ROLL_FIGHTERS, 0);
 
     for (i = 0; i < count; i++)
-        left[i] = gRoster[i].person;
+        left[i] = roster[i].person;
 
     for (i = 0; i < OFFERS; i++)
     {
-        int which = Dice_Roll(&dice, count);
+        /* One of each of the first five kinds, which are all that a new pack can have */
+        if (gRun.house == HOUSE_BEASTMASTER)
+        {
+            gOffers.people[i] = left[i * 2 + Dice_Roll(&dice, 2)];
+            continue;
+        }
 
+        which = Dice_Roll(&dice, count);
         gOffers.people[i] = left[which];
         left[which] = left[--count];
     }
 
-    Page_Open(&sPageFighters, proc);
+    Page_Open(gRun.house == HOUSE_WARLORD ? &sPageUpToTwo : &sPageFighters, proc);
 }
 
 static void Fighters_Join(ProcPtr proc)

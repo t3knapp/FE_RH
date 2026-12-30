@@ -159,6 +159,19 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4d Standard Bearer and Beastmaster
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The seven beasts | The original's monsters: map figure, battle picture and portrait. From level 6 on, their bigger cousins | Figures of our own |
+| What a beast ate | Nothing in the picture. Words on the pages | A color for each food at level 3, and both foods showing at level 6 |
+| Legendary beasts | The same figure as at level 6 | Something you see across the arena |
+| A Spitter's attack from further away | Always on the map, since the monsters have no picture for it | An attack picture for each kind |
+| What Bones, Winged and Horned strike with | The look of an iron sword, lance and axe | A bone blade, talons and horns |
+| The small face of a beast | The original's emblem for monsters | A face for each kind |
+| Eating | A line of words and a sound | A bite |
+| A Dead one getting up | It fades away as if it had died, then "gets up!", and it stands there again | It rises |
+| The Standard Bearer's banner | Nothing on the map | A banner, and a mark on whoever stands under it |
+| The Warlord's strength | Numbers only | A glow that grows with each empty place |
+
 ## 4e Crowdpleaser
 
 ## 5a Unlocks and challenges

@@ -196,7 +196,7 @@ void SayName(struct Unit * unit)
 
 void SayFace(struct Unit * unit)
 {
-    PutFaceChibi(GetUnitPortraitId(unit), LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
+    PutFaceChibi(GetUnitMiniPortraitId(unit), LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
     SayLine(2);
 }
 

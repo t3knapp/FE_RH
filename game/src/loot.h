@@ -43,6 +43,8 @@ extern struct Thrown gThrown[MOST_THROWN];
 
 struct OnSand * Sand_At(int x, int y); /* NULL if there is nothing */
 
+struct OnSand * Sand_InReach(void);     /* what the active one could take from where they stand, or NULL */
+
 /* On that tile, or the nearest free one beside it. FALSE if there is no room at all. */
 s8 Sand_Drop(int x, int y, int item, int from, int owner);
 

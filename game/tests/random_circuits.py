@@ -18,11 +18,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 from building import EPITHETS, dress_up
 from fighting import Fight
+from keeping import CLAWS, claws, kind_of
 from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import item, page, too_long
 from test_classes import WEAPONS
 
-from game import DEAD, STEPS, TITLE, UNIT, Unit, symbol
+from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSES = (3, 5, 7)  # by circuit
@@ -82,10 +83,10 @@ class Journey(Fight):
         return [(data[i], data[i + 1]) for i in range(0, 8, 2) if data[i]]
 
     def things(self) -> Things:
-        """Everything the team has: in hand, on the rack, and won but not handed out."""
+        """Everything the team has: in hand, on the rack, and won but not handed out. Claws are part of a beast."""
         found = Counter(self.rack())
         for unit in self.units("blue"):
-            found.update(unit.items)
+            found.update(thing for thing in unit.items if thing[0] not in map(claws, CLAWS))
         waiting = self.read(self.place("gRest"), 8)
         found.update((waiting[i], waiting[i + 1]) for i in range(0, 8, 2) if waiting[i])
         # A relic never wears out. The game's save keeps 63 for its 255 uses, and nothing reads either
@@ -159,6 +160,8 @@ class Traveller(Player):
             carried = [item for item, _ in u.items]
             tools, charms = (sum(item in kind.values() for item in carried) for kind in (CONSUMABLES, CHARMS))
             most = 3 if CHARMS["BIG_BELT"] in carried else 2
+            if kind_of(u.job) and carried != [claws(kind_of(u.job))]:
+                raise Oddity(f"{u} carries {u.items}")
             if tools > 1 or charms > 1 or len(carried) - tools - charms > most or not carried:
                 raise Oddity(f"{u} carries {u.items}")
 
@@ -229,6 +232,7 @@ class Traveller(Player):
             if self.seed % 3 == 0:
                 dress_up(game, self.dice)
             names = self.names()
+            self.seen[f"bouts for the {HOUSES[game.run()[7]]}"] += 1
             coins, number = game.coins, game.won + 1
             ending = self.bout()
             if number == 9 and ending == "FREE":

@@ -2,6 +2,7 @@
    Start, and from the menu in a fight. */
 
 #include "classes.h"
+#include "beasts.h"
 #include "builds.h"
 #include "deeds.h"
 #include "page.h"
@@ -37,6 +38,7 @@ static void Ahead_Row(int row)
 {
     struct Unit * unit = Team_Get(row);
     struct Mate * mate;
+    int i;
 
     if (row == Team_Size())
     {
@@ -51,6 +53,22 @@ static void Ahead_Row(int row)
     Say(MSG_LEVEL);
     SayNumber(unit->level);
     SayAt(76);
+
+    if (Is_Beast(unit))
+    {
+        /* what it is, and what became of it */
+        Say(GetClassData(Beast_Trick(unit))->nameTextId);
+
+        for (i = 0; i < 2; i++)
+            if (Beast_Form(mate, i) != FORM_NONE)
+            {
+                Say(MSG_AHEAD_AND);
+                Form_Name(Beast_Form(mate, i));
+            }
+
+        return;
+    }
+
     Say(unit->pClassData->nameTextId);
 
     if (mate->second != 0)
@@ -64,7 +82,7 @@ static void Ahead_About(int row)
 {
     struct Unit * unit = Team_Get(row);
     struct Mate * mate;
-    int level, i, count;
+    int level, picks, i, count;
     u8 offers[3];
 
     if (row == Team_Size())
@@ -74,15 +92,22 @@ static void Ahead_About(int row)
     }
 
     mate = Team_Mate(unit);
-    level = Class_First(unit) == 0 ? FIRST_LEVEL : SECOND_LEVEL;
+    picks = Class_Picks(unit, mate);
+    level = picks == 0 ? FIRST_LEVEL : SECOND_LEVEL;
 
-    if (mate->legend != 0)
+    if (picks == 3 && Is_Beast(unit))
+    {
+        Form_Say(Beast_Legend(mate), TRUE);
+        return;
+    }
+
+    if (picks == 3)
     {
         Power_Say(mate->legend, TRUE);
         return;
     }
 
-    if (mate->second != 0)
+    if (picks == 2)
     {
         Say(MSG_AHEAD_LEGEND);
         SayNumber(Epithet_Count(unit));
@@ -92,7 +117,10 @@ static void Ahead_About(int row)
     {
         int left = (level - unit->level) * A_LEVEL - unit->exp;
 
-        Say(level == FIRST_LEVEL ? MSG_AHEAD_FIRST : MSG_AHEAD_SECOND);
+        if (Is_Beast(unit))
+            Say(picks == 0 ? MSG_AHEAD_FORM_FIRST : MSG_AHEAD_FORM_SECOND);
+        else
+            Say(picks == 0 ? MSG_AHEAD_FIRST : MSG_AHEAD_SECOND);
         SayNumber(left > 0 ? left : 0);
         Say(MSG_AHEAD_IN);
     }
@@ -104,7 +132,7 @@ static void Ahead_About(int row)
     {
         if (i != 0)
             Say(MSG_AHEAD_AND);
-        Say(GetClassData(offers[i])->nameTextId);
+        Class_SayOffer(unit, offers[i]);
     }
 }
 

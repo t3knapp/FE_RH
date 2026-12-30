@@ -36,8 +36,12 @@ struct Fighter
     u8 element : 2; /* ELEMENT_ on their weapon, for so many hits */
     u8 elementHits : 2;
     u8 solid : 2; /* 3c. and turns of their own that they lose, frozen solid */
+    u8 pinned : 2; /* 4d. PINNED: what a Pinner did, for as long as slowed is */
     u8 elementBy;
 };
+
+#define PINNED 1      /* half as far, rounded down */
+#define PINNED_FAST 2 /* not at all */
 
 #define WOUNDED_BUT_SAVED 2
 #define MOST_FIGHTERS 10 /* on a side */

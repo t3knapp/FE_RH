@@ -8,6 +8,7 @@
 #include "consumables.h"
 #include "crowd.h"
 #include "gear.h"
+#include "houses.h"
 #include "loot.h"
 #include "rest.h"
 #include "run.h"
@@ -231,6 +232,9 @@ bool Charm_Fits(int item)
         return Team_Size() > 1;
 
     case ITEM_TALL_PLUME:
+        if (gRun.house == HOUSE_BEASTMASTER) /* they feed those beside them */
+            return Team_Size() > 1;
+
         for (i = 0; i < Team_Size(); i++)
             if (HelpsBeside(Team_Get(i)))
                 return Team_Size() > 1;

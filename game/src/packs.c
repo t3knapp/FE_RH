@@ -2,7 +2,9 @@
    belongs to which pack stands in gWares, in gear.c. */
 
 #include "packs.h"
+#include "beasts.h"
 #include "gear.h"
+#include "houses.h"
 #include "page.h"
 #include "rest.h"
 #include "run.h"
@@ -64,12 +66,22 @@ static bool IsJunk(const struct Ware * ware)
     return Pack_IsOpen(ware->pack) && ware->tier <= TIER_LEGENDARY && (GetItemAttributes(ware->item) & IA_WEAPON);
 }
 
+/* Anyone's to use. But for a pack of beasts the noble gets the first thing, and the others can be food. */
+static bool IsWanted(const struct Ware * ware, int count)
+{
+    if (gRun.house != HOUSE_BEASTMASTER)
+        return ware->item != ITEM_DRAGONSTONE && Gear_TeamCanUse(ware->item);
+
+    return Gear_CanUse(Team_Get(0), ware->item)
+        || ((count != 0 || ware->tier == TIER_RELIC) && Beast_CanEat(ware->item));
+}
+
 static bool Belongs(const struct Ware * ware, int pack, int tier, const u16 * things, int count)
 {
     if (ware->tier != tier || (pack == PACK_JUNK_HEAP ? !IsJunk(ware) : ware->pack != pack))
         return FALSE;
 
-    return !IsIn(ware->item, things, count) && Gear_TeamCanUse(ware->item);
+    return !IsIn(ware->item, things, count) && IsWanted(ware, count);
 }
 
 /* One of this tier that isn't among the things yet, or 0 */

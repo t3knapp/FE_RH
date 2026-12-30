@@ -2,8 +2,10 @@
    that kind before a big bout. docs/arena/REWARDS.md */
 
 #include "rest.h"
+#include "beasts.h"
 #include "consumables.h"
 #include "gear.h"
+#include "houses.h"
 #include "packs.h"
 #include "page.h"
 #include "run.h"
