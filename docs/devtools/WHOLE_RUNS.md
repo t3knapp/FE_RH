@@ -88,7 +88,7 @@ Version 0.6 has all of version 1 in it (join 5). What was asked: do these change
 
 None of the 64 runs that went to every blood bout reached freedom. Everyone in such a bout had 14% better numbers and the captain another 30%, in every circuit. Later on the bouts are harder anyway, and teams have a trait on top. So from the second circuit on it is now 6% and 22%. That gives 21 of 30 (70%, ±16), about what the first circuit has (68%). The first circuit is as it was.
 
-**Someone from the hall** leads a blood bout in about 1 run in 3, so whole runs hardly show what they do: 0 of 3 won here, in one of which the ordinary captain won too. The better number is from piece 5b: 8 of 24 against a champion, 14 of 24 of the same bouts against an ordinary captain. That was in the first circuit.
+**Someone from the hall** leads a blood bout in about 1 run in 3, so whole runs hardly show what they do: 0 of 3 were won here, and 2 of the same 3 against an ordinary captain. The better number is from piece 5b: 8 of 24 against a champion, 14 of 24 of the same bouts against an ordinary captain. That was in the first circuit.
 
 ### How it was measured
 
