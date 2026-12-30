@@ -17,6 +17,7 @@ from game import CHARACTER, HOUSES, TITLE, UNIT, constant, names, symbol
 
 HOUSE = 7  # in struct Run
 OUT = 0x9  # hidden, not on the sand
+STATUS, BERSERK = 0x30, 0xF4  # for fifteen turns, as the Menagerie's beasts are
 
 
 class FloorsAndHouses(Moving, BeastFight):  # type: ignore[misc]
@@ -43,6 +44,19 @@ class FloorsAndHouses(Moving, BeastFight):  # type: ignore[misc]
         self.game.end_turn()
         self.assertTrue(self.game.unit("orsa").state & OUT, "it stands on nothing")
         self.assertEqual(self.game.unit("orsa").health, 0)
+
+    def test_b16_a_beast_without_its_handler_minds_the_floor_too(self) -> None:
+        Moving.begin(self, "sinking_floor", "lord", "rival", "captain")
+        self.to_turn(2)
+        self.game.stand("lord", (6, 4))
+        self.game.stand("captain", (10, 5))
+        self.game.stand("rival", (1, 1))
+        self.game.write(self.game.unit_address("rival") + STATUS, bytes([BERSERK]))
+        self.free("rival")
+        self.game.end_turn()
+        rival = self.here("rival")
+        self.assertIsNotNone(rival, "gone with the edge")
+        self.assertNotIn(rival.at if rival else None, ring(0))
 
     def test_b63_an_eye_floats_over_what_is_gone_and_never_stops_there(self) -> None:
         Moving.begin(self, "sinking_floor", "lord", "wick", "captain")
