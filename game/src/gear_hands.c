@@ -557,6 +557,11 @@ static CONST_DATA struct Page sPageSort = {
     .back = Page_CloseAlways,
 };
 
+bool Gear_HasAny(void)
+{
+    return Sort_Count() != 0;
+}
+
 void Gear_Sort(ProcPtr parent)
 {
     Page_Open(&sPageSort, parent);

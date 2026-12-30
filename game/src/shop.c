@@ -35,7 +35,7 @@ static void LayOut(void)
     Rest_Dice(ROLL_SHOP, 0);
 
     for (i = 0; i < STOCK - 1; i++)
-        gRest.stock[i] = Gear_RollWeapon(Gear_RollTier(gRest.after), NULL, gRest.stock, i);
+        gRest.stock[i] = Gear_RollStock(Gear_RollTier(gRest.after), gRest.stock, i);
     gRest.stock[i] = MakeNewItem(ITEM_ELIXIR); /* piece 3d brings more */
 
     Run_Save();
@@ -275,7 +275,7 @@ static void Shop_Row(int row)
 {
     static CONST_DATA u16 names[] = { MSG_SHOP_BUY, MSG_SORT_TITLE, MSG_SHOP_GO_ON, MSG_SHOP_MEND };
 
-    if (Shop_What(row) == MEND && Gear_WornCount() == 0)
+    if ((Shop_What(row) == MEND && Gear_WornCount() == 0) || (Shop_What(row) == SORT && !Gear_HasAny()))
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
 
     Say(names[Shop_What(row)]);
@@ -289,7 +289,7 @@ static void Shop_About(int row)
         Say(IsBigger() ? MSG_SHOP_BUY_BIGGER : MSG_SHOP_BUY_HELP);
         break;
     case SORT:
-        Say(MSG_SHOP_SORT_HELP);
+        Say(Gear_HasAny() ? MSG_SHOP_SORT_HELP : MSG_SHOP_SORT_NONE);
         break;
     case MEND:
         Say(Gear_WornCount() != 0 ? MSG_SHOP_MEND_HELP : MSG_SHOP_MEND_NONE);
@@ -321,6 +321,8 @@ static int Shop_Pick(ProcPtr proc, int row)
         break;
 
     case SORT:
+        if (!Gear_HasAny())
+            return PAGE_REFUSES;
         Gear_Sort(proc);
         break;
 

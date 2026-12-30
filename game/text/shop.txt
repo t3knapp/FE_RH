@@ -8,6 +8,8 @@ Basic weapons and Vulneraries.
 The big shop: better things too.
 ## SHOP_SORT_HELP
 Move things around the team.
+## SHOP_SORT_NONE
+You have nothing to move.
 ## SHOP_MEND
 Mend
 ## SHOP_MEND_HELP

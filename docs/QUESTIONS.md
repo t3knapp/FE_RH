@@ -98,6 +98,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | How long do basic weapons last? | 15 uses, the plain tomes and the Heal staff too | The design says 15 for steel | Easy: `tables/rest.toml` |
 | Plain tomes are weaker here than steel, though the design has them equal | Left as in the original for now | Tomes hit resistance, which is low, and 3c sets the numbers of all weapons | Easy |
 | Trading during a fight can leave someone with three weapons | They can use them that fight. Afterwards what is too much goes to the rack | Blocking a trade in the middle of a fight would need its own message and rules | Some work |
+| A team that all use swords has only four plain ones to win. What fills six places in a reward? | The same sword twice, before anything above its tier | The tier table is what makes early rewards modest | Easy. More weapons in 3c make it rare |
 | A swap when hands and rack are full | The old item is lost, and the page says so first | Nobody should have to sell or sort to move on | Easy |
 
 ## 2c Loot, captains, the Collector

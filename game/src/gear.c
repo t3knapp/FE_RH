@@ -82,6 +82,8 @@ struct Ware
     u8 tier;
 };
 
+#define BASICS 8 /* the first ones, which every shop sells */
+
 /* What the original game has of docs/arena/PACKS.md, and works as it is. Piece 3c brings the rest. */
 static CONST_DATA struct Ware sWares[] = {
     { ITEM_SWORD_STEEL, TIER_COMMON },
@@ -235,18 +237,34 @@ static bool IsTaken(int item, const u16 * taken, int count)
     return FALSE;
 }
 
-static bool Fits(const struct Ware * ware, int tier, struct Unit * unit, const u16 * taken, int count)
+/* What a roll may bring */
+struct Wish
 {
-    return ware->tier == tier && !IsTaken(ware->item, taken, count)
-        && (unit != NULL ? Gear_CanUse(unit, ware->item) && (GetItemAttributes(ware->item) & IA_WEAPON) : Gear_TeamCanUse(ware->item));
+    struct Unit * unit; /* who has to be able to fight with it, or NULL for anyone who can use it */
+    const u16 * taken;  /* none of these */
+    int count;
+    bool noBasics;
+};
+
+static bool Fits(int i, int tier, const struct Wish * wish)
+{
+    int item = sWares[i].item;
+
+    if (sWares[i].tier != tier || IsTaken(item, wish->taken, wish->count) || (wish->noBasics && i < BASICS))
+        return FALSE;
+
+    if (wish->unit != NULL)
+        return Gear_CanUse(wish->unit, item) && (GetItemAttributes(item) & IA_WEAPON);
+
+    return Gear_TeamCanUse(item);
 }
 
-static int RollOfTier(int tier, struct Unit * unit, const u16 * taken, int count)
+static int RollOfTier(int tier, const struct Wish * wish)
 {
     int i, fitting = 0;
 
     for (i = 0; i < ARRAY_COUNT(sWares); i++)
-        if (Fits(&sWares[i], tier, unit, taken, count))
+        if (Fits(i, tier, wish))
             fitting++;
 
     if (fitting == 0)
@@ -255,25 +273,68 @@ static int RollOfTier(int tier, struct Unit * unit, const u16 * taken, int count
     fitting = Rest_Roll(fitting);
 
     for (i = 0; i < ARRAY_COUNT(sWares); i++)
-        if (Fits(&sWares[i], tier, unit, taken, count) && fitting-- == 0)
+        if (Fits(i, tier, wish) && fitting-- == 0)
             break;
 
     return MakeNewItem(sWares[i].item);
 }
 
+/* The nearest from here down. Something twice is better than something above its tier, so if everything is
+   taken, only what came last still counts as taken, and then not even that. */
+static int RollDownFrom(int tier, struct Wish * wish)
+{
+    const u16 * taken = wish->taken;
+    int count = wish->count;
+    int item = 0, at;
+
+    for (;;)
+    {
+        for (at = tier; at >= TIER_COMMON && item == 0; at--)
+            item = RollOfTier(at, wish);
+
+        if (item != 0 || wish->count == 0)
+            break;
+
+        wish->taken += wish->count - 1;
+        wish->count = wish->count > 1 ? 1 : 0;
+    }
+
+    wish->taken = taken;
+    wish->count = count;
+    return item;
+}
+
+static int Roll(int tier, struct Wish * wish)
+{
+    int item = 0;
+
+    /* Upward only if this team can use nothing at all that low */
+    for (; tier <= TIER_LEGENDARY && item == 0; tier++)
+        item = RollDownFrom(tier, wish);
+
+    return item;
+}
+
 int Gear_RollWeapon(int tier, struct Unit * unit, const u16 * taken, int count)
 {
-    int item, at;
+    struct Wish wish;
 
-    for (at = tier; at >= TIER_COMMON; at--)
-        if ((item = RollOfTier(at, unit, taken, count)) != 0)
-            return item;
+    wish.unit = unit;
+    wish.taken = taken;
+    wish.count = count;
+    wish.noBasics = FALSE;
+    return Roll(tier, &wish);
+}
 
-    for (at = tier + 1; at <= TIER_LEGENDARY; at++)
-        if ((item = RollOfTier(at, unit, taken, count)) != 0)
-            return item;
+int Gear_RollStock(int tier, const u16 * taken, int count)
+{
+    struct Wish wish;
 
-    return 0;
+    wish.unit = NULL;
+    wish.taken = taken;
+    wish.count = count;
+    wish.noBasics = TRUE;
+    return Roll(tier, &wish);
 }
 
 /* ---------------------------------------------------------------- nobody goes in bare handed */
