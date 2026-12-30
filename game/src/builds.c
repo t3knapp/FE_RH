@@ -102,6 +102,9 @@ static void News_Next(ProcPtr proc)
     for (i = 0; i < sCount; i++)
         sNews[i] = sNews[i + 1];
 
+    if (news.unit != 0 && !UNIT_IS_VALID(GetUnit(news.unit))) /* a rival who is gone by now has no name any more */
+        return;
+
     Put(&at, POPUP_OP_SOUND, SONG_5A);
 
     if (news.unit != 0)

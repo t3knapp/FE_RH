@@ -103,6 +103,23 @@ class Rising(Hall):
         self.game.settle()
         self.assertEqual(self.game.message, "BOUT_WON")
 
+    def test_b76_both_down_in_one_attack(self) -> None:
+        mate = self.game.place("gRun") + MATES + (self.game.unit("orsa").slot - 1) * MATE
+        self.game.write(mate + START, bytes([job("Mage"), job("Sage"), 0]))
+        x, y = self.game.unit("castor").at
+        self.game.stand("pol", (x, y + 1))
+        self.game.set("pol", health=1)
+        self.fell("castor")
+        for _ in range(100):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(5)
+        self.game.wait(20)
+        self.assertEqual(self.game.menu(), ["Finish them", "Spare them"])
+        self.game.choose("Finish them")
+        self.game.settle()
+        self.assertEqual(self.game.message, "BOUT_WON")
+
     def test_b76_only_the_first_down_of_each_pays(self) -> None:
         self.game.write(self.game.place("gCrowd"), bytes([3]))
         self.fell("castor")
