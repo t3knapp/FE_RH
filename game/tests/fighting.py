@@ -10,7 +10,7 @@ import random
 import struct
 from dataclasses import dataclass
 
-from game import Game, constant, symbol
+from game import Game, symbol
 
 ACTOR, TARGET = "gBattleActor", "gBattleTarget"
 FIGHTER = 8  # bytes in struct Fighter
@@ -151,12 +151,8 @@ def _comes_up(kind: str, rolls) -> bool:  # type: ignore[no-untyped-def]
     if not kind.startswith("sure"):
         aim = (next(rolls) + next(rolls)) // 2
         if kind == "miss":
-            return aim >= 88
+            return aim >= 93
         if aim >= 25:
             return False
     critical = next(rolls)
     return critical < 3 if kind.endswith("crit") else critical >= 76
-
-
-def message(name: str) -> int:
-    return constant(name)
