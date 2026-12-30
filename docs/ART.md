@@ -31,6 +31,16 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 1c The floor and the Trapper
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Rubble | A dark brown stone floor from the original palace. It stands out a lot on the pale sand | Broken pieces of the same pillar, on sand |
+| Stripes on tiles about to change | Red stripes, drawn by us | Fine as an idea. Could be softer, or blink |
+| A pushed pillar | The same pillar with stripes on it | One that leans, and one that falls |
+| A snare | A rope loop, drawn by us | A better loop, with a peg |
+| Spikes | Three blades, drawn by us | Better ones |
+| Being hit by a pillar or a trap | The original's flash for a critical on the map | Dust for a pillar, a snap for a snare |
+| Someone who is held | Nothing shows it | A rope around their feet |
+
 ## 1d Rivals who plan
 
 ## 2a Run and road
