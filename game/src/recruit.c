@@ -359,30 +359,35 @@ static bool CanTurnUp(int i, bool known, bool other)
     int size;
     const struct Recruit * one = Team_Roster(&size) + i;
 
-    if (gRun.house == HOUSE_BEASTMASTER && !Beast_IsOpen(1 + i / 2)) /* two of each kind */
+    /* Whatever takes the longest comes last, and so for few of them */
+    if ((sKnown >> i & 1) != known || Team_Has(one->person) || IsRolled(i, other))
         return FALSE;
 
-    if (gRun.house != HOUSE_BEASTMASTER && !Unlock_LetsJoin(one->person, one->job))
-        return FALSE;
+    if (gRun.house == HOUSE_BEASTMASTER)
+        return Beast_IsOpen(1 + i / 2) && !Hall_IsAway(one->person); /* two of each kind */
 
-    return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known && !Hall_IsAway(one->person);
+    return Unlock_LetsJoin(one->person, one->job) && !Hall_IsAway(one->person);
 }
 
 static int RollPerson(bool known, bool other)
 {
     int i, size, count = 0;
     const struct Recruit * roster = Team_Roster(&size);
+    u32 open = 0; /* a bit for each place in the roster, as in sKnown */
 
     for (i = 0; i < size; i++)
         if (CanTurnUp(i, known, other))
+        {
+            open |= 1u << i;
             count++;
+        }
 
     if (count == 0)
         return 0;
 
     count = Rest_Roll(count);
 
-    for (i = 0; !CanTurnUp(i, known, other) || count-- != 0; i++)
+    for (i = 0; !(open >> i & 1) || count-- != 0; i++)
         ;
 
     return roster[i].person;
