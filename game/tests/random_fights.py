@@ -121,7 +121,8 @@ class Player:
                 self.game.press("A", 60)
                 return
 
-    def play(self) -> str:
+    def bout(self) -> str:
+        """From our first turn to the closing words, or until it takes too long."""
         game, dice = self.game, self.dice
         while not self.over() and game.turn <= MOST_TURNS:
             for _ in range(5):
@@ -157,7 +158,10 @@ class Player:
                     self.seen["switched off"] += 1
                     game.power_cycle()
                     game.leave_title()
-        ending = game.message if self.over() else f"still going on turn {game.turn}"
+        return game.message if self.over() else f"still going on turn {game.turn}"
+
+    def play(self) -> str:
+        game, ending = self.game, self.bout()
         if self.over():  # the title comes back, and a new fight can start
             for _ in range(60):
                 if not game.map_is_up():
