@@ -115,6 +115,8 @@ class Player:
 
     def anything(self) -> None:
         for _ in range(self.dice.randrange(5, 40)):
+            if self.over():  # what comes after it isn't to be pressed away
+                return
             self.game.press(self.dice.choices("AUDLRBrlsS", (30, 12, 12, 12, 12, 12, 3, 3, 2, 2))[0], 6)
 
     def act(self) -> None:
