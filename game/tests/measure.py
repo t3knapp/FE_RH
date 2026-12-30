@@ -107,6 +107,7 @@ class Pilot(Journey):
                 shown = self.menu()
                 if "Finish them" in shown:
                     self.wait(10)
+                    self.press("B", 10)  # an A too early may have asked why they can't be spared
                     self.choose("Finish them")
                     continue
                 self.press("A" if "Steel" in " ".join(shown) else "B", 15)
