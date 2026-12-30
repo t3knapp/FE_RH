@@ -25,7 +25,9 @@ enum
 
     STEP_HOUSE, /* the start */
     STEP_WEAPON,
+    STEP_PAST,
     STEP_FIGHTERS,
+    STEP_CHANT,
 
     STEP_WON,    /* a bout was won, and the team isn't tidied up yet */
     STEP_LEVEL,  /* Rest_Level */
@@ -57,7 +59,10 @@ struct Mate
 {
     u8 hurt;     /* they fell and lived. They start the next bout at half health, unless patched up (B10) */
     u8 lessonIn; /* the circuit of their last extra lesson, 1 to 3, or 0. One each a circuit (B69) */
-    u8 spare[10];
+    u8 epithets[2]; /* EPITHET_, deeds.h. Read them with Epithet_Of */
+    u8 practice[3]; /* fights with each kind of weapon, mastery.h. Read them with Mastery_Fights */
+    u8 lastBlows;   /* how many bouts in a row they ended, up to the last one */
+    u8 spare[4];
 };
 
 struct Run
