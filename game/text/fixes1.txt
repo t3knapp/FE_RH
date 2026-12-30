@@ -19,10 +19,6 @@ Give up? The run ends here.
 You walk off the sand.
 The run ends here.[A]
 
-## BOUT_LOST_ALL
-Nobody is left to fight.
-The run ends here.[A]
-
 ## NOBLE_ASK
 Pick the noble's weapon.
 
