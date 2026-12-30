@@ -222,6 +222,12 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 5a Unlocks and challenges
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The unlock bar | Numbers, such as 12 of 14 | A bar that fills up |
+| Something has opened | A page of words | A picture of it, and a fanfare |
+| Something locked | Gray words | A small lock |
+
 ## 5b The hall and champions
 
 ## 5c Patrons and quarters

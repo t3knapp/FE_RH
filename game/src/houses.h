@@ -20,6 +20,8 @@ enum
 /* The Warlord: what the noble gains in a team of this size, on the line that is on. Nothing for the other houses. */
 void Warlord_Say(int size);
 
+void House_SayName(int house); /* on a page */
+
 /* recruit.c. Someone goes and nobody comes, which only a Warlord wants. */
 void Recruit_LetGo(ProcPtr parent);
 

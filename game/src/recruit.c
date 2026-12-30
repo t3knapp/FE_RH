@@ -12,6 +12,7 @@
 #include "pasts.h"
 #include "quirks.h"
 #include "run.h"
+#include "unlocks.h"
 #include "bmitem.h"
 #include "fontgrp.h"
 
@@ -326,6 +327,9 @@ static bool CanTurnUp(int i, bool known, bool other)
     const struct Recruit * one = Team_Roster(&size) + i;
 
     if (gRun.house == HOUSE_BEASTMASTER && !Beast_IsOpen(1 + i / 2)) /* two of each kind */
+        return FALSE;
+
+    if (gRun.house != HOUSE_BEASTMASTER && !Unlock_LetsJoin(one->person, one->job))
         return FALSE;
 
     return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known;

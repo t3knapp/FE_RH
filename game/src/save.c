@@ -4,7 +4,8 @@
    two copies of a suspended fight as well, and writes them in turn, so that switching off in the middle of
    saving still leaves the older one. Copy 0 of ours always belongs to copy 0 of the game's.
 
-   The record goes where the game kept link arena teams. */
+   The record goes where the game kept link arena teams, in two copies too. Only the older one is ever written over,
+   so whatever happens in the middle of saving, the other is still whole. */
 
 #include "roar.h"
 #include "agb_sram.h"
@@ -15,7 +16,8 @@
 #define RECORD_PLACE ((u8 *) gSram + 0x691C)
 
 #define RUN_MARK 0x31525552    /* "RUR1" */
-#define RECORD_MARK 0x31434552 /* "REC1" */
+#define RECORD_MARK 0x32434552 /* "REC2" */
+#define FIRST_RECORD_MARK 0x31434552 /* "REC1": how versions up to 0.4 wrote it, one copy with struct SavedHead */
 
 extern u8 run_start[], run_end[];
 extern const u32 gRunShape;
@@ -29,23 +31,36 @@ struct SavedHead
     u32 sum;
 };
 
-/* Too big would run into what the game keeps behind it. compiler.py keeps the run small enough. */
-#define RECORD_ROOM 0x874
-typedef char RecordFits[sizeof(struct Record) + sizeof(struct SavedHead) <= RECORD_ROOM ? 1 : -1];
+/* Before each copy of the record */
+struct RecordHead
+{
+    u32 mark;
+    u32 size; /* how many bytes it has. A newer version of the hack has more */
+    u32 turn; /* goes up by one with each save. The higher one counts */
+    u32 sum;  /* of turn and everything behind the head */
+};
+
+/* The game kept 0x874 bytes there. Too big would run into the next copy, or into what the game keeps behind it. */
+#define RECORD_COPIES 2
+#define RECORD_ROOM 0x438
+typedef char RecordFits[sizeof(struct Record) + sizeof(struct RecordHead) <= RECORD_ROOM ? 1 : -1];
 
 int GetNextSuspendSaveId(void);
 void Old_WriteSuspendSave(int slot);
 void Old_ReadSuspendSave(int slot);
 u8 Old_IsValidSuspendSave(int slot);
 
-static u32 AddUp(const u8 * data, int size)
+static u32 AddMore(u32 sum, const u8 * data, int size)
 {
-    u32 sum = size;
-
     while (size-- > 0)
         sum = (sum << 5) + (sum >> 27) + *data++;
 
     return sum;
+}
+
+static u32 AddUp(const u8 * data, int size)
+{
+    return AddMore(size, data, size);
 }
 
 static int RunSize(void)
@@ -103,30 +118,97 @@ u8 Save_IsValidSuspend(int slot)
     return head.mark == RUN_MARK && head.shape == gRunShape;
 }
 
-void Record_Save(void)
+/* Only at the title: brings back what is ours of the suspended fight, and nothing of the game's. */
+bool Save_LookAtRun(void)
 {
-    struct SavedHead head;
-
-    head.mark = RECORD_MARK;
-    head.shape = sizeof(gRecord);
-    head.sum = AddUp((u8 *) &gRecord, sizeof(gRecord));
-
-    WriteAndVerifySramFast(&gRecord, RECORD_PLACE + sizeof(head), sizeof(gRecord));
-    WriteAndVerifySramFast(&head, RECORD_PLACE, sizeof(head));
+    return IsValidSuspendSave(SAVE_ID_SUSPEND) && ReadRun(gSuspendSaveIdOffset);
 }
 
-void Record_Load(void)
+/* ---------------------------------------------------------------- the record */
+
+static u8 * RecordAt(int copy)
+{
+    return RECORD_PLACE + copy * RECORD_ROOM;
+}
+
+/* FALSE if there is none, or saving it was cut short. It may be longer than ours, so it is read in pieces. */
+static bool RecordIsWhole(int copy, struct RecordHead * head)
+{
+    u8 piece[32];
+    u32 sum, at, size;
+
+    ReadSramFast(RecordAt(copy), head, sizeof(*head));
+
+    if (head->mark != RECORD_MARK || head->size > RECORD_ROOM - sizeof(*head))
+        return FALSE;
+
+    sum = AddMore(head->size, (u8 *) &head->turn, sizeof(head->turn));
+
+    for (at = 0; at < head->size; at += size)
+    {
+        size = head->size - at < sizeof(piece) ? head->size - at : sizeof(piece);
+        ReadSramFast(RecordAt(copy) + sizeof(*head) + at, piece, size);
+        sum = AddMore(sum, piece, size);
+    }
+
+    return head->sum == sum;
+}
+
+/* The copy that counts, or -1 */
+static int NewestRecord(struct RecordHead * head)
+{
+    struct RecordHead other;
+    bool isWhole = RecordIsWhole(0, head);
+
+    if (RecordIsWhole(1, &other) && (!isWhole || other.turn > head->turn))
+    {
+        *head = other;
+        return 1;
+    }
+
+    return isWhole ? 0 : -1;
+}
+
+/* One that a version up to 0.4 left */
+static void LoadFirstRecord(void)
 {
     struct SavedHead head;
 
-    CpuFill16(0, &gRecord, sizeof(gRecord));
     ReadSramFast(RECORD_PLACE, &head, sizeof(head));
 
-    if (head.mark != RECORD_MARK || head.shape > sizeof(gRecord))
+    if (head.mark != FIRST_RECORD_MARK || head.shape > sizeof(gRecord))
         return;
 
     ReadSramFast(RECORD_PLACE + sizeof(head), &gRecord, head.shape);
 
     if (head.sum != AddUp((u8 *) &gRecord, head.shape))
         CpuFill16(0, &gRecord, sizeof(gRecord));
+}
+
+void Record_Save(void)
+{
+    struct RecordHead head;
+    int newest = NewestRecord(&head);
+    int copy = newest == 1 ? 0 : 1; /* with none, the second, for the first may hold one from version 0.4 */
+
+    head.turn = newest >= 0 ? head.turn + 1 : 1;
+    head.mark = RECORD_MARK;
+    head.size = sizeof(gRecord);
+    head.sum = AddMore(AddMore(head.size, (u8 *) &head.turn, sizeof(head.turn)), (u8 *) &gRecord, sizeof(gRecord));
+
+    WriteAndVerifySramFast(&gRecord, RecordAt(copy) + sizeof(head), sizeof(gRecord));
+    WriteAndVerifySramFast(&head, RecordAt(copy), sizeof(head));
+}
+
+void Record_Load(void)
+{
+    struct RecordHead head;
+    int copy = NewestRecord(&head);
+
+    CpuFill16(0, &gRecord, sizeof(gRecord));
+
+    if (copy < 0)
+        LoadFirstRecord();
+    else
+        ReadSramFast(RecordAt(copy) + sizeof(head), &gRecord, head.size < sizeof(gRecord) ? head.size : sizeof(gRecord));
 }

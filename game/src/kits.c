@@ -1,12 +1,13 @@
 /* Rolls consumables and charms, and shows them as a reward. docs/arena/CONSUMABLES.md, REWARDS.md
 
-   Which of them turn up at all is for piece 5a, which holds back what isn't unlocked. */
+   Nothing that is locked still turns up. */
 
 #include "consumables.h"
 #include "gear.h"
 #include "page.h"
 #include "rest.h"
 #include "run.h"
+#include "unlocks.h"
 #include "bmitem.h"
 #include "fontgrp.h"
 
@@ -64,12 +65,22 @@ static bool IsTaken(int item, const u16 * taken, int count)
     return FALSE;
 }
 
+static bool CanBeKit(int i, int tier, const u16 * taken, int count)
+{
+    return sKits[i].tier == tier && Unlock_HasItem(sKits[i].item) && !IsTaken(sKits[i].item, taken, count);
+}
+
+static bool CanBeCharm(int i, const u16 * taken, int count)
+{
+    return Unlock_HasItem(sCharms[i]) && Charm_Fits(sCharms[i]) && !IsTaken(sCharms[i], taken, count);
+}
+
 static int RollOfTier(int tier, const u16 * taken, int count)
 {
     int i, fitting = 0;
 
     for (i = 0; i < ARRAY_COUNT(sKits); i++)
-        if (sKits[i].tier == tier && !IsTaken(sKits[i].item, taken, count))
+        if (CanBeKit(i, tier, taken, count))
             fitting++;
 
     if (fitting == 0)
@@ -78,7 +89,7 @@ static int RollOfTier(int tier, const u16 * taken, int count)
     fitting = Rest_Roll(fitting);
 
     for (i = 0; i < ARRAY_COUNT(sKits); i++)
-        if (sKits[i].tier == tier && !IsTaken(sKits[i].item, taken, count) && fitting-- == 0)
+        if (CanBeKit(i, tier, taken, count) && fitting-- == 0)
             break;
 
     return MakeNewItem(sKits[i].item);
@@ -100,7 +111,7 @@ int Kit_RollCharm(const u16 * taken, int count)
     int i, fitting = 0;
 
     for (i = 0; i < ARRAY_COUNT(sCharms); i++)
-        if (Charm_Fits(sCharms[i]) && !IsTaken(sCharms[i], taken, count))
+        if (CanBeCharm(i, taken, count))
             fitting++;
 
     if (fitting == 0)
@@ -109,7 +120,7 @@ int Kit_RollCharm(const u16 * taken, int count)
     fitting = Rest_Roll(fitting);
 
     for (i = 0; i < ARRAY_COUNT(sCharms); i++)
-        if (Charm_Fits(sCharms[i]) && !IsTaken(sCharms[i], taken, count) && fitting-- == 0)
+        if (CanBeCharm(i, taken, count) && fitting-- == 0)
             break;
 
     return MakeNewItem(sCharms[i]);
@@ -117,9 +128,15 @@ int Kit_RollCharm(const u16 * taken, int count)
 
 /* ---------------------------------------------------------------- the reward */
 
+/* With few charms open and a team that has no use for some, there can be less than three. */
 static int Kit_Count(void)
 {
-    return OFFERS;
+    int count = 0;
+
+    while (count < OFFERS && gRest.offers[count][0] != 0)
+        count++;
+
+    return count;
 }
 
 /* In a kit, the Vulnerary is the first of the two. A charm is alone. */

@@ -51,6 +51,7 @@ static void Meet(void)
 
     gDemand.kind = DEMAND_NONE;
     AskAgain(met);
+    Tell_demand_met(0);
     Crowd_Cheer(DEMAND_PAYS);
 }
 

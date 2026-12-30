@@ -1,6 +1,7 @@
 /* What beasts are, and what they eat and become. beasts.h explains. */
 
 #include "beasts.h"
+#include "unlocks.h"
 #include "classes.h"
 #include "gear.h"
 #include "packs.h"
@@ -61,7 +62,7 @@ int Beast_Job(int kind, bool isBig)
 
 bool Beast_IsOpen(int kind)
 {
-    return TRUE;
+    return Unlock_IsOpen(LOCK_BEAST, kind);
 }
 
 int Beast_Trick(struct Unit * unit)
@@ -303,6 +304,7 @@ void Beast_Digests(struct Unit * unit, struct Mate * mate, int item)
 {
     int food = Food_Of(item);
     int tier = Food_Tier(item);
+    struct Meal meal;
 
     if (tier > unit->items[0] >> 8)
         unit->items[0] = ITEM_INDEX(unit->items[0]) | tier << 8;
@@ -314,6 +316,10 @@ void Beast_Digests(struct Unit * unit, struct Mate * mate, int item)
     }
 
     Remember(mate, food);
+
+    meal.unit = unit;
+    meal.food = food;
+    Tell_ate(&meal);
 
     if (Weapon_Trouble(item) >= 0)
         mate->spare = LOW(mate->spare) | (Weapon_Trouble(item) + 1) << 4;

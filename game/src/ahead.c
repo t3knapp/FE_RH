@@ -17,6 +17,7 @@
 #include "sysutil.h"
 #include "uimenu.h"
 #include "rest.h"
+#include "unlocks.h"
 
 #define A_LEVEL 100
 
@@ -109,7 +110,11 @@ static void Ahead_About(int row)
         return;
     }
 
-    if (picks == 2)
+    if (picks == 2 && !Unlock_IsOpen(LOCK_LEGENDS, 0))
+    {
+        Say(MSG_AHEAD_NO_LEGENDS);
+    }
+    else if (picks == 2)
     {
         Say(MSG_AHEAD_LEGEND);
         SayNumber(Epithet_Count(unit));

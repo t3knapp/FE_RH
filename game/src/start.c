@@ -4,6 +4,7 @@
 #include "options.h"
 #include "pasts.h"
 #include "run.h"
+#include "unlocks.h"
 #include "bm.h"
 #include "bmitem.h"
 #include "bmsave.h"
@@ -85,6 +86,7 @@ void Start_FromTitle(ProcPtr proc)
 {
     gBmSt.lock = 0; /* a lost fight leaves this set, and the next one would never start */
     Record_Load();
+    Unlock_CatchUp();
 
     if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))
     {
@@ -98,7 +100,10 @@ void Start_FromTitle(ProcPtr proc)
         }
     }
     else
+    {
+        Trials_GiveUp();
         NewRun();
+    }
 
     Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
 
