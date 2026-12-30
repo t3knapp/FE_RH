@@ -106,7 +106,7 @@ void Gear_SayUses(int item)
     }
 }
 
-#define USES_AT 184
+#define USES_AT 180
 
 void Gear_Describe(int item)
 {

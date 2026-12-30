@@ -6,22 +6,30 @@ FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
 now and then switches off. Every fourth fight has battle animations on. Of every three, one is with an Enchanter and a
 Hexer, and one a strong team's against the Collector. Every second one gives the team pasts, names, practice and Chants.
-Needs a finished build.
+Everyone carries a consumable and a charm. Needs a finished build.
 """
 
 import random
 import sys
+import tomllib
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 from building import dress_up
 from fighting import Fight
 
-from game import DEAD, MOVED, symbol
+from game import DEAD, MOVED, UNIT, symbol
 
 GONE = DEAD | 0x1 | 0x8 | 0x20  # dead, hidden, not on the sand, carried
 MOST_TURNS = 25
-LIKED = ("Attack", "Sure crit", "Push", "Trap", "Encore", "Take", "Smash", "Enchant", "Curse")
+LIKED = ("Attack", "Sure crit", "Push", "Trap", "Encore", "Take", "Smash", "Enchant", "Curse", "Item", "Swap")
+TABLES = Path(__file__).parent.parent / "tables"
+CONSUMABLES, CHARMS = (
+    {name: row["slot"] for name, row in tomllib.loads((TABLES / file).read_text())["item"].items()}
+    for file in ("consumables.toml", "charms.toml")
+)
+CONSUMABLES["VULNERARY"] = 0x6C  # the original's
 
 
 class Oddity(Exception):
@@ -42,6 +50,15 @@ class Player:
                 self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
         if seed % 2:
             dress_up(self.game, self.dice)
+        self.fill_the_hands()
+
+    def fill_the_hands(self) -> None:
+        for unit in self.game.units("blue"):
+            things = [self.dice.choice(list(CONSUMABLES.values())), self.dice.choice(list(CHARMS.values()))]
+            at = symbol("gUnitArrayBlue") + (unit.slot - 1) * UNIT + 30
+            for i, thing in enumerate(things, start=len(unit.items)):
+                if i < 5:
+                    self.game.write(at + 2 * i, bytes([thing, 1]))
 
     def over(self) -> bool:
         return self.game.message.startswith("BOUT_")

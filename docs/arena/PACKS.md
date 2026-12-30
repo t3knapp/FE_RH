@@ -2,7 +2,9 @@
 
 **Thirteen packs, six for a first run and seven to unlock.** Each is built around something a house, a class or a past already does.
 
-**Accepted by Tyler for version 1, 2026-12-29:** the themes ("Those look fine for v1") and putting magic in most packs instead of one ("Spread magic"). **Everything else is a proposal:** the items, the numbers, Field Medic, Grave Goods, and the changes marked below. Nobody has played or simulated any of it.
+**Accepted by Tyler for version 1, 2026-12-29:** the themes ("Those look fine for v1") and putting magic in most packs instead of one ("Spread magic"). **Everything else is a proposal:** the items, the numbers, Field Medic, Grave Goods, and the changes marked below. Nobody has simulated any of it.
+
+**Built** in piece 3c. The numbers are in [ITEMS.md](ITEMS.md), and what the build chose where this page was silent is in [QUESTIONS.md](../QUESTIONS.md).
 
 ## How a pack works
 
@@ -10,6 +12,8 @@
 - **Someone on your team can use every item in it.** Nothing promises an upgrade. Better odds in later rounds do that work ([how often it fails](#is-a-pack-ever-useless)).
 - Each item rolls its own tier: common (white), uncommon (green), rare (blue), legendary (yellow). Relics (red) come alone, from elites.
 - If a pack has nothing as low as the roll, you get its next tier up, **already half worn out.** That jumps one tier at most. If it has nothing as high, you get the next one down.
+- Before you take a pack you can look into it: every item, and who can use it.
+- If no theme fits your team, "Odds and ends" takes its place: two weapons that someone can use.
 - **Six packs can hold a charm.** The other eight are in [CHARMS.md](CHARMS.md). Someone who never swings a weapon can want a pack too.
 
 ## Best combinations
@@ -105,7 +109,7 @@ Mages already ignore armor, because it doesn't stop magic. So their piece helps 
 
 | Tier | Items |
 |---|---|
-| Uncommon | Peacock Sword, Parade Lance, Gilded Axe, Ribbon Bow, Fireworks (tome) |
+| Uncommon | Peacock, Parade, Gilded Axe, Ribbon Bow, Fireworks (tome) |
 | Rare | Red Ribbon (charm): your criticals pay 1 more roar, but you can't hit back |
 
 - **House:** the Crowdpleaser. If roar is your life, this is a healing pack, so it needs its own numbers there.
@@ -121,7 +125,7 @@ Mages already ignore armor, because it doesn't stop magic. So their piece helps 
 | Tier | Items |
 |---|---|
 | Common | Zanbato, Horseslayer, Halberd (double weapon damage against riders, and **anyone** hit moves half as far next turn) |
-| Uncommon | Weighted Net (two tiles, hardly any damage, holds them for a turn) |
+| Uncommon | Net (two tiles, hardly any damage, holds them for a turn) |
 | Rare | Sleep (staff): holds someone far away for a turn |
 
 - **House:** the Beastmaster, for a pack that hunts.

@@ -106,8 +106,14 @@ class Blood(Weapons):
                 fight = self.use(weapon, kesh={"health": 10})
                 if scene:
                     fight.write(symbol("gPlaySt") + 0x42, b"\0")
+                    for who, job, kind in (("kesh", "HEXER", 7), ("rival", "BLADE", 0)):  # who have pictures for it
+                        self.job(fight, who, job)
+                        fight.write(fight.unit_address(who) + RANKS, bytes(181 * (k == kind) for k in range(8)))
                 fight.aim("kesh", (3, 7), "rival")
-                fight.strike("hit", "miss")
+                fight.dice("hit", "miss")
+                fight.press("A", 100)
+                self.assertEqual(fight.find_proc("gProc_ekrBattle") != 0, scene)
+                fight.settle()
                 damage = self.lost(fight, "rival")
                 self.assertGreater(damage, 0)
                 self.assertEqual(fight.unit("kesh").health, 10 + (damage + 1) // 2)

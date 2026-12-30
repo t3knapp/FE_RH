@@ -34,7 +34,7 @@ They are uncommon and cost the same as plain steel, but break sooner and hit sof
 | Torch | Axe | Burn |
 | Fire Arrows | Bow | Burn |
 | Feint Blade | Sword | Swap after a hit |
-| Peacock Sword | Sword | Showy |
+| Peacock | Sword | Showy |
 | Gale | Magic | Push |
 | Undertow | Dark magic | Pull |
 

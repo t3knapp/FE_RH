@@ -41,13 +41,13 @@ Magic from two tiles away.
 
 # Field Medic
 
-# Show-Offs
+# Show-Offs. The battle scene cuts off longer names than Heavy Spear
 ## ITEM_PEACOCK_SWORD
-Peacock Sword
+Peacock
 ## RULE_PEACOCK_SWORD
 Fell someone: 1 more roar a turn.
 ## ITEM_PARADE_LANCE
-Parade Lance
+Parade
 ## RULE_PARADE_LANCE
 Fell someone: 1 more roar a turn.
 ## ITEM_GILDED_AXE
