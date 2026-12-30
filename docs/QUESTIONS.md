@@ -434,11 +434,14 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
-| How many whole runs should be won? | About 1 in 3, for a decent computer player. It wins @ALL@ | "Yeah 1/3 sounds okay for now" | Easy: the strengths below |
-| How strong are rivals on the road, now that nine bouts are played? | Bouts 4, 5 and 7 are easier: 105, 138 and 122 in place of 123, 148 and 133 | The computer player won only 65% of fourth bouts and 67% of seventh ones. The road should be near 95% | Easy, one number a bout |
-| How strong is the Collector's team? | 122 in place of 135 in the first circuit, 137 in place of 151 later | With fewer names the Collector was beaten only 62% of the time. The aim is about 80% | Easy, two numbers |
+| How many whole runs should be won? | About 1 in 3, for a decent computer player. It wins 31% of them (29 of 95). By house: Standard Bearer 54%, Warlord 33%, Crowdpleaser 22%, Beastmaster 13% | "Yeah 1/3 sounds okay for now" | Easy: the strengths below |
+| How strong are rivals on the road, now that nine bouts are played? | Bouts 4, 5 and 7 are easier: 105, 133 and 126 in place of 123, 148 and 133. Bout 8 is a little harder, 130 in place of 126 | The computer player won only 68% of fourth bouts and 69% of seventh ones. The road should be near 95% | Easy, one number a bout |
+| How strong is the Collector's team? | 127 in place of 135 in the first circuit, 137 in place of 151 later | With fewer names the Collector was beaten only 62% of the time. The aim is about 80%. At 122 a lone Shield would have beaten an ordinary gladiator, against B58, so it is 127 | Easy, two numbers |
 | How well do rivals resist magic? | Two thirds as well as they turn aside steel. It was next to nothing | The playtest's casters hit for double | Easy, one number. Guards take less of it, so that a mage is still the answer to armor |
-| When does a hit cost the Crowdpleaser roar? | From a third of that fighter's health on. It was a fifth | This house won about 1 run in 20, and now @CROWD@. A quarter gave 5 of 24 and a third 8 of 24, before the other changes | Easy, one number |
+| When does a hit cost the Crowdpleaser roar? | From a third of that fighter's health on. It was a fifth | This house won about 1 run in 20, and now 5 of 23. A quarter gave 5 of 24 and a third 8 of 24, before the other changes | Easy, one number |
+| Is the Beast Pit too hard, and the last Favorite? | Both a little easier: 97 in place of 105, and 145 in place of 149 | The Pit was won only half the time, the last bout about 70% | Easy, one number each |
+| Is the Beastmaster too weak? | We left the house alone | It won 11 of 60 runs, the fewest. But the computer player never feeds its beasts on purpose, and that is what the house is about. Changing its numbers for that player could make it too strong for you | Open. Watch it when you play |
+| **We changed older tests again** | The Crowdpleaser's tests know the third in place of the fifth, and the tests of the rivals' strength know the new numbers for bouts 4, 5, 7 and 8 | They followed numbers that changed. None checks less than before | Say so if you want to be asked after all |
 | Do pillars get stronger later? | Yes: 12, then 18, then 24, like the fire and the lion | Later on, 12 was hardly worth a turn | Easy, one number |
 | What does falling over the edge cost the Crowdpleaser? | A hit, and that person is out of this bout | There is no health to lose, and just putting them back would make the edge harmless | Easy |
 | And a team of Showmen? | They take 1 roar as the bout begins, never the last one | Roar is that house's life | Easy |
