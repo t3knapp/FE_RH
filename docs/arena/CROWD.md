@@ -72,6 +72,8 @@ When **your** fighter falls, everything stops and the crowd votes. There is no d
 
 If your noble dies, the run ends. If your noble falls and lives, the bout goes on.
 
+**Whoever the crowd saves keeps their weapon.** Only the dead leave theirs on the sand. (A proposal, after the playtest of the first circuit: a saved fighter could start the next bout with empty hands.)
+
 Permadeath stays, but it is something you can see coming and play around.
 
 ## Your thumb

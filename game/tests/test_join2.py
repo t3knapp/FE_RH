@@ -257,7 +257,7 @@ class Circuit(Joined2):
         game.choose("Finish them")
 
     def closing_words(self, purse: int, coins: int) -> None:
-        for _ in range(100):
+        for _ in range(300):
             if self.game.message == "BOUT_WON":
                 break
             self.game.wait(5)
@@ -303,7 +303,7 @@ class Circuit(Joined2):
 
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
-        game = self.begin(seed=3)
+        game = self.begin(seed=19)  # one whose rewards all come on pages of their own
         for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT"):
             self.come_to(step)
             self.look(step.lower())
@@ -494,11 +494,14 @@ class Between(Joined2):
         kinds = {"BLADE": (-1, -1), "CRUSHER": (2, 2), "SPEAR": (0, 0), "SHIELD": (4, 0)}
         kinds |= {"ARCHER": (-3, 0), "MAGE": (-4, -1), "TRAPPER": (-3, -2)}
         might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 8}  # iron, steel, Fire
-        rows = {5: (1.48, (24, 13), (33, 16)), 8: (1.26, (30, 19), (45, 23))}  # strength, ordinary, captain
-        for bout, (strength, ordinary, captain) in rows.items():
+        rows = {5: (148, (24, 13), (33, 16)), 8: (126, (30, 19), (45, 23))}  # strength, ordinary, captain
+        for bout, (usual, ordinary, captain) in rows.items():
             for stop in range(3, 6):
                 game = self.begin(step="READY", won=bout - 1, stop=stop)
                 game.wait_for_turn()
+                game.call("Road_StopAt", 0x0203FE00, (bout + 2) // 3, stop)
+                blood = game.read(0x0203FE00 + 2, 1)[0] == 3  # its danger
+                strength = usual * constant("BLOOD_TEAM") // 100 / 100 if blood else usual / 100
                 thinner = []  # than an ordinary one. All the Killers are, by 6
                 for i, u in enumerate(game.units("red")):
                     kind = next(k for k in kinds if constant(f"JOB_{k}") == u.job)

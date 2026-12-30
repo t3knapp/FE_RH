@@ -139,6 +139,7 @@ static CONST_DATA struct Page sPageStart = {
     .row = Pasts_Row,
     .about = Pasts_About,
     .pick = Start_Pick,
+    .back = Start_Back,
 };
 
 void Start_Past(ProcPtr proc)
