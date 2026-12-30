@@ -451,4 +451,26 @@ The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built"
 
 ## 5c Patrons and quarters
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How often does a patron come? | Before about two of three bouts, never before the first or the last one | Often enough to matter, and still something to look forward to | Easy, one number |
+| How many different patrons in a run? | Three, picked by the run's seed. Not all seven | They can only remember you if you meet them again | Easy, one number |
+| Third offer after two kept promises: how much better? | 10 coins on top of the usual prize | The design says "better" and no more | Easy, one number |
+| Why do the Gambler and the Animal Trader stay away from big bouts? | A big bout has its own rules, and one more enemy would break them | A boss fight is hard enough | Easy |
+| The Wine Merchant, and you have fewer than 8 coins | They take your dearest weapon that is no relic. If there is none, your last coins | The design says a weapon, but not which one | Easy |
+| The Gambler doubles the pay. The coins for roar too? | Yes, the purse and the roar | "Double" should mean all of it | Easy |
+| The Gambler wants your next purse if you lose | Left out | A lost bout ends the run, so there is no next purse | Leave it |
+| The Animal Trader's beast | It comes at the start of turn 3, as far from everyone as it can, and attacks whoever is nearest. In a bout against all, it has to go down too. Win before turn 3 and you never see it, and still get the prize | It should trouble both sides, and never appear right beside you | Easy |
+| The Physician's promise when the crowd lets someone live | Broken. Falling is falling | "Nobody falls" is the promise | Easy |
+| The Censor wants the roar under 5. When? | Only as the bout ends. So spending roar at the end helps | Otherwise one good turn would ruin it | Easy |
+| Who sits out for the Old General? | You choose, but never the noble. They still get their level | Sitting out is the cost. Falling behind for good would be too much | Easy |
+| Are the prizes the right size? | Not simulated. The computer player always says no to a deal | We had no numbers for deals in the simulator | Medium: measure runs that take every deal |
+| When do quarters open, and which? | All five at once, after your first won run | The design says that they wait for the first win, and no more | Easy: a row for each in the list of locks |
+| The quarters called Whetstone | Now "Grindstone" | There is an item called Whetstone already | Easy |
+| Does the grindstone mend a relic for free? | Relics never wear, so there is nothing to mend. Anything else, yes, even the dearest | One weapon at each shop, whichever you like | Easy |
+| Practice posts: when? | Once in the run, at a rest of your choice, and you still do one thing there | "One free lesson" | Easy |
+| A friend at the gate: when? | Once, on the way from the first round of a circuit to the second. The arena there can be the one you just fought in | That is the only place where a road can be missing | Easy |
+| The infirmary cot in the Crowdpleaser's house | It can't be picked there | Nobody in that house has wounds of their own | Easy |
+| Which patrons stay away from the Crowdpleaser? | The Physician and the Censor | There the roar is everyone's health, and nobody falls | Easy |
+
 ## Join 5

@@ -266,11 +266,11 @@ class Traveller(Player):
     def last_page(self) -> None:
         """What became of everyone (B33), and then the next run"""
         game = self.game
-        for _ in range(100):
+        for tries in range(200):
             seen = page(game)
             if seen:
                 break
-            game.press("A", 10)
+            game.wait(3) if tries % 8 else game.press("A", 1)  # seldom, or the page is gone before it was seen
         else:
             raise Oddity("free, and nothing is said")
         if "free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game):

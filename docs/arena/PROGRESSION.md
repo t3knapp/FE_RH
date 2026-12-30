@@ -170,7 +170,7 @@ Chosen at the start of a run, after your first freedom. Harder rules, and a mark
 Small upgrades to where your team sleeps. **You choose one per run**, so they don't stack into easy wins.
 
 - **Extra bunk:** a fifth person on the team. Still only four fight
-- **Whetstone:** the first mend at each shop is free
+- **Grindstone:** the first mend at each shop is free
 - **Infirmary cot:** wounded fighters fight at full health
 - **Practice posts:** one free lesson per run, anywhere
 - **A friend at the gate:** once a run, take a road that isn't connected
