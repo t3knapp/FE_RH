@@ -122,6 +122,6 @@ Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md).
 
 - **After 3 fights with a kind of weapon:** +2 damage with it.
 - **After 6:** a perk for that kind as well.
-- **A new class's weapon starts with some practice.** Asked whether it should, Tyler said "Kk sounds good" (2026-12-29). How much is being tested.
+- **A new class's weapon starts with 2 fights of practice.** Asked whether it should start with some, Tyler said "Kk sounds good" (2026-12-29). With 3, about three in four fighters switch weapon. With 2 it is about half, so it stays a choice.
 
-In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. The lance perk did almost nothing and is being reworked. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md).
+In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. The first lance perk did almost nothing. The new one also hits the rival right behind your target, and adds about 7 points of fights won. These were played with grazes and are being run again with misses. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md).

@@ -4,9 +4,9 @@
 
 ## Current state
 
-- **Done:** the design of the whole game (`docs/DESIGN.md`), read through and brought in line with Tyler's decisions on 2026-12-30. The balance simulator, with tests
-- **In progress:** the design session's last step, Tyler's sign-off. Fixes for two bosses and the lance perk are being tested in the Dev tools thread. No code until `docs/DESIGN.md` is approved
-- **Next:** Tyler answers the six items at the top of `docs/SIGNOFF.md` and sets the status to `APPROVED`. Then Milestone 0 (setup), each milestone with a plan first. Remind Tyler to make the repository public when the design phase ends
+- **Done:** the design of the whole game (`docs/DESIGN.md`). Tyler called version 1 good on 2026-12-30. The balance simulator, with tests
+- **In progress:** sorting out git, which Tyler wants before any building. The simulator is being moved from grazes to Fire Emblem's hit and miss, and its main results run again
+- **Next:** Tyler sets the status in `docs/DESIGN.md` to `APPROVED`. Then Milestone 0 (setup), with a plan first. The first real fight is M2, described in `docs/SIGNOFF.md`
 - **Blocked:** GitHub's checks can't start until the account's spending limit is lifted or the repository is public. Run the tests locally until then
 
 ## Log

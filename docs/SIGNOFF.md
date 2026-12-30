@@ -4,7 +4,27 @@
 
 **Yes.** Every design page was read again and brought in line with what Tyler decided. What is left is this page: six things to settle before the first real fight, a proposal for that fight, and a longer list that can wait.
 
-Nothing here is decided until Tyler says so. Each item has a recommendation. Item 2 is answered.
+## Tyler's answer
+
+**Tyler, 2026-12-30: "Sure let's call V1 good for now. Before building we need to figure out git"**
+
+It came as a reply to a question about one boss, after the whole list had been put to Tyler twice. We read it as yes to every open recommendation on this page:
+
+| Item | Now |
+|---|---|
+| 1. Shoving | Out of version 1 |
+| 2. Missing | Tyler's own words, below. A set-up and a paid critical always land |
+| 3. Setting up and finishing alone | No. It takes a teammate or an encore |
+| 4. The first fight | As proposed below |
+| 5. How to build | Normal milestones |
+| The Collector | Stays as it is, with the weapons as bait |
+
+**Two things stay with Tyler:**
+
+- **The status line.** `docs/DESIGN.md` still says `DRAFT`, because only Tyler changes it. Tyler's words above are a yes to version 1, and the line is theirs to flip.
+- **Git comes first.** Nothing gets built until that is sorted, which the thread on making the repository public has.
+
+The rest of this page is as it was put to Tyler.
 
 ## Before the first real fight
 

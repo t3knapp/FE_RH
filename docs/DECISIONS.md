@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - Version 1 of the design is called good
+
+- **Decided by Tyler:** "Sure let's call V1 good for now. Before building we need to figure out git"
+- **What it answered:** whether the Collector can stay as it is. The sign-off list had been put to Tyler twice before, so we read it as yes to all of it: no shoving in version 1, no setting up and finishing alone, the first real fight as proposed, normal milestones, and a set-up or a paid critical always landing
+- **Not done by it:** the status in `docs/DESIGN.md` is still `DRAFT`, because only Tyler changes that line. No code until then, and not before git is sorted
+- **Alternatives rejected:** none named
+
 ## 2026-12-30 - Attacks can miss
 
 - **Decided by Tyler:** "You should be able to miss." It answers the question of whether no missing at all is right

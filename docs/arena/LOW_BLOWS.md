@@ -10,7 +10,7 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 | Traps, enchanted weapons, curses, three troubles | "Yeah dirty tricks sounds good" |
 | Off balance | "Keep off balance for now, we will try it out" |
 | Encore and sure criticals for roar | Accepted for version 1: "Yeah those seem fine for v1" |
-| Shoving | Left out of this set. Tyler hasn't decided |
+| Shoving | Out of version 1 |
 | Poison | Shelved: "idk if we keep it. Shelve the idea" |
 
 ## The rules in one place
@@ -26,7 +26,7 @@ It is [Bad Blood](BAD_BLOOD.md) without poison, which Tyler shelved. [Encore](CO
 
 **Roar:** as in [CROWD.md](CROWD.md), without the demand, gifts, coins and kneeling captains. One difference: here a sprung trap always pays. In the agreed rules it pays only if someone of yours attacked that turn.
 
-**With missing:** no grazes at all, and the chance to hit is the game's own (Tyler, 2026-12-30: "let's lean on the FE feeling for hit and miss % to start"). It is spelled out in [SIGNOFF.md](../SIGNOFF.md). Proposed and open: an attack on someone off balance, held or frozen always hits. The results below were played with grazes and need a new run.
+**With missing:** no grazes at all, and the chance to hit is the game's own (Tyler, 2026-12-30: "let's lean on the FE feeling for hit and miss % to start"). It is spelled out in [SIGNOFF.md](../SIGNOFF.md). An attack on someone off balance, held or frozen always hits. The results below were played with grazes and need a new run.
 
 ## Is it fair without poison?
 

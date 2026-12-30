@@ -10,7 +10,7 @@
 
 ## Where it stands
 
-**The design steps are done or parked. What is left is Tyler's sign-off.** The short list of choices only Tyler can make, and what the first real fight would hold, is in [SIGNOFF.md](SIGNOFF.md).
+**Tyler, 2026-12-30: "Sure let's call V1 good for now. Before building we need to figure out git".** We read that as a yes to version 1 of this design and to the recommendations in [SIGNOFF.md](SIGNOFF.md). The status line above is still Tyler's to change, and nothing is built until git is sorted.
 
 | Step | Where it stands | Still open |
 |---|---|---|
@@ -19,10 +19,10 @@
 | **3. Classes** | The structure is decided. Ten starters and eighteen promoted classes are in [the class library](arena/classes/classes.md), tested in the simulator | Tyler hasn't gone through the list class by class |
 | **4. Houses** | The Warlord is locked in. The Standard Bearer and the Beastmaster are decided as ideas, with proposed details. The Crowdpleaser has a direction: [roar as the team's life](arena/CROWDPLEASER.md) | The last three houses' details. None is needed for the first fight |
 | **5. Past Lives** | The idea is decided. [Eight pasts](arena/PAST_LIVES.md) are proposed and simulated | The final eight, and the name |
-| **6. Fight rules** | One working set: [Low Blows](arena/LOW_BLOWS.md) with the version 1 roar rules. Off balance is in on trial | Shoving. A few small rulings ([SIGNOFF.md](SIGNOFF.md)) |
+| **6. Fight rules** | One working set: [Low Blows](arena/LOW_BLOWS.md) with the version 1 roar rules. Off balance is in on trial | Nothing for version 1. Shoving is out of it |
 | **7. Items** | [Packs](arena/PACKS.md), [consumables](arena/CONSUMABLES.md) and [charms](arena/CHARMS.md) are accepted for version 1. [Relics](arena/RELICS.md) are "in a good spot" | Killer weapons at +20 or +30. Weapon mastery |
 | **8. Progression** | [Drafted](arena/PROGRESSION.md). The mix of a bar and challenges, and about 11 runs to open everything, are accepted | The single challenges |
-| **9. Approve the design, then build one real fight** | Ready for Tyler. [What that fight holds](SIGNOFF.md) is a proposal | Tyler's approval |
+| **9. Approve the design, then build one real fight** | Version 1 called good by Tyler. [What that fight holds](SIGNOFF.md) is agreed | Git first (Tyler). Then the status line, and Milestone 0 |
 | **Later: artwork for new features** | "A huge thread for later" (Tyler). The list so far is in [looks.md](arena/classes/looks.md) | Knowing what the features are |
 | **Later: the UI** | "Much later but very important" (Tyler) | The same |
 
@@ -47,7 +47,8 @@
 - **Decided, 2026-12-30:** attacks can miss ("You should be able to miss."), and the chances follow Fire Emblem's own rules to start ("let's lean on the FE feeling for hit and miss % to start"). Every demo and simulation so far had a graze for half damage in place of a miss, so their numbers need a new run.
 - **Decided, small rulings:** a disarmed archer can't shoot. A paid critical earns no roar for being a critical.
 - **Shelved by Tyler:** [poison as a build](arena/BAD_BLOOD.md), and poison weapons are out.
-- **Undecided:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj). No rule, arena or item in version 1 needs it.
+- **Out of version 1:** [shoving](https://claude.ai/artifact/6D9pr6y4GknBEY6225shyj). It can come back later on a few weapons or one class.
+- **Agreed for version 1:** one fighter can't knock a rival off balance and cash it in alone. Off balance starts once the exchange is over.
 
 ### Break time ([four versions](arena/BREAK.md))
 - **The plan, and everything since builds on it:** the Core ("Yeah I think the core sounds good"). Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
@@ -170,12 +171,12 @@ Working title: **The Roar**.
 
 - **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other.
 - **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances to hit and to land a critical before the player commits.
-- **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). There is no graze. The chance is the game's own, from [the library](library/stats.md) (Tyler: "let's lean on the FE feeling for hit and miss % to start"): the weapon's hit plus twice the attacker's skill, minus twice the target's speed, with 15 more for the winning weapon of the triangle and 15 less for the losing one, kept between 0 and 100. The game rolls it its own way, so a shown chance above 50 lands more often than shown. Proposed, and open: an attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
+- **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). There is no graze. The chance is the game's own, from [the library](library/stats.md) (Tyler: "let's lean on the FE feeling for hit and miss % to start"): the weapon's hit plus twice the attacker's skill, minus twice the target's speed, with 15 more for the winning weapon of the triangle and 15 less for the losing one, kept between 0 and 100. The game rolls it its own way, so a shown chance above 50 lands more often than shown. An attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
 - **B82:** An attacker at least 4 faster than the target strikes twice.
 - **B83:** Each fighter hits back at most once during the other side's turn. A fighter off balance, or out of reach, doesn't hit back at all.
 - **B84:** A fighter can brace in place of attacking. The next hit on them is halved and can't unbalance them. No hit is halved more than once, whatever else applies.
 - **B85:** The weapon triangle is the game's own: sword beats axe, axe beats lance, lance beats sword, and the same for the three kinds of magic.
-- **B86:** A solid hit knocks the target off balance if the attacker's weapon beats theirs, or if the target stands between two of its enemies on opposite sides. Off balance, they can't hit back, and the next blow on them is 30 points likelier to be a critical. It ends when they are hit or when they move, and it works the same on both sides.
+- **B86:** A solid hit knocks the target off balance if the attacker's weapon beats theirs, or if the target stands between two of its enemies on opposite sides. Off balance, they can't hit back, and the next blow on them is 30 points likelier to be a critical. It starts once that exchange is over, so the same fighter's second strike doesn't gain from it. It ends when they are hit or when they move, and it works the same on both sides.
 - **B87:** A critical deals double damage. The chance is the fighter's skill plus what class, weapon and past add, and never above 75% unless roar is paid.
 - **B88:** For 3 roar, the player makes one attack on a rival who is off balance a certain critical. It earns no roar for being a critical. Rivals can't buy one.
 - **B89:** Once a turn, with the roar at 4 or more, the player pays 3 for an encore: a fighter who has already acted acts again. Nothing raises that to more than one a turn, and nothing makes it available below 4.
@@ -187,7 +188,7 @@ Working title: **The Roar**.
 
 **On the sand**
 
-- **B13 to B15:** *Undecided: shoving. Not built unless Tyler says so. The old wording is in [CROWD.md](arena/CROWD.md).*
+- **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
 - **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
 - **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
@@ -301,7 +302,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 | **Encore** | A second action for roar | Likely. The game's dancers already give someone a second move |
 | **Tricks and troubles** | Hidden traps, enchanted weapons, curses, several troubles at once | Medium. The game has mines and light runes, but keeps one condition per unit, so several need our own storage |
 | **Rivals who plan** | Set someone up and finish them, and step off a marked tile | **The hard part.** The computer has to pick its order of moves, not only its targets |
-| **Shove** (undecided) | A command, and enemies who use it | Only if Tyler wants it. The command is likely, enemies who shove well is hard |
+| **Shove** (not in version 1) | A command, and enemies who use it | The command is likely, enemies who shove well is hard |
 | **Roar and verdict** | Meter on screen, a stop when someone falls | New. The choke point is the game's one function that kills a unit (`UnitKill`) |
 | **The day screen** | Rewards, rest action, shop | Likely. The prototype's evening menu is the same kind of screen |
 | **Chants, pasts, mastery** | A few bytes for the team and each fighter | Sure, the same way as epithets |
@@ -331,7 +332,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 
 ## 7. Open questions and risks
 
-**Waiting for Tyler:** the list, with a recommendation for each and what can wait, is in [SIGNOFF.md](SIGNOFF.md).
+**Waiting for Tyler:** git, and the status line. What can wait until the first fight has been played is listed in [SIGNOFF.md](SIGNOFF.md).
 
 **Risks**
 

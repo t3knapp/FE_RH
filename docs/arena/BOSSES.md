@@ -21,7 +21,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **You see it coming.** Whatever the boss will do next because of their rule shows on screen the turn before.
 - **They replace the school twists** in [TEAMS.md](TEAMS.md). One rule a fight is enough.
 - **Target:** a typical team wins about 80% of big fights, as in [RUN.md](RUN.md). The simulator sets health and stats to reach it.
-- **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). The Collector's weapons land too late to matter and the Old Champion is too weak as written. Fixes for both are being tested, so their numbers below will change.
+- **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). **The Old Champion gets twice the health and 6 more attack** than they left with, which makes them about as hard as an ordinary last fight (84% won against 79%). So "no extra boost" below no longer holds. **The Collector stays as written:** nothing tried makes racing for the weapons pay, so the weapons are bait, because you know where the Collector is going. Tyler, 2026-12-30: "Sure let's call V1 good for now." All of it was played with grazes and is being run again with misses.
 
 ## Who can turn up where
 
