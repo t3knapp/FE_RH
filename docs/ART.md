@@ -258,7 +258,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 A map can have 5 sets of 15 colors, and each block of 8 by 8 dots uses one set. Whoever draws something on the map notes its colors here.
 
-**The arena, a first look (2026-12-30, not in the game yet).** 17 colors. They took 3 of the 5 sets on a test build of the Colonnade, with stripes and traps on the sand but without rubble.
+**The arena, a first look (2026-12-30, not in the game yet).** 17 colors. They took 2 of the 5 sets on a test build of the Colonnade, with stripes and traps on the sand but without rubble.
 
 | What | Colors |
 |---|---|
