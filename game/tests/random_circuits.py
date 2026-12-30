@@ -114,6 +114,8 @@ class Traveller(Player):
         self.game = Journey()
         if seed % 4 != 3:  # what earlier runs opened. Every fourth has everything
             points = self.dice.choice((0, 7, 20, 44, 79))
+            if whole:  # enough for the house it plays, at least
+                points = max(points, (0, 8, 29, 62)[seed % 4])
             self.game.record = Record(points=points, done=self.dice.getrandbits(17), ended=seed % 4)
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
