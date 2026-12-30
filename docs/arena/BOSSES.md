@@ -135,7 +135,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - They lead a team built around their class, as in [TEAMS.md](TEAMS.md).
 - The map shows their name, their gear and the laurel from the start of the last circuit. You know this build. Now beat it.
 - **It counts as the run's one returning champion,** so nobody from the hall turns up on the road that run.
-- Beat them and they retire for good.
+- Beat them and they retire for good. Their name stays in the hall, marked as retired.
 
 **Who it is:** the best fighter on that team, never the noble. Chosen by Tyler, 2026-12-29, so nobles still never return as rivals. "Best" is a proposal: the highest level, then the most rivals downed in that run.
 

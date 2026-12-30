@@ -155,6 +155,16 @@ When you win, **the fighters on your team** go into the hall. Not the noble. Lat
 
 The hall holds twelve. When it is full, the oldest name fades.
 
+**As built (piece 5b):**
+
+- "One run in three" counts only runs without the Old Champion, who is the run's one returning champion.
+- The better weapon is always an uncommon one: theirs, if they had one.
+- The charm takes the place of the better pack that blood bouts pay.
+- Second classes work from level 6 and legends from level 9, as for you.
+- They don't turn up as recruits until you have beaten and spared them.
+- You can look at the hall on the team page.
+- The choices behind this are in [QUESTIONS.md](../QUESTIONS.md) under 5b.
+
 ## Vows
 
 Chosen at the start of a run, after your first freedom. Harder rules, and a mark beside your win for keeping one.
@@ -194,7 +204,7 @@ Yes, with room to spare. Read from the game's source, not yet tried:
 |---|---|
 | Everything that can be locked, the bar, and progress on challenges | 24 |
 | Fighters met, charms seen | 12 |
-| Hall of champions: 12 entries of 48 (the game saves a fighter in 36) | 576 |
+| Hall of champions: 12 entries of 48 (the game saves a fighter in 36). As built, 20 each, 240 in all | 576 |
 | Counters, version, checksum | 32 |
 | **Total** | **644** |
 | **Available:** the block for Link Arena teams, which this game has no use for | **2,164** |

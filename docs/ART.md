@@ -230,4 +230,10 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 5b The hall and champions
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The laurel | A small green wreath, drawn in code. The same one is on the map, on the road and on the name card | A finer one, in gold |
+| The hall of champions | A page of names with a face beside it | A hall, with statues or plaques |
+| The Old Champion walks in | The usual line of text | An entrance of their own |
+
 ## 5c Patrons and quarters

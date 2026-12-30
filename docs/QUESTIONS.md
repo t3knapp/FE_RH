@@ -465,6 +465,21 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 
 ## 5b The hall and champions
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How often does someone from the hall come back? | In 1 run in 3 of those without the Old Champion. With the Old Champion, that is about half of your runs once you have won | The design says 1 in 3 for the road, and 1 last fight in 4 for the Old Champion | Easy: `HERO_ONE_IN` in `game/tables/hall.toml` |
+| What do you win against them? | A charm. It takes the place of the better pack that a blood bout pays | The design says "a charm". Both would be too much | Easy |
+| "One weapon a grade better" | Their weapon is always an uncommon one. If they had an uncommon one when they won, it is that one | Their team carries common ones. A rare one in the first circuit would end runs | Easy |
+| Which epithets still work when they are your rival? | Those that change a fight for whoever holds them: the Ox, Giantslayer, Ghost, the Wall, the Undying, Peerless and the Closer. The others are only shown | The rest are about your roar, your coins or your road, and a rival has none of those | Easy |
+| When do they have their second class and their legend? | From level 6 and from level 9, like your own fighters | They keep the build but not the level | Easy |
+| Do they turn up when you recruit, before they came back as a rival? | Not while they can still come back. Beat them and spare them, and they can | Otherwise the same person could be on both teams | Leave it |
+| What do they bring when they join you? | Their class, epithets and build, at the level a recruit has | "Spare them and they can turn up when you recruit" | Easy |
+| The Old Champion was beaten. Do they stay in the hall? | Yes, with "Beaten once more, and retired". They never come back, on the road or as a boss | You still want to see the name | Easy |
+| You win with a Warlord alone. Who is the Old Champion then? | The best fighter of the last team that had one | The design says so | Leave it |
+| Do beasts enter the hall? | Yes. They come back with claws one grade better, but without what they had grown into | They fought too. There was no room to save what they ate | Hard |
+| Where can you look at the hall? | On the team page, under "Hall of champions", and once at the end of a run you won | It has to be easy to find, and in no one's way | Easy |
+| How hard are they? | A test team won 8 of 24 bouts against them in the first circuit, and 14 of 24 of the same bouts with an ordinary captain. In later circuits that team lost all of them either way, so we don't know the difference there | 24 bouts are few. They show that it is harder, not by how much | Easy: `HERO_MORE` in `game/tables/hall.toml` |
+
 ## 5c Patrons and quarters
 
 ## Join 5
