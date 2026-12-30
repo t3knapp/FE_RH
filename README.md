@@ -41,7 +41,7 @@ You need your own legally obtained copy of Fire Emblem: The Sacred Stones (US).
 
 ## A fan project
 
-This is an unofficial, free, personal fan project. It is not affiliated with or endorsed by Nintendo or Intelligent Systems, who own Fire Emblem and its art. There is no ROM here and no link to one, so please don't add any. The two screenshots above are the only pictures of the game.
+This is an unofficial, free, personal fan project. It is not affiliated with or endorsed by Nintendo or Intelligent Systems, who own Fire Emblem and its art.
 
 ## Credits
 
