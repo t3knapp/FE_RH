@@ -230,8 +230,11 @@ class Player:
                 return
 
     def pay(self) -> None:
-        """An encore, a Chant, or a look at the team"""
-        for liked in (("Encore", "Chant", "Chant", "Team"), ("Shields Up", "Boo", "Switch", "Arm Me")):
+        """An encore, a Chant, or a look at the guide"""
+        for liked in (
+            ("Encore", "Chant", "Chant", "Guide"),
+            ("Shields Up", "Boo", "Switch", "Arm Me", "What they do", "Rules", "Classes", "Team"),
+        ):
             offered = [c for c in liked if self.game.find_proc("sProc_Menu") and c in self.game.menu()]
             if not offered:
                 break

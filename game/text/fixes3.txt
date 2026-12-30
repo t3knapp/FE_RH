@@ -26,6 +26,10 @@ Read about all your Chants.
 ## TRAP_ENCHANTED
 The trap now holds 
 
+# A Rogue's hit, for one
+## KNOCKED_LOOSE
+ drops their weapon!
+
 # With a Grave Candle
 ## GETS_UP_WHOLE
  gets up, whole again!
@@ -48,5 +52,8 @@ Heals 10 and power,
 from far away.
 
 # Between fights
+## MEND_HAS_IT
+ carries it.
+
 ## MEND_ON_RACK
 On the rack

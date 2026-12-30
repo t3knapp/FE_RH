@@ -6,7 +6,7 @@ import unittest
 
 from building import PASTS, SWORD_STEEL, BuildTest
 from fighting import Fight
-from resting import Page, go_to, pick, too_long, wait_page
+from resting import Page, Rest, go_to, hold, item, pick, set_coins, too_long, wait_page
 from test_classes import Powers
 from test_levels import Growing
 
@@ -224,6 +224,20 @@ class SecondClasses(Powers):
         game.screenshot("fixes3_singed")
 
 
+class Told(Powers):
+    def test_b22_a_weapon_knocked_loose_is_told(self) -> None:
+        game = self.begin(wick=(3, 4), rival=(4, 4))
+        self.make("wick", "Blade", "Rogue")
+        game.aim("wick", (3, 4), "rival")
+        game.dice("hit", "miss")
+        game.press("A", 4)
+        said = set()
+        for _ in range(60):
+            game.wait(5)
+            said.add(game.message)
+        self.assertIn("KNOCKED_LOOSE", said)
+
+
 class Guide(BuildTest):
     def open(self, *commands: str, won: int = 0):
         fight = self.run_bout(won)
@@ -336,6 +350,15 @@ class Words(Growing):
             with self.subTest(name):
                 _, seen = self.growing(name)
                 self.assertIn(f"is now {words}", seen.about[0])
+
+    def test_b53_mending_says_whose_it_is(self) -> None:
+        game = Rest.at("SHOP", 2, 1)
+        self.addCleanup(game.close)
+        set_coins(game, 9)
+        hold(game, "orsa", (item("AXE_STEEL"), 2))
+        pick(game, "Mend")
+        self.assertIn("Orsa", " ".join(wait_page(game, "Mend").about))
+        game.screenshot("fixes3_mend")
 
     def test_b23_the_pick_says_what_is_smaller_as_a_second_class(self) -> None:
         for name, whole, small in (("Assassin", "once a turn", "once a fight"), ("Swordmaster", "triple", "critical")):

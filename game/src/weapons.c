@@ -1,6 +1,7 @@
 /* What weapons do beyond their numbers. docs/arena/PACKS.md has the rules, trouble.h what a trouble does. */
 
 #include "weapons.h"
+#include "builds.h"
 #include "relics.h"
 #include "quirks.h"
 #include "charms.h"
@@ -328,6 +329,7 @@ s8 Weapon_KnockLoose(struct Unit * unit)
 
     EquipUnitItemSlot(unit, slot);
     Fighter_Of(unit)->disarmed = TRUE;
+    News_Say(unit, MSG_KNOCKED_LOOSE, 0);
     return TRUE;
 }
 
