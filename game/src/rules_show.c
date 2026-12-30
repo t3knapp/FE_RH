@@ -14,6 +14,7 @@
 #include "variables.h"
 
 #define UNDER_FORECAST 16 /* the row below the small forecast. The big one leaves no room */
+#define A_LINE_STAYS 90   /* frames */
 #define SECOND_WIDTH 16 /* as far as it can go without lying over whoever is aimed at */
 
 /* The game's own pictures stand in for ours. docs/ART.md */
@@ -214,11 +215,14 @@ static bool HitsSomeoneBraced(void)
 void Rules_ForecastShows(struct BattleForecastProc * proc)
 {
     int column = proc->side < 0 ? 0 : 30 - SECOND_WIDTH;
+    bool both;
 
     Old_BattleForecast_LoopDisplay(proc);
 
-    /* it counts from 0 each time it draws new numbers */
-    if (proc->frameKind != 1 || proc->unk_2C > 1)
+    both = HitsSomeoneOffBalance() && SecondStrikeDiffers();
+
+    /* it counts from 0 each time it draws new numbers. Two things to say take turns on the one line */
+    if (proc->frameKind != 1 || (proc->unk_2C > 1 && !(both && proc->unk_2C % A_LINE_STAYS == 0)))
         return;
 
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
@@ -226,7 +230,7 @@ void Rules_ForecastShows(struct BattleForecastProc * proc)
 
     if (HitsSomeoneBraced())
         PutBraced(column);
-    else if (SecondStrikeDiffers())
+    else if (SecondStrikeDiffers() && !(both && proc->unk_2C / A_LINE_STAYS % 2 == 1))
         PutSecondStrike(column);
     else if (HitsSomeoneOffBalance())
         PutOffBalance(column);

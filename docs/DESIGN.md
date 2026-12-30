@@ -258,7 +258,7 @@ Working title: **The Roar**.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
 - **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
-- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
+- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
 - **B51:** Each trouble (held, burning, frozen, shocked, cracked, blinded, lured) does the same thing whatever caused it: a trap, a class trick, a weapon or an item.

@@ -79,7 +79,7 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
 
 #define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE)
 #define MOST_SHOOTERS 2 /* in a scratch team */
-#define BLOOD_CAPTAIN 115 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
+#define BLOOD_CAPTAIN 130 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
 
 /* Who is in each type of team. The first two after the captain are always from the first list. */
 struct Type

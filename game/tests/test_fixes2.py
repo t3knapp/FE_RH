@@ -235,6 +235,20 @@ class Forecast(BuildTest):
         self.assertEqual(fight.message, "OFF_BALANCE_FORECAST")
         fight.screenshot("fixes2_off_balance")
 
+    def test_b9_it_says_so_too_when_a_second_strike_needs_the_same_line(self) -> None:
+        """They take turns, each long enough to read."""
+        fight = self.begin("rival")
+        fight.plain("lord", 0x03)
+        fight.set("lord", speed=20)
+        fight.stand("rival", (10, 2))
+        fight.plain("rival", 0x03)
+        fight.set_state("rival", "offBalance")
+        fight.aim("lord", (11, 2), "rival")
+        fight.screenshot("fixes2_off_balance_second")
+        fight.wait(100)
+        fight.screenshot("fixes2_off_balance_twice")
+        self.assertEqual(fight.message, "OFF_BALANCE_FORECAST")
+
 
 # ---------------------------------------------------------------- the road
 
@@ -337,8 +351,8 @@ def odds(ours: Side, hit: int, damage: int, health: tuple[int, int]) -> float:
 
 
 class Alone(Powers):
-    """Every starter with steel in hand against a rival of the first circuit's last bout, as road.c makes them, before
-    what makes one kind of rival different from another. The bouts before it are easier on purpose (B67)."""
+    """What B58 calls ordinary is one of those in the big bout (docs/DESIGN.md), as road.c makes them, before what makes
+    one kind of rival different from another. The bouts before it are easier on purpose (B67). Both hold steel."""
 
     def test_b58_a_starter_alone_loses_to_a_gladiator(self) -> None:
         team = constant("COLLECTOR_TEAM") / 100
