@@ -623,20 +623,24 @@ class CaptainsBouts(RunTest):
         self.assertEqual(self.won, 4)
 
     def test_b3_everyone_has_a_place_of_their_own_however_many_there_are(self) -> None:
-        stop = self.captains_stop(3)
-        self.assertGreater(self.road_danger(stop), 1, "so that there are six")
-        game = self.begin(seed=1, step="READY", won=3, stop=stop)
+        seed, stop = self.stop_with_six()
+        game = self.begin(seed=seed, step="READY", won=3, stop=stop)
         game.wait_for_turn()
         places = [unit.at for unit in game.units("red")]
         self.assertEqual(len(places), 6)
         self.assertEqual(len({*places}), 6)
 
-    def road_danger(self, stop: int) -> int:
-        self.begin(seed=1, step="ROAD", won=3)
-        self.wait_for("ROAD")
-        danger = self.road().dangers[stop]
-        self.game.close()
-        return danger
+    def stop_with_six(self) -> tuple[int, int]:
+        """A captain's bout that is dangerous too: one more rival for each."""
+        for seed in range(1, 30):
+            self.begin(seed=seed, step="ROAD", won=3)
+            self.wait_for("ROAD")
+            stop = self.kinds().index(1)
+            danger = self.road().dangers[stop]
+            self.game.close()
+            if danger == 2:
+                return seed, stop
+        raise AssertionError("no such stop")
 
     def test_b19_everyone_but_the_captain_is_not_enough(self) -> None:
         game = self.begin(seed=1, step="READY", won=3, stop=self.captains_stop(3))

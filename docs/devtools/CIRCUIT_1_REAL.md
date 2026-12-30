@@ -38,6 +38,23 @@
 - **About 1 fight in 20 broke off,** because the player clicked wrong. Those aren't counted.
 - **Bout 2 numbers jump:** at 1.14 the simple blood bout was won 84% of the time and at 1.16 57%, because attack is a whole number and goes up by one between them.
 
+## With the arenas that move
+
+2026-12-30, after pieces 4a and join 3. **Control:** the build of join 3 without 4a, the same 48 runs and seeds. **What varied:** 4a, that is the four moving arenas and the captain's bouts with one more rival, and the player, which now reads the floor.
+
+| | Without 4a | With 4a |
+|---|---|---|
+| Bout 1 won | 95% (47 fights) | 93% (47 fights) |
+| **An ordinary bout 2 won** | **100%** (±4, 28 fights) | **80%** (±18, 20 fights) |
+| Blood bout in fight 2 won | 64% (±25, 14 fights) | 76% (±18, 21 fights) |
+| The Collector's bout won | 79% | 80% (±9, 67 fights) |
+
+- **Bout 2 got harder,** by how much is unsure with 20 fights. Which half of 4a does it, the floors or the captain's bouts, isn't told apart: there were only nine captain's bouts, seven of them won.
+- **Per arena, bouts 1 and 2 with everything in:** Colonnade 19 of 22, Fire Lanes 16 of 18, Cistern 14 of 16, Lion's Chain 10 of 13, Sinking Floor 19 of 21. Too few to rank them.
+- **Balanced would be** about the same in every arena, and an ordinary bout 2 at 85% or more. Nothing was tuned for this.
+- **Blind spots:** this player never uses the floor against rivals. It pushes nobody into fire, turns no winch and sets nobody up for the lion. Later circuits aren't measured.
+- **The player was wrong at first here too.** It pressed A while the floor showed its stripes, picked the noble up by mistake and left them on a ring that fell. And it didn't count fire, bites or water as danger. Before that was fixed, bout 1 at danger 2 read 71%.
+
 ## A mistake worth remembering
 
 **My first numbers were wrong.** They said 66% where the truth was near 100%. When only the Collector was left, the player ran from them for 20 turns, and I counted that as a loss. A turn that hung on a rider's second move counted as one too. Both are fixed: the player goes at a last rival together, and gives up running after six turns. **Look at how fights are lost before you believe how many are.**
