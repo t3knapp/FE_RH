@@ -5,54 +5,35 @@ Pillars stand at (6, 3), (8, 3), (7, 4), (7, 5), (6, 7) and (8, 7). So (7, 3) ha
 
 import unittest
 
-from game import DEAD, Game, Unit, constant, symbol
+from fighting import Fight
+
+from game import Unit, constant
 
 ALL_PILLARS = {(6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)}
 RIVALS = ("captain", "rival", "rival_brute", "rival_blade", "rival_archer")
 FRIENDS = ("lord", "orsa", "kesh", "wick")
 FIRST_ROW = {(6, 3), (7, 3), (8, 3), (9, 3), (10, 3)}  # what the pillar at (6, 3) changes when it goes right
-HELD = 4  # in struct Fighter
 WALL, RUBBLE = 0x1A, 0x1C
 
 
 class Floor(unittest.TestCase):
     def setUp(self) -> None:
-        self.game = Game.start("first")
+        game = Fight.start("first")
+        assert isinstance(game, Fight)
+        self.game = game
         self.addCleanup(self.game.close)
 
     # ---------------------------------------------------------------- setting the scene
 
-    def on_map(self, at: tuple[int, int], slot: int) -> None:
-        rows = self.game.u32(symbol("gBmMapUnit"))
-        self.game.write(self.game.u32(rows + 4 * at[1]) + at[0], bytes([slot]))
-
-    def put(self, who: str, at: tuple[int, int]) -> None:
-        unit = self.game.unit(who)
-        self.on_map(unit.at, 0)
-        self.on_map(at, unit.slot)
-        self.game.write(self.game.unit_address(who) + 0x10, bytes(at))
-
     def only(self, *names: str) -> None:
         """Everyone else is out of the fight."""
-        for who in (*RIVALS, *FRIENDS):
-            if who not in names:
-                unit = self.game.unit(who)
-                self.on_map(unit.at, 0)
-                self.game.write(self.game.unit_address(who) + 0x0C, bytes([DEAD | 1]))
-
-    def health(self, who: str, health: int) -> None:
-        self.game.write(self.game.unit_address(who) + 0x13, bytes([health]))
-
-    def held(self, who: str) -> int:
-        """Where the game remembers that someone can't move."""
-        slot = self.game.unit(who).slot
-        return self.game.place("gFighters") + ((slot & 0x3F) - 1 + (16 if slot > 0x80 else 0)) * 8 + HELD
+        self.game.remove(*(who for who in (*RIVALS, *FRIENDS) if who not in names))
 
     def hold(self, who: str) -> None:
-        self.game.write(self.held(who), b"\x01")
+        self.game.set_state(who, "held")
 
     def is_held(self, who: str) -> bool:
-        return self.game.read(self.held(who), 1) != b"\0"
+        return self.game.state(who, "held") > 0
 
     # ---------------------------------------------------------------- looking and playing
 
@@ -100,7 +81,7 @@ class Floor(unittest.TestCase):
 class Pillars(Floor):
     def test_b16_a_pushed_pillar_is_striped_first_and_falls_after_the_rivals(self) -> None:
         self.only("lord", "orsa", "captain")
-        self.put("captain", (13, 8))
+        self.game.stand("captain", (13, 8))
         self.push("lord", (5, 3))
         self.assertEqual(self.marked(), FIRST_ROW, "it lands on two tiles, and takes the next pillar with it")
         self.assertEqual(self.ground(RUBBLE), set(), "nothing falls before the rivals have moved")
@@ -111,18 +92,18 @@ class Pillars(Floor):
 
     def test_b16_a_wall_stops_a_pillar(self) -> None:
         self.only("lord", "captain")
-        self.put("captain", (13, 1))
-        self.put("lord", (6, 5))
+        self.game.stand("captain", (13, 1))
+        self.game.stand("lord", (6, 5))
         self.push("lord", (6, 6))
         self.assertEqual(self.marked(), {(6, 7), (6, 8)})
 
     def test_b16_whoever_stays_under_it_takes_the_damage_on_either_side(self) -> None:
         self.only("lord", "orsa", "kesh", "captain", "rival")
-        self.put("captain", (10, 3))
+        self.game.stand("captain", (10, 3))
         self.hold("captain")
-        self.put("rival", (13, 8))
+        self.game.stand("rival", (13, 8))
         self.hold("rival")
-        self.put("orsa", (7, 3))
+        self.game.stand("orsa", (7, 3))
         self.push("kesh", (5, 3))
         before = self.game.unit("orsa").health, self.game.unit("captain").health, self.game.unit("rival").health
         self.game.end_turn()
@@ -132,19 +113,19 @@ class Pillars(Floor):
 
     def test_b16_a_pillar_can_finish_the_last_rival(self) -> None:
         self.only("lord", "kesh", "captain")
-        self.put("captain", (10, 3))
+        self.game.stand("captain", (10, 3))
         self.hold("captain")
-        self.health("captain", 5)
+        self.game.set("captain", health=5)
         self.push("kesh", (5, 3))
         self.assertEqual(self.run_to_the_end(), ["BOUT_WON"])
 
     def test_b16_when_both_sides_fall_at_once_the_bout_is_lost_and_ends_once(self) -> None:
         self.only("lord", "kesh", "captain")
-        self.put("captain", (10, 3))
+        self.game.stand("captain", (10, 3))
         self.hold("captain")
-        self.health("captain", 5)
-        self.put("lord", (7, 3))
-        self.health("lord", 5)
+        self.game.set("captain", health=5)
+        self.game.stand("lord", (7, 3))
+        self.game.set("lord", health=5)
         self.push("kesh", (5, 3))
         self.assertEqual(self.run_to_the_end(), ["BOUT_LOST"])
         self.game.leave_title()
@@ -154,17 +135,17 @@ class Pillars(Floor):
 
     def test_b16_everyone_falling_at_once_ends_the_bout_too(self) -> None:
         self.only("lord", "captain")
-        self.put("captain", (10, 3))
+        self.game.stand("captain", (10, 3))
         self.hold("captain")
-        self.health("captain", 5)
+        self.game.set("captain", health=5)
         self.push("lord", (5, 3))
-        self.put("lord", (7, 3))
-        self.health("lord", 5)
+        self.game.stand("lord", (7, 3))
+        self.game.set("lord", health=5)
         self.assertEqual(self.run_to_the_end(), ["BOUT_LOST"])
 
     def test_b16_a_leaning_pillar_is_still_there_after_switching_off(self) -> None:
         self.only("lord", "captain")
-        self.put("captain", (13, 8))
+        self.game.stand("captain", (13, 8))
         self.push("lord", (5, 3))
         self.game.power_cycle()
         self.game.leave_title()
@@ -179,17 +160,17 @@ class Pillars(Floor):
 
     def test_b16_a_leaning_pillar_can_not_be_pushed_again(self) -> None:
         self.only("lord", "orsa", "captain")
-        self.put("captain", (13, 8))
+        self.game.stand("captain", (13, 8))
         self.push("lord", (5, 3))
         self.game.walk("orsa", 6, 2)
         self.assertNotIn("Push", self.game.menu())
 
     def test_b17_the_arena_can_be_crossed_when_everything_has_fallen(self) -> None:
         self.only("lord", "orsa", "kesh", "captain")
-        self.put("captain", (13, 8))
+        self.game.stand("captain", (13, 8))
         self.hold("captain")
-        self.put("orsa", (6, 5))
-        self.put("kesh", (6, 6))
+        self.game.stand("orsa", (6, 5))
+        self.game.stand("kesh", (6, 6))
         self.push("lord", (5, 3))
         self.push("orsa", (6, 5))
         self.push("kesh", (5, 7))
@@ -200,27 +181,44 @@ class Pillars(Floor):
         self.assertEqual(blocked, {(7, 4)})
         self.game.walk("kesh", 6, 7)
 
-    def test_rubble_is_slow_and_covers_whoever_stands_on_it(self) -> None:
+    def rubble_in_the_first_row(self) -> None:
         self.only("lord", "orsa", "captain")
-        self.put("captain", (13, 8))
+        self.game.stand("captain", (13, 8))
         self.hold("captain")
         self.push("orsa", (5, 3))
         self.game.end_turn()
-        self.put("lord", (5, 2))
+
+    def test_rubble_takes_two_steps_to_cross(self) -> None:
+        self.rubble_in_the_first_row()
+        self.game.stand("orsa", (1, 1))
+        self.game.stand("lord", (5, 3))
         with self.assertRaises(AssertionError):
-            self.game.walk("lord", 8, 3)  # 5 steps to spend: three on sand and two of rubble would be 5, but not 6
-            self.game.walk("lord", 10, 3)
+            self.game.walk("lord", 8, 3)  # three tiles away, and the noble has five steps
         self.game.press("B", 20)
-        self.game.press("B", 20)
+        self.game.act("lord", (7, 3))
+        self.assertEqual(self.game.unit("lord").at, (7, 3))
+
+    def test_rubble_takes_three_off_every_hit(self) -> None:
+        self.rubble_in_the_first_row()
+        self.game.set("lord", power=20)
+        damage = []
+        for spot, stand in (((9, 3), (9, 2)), ((10, 2), (9, 2))):
+            self.game.stand("captain", spot)
+            self.game.stand("lord", (8, 2))
+            ours, _ = self.game.aim("lord", stand, "captain")
+            damage.append(ours.damage)
+            for _ in range(4):
+                self.game.press("B", 40)
+        self.assertEqual(damage[1] - damage[0], 3)
 
 
 class Traps(Floor):
     def setUp(self) -> None:
         super().setUp()
         self.only("lord", "wick", "kesh", "rival")
-        self.put("lord", (1, 8))
-        self.put("kesh", (1, 7))
-        self.put("rival", (7, 3))
+        self.game.stand("lord", (1, 8))
+        self.game.stand("kesh", (1, 7))
+        self.game.stand("rival", (7, 3))
 
     def test_b91_a_trapper_hides_a_trap_and_can_still_act(self) -> None:
         self.game.walk("wick", 5, 2)
@@ -249,16 +247,14 @@ class Traps(Floor):
         self.game.end_turn()
         self.assertEqual(self.game.unit("rival").at, (7, 2), "held")
         self.assertFalse(self.is_held("rival"))
-        self.put("wick", (2, 8))
+        self.game.stand("wick", (2, 8))
         self.game.end_turn()
         self.assertNotEqual(self.game.unit("rival").at, (7, 2), "free again")
 
     def test_b91_a_snared_rival_still_strikes_whoever_is_beside_them(self) -> None:
-        self.game.write(self.game.unit_address("rival") + 0x15, b"\x1f")  # skill, so that they hit
-        self.put("kesh", (7, 1))
-        self.game.write(self.game.unit_address("kesh") + 0x12, b"\x3c\x3c")  # health to live through it
-        self.game.write(self.game.unit_address("kesh") + 0x14, b"\0")  # and no power to win it
-        self.game.write(self.game.unit_address("kesh") + 0x17, b"\0")  # nor to dodge it
+        self.game.set("rival", skill=31)  # so that they hit
+        self.game.stand("kesh", (7, 1))
+        self.game.set("kesh", max_health=60, health=60, power=0, speed=0)  # and neither dies of it
         self.game.walk("wick", 5, 2)
         self.hide("Snare", (7, 2))
         self.game.choose("Wait")
@@ -270,7 +266,7 @@ class Traps(Floor):
         self.game.walk("wick", 5, 2)
         self.hide("Spikes", (7, 2))
         self.game.choose("Wait")
-        self.game.write(self.game.unit_address("wick") + 0x14, b"\0")  # so nobody hurts the rival in a fight
+        self.game.set("wick", power=0)  # so that nobody hurts the rival in a fight
         before = self.game.unit("rival").health
         self.game.end_turn()
         rival = self.game.unit("rival")
@@ -279,7 +275,7 @@ class Traps(Floor):
         self.assertFalse(self.is_held("rival"))
 
     def test_b91_a_trap_can_finish_the_last_rival(self) -> None:
-        self.health("rival", 9)
+        self.game.set("rival", health=9)
         self.game.walk("wick", 5, 2)
         self.hide("Spikes", (7, 2))
         self.game.choose("Wait")
@@ -341,9 +337,9 @@ class Traps(Floor):
         self.assertTrue(self.is_held("rival"))
 
     def test_a_falling_pillar_buries_a_trap(self) -> None:
-        self.put("rival", (13, 8))
+        self.game.stand("rival", (13, 8))
         self.hold("rival")
-        self.put("kesh", (4, 3))
+        self.game.stand("kesh", (4, 3))
         self.game.walk("wick", 5, 2)
         self.hide("Spikes", (7, 3))
         self.game.choose("Wait")
@@ -351,9 +347,9 @@ class Traps(Floor):
         self.push("kesh", (5, 3))
         self.game.end_turn()
         self.assertEqual(self.ground(RUBBLE), FIRST_ROW)
-        self.put("rival", (7, 3))
-        self.put("wick", (4, 5))
-        self.put("kesh", (1, 7))
+        self.game.stand("rival", (7, 3))
+        self.game.stand("wick", (4, 5))
+        self.game.stand("kesh", (1, 7))
         before = self.game.unit("rival").health
         self.game.act("kesh", (1, 6))
         self.game.end_turn()
