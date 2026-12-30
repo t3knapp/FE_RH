@@ -163,9 +163,10 @@ class LastRound(Items):
                 fight.pass_turn("miss", "miss")
                 self.assertEqual(fight.aim("lord", fight.unit("lord").at, "rival")[0].damage, HIT + 4)
 
-    def felled(self, flowers: bool, roar: int = 3) -> int:
+    def felled(self, flowers: bool, roar: int = 3, weapon: str = "SWORD_STEEL") -> int:
         fight = self.begin({"lord": (3, 1), "wick": beside(FRONT, -1), "rival": FRONT, "captain": FAR})
         self.give("lord", "BOUQUET")
+        self.give("wick", weapon=weapon)
         self.roar = roar
         if flowers:
             self.use()
@@ -176,6 +177,11 @@ class LastRound(Items):
 
     def test_a_bouquet_pays_2_more(self) -> None:
         self.assertEqual(self.felled(True), self.felled(False) + 2)
+
+    def test_a_bouquet_does_not_add_to_a_show_off(self) -> None:
+        plain = self.felled(False)
+        self.assertEqual(self.felled(False, weapon="PEACOCK_SWORD"), plain + 1)
+        self.assertEqual(self.felled(True, weapon="PEACOCK_SWORD"), plain + 2)
 
     def test_a_bouquet_wilts_with_the_turn(self) -> None:
         fight = self.begin({"lord": (3, 1), "wick": beside(FRONT, -1), "rival": FRONT, "captain": FAR})
@@ -231,6 +237,17 @@ class Protection(Items):
             with self.subTest(weapon, at=at):
                 self.smoke(weapon, at)
                 self.assertNotIn("Attack", self.commands("wick"))
+
+    def test_nobody_is_put_to_sleep_through_smoke(self) -> None:
+        for smoky in (False, True):
+            with self.subTest(smoky=smoky):
+                fight = self.begin({"lord": (3, 8), "wick": (4, 8), "rival": (6, 8)})
+                self.give("lord", "SMOKE_BOMB")
+                self.give("wick", weapon="STAFF_SLEEP")
+                fight.set("wick", power=20)
+                if smoky:
+                    self.use()
+                (self.assertNotIn if smoky else self.assertIn)("Staff", self.commands("wick"))
 
     def test_a_blade_does_not_mind(self) -> None:
         for weapon in ("SWORD_STEEL", "LANCE_JAVELIN"):

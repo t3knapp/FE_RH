@@ -10,7 +10,7 @@ from typing import cast
 from unittest import mock
 
 from fighting import Fight
-from resting import Rest, hold, item, rack, wait_page
+from resting import Rest, hold, item, pick, rack, wait_page
 
 from game import TITLE, constant, symbol
 
@@ -88,6 +88,13 @@ class Bout(unittest.TestCase):
         assert proc, "nobody is being chosen"
         x, y = self.game.read(self.game.u32(proc + 0x30), 2)
         return x, y
+
+    def wait_for_menu(self) -> None:
+        for _ in range(60):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(10)
+        self.game.wait(20)
 
     def commands(self, who: str, at: tuple[int, int] | None = None) -> list[str]:
         self.game.walk(who, *(at or self.game.unit(who).at))
@@ -201,7 +208,10 @@ class Hopping(Bout):
         return fight
 
     def test_rabbits_foot_hops_away_and_is_back_on_balance(self) -> None:
-        fight = self.hit()
+        """A lance knocks a sword off balance"""
+        self.hit("YOKE", "LANCE_STEEL")
+        self.assertEqual(self.game.state("lord", "offBalance"), 1, "without the foot")
+        fight = self.hit(weapon="LANCE_STEEL")
         at = fight.unit("lord").at
         rival = fight.unit("rival").at
         self.assertEqual(abs(at[0] - rival[0]) + abs(at[1] - rival[1]), 2)
@@ -348,10 +358,39 @@ class Hands(Bout):
         fight.choose("Curse")
         fight.choose("Crack")
         self.target("rival")
-        fight.wait(30)
+        self.wait_for_menu()
         self.assertEqual(fight.troubles("rival"), {"cracked"})
         self.assertNotIn("Curse", fight.menu())
         self.assertIn("Attack", fight.menu())
+
+    def test_a_free_curse_that_undoes_hurts_before_the_attack(self) -> None:
+        fight = self.begin({"moth": beside(FRONT, -1), "rival": FRONT, "lord": (3, 8)})
+        self.give("moth", "SPARE_HAND")
+        fight.trouble("rival", "burning", "shocked", by="lord")
+        self.commands("moth")
+        fight.choose("Curse")
+        fight.choose("Crack")
+        self.target("rival")
+        self.wait_for_menu()
+        self.assertEqual(self.lost("rival"), 14)
+        self.assertNotIn("Curse", fight.menu())
+        fight.choose("Attack")
+        fight.press("A", 30)
+        fight.dice("miss", "miss")
+        fight.press("A", 70)
+        fight.power_cycle()
+        fight.leave_title()
+        fight.wait_for_turn()
+        self.assertEqual(self.lost("rival"), 14, "nothing is lost with the power")
+
+    def test_tall_plume_reaches_with_the_other_staves(self) -> None:
+        for staff in ("STAFF_RESTORE", "STAFF_BARRIER"):
+            for charm in ("", "TALL_PLUME"):
+                with self.subTest(staff, charm=charm):
+                    fight = self.begin({"lord": (3, 5), "wick": (4, 6), "rival": (13, 1)})
+                    self.give("lord", *([charm] if charm else []), weapon=staff)
+                    fight.trouble("wick", "cracked", by="rival")
+                    (self.assertIn if charm else self.assertNotIn)("Staff", self.commands("lord"))
 
     def test_tall_plume_heals_around_the_corner(self) -> None:
         for charm, reaches in ((), False), (("TALL_PLUME",), True):
@@ -412,3 +451,39 @@ class Between(unittest.TestCase):
             game.call("Gear_Tidy")  # type: ignore[attr-defined]
             held = sum(one[0] != 0 for one in game.unit("lord").items)
             self.assertEqual((held, len(rack(game))), (kept, 4 - kept))
+
+    def test_what_makes_room_says_all_it_does(self) -> None:
+        game = self.at("SHOP")
+        hold(game, "lord", (item("SWORD_STEEL"), 15), (item("LONG_TETHER"), 1))
+        hold(game, "orsa", (item("SWORD_STEEL"), 15), (item("SPARE_HAND"), 1))
+        pick(game, "Hands")
+        wait_page(game, "Hands")
+        while "Long Tether" not in wait_page(game).row:
+            game.press("D", 6)
+        game.press("A", 20)
+        pick(game, "Orsa")
+        seen = wait_page(game, "room")
+        self.assertEqual(seen.about, ["Once a fight: heal, do a trick or", "use an item, and still attack."])
+        self.assertIn("They swap.", seen.beside)
+
+    def test_big_belt_gone_the_third_weapon_is_too(self) -> None:
+        for rack_is_full in (False, True):
+            with self.subTest(rack_is_full=rack_is_full):
+                game = self.at("SHOP")
+                three = [(item(f"{kind}_STEEL"), 15) for kind in ("SWORD", "AXE", "LANCE")]
+                hold(game, "lord", *three, (item("BIG_BELT"), 1))
+                hold(game, "orsa", three[0])
+                if rack_is_full:
+                    game.write(game.place("gRun") + 14, bytes(three[0]) * 4)
+                pick(game, "Hands")
+                wait_page(game, "Hands")
+                while "Big Belt" not in wait_page(game).row:
+                    game.press("D", 6)
+                game.press("A", 20)
+                pick(game, "Orsa")
+                game.wait(30)
+                self.assertEqual(len(game.unit("lord").items), 2)
+                if rack_is_full:
+                    self.assertEqual(wait_page(game, "Who takes it").rows[0], "Noble", "it is asked about")
+                else:
+                    self.assertEqual(rack(game), [three[2][0]])
