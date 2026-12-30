@@ -133,7 +133,8 @@ class MasterFight(runs.RunFight):
             if move:
                 f = s.behind(*move[1:3], b)
                 more = s.share(s.full(u, f))
-                v = round(move[0] + more + 15 * (more >= f.hp), 6)
+                lands = s.forecast(u, *move[1:3], b)[2] / 100 if s.misses else 1  # a graze runs through too
+                v = round(move[0] + lands * (more + 15 * (more >= f.hp)), 6)
                 if v > top[b][0]:
                     top[b] = (v, *move[1:])
         return top
