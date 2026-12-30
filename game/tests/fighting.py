@@ -13,7 +13,8 @@ from dataclasses import dataclass
 from game import CHARACTER, Game, constant, symbol
 
 ACTOR, TARGET = "gBattleActor", "gBattleTarget"
-FIGHTER = 12  # bytes in struct Fighter
+FIGHTER = 16  # bytes in struct Fighter
+MOST = 10  # MOST_FIGHTERS
 STATES = ("offBalance", "braced", "hasHitBack", "disarmed", "held", "wounded", "owes", "snares")
 STATE = {name: i for i, name in enumerate(STATES)}
 STATS = {"max_health": 0x12, "health": 0x13, "power": 20, "skill": 21, "speed": 22, "defense": 23, "resistance": 24}
@@ -68,7 +69,7 @@ class Fight(Game):
 
     def _fighter(self, who: str) -> int:
         slot = self.unit(who).slot
-        return self.place("gFighters") + ((slot & 0x3F) - 1 + (16 if slot > 0x80 else 0)) * FIGHTER
+        return self.place("gFighters") + ((slot & 0x3F) - 1 + (MOST if slot > 0x80 else 0)) * FIGHTER
 
     def state(self, who: str, what: str) -> int:
         return self.read(self._fighter(who) + STATE[what], 1)[0]

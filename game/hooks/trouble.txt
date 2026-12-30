@@ -1,0 +1,5 @@
+# Tricks and troubles: src/trouble.c, src/tricks.c. src/trouble.h explains the moments
+moment trouble  # struct Affliction: someone is about to be given a trouble. Can be refused
+moment undone   # struct Undone: someone has a third different one
+moment trick    # struct Trick: an enchantment or a curse has just been cast
+moment steps    # struct Steps: how far someone can walk
