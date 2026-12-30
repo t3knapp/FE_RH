@@ -156,6 +156,17 @@ class Meals(Keeper):
         game.press("A", 6)
         wait_page(game)
 
+    def test_b63_feeding_the_last_thing_closes_the_list(self) -> None:
+        game = self.rest("SHOP")
+        pick(game, "Hands and rack")
+        wait_page(game, "Hands and rack")
+        game.press("A", 6)
+        wait_page(game, "Who takes")
+        game.press("D", 4)
+        game.press("A", 20)
+        self.assertNotIn("Hands and rack", wait_page(game).title)
+        self.assertEqual(diet(game, self.who(self.hound))["belly"], ["BRUTE"])
+
     def test_b65_which_food_is_which(self) -> None:
         foods = {
             "BRUTE": "SWORD_STEEL PEACOCK_SWORD GUARD_LANCE DEVIL_SWORD HEADSTONE LANCE_SIEGMUND TRAINING_AXE",

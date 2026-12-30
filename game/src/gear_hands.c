@@ -696,6 +696,12 @@ static int Sort_Pick(ProcPtr proc, int row)
     return PAGE_STAYS;
 }
 
+/* A beast can eat the last thing there was. */
+static bool Sort_IsOver(void)
+{
+    return !Gear_HasAny();
+}
+
 static CONST_DATA struct Page sPageSort = {
     .title = MSG_SORT_TITLE,
     .count = Sort_Count,
@@ -703,6 +709,7 @@ static CONST_DATA struct Page sPageSort = {
     .about = Sort_About,
     .pick = Sort_Pick,
     .back = Page_CloseAlways,
+    .isOver = Sort_IsOver,
 };
 
 bool Gear_HasAny(void)

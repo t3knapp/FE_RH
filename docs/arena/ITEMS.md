@@ -1,6 +1,6 @@
 # Every new kind of item
 
-**The game has 49 free places for new kinds of item, CE to FE. We use 38 of them, and 11 are free: F4 to FE.** The design counts 45, because it also counts seven training weapons. Those and the four Fine weapons fit in places the original has but never uses.
+**The game has 49 free places for new kinds of item, CE to FE. We use 39 of them, and 10 are free: F5 to FE.** The design counts 45, because it also counts seven training weapons. Those and the four Fine weapons fit in places the original has but never uses.
 
 An item is one number, its slot. FF is never used. Numbers and places are set in `game/tables/`, words in `game/text/`. **Before adding a kind, take the next free slot and write it down here.**
 
@@ -9,7 +9,8 @@ An item is one number, its slot. FF is never used. Numbers and places are set in
 | CE to DD | 16 weapons and tomes | `weapons` | 3c |
 | DE to EB | 14 charms | `charms` | 3d makes them work |
 | EC to F3 | 8 consumables | `consumables` | 3d makes them work |
-| F4 to FE | **Free** | | |
+| F4 | The Dragonstone | `beasts` | 4d |
+| F5 to FE | **Free** | | |
 | BC to BF, C2 to C4 | 7 training weapons | `rest` | 2b |
 | C5 to C8 | 4 Fine weapons | `weapons` | 3c |
 | C0, C9 to CB | Unused by the original too, one weapon kind each. Spare | | |
@@ -89,8 +90,10 @@ Rivals still carry iron in circuit 1, so iron keeps its places.
 
 Four more consumables take over kinds the original has: Smelling Salts (6F, `ITEM_ANTITOXIN`), Elixir (6D), Pure Water (6E) and the Hoplon Shield (7C).
 
-## Relics take no new place
+## Relics take no new place, but for one
 
-All eleven are in the original: Garm 93, Siegmund 92, Audhulma 91, Nidhogg 94, Excalibur 3E, Sieglinde 85, Vidofnir 8E, Ivaldi 87, Gleipnir 4A, Latona 8C and the Dragonstone AA. The Dragonstone comes with the beasts (4d).
+Ten of the eleven are in the original: Garm 93, Siegmund 92, Audhulma 91, Nidhogg 94, Excalibur 3E, Sieglinde 85, Vidofnir 8E, Ivaldi 87, Gleipnir 4A, and Latona 8C. The Dragonstone would be AA, but that is a weapon with code of its own there, and ours is only ever eaten. So it has F4.
+
+Beasts' claws stand in the places of the original's monster weapons, AD to B3.
 
 Every other weapon in the packs reuses a kind of the original with new numbers. They are all in `game/tables/weapons.toml`.

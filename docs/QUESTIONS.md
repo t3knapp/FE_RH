@@ -287,6 +287,27 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 4d Standard Bearer and Beastmaster
 
+The Warlord is in here too.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Can a Warlord send someone away? | Yes, at any rest, for free. "Let someone go" is only there for the Warlord | Being alone is the point of that house, and you may have a helper you no longer want | Easy |
+| The Warlord's extra health goes when the bout ends. What if they are hurt by then? | The extra health is what is lost first | Otherwise a wounded Warlord would leave the arena nearly dead | Easy |
+| Powers that work once a turn: does each person beside the Standard Bearer get one? | No. They use up the Bearer's own, as with Sieglinde | One power, one use | Easy |
+| What are the beasts called? | Bramble, Rake, Needle, Velvet, Old Tam, Mourn, Rattle, Crook, Gaze, Wisp, Gale, Soot, Tusk and Bellow. Two for each kind | They need names, so that you can mourn one | Easy: `game/tables/beasts.toml` |
+| Winged and Horned ones have to be unlocked. And until unlocks are built? | They already turn up as recruits, but never on the first page | So that they get played. Piece 5a locks them | Easy |
+| How sure do claws hit? | 80 to 90, about like steel | The design gives only their damage | Easy, one number each. Not simulated |
+| Does a nearly broken weapon feed as well as a new one? | One tier lower with four uses or fewer left | The design says junk feeds as the tier you rolled, and four uses is what the junk heap leaves | Easy |
+| A beast ends its move on a weapon that the noble dropped. Does it eat it? | No, it leaves it alone | You would lose your own weapon by accident | Easy |
+| A captain is finished by a beast. Who gets the captain's weapon? | It lies there, and comes along after a win | Beasts have no hands. A beast may eat it off the sand | Easy |
+| Can a beast take the same form twice? | Only Brute, and only if it has eaten nothing else by level 6. The second one adds just the numbers | The design says plain if there is nothing new | Easy |
+| Shellcracker and Runed on one beast? | Half of the target's resistance counts | It is what both say, one after the other | Easy |
+| What do those forms do for an Eye? | Runed does nothing, since it hits resistance anyway. Shellcracker ignores half the resistance | The rule is about whatever stops the blow | Easy. The page could warn about Runed |
+| Does a legendary Pinner stop a captain too? | Yes, and the Collector | Nothing in the design says otherwise | Easy. Watch it with bosses |
+| Do beasts get better with practice? | No | Practice is with weapons, and food makes them better | Easy |
+| Packs for a Beastmaster | The first thing fits the noble, the others can be food | "One fits the Lord". Packs full of staves hardly ever come up for that reason, so Leeches are rare unless you buy a staff | Easy: let packs of only food come up |
+| What has a recruit eaten? | Up to three foods by chance, and its forms are made from them. The page shows those in green | You see what you get | Easy |
+
 ## 4e Crowdpleaser
 
 ## Join 4
