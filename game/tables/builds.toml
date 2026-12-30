@@ -1,0 +1,47 @@
+# Pasts, epithets, mastery and Chants. docs/arena/PAST_LIVES.md, TEAM.md and CHANTS.md say what each number is for.
+
+[numbers]
+CAPTAIN_LEVELS = 2 # above the others. Bringing someone two levels higher down is a deed
+
+# Pasts
+SOLDIER_DAMAGE = 2
+DUELIST_CRIT = 10
+THIEF_DAMAGE = 5
+THIEF_CRIT = 20
+THIEF_REACH = 2
+BRAWLER_DAMAGE = 5
+PRIEST_HEALS = 4 # for each point of roar
+PRIEST_GUARDS = 3
+
+# Epithets
+OX_LEAST = 5
+GIANTSLAYER_DAMAGE = 4
+PEERLESS_CRIT = 15
+PEERLESS_ALONE = 2 # tiles with no ally
+GHOST_AVOID = 15
+WALL_GUARDS = 3
+EXECUTIONER_AVOID = 15
+SCAVENGER_DAMAGE = 3
+KIND_GUARDS = 2
+CLOSER_DAMAGE = 3
+CLOSER_RIVALS = 2
+
+# Mastery
+MASTERY_DAMAGE = 2
+MASTERY_CRIT = 10  # sword
+MASTERY_HIT = 10   # axe
+MASTERY_PIERCE = 3 # bow
+
+# Chants
+ROAR_LIVES_LOYAL = 4
+SHIELDS_UP_COSTS = 1
+BOO_COSTS = 2
+SWITCH_COSTS = 1
+ARM_ME_COSTS = 2
+ENCORE_CHEAP = 2 # Stagehands, and the noble with Headliner
+ENCORE_DEAR = 4  # everyone else with Headliner
+SHOWSTOPPER_TIMES = 3
+CHANT_COMMON = 8 # coins
+CHANT_UNCOMMON = 12
+CHANT_RARE = 16
+CHANT_LEGENDARY = 20

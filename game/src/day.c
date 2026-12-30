@@ -27,8 +27,16 @@ static void Day_Open(ProcPtr proc)
         Start_Weapon(proc);
         break;
 
+    case STEP_PAST:
+        Start_Past(proc);
+        break;
+
     case STEP_FIGHTERS:
         Start_Fighters(proc);
+        break;
+
+    case STEP_CHANT:
+        Start_Chant(proc);
         break;
 
     case STEP_WON:
@@ -68,7 +76,7 @@ static void Day_Next(ProcPtr proc)
     if (gRun.step == STEP_READY)
         return;
 
-    gRun.step = gRun.step == STEP_FIGHTERS ? STEP_ROAD : gRun.step + 1;
+    gRun.step = gRun.step == STEP_CHANT ? STEP_ROAD : gRun.step + 1;
     Run_Save();
 
     if (gRun.step != STEP_READY)

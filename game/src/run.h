@@ -112,6 +112,7 @@ enum
     ROLL_SHOP,
     ROLL_LOOT,
     ROLL_BOSS,
+    ROLL_CHANT, /* 3e: what the crowd offers to sing */
 };
 
 struct Dice

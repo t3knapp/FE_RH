@@ -4,6 +4,7 @@
 #include "rest.h"
 #include "gear.h"
 #include "page.h"
+#include "pasts.h"
 #include "run.h"
 #include "bmitem.h"
 #include "fontgrp.h"
@@ -116,7 +117,7 @@ static void Recruit_About(int row)
     unit = Meet(row);
     Level_SayStats(unit);
     SayLine(1);
-    Say(Team_Size() < FIGHT_MOST ? MSG_RECRUIT_ROOM : MSG_RECRUIT_FULL);
+    SayPasts(gRest.recruits[row]);
 }
 
 static void Recruit_Beside(int row)

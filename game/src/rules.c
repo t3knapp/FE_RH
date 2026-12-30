@@ -7,6 +7,8 @@
    The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
 
 #include "rules.h"
+#include "pasts.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -89,7 +91,7 @@ s8 Rules_CanUse(struct Unit * unit, int item)
     if (unit->statusIndex == UNIT_STATUS_SILENCED && (traits & IA_MAGIC))
         return FALSE;
 
-    return unit->ranks[GetItemType(item)] >= GetItemRequiredExp(item);
+    return Past_UsesAnyWeapon(unit) || unit->ranks[GetItemType(item)] >= GetItemRequiredExp(item);
 }
 
 static s8 IsEnemyAt(struct BattleUnit * from, struct BattleUnit * to, int x, int y)
@@ -148,7 +150,7 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
     {
         struct Fighter * fighter = Fighter_Of(&to->unit);
 
-        blow->alwaysHits = fighter->offBalance || fighter->held;
+        blow->alwaysHits = fighter->offBalance || Trouble_IsStuck(&to->unit);
         blow->halved = fighter->braced;
 
         if (fighter->offBalance)
@@ -186,6 +188,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     struct Strike * strike;
     int hpBefore = to->unit.curHP;
     int full = 0;
+    int element = ELEMENT_NONE;
     s8 landed, crit = FALSE, unbalances, endured = FALSE;
 
     Weigh(&blow, from, to);
@@ -239,11 +242,19 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     {
         struct Fighter * fighter = Fighter_Of(&to->unit);
 
+        struct Fighter * striker = Fighter_Of(&from->unit);
+
         fighter->offBalance = FALSE;
         fighter->braced = FALSE;
 
         if (!IS_PRACTICE && unbalances)
             sUnbalanced[SIDE(to)] = TRUE;
+
+        if (striker->elementHits != 0)
+        {
+            element = striker->element;
+            striker->elementHits--;
+        }
     }
 
     if (!IS_PRACTICE && IS_SOMEONE(to))
@@ -257,12 +268,14 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         strike->paidCrit = blow.paidCrit;
         strike->hittingBack = from == &gBattleTarget;
         strike->felled = to->unit.curHP == 0;
-        strike->element = 0;
+        strike->element = element;
         strike->endured = endured;
         strike->item = GetItemIndex(from->weaponBefore);
         strike->full = full;
         strike->fromHealth = from->unit.curHP;
         strike->toHealth = hpBefore;
+        strike->first = from == &gBattleActor && gSecondStrike.count == 1;
+        strike->already = blow.already;
     }
 
     if (from->unit.curHP == 0 || to->unit.curHP == 0)

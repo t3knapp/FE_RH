@@ -2,6 +2,7 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "trouble.h"
 #include "bmidoten.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -44,7 +45,7 @@ static void ShowReach(struct Unit * rival)
 {
     AiUpdateNoMoveFlag(rival);
 
-    if ((gAiState.flags & AI_FLAG_STAY) || Fighter_Of(rival)->held)
+    if ((gAiState.flags & AI_FLAG_STAY) || Trouble_IsStuck(rival))
     {
         BmMapFill(gBmMapMovement, -1);
         gBmMapMovement[rival->yPos][rival->xPos] = 0;
@@ -80,7 +81,9 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     errand->unit = rival;
     errand->found = FALSE;
     errand->first = FALSE;
-    Tell_errand(errand);
+
+    if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
+        Tell_errand(errand);
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -209,9 +212,10 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
     const struct Errand * only)
 {
     struct Unit * target = GetUnit(id);
+    struct Unit * lured = Trouble_By(rival, TROUBLE_LURED);
     int slot, x, y;
 
-    if (!OnTheSand(target))
+    if (!OnTheSand(target) || (lured != NULL && lured != target))
         return;
 
     for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
@@ -359,6 +363,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
 {
     struct Errand errand;
     struct Unit * goal = NULL;
+    struct Unit * lured = Trouble_By(rival, TROUBLE_LURED);
     int id, x, y;
     int nearest = 0, best = 0;
     bool8 marked;
@@ -372,7 +377,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     {
         struct Unit * unit = GetUnit(id);
 
-        if (OnTheSand(unit))
+        if (OnTheSand(unit) && (lured == NULL || lured == unit))
         {
             int steps = WalkFrom(unit->xPos, unit->yPos, rival);
 
@@ -507,7 +512,7 @@ void Rivals_Decide(void)
         return;
     }
 
-    if (HasStaff(gActiveUnit)) /* the game knows what to do with those */
+    if (HasStaff(gActiveUnit) && Trouble_By(gActiveUnit, TROUBLE_LURED) == NULL) /* the game knows what to do with those */
     {
         AiUpdateNoMoveFlag(gActiveUnit);
         Old_AiDecideMain();

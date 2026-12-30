@@ -5,7 +5,6 @@ fight.past("SAILOR", big=True)        three on the team were sailors
 fight.epithet("kesh", "OX")
 """
 
-import struct
 import unittest
 
 from fighting import Fight
@@ -110,25 +109,6 @@ class BuildFight(Fight):
                 return
             self.press("R", 12)
         raise AssertionError(f"{who} can't be picked")
-
-    def call(self, function: str, *numbers: int) -> int:
-        """Call one of our own functions between two frames, and say what it answered. For what no button does yet."""
-        code, main = 0x0203FF00, symbol("gMainCallback")
-        old = self.u32(main)
-        # push {r4, lr}; r4 = where the numbers are; r0, r1, r2 from there; r3 = ours; call it; keep the answer there;
-        # the old routine back in its place; return
-        steps = (0xB510, 0x4C07, 0x6820, 0x6861, 0x68A2, 0x68E3, 0xF000, 0xF807, 0x6020, 0x6921, 0x6962, 0x6011)
-        back = (0xBC10, 0xBC02, 0x4708, 0x4718)
-        data = code + 0x40
-        words = [*numbers, *(0,) * (3 - len(numbers)), self.place(function) | 1, old, main]
-        self.write(code, struct.pack("<16H", *steps, *back) + struct.pack("<I", data))
-        self.write(data, struct.pack("<6I", *words))
-        self.write(main, struct.pack("<I", code | 1))
-        self.wait(2)
-        assert self.u32(main) == old, "our steps never ran"
-        answer = self.u32(data)
-        self.write(code, bytes(0x80))
-        return answer
 
 
 class BuildTest(unittest.TestCase):

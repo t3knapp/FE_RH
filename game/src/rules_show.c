@@ -2,6 +2,7 @@
 
 #include "rules.h"
 #include "crowd.h"
+#include "trouble.h"
 #include "bksel.h"
 #include "bmmap.h"
 #include "bmudisp.h"
@@ -104,6 +105,7 @@ static void PutFallenMarks(void)
 void Rules_PutMarks(void)
 {
     s8 anyoneHeld = FALSE;
+    s8 anyTrouble = FALSE;
     int i;
 
     Old_PutUnitSpriteIconsOam();
@@ -118,6 +120,7 @@ void Rules_PutMarks(void)
             continue;
 
         fighter = Fighter_Of(unit);
+        anyTrouble |= Trouble_PutMarks(unit);
 
         if (fighter->offBalance)
             PutMark(unit, 1, -5, sBerserkIconSprites[GetGameClock() / 8 % DIZZY_FRAMES], 0);
@@ -133,6 +136,11 @@ void Rules_PutMarks(void)
             anyoneHeld = TRUE;
         }
     }
+
+    if (gCrowd.watching)
+        Trouble_PutRest(anyTrouble);
+
+    Tell_marks(0);
 
     if (anyoneHeld) /* each frame, because battles draw over it */
         RegisterDataMove(sRope, OBJ_CHR_ADDR(HELD_TILE), sizeof(sRope));

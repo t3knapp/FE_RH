@@ -52,6 +52,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     struct Unit * by = sKneeling.by != 0 ? GetUnit(sKneeling.by) : NULL;
 
     Crowd_Cheer(FINISH_ROAR);
+    Tell_captain_finished(by);
 
     if (sKneeling.item != 0)
     {
@@ -66,7 +67,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
-    Crowd_Cheer(-SPARE_COSTS);
+    Crowd_Pay(SPARE_COSTS);
 
     if (gSparedCount < MOST_SPARED)
     {

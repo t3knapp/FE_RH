@@ -3,7 +3,7 @@
 #include "rest.h"
 #include "page.h"
 #include "run.h"
-#include "crowd.h"
+#include "chants.h"
 #include "fontgrp.h"
 
 RUN_DATA struct Rest gRest = { 0 };
@@ -39,7 +39,7 @@ void Rest_Purse(void)
     static CONST_DATA u8 purses[] = { PURSE_1, PURSE_2, PURSE_3 };
 
     if (gRun.won < BOUTS)
-        gRun.coins += purses[CIRCUIT_OF(gRun.won) - 1] + gCrowd.roar;
+        gRun.coins += purses[CIRCUIT_OF(gRun.won) - 1] + gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
 }
 
 enum

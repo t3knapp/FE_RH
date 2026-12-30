@@ -1,4 +1,7 @@
 moment cheered     # u8: the roar has just changed to this
+moment down_paid   # struct Unit * who did it, or NULL: a down has just paid roar
+moment trap_paid   # a sprung trap has just paid roar
+moment roar_paid   # int: the player chose to spend so much roar
 moment map_starts  # the map is on the screen again, and its pictures and colors have to be put back
 
 # crowd.c
@@ -7,6 +10,7 @@ listen side_begin Crowd_SideBegins
 listen strike Crowd_SeesStrike
 listen trap_sprung Crowd_SeesTrap
 listen fall Crowd_SeesFall
+listen undone Crowd_SeesUndone
 map_command gEncoreCommand 10
 
 # crowd_crit.c

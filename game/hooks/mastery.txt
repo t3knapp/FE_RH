@@ -1,0 +1,5 @@
+# Practice with weapons: src/mastery.c
+listen bout_begin Mastery_BoutBegins
+listen blow Mastery_ChangesBlow
+listen strike Mastery_SeesStrike 60
+listen bout_won Mastery_BoutWon

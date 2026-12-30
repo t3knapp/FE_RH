@@ -2,6 +2,11 @@
    is on screen. */
 
 #include "crowd.h"
+#include "builds.h"
+#include "chants.h"
+#include "loot.h"
+#include "trouble.h"
+#include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
 #include "bmudisp.h"
@@ -40,7 +45,48 @@ void Crowd_Cheer(int change)
     Tell_cheered(&gCrowd.roar);
 }
 
+void Crowd_Pay(int points)
+{
+    Crowd_Cheer(-points);
+    Tell_roar_paid(&points);
+}
+
+int Crowd_LivesAt(void)
+{
+    return Chant_Has(CHANT_LOYAL_CROWD) ? ROAR_LIVES_LOYAL : ROAR_LIVES;
+}
+
+/* On the map nobody is acting, so what follows a payment is shown at once. Then it is saved, or switching off would
+   take back what it did. */
+static void AfterPaying_Settle(ProcPtr proc)
+{
+    Trouble_Settle(proc);
+}
+
+static CONST_DATA struct ProcCmd sAfterPaying[] = {
+    PROC_SLEEP(1),
+    PROC_CALL(AfterPaying_Settle),
+    PROC_SLEEP(0),
+    PROC_CALL(News_Show),
+    PROC_SLEEP(0),
+    PROC_CALL(Throw_Tells),
+    PROC_SLEEP(0),
+    PROC_CALL(PlayerPhase_Suspend),
+    PROC_END,
+};
+
+void Crowd_AfterPaying(void)
+{
+    Proc_StartBlocking(sAfterPaying, Proc_Find(gProcScr_PlayerPhase));
+}
+
 /* ---------------------------------------------------------------- what the crowd likes */
+
+static void PayForDown(struct Unit * by)
+{
+    Crowd_Cheer(1);
+    Tell_down_paid(by);
+}
 
 void Crowd_BoutBegins(void)
 {
@@ -74,7 +120,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     gCrowd.attacked = TRUE;
 
     if (strike->paidCrit && gCrowd.sureCrit)
-        Crowd_Cheer(-ROAR_CRIT_COSTS);
+        Crowd_Pay(ROAR_CRIT_COSTS);
     gCrowd.sureCrit = FALSE;
 
     if (UNIT_FACTION(strike->to) != FACTION_RED)
@@ -82,7 +128,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     if (strike->landed && strike->crit && !strike->paidCrit)
         Crowd_Cheer(1);
     if (strike->felled)
-        Crowd_Cheer(1);
+        PayForDown(strike->from);
 }
 
 /* What traps and falling stone do while the rivals move pays only if we attacked, so hiding earns nothing. */
@@ -94,7 +140,16 @@ static bool HarmPays(void)
 void Crowd_SeesTrap(const struct Sprung * sprung)
 {
     if (UNIT_FACTION(sprung->unit) == FACTION_RED && HarmPays())
+    {
         Crowd_Cheer(1);
+        Tell_trap_paid(0);
+    }
+}
+
+void Crowd_SeesUndone(const struct Undone * undone)
+{
+    if (UNIT_FACTION(undone->unit) == FACTION_RED && HarmPays())
+        Crowd_Cheer(2);
 }
 
 /* ---------------------------------------------------------------- the verdict */
@@ -143,7 +198,7 @@ void Crowd_SeesFall(struct Fall * fall)
 {
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
-        sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED : VERDICT_DIES;
+        sVerdict = gCrowd.roar >= Crowd_LivesAt() ? VERDICT_LIVES : fall->spared ? VERDICT_OWED : VERDICT_DIES;
         fall->spared = sVerdict != VERDICT_DIES;
         Fighter_Of(fall->unit)->wounded = fall->spared;
         Fighter_Of(fall->unit)->fellX = fall->unit->xPos + 1;
@@ -154,7 +209,7 @@ void Crowd_SeesFall(struct Fall * fall)
             Crowd_ShowVerdict(Proc_Find(sProcScr_CombatAction));
     }
     else if (fall->how != HARM_STRIKE && HarmPays())
-        Crowd_Cheer(1); /* Crowd_SeesStrike pays for the others */
+        PayForDown(fall->by); /* Crowd_SeesStrike pays for the others */
 }
 
 /* ---------------------------------------------------------------- the encore */
@@ -182,7 +237,8 @@ static void ListWhoHasGone(void)
 
 static void GoAgain(struct Unit * unit)
 {
-    Crowd_Cheer(-ROAR_ENCORE_COSTS);
+    int costs = Chants_EncoreCosts(unit);
+
     gCrowd.encoreUsed = TRUE;
 
     unit->state &= ~(US_UNSELECTABLE | US_HAS_MOVED | US_HAS_MOVED_AI);
@@ -190,7 +246,8 @@ static void GoAgain(struct Unit * unit)
     SetCursorMapPosition(unit->xPos, unit->yPos);
     PlaySoundEffect(SONG_5A);
 
-    PlayerPhase_Suspend(); /* or switching off would take it back */
+    Crowd_Pay(costs);
+    Crowd_AfterPaying();
 }
 
 static u8 Encore_Picked(ProcPtr proc, struct SelectTarget * target)
@@ -226,6 +283,9 @@ static CONST_DATA struct SelectInfo sEncorePick = {
 
 bool Crowd_SellsEncore(void)
 {
+    if (Chant_Has(CHANT_SEASON_TICKETS))
+        return FALSE;
+
     ListWhoHasGone();
 
     return GetSelectTargetCount() != 0 && gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed;
@@ -233,6 +293,9 @@ bool Crowd_SellsEncore(void)
 
 static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)
 {
+    if (Chant_Has(CHANT_SEASON_TICKETS))
+        return MENU_NOTSHOWN;
+
     if (Crowd_SellsEncore())
         return MENU_ENABLED;
 
