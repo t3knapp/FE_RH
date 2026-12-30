@@ -69,6 +69,13 @@ bool Power_IsLegend(struct Unit * unit, int job)
     return Team_Mate(unit)->legend == job || Beast_IsLegendPower(unit, job);
 }
 
+bool Power_IsSmall(struct Unit * unit, int job)
+{
+    struct Unit * keeper = Power_Keeper(unit, job);
+
+    return keeper != NULL && !Is_Beast(keeper) && Team_Mate(keeper)->second == job && !Power_IsLegend(keeper, job);
+}
+
 int Power_Newest(struct Unit * unit)
 {
     struct Mate * mate;

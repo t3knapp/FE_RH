@@ -12,7 +12,7 @@
 struct Feats
 {
     /* since our turn began. The rivals' turn after it still counts to it */
-    u8 again : 1;   /* an Assassin went again */
+    u8 again : 1;   /* an Assassin went again. For a small one it stays */
     u8 stormed : 1; /* a Mage Knight's element landed */
     u8 held : 1;    /* a legendary Ranger held someone */
     /* since the fight began */

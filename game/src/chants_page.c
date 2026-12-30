@@ -24,6 +24,11 @@ static CONST_DATA u16 sWords[CHANTS][3] = {
     { MSG_CHANT_SEASON_TICKETS, MSG_CHANT_SEASON_TICKETS_1, MSG_CHANT_SEASON_TICKETS_2 },
 };
 
+int Chant_Name(int chant)
+{
+    return sWords[chant][0];
+}
+
 void SayChant(int chant)
 {
     Say(sWords[chant][0]);

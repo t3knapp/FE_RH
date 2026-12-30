@@ -389,12 +389,19 @@ static void Map_IsBack(ProcPtr proc)
     StartFastFadeFromBlack();
 }
 
+SCRATCH_DATA static void (*sOpens)(ProcPtr proc) = NULL;
+
+static void Map_Opens(ProcPtr proc)
+{
+    sOpens(proc);
+}
+
 static CONST_DATA struct ProcCmd sFromMap[] = {
     PROC_CALL(LockGame),
     PROC_CALL(Map_Darkens),
     PROC_WHILE(Map_IsDarkening),
     PROC_CALL(Map_Goes),
-    PROC_CALL(Team_Open),
+    PROC_CALL(Map_Opens),
     PROC_YIELD,
     PROC_CALL(Map_IsBack),
     PROC_CALL(WaitForFade),
@@ -402,10 +409,16 @@ static CONST_DATA struct ProcCmd sFromMap[] = {
     PROC_END,
 };
 
-static u8 Team_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+u8 Page_FromMap(void (*open)(ProcPtr proc))
 {
+    sOpens = open;
     Proc_Start(sFromMap, PROC_TREE_3); /* the lock stops everything that is under the map */
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+u8 Team_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    return Page_FromMap(Team_Open);
 }
 
 #define MOST_ROWS 8 /* that fit under the two empty rows above the map's menu */
@@ -427,10 +440,3 @@ struct MenuProc * Pages_OpenMenu(const struct MenuDef * def, int subject, int le
 
     return StartMenuAt(def, rect, NULL);
 }
-
-CONST_DATA struct MenuItemDef gTeamCommand = {
-    .name = " Team",
-    .helpMsgId = MSG_TEAM_HELP,
-    .isAvailable = MenuAlwaysEnabled,
-    .onSelected = Team_Chosen,
-};

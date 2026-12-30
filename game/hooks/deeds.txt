@@ -14,4 +14,3 @@ listen bout_prizes Deeds_Names 80
 listen bout_won Deeds_BoutWon
 wrap ExecStandardHeal Deeds_StaffHeals
 replace StartOrphanMenuAdjusted Pages_OpenMenu
-map_command gTeamCommand 20

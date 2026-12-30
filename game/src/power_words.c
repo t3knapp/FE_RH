@@ -48,15 +48,21 @@ static CONST_DATA struct
     { JOB_HORNED, { MSG_TRICK_HORNED_A, MSG_TRICK_HORNED_B }, { 0, 0 } },
 };
 
-void Power_Say(int job, bool asLegend)
+/* What is left of those that are smaller as a second class */
+static CONST_DATA struct
 {
-    const u16 * lines;
+    u8 job;
+    u16 power[2];
+} sSmall[] = {
+    { JOB_SWORDMASTER, { MSG_POWER_SWORDMASTER_SMALL, 0 } },
+    { JOB_ASSASSIN, { MSG_POWER_ASSASSIN_A, MSG_POWER_ASSASSIN_SMALL_B } },
+    { JOB_PALADIN, { MSG_POWER_PALADIN_A, MSG_POWER_PALADIN_SMALL_B } },
+    { JOB_NECROMANCER, { MSG_POWER_NECROMANCER_SMALL_A, MSG_POWER_NECROMANCER_SMALL_B } },
+};
+
+static void SayLines(const u16 * lines)
+{
     int i;
-
-    for (i = 0; i < ARRAY_COUNT(sWords) - 1 && sWords[i].job != job; i++)
-        ;
-
-    lines = asLegend ? sWords[i].legend : sWords[i].power;
 
     for (i = 0; i < 2; i++)
         if (lines[i] != 0)
@@ -64,4 +70,28 @@ void Power_Say(int job, bool asLegend)
             SayLine(i);
             Say(lines[i]);
         }
+}
+
+void Power_Say(int job, bool asLegend)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_COUNT(sWords) - 1 && sWords[i].job != job; i++)
+        ;
+
+    SayLines(asLegend ? sWords[i].legend : sWords[i].power);
+}
+
+void Power_SayAsSecond(int job)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_COUNT(sSmall); i++)
+        if (sSmall[i].job == job)
+        {
+            SayLines(sSmall[i].power);
+            return;
+        }
+
+    Power_Say(job, FALSE);
 }

@@ -148,12 +148,20 @@ void Chants_Acted(ProcPtr proc)
         break;
 
     default:
+        News_Say(NULL, MSG_CHANT_STAGEHANDS, MSG_CHANT_GAVE_BACK);
         PayBack();
         break;
     }
 }
 
 /* ---------------------------------------------------------------- new ways to earn */
+
+/* Those that work by themselves say when they do */
+static void PaysOneMore(int chant)
+{
+    if (Crowd_Cheer(1) > 0)
+        News_Say(NULL, Chant_Name(chant), MSG_CHANT_PAID);
+}
 
 static bool FirstThisTurn(int what)
 {
@@ -166,7 +174,7 @@ static bool FirstThisTurn(int what)
 void Chants_SeeTrapPaid(void)
 {
     if (FirstThisTurn(USED_TRAP) && Chant_Has(CHANT_TRAP_GALLERY))
-        Crowd_Cheer(1);
+        PaysOneMore(CHANT_TRAP_GALLERY);
 }
 
 /* Whoever just fell still counts: it is about how the fight stood. */
@@ -174,7 +182,7 @@ void Chants_SeeDownPaid(struct Unit * by)
 {
     if (FirstThisTurn(USED_DOWN) && Chant_Has(CHANT_UNDERDOGS)
         && Build_CountUp(FACTION_RED) + 1 > Build_CountUp(FACTION_BLUE))
-        Crowd_Cheer(1);
+        PaysOneMore(CHANT_UNDERDOGS);
 }
 
 void Chants_SeeStrike(struct Strike * strike)
@@ -186,7 +194,7 @@ void Chants_SeeStrike(struct Strike * strike)
         return;
 
     gChants.scars |= 1 << place;
-    Crowd_Cheer(1);
+    PaysOneMore(CHANT_SCARS);
 }
 
 /* ---------------------------------------------------------------- the mark of who is booed */

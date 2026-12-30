@@ -88,6 +88,8 @@ static void Ahead_About(int row)
     if (row == Team_Size())
     {
         Say(MSG_AHEAD_MORE_HELP);
+        SayLine(1);
+        SaySecond(MSG_AHEAD_MORE_HELP);
         return;
     }
 
@@ -167,9 +169,9 @@ void Ahead_Open(ProcPtr parent)
     Page_Open(&sPageAhead, parent);
 }
 
-/* ---------------------------------------------------------------- from the map */
+/* ---------------------------------------------------------------- from the map: guide.c has the menu */
 
-static u8 Ahead_IsAvailable(const struct MenuItemDef * def, int number)
+u8 Ahead_IsAvailable(const struct MenuItemDef * def, int number)
 {
     return gRun.step != STEP_NONE ? MENU_ENABLED : MENU_NOTSHOWN;
 }
@@ -190,15 +192,8 @@ static CONST_DATA struct ProcCmd sProc_AheadOnMap[] = {
     PROC_END
 };
 
-static u8 Ahead_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+u8 Ahead_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     Proc_Start(sProc_AheadOnMap, PROC_TREE_3);
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
 }
-
-CONST_DATA struct MenuItemDef gAheadCommand = {
-    .name = " Classes",
-    .helpMsgId = MSG_AHEAD_HELP,
-    .isAvailable = Ahead_IsAvailable,
-    .onSelected = Ahead_Chosen,
-};

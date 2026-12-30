@@ -160,11 +160,23 @@ static void Mend_Row(int row)
 
     SayColor(CanPay(price) ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
     SayItem(*Gear_Worn(row));
-    SayAt(96);
-    SayNumber(GetItemUses(*Gear_Worn(row)));
-    Say(MSG_GEAR_OF);
-    SayNumber(GetItemMaxUses(*Gear_Worn(row)));
     SayPrice(price);
+}
+
+/* Whose it is */
+static void Mend_Beside(int row)
+{
+    struct Unit * unit = Gear_WornBy(row);
+
+    if (unit == NULL)
+    {
+        Say(MSG_MEND_ON_RACK);
+        return;
+    }
+
+    SayFace(unit);
+    SayLine(2);
+    SayName(unit);
 }
 
 static void Mend_About(int row)
@@ -192,9 +204,11 @@ static bool Mend_IsOver(void)
 
 static CONST_DATA struct Page sPageMend = {
     .title = MSG_SHOP_MEND,
+    .side = TRUE,
     .count = Mend_Count,
     .row = Mend_Row,
     .about = Mend_About,
+    .beside = Mend_Beside,
     .pick = Mend_Pick,
     .back = Page_CloseAlways,
     .isOver = Mend_IsOver,

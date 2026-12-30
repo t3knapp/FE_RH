@@ -56,7 +56,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
     struct Unit * by = sKneeling.by != 0 ? GetUnit(sKneeling.by) : NULL;
 
-    Crowd_Cheer(FINISH_ROAR);
+    Crowd_CheerOnTop(FINISH_ROAR);
     Tell_captain_finished(by);
     Team_CaptainFinished(sKneeling.person);
 

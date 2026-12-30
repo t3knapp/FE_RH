@@ -10,6 +10,7 @@
 #include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
+#include "bmmind.h"
 #include "bmudisp.h"
 #include "playerphase.h"
 #include "popup.h"
@@ -34,9 +35,34 @@ enum
 
 SCRATCH_DATA static u8 sVerdict = 0;
 
-void Crowd_Cheer(int change)
+/* What the attack that is on may still pay */
+#define ATTACK_PAYS 4
+#define NO_ATTACK 0xFF
+
+SCRATCH_DATA static u8 sMayPay = NO_ATTACK;
+
+void Crowd_ActionBegins(void)
 {
-    int roar = gCrowd.roar + change;
+    sMayPay = gPlaySt.faction == FACTION_BLUE && gActionData.unitActionType == UNIT_ACTION_COMBAT ? ATTACK_PAYS : NO_ATTACK;
+}
+
+int Crowd_Cheer(int change)
+{
+    if (change > 0 && sMayPay != NO_ATTACK)
+    {
+        if (change > sMayPay)
+            change = sMayPay;
+
+        sMayPay -= change;
+    }
+
+    return Crowd_CheerOnTop(change);
+}
+
+int Crowd_CheerOnTop(int change)
+{
+    int before = gCrowd.roar;
+    int roar = before + change;
 
     if (roar < 0)
         roar = 0;
@@ -45,6 +71,8 @@ void Crowd_Cheer(int change)
 
     gCrowd.roar = roar;
     Tell_cheered(&gCrowd.roar);
+
+    return roar - before;
 }
 
 void Crowd_Pay(int points)
@@ -97,12 +125,14 @@ void Crowd_BoutBegins(void)
     gCrowd.encoreUsed = FALSE;
     gCrowd.sureCrit = FALSE;
     gCrowd.watching = TRUE;
+    sMayPay = NO_ATTACK;
     sVerdict = VERDICT_NONE;
 }
 
 void Crowd_SideBegins(const u8 * side)
 {
     gCrowd.sureCrit = FALSE;
+    sMayPay = NO_ATTACK;
 
     if (*side != FACTION_BLUE)
         return;

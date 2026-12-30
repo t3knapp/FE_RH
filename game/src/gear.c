@@ -310,6 +310,18 @@ u16 * Gear_Worn(int row)
     return NULL;
 }
 
+struct Unit * Gear_WornBy(int row)
+{
+    u16 * worn = Gear_Worn(row);
+    int i;
+
+    for (i = 0; i < Team_Size(); i++)
+        if (worn >= Team_Get(i)->items && worn < Team_Get(i)->items + UNIT_ITEM_COUNT)
+            return Team_Get(i);
+
+    return NULL;
+}
+
 int Gear_WornCount(void)
 {
     int count = 0;

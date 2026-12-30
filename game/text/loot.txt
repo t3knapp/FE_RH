@@ -16,11 +16,11 @@ The captain kneels. Your call.
 
 ## FINISH_HELP
 Gain 2 roar, and take their
-weapon.
+weapon. They are gone for good.
 
 ## SPARE_HELP
-Lose 1 roar. They will
-remember it.
+Lose 1 roar. They may join you
+later, or return owing you one.
 
 ## VERDICT_OWED
  falls. The captain holds back.

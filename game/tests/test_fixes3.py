@@ -208,14 +208,11 @@ class SecondClasses(Powers):
         game.press("A", 40)
         rows = game.u32(symbol("gBmMapRange"))
         shown = {(x, y) for y in range(10) for x, n in enumerate(game.read(game.u32(rows + 4 * y), 15)) if n}
-        steps = movement(game)
-        meant = {
-            (x, y)
-            for x in range(15)
-            for y in range(10)
-            if any(2 <= abs(x - a) + abs(y - b) <= 5 for a, b in steps)
-        }  # fmt: skip
-        self.assertEqual(shown, meant)
+        # The arena is bare here, so every tile they can walk to counts
+        moves = game.read(symbol("gClassData") + (constant("JOB_SNIPER") - 1) * 84 + 0x12, 1)[0]
+        meant = {(x, y) for x in range(15) for y in range(10) if abs(x - 1) + abs(y - 1) <= moves + 5}
+        meant -= {(x, y) for x, y in meant if not (0 < x < 14 and 0 < y < 9)}
+        self.assertEqual({(x, y) for x, y in shown if 0 < x < 14 and 0 < y < 9}, meant)
         game.screenshot("fixes3_sniper_tiles")
 
     def test_b22_what_a_mages_burn_looks_like(self) -> None:

@@ -15,4 +15,7 @@ struct SecondStrike
 
 extern struct SecondStrike gSecondStrike;
 
+/* The best chance of a critical that this one can have without paying (B87) */
+int Crit_Most(struct Unit * unit);
+
 #endif
