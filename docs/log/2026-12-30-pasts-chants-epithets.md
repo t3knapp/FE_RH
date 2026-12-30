@@ -14,6 +14,12 @@
 - `test_trouble.py`: the test of coming undone puts out the pasts first. Moth and Wick are both Performers, so the crowd paid one more there.
 - Two of this piece's own tests expected something wrong. A lance hits the second rival for the full plain damage. And the crowd really does save someone at 4 roar if they own Scars, because Scars had just paid the fifth.
 
+- `random_circuits.py`: three Scholars learn more, so a fighter can gain two levels at once. The script asks the game how many are due.
+
+## The review
+
+It found five things that had to be fixed: the box with a new name covered the Collector's menu, two boxes could open at once, a lance that joins in could land a critical, two deeds showed no progress, and six rules had no real test. All are fixed, each with a test, and a second look confirmed it. The smaller notes are in the pull request.
+
 ## What is next
 
 - **Join 3:** whoever holds Vidofnir counts as two people for their pasts. A listener for the moment `past_counts` that asks `Relic_CountsTwice` does it. And `KnockLoose` in `pasts.c` can give way to `Weapon_KnockLoose` from 3c.

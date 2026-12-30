@@ -57,6 +57,9 @@ class Journey(Fight):
         first = super().unit(who)
         return next((u for u in self.units() if u.person == first.person and u.alive), first)
 
+    def unit_address_of(self, slot: int) -> int:
+        return symbol("gUnitArrayBlue") + (slot - 1) * UNIT
+
     def level(self, slot: int) -> int:
         return self.read(symbol("gUnitArrayBlue") + (slot - 1) * UNIT + 8, 1)[0]
 
@@ -176,10 +179,11 @@ class Traveller(Player):
         for person, (old, level) in before.items():
             new = after[person]
             half = (new.max_health + 1) // 2
-            rested = min(new.max_health, old.health + 1 + (new.max_health + 2) // 3)
+            gains = 1 + game.call("Past_ExtraExp", game.unit_address_of(new.slot)) // 100  # Scholars learn more
+            rested = min(new.max_health, old.health + gains + (new.max_health + 2) // 3)
             if new.health != (rested if old.health else half) or game.fell_and_lives(new.slot) != (old.health == 0):
                 raise Oddity(f"{old} rested and is {new}")
-            if game.level(new.slot) != level + 1:
+            if game.level(new.slot) != level + gains:
                 raise Oddity(f"{new} went from level {level} to {game.level(new.slot)}")
 
     def play(self) -> str:
