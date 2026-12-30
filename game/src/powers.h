@@ -1,0 +1,55 @@
+#ifndef POWERS_H
+#define POWERS_H
+
+/* Between the files that make the class powers work: power_blows.c has the numbers of a blow, power_strikes.c what
+   follows one, power_moves.c how far they move and shoot, and power_commands.c what they pick from a menu.
+   Everyone else only needs classes.h. */
+
+#include "classes.h"
+#include "fight.h"
+
+/* What the fight remembers of one of ours */
+struct Feats
+{
+    /* since our turn began. The rivals' turn after it still counts to it */
+    u8 again : 1;   /* an Assassin went again */
+    u8 stormed : 1; /* a Mage Knight's element landed */
+    u8 held : 1;    /* a legendary Ranger held someone */
+    /* since the fight began */
+    u8 robbed : 1; /* a Rogue knocked something loose */
+    u8 raised : 1; /* a Necromancer raised someone */
+    u8 mercy : 1;  /* a legendary Bishop got someone up */
+    u8 : 0;
+    u8 element : 2; /* ELEMENT_ that a Mage Knight chose */
+    u8 extra : 6;   /* health a legendary Druid has beyond full */
+    u8 second : 2;  /* ELEMENT_, a legend's other one */
+};
+
+struct Powers
+{
+    struct Feats feats[TEAM_MOST];
+    u8 struck[MOST_FIGHTERS]; /* rivals. A bit for each of ours who attacked them this turn, and WAS_HIT */
+    u8 risen[2];              /* bits, by the number of our units: rivals who were raised */
+    u8 rodeFrom;              /* the rival whom a legendary Paladin attacked before they rode on, or 0 */
+};
+
+#define WAS_HIT 0x80
+#define BIT_OF(unit) ((unit)->index <= TEAM_MOST ? 1 << ((unit)->index - 1) : 1 << TEAM_MOST) /* the risen share one */
+#define STRUCK(rival) (gPowers.struck[((rival)->index & 0x3F) <= MOST_FIGHTERS ? ((rival)->index & 0x3F) - 1 : MOST_FIGHTERS - 1])
+#define FEATS(unit) (&gPowers.feats[(unit)->index - 1]) /* only for Is_OurPerson */
+
+extern struct Powers gPowers;
+
+/* Someone who can still fight, on the sand */
+bool Is_OnSand(struct Unit * unit);
+
+/* Whether what helper does for "teammates beside them" reaches x, y. */
+bool Is_Beside(struct Unit * helper, int x, int y);
+
+/* TRUE if an Assassin's action was not their last. The game has to be done with it. */
+bool Power_GoesAgain(void);
+
+/* Shown once whoever is acting is done. Tells healed, if it is for someone else. */
+void Power_Heals(struct Unit * by, struct Unit * unit, int amount);
+
+#endif

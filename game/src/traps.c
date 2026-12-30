@@ -3,6 +3,7 @@
 #include "floor.h"
 #include "trouble.h"
 #include "tricks.h"
+#include "classes.h"
 #include "bm.h"
 #include "bmidoten.h"
 #include "bmio.h"
@@ -308,7 +309,7 @@ void Traps_StepsLeft(int x, int y, int movement, int unitId)
             movement = movement > sStepsTaken ? movement - sStepsTaken : 0;
     }
 
-    Old_GenerateMovementMap(x, y, movement, unitId);
+    Old_GenerateMovementMap(x, y, movement, unit != NULL && Power_Flies(unit) ? 0 : unitId);
 }
 
 /* A rival's way is known. Cut it off at the first trap. The movement map still has what each step costs. */

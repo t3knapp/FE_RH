@@ -1,6 +1,7 @@
 /* The rules of the famous weapons. docs/arena/RELICS.md. Garm needs none: its numbers are in tables/weapons.toml. */
 
 #include "relics.h"
+#include "classes.h"
 #include "weapons.h"
 #include "trouble.h"
 #include "crowd.h"
@@ -371,7 +372,7 @@ bool Wind_Carries(ProcPtr proc)
     }
 
     if (sWind.carries == 0)
-        return Old_TryMakeCantoUnit(proc);
+        return Power_GoesOn(proc) || Old_TryMakeCantoUnit(proc);
 
     unit = GetUnit(sWind.carries);
     sWind.moving = sWind.carries;

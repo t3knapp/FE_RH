@@ -1,6 +1,46 @@
-# Levels and the 28 classes: src/classes.c, class_*.c, promote.c, ahead.c. src/classes.h explains the moments
+# Levels and the 28 classes: src/classes.c, power_*.c, promote.c, ahead.c. src/classes.h explains the moments
 moment power_shared   # struct PowerAsk: does somebody share this power with them?
 moment person_picked  # struct Picked: A on someone in the list of the team
 
 # ahead.c
 map_command gAheadCommand 1
+
+# power_blows.c. crowd_crit.c's sure critical comes at 90
+moment harm  # struct Harm: someone is about to lose health to something that is no blow. fight.h
+listen blow Powers_ChangeBlow 60
+listen blow Powers_StopBlow 95
+listen harm Powers_StopHarm
+listen power_shared Powers_AskSieglinde
+listen bout_begin Powers_BoutBegins 10
+listen side_begin Powers_SideBegins 10
+wrap IsItemEffectiveAgainst Powers_IsWeakTo
+
+# power_strikes.c
+moment healed  # struct Heal: deeds.h. Goes once 3e's code is here
+listen strike Powers_SeeStrike 60
+listen trap_sprung Powers_SeeTrap 60
+listen trick Powers_SeeTrick
+listen fall Powers_SeeFall 40
+listen acted Powers_ActionOver 80
+listen bout_begin Powers_Forget
+listen bout_end Powers_BoutEnds 10
+
+# power_moves.c. crowd_crit.c, collector.c, relics.c and traps.c ask it where they hold the hook
+replace GetUnitMovementCost Flight_Costs
+wrap CanMoveActiveUnitTo Flight_CanLand
+replace GetItemMaxRange Reach_Most
+replace IsItemCoveringRange Reach_Covers
+replace GetUnitWeaponReachBits Reach_Bits
+wrap GenerateUnitCompleteAttackRange Reach_FromEverywhere
+wrap GenerateUnitStandingReachRange Reach_FromHere
+wrap AttackCommandUsability Ride_CanAttack
+
+# power_commands.c
+listen healed Powers_SeeHeal
+listen acted Powers_DoCommand 5
+listen bout_begin Powers_ForgetCommand
+listen bout_end Powers_LayToRest
+unit_command gElementCommand 8
+unit_command gHealCommand 36
+unit_command gRaiseCommand 37
+unit_command gGetUpCommand 38

@@ -2,6 +2,7 @@
    a glass case makes all their blows stronger. A critical knocks the newest loose, and a smashed case is gone. */
 
 #include "collector.h"
+#include "classes.h"
 #include "floor.h"
 #include "crowd.h"
 #include "run.h"
@@ -350,7 +351,9 @@ void Collector_Arms(struct BattleUnit * bu, int slot)
             }
     }
 
+    Reach_Of(&bu->unit);
     Old_SetBattleUnitWeapon(bu, slot);
+    Reach_Of(NULL);
 }
 
 /* A critical on them knocks out the newest. */

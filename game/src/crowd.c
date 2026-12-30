@@ -2,6 +2,7 @@
    is on screen. */
 
 #include "crowd.h"
+#include "classes.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -159,6 +160,9 @@ void Crowd_ShowVerdict(ProcPtr proc)
 
 void Crowd_SeesFall(struct Fall * fall)
 {
+    if (Is_Risen(fall->unit)) /* they are dead already, and the crowd knows it */
+        return;
+
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
         sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED

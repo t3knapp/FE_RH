@@ -6,8 +6,8 @@
    A power goes by the class it comes from. Someone keeps the trick of their starting class for good, and adds the
    power of their first class at level 3 and of a second one at level 6. One of those two can become a legend.
 
-   classes.c has what the powers do to blows, class_*.c the ones with a command of their own, and promote.c the
-   picks. */
+   power_blows.c has what the powers do to blows, power_strikes.c what follows a hit or a fall, power_moves.c how far they
+   go and shoot, power_commands.c the commands, and promote.c the picks. */
 
 #include "run.h"
 
@@ -41,6 +41,27 @@ struct PowerAsk
 /* TRUE for one of our people, FALSE for a rival and for one of the dead who fights for us. Only our people have a
    place in gRun.mates. */
 bool Is_OurPerson(struct Unit * unit);
+
+/* A dead rival whom a Necromancer got up to fight for us */
+bool Is_Risen(struct Unit * unit);
+
+/* ---------------------------------------------------------------- where the game's own functions ask */
+
+/* Whether they fly: over rivals, pillars, pits and fire. They can still only land where others could stand. */
+bool Power_Flies(struct Unit * unit);
+
+/* Whoever they attack can't hit back. */
+bool Power_IsNeverHitBack(struct Unit * unit);
+
+/* Until it is called with NULL, how far a weapon reaches is asked for this one. A Sniper's bow goes further. */
+void Reach_Of(struct Unit * unit);
+
+/* Someone of ours is done. An Assassin may have earned another turn, and that is seen to here. TRUE if a Paladin moves
+   again: the player's turn has jumped there. */
+bool Power_GoesOn(ProcPtr proc);
+
+/* Takes the one a riding Paladin has attacked off the game's list of targets. */
+void Power_RidesPast(struct Unit * unit);
 
 /* ---------------------------------------------------------------- promotions */
 

@@ -7,6 +7,7 @@
    The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
 
 #include "rules.h"
+#include "classes.h"
 #include "relics.h"
 #include "trouble.h"
 #include "bm.h"
@@ -223,7 +224,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 
         full = gBattleStats.damage;
 
-        if (blow.endures && full >= hpBefore && !sEndured[SIDE(to)])
+        if (blow.endures && full >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
         {
             sEndured[SIDE(to)] = endured = TRUE;
             gBattleStats.damage = hpBefore - 1;
@@ -421,7 +422,8 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     actorNow->offBalance = FALSE;
     actorNow->braced = FALSE;
 
-    if (targetNow != NULL && ((targetNow->hasHitBack && !always) || targetNow->offBalance))
+    if (targetNow != NULL && ((targetNow->hasHitBack && !always) || targetNow->offBalance
+        || Power_IsNeverHitBack(actor)))
     {
         gBattleTarget.weapon = 0;
         gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */
@@ -464,7 +466,7 @@ u8 Rules_Brace(struct MenuProc * menu, struct MenuItemProc * item)
 {
     gActionData.unitActionType = UNIT_ACTION_WAIT;
 
-    if (!(gActiveUnit->state & US_CANTOING))
+    if (!(gActiveUnit->state & (US_CANTOING | US_HAS_MOVED))) /* who goes on after an attack isn't either */
         Fighter_Of(gActiveUnit)->braced = TRUE;
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;

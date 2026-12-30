@@ -49,6 +49,8 @@ struct Fighter * Fighter_Of(struct Unit * unit);
 extern u32 gMarkedRows[24];
 #define IS_MARKED(x, y) ((gMarkedRows[y] >> (x)) & 1)
 
+#define ENDURES_ALWAYS 2
+
 /* moment blow: one side's numbers against the other, for the forecast, for the rivals' choices and for the
    real thing alike, so all three agree. Listeners change the numbers. 1a tells it. */
 struct Blow
@@ -60,7 +62,7 @@ struct Blow
     u8 paidCrit; /* 1b sets it, with crit at 100 and alwaysHits */
     u8 halved;   /* set this instead of halving the damage, so that nothing halves a hit twice */
     u8 times;    /* what a critical multiplies the damage by. 2, unless someone raises it */
-    u8 endures;  /* set it if a blow that would fell them leaves them at 1. Once an exchange */
+    u8 endures;  /* set it if a blow that would fell them leaves them at 1. Once an exchange, or ENDURES_ALWAYS */
     u8 already;  /* strikes of from's that landed earlier in this exchange. Only to read */
 };
 
@@ -105,6 +107,15 @@ struct Fall
     struct Unit * by; /* whose strike or trap, or NULL */
     u8 how;           /* HARM_ */
     u8 spared;
+};
+
+/* moment harm: someone is about to lose health to something that is no blow. Change damage. Floor_Hurts tells it. */
+struct Harm
+{
+    struct Unit * unit;
+    struct Unit * by; /* or NULL */
+    int damage;
+    u8 how; /* HARM_ */
 };
 
 /* Tells fall, then takes them off the sand: dead, or alive and out of this fight. Call it for anyone at 0. */

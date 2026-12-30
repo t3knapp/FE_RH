@@ -94,6 +94,7 @@ extern struct Bout gBout;
 extern u8 gWantedFight;
 
 struct Unit * Bout_Spawn(const struct Spawn * spawn);
+bool Bout_RivalAt(int place, struct Spawn * spawn);
 
 /* The game's own functions that its headers leave out */
 void StartSaveMenu(ProcPtr proc);

@@ -2,6 +2,7 @@
    everything else, and is paid for when the blow falls (Crowd_SeesStrike). */
 
 #include "crowd.h"
+#include "classes.h"
 #include "weapons.h"
 #include "uimenu.h"
 #include "uiselecttarget.h"
@@ -25,7 +26,10 @@ void Crit_ListTargets(struct Unit * unit, int item)
     u8 found[MOST_TARGETS];
     int i, count = 0;
 
+    Reach_Of(unit);
     Old_MakeTargetListForWeapon(unit, item);
+    Reach_Of(NULL);
+    Power_RidesPast(unit); /* a Paladin's second attack isn't for the same rival */
 
     if (!gCrowd.sureCrit)
         return;

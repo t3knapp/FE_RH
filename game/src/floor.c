@@ -301,7 +301,15 @@ void Floor_HurtShown(void)
 
 s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, int how)
 {
-    int left = unit->curHP - damage;
+    struct Harm harm;
+    int left;
+
+    harm.unit = unit;
+    harm.by = by;
+    harm.damage = damage;
+    harm.how = how;
+    Tell_harm(&harm);
+    left = unit->curHP - harm.damage;
 
     if (left > 0)
     {

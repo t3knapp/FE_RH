@@ -66,6 +66,35 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn)
     return unit;
 }
 
+/* As this rival was when the bout began. By the place among the game's red units, which they fill in order. */
+bool Bout_RivalAt(int place, struct Spawn * spawn)
+{
+    const struct Fight * fight = &gFights[gBout.fight];
+    int i;
+
+    if (gBout.fight == FIGHT_OF_RUN)
+    {
+        struct Muster muster;
+
+        Road_Muster(&muster, gRun.won + 1, gRun.stop);
+
+        if (place >= muster.count)
+            return FALSE;
+
+        *spawn = muster.rivals[place];
+        return TRUE;
+    }
+
+    for (i = 0; i < fight->count; i++)
+        if (fight->spawns[i].faction == FACTION_RED && place-- == 0)
+        {
+            *spawn = fight->spawns[i];
+            return TRUE;
+        }
+
+    return FALSE;
+}
+
 /* Scenes call these. */
 
 void Bout_Load(void)

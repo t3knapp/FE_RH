@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "classes.h"
 #include "weapons.h"
 #include "collector.h"
 #include "bm.h"
@@ -126,7 +127,7 @@ void Sand_SeesFall(struct Fall * fall)
     int ours = UNIT_FACTION(unit) == FACTION_BLUE;
     int i;
 
-    if (!ours && Captain_Is(unit))
+    if ((!ours && Captain_Is(unit)) || Is_Risen(unit)) /* what the risen carry lies there since they fell first */
         return;
 
     if (Fighter_Of(unit)->disarmed) /* theirs lies there already */

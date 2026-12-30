@@ -106,6 +106,16 @@ class Powers(unittest.TestCase):
     def roar(self, value: int) -> None:
         self.game.write(self.game.place("gCrowd"), bytes([value]))
 
+    @staticmethod
+    def number(who: str) -> int:
+        return constant(f"PID_{who.upper()}")
+
+    def pass_quietly(self) -> None:
+        """The rivals' turn, with nothing in their hands to attack with."""
+        for unit in list(self.game.units("red")):
+            self.game.write(self.game.unit_address_of(unit.slot) + 30, bytes(10))
+        self.game.pass_turn()
+
     def commands(self, who: str, at: Spot | None = None) -> list[str]:
         self.game.walk(who, *(at or self.game.unit(who).at))
         shown = self.game.menu()
@@ -286,7 +296,7 @@ class Swords(Powers):
         self.roar = 2
         game.attack("wick", (3, 4), "rival", "hit crit", "miss")
         self.assertEqual(self.roar, 4)
-        game.pass_turn("miss", "miss", "miss", "miss")
+        self.pass_quietly()
         self.roar = 2
         game.stand("rival", (4, 4))
         game.set("rival", health=1)
@@ -319,6 +329,18 @@ class Axes(Powers):
                 self.roar = roar
                 game.attack("wick", (3, 4), "rival", "miss", "hit")
                 self.assertEqual((self.health("wick"), game.state("wick", "wounded")), (1, 0))
+
+    def test_b57_nor_by_fire_or_stones(self) -> None:
+        for roar, left in ((8, 1), (7, 0)):
+            with self.subTest(roar=roar):
+                game = self.begin(wick=(3, 4), rival=(12, 2))
+                self.make("wick", "Archer", "Berserker", "Hero", "Berserker")
+                game.set("wick", health=5)
+                self.roar = roar
+                game.call("Harm_Later", game.unit_address("wick"), 0, 9, 4)
+                game.act("lord", (1, 8))
+                game.settle()
+                self.assertEqual(self.health("wick"), left)
 
     def test_b57_a_quieter_crowd_doesnt_hold_them_up(self) -> None:
         game = self.begin(wick=(3, 4), rival=(4, 4))
@@ -466,7 +488,7 @@ class Lances(Powers):
         game.set("rival_archer", power=10)
         self.make("wick", "Blade", "Wyvern Lord", weapon="LANCE_JAVELIN")
         seen = self.look("wick", (2, 4), "rival_archer")[1].damage
-        might = game.read(symbol("gItemData") + constant("ITEM_BOW_IRON") * 36 + 0x15, 1)[0]
+        might = game.read(symbol("gItemData") + game.unit("rival_archer").items[0][0] * 36 + 0x15, 1)[0]
         self.assertEqual(seen, 10 + might - game.unit("wick").stats[3] + 5, "no more than that, though they fly")
         self.assertGreater(seen, 0)
 
@@ -500,7 +522,7 @@ class Bows(Powers):
 
     def test_b22_a_sniper_is_surer_of_whoever_cant_hit_back(self) -> None:
         game = self.begin(wick=(2, 4), rival=(4, 4), rival_archer=(2, 6))
-        self.make("wick", "Blade", "Sniper")
+        self.make("wick", "Crusher", "Sniper")
         self.assertEqual(self.more_crit("wick", (2, 4), "rival"), 10)
         self.assertEqual(self.more_crit("wick", (2, 4), "rival_archer"), 0)
         game.set_state("rival_archer", "hasHitBack")
@@ -542,8 +564,8 @@ class Loose(Powers):
                 self.make("wick", "Blade", "Rogue", "Ranger", legend)
                 game.attack("wick", (3, 4), "rival", "hit", "miss")
                 self.assertEqual(game.state("rival", "disarmed"), 1)
-                game.pass_turn("miss", "miss", "miss", "miss")
-                game.stand("rival_brute", (3, 5))
+                state = game.unit_address("wick") + 0x0C
+                game.write(state, (game.u32(state) & ~2).to_bytes(4, "little"))  # as after an encore
                 game.attack("wick", (3, 4), "rival_brute", "hit", "miss")
                 self.assertEqual(game.state("rival_brute", "disarmed"), int(bool(legend)))
 
@@ -566,7 +588,7 @@ class Magic(Powers):
         hit = self.look("wick", (2, 4), "rival")[0].damage
         game.attack("wick", (2, 4), "rival", "hit")
         self.assertEqual((self.lost("rival", "rival_brute"), self.health("rival_blade")), ([hit, 0], 30 - hit // 2))
-        game.pass_turn("miss", "miss", "miss", "miss", "miss", "miss")
+        self.pass_quietly()
         self.assertEqual(self.health("rival_blade"), 30 - hit // 2 - 2, "and the whole trick: they burn too")
 
     def test_b57_a_legendary_sage_covers_a_patch(self) -> None:
@@ -610,6 +632,17 @@ class Magic(Powers):
         self.assertGreater(38 + dealt, HEALTH)
         game.call("Tell_bout_end", 0)
         self.assertEqual((self.health("wick"), game.unit("wick").max_health), (HEALTH, HEALTH), "gone with the bout")
+
+    def test_b57_health_beyond_full_is_gone_once_it_is_lost(self) -> None:
+        game = self.begin(wick=(2, 4), rival=(4, 4))
+        self.make("wick", "Hexer", "Druid", "Sage", "Druid")
+        game.attack("wick", (2, 4), "rival", "hit")
+        self.assertGreater(self.health("wick"), HEALTH)
+        game.call("Harm_Later", game.unit_address("wick"), 0, 30, 4)
+        game.act("lord", (1, 8))
+        game.settle()
+        self.assertLess(self.health("wick"), HEALTH)
+        self.assertEqual(game.unit("wick").max_health, HEALTH)
 
     def test_b57_a_druid_stops_at_63(self) -> None:
         game = self.begin(wick=(2, 4), rival=(4, 4))
@@ -683,7 +716,7 @@ class Care(Powers):
         self.assertEqual((self.health("moth"), game.unit("moth").at), (HEALTH // 2, (3, 4)))
         self.assertEqual(game.state("moth", "wounded"), 0)
         self.assertTrue(self.has_gone("wick"))
-        game.pass_turn("miss", "miss", "miss")
+        self.pass_quietly()
         self.assertNotIn("Get up", self.commands("wick"))
 
     def test_b22_beside_a_valkyrie_teammates_hit_3_harder(self) -> None:
@@ -711,10 +744,14 @@ class Care(Powers):
         self.assertEqual(self.health(who), 0)
 
     def ours(self) -> list[tuple[int, Spot, int]]:
-        return [(u.person, u.at, u.health) for u in self.game.units("blue") if u.alive and u.slot > 5]
+        return [
+            (u.person, u.at, u.health)
+            for u in self.game.units("blue")
+            if u.alive and u.person in map(self.number, RIVALS)
+        ]
 
     def test_b22_a_necromancer_raises_a_fallen_rival_once_a_fight(self) -> None:
-        game = self.begin(wick=(2, 6), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2), rival_brute=(12, 8))
+        game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2), rival_brute=(12, 8))
         self.make("wick", "Hexer", "Necromancer")
         self.assertNotIn("Raise", self.commands("wick"))
         self.down("rival", "lord", (3, 4))
@@ -724,7 +761,7 @@ class Care(Powers):
         self.assertTrue(self.has_gone("wick"))
         self.assertTrue(self.has_gone("rival"), "they move from the next turn on")
         game.screenshot("raised")
-        game.pass_turn("miss", "miss", "miss", "miss")
+        self.pass_quietly()
         self.assertIn("Wait", self.commands("rival"))
         self.assertNotIn("Raise", self.commands("wick"))
 
@@ -733,7 +770,7 @@ class Care(Powers):
         self.make("wick", "Hexer", "Necromancer", "Druid", "Necromancer")
         self.down("rival", "lord", (3, 4))
         self.pick("wick", "Raise", (4, 4))
-        game.pass_turn("miss", "miss", "miss", "miss", "miss", "miss")
+        self.pass_quietly()
         game.stand("rival_blade", (4, 5))
         game.stand("lord", (3, 5))
         game.stand("wick", (4, 7))
@@ -744,8 +781,17 @@ class Care(Powers):
         self.pick("wick", "Raise", (4, 5))
         self.assertEqual([person for person, _, _ in self.ours()], [constant("PID_RIVAL_BLADE")])
 
+    def test_b22_the_raised_are_gone_with_the_bout(self) -> None:
+        game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+        self.make("wick", "Hexer", "Necromancer")
+        self.down("rival", "lord", (3, 4))
+        self.pick("wick", "Raise", (4, 4))
+        self.assertEqual(len(self.ours()), 1)
+        game.call("Tell_bout_end", 0)
+        self.assertEqual(self.ours(), [])
+
     def test_b22_whoever_was_raised_falls_for_good_and_the_crowd_says_nothing(self) -> None:
-        game = self.begin(wick=(2, 6), lord=(3, 4), rival=(4, 4), rival_blade=(6, 5), rival_brute=(12, 8))
+        game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(6, 5), rival_brute=(12, 8))
         self.make("wick", "Hexer", "Necromancer")
         self.down("rival", "lord", (3, 4))
         self.pick("wick", "Raise", (4, 4))

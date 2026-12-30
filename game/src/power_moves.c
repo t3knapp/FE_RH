@@ -1,0 +1,219 @@
+/* How far class powers let someone go and shoot: the Wyvern Lord flies, the Sniper reaches further, the Paladin moves
+   again after an attack. */
+
+#include "powers.h"
+#include "floor.h"
+#include "bm.h"
+#include "bmarena.h"
+#include "bmidoten.h"
+#include "bmio.h"
+#include "bmitem.h"
+#include "bmmap.h"
+#include "bmmind.h"
+#include "bmtarget.h"
+#include "bmudisp.h"
+#include "eventinfo.h"
+#include "mu.h"
+#include "playerphase.h"
+#include "uimenu.h"
+#include "bmmenu.h"
+#include "uiselecttarget.h"
+#include "constants/terrains.h"
+
+#define WHOLE_ARENA 40
+#define MOST_TARGETS 0x40
+
+SCRATCH_DATA static struct Unit * sReacher = 0;
+SCRATCH_DATA static s8 sFlight[TERRAIN_COUNT] = { 0 };
+
+bool Old_CanMoveActiveUnitTo(int x, int y);
+void Old_GenerateUnitCompleteAttackRange(struct Unit * unit);
+void Old_GenerateUnitStandingReachRange(struct Unit * unit, int reach);
+u8 Old_AttackCommandUsability(const struct MenuItemDef * def, int number);
+
+/* ----------------------------------------------------------------------------------------------- flying */
+
+bool Power_Flies(struct Unit * unit)
+{
+    return Power_Has(unit, JOB_WYVERN_LORD);
+}
+
+/* The original's flight stops at pillars. */
+const s8 * Flight_Costs(struct Unit * unit)
+{
+    int i;
+
+    if (!Power_Flies(unit))
+        return unit->pClassData->pMovCostTable[0]; /* no arena has weather */
+
+    for (i = 0; i < TERRAIN_COUNT; i++)
+        sFlight[i] = 1;
+
+    sFlight[0] = sFlight[TERRAIN_WALL_REGULAR] = sFlight[TERRAIN_WALL_DAMAGED] = -1;
+
+    return sFlight;
+}
+
+bool Flight_CanLand(int x, int y)
+{
+    if (Power_Flies(gActiveUnit) && GetClassData(JOB_BLADE)->pMovCostTable[0][gBmMapTerrain[y][x]] < 0)
+        return FALSE;
+
+    return Old_CanMoveActiveUnitTo(x, y);
+}
+
+/* ---------------------------------------------------------------------------------------------- shooting */
+
+void Reach_Of(struct Unit * unit)
+{
+    sReacher = unit;
+}
+
+/* Further by how much. Shared, the tile more goes for any weapon. */
+static int Further(struct Unit * unit, int item)
+{
+    if (unit == NULL || !(GetItemAttributes(item) & IA_WEAPON) || !Power_Has(unit, JOB_SNIPER))
+        return 0;
+
+    if (GetItemType(item) != ITYPE_BOW)
+        return Power_Own(unit, JOB_SNIPER) ? 0 : 1;
+
+    return Power_IsLegend(unit, JOB_SNIPER) ? WHOLE_ARENA : 1;
+}
+
+int Reach_Most(int item)
+{
+    return (GetItemData(ITEM_INDEX(item))->encodedRange & 0xF) + Further(sReacher, item);
+}
+
+s8 Reach_Covers(int item, int range)
+{
+    return GetItemMinRange(item) <= range && range <= Reach_Most(item);
+}
+
+static bool SeesAll(struct Unit * unit)
+{
+    int i;
+
+    if (!Power_IsLegend(unit, JOB_SNIPER))
+        return FALSE;
+
+    for (i = 0; i < UNIT_ITEM_COUNT && unit->items[i] != 0; i++)
+        if (GetItemType(unit->items[i]) == ITYPE_BOW && CanUnitUseWeapon(unit, unit->items[i]))
+            return TRUE;
+
+    return FALSE;
+}
+
+/* As the game's tiles in reach are drawn: a bit for each distance. Of one weapon, or with slot -1 of all they can use. */
+int Reach_Bits(struct Unit * unit, int slot)
+{
+    int i, bits = 0;
+
+    for (i = 0; i < UNIT_ITEM_COUNT && unit->items[i] != 0; i++)
+    {
+        int item = unit->items[i];
+
+        if (slot >= 0 ? slot != i : !CanUnitUseWeapon(unit, item))
+            continue;
+
+        bits |= GetItemReachBits(item);
+
+        if (Further(unit, item) != 0)
+            bits |= (GetItemData(ITEM_INDEX(item))->encodedRange & 0xF) == 1 ? REACH_RANGE2 : REACH_RANGE3;
+    }
+
+    return bits;
+}
+
+void Reach_FromEverywhere(struct Unit * unit)
+{
+    if (SeesAll(unit))
+        BmMapFill(gBmMapRange, 1);
+    else
+        Old_GenerateUnitCompleteAttackRange(unit);
+}
+
+void Reach_FromHere(struct Unit * unit, int reach)
+{
+    if (SeesAll(unit) && (reach & REACH_RANGE2))
+        MapAddInBoundedRange(unit->xPos, unit->yPos, reach & REACH_RANGE1 ? 1 : 2, WHOLE_ARENA);
+    else
+        Old_GenerateUnitStandingReachRange(unit, reach);
+}
+
+/* ----------------------------------------------------------------------------------------------- riding on */
+
+bool Power_GoesOn(ProcPtr proc)
+{
+    if (Power_GoesAgain()) /* the player picks whom to move next, as after an encore */
+        return FALSE;
+
+    if (gActionData.unitActionType != UNIT_ACTION_COMBAT || !Is_OurPerson(gActiveUnit) || !Is_OnSand(gActiveUnit)
+        || (gActiveUnit->state & (US_HAS_MOVED | US_BIT16)) || !Power_Has(gActiveUnit, JOB_PALADIN))
+        return FALSE;
+
+    if (ShouldCallEndEvent())
+        return FALSE;
+
+    gActionData.moveCount = 0; /* their full distance, however far they came */
+
+    if (!CanUnitMove())
+        return FALSE;
+
+    gPowers.rodeFrom = Power_IsLegend(gActiveUnit, JOB_PALADIN) ? gActionData.targetIndex : 0;
+
+    BmMapFill(gBmMapRange, 0);
+    UnitBeginCantoAction(gActiveUnit);
+    gActiveUnit->state |= US_HAS_MOVED;
+    gActiveUnit->state &= ~US_UNSELECTABLE;
+    EndAllMus();
+    StartMu(gActiveUnit);
+    SetAutoMuDefaultFacing();
+    Proc_Goto(proc, 1);
+
+    return TRUE;
+}
+
+static bool HasSecondAttack(void)
+{
+    return gPowers.rodeFrom != 0 && (gActiveUnit->state & (US_HAS_MOVED | US_HAS_MOVED_AI)) && Power_IsLegend(gActiveUnit, JOB_PALADIN);
+}
+
+void Power_RidesPast(struct Unit * unit)
+{
+    u8 found[MOST_TARGETS];
+    int i, count = 0;
+
+    if (unit != gActiveUnit || !HasSecondAttack())
+        return;
+
+    for (i = 0; i < GetSelectTargetCount() && count < MOST_TARGETS; i++)
+        if (GetTarget(i)->uid != 0 && (u8) GetTarget(i)->uid != gPowers.rodeFrom)
+            found[count++] = GetTarget(i)->uid;
+
+    InitTargets(unit->xPos, unit->yPos);
+
+    for (i = 0; i < count; i++)
+    {
+        struct Unit * rival = GetUnit(found[i]);
+        AddTarget(rival->xPos, rival->yPos, rival->index, 0);
+    }
+}
+
+u8 Ride_CanAttack(const struct MenuItemDef * def, int number)
+{
+    u8 can;
+
+    if (!HasSecondAttack())
+        return Old_AttackCommandUsability(def, number);
+
+    /* The game hides it from whoever moves for a second time. The list still has to know that they do. */
+    gActiveUnit->state &= ~US_HAS_MOVED;
+    gActiveUnit->state |= US_HAS_MOVED_AI;
+    can = Old_AttackCommandUsability(def, number);
+    gActiveUnit->state &= ~US_HAS_MOVED_AI;
+    gActiveUnit->state |= US_HAS_MOVED;
+
+    return can;
+}

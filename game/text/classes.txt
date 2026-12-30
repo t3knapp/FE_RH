@@ -255,3 +255,58 @@ Legend at level 9, two names. Has
  exp:
 ## AHEAD_HELP
 See your team and what lies ahead.
+
+## GETS_UP
+ gets up!
+
+## HEAL
+Heal
+
+## HELP_HEAL
+Heal a teammate beside them.
+This is your action for the
+turn.
+
+## HEAL_WHO
+Heal whom?
+
+## RAISE
+Raise
+
+## HELP_RAISE
+A fallen rival within 3 tiles
+gets up and fights for you from
+your next turn on.
+
+## RAISE_WHO
+Who gets up again?
+
+## GET_UP
+Get up
+
+## HELP_GET_UP
+A fallen teammate within 2 tiles
+gets back up at half health.
+Once a fight.
+
+## GET_UP_WHO
+Who gets back up?
+
+## ELEMENT
+Element
+
+## HELP_ELEMENT
+Choose what the first hit each
+turn carries. Choosing is free.
+
+## HELP_CARRY_FIRE
+The first hit this turn burns,
+for two turns.
+
+## HELP_CARRY_FROST
+The first hit this turn freezes:
+they can't walk.
+
+## HELP_CARRY_SPARK
+The first hit this turn sends a
+spark on to another nearby.
