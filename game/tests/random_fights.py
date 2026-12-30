@@ -243,7 +243,7 @@ class Player:
                 mover = game.u32(symbol("gActiveUnit"))
                 game.point(*game.read(mover + 0x10, 2))
                 game.press("A", 40)
-            if game.menu() == ["Wait"]:  # someone still had a move left after their attack
+            if "End" not in game.menu():  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")
                 continue

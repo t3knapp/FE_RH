@@ -38,6 +38,7 @@ extern CONST_DATA struct Ware gWares[];
 int Gear_KindOf(int item);
 int Gear_RoomOf(struct Unit * unit, int kind); /* how many of a kind this one can carry */
 int Gear_Held(struct Unit * unit, int kind);
+bool Gear_HasHandsFor(struct Unit * unit, int item); /* on the sand. The rack takes what is too much of the rest */
 void Gear_Tidy(void);
 int Gear_TakeSurplus(void); /* out of the hands of someone with more than they may carry. 0 if nobody has */
 void Gear_Keep(int item);   /* from someone who is gone. Once the bout is won */

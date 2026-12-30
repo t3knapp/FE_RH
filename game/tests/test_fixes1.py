@@ -174,7 +174,7 @@ class Drawn(Screen):
 
 
 class Told(Screen):
-    def lose_orsa(self, roar: int) -> tuple[int, int]:
+    def lose_orsa(self, roar: int, armed: bool = True) -> tuple[int, int]:
         """The captain fells Orsa, with this much roar. Returns where."""
         game = self.begin()
         self.only("lord", "orsa", "captain")
@@ -182,6 +182,8 @@ class Told(Screen):
         game.stand("orsa", (4, 4))
         game.stand("captain", (5, 4))
         game.set("orsa", health=1, defense=0)
+        if not armed:
+            game.write(game.unit_address("orsa") + 0x1E, bytes(10))
         game.set("captain", power=20, skill=30)
         self.roar = roar
         game.pass_turn("hit")
@@ -191,7 +193,7 @@ class Told(Screen):
         return [tile for x, y, tile in self.sprites() if tile in (GRAVE, HEART) and (x, y) == (4 * 16 + 4, 4 * 16)]
 
     def test_a_grave_for_the_dead(self) -> None:
-        self.lose_orsa(roar=3)
+        self.lose_orsa(roar=3, armed=False)  # a weapon on that tile would show in its place
         self.game.screenshot("fixes1_dead")
         self.assertTrue(self.game.unit("orsa").state & DEAD)
         self.assertEqual(self.marks(), [GRAVE])

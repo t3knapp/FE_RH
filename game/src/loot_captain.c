@@ -4,6 +4,7 @@
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
+#include "gear.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmio.h"
@@ -58,7 +59,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
     if (sKneeling.item != 0)
     {
-        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && GetUnitItemCount(by) < UNIT_ITEM_COUNT)
+        if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && Gear_HasHandsFor(by, sKneeling.item))
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
             Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);

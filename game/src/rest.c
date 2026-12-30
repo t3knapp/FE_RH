@@ -38,8 +38,17 @@ void Rest_Purse(void)
 {
     static CONST_DATA u8 purses[] = { PURSE_1, PURSE_2, PURSE_3 };
 
-    if (gRun.won < BOUTS)
-        gRun.coins += purses[CIRCUIT_OF(gRun.won) - 1] + gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    int purse, roar;
+
+    Pay_Is(0, 0);
+
+    if (gRun.won >= BOUTS)
+        return;
+
+    purse = purses[CIRCUIT_OF(gRun.won) - 1];
+    roar = gCrowd.roar * (Chant_Has(CHANT_SEASON_TICKETS) ? 2 : 1);
+    gRun.coins += purse + roar;
+    Pay_Is(purse, roar);
 }
 
 enum

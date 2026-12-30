@@ -5,6 +5,7 @@
 #include "classes.h"
 #include "floor.h"
 #include "crowd.h"
+#include "gear.h"
 #include "run.h"
 #include "road.h"
 #include "relics.h"
@@ -97,7 +98,7 @@ static struct Case * FreeCase(void)
     return NULL;
 }
 
-static int CountShown(void)
+int Collector_Shows(void)
 {
     int i, count = 0;
 
@@ -319,12 +320,12 @@ void Collector_SeesMoveEnd(struct SandEnd * end)
         DrawCase(show);
         RenderBmMap();
         PlaySoundEffect(SONG_B1);
-        Sand_SaysTaken(end->proc, collector, item);
+        Collector_SaysTaken(end->proc, collector, item);
     }
     else
     {
         if (UNIT_FACTION(end->unit) != FACTION_BLUE || thing->owner != 0
-            || GetUnitItemCount(end->unit) < UNIT_ITEM_COUNT)
+            || Gear_HasHandsFor(end->unit, item))
             return;
 
         PlaySoundEffect(SONG_B0);
@@ -334,11 +335,17 @@ void Collector_SeesMoveEnd(struct SandEnd * end)
     end->handled = TRUE;
 }
 
+/* How much more they do for it */
+int Collector_Adds(void)
+{
+    return Collector_Shows() * gCollector.grip;
+}
+
 /* Each weapon on show is in every blow. */
 void Collector_ChangesBlow(struct Blow * blow)
 {
     if (gCollector.unit != 0 && (u8) blow->from->unit.index == gCollector.unit)
-        blow->damage += CountShown() * gCollector.grip;
+        blow->damage += Collector_Adds();
 }
 
 /* The game lets whoever is attacked hold on to what is in their hand. The Collector pulls out what beats the

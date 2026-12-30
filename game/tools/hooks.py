@@ -135,8 +135,15 @@ def way_back(code: bytes, address: int, at: int) -> bytes:
         else:
             out.append(half)
         i += 1
+    read = {  # numbers between the code, which only look like it
+        ((address + j * 2 + 4 & ~3) + (half & 0xFF) * 4 - address) // 2
+        for j, half in enumerate(halves)
+        if half >> 11 == 9
+    }
     for j in range(i, len(halves)):  # nothing further on may jump back into the part we moved
         half = halves[j]
+        if j in read or j - 1 in read:
+            continue
         if half & 0xF000 == 0xD000 and half >> 8 & 15 < 14:
             to = j + 2 + ((half & 0xFF) - 256 if half & 0x80 else half & 0xFF)
         elif half & 0xF800 == 0xE000:

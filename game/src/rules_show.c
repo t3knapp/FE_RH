@@ -4,6 +4,7 @@
 #include "rules.h"
 #include "consumables.h"
 #include "crowd.h"
+#include "loot.h"
 #include "trouble.h"
 #include "bksel.h"
 #include "bmmap.h"
@@ -15,6 +16,7 @@
 #include "variables.h"
 
 #define UNDER_FORECAST 16 /* the row below the small forecast. The big one leaves no room */
+#define A_LINE_STAYS 90   /* frames */
 #define SECOND_WIDTH 16 /* as far as it can go without lying over whoever is aimed at */
 
 /* The game's own pictures stand in for ours. docs/ART.md */
@@ -72,7 +74,7 @@ static void PutMark(struct Unit * unit, int dx, int dy, const u16 * sprite, int 
     PutMarkAt(unit->xPos, unit->yPos, dx, dy, sprite, tile);
 }
 
-/* They stay until the fight is over, and give way to anyone who stands there. */
+/* They stay until the fight is over, and give way to anyone who stands there, and to what they left. */
 static void PutFallenMarks(void)
 {
     s8 anyone = FALSE;
@@ -90,7 +92,8 @@ static void PutFallenMarks(void)
 
         anyone = TRUE;
 
-        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0 && Floor_IsOpen(fighter->fellX - 1, fighter->fellY - 1))
+        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0 && Floor_IsOpen(fighter->fellX - 1, fighter->fellY - 1)
+            && Sand_At(fighter->fellX - 1, fighter->fellY - 1) == NULL)
             PutMarkAt(fighter->fellX - 1, fighter->fellY - 1, 4, 0, sTallMark, OAM2_CHR(fighter->wounded ? HEART_TILE : GRAVE_TILE) | OAM2_LAYER(2));
     }
 
@@ -195,6 +198,21 @@ static void PutBraced(int column)
     PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
+/* The forecast shows two dashes for them. */
+static void PutOffBalance(int column)
+{
+    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
+
+    ClearText(&sSecondText);
+    Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, GetStringFromIndex(MSG_OFF_BALANCE_FORECAST));
+    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
+}
+
+static bool HitsSomeoneOffBalance(void)
+{
+    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->offBalance;
+}
+
 static bool HitsSomeoneBraced(void)
 {
     return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->braced;
@@ -203,11 +221,14 @@ static bool HitsSomeoneBraced(void)
 void Rules_ForecastShows(struct BattleForecastProc * proc)
 {
     int column = proc->side < 0 ? 0 : 30 - SECOND_WIDTH;
+    bool both;
 
     Old_BattleForecast_LoopDisplay(proc);
 
-    /* it counts from 0 each time it draws new numbers */
-    if (proc->frameKind != 1 || proc->unk_2C > 1)
+    both = HitsSomeoneOffBalance() && SecondStrikeDiffers();
+
+    /* it counts from 0 each time it draws new numbers. Two things to say take turns on the one line */
+    if (proc->frameKind != 1 || (proc->unk_2C > 1 && !(both && proc->unk_2C % A_LINE_STAYS == 0)))
         return;
 
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
@@ -215,8 +236,10 @@ void Rules_ForecastShows(struct BattleForecastProc * proc)
 
     if (HitsSomeoneBraced())
         PutBraced(column);
-    else if (SecondStrikeDiffers())
+    else if (SecondStrikeDiffers() && !(both && proc->unk_2C / A_LINE_STAYS % 2 == 1))
         PutSecondStrike(column);
+    else if (HitsSomeoneOffBalance())
+        PutOffBalance(column);
 
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }

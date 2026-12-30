@@ -73,7 +73,7 @@ static struct Unit * Meet(int row)
 
 static bool HasJoined(int row)
 {
-    return gRest.recruits[row] == 0;
+    return (gRest.recruits[row] & HAS_JOINED) != 0;
 }
 
 static bool IsRecruit(int row)
@@ -95,7 +95,9 @@ static void Recruit_Row(int row)
     else if (HasJoined(row))
     {
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        Say(MSG_RECRUIT_JOINED);
+        Say(GetCharacterData(gRest.recruits[row] & ~HAS_JOINED)->nameTextId);
+        SayAt(48);
+        Say(MSG_RECRUIT_IS_IN);
     }
     else
     {
@@ -161,7 +163,7 @@ static void Joins(int row)
     Prepare(unit, Team_Mate(unit));
     if (unit->pClassData != before)
         Mastery_ClassChanged(unit, before);
-    gRest.recruits[row] = 0;
+    gRest.recruits[row] |= HAS_JOINED;
     Run_Save();
 }
 
@@ -262,29 +264,31 @@ static CONST_DATA struct Page sPageRecruit = {
     .back = Recruit_Back,
 };
 
-static bool IsRolled(int person)
+static bool IsRolled(int place, bool alike)
 {
-    int i;
+    int i, j;
 
     for (i = 0; i < ROLLED; i++)
-        if (gRest.recruits[i] == person)
-            return TRUE;
+        for (j = 0; j < gRosterSize; j++)
+            if (gRoster[j].person == gRest.recruits[i] && (j == place || (alike && gRoster[j].job == gRoster[place].job)))
+                return TRUE;
 
     return FALSE;
 }
 
-/* Someone who could still turn up. known: from among those who were here before. */
-static bool CanTurnUp(int i, bool known)
+/* Someone who could still turn up. known: from among those who were here before. other: with a class that none of
+   those rolled already has. */
+static bool CanTurnUp(int i, bool known, bool other)
 {
-    return !Team_Has(gRoster[i].person) && !IsRolled(gRoster[i].person) && (sKnown >> i & 1) == known;
+    return !Team_Has(gRoster[i].person) && !IsRolled(i, other) && (sKnown >> i & 1) == known;
 }
 
-static int RollPerson(bool known)
+static int RollPerson(bool known, bool other)
 {
     int i, count = 0;
 
     for (i = 0; i < gRosterSize; i++)
-        if (CanTurnUp(i, known))
+        if (CanTurnUp(i, known, other))
             count++;
 
     if (count == 0)
@@ -292,7 +296,7 @@ static int RollPerson(bool known)
 
     count = Rest_Roll(count);
 
-    for (i = 0; !CanTurnUp(i, known) || count-- != 0; i++)
+    for (i = 0; !CanTurnUp(i, known, other) || count-- != 0; i++)
         ;
 
     return gRoster[i].person;
@@ -310,9 +314,12 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 
     for (i = 0; i < ROLLED; i++)
     {
-        int person = RollPerson(FALSE);
+        int person = RollPerson(FALSE, TRUE);
 
-        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE);
+        if (person == 0)
+            person = RollPerson(FALSE, FALSE);
+
+        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE, FALSE);
     }
 
     gRest.madeFor = madeFor;
