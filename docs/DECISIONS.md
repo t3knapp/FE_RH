@@ -2,6 +2,15 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - How the hack is put together
+
+- **Decided by Claude,** under Tyler's "Go with your gut for now". Each can be changed later
+- **Each piece is its own set of files,** and the build joins them. So several can be built side by side without touching the same file. Rejected: one big file per kind, which every piece would edit
+- **Each arena takes the place of an original chapter.** The game then loads, saves and resumes it by itself. Rejected: one chapter whose map we swap
+- **Arena tiles are cut from the player's own game when building,** so no game art is in the public repository
+- **Our numbers live where the game kept its link cable data,** in memory and in the save. Link play is gone. A run is saved in two copies beside the game's own two, so switching off while saving can't ruin both
+- **All names and addresses of the original game are in `game/symbols.txt`.** It is large, but no piece ever has to add to it. It holds no part of the game
+
 ## 2026-12-30 - Version 1 of the design is called good
 
 - **Decided by Tyler:** "Sure let's call V1 good for now. Before building we need to figure out git"

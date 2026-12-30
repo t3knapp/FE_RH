@@ -29,3 +29,14 @@ venv/
 .mypy_cache/
 coverage/
 .coverage
+
+# The game itself, and anything made from it. This repository is public
+*.gba
+*.ups
+*.ips
+*.bps
+*.sav
+*.srm
+*.ss[0-9]
+*.elf
+*.ppm

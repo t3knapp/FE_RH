@@ -4,7 +4,9 @@ Tyler, 2026-12-30: "You don't need my approval to make a pr, please make em and 
 
 So this plan replaces the stops in `CLAUDE.md` section 2 (plan, wait, build) for version 1 only. Everything else in `CLAUDE.md` still holds: tests first, a fresh review of each piece, small scope. Questions go in [QUESTIONS.md](QUESTIONS.md).
 
-**Version 1 is milestones M0 to M6 in [DESIGN.md](DESIGN.md).** Left for later: M7, shoving, new drawings (class changes show through the game's own art and colors), rivals who use tricks, the tavern and unmarked stops, vows and testimonies, and story.
+**Version 1 is milestones M0 to M6 in [DESIGN.md](DESIGN.md).** Left for later: M7, shoving, new drawings (see below), rivals who use tricks, the tavern and unmarked stops, vows and testimonies, and story.
+
+**Art comes after Tyler's first playtest.** Tyler, 2026-12-30: "We still have art to do as well but after first playtest". Until then every piece uses faces, figures, icons and tiles the original game already has, and lists each stand-in in [ART.md](ART.md).
 
 ## The order
 
@@ -58,7 +60,7 @@ Each wave ends with a game Tyler can play. Pieces inside a wave run side by side
 ## Threads
 
 - **One thread per piece.** The coordinator opens and closes them. The lead (this plan's thread) writes the briefs and says when a wave can start.
-- **A thread is done** when its PR is open, CI is green, the review found no blocker, and its questions and log are written. Then it closes. PRs merge at the end, so waiting for a merge doesn't keep a thread open.
+- **A thread is done** when its PR is open, CI is green, the review found no blocker, and its questions, stand-in art and log are written. Then it closes. PRs merge at the end, so waiting for a merge doesn't keep a thread open.
 - **At most five at once.**
 
 **What keeps them apart.** Each piece owns its own files, named after it, and `build.py` picks them up by name:
@@ -71,6 +73,8 @@ Each wave ends with a game Tyler can play. Pieces inside a wave run side by side
 | `game/tables/<piece>.toml` | Its numbers |
 | `game/tests/test_<piece>.py` | Its tests |
 
+[game/README.md](../game/README.md) says how the files work and what to install.
+
 Shared files (`game/build.py`, `game/src/roar.h`, `game/tests/game.py`) belong to the foundation. A piece that needs a change there keeps it small and says so in its PR. The join thread sorts out clashes.
 
 ## Branches and PRs
@@ -79,10 +83,9 @@ Shared files (`game/build.py`, `game/src/roar.h`, `game/tests/game.py`) belong t
 - **Every PR goes into `main`.** Pieces of a wave start from the last join (wave 1 from the foundation). The join thread merges its wave's pieces into its own branch and adds fixes there.
 - **Tyler merges at the very end, in the order below, with "Create a merge commit".** Until earlier ones are merged, a PR also shows their changes, so each PR links to a comparison with only its own.
 
-1. The design (PR 42) and the readme (PR 44), in either order
-2. The foundation
-3. Wave 1's pieces in any order, then join 1
-4. The same for waves 2 to 5, then the last fixes
+1. The foundation. The design (PR 42) and the readme (PR 44) are merged already
+2. Wave 1's pieces in any order, then join 1
+3. The same for waves 2 to 5, then the last fixes
 
 **For the walkthrough,** each PR says in plain words what it adds, what to read, and what can be skipped.
 

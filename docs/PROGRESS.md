@@ -4,10 +4,10 @@
 
 ## Current state
 
-- **Done:** the design of the whole game (`docs/DESIGN.md`). Tyler called version 1 good on 2026-12-30. The balance simulator, with tests
-- **In progress:** sorting out git, which Tyler wants before any building. The simulator is being moved from grazes to Fire Emblem's hit and miss, and its main results run again
-- **Next:** Tyler sets the status in `docs/DESIGN.md` to `APPROVED`. Then Milestone 0 (setup), with a plan first. The first real fight is M2, described in `docs/SIGNOFF.md`
-- **Blocked:** GitHub's checks can't start until the account's spending limit is lifted or the repository is public. Run the tests locally until then
+- **Done:** the design, approved by Tyler on 2026-12-30. The balance simulator. The foundation of the hack: build, checks, tests in the real game, and the Colonnade with two teams in it who fight by the original rules
+- **In progress:** building version 1, by [BUILD_PLAN.md](BUILD_PLAN.md). The simulator's main results again, with hit and miss in place of grazes
+- **Next:** wave 1, the first real fight: fight rules, the crowd, the floor and the Trapper, rivals who plan
+- **Blocked:** nothing
 
 ## Log
 

@@ -1,0 +1,59 @@
+# What still needs art
+
+**Tyler, 2026-12-30:** "We still have art to do as well but after first playtest"
+
+So version 1 uses only what the original game already has. This is the list for after that playtest. **For everyone building:** add a row under your own piece when you use a stand-in, so pull requests don't clash.
+
+The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks.md).
+
+## Foundation
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The Colonnade's floor | One pale yellow palace tile everywhere | Sand with a little variety: footprints, stains, raked lines |
+| Its pillars | A carved palace column that reads a bit like a chair | A pillar that looks tall, and one that looks cracked |
+| Its walls | Palace walls | Stands with a crowd in them, at least along the top |
+| The noble | Eirika's face and figure | A face for each house, a man and a woman |
+| Orsa, Kesh, Wick | Syrene's, Joshua's and Rennac's faces | Faces of their own. Orsa is a woman, and the axe class has only a man's figure |
+| Rivals and captains | The plain class pictures | A few faces for captains and bosses |
+| The title screen | The original one | Our own |
+
+## 1a Fight rules
+
+## 1b The crowd
+
+## 1c The floor and the Trapper
+
+## 1d Rivals who plan
+
+## 2a Run and road
+
+## 2b Rests, rewards and shop
+
+## 2c Loot, captains, the Collector
+
+## 3a Levels and classes
+
+## 3b Tricks and troubles
+
+## 3c Weapons, packs and relics
+
+## 3d Consumables and charms
+
+## 3e Pasts, Chants, epithets, mastery
+
+## 4a Arenas
+
+## 4b Bosses
+
+## 4c Fighters and teams
+
+## 4d Standard Bearer and Beastmaster
+
+## 4e Crowdpleaser
+
+## 5a Unlocks and challenges
+
+## 5b The hall and champions
+
+## 5c Patrons and quarters

@@ -8,10 +8,14 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
-| Is the design approved? `docs/DESIGN.md` still says `DRAFT`, and only Tyler changes that line | Built anyway | Tyler called version 1 good and asked for the whole of it to be built | Change the line when you read this |
 | What counts as version 1? | Milestones M0 to M6. The rest (M7) is later | The sign-off page parks vows, the tavern and unmarked stops, and new drawings are "a huge thread for later" | Easy: more pieces |
 | Patrons and quarters were parked until a whole run is playable. In or out? | In, as the very last pieces | A whole run is playable by then, and they are in M5 and M6 | Easy: leave the PR out |
 | Should we stop after the first fight and ask if it is fun? | No stop. The fight goes to your phone, and building goes on | "Keep going until you have a complete v1" | Say so any time after playing it |
+| What does the noble look like for now? | Eirika, called "Noble" | The lord figure with a sword is hers. Ephraim's class number doubles as "something in the way" in the original code | Easy, in `tables/foundation.toml` |
+| Rivals in fight 1 hold iron, though steel is the floor for you | Iron | The simulator's fight 1 rivals have 6 attack with the weapon counted. With steel they would have at least 8 | Easy: one word each. If you want no iron at all, their strength would have to go below zero |
+| Should a new version of the game carry on a suspended fight? | No. The fight is dropped, unlocks stay | A changed version could misread the old numbers | Some work, for each version |
+| The original shows a chapter title for eight seconds | Skipped. A bout fades straight in | Runs are short and start often. Titles are pictures, so each arena would need one | Easy to bring back, with art |
+| Does your turn end by itself once everyone has acted? | No. You choose End | With everyone done, you may still want to buy an encore | Easy: one line, and it is in the options menu |
 
 ## 1a Fight rules
 

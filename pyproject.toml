@@ -1,0 +1,22 @@
+# Settings for the checks. The design tools in devtools/ keep their own style and have only tests.
+
+[tool.ruff]
+include = ["game/**/*.py"]
+extend-exclude = ["game/build"]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-local-folder = ["arenas", "compiler", "game", "hooks", "rom", "tables", "words"]
+
+[tool.mypy]
+files = ["game/build.py", "game/check.py", "game/tools", "game/tests"]
+mypy_path = ["game/tools", "game/tests"]
+explicit_package_bases = true
+python_version = "3.12" # the oldest that numpy, which pillow brings, can be read as
+check_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
