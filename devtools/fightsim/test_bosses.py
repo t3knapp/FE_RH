@@ -117,6 +117,18 @@ class Collector(unittest.TestCase):
             gaps.append(before - f.worth())
         self.assertEqual(gaps, [bosses.DROP, bosses.DROP * 3])
 
+    def test_the_crowd_can_pay_for_each_weapon_you_take(self):
+        for prize, roar in ((0, 3), (1, 4)):
+            f = bosses.battle([Fighter(1)], 6, "Collector", 1, 3, prize=prize)
+            f.units, f.sand, f.roar = f.units[:2], ((2, 3, "axe"),), 3
+            f.units[0].can = f.units[0].free = frozenset()
+            f.act(f.units[0], (0, 2, 3, None))
+            self.assertEqual((f.sand, f.roar), ((), roar))
+            f.sand, boss = ((5, 3, "axe"),), f.boss
+            boss.x, boss.y = 5, 3
+            f.take(boss)
+            self.assertEqual((f.sand, f.roar), ((), roar), "never for theirs")
+
     def test_a_weapon_picked_up_counts_for_the_blow_that_follows(self):
         f = fight("Collector", ((3, 2),), ((5, 2),))
         f.sand = ((4, 2, "axe"),)
