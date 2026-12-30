@@ -68,6 +68,7 @@ extern const u8 gLockCount;
 
 bool Unlock_IsOpen(int kind, int what);
 bool Unlock_HasItem(int item); /* the item is open, and so is the pack that it comes in */
+bool Unlock_LetsJoin(int person, int job); /* a fighter who starts as this: PID_ and JOB_ */
 bool Unlock_HasRow(int row);   /* of gLocks */
 bool Unlock_IsReached(int opener);
 int Unlock_RowOf(int kind, int what); /* -1 if it was never locked */

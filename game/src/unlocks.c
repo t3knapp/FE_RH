@@ -40,6 +40,7 @@ CONST_DATA struct Lock gLocks[] = {
     { LOCK_CHANT, CHANT_TRAP_GALLERY, 7 },
     { LOCK_CLASS, JOB_ENCHANTER, 8 },
     { LOCK_ITEM, ITEM_POWDER_KEG, 8 },
+    { LOCK_HOUSE, HOUSE_CROWDPLEASER, 9 },
     { LOCK_PAST, PAST_SCHOLAR, 10 },
     { LOCK_PACK, PACK_TURNCOATS, 10 },
     { LOCK_ITEM, ITEM_UNFINISHED_BOOK, 10 },
@@ -57,6 +58,9 @@ CONST_DATA struct Lock gLocks[] = {
     { LOCK_CHANT, CHANT_SEASON_TICKETS, BY_CHALLENGE(CHALLENGE_NO_ROAR_SPENT) },
     { LOCK_ITEM, ITEM_BROKEN_CHAIN, BY_CHALLENGE(CHALLENGE_ALL_SPARED) },
     { LOCK_PERSON, PID_DUNMAR, BY_CHALLENGE(CHALLENGE_FREEDOM) },
+    { LOCK_PERSON, PID_MARREK, BY_CHALLENGE(CHALLENGE_FIVE_SPARED) },
+    { LOCK_PERSON, PID_ASH, BY_CHALLENGE(CHALLENGE_LAST_STANDING) },
+    { LOCK_PERSON, PID_LARK, BY_CHALLENGE(CHALLENGE_THREE_DEMANDS) },
     { LOCK_BEAST, BEAST_WINGED, BY_CHALLENGE(CHALLENGE_BEAT_WINGED) },
     { LOCK_BEAST, BEAST_HORNED, BY_CHALLENGE(CHALLENGE_BEAT_HORNED) },
     { LOCK_LEGENDS, 0, BY_CHALLENGE(CHALLENGE_FIGHT_SIX) },
@@ -103,6 +107,18 @@ bool Unlock_HasItem(int item)
             return Unlock_IsOpen(LOCK_ITEM, ITEM_INDEX(item)) && Pack_IsOpen(ware->pack);
 
     return Unlock_IsOpen(LOCK_ITEM, ITEM_INDEX(item));
+}
+
+/* Nobody needs a row: they come once both of their pasts and their class are open. Whoever has one comes with that. */
+bool Unlock_LetsJoin(int person, int job)
+{
+    int row = Unlock_RowOf(LOCK_PERSON, person);
+
+    if (row >= 0)
+        return Unlock_HasRow(row);
+
+    return Unlock_IsOpen(LOCK_CLASS, job) && Unlock_IsOpen(LOCK_PAST, Past_Of(person, 0))
+        && Unlock_IsOpen(LOCK_PAST, Past_Of(person, 1));
 }
 
 bool Unlock_IsReached(int opener)

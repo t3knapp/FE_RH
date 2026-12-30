@@ -358,14 +358,15 @@ static void Fighters_Meet(ProcPtr proc)
 {
     struct Dice dice;
     u8 left[ROSTER_MOST];
-    int i, which, count;
-    const struct Recruit * roster = Team_Roster(&count);
+    int i, which, size, count = 0;
+    const struct Recruit * roster = Team_Roster(&size);
 
     CpuFill16(0, &gOffers, sizeof(gOffers));
     Dice_Start(&dice, ROLL_FIGHTERS, 0);
 
-    for (i = 0; i < count; i++)
-        left[i] = roster[i].person;
+    for (i = 0; i < size; i++)
+        if (gRun.house == HOUSE_BEASTMASTER || Unlock_LetsJoin(roster[i].person, roster[i].job))
+            left[count++] = roster[i].person;
 
     for (i = 0; i < OFFERS; i++)
     {

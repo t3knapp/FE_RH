@@ -15,9 +15,6 @@ What comes next
 ## UNLOCKS_ALL
 All unlocks
 
-## UNLOCKS_LATER
-Still to come
-
 ## UNLOCKS_LEGENDS
 Legends
 

@@ -63,6 +63,7 @@ struct Trials
 RUN_DATA struct Trials gTrials = { 0 };
 
 s8 Bout_IsLost(void * info);
+s8 Bout_IsWon(void * info);
 bool Save_LookAtRun(void);
 
 static bool IsOn(void)
@@ -155,8 +156,10 @@ void Trials_BoutEnds(void)
 
     if (Bout_IsLost(NULL))
         RunEnds(FALSE);
-    else
+    else if (Bout_IsWon(NULL))
         gTrials.manyPasts = ArePastsShared();
+    else if (gRun.won != 0) /* given up in the middle */
+        RunEnds(FALSE);
 }
 
 /* Fallen, or still on the sand when only their captain had to go */

@@ -106,16 +106,11 @@ void Unlock_SayOpener(int opener)
 /* The name of what it opens, or of the first thing, and at the right how far that is */
 static void SayOpenerRow(int opener)
 {
-    const struct Lock * lock = OpenedBy(opener, 0);
     int done, of;
 
     SayColor(Unlock_IsReached(opener) ? TEXT_COLOR_SYSTEM_WHITE : TEXT_COLOR_SYSTEM_GRAY);
 
-    if (lock != NULL)
-        SayLockedAndKind(lock);
-    else
-        Say(MSG_UNLOCKS_LATER);
-
+    SayLockedAndKind(OpenedBy(opener, 0)); /* everything opens something */
     SayAt(FAR_RIGHT);
 
     if (Unlock_IsReached(opener))
