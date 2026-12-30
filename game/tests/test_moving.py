@@ -78,6 +78,10 @@ class Moving(unittest.TestCase):
     def roar(self, value: int) -> None:
         self.game.write(self.game.place("gCrowd"), bytes([value]))
 
+    def lay(self, item: int, at: tuple[int, int]) -> None:
+        """Something the crowd threw, that anyone may take."""
+        self.game.write(self.game.place("gSand"), struct.pack("<BB4B2x", item, 7, *at, 1, 0))
+
     def ground_name(self, at: tuple[int, int]) -> str:
         """What the box in the corner calls a tile."""
         self.game.point(*at)
@@ -143,6 +147,20 @@ class FireLanes(Moving):
         self.game.end_turn()
         self.assertNotIn(self.game.unit("rival").at, self.ODD)
         self.assertEqual(self.health("rival"), before)
+
+    def test_b16_a_rival_does_not_step_into_a_lane_to_pick_something_up(self) -> None:
+        for lane, x in (("burns next", 8), ("burns later", 9)):
+            with self.subTest(lane):
+                self.begin("fire_lanes", "lord", "rival")
+                self.to_turn(2)
+                self.game.stand("lord", (1, 1))
+                self.game.stand("rival", (12, 8))
+                self.free("rival")
+                self.lay(SWORD_IRON, (x, 8))
+                before = self.health("rival")
+                self.game.end_turn()
+                self.assertEqual(self.health("rival"), before)
+                self.assertEqual(self.game.unit("rival").at == (x, 8), lane == "burns later")
 
     def test_b16_a_rival_steps_into_a_lane_if_it_is_the_only_way_to_attack(self) -> None:
         self.begin("fire_lanes", "lord", "rival")
@@ -399,6 +417,16 @@ class LionsChain(Moving):
         self.game.end_turn()
         self.assertEqual(self.marked(), self.reach(3))
 
+    def test_b16_a_rival_leaves_a_gift_in_its_reach_alone(self) -> None:
+        self.begin("lions_chain", "lord", "rival")
+        self.game.stand("lord", (1, 1))
+        self.game.stand("rival", (12, 5))
+        self.free("rival")
+        self.lay(SWORD_IRON, (8, 5))
+        before = self.health("rival")
+        self.game.end_turn()
+        self.assertEqual(self.health("rival"), before)
+
     def test_b16_a_rival_does_not_stop_in_its_reach(self) -> None:
         self.begin("lions_chain", "lord", "rival")
         self.game.stand("lord", (1, 4))
@@ -593,6 +621,22 @@ class CaptainsBouts(RunTest):
                 break
             game.press("A", 10)
         self.assertEqual(self.won, 4)
+
+    def test_b3_everyone_has_a_place_of_their_own_however_many_there_are(self) -> None:
+        stop = self.captains_stop(3)
+        self.assertGreater(self.road_danger(stop), 1, "so that there are six")
+        game = self.begin(seed=1, step="READY", won=3, stop=stop)
+        game.wait_for_turn()
+        places = [unit.at for unit in game.units("red")]
+        self.assertEqual(len(places), 6)
+        self.assertEqual(len({*places}), 6)
+
+    def road_danger(self, stop: int) -> int:
+        self.begin(seed=1, step="ROAD", won=3)
+        self.wait_for("ROAD")
+        danger = self.road().dangers[stop]
+        self.game.close()
+        return danger
 
     def test_b19_everyone_but_the_captain_is_not_enough(self) -> None:
         game = self.begin(seed=1, step="READY", won=3, stop=self.captains_stop(3))

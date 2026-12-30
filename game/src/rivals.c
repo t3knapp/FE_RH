@@ -65,18 +65,33 @@ s8 Rival_CanStopAt(struct Unit * rival, int x, int y)
     return gBmMapMovement[y][x] <= MAP_MOVEMENT_MAX && (there == 0 || there == (u8)rival->index);
 }
 
-/* Tiles that the floor changes next are the last resort, and one that falls away isn't even that, unless they can't
-   get off it: then it makes no difference. With gBmMapMovement as ShowReach left it. */
-static int WorstDanger(struct Unit * rival)
+/* The least danger there is among the tiles they can end their move on. With gBmMapMovement as ShowReach left it. */
+static int SafestDanger(struct Unit * rival)
 {
-    int x, y;
+    int x, y, danger, safest = DANGER_GONE;
 
     for (y = 0; y < gBmMapSize.y; y++)
+    {
         for (x = 0; x < gBmMapSize.x; x++)
-            if (Rival_CanStopAt(rival, x, y) && Floor_Danger(x, y) != DANGER_GONE)
-                return DANGER_HURTS;
+        {
+            if (!Rival_CanStopAt(rival, x, y))
+                continue;
 
-    return DANGER_GONE;
+            danger = Floor_Danger(x, y);
+
+            if (danger < safest)
+                safest = danger;
+        }
+    }
+
+    return safest;
+}
+
+/* Tiles that the floor changes next are the last resort, and one that falls away isn't even that, unless they can't
+   get off it: then it makes no difference. */
+static int WorstDanger(struct Unit * rival)
+{
+    return SafestDanger(rival) == DANGER_GONE ? DANGER_GONE : DANGER_HURTS;
 }
 
 /* The chance in percent that any of these strikes fells them. */
@@ -103,7 +118,9 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
     if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
         Tell_errand(errand);
 
-    if (errand->found && Floor_Danger(errand->x, errand->y) > WorstDanger(rival))
+    /* Only an attack is worth getting hurt for, or what they want above all: that is how the Collector is lured */
+    if (errand->found
+        && Floor_Danger(errand->x, errand->y) > (errand->first ? WorstDanger(rival) : SafestDanger(rival)))
         errand->found = errand->first = FALSE;
 }
 
