@@ -117,6 +117,33 @@ class FirstFight(unittest.TestCase):
             game.wait(60)
             self.assertEqual(game.message, "BOUT_WON")
 
+    def test_the_run_ends_when_the_noble_falls_last(self) -> None:
+        """The original has its own game over for an empty field, which left the lost fight suspended."""
+        with Game.start("first") as game:
+            for friend in ("orsa", "kesh", "wick"):
+                game.write(game.unit_address(friend) + 0x0C, b"\x05\0\0\0")
+            game.write(game.unit_address("lord") + 0x13, b"\x01")
+            game.write(game.unit_address("lord") + 0x16, b"\0")  # too slow to dodge
+            for _ in range(8):
+                if game.message == "BOUT_LOST":
+                    break
+                self._pass_the_turn(game)
+            self.assertEqual(game.message, "BOUT_LOST")
+            game.power_cycle()
+            game.leave_title()
+            game.wait_for_turn()
+            self.assertEqual(game.u32(game.place("gRecord")), 2, "Start should have begun a new run")
+
+    def _pass_the_turn(self, game: Game) -> None:
+        turn = game.turn
+        game.point(1, 8)
+        game.press("A", 40)
+        game.choose("End")
+        for _ in range(200):
+            game.wait(20)
+            if game.message == "BOUT_LOST" or game.turn != turn and game.is_our_turn():
+                return
+
 
 if __name__ == "__main__":
     unittest.main()
