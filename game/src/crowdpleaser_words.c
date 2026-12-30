@@ -14,7 +14,6 @@ static CONST_DATA struct
     SWAP(ENCORE_HELP),
     SWAP(ENCORE_POOR),
     SWAP(SURE_CRIT_HELP),
-    SWAP(SURE_CRIT_POOR),
     SWAP(CHANT_POOR),
     SWAP(CHANT_SHIELDS_UP_1),
     SWAP(SHIELDS_UP_HELP),
@@ -60,6 +59,12 @@ static CONST_DATA struct
     SWAP(POWER_BERSERKER_LEGEND_A),
     SWAP(POWER_BERSERKER_LEGEND_B),
     SWAP(HELP_HEAL),
+    { 0x4AF, MSG_BAR_STAFF_HEAL }, /* the game's own words for the three staves */
+    { 0x4B0, MSG_BAR_STAFF_MEND },
+    { 0x4B2, MSG_BAR_STAFF_FAR },
+    SWAP(QUIRK_DUNMAR),
+    SWAP(HELP_DUNMAR),
+    SWAP(RULE_AXE_GARM),
     SWAP(PAST_BRAWLER_TWO),
     SWAP(PAST_BRAWLER_THREE),
     SWAP(PAST_PRIEST_TWO),
@@ -97,7 +102,7 @@ int Bar_Words(int message)
 {
     int i;
 
-    if (message < MSG_FIRST || !Bar_IsHouse())
+    if (!Bar_IsHouse())
         return message;
 
     for (i = 0; i < ARRAY_COUNT(sSwaps); i++)

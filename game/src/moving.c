@@ -134,6 +134,19 @@ static void StripeReach(void)
                 gMarkedRows[y] |= 1 << x;
 }
 
+/* The turn before Memory Lane is another arena: the part of it that changes. None of it hurts by itself */
+bool Memory_Next(int * left, int * top, int * right, int * bottom)
+{
+    if (gPlaySt.chapterIndex != ARENA_MEMORY_LANE || sActing || MemoryAt(sActed) == MemoryAt(sActed + 1))
+        return FALSE;
+
+    *left = MEMORY_LANES;
+    *top = 1;
+    *right = MEMORY_LANES_END;
+    *bottom = gBmMapSize.y - 2;
+    return TRUE;
+}
+
 /* All of it from the wall in, whatever stood there */
 static void LayMemory(int kind)
 {
@@ -423,11 +436,21 @@ s8 Floor_IsGone(int x, int y)
     return gBmMapBaseTiles[y][x] == TILE_HOLE;
 }
 
+static bool IsPartThatChanges(int x, int y)
+{
+    int left, top, right, bottom;
+
+    return Memory_Next(&left, &top, &right, &bottom) && x >= left && x <= right && y >= top && y <= bottom;
+}
+
 int Moving_GroundName(int x, int y)
 {
     int kind = Moving_Kind();
     int ground = Floor_GroundAt(x, y);
     int marked = IS_MARKED(x, y);
+
+    if (!marked && IsPartThatChanges(x, y))
+        return MSG_GROUND_CHANGES;
 
     switch (kind)
     {

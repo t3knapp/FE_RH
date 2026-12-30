@@ -1,6 +1,10 @@
 /* Levels and lessons: what everyone gains after a fight, and what training adds. */
 
 #include "rest.h"
+#include "deeds.h"
+#include "crowdpleaser.h"
+#include "classes.h"
+#include "beasts.h"
 #include "charms.h"
 #include "gear.h"
 #include "page.h"
@@ -192,14 +196,47 @@ void Level_SayStats(struct Unit * unit)
     SayStats(unit, NULL);
 }
 
+/* In numbers, but for the Crowdpleaser. There nobody has health, and all that counts is which hits cost nothing */
+void Level_SayHealth(struct Unit * unit)
+{
+    if (Bar_IsHouse())
+    {
+        Say(MSG_LEVEL_SHRUGS);
+        SayNumber(Bar_ShrugsOff(unit->maxHP));
+        return;
+    }
+
+    Say(MSG_LEVEL_HEALTH);
+    SayNumber(unit->maxHP);
+}
+
+#define LEGEND_AT 88
+
 static void Level_About(int row)
 {
     struct Unit * unit = Team_Get(row);
 
-    SayGain(MSG_LEVEL_HEALTH, unit->curHP, 0);
-    SayGain(MSG_GEAR_OF, unit->maxHP, sGains[row].health);
-    Say(MSG_LEVEL_EXP);
-    SayNumber(unit->exp);
+    if (Bar_IsHouse())
+        Level_SayHealth(unit);
+    else
+    {
+        SayGain(MSG_LEVEL_HEALTH, unit->curHP, 0);
+        SayGain(MSG_GEAR_OF, unit->maxHP, sGains[row].health);
+    }
+
+    if (unit->level >= LEGEND_LEVEL && Class_Picks(unit, Team_Mate(unit)) == 2 && Epithet_Count(unit) < EPITHETS_MOST)
+    {
+        SayAt(LEGEND_AT); /* why there is no legend to pick */
+        Say(MSG_LEGEND_LACKS);
+        SayNumber(Epithet_Count(unit));
+        Say(MSG_LEGEND_LACKS_OF);
+    }
+    else if (unit->exp != 0)
+    {
+        Say(MSG_LEVEL_EXP);
+        SayNumber(unit->exp);
+        Say(MSG_LEVEL_EXP_OF);
+    }
 
     SayLine(1);
     SayStats(unit, &sGains[row]);

@@ -146,6 +146,11 @@ struct Unit * Team_Add(int person, int job);
 /* They leave with what they carry. Everyone behind them moves up a place. Never the noble. */
 void Team_Remove(struct Unit * unit);
 
+/* Who died in the bouts before this one, by their PID_. The first of them, if there are ever more */
+#define DEAD_MOST 8
+int Dead_Count(void);
+int Dead_At(int which);
+
 /* FALSE if the rack is full */
 bool Rack_Add(int item);
 void Rack_Remove(int place);

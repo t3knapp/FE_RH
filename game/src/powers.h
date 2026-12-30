@@ -65,6 +65,11 @@ bool Is_OnSand(struct Unit * unit);
 /* TRUE if an Assassin's action was not their last. The game has to be done with it. */
 bool Power_GoesAgain(void);
 
+#define CHARGE_TILES 2 /* behind the one a legendary Great Knight hits */
+
+/* A legendary Great Knight's charge at one Twin with the other behind: that one keeps their last health */
+bool Charge_SparesTwin(struct Unit * from, struct Unit * to, struct Unit * behind);
+
 /* This one only strikes as if from another tile, for the weapon's reach, and stands where they stand. NULL ends it. */
 void Powers_Stays(struct Unit * unit);
 

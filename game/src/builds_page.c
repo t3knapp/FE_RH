@@ -2,6 +2,7 @@
    The first page of a run about pasts is here too. */
 
 #include "builds.h"
+#include "beasts.h"
 #include "chants.h"
 #include "deeds.h"
 #include "gear.h"
@@ -110,6 +111,10 @@ static void Pasts_About(int row)
         SayColor(count >= i + 2 ? TEXT_COLOR_SYSTEM_GREEN : TEXT_COLOR_SYSTEM_WHITE);
         Say(sPastAbout[row + 1][i]);
     }
+
+    SayLine(2);
+    SayColor(TEXT_COLOR_SYSTEM_GRAY);
+    Say(MSG_PASTS_NUMBERS);
 }
 
 static int Nothing_Picked(ProcPtr proc, int row)
@@ -119,6 +124,7 @@ static int Nothing_Picked(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPagePasts = {
     .title = MSG_PASTS_TITLE,
+    .tall = TRUE,
     .count = Pasts_Count,
     .row = Pasts_Row,
     .about = Pasts_About,
@@ -136,6 +142,7 @@ static int Start_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageStart = {
     .title = MSG_PAST_TITLE,
+    .tall = TRUE,
     .count = Pasts_Count,
     .row = Pasts_Row,
     .about = Pasts_About,
@@ -319,6 +326,28 @@ static void Team_About(int row)
     SayPasts(unit->pCharacterData->number);
 }
 
+/* A beast has no practice, but a belly */
+static void SayFoods(const struct Mate * mate)
+{
+    int i;
+
+    SayLine(2);
+
+    if (Beast_Ate(mate, 0) == FORM_NONE)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(MSG_STATS_ATE_NOTHING);
+        return;
+    }
+
+    for (i = 0; i < BELLY; i++)
+        if (Beast_Ate(mate, i) != FORM_NONE)
+        {
+            SayLine(2 + i);
+            Form_Name(Beast_Ate(mate, i));
+        }
+}
+
 static void Team_Beside(int row)
 {
     struct Unit * unit = Member(row);
@@ -327,7 +356,11 @@ static void Team_Beside(int row)
         return;
 
     SayFace(unit);
-    SayPractice(unit, 2);
+
+    if (Is_Beast(unit))
+        SayFoods(Team_Mate(unit));
+    else
+        SayPractice(unit, 2);
 }
 
 static int Team_Pick(ProcPtr proc, int row)

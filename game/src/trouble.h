@@ -77,6 +77,7 @@ int Harm_Now(int damage);
    by Fighter_Falls and the moment fallen. What is asked for meanwhile goes behind the rest.
    Harm of 0 is shown too. how is HARM_, but never HARM_STRIKE: the crowd counts those itself. */
 void Harm_Later(struct Unit * unit, struct Unit * by, int damage, int how);
+int Harm_Waiting(struct Unit * unit); /* how much of it is still to be shown */
 void Heal_Later(struct Unit * unit, int amount);
 
 /* Shows all that is still to be shown, one after the other, and keeps proc waiting. Whoever falls is told as in

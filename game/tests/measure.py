@@ -5,6 +5,8 @@ python3 game/tests/measure.py path/to/game.gba runs [how many, 48]     plays run
 python3 game/tests/measure.py path/to/game.gba big [dice, 2] [health attack speed defense, in hundredths ...]
                                                                        plays the third bout with each of those teams
 
+ROAR_VARIANT="src/crowd.h:ROAR_LIVES 5:ROAR_LIVES 4" builds it with another rule instead. Several have ; between.
+
 It builds a copy of the hack with pilot.c in it, in build/measure, so the hack itself never holds any of this. The
 player weighs attacks by the game's own sums, sets rivals up, keeps out of reach, drinks, heals and buys encores. It
 pushes nothing over, sets no traps and casts no tricks, so a person who does should win more.
@@ -49,15 +51,17 @@ def swapped_rivals(source: str) -> str:
          "#include \"cp_common.h\"\n#include \"crowd.h\"\n#include \"bm.h\"\n#include \"floor.h\"\n"
          "#define FACTION_BLUE 0x80\n#undef FACTION_RED\n#define FACTION_RED 0\n"
          "static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced);\n"
-         "bool8 Pilot_Leaves(struct Unit * target);\n"),
+         "bool8 Pilot_Leaves(struct Unit * target);\nint Pilot_Meal(struct Unit * unit, int x, int y);\n"),
         ("if (!OnTheSand(target) || (lured", "if (!OnTheSand(target) || Pilot_Leaves(target) || (lured"),
         ("#define BEING_FELLED 1200", "#define BEING_FELLED 2500"),
         ("#define HURT_PERCENT 60", "#define HURT_PERCENT 100"),
         ("Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))",
-         "Pilot_Risk(rival, x, y, FALSE)"),
+         "Pilot_Risk(rival, x, y, FALSE) - Pilot_Meal(rival, x, y)"),
         ("s8 Rival_CanStopAt(", "static s8 Pilot_CanStopAt("),
         ("Rival_CanStopAt(", "Pilot_CanStopAt("),
         ("static int Danger(", "int Pilot_NotUsed("),
+        ("Floor_Danger(x, y) == DANGER_NONE && Danger(x, y) == 0", "Floor_Danger(x, y) == DANGER_NONE"),
+        ("(outside && Danger(x, y) != 0)", "FALSE"),  # that they hold back on turn 1 is the rivals' rule alone
         ("    return gBmMapMovement[y][x] <=", "    if (!Floor_IsOpen(x, y)) /* wings carry them over it */\n"
          "        return FALSE;\n\n    return gBmMapMovement[y][x] <="),
         ("        GenerateUnitMovementMap(rival);",   # as the player is shown it: some only fly beside a friend
@@ -77,6 +81,12 @@ def build(rom: Path) -> None:
     rivals = swapped_rivals((game / "src/rivals.c").read_text())
     pilot = (game / "tests/pilot.c").read_text().replace("Rival_CanStopAt", "Pilot_CanStopAt")
     (game / "src/pilot.c").write_text(rivals + pilot)
+    (game / "hooks/pilot.txt").write_text("listen fall Pilot_SeesFall 90\nlisten bout_begin Pilot_BoutBegins\n")
+    for change in filter(None, os.environ.get("ROAR_VARIANT", "").split(";")):  # file:old text:new text
+        file, old, new = change.split(":")
+        text = (game / file).read_text()
+        assert old in text, f"{file} has no {old!r}"
+        (game / file).write_text(text.replace(old, new))
     decomp = HERE / "build/fireemblem8u"
     subprocess.run([sys.executable, game / "build.py", rom.resolve(), "--decomp", decomp], check=True)
 
@@ -330,8 +340,9 @@ class Pilot(Journey):
             if unit is None or unit.state & 4 or not unit.health:
                 fell["dies" if unit is None or unit.state & 4 else "lives"] += 1
         won = self.message in ("BOUT_WON", "FREE")
+        falls = [list(four) for four in struct.iter_unpack("<4B", self.read(self.place("gPilotFalls"), 32)) if four[3]]
         return {"won": won, "turns": self.turn, "ours": before, "died": fell["dies"], "saved": fell["lives"],
-                "roar": self.roar, "grabbed": shown}  # fmt: skip
+                "roar": self.roar, "grabbed": shown, "falls": falls}  # fmt: skip
 
 
 # ---------------------------------------------------------------- the days between, as a sensible person has them

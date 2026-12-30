@@ -40,7 +40,7 @@ int Gear_Held(struct Unit * unit, int kind)
 
 bool Gear_HasHandsFor(struct Unit * unit, int item)
 {
-    if (Gear_KindOf(item) == GEAR_WEAPON && Gear_Held(unit, GEAR_WEAPON) >= Gear_RoomOf(unit, GEAR_WEAPON))
+    if (Gear_Held(unit, Gear_KindOf(item)) >= Gear_RoomOf(unit, Gear_KindOf(item)))
         return FALSE;
 
     return GetUnitItemCount(unit) < UNIT_ITEM_COUNT;

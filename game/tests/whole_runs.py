@@ -5,10 +5,12 @@ python3 game/tests/whole_runs.py path/to/game.gba [runs for each house, 12] [the
 python3 game/tests/whole_runs.py add [file, build/measure/whole.jsonl]      adds up what was played
 
 The player is measure.py's: it weighs attacks by the game's own sums, keeps out of reach, drinks, heals and buys
-encores. Between bouts it goes where there is the least danger, fills the team, trains, patches up and sees to it that
-nobody runs out of weapons, and leaves every choice of class, name and pack to chance. It never uses a class's commands,
-tricks, charms, traps or the floor, so a person should win more. The Warlord stays at three people, or as many as
-ROAR_WARLORDS says, for each empty place makes the noble stronger. All houses play the same seeds.
+encores. The Beastmaster feeds on purpose: what the noble doesn't need goes to whichever beast gets the most out of it,
+steel is bought as food before a beast takes a form, and beasts eat off the sand. Between bouts it goes where there is
+the least danger, fills the team, trains, patches up and sees to it that nobody runs out of weapons, and leaves every
+choice of class, name and pack to chance. It never uses a class's commands, tricks, charms, traps or the floor, so a
+person should win more. The Warlord stays at three people, or as many as ROAR_WARLORDS says, for each empty place makes
+the noble stronger. All houses play the same seeds.
 """
 
 import json
@@ -22,8 +24,9 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-from keeping import kind_of
+from keeping import FORMS, kind_of
 from measure import PLACE, STOP, Days, Pilot, add_up, build, constants, describe, item_names
+from random_circuits import MATE, MATES
 from random_fights import Oddity
 from resting import Page, page
 
@@ -32,7 +35,8 @@ from game import HERE, HOUSES, TITLE, Unit, constant, symbol
 FOUND = Path(os.environ.get("ROAR_FOUND", PLACE / "whole.jsonl"))
 ORDER = ("WARLORD", "STANDARD_BEARER", "BEASTMASTER", "CROWDPLEASER")
 BOUTS = 9
-GUARDS = "CROWDPLEASER"
+GUARDS, KEEPER = "CROWDPLEASER", "BEASTMASTER"
+FOODS = ("BOW_STEEL", "ANIMA_FIRE", "STAFF_HEAL", "SWORD_STEEL")  # steel that becomes different forms, best first
 STEEL_PRICE, ENOUGH_BLOWS = 5, 9
 BASICS = (  # always for sale, at the end of the list
     *("VULNERARY", "SWORD_STEEL", "LANCE_STEEL", "AXE_STEEL", "BOW_STEEL"),
@@ -74,7 +78,7 @@ class WholeDays(Days):
         self.titles[f"{game.step}: {title}"] += 1
         team = list(game.units("blue"))
         if title.startswith("The shop"):
-            self.want = self.worn_out() if game.coins >= STEEL_PRICE and self.rounds < 4 else None
+            self.want = (self.worn_out() or self.hungry()) if game.coins >= STEEL_PRICE and self.rounds < 4 else None
             if self.want:
                 self.rounds += 1
                 self.pick(seen, 0)
@@ -85,6 +89,9 @@ class WholeDays(Days):
         elif title.startswith("Who takes it") and self.want:
             self.move_to(self.want[0])
             self.want = None
+            game.press("A", 8)
+        elif title.startswith("Who takes it") and self.house == KEEPER and (row := self.eater()) is not None:
+            self.move_to(row)
             game.press("A", 8)
         elif title.startswith("What makes room"):
             self.pick(seen, self.least_left(seen))
@@ -116,6 +123,44 @@ class WholeDays(Days):
                 same = [row for row in fits if self.type_of(constant(f"ITEM_{BASICS[row]}")) in kinds]
                 least, found = blows, (place, (same or fits)[0])
         return found
+
+    def belly(self, unit: Unit) -> list[str]:
+        """What a beast has eaten, the last first"""
+        first, second = self.game.read(self.game.place("gRun") + MATES + (unit.slot - 1) * MATE + 4, 2)
+        return [FORMS[n] for n in (first & 15, first >> 4, second & 15) if n]
+
+    def eater(self) -> int | None:
+        """The row of whoever gets the most out of what is handed over. None if nobody can eat it"""
+        game = self.game
+        item = int.from_bytes(game.read(game.place("sHanding"), 2), "little") & 0xFF
+        food, tier = FORMS[game.call("Food_Of", item)], game.call("Food_Tier", item | 20 << 8)
+        noble, *beasts = game.units("blue")
+        if not food or not beasts:
+            return None
+        weapons = [(i, uses) for i, uses in noble.items if game.usable(noble, i)]
+        best = max((game.call("Gear_TierOf", i) for i, _ in weapons), default=0)
+        if game.usable(noble, item) and len(noble.items) < 2:
+            if sum(uses for _, uses in weapons) < ENOUGH_BLOWS or (best < tier and best < 2):
+                return 0
+
+        def gain(unit: Unit) -> tuple[int, int]:
+            grows = max(0, tier - unit.items[0][1]) * 4  # its claws
+            new = 3 if food not in self.belly(unit) and game.level(unit.slot) < 6 else 0
+            return grows + new, unit.max_health - unit.health
+
+        return 1 + max(range(len(beasts)), key=lambda i: gain(beasts[i]))
+
+    def hungry(self) -> tuple[int, int] | None:
+        """A beast that takes a form soon and has too little to choose from, and the row of something new for it"""
+        if self.house != KEEPER:
+            return None
+        for place, unit in enumerate(self.game.units("blue")):
+            belly = self.belly(unit) if place else []
+            level = self.game.level(unit.slot)
+            if place and level < 6 and len(belly) < (1 if level < 3 else 2):
+                new = [f for f in FOODS if FORMS[self.game.call("Food_Of", constant(f"ITEM_{f}"))] not in belly]
+                return place, BASICS.index(new[0])
+        return None
 
     def type_of(self, item: int) -> int:
         return self.game.read(symbol("gItemData") + item * 36 + 7, 1)[0]

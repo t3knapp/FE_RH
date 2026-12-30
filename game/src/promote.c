@@ -4,6 +4,7 @@
    off on the page brings the same page back. */
 
 #include "classes.h"
+#include "crowdpleaser.h"
 #include "beasts.h"
 #include "deeds.h"
 #include "mastery.h"
@@ -410,7 +411,10 @@ static void New_Row(int row)
         return;
     }
 
-    SayChange(names[row * 2], sNow.before.stats[row * 2], now.stats[row * 2]);
+    if (row == 0 && Bar_IsHouse())
+        SayChange(MSG_LEVEL_SHRUGS, Bar_ShrugsOff(sNow.before.stats[0]), Bar_ShrugsOff(now.stats[0]));
+    else
+        SayChange(names[row * 2], sNow.before.stats[row * 2], now.stats[row * 2]);
     SayAt(104);
     SayChange(names[row * 2 + 1], sNow.before.stats[row * 2 + 1], now.stats[row * 2 + 1]);
 }

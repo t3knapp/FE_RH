@@ -29,7 +29,8 @@ def encode(name: str, lines: list[str]) -> bytes:
 
 
 def read(paths: list[Path]) -> dict[str, bytes]:
-    """'## NAME' starts an entry. Lines that start with one # are notes, and blank lines don't count."""
+    """'## NAME' starts an entry. Lines that start with one # are notes, and empty lines don't count. One of only
+    spaces does: it is what stands between two words."""
     entries: dict[str, list[str]] = {}
     for path in paths:
         name = ""
@@ -39,7 +40,7 @@ def read(paths: list[Path]) -> dict[str, bytes]:
                 if name in entries:
                     raise SystemExit(f"{path.name}: {name} is there twice")
                 entries[name] = []
-            elif line.strip() and not line.startswith("#"):
+            elif line and not line.startswith("#"):
                 if not name:
                     raise SystemExit(f"{path.name}: words before the first ## NAME")
                 entries[name].append(line)

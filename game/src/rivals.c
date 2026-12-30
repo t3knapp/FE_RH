@@ -433,6 +433,19 @@ static int WalkFrom(int x, int y, struct Unit * goal)
     return steps <= MAP_MOVEMENT_EXTENDED ? steps : 200 + RECT_DISTANCE(x, y, goal->xPos, goal->yPos);
 }
 
+/* Whether there is a safe tile to stop at that none of ours can attack. With gBmMapMovement as ShowReach left it. */
+static bool AnywhereOutside(struct Unit * rival)
+{
+    int x, y;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+            if (Rival_CanStopAt(rival, x, y) && Floor_Danger(x, y) == DANGER_NONE && Danger(x, y) == 0)
+                return TRUE;
+
+    return FALSE;
+}
+
 /* Toward the nearest of ours, but not where the floor hurts if there is any other tile. */
 static void Walk(struct Unit * rival, struct Plan * plan)
 {
@@ -442,6 +455,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     int id, x, y;
     int nearest = 0, best = 0;
     int danger, worst;
+    bool outside;
 
     plan->x = rival->xPos;
     plan->y = rival->yPos;
@@ -482,6 +496,13 @@ static void Walk(struct Unit * rival, struct Plan * plan)
 
     worst = WorstDanger(rival);
 
+    /* On the first turn they keep out of our reach if they can. Or they'd walk in one by one, and whoever only waited
+       for them would always win. */
+    outside = gPlaySt.chapterTurnNumber == 1 && lured == NULL;
+
+    if (outside && !AnywhereOutside(rival))
+        outside = FALSE;
+
     for (danger = DANGER_NONE; danger <= worst && best == 0; danger++)
     {
         for (y = 0; y < gBmMapSize.y; y++)
@@ -490,7 +511,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
             {
                 int cost;
 
-                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
+                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger || (outside && Danger(x, y) != 0))
                     continue;
 
                 cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;

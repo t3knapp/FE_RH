@@ -171,8 +171,7 @@ static void Recruit_Beside(int row)
     unit = Meet(row);
     SayFace(unit);
     SayLine(2);
-    Say(MSG_LEVEL_HEALTH);
-    SayNumber(unit->maxHP);
+    Level_SayHealth(unit);
     SayLine(3);
     SayItem(unit->items[0]);
 }

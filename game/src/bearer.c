@@ -22,6 +22,19 @@ struct Unit * Bearer_Of(int job)
     return gRun.house == HOUSE_STANDARD_BEARER && Is_OurPerson(noble) && Is_OnSand(noble) && IsShared(noble, job) ? noble : NULL;
 }
 
+int Bearer_Lends(int which)
+{
+    struct Unit * noble = GetUnit(FACTION_BLUE + 1);
+    int first;
+
+    if (gRun.house != HOUSE_STANDARD_BEARER || !Is_OurPerson(noble) || !Is_OnSand(noble))
+        return 0;
+
+    first = Class_First(noble);
+
+    return which != 0 ? Team_Mate(noble)->second : first != 0 ? first : Class_Start(noble, Team_Mate(noble));
+}
+
 void Bearer_Shares(struct PowerAsk * ask)
 {
     struct Unit * noble = Bearer_Of(ask->job);

@@ -28,6 +28,9 @@ bool Bar_GiftIsDue(void);
 
 /* What somebody really has, for rules that go by it: health for what is left of the bar, and what is missing. */
 int Bar_HealthOf(struct Unit * unit);
+
+/* The hardest hit that costs nothing on someone who really has that much health */
+int Bar_ShrugsOff(int health);
 int Bar_Missing(struct Unit * unit);
 
 /* What so much damage to somebody costs the bar. Takes uses up what guards them, Shows only looks. */

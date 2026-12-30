@@ -64,9 +64,10 @@ bool Pay_Say(char * to)
 
 void Fate_Say(struct Unit * unit);
 
+/* The team as it stands, and behind them those who fell on the way */
 static int End_Count(void)
 {
-    return gRun.size;
+    return gRun.size + Dead_Count();
 }
 
 static void End_Title(void)
@@ -76,7 +77,18 @@ static void End_Title(void)
 
 static void End_Row(int row)
 {
-    struct Unit * unit = Team_Get(row);
+    struct Unit * unit;
+
+    if (row >= gRun.size)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(GetCharacterData(Dead_At(row - gRun.size))->nameTextId);
+        SayAt(168);
+        Say(MSG_END_FELL);
+        return;
+    }
+
+    unit = Team_Get(row);
 
     SayColor(unit->state & US_DEAD ? TEXT_COLOR_SYSTEM_GRAY : TEXT_COLOR_SYSTEM_WHITE);
     SayName(unit);
@@ -102,7 +114,10 @@ static void End_About(int row)
     Say(MSG_END_SPARED);
     SayNumber(gSparedCount);
     SayLine(2);
-    Fate_Say(Team_Get(row));
+    if (row < gRun.size)
+        Fate_Say(Team_Get(row));
+    else
+        Say(MSG_FATE_FELL);
 }
 
 static int End_Pick(ProcPtr proc, int row)
@@ -163,6 +178,23 @@ void Mark_Put(int x, int y)
             OAM0_Y(0x100 + y + i / 2 * 8), gObject_8x8, OAM2_CHR(MARK_TILE) | OAM2_LAYER(2));
 
     RegisterDataMove(sCorner, OBJ_CHR_ADDR(MARK_TILE), CHR_SIZE); /* each frame, because battles draw over it */
+}
+
+static void PutCorner(int x, int y, int flips)
+{
+    CallARM_PushToSecondaryOAM(OAM1_X(0x200 + x - gBmSt.camera.x) | flips, OAM0_Y(0x100 + y - gBmSt.camera.y), gObject_8x8,
+        OAM2_CHR(MARK_TILE) | OAM2_LAYER(2));
+}
+
+void Frame_Put(int left, int top, int right, int bottom)
+{
+    int x1 = left * 16, y1 = top * 16, x2 = right * 16 + 8, y2 = bottom * 16 + 8;
+
+    PutCorner(x1, y1, 0);
+    PutCorner(x2, y1, OAM1_HFLIP);
+    PutCorner(x1, y2, OAM1_VFLIP);
+    PutCorner(x2, y2, OAM1_HFLIP | OAM1_VFLIP);
+    RegisterDataMove(sCorner, OBJ_CHR_ADDR(MARK_TILE), CHR_SIZE);
 }
 
 /* ---------------------------------------------------------------- the Collector */

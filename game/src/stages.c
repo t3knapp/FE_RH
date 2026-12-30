@@ -6,6 +6,13 @@
 #include "bm.h"
 #include "bmmap.h"
 
+static bool IsNextLight(int x, int y)
+{
+    int left, top, right, bottom;
+
+    return Light_Next(&left, &top, &right, &bottom) && x >= left && x <= right && y >= top && y <= bottom;
+}
+
 int Stage_GroundName(int x, int y)
 {
     int tile = gBmMapBaseTiles[y][x];
@@ -25,7 +32,7 @@ int Stage_GroundName(int x, int y)
     case GROUND_STATUE:
         return MSG_GROUND_STATUE;
     case GROUND_SAND:
-        return Light_IsOn(x, y) ? MSG_GROUND_LIGHT : 0;
+        return Light_IsOn(x, y) ? MSG_GROUND_LIGHT : IsNextLight(x, y) ? MSG_GROUND_LIGHT_NEXT : 0;
     default:
         return 0;
     }
@@ -35,6 +42,10 @@ int Stage_Rule(void)
 {
     switch (gPlaySt.chapterIndex)
     {
+    case ARENA_COLONNADE:
+        return MSG_RULE_COLONNADE;
+    case ARENA_TROPHY_HALL:
+        return MSG_RULE_TROPHY_HALL;
     case ARENA_BUTCHERS_YARD:
         return MSG_RULE_BUTCHERS_YARD;
     case ARENA_HALL_OF_MIRRORS:

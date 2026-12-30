@@ -253,7 +253,7 @@ static void Road_Show(void)
     }
 
     for (i = 0; i < muster->count; i++)
-        PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS, muster->rivals[i].job);
+        PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS | OAM2_LAYER(1), muster->rivals[i].job);
 
     SyncUnitSpriteSheet();
 }

@@ -6,6 +6,9 @@
 
 #include "crowd.h"
 #include "bosses.h"
+#include "beasts.h"
+#include "loot.h"
+#include "classes.h"
 
 #define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
 #define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
@@ -29,6 +32,39 @@ struct Pilot
 };
 
 SCRATCH_DATA struct Pilot gPilot = { 0 };
+
+/* Who of ours fell in this bout, and how high the roar was: the crowd's answer hangs on it. For the questions on how
+   often anyone lives. measure.py's build listens to fall with it, behind the crowd. */
+struct PilotFall
+{
+    u8 roar, turn, spared, person;
+};
+
+SCRATCH_DATA struct PilotFall gPilotFalls[8] = { 0 };
+
+void Pilot_SeesFall(struct Fall * fall)
+{
+    int i;
+
+    /* the sides are swapped here: these are ours */
+    if (UNIT_FACTION(fall->unit) != FACTION_RED || Is_Risen(fall->unit) || Bar_IsOn())
+        return;
+
+    for (i = 0; i < 8; i++)
+        if (gPilotFalls[i].person == 0)
+        {
+            gPilotFalls[i].roar = gCrowd.roar;
+            gPilotFalls[i].turn = gPlaySt.chapterTurnNumber;
+            gPilotFalls[i].spared = fall->spared;
+            gPilotFalls[i].person = fall->unit->pCharacterData->number;
+            return;
+        }
+}
+
+void Pilot_BoutBegins(void)
+{
+    CpuFill16(0, gPilotFalls, sizeof(gPilotFalls));
+}
 
 /* In hundredths: how much a person minds danger now. A last rival can only go for one of us, and running about for
    turns on end wins nothing. */
@@ -131,6 +167,20 @@ static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
     return risk * Pilot_Nerves() / 100;
 }
 
+/* What our beast gets out of ending its move here: a meal, off the sand. In hundredths of a health point */
+#define A_MEAL 300
+
+int Pilot_Meal(struct Unit * unit, int x, int y)
+{
+    struct OnSand * thing = Sand_At(x, y);
+    int third = (unit->maxHP + 2) / 3, missing = unit->maxHP - unit->curHP;
+
+    if (thing == NULL || !Is_OurBeast(unit) || !Beast_CanEat(thing->item) || thing->owner == FACTION_BLUE + 1)
+        return 0;
+
+    return A_MEAL + (missing < third ? missing : third) * 100;
+}
+
 /* The best place to wait, with gBmMapMovement as ShowReach left it. Says what it is worth, which is never above 0. */
 static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
 {
@@ -151,7 +201,7 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
                 if (OnTheSand(GetUnit(i)) && RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y) < nearest)
                     nearest = RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y);
 
-            worth = -Pilot_Risk(unit, x, y, TRUE) - nearest * A_STEP_AWAY;
+            worth = Pilot_Meal(unit, x, y) - Pilot_Risk(unit, x, y, TRUE) - nearest * A_STEP_AWAY;
             if (IS_MARKED(x, y)) /* only if there is nowhere else */
                 worth -= 4 * LOSING_THE_NOBLE;
 

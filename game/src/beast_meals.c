@@ -1,6 +1,8 @@
 /* Eating in a fight: off the sand, and out of the noble's hands. docs/arena/HOUSES.md */
 
 #include "beasts.h"
+#include "builds.h"
+#include "gear.h"
 #include "consumables.h"
 #include "houses.h"
 #include "loot.h"
@@ -41,11 +43,24 @@ static bool IsFood(struct OnSand * thing)
     return thing != NULL && Beast_CanEat(thing->item) && thing->owner != FACTION_BLUE + 1;
 }
 
+/* Told once whoever acts is done */
+static void SaysMeal(struct Unit * unit, int item, int before)
+{
+    int food = Food_Of(item);
+
+    News_Say(unit, food != FORM_NONE ? MSG_NEWS_ATE : MSG_NEWS_ATE_STONE, food != FORM_NONE ? Form_Message(food) : 0);
+
+    if (Claws_Might(Beast_Claws(unit)) > before)
+        News_Say(unit, MSG_NEWS_BITES, 0);
+}
+
 static void EatsUp(struct Unit * unit, struct OnSand * thing)
 {
     struct Taken taken;
+    int before = Claws_Might(Beast_Claws(unit));
 
     Beast_Eats(unit, thing->item);
+    SaysMeal(unit, thing->item, before);
     thing->item = 0;
 
     /* What it took is what it bites with from now on. So a Thief among them bites harder. */
@@ -145,11 +160,27 @@ static void ListFor(int item)
             AddTarget(GetUnit(i)->xPos, GetUnit(i)->yPos, i, 0);
 }
 
+/* The last weapon that the noble can fight with is not food: fed by mistake, they would stand there with bare hands. */
+static bool IsLastWeapon(int number)
+{
+    int i;
+
+    if (!Beast_CanEat(gActiveUnit->items[number]) || !Gear_CanUse(gActiveUnit, gActiveUnit->items[number]))
+        return FALSE;
+
+    for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        if (i != number && gActiveUnit->items[i] != 0 && Gear_KindOf(gActiveUnit->items[i]) == GEAR_WEAPON
+            && Gear_CanUse(gActiveUnit, gActiveUnit->items[i]))
+            return FALSE;
+
+    return TRUE;
+}
+
 static u8 Item_IsAvailable(const struct MenuItemDef * def, int number)
 {
     int item = gActiveUnit->items[number];
 
-    if (item == 0)
+    if (item == 0 || IsLastWeapon(number))
         return MENU_NOTSHOWN;
 
     ListFor(item);
@@ -194,7 +225,10 @@ static u8 Picking_Done(ProcPtr proc, struct SelectTarget * target)
 
     if (Beast_CanEat(item))
     {
+        int before = Claws_Might(Beast_Claws(unit));
+
         Beast_Digests(unit, Team_Mate(unit), item);
+        SaysMeal(unit, item, before);
         UnitRemoveItem(gActiveUnit, sSlot);
     }
     else

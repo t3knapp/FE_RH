@@ -50,6 +50,7 @@ int Rest_Roll(int below);
 /* level.c */
 void Level_Reach(struct Unit * unit, int level); /* for someone who joins */
 void Level_SayStats(struct Unit * unit);
+void Level_SayHealth(struct Unit * unit);
 bool Train_IsPossible(void);
 /* Asks who gets an extra lesson worth this much exp, as many times as it says. 100 is a level. */
 void Train_Open(int exp, int people, ProcPtr parent);

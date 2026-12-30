@@ -17,6 +17,7 @@ void Old_RestartBattleMap(void);
 
 #define LEFT 104
 #define TOP 0
+#define ABOVE_FIGHTERS 1 /* they are on layer 2, and one on the top row would cover the number */
 
 /* Where the original keeps drawings of weather, which no arena has. It asks for 4 tiles in 2 rows. */
 #define TILE 0x18
@@ -163,7 +164,7 @@ static void PutTheirs(void)
 
     RegisterDataMove(sTheirTiles, OBJ_CHR_ADDR(THEIR_TILE), THEIR_WIDE * CHR_SIZE);
     RegisterDataMove((u8 *) sTheirTiles + THEIR_WIDE * CHR_SIZE, OBJ_CHR_ADDR(THEIR_TILE + 0x20), THEIR_WIDE * CHR_SIZE);
-    CallARM_PushToSecondaryOAM(THEIR_LEFT, TOP, sSquare, OAM2_CHR(THEIR_TILE) | OAM2_LAYER(2));
+    CallARM_PushToSecondaryOAM(THEIR_LEFT, TOP, sSquare, OAM2_CHR(THEIR_TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
 }
 
 /* A window of the game's lies over some of the plate. Half a plate would look like part of the window. */
@@ -205,8 +206,8 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
     if (!sHasHeart)
-        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
-    CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(2));
+        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
+    CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
     PutTheirs();
 }
 

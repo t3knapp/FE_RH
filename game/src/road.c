@@ -224,9 +224,24 @@ static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int 
         stops[i].type = types[i];
 }
 
+/* A run begins in one of the first three of sArenas, which are easier to read. Their order stays as it was dealt. */
+static void GentleFirst(u8 * arenas)
+{
+    u8 sorted[COUNT(sArenas)];
+    int late, i, next = 0;
+
+    for (late = 0; late < 2; late++)
+        for (i = 0; i < COUNT(sArenas); i++)
+            if ((arenas[i] == ARENA_LIONS_CHAIN || arenas[i] == ARENA_SINKING_FLOOR) == late)
+                sorted[next++] = arenas[i];
+
+    for (i = 0; i < COUNT(sArenas); i++)
+        arenas[i] = sorted[i];
+}
+
 /* The first three stops have an arena each. The second round has the two others, and one of the first again, at the stop
    that no road leads to from there. So no way meets one twice (B4), and no choice is between two of a kind. */
-static void DealArenas(struct Dice * dice, struct Stop * stops)
+static void DealArenas(struct Dice * dice, struct Stop * stops, int circuit)
 {
     u8 arenas[COUNT(sArenas)];
     int i, again = Dice_Roll(dice, FIRST_ROUND), next = FIRST_ROUND;
@@ -235,6 +250,9 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
         arenas[i] = sArenas[i];
 
     Dice_Shuffle(dice, arenas, COUNT(arenas));
+
+    if (circuit == 1)
+        GentleFirst(arenas);
 
     for (i = 0; i < FIRST_ROUND; i++)
         stops[i].arena = arenas[i];
@@ -327,9 +345,17 @@ static void DealCircuit(struct Stop * stops, int circuit)
         }
     }
 
-    DealArenas(&dice, stops);
+    DealArenas(&dice, stops, circuit);
+
     DealTypes(&dice, stops, circuit, blood);
     DealPrizes(&dice, stops, blood);
+
+    /* The Crowdpleaser starts with nothing that could carry them through blood. The rest of the road stays as it is. */
+    if (circuit == 1 && gRun.house == HOUSE_CROWDPLEASER)
+    {
+        stops[blood].danger = 2;
+        stops[blood].prize = PRIZE_PACK;
+    }
 
     for (i = 0; i < STOPS; i++)
         stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);

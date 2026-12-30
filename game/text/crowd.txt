@@ -23,6 +23,3 @@ roar for an encore.
 Pay 3 roar for a certain
 critical on a rival who is
 off balance.
-
-## SURE_CRIT_POOR
-A sure critical costs 3 roar.

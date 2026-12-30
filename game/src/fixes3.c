@@ -4,6 +4,7 @@
 
 #include "rules.h"
 #include "classes.h"
+#include "houses.h"
 #include "bksel.h"
 #include "bmunit.h"
 #include "bm.h"
@@ -77,4 +78,6 @@ void Stats_LeaveOut(void)
         for (y = rows[i][1]; y < rows[i][1] + 2; y++)
             for (x = rows[i][0]; x < rows[i][0] + 8; x++)
                 gUiTmScratchA[TILEMAP_INDEX(x, y)] = gUiTmScratchC[TILEMAP_INDEX(x, y)] = 0;
+
+    Stats_PutOurs(gStatScreen.unit);
 }
