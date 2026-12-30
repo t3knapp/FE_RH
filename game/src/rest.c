@@ -4,6 +4,7 @@
 #include "page.h"
 #include "run.h"
 #include "chants.h"
+#include "houses.h"
 #include "fontgrp.h"
 
 RUN_DATA struct Rest gRest = { 0 };
@@ -47,12 +48,13 @@ enum
     RECRUIT,
     TRAIN,
     PATCH_UP,
+    LET_GO, /* free, and only for a Warlord */
     ACTIONS,
 };
 
 static int Rest_Count(void)
 {
-    return ACTIONS;
+    return gRun.house == HOUSE_WARLORD && Team_Size() > 1 ? ACTIONS : ACTIONS - 1;
 }
 
 static bool SomeoneIsHurt(void)
@@ -68,7 +70,7 @@ static bool SomeoneIsHurt(void)
 
 static void Rest_Row(int row)
 {
-    static CONST_DATA u16 names[ACTIONS] = { MSG_REST_RECRUIT, MSG_REST_TRAIN, MSG_REST_PATCH };
+    static CONST_DATA u16 names[ACTIONS] = { MSG_REST_RECRUIT, MSG_REST_TRAIN, MSG_REST_PATCH, MSG_REST_LET_GO };
 
     if (row == TRAIN && !Train_IsPossible())
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
@@ -96,6 +98,12 @@ static void Rest_About(int row)
         Say(MSG_REST_PATCH_HELP);
         SayLine(1);
         Say(SomeoneIsHurt() ? MSG_REST_PATCH_HURT : MSG_REST_PATCH_FINE);
+        break;
+
+    case LET_GO:
+        Say(MSG_REST_LET_GO_HELP);
+        SayLine(1);
+        Warlord_Say(Team_Size() - 1);
         break;
     }
 }
@@ -135,6 +143,12 @@ static int Rest_Pick(ProcPtr proc, int row)
 {
     if (row == TRAIN && !Train_IsPossible())
         return PAGE_REFUSES;
+
+    if (row == LET_GO)
+    {
+        Recruit_LetGo(proc);
+        return PAGE_STAYS;
+    }
 
     gRest.done |= DONE_ACTION;
 

@@ -1,34 +1,44 @@
 /* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
 
+#include "houses.h"
 #include "page.h"
 #include "pasts.h"
 #include "rest.h"
 #include "road.h"
 #include "bmitem.h"
 
-/* ---------------------------------------------------------------- the house. Only the Warlord has moved in so far */
+/* ---------------------------------------------------------------- the house */
+
+static CONST_DATA struct
+{
+    u16 name, power, burden;
+} sHouses[] = {
+    [HOUSE_WARLORD - 1] = { MSG_HOUSE_WARLORD, MSG_HOUSE_WARLORD_POWER, MSG_HOUSE_WARLORD_BURDEN },
+    [HOUSE_BEASTMASTER - 1] = { MSG_HOUSE_BEASTS, MSG_HOUSE_BEASTS_POWER, MSG_HOUSE_BEASTS_BURDEN },
+    [HOUSE_STANDARD_BEARER - 1] = { MSG_HOUSE_BEARER, MSG_HOUSE_BEARER_POWER, MSG_HOUSE_BEARER_BURDEN },
+};
 
 static int House_Count(void)
 {
-    return 1;
+    return ARRAY_COUNT(sHouses);
 }
 
 static void House_Row(int row)
 {
-    Say(MSG_HOUSE_WARLORD);
+    Say(sHouses[row].name);
 }
 
 static void House_About(int row)
 {
-    Say(MSG_HOUSE_WARLORD_POWER);
+    Say(sHouses[row].power);
     SayLine(1);
     SayColor(TEXT_COLOR_SYSTEM_GRAY);
-    Say(MSG_HOUSE_NO_POWER_YET);
+    Say(sHouses[row].burden);
 }
 
 static int House_Pick(ProcPtr proc, int row)
 {
-    gRun.house = row;
+    gRun.house = row + 1;
     return PAGE_CLOSES;
 }
 
@@ -197,9 +207,12 @@ static void Fighters_About(int row)
 {
     if (row == OFFERS)
     {
-        Say(MSG_FIGHTERS_GO_HELP);
-        SayLine(1);
         Say(MSG_FIGHTERS_BACK_HELP);
+        SayLine(1);
+        if (gRun.house == HOUSE_WARLORD)
+            Warlord_Say(1 + gOffers.count);
+        else
+            Say(MSG_FIGHTERS_GO_HELP);
         return;
     }
 

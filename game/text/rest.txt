@@ -61,6 +61,10 @@ Full health, and nobody is hurt.
 Someone needs it.
 ## REST_PATCH_FINE
 Everyone is fine already.
+## REST_LET_GO
+Let someone go
+## REST_LET_GO_HELP
+Free. You are stronger with fewer.
 ## REST_SLASH
 /
 ## HEALTH_TITLE

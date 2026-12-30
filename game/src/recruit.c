@@ -4,6 +4,7 @@
 #include "rest.h"
 #include "classes.h"
 #include "gear.h"
+#include "houses.h"
 #include "mastery.h"
 #include "page.h"
 #include "pasts.h"
@@ -118,6 +119,8 @@ static void Recruit_About(int row)
     if (!IsRecruit(row))
     {
         Say(MSG_RECRUIT_ENOUGH_HELP);
+        SayLine(1);
+        Warlord_Say(Team_Size());
         return;
     }
 
@@ -149,7 +152,9 @@ static void Recruit_Beside(int row)
     SayItem(unit->items[0]);
 }
 
-SCRATCH_DATA static u8 sPicked = 0;
+#define NOBODY 0xFF
+
+SCRATCH_DATA static u8 sPicked = 0; /* the row of who joins, or NOBODY */
 
 static void Joins(int row)
 {
@@ -205,7 +210,12 @@ static void Leave_Beside(int row)
 static int Leave_Pick(ProcPtr proc, int row)
 {
     Team_Remove(Team_Get(row + 1));
-    Joins(sPicked);
+
+    if (sPicked != NOBODY)
+        Joins(sPicked);
+    else
+        Run_Save();
+
     return PAGE_CLOSES;
 }
 
@@ -322,4 +332,11 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 void Recruit_OpenAgain(ProcPtr parent)
 {
     Page_Open(&sPageRecruit, parent);
+}
+
+void Recruit_LetGo(ProcPtr parent)
+{
+    Recruit_KnowTheTeam();
+    sPicked = NOBODY;
+    Page_Open(&sPageLeave, parent);
 }

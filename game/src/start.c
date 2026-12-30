@@ -1,5 +1,6 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
+#include "houses.h"
 #include "options.h"
 #include "pasts.h"
 #include "run.h"
@@ -30,6 +31,7 @@ static void SkipAhead(void)
     gRun.step = gWantedRun.step;
     gRun.won = gWantedRun.won;
     gRun.stop = gWantedRun.stop;
+    gRun.house = gWantedRun.house;
     Past_OfNoble(gWantedRun.past);
 
     for (i = 0; i < 3; i++)

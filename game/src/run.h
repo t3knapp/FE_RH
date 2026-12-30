@@ -74,7 +74,7 @@ struct Run
     u8 step;  /* STEP_ */
     u8 won;   /* bouts won so far, 0 to 9. After a win, that is also the number of the bout just won */
     u8 stop;  /* which stop of the circuit was picked last. Read it with Road_Here */
-    u8 house;
+    u8 house; /* HOUSE_, houses.h */
     u8 size;  /* how many are on the team, the noble included */
     u8 named; /* PRIZE_ the player named for the big bout, or PRIZE_NONE */
     u8 round1; /* the stops fought in this circuit's first two rounds, to draw the way */
@@ -228,6 +228,7 @@ struct WantedRun
     u8 won;
     u8 stop;
     u8 past; /* who the noble was, PAST_ */
+    u8 house; /* HOUSE_, houses.h */
 };
 
 extern struct WantedRun gWantedRun;

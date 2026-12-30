@@ -135,7 +135,7 @@ class AloneAtTheTop(House):
                     game.wait_for_turn()
                     self.assertEqual(self.noble(), (20, 6, 5, 3))
                 self.win()
-                self.wait_for("REST")
+                self.wait_for("LEVEL")
                 health, power, speed, defense = self.noble()
                 self.assertEqual(health, BASE["health"] + 1, "and one for the level")
                 for now, name in ((power, "attack"), (speed, "speed"), (defense, "defense")):
@@ -169,6 +169,8 @@ class LettingGo(House):
             self.assertEqual(self.team(), left)
         self.assertNotIn("Let someone go", all_rows(game), "nobody is left to go")
         pick(game, "Patch")
+        wait_page(game, "patched")
+        game.press("A", 6)
         self.leave("REST")
         self.assertEqual(seen.count, 3)
 

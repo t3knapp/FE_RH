@@ -2,6 +2,7 @@
    again after an attack. */
 
 #include "powers.h"
+#include "houses.h"
 #include "floor.h"
 #include "relics.h"
 #include "bm.h"
@@ -37,7 +38,7 @@ u8 Old_AttackCommandUsability(const struct MenuItemDef * def, int number);
 
 /* ----------------------------------------------------------------------------------------------- flying */
 
-/* Whoever of the team can let unit fly to a tile beside them, from this number on, or NULL. RELICS.md */
+/* Whoever of the team can let unit fly to a tile around them, from this number on, or NULL. RELICS.md, HOUSES.md */
 static struct Unit * NextGiver(struct Unit * unit, int number)
 {
     int i;
@@ -46,7 +47,8 @@ static struct Unit * NextGiver(struct Unit * unit, int number)
     {
         struct Unit * giver = GetUnit(i);
 
-        if (Is_OnSand(giver) && giver->index != unit->index && Relic_Shares(giver) && Power_Newest(giver) == JOB_WYVERN_LORD)
+        if (Is_OnSand(giver) && giver->index != unit->index
+            && ((Relic_Shares(giver) && Power_Newest(giver) == JOB_WYVERN_LORD) || giver == Bearer_Of(JOB_WYVERN_LORD)))
             return giver;
     }
 
