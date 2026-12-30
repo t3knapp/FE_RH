@@ -19,11 +19,10 @@ struct Feats
     u8 robbed : 1; /* a Rogue knocked something loose */
     u8 raised : 1; /* a Necromancer raised someone */
     u8 mercy : 1;  /* a legendary Bishop got someone up */
-    u8 : 0;
     u8 element : 2; /* ELEMENT_ that a Mage Knight chose */
     u8 extra : 6;   /* health a legendary Druid has beyond full */
     u8 second : 2;  /* ELEMENT_, a legend's other one */
-};
+} __attribute__((packed));
 
 struct Powers
 {
