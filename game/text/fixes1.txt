@@ -1,0 +1,33 @@
+## SUSPEND_ASK
+Stop here for now?
+[Yes]
+
+## SUSPENDED
+Press Start at the title to
+go on with this fight.[A]
+
+## GIVE_UP_HELP
+Drop this fight. The run
+ends, and Start begins a
+new one.
+
+## GIVE_UP_ASK
+Give up? The run ends here.
+[No]
+
+## BOUT_GIVEN_UP
+You walk off the sand.
+The run ends here.[A]
+
+## BOUT_LOST_ALL
+Nobody is left to fight.
+The run ends here.[A]
+
+## NOBLE_ASK
+Pick the noble's weapon.
+
+## BRACED_HALF
+Braced: half
+
+## BRACED_HALF_THEN
+Braced: half, then

@@ -5,7 +5,7 @@ from pathlib import Path
 
 FIRST = 0x1000  # message numbers from here on are ours. The original game ends below it
 WIDEST = 34  # letters that fit in a text box, at a guess. Pictures are the real check
-CODES = {"A": b"\x03", "Left": b"\x09", "Right": b"\x0c", "X": b"\x00"}
+CODES = {"A": b"\x03", "Left": b"\x09", "Right": b"\x0c", "X": b"\x00", "Yes": b"\x18", "No": b"\x19"}
 
 
 def encode(name: str, lines: list[str]) -> bytes:

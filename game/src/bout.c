@@ -18,6 +18,8 @@ RUN_DATA struct Bout gBout = { 0 };
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_Lost[];
 
+void Noble_PicksWeapon(ProcPtr proc);
+
 /* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
 static CONST_DATA u8 sRivalPlan[4] = { 0, 0, 0, 0 };
 
@@ -140,6 +142,12 @@ void Bout_NobodyLeft(void)
     TEXTEND \
     REMA
 
+/* The noble may be among the living, when it is the others who are gone. */
+static void PickLastWords(void)
+{
+    gEventSlots[EVT_SLOT_2] = Bout_IsLost(NULL) ? MSG_BOUT_LOST : MSG_BOUT_LOST_ALL;
+}
+
 /* Runs when a check written in C says yes. */
 #define WHEN(flag, scene, func) \
     _EvtParams2(EVT_LIST_CMD_E, (flag)), (EventListScr)(scene), (EventListScr)(func),
@@ -160,10 +168,21 @@ static CONST_DATA EventListScr Scene_Won[] = {
 
 static CONST_DATA EventListScr Scene_Lost[] = {
     ASMC(Bout_Forget)
-    TIP(MSG_BOUT_LOST)
+    ASMC(PickLastWords)
+    TIP(-1) /* what is in the slot */
     FADI(16)
     MNTS(0)
     ENDA
+};
+
+static CONST_DATA EventListScr Scene_FirstTurn[] = {
+    ASMC(Noble_PicksWeapon)
+    ENDA
+};
+
+static CONST_DATA EventListScr sFirstTurn[] = {
+    TURN(0, Scene_FirstTurn, 1, 1, FACTION_BLUE)
+    END_MAIN
 };
 
 static CONST_DATA EventListScr sNever[] = { END_MAIN };
@@ -177,7 +196,7 @@ static CONST_DATA EventListScr sWhenAnything[] = {
 };
 
 CONST_DATA struct ChapterEventGroup gArenaEvents = {
-    .turnBasedEvents = sNever,
+    .turnBasedEvents = sFirstTurn,
     .characterBasedEvents = sNever,
     .locationBasedEvents = sNever,
     .miscBasedEvents = sWhenAnything,

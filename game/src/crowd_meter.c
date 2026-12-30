@@ -25,6 +25,8 @@ void Old_RestartBattleMap(void);
 #define DARK 15
 #define LIGHT 14
 #define PALE 3
+#define LIVES 7 /* blue */
+#define DIES 12 /* red */
 
 #define HOP_FRAMES 16
 
@@ -70,6 +72,11 @@ static void DrawPlate(int roar)
 
     CpuFill16(DARK * 0x1111, sTiles, sizeof(sTiles));
 
+    /* the hand looks much the same both ways, so the color behind it tells them apart at a glance */
+    for (y = 1; y < 15; y++)
+        for (x = 1; x < 15; x++)
+            Dot(x, y, roar >= ROAR_LIVES ? LIVES : DIES);
+
     for (y = 0; y < 5; y++)
         for (x = 0; x < 15; x++)
             if (sWord[y] >> (14 - x) & 1)
@@ -86,11 +93,24 @@ static void DrawPlate(int roar)
         Digit(20, roar);
 }
 
+/* A window of the game's lies over some of the plate. Half a plate would look like part of the window. */
+static bool IsCovered(void)
+{
+    int x, y;
+
+    for (y = TOP / 8; y < TOP / 8 + 2; y++)
+        for (x = LEFT / 8; x < LEFT / 8 + WIDE; x++)
+            if (gBG0TilemapBuffer[y * 0x20 + x] != 0 || gBG1TilemapBuffer[y * 0x20 + x] != 0)
+                return TRUE;
+
+    return FALSE;
+}
+
 static void Meter_Show(ProcPtr proc)
 {
     int y = TOP;
 
-    if (!gCrowd.watching)
+    if (!gCrowd.watching || IsCovered())
         return;
 
     if (gCrowd.roar + 1 != sShown)

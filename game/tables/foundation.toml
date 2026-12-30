@@ -49,7 +49,8 @@ terrain = "WALL_REGULAR"
 # The noble before any house or class. As strong as LORD in devtools/fightsim/warlord.py, less their weapon.
 [class.Lord]
 slot = 2
-weapons = ["Sword"]
+weapons = ["Sword", "Lance", "Axe", "Bow"]
+moves = { Sword = 3, Lance = 1, Axe = 25, Bow = 38, None = 4 } # stand-ins, docs/ART.md
 hp = 17
 pow = 4
 skl = 4

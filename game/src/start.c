@@ -1,6 +1,6 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
-#include "roar.h"
+#include "options.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "gamecontrol.h"
@@ -18,7 +18,7 @@ static void NewRun(void)
 {
     InitRN(GetGameClock());
     WriteNewGameSave(0, FALSE, 1, 1);
-    gPlaySt.config.disableAutoEndTurns = TRUE; /* with everyone done there may still be roar to spend */
+    Options_Bring();
     CpuFill16(0, run_start, run_end - run_start);
 
     gRecord.runs++;

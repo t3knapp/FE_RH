@@ -2,3 +2,5 @@
 
 [numbers]
 HELD_TILE = 0x1C # beside the roar's plate, where the original keeps drawings of weather
+GRAVE_TILE = 0x1E # the same, with the tile below it
+HEART_TILE = 0x1F
