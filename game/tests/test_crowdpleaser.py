@@ -356,7 +356,7 @@ class TheEnd(Bar):
         game = self.bout(roar=2)
         game.stand("lord", (1, 1))
         self.ends("hit", "miss")
-        self.assertEqual(game.roar, 0)
+        self.assertEqual((game.roar, game.turn), (0, 1), "and not only the turn after it")
         game.screenshot("bar_empty")
 
     def test_b100_so_can_the_turn_itself(self) -> None:
@@ -369,6 +369,7 @@ class TheEnd(Bar):
         rows = game.place("gMarkedRows")
         game.write(rows + 4 * y, (1 << x).to_bytes(4, "little"))
         self.ends("miss", "miss")
+        self.assertEqual((game.roar, game.turn), (0, 1), "and not only the turn after it")
 
     def test_b100_a_new_run_follows(self) -> None:
         game = self.bout(roar=1)
@@ -405,6 +406,20 @@ class TheEnd(Bar):
         self.attack("miss", "hit")
         self.assertEqual(self.bar, 2, "that hit cost nothing")
         self.ends("hit", "miss")
+
+    def test_b100_latona_is_there_when_something_else_held_off_the_first_strike(self) -> None:
+        for other in ("undying", "owes"):
+            with self.subTest(other):
+                game = self.bout(roar=2, lord="STAFF_LATONA")
+                game.set("captain", speed=20)
+                if other == "undying":
+                    game.epithet("kesh", "UNDYING")
+                else:
+                    game.set_state("captain", "owes")
+                self.attack("miss", "miss")
+                self.pass_turn("hit", "miss", "hit")  # theirs, ours and theirs again
+                self.assertEqual(self.bar, 2 - 1, "only the turn")
+                game.close()
 
     def test_b100_latona_saves_it_from_the_turn_too(self) -> None:
         self.bout(roar=2, lord="STAFF_LATONA")
@@ -527,13 +542,36 @@ class Guards(Bar):
                 self.assertEqual(self.aim()[1].damage, 0)
                 game.close()
 
+    def test_b100_staves_that_reach_far_do_too(self) -> None:
+        """With a full bar, and not on whoever is guarded already."""
+        for staff in ("PHYSIC", "FORTIFY"):
+            with self.subTest(staff):
+                game = self.bout()
+                game.write(game.unit_address("orsa") + 0x14, bytes([20]))  # power, for the reach
+                game.carry("orsa", item("STAFF_" + staff))
+                game.walk("orsa", *self.places["orsa"])
+                game.choose("Staff")
+                game.press("A", 30)
+                if staff == "PHYSIC":
+                    game.aim_at("kesh")
+                else:
+                    game.press("A", 30)
+                game.settle()
+                self.assertEqual(self.bar, FULL)
+                self.assertTrue(self.is_guarded("kesh"))
+                self.assertEqual(self.is_guarded("lord"), staff == "FORTIFY")
+                at = game.unit_address("orsa")
+                can = game.call("CanUnitUseItem", at, item("STAFF_" + staff) | 5 << 8)
+                self.assertEqual(can, int(staff == "PHYSIC"), "the noble is left, or nobody")
+                game.close()
+
     def test_b100_a_druids_own_attack_guards_them(self) -> None:
         self.bout()
         self.make("kesh", "Mage", "Druid")
         self.attack("hit", "miss")
         self.assertEqual(self.bar, FULL)
         self.pass_turn("hit", "miss")
-        self.assertIn(self.bar, (FULL - 1, FULL - 3))
+        self.assertEqual(self.bar, FULL - 1)
 
     def test_b100_a_weapon_that_drinks_guards_for_the_next_hit(self) -> None:
         for animations in (False, True):
