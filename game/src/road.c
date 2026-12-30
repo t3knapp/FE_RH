@@ -241,7 +241,7 @@ static void DealCircuit(struct Stop * stops, int circuit)
     for (i = 0; i < STOPS; i++)
         stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);
 
-    stops[STOP_BIG].arena = boss != NULL ? boss->arena : sArenas[Dice_Roll(&dice, COUNT(sArenas))];
+    stops[STOP_BIG].arena = boss != NULL ? boss->arena : ARENA_TROPHY_HALL; /* no road leads there otherwise (B4) */
     stops[STOP_BIG].type = TEAM_BOSS;
     stops[STOP_BIG].danger = 3;
     stops[STOP_BIG].boss = boss != NULL ? boss->boss : BOSS_NONE;

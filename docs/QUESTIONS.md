@@ -90,7 +90,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | How gentle is the very first round? | No blood bout, no danger 2 and no Killers | A run shouldn't end on its first choice | Easy |
 | How many rivals? | Three in bouts 1 and 2, four from bout 3. One more for danger 2 or 3. A blood bout's captain is 15% stronger too | Your sign-off list says three, then four. PATH.md says "one more enemy" | Easy |
 | Rivals' weapons | Iron while they are weak, steel once their numbers allow it | With steel, the first rivals would hit harder than the simulator's | Easy |
-| Who is the boss of circuits 2 and 3? | The Collector too, for now | 4b builds the others | 4b does it |
+| Who is the boss of circuits 2 and 3? | Nobody yet: a strong team with no special rule | No boss may come twice, and 4b builds the others | 4b does it |
 | Someone spared at the end of a bout | Half health at the start of the next, for that bout only. Nothing changes if they are patched up | BREAK.md | Easy |
 | A dead fighter's gear | Goes to the rack of four. What doesn't fit is lost | The rack has four places, and a full one can't ask during the closing words | Some work |
 | The crowd's demand | One a bout: someone down by turn 2, the noble strikes the last blow, or everyone standing draws blood. It pays 2 roar, once | The three of Full Voice, which you liked. No piece had it, and the map must show it | Easy |
@@ -118,7 +118,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Your hands are full and you step on a thrown weapon. Then? | It goes out of the arena | So being there first always counts. Not for what your own people dropped | Easy |
 | You hold several of the crowd's weapons after the win. Which one stays? | You choose the kind | As in BOSSES.md. A gift for 8 roar doesn't count, you keep that | Easy |
 | What if a captain gets caught in one snare after another? | From the second on, it holds them only for the turn they are in | From the demo's boss stages: one Trapper held the Collector for ten turns | Easy |
-| Only the Collector is built so far, and no boss may come twice. Who leads the other two big fights? | An ordinary strong team, "Their best", in any arena | The four others come with piece 4b | Later piece |
+| Only the Collector is built so far, and no boss may come twice. Who leads the other two big fights? | An ordinary strong team, "Their best", also in the Trophy Hall | The four others come with piece 4b | Later piece |
 | Older tests brought a captain down and didn't expect to be asked | Their setup now makes that captain an ordinary rival. What they check is the same | The question holds the game up until you answer | Say so if you want to be asked after all |
 
 ## Join 2
