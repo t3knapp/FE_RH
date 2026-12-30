@@ -2,7 +2,7 @@
 
 2026-12-30. Tyler: "You should be able to miss", and "let's lean on the FE feeling for hit and miss % to start". Every simulation before this had a graze, half damage on a bad roll. What moves now that a miss does nothing? From `python3 mastery.py --rule misses` and `python3 bosses.py --rule misses` in `devtools/fightsim`.
 
-**The rule:** the weapon's hit, plus twice the attacker's skill, minus twice the target's speed, 15 more for the winning weapon of the triangle and 15 less for the losing one. Kept between 0 and 100, and rolled the game's way, as the average of two numbers. Steel sword 75, lance and bow 70, axe 65, magic 90 (Fire). Someone off balance, held or frozen can't be missed, which is Claude's proposal.
+**The rule:** the weapon's hit, plus twice the attacker's skill, minus twice the target's speed, 15 more for the winning weapon of the triangle and 15 less for the losing one. Kept between 0 and 100, and rolled the game's way, as the average of two numbers. Steel sword 75, lance and bow 70, axe 65, magic 90 (Fire). Someone off balance, held or frozen can't be missed. This is B81 in [DESIGN.md](../DESIGN.md).
 
 ## What it feels like
 
@@ -29,7 +29,7 @@
 
 **Everything about mastery holds.** Don't read the 5 points between the columns as "misses are easier": the rivals were tuned again in between, and tuning is only good to a few points.
 
-**Always hitting someone off balance makes no difference to a run:** 48% finish either way (0 ±6). Choose it by feel. With it, a setup always pays off. Without it, a paid critical can miss, and 3 roar are gone.
+**Always hitting someone off balance makes no difference to a run:** 48% finish either way (0 ±6). So the rule in the design costs nothing: a setup always pays off. Without it, a paid critical could miss, and 3 roar would be gone.
 
 ## The perks
 
