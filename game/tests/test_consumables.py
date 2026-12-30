@@ -222,7 +222,12 @@ class Protection(Items):
         return fight
 
     def test_nobody_shoots_or_casts_out_of_smoke(self) -> None:
-        for weapon, at in (("BOW_STEEL", (6, 8)), ("ANIMA_FIRE", (6, 8)), ("ANIMA_FIRE", (5, 8)), ("LANCE_JAVELIN", (6, 8))):
+        for weapon, at in (
+            ("BOW_STEEL", (6, 8)),
+            ("ANIMA_FIRE", (6, 8)),
+            ("ANIMA_FIRE", (5, 8)),
+            ("LANCE_JAVELIN", (6, 8)),
+        ):
             with self.subTest(weapon, at=at):
                 self.smoke(weapon, at)
                 self.assertNotIn("Attack", self.commands("wick"))

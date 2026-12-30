@@ -192,6 +192,21 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 3d Consumables and charms
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What do Lead Sandals and Butcher's Hook do now that nobody can be shoved? | They stay out. Neither was among the 45 items | The fourteen charms cover what they were for, and only four item places are left | Some work: an effect and an item place each |
+| Does trading places cost the action? (B99) | Yes. With a Long Tether it doesn't, once a turn, and only if you haven't walked | Rescue cost an action too. The Tether would be a walk of three tiles on top of a walk | Easy |
+| Does a Firebomb or a Powder Keg burn our own? | Yes, everyone in the red tiles, and whoever threw it if they stand too close | "Everyone beside them burns." You see the red tiles before you throw | Easy: one line |
+| When does the Rabbit's Foot hop? | On the rivals' turn, after the whole exchange, to the free tile with the fewest rivals beside it. Never onto a tile that is marked for something to land on | It is an escape. On your own turn it would only get in the way | Easy |
+| What does the Red Ribbon do for a critical you paid for? | Nothing | Else it hands back part of what an encore cost, as with the Bouquet | Easy |
+| Does the Broken Chain's defense work against magic? | No, only against weapons | The page says defense | Easy: one line |
+| How often can the Spare Hand be used in one turn? | Once a fight, and after it no second staff, trick or item that turn. Attack, trade places or Brace | "Still attack" is the point of it. Two heals in a turn would be another charm | Easy |
+| What does smoke stop? | Bows, magic and thrown weapons, into and out of the nine tiles. Staves, enchantments and curses: staves and enchantments for friends still work, curses don't | "Nobody can shoot or cast", but healing your own in there seemed fair | Easy |
+| When is a Bouquet used up? | By the next one felled without a critical you paid for, or when the turn ends | A critical you paid for pays nothing extra, and it would be mean to lose the flowers to it | Easy |
+| Who is offered a Tall Plume or a Grave Candle? | Only a team with a class that helps those beside it, or that raises the dead | You are only offered what someone can use. So the pack Grave Goods is rare without a Necromancer, a Bishop or a dark mage, and its test has a dark mage on the team now | Easy: a list of classes |
+| What can the reward "a charm" hold? | Three of all fourteen, whatever is unlocked | What unlocks when is piece 5a | Piece 5a |
+| May the bigger shop's fourth thing be any consumable? | Yes, by the same odds as the kits. It was always an Elixir, as a stand-in, and the test that said so now asks for any consumable at its price | B53 says consumables | Easy |
+
 ## 3e Pasts, Chants, epithets, mastery
 
 | Question | What we chose | Why | To change it |

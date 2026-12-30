@@ -384,4 +384,3 @@ class Between(unittest.TestCase):
             game.call("Gear_Tidy")  # type: ignore[attr-defined]
             held = sum(one[0] != 0 for one in game.unit("lord").items)
             self.assertEqual((held, len(rack(game))), (kept, 4 - kept))
-

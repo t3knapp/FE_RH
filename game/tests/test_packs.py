@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 from fighting import Fight
-from game import TITLE, symbol
 from resting import Rest, all_rows, find_stop, item, pick, rack, wait_page, wait_past
+
+from game import TITLE, symbol
 
 HERE = Path(__file__).parent
 RANKS = 0x28
@@ -130,7 +131,7 @@ class Packs(unittest.TestCase):
 
 class Rolling(Packs):
     def test_b97_three_packs_with_two_or_three_things_of_their_own(self) -> None:
-        game = self.offers((SWORD,), (AXE, BOW), (ANIMA, STAFF))
+        game = self.offers((SWORD,), (AXE, BOW), (ANIMA, DARK, STAFF))  # nobody raises the dead: no Grave Candle
         seen: Counter[str] = Counter()
         third = 0
         for seed in range(120):
