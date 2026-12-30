@@ -86,7 +86,7 @@ class OnTheMap(RunTest):
             game.press("R", 12)
         self.assertEqual(self.road().at, BIG)
         game.screenshot(f"road_{name}")
-        said = struct.unpack("<2H", game.read(game.place("gRoadMap") + 184, 4))
+        said = struct.unpack("<2H", game.read(game.place("gRoadMap") + 192, 4))
         return [next(name for name, n in names()["messages"].items() if n == words) for words in said]
 
     def test_b73_the_map_says_who_and_their_rule_from_the_first_day(self) -> None:

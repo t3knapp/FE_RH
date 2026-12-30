@@ -95,7 +95,7 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
     { PID_RIVAL_BLADE, JOB_BLADE, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -1, -1, 2, -1, 1, 0 } },
     { PID_RIVAL_BRUTE, JOB_CRUSHER, ITEM_AXE_IRON, ITEM_AXE_STEEL, 8, 11, { 2, 2, -1, 0, -1, 0 } },
     { PID_RIVAL, JOB_SPEAR, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, 7, 10, { 0, 0, 0, 1, 0, 0 } },
-    { PID_RIVAL_GUARD, JOB_SHIELD, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, 7, 10, { 4, 0, -2, 3, -1, -1 } },
+    { PID_RIVAL_GUARD, JOB_SHIELD, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, 7, 10, { 4, 0, -2, 3, -1, -3 } },
     { PID_RIVAL_ARCHER, JOB_ARCHER, ITEM_BOW_IRON, ITEM_BOW_STEEL, 6, 9, { -3, 0, 0, -1, 1, 0 } },
     { PID_RIVAL_CASTER, JOB_MAGE, ITEM_TRAINING_ANIMA, ITEM_ANIMA_FIRE, 5, 8, { -4, -1, 0, -2, 0, 3 } },
     { PID_RIVAL_RUNNER, JOB_TRAPPER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -3, -2, 3, -1, 0, 0 } },
@@ -432,7 +432,7 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, const struct Mak
     for (i = 0; i < 5; i++)
         n[i] = (row[i] * strength + 50) / 100 + kind->shape[i];
 
-    n[5] = (row[3] * strength + 50) / 100 / 3 + kind->shape[5];
+    n[5] = RESISTANCE((row[3] * strength + 50) / 100) + kind->shape[5];
 
     if (making->type == TEAM_KILLERS) /* thin, and out for a critical, which goes by skill */
     {
@@ -664,7 +664,7 @@ void Road_FillBoss(struct Muster * muster, int place, int person, int job, int i
     spawn->stats[2] = Clamp(n[4], 31);
     spawn->stats[3] = Clamp(n[2], 31);
     spawn->stats[4] = Clamp(n[3], 31);
-    spawn->stats[5] = Clamp(n[3] / 3, 31);
+    spawn->stats[5] = Clamp(RESISTANCE(n[3]), 31);
 }
 
 /* The Old Champion's own people go with their weapon: shots behind bows and magic, walls behind lances */

@@ -78,7 +78,7 @@ class WholeDays(Days):
             super().on(seen)
 
     def rest_with(self, seen: Page, row: int) -> None:
-        if row == 1 and seen.at in (1, 2) and "Everyone had" in seen.about[0]:
+        if row == 1 and (seen.at == 2 or (seen.at == 1 and "Everyone had" in seen.about[0])):
             row = 2
         if row == seen.at:
             self.game.press("A", 8)

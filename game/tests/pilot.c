@@ -129,12 +129,15 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
 {
     int x, y, i, best = -0x7FFFFFFF;
 
+    plan->x = unit->xPos;
+    plan->y = unit->yPos;
+
     for (y = 0; y < gBmMapSize.y; y++)
         for (x = 0; x < gBmMapSize.x; x++)
         {
             int worth, nearest = 0xFF;
 
-            if (!Rival_CanStopAt(unit, x, y) || IS_MARKED(x, y))
+            if (!Rival_CanStopAt(unit, x, y))
                 continue;
 
             for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
@@ -142,6 +145,8 @@ static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
                     nearest = RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y);
 
             worth = -Pilot_Risk(unit, x, y, TRUE) - nearest * A_STEP_AWAY;
+            if (IS_MARKED(x, y)) /* only if there is nowhere else */
+                worth -= 4 * LOSING_THE_NOBLE;
 
             if (worth > best)
             {

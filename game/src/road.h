@@ -73,6 +73,7 @@ void Start_Chant(ProcPtr proc);  /* chants_page.c */
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */
 #define STURDY_HEALTH(n) (((n) * RIVAL_HEALTH + 50) / 100)
 #define STURDY_ATTACK(n) (((n) * RIVAL_ATTACK + 50) / 100)
+#define RESISTANCE(defense) ((defense) * 2 / 3) /* of a rival. Any less, and magic hits them for twice what a blade does */
 /* For whoever listens to muster: makes a rival a boss, with the numbers of a captain of that bout and what their
    weapon does taken off. Without dice. */
 void Road_FillBoss(struct Muster * muster, int place, int person, int job, int item, int might);

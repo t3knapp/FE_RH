@@ -7,7 +7,7 @@ from keeping import BeastFight
 from resting import Page, page, too_long
 from test_moving import Moving, ring
 from test_run import RunTest
-from test_teams import RoadTest
+from test_teams import SPAWN, RoadTest
 
 from game import CHARACTER, HOUSES, TITLE, UNIT, names, symbol
 
@@ -230,6 +230,26 @@ class CaptainsAndTheBar(RoadTest):
                 game.write(game.place("gBar") + 1, bytes([left]))
                 game.call("Bar_BoutBegins")
                 self.assertEqual(game.read(game.place("gCrowd"), 1)[0], begins)
+
+
+class Resistance(RoadTest):
+    """Magic went through everyone's defense for twice what a blade did. The rivals' numbers, over many roads."""
+
+    def test_b55_plain_rivals_resist_two_thirds_of_what_they_turn_aside_and_guards_little(self) -> None:
+        met = set()
+        for seed in range(1, 7):
+            for bout in (2, 5, 8):
+                for place in range(6):
+                    team = self.ask(seed, bout, place)
+                    for i, rival in enumerate(team.rivals):
+                        defense, resistance = team.raw[i * SPAWN + 10 :][:2]
+                        with self.subTest(rival=rival, bout=bout):
+                            if rival.who == "rival":
+                                self.assertAlmostEqual(resistance, (defense - 1) * 2 / 3, delta=1)
+                            elif rival.who == "rival_guard":
+                                self.assertLessEqual(resistance, defense / 2)
+                        met.add(rival.who)
+        self.assertLessEqual({"rival", "rival_guard"}, met)
 
 
 if __name__ == "__main__":
