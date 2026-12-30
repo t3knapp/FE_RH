@@ -7,7 +7,7 @@ until a test says so.
 import json
 import unittest
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 from fighting import Fight, Side
 
@@ -940,7 +940,7 @@ class Shared(Powers):
         self.assertEqual(self.spot("wick", (5, 1)), 4)
 
     def test_b96_one_extra_action_a_turn_for_the_whole_team(self) -> None:
-        places = {"wick": (3, 4), "vey": (3, 6), "moth": (2, 5)}
+        places: dict[str, Any] = {"wick": (3, 4), "vey": (3, 6), "moth": (2, 5)}
         for first, second in (("wick", "vey"), ("moth", "vey"), ("wick", "moth")):
             with self.subTest(first=first, second=second):
                 game = self.begin(**places, rival=(4, 4), rival_brute=(4, 6), rival_blade=(12, 2))
