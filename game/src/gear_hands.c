@@ -21,7 +21,7 @@ static void SayStat(int message, int number)
 
 void Gear_SayRule(int item)
 {
-    int message = GetItemUseDescId(item);
+    int message = GetItemDescId(item);
 
     Say(message);
     SayLine(1);

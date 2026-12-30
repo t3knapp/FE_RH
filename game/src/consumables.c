@@ -294,7 +294,6 @@ static u8 Pick_Done(ProcPtr proc, struct SelectTarget * target)
     gActionData.xOther = target->x;
     gActionData.yOther = target->y;
     UseIt();
-    HideMoveRangeGraphics();
 
     return TARGETSELECTION_ACTION_ENDFAST | TARGETSELECTION_ACTION_END | TARGETSELECTION_ACTION_SE_6A | TARGETSELECTION_ACTION_CLEARBGS;
 }
@@ -327,8 +326,17 @@ static u8 Throw_LookAt(ProcPtr proc, struct SelectTarget * target)
     return 0;
 }
 
+/* The game takes only blue tiles away by itself */
+static void Throw_Over(ProcPtr proc)
+{
+    HideMoveRangeGraphics();
+    BG_Fill(gBG2TilemapBuffer, 0);
+    BG_EnableSyncByMask(BG2_SYNC_BIT);
+    SubtitleMapSelect_End(proc);
+}
+
 static CONST_DATA struct SelectInfo sThrow = {
-    .onEnd = SubtitleMapSelect_End,
+    .onEnd = Throw_Over,
     .onSwitchIn = Throw_LookAt,
     .onSelect = Pick_Done,
     .onCancel = GenericSelection_BackToUM,
@@ -416,15 +424,37 @@ void Items_Choose(struct Unit * unit, int item)
         Ask(&sThrow, MSG_ASK_THROW);
         break;
 
-    case ITEM_WHETSTONE:
-        ResetTextFont();
-        StartSubtitleHelp(StartOrphanMenu(&sStoneMenu), GetStringFromIndex(MSG_ASK_WHETSTONE));
-        break;
-
     default:
         UseIt();
         break;
     }
+}
+
+/* The word Use, as in the original (ItemSubMenu_UseItem). It closes every menu, so the Whetstone's opens after that. */
+u8 Items_PickUse(struct MenuProc * menu, struct MenuItemProc * row)
+{
+    int item = gActiveUnit->items[gActionData.itemSlotIndex];
+
+    if (row->availability == MENU_DISABLED)
+    {
+        MenuFrozenHelpBox(menu, GetItemCantUseMsgid(gActiveUnit, item));
+        return MENU_ACT_SND6B;
+    }
+
+    ClearBg0Bg1();
+
+    if (ITEM_INDEX(item) != ITEM_WHETSTONE)
+        DoItemUse(gActiveUnit, item);
+
+    PlaySoundEffect(SONG_SE_SYS_WINDOW_SELECT1);
+    SetTextFont(NULL);
+    ResetTextFont();
+    EndAllMenus();
+
+    if (ITEM_INDEX(item) == ITEM_WHETSTONE)
+        StartSubtitleHelp(StartOrphanMenu(&sStoneMenu), GetStringFromIndex(MSG_ASK_WHETSTONE));
+
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_ENDFACE;
 }
 
 /* ---------------------------------------------------------------- doing it */

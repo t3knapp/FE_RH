@@ -6,6 +6,7 @@ listen blow Doses_StopCrit 92 # behind whatever gives a better chance
 listen strike Doses_SeeStrike
 wrap CanUnitUseItem Items_CanUse
 wrap GetItemCantUseMsgid Items_WhyNot
+replace ItemSubMenu_UseItem Items_PickUse
 wrap DoItemUse Items_Choose
 wrap ActionStaffDoorChestUseItem Items_Use
 
