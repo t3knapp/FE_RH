@@ -1,5 +1,5 @@
 """What the last playtest of version 1 found (docs/playtests/version-1.md), in the real game.
-B3, B6, B8, B12, B28, B33, B36, B40, B48, B53, B55, B63, B77, B80 and B94."""
+B3, B6, B8, B12, B28, B33, B36, B40, B48, B53, B55, B63, B77, B80, B94 and B97."""
 
 import struct
 import unittest
@@ -13,6 +13,7 @@ from saving import Record, bits
 from test_favorite import Stage
 from test_hall import Winners
 from test_loot import IRON_LANCE, STEEL_AXE, STEEL_SWORD, Loot
+from test_packs import MIXED, NAMES, Offers
 from test_teams import InTheBout
 
 from game import TITLE, Game, constant, names, symbol
@@ -463,6 +464,20 @@ class NothingTwice(unittest.TestCase):
                     game.start_run(seed, "CHANT", 0, house=house)
                     rows = wait_page(game).rows
                     self.assertEqual((len(rows), len(set(rows))), (3, 3))
+
+    def test_b97_odds_and_ends_are_two_weapons(self) -> None:
+        """And never the same one twice, also for people who can only use light magic"""
+        game = Offers()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(1, "REWARD", 3)
+        wait_page(game)
+        for who in ("lord", "orsa", "kesh"):
+            game.write(game.unit_address(who) + 0x28, bytes([0, 0, 0, 0, 0, 0, 1, 0]))
+        found = [pack.things for seed in range(1, 30) for pack in game.roll(seed, 3) if pack.name == NAMES[MIXED]]
+        self.assertGreater(len(found), 5)
+        for things in found:
+            self.assertEqual(len({thing for thing, _ in things}), 2, things)
 
     def test_b53_the_shop_never_has_the_same_weapon_twice(self) -> None:
         """Even for people who can only use swords, and those only badly"""
