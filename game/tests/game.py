@@ -13,6 +13,7 @@ import unittest
 from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Self
 
 HERE = Path(__file__).resolve().parent.parent
 BUILD = HERE / "build"
@@ -76,7 +77,7 @@ class Game:
         self.process = subprocess.Popen([harness, ROM], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
     @classmethod
-    def start(cls, fight: str = "first", animations: bool = False) -> "Game":
+    def start(cls, fight: str = "first", animations: bool = False) -> Self:
         game = cls()
         game.wait(TITLE)
         game.new_run(fight, animations)
@@ -108,7 +109,7 @@ class Game:
         self.process.stdout.close()
         self.process.wait()
 
-    def __enter__(self) -> "Game":
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, *_: object) -> None:

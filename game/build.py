@@ -145,6 +145,9 @@ def main() -> None:
     tables.write(rom, symbols, table, message)
     arenas.write(rom, symbols, ours, arena, table, message, text, decomp)
     plug_in(rom, symbols, ours, plugs)
+    for name in text:
+        if name.startswith("GAME_"):  # ours takes the place of a message of the game's
+            rom.write_u32(symbols["gMsgTable"].address + 4 * int(name[5:], 16), message[name])
     rom.write(symbols["gDefeatTalkList"].address, b"\xff\xff")  # nobody has last words from the original story
 
     data = bytes(rom.data)
