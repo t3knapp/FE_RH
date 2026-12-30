@@ -16,6 +16,7 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | Should a new version of the game carry on a suspended fight? | No. The fight is dropped, unlocks stay | A changed version could misread the old numbers | Some work, for each version |
 | The original shows a chapter title for eight seconds | Skipped. A bout fades straight in | Runs are short and start often. Titles are pictures, so each arena would need one | Easy to bring back, with art |
 | Does your turn end by itself once everyone has acted? | No. You choose End | With everyone done, you may still want to buy an encore | Easy: one line, and it is in the options menu |
+| The review's second look found one problem only half fixed. `CLAUDE.md` says to stop and ask you then | Fixed it and went on | The cause was clear, one word fixed it, and you said to go with my gut | Say so if you want to be asked after all |
 
 ## 1a Fight rules
 

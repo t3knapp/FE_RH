@@ -116,7 +116,7 @@ s8 Bout_IsLost(struct EventInfo * info)
 void Bout_NobodyLeft(void)
 {
     SetFlag(EVFLAG_GAMEOVER);
-    EventEngine_Create((u16 *) Scene_Lost, EV_EXEC_GAMEPLAY);
+    EventEngine_Create((u16 *) Scene_Lost, EV_EXEC_CUTSCENE);
 }
 
 #define TIP(msg) \
