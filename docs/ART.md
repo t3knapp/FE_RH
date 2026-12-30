@@ -253,3 +253,15 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The page before the first run | Five lines of text | An opening of its own, with a picture of the arena |
 | A captain who kneels | Their usual figure on the map | A kneeling one |
 | Beasts in the item window | No portrait | One for each kind of beast |
+
+## Colors of our own art
+
+A map can have 5 sets of 15 colors, and each block of 8 by 8 dots uses one set. Whoever draws something on the map notes its colors here.
+
+**The arena, a first look (2026-12-30, not in the game yet).** 17 colors. They took 3 of the 5 sets on a test build of the Colonnade, with stripes and traps on the sand but without rubble.
+
+| What | Colors |
+|---|---|
+| Sand | `e8d8a0` `e0c890` `d0b878` `b89860` `987848` |
+| Stone, pillars and walls | `f0e8d0` `c8b8a0` `a08878` `685850` `382830` |
+| Crowd and cloth | `e0b088` `a87850` `b89048` `704830` `a85040` `703038` `788078`, and the stone colors |
