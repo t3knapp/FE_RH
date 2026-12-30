@@ -11,6 +11,7 @@
 struct Page
 {
     u16 title; /* MSG_ */
+    void (*sayTitle)(void); /* instead, if it isn't always the same. May be NULL */
     u8 side;   /* TRUE if the box at the side is wanted. The list is narrower then */
     int (*count)(void);
     void (*row)(int row);   /* says one row */
@@ -42,9 +43,12 @@ void Page_GoTo(int row);
 int Page_CloseAlways(ProcPtr proc);
 
 void SayLine(int line);
-void SayColor(int color); /* TEXT_COLOR_SYSTEM_ */
+/* TEXT_COLOR_SYSTEM_, or red for relics. A line with red can't have green in it too: they share their place. */
+#define COLOR_RELIC 0x80
+void SayColor(int color);
 void SayAt(int x);        /* go on this many dots from the left */
 void Say(int message);    /* its first line */
+void SaySecond(int message);
 void SayNumber(int number);
 void SayItem(int item);  /* its picture, if at the start of a row, and its name */
 void SayPrice(int coins); /* at the end of a row */

@@ -3,6 +3,7 @@
 
 #include "rest.h"
 #include "gear.h"
+#include "packs.h"
 #include "page.h"
 #include "run.h"
 #include "bmitem.h"
@@ -10,7 +11,7 @@
 
 #define OFFERS ARRAY_COUNT(gRest.offers)
 
-/* ---------------------------------------------------------------- three offers of gear */
+/* ---------------------------------------------------------------- three offers of consumables */
 
 /* Rolls go by the fight. A dangerous one rolls as if it were a fight later, and an elite one two. */
 static int RollAs(void)
@@ -40,11 +41,7 @@ static void RollGear(void)
     for (i = 0; i < OFFERS; i++)
     {
         /* Consumables always has a Vulnerary. The other half is a weapon until piece 3d */
-        if (Prize() == PRIZE_CONSUMABLES)
-            gRest.offers[i][0] = MakeNewItem(ITEM_VULNERARY);
-        else
-            gRest.offers[i][0] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
-
+        gRest.offers[i][0] = MakeNewItem(ITEM_VULNERARY);
         gRest.offers[i][1] = taken[count++] = Gear_RollWeapon(Gear_RollTier(RollAs()), NULL, taken, count);
     }
 }
@@ -54,26 +51,11 @@ static int Offers_Count(void)
     return OFFERS;
 }
 
-static CONST_DATA u8 sTierColors[] = {
-    [TIER_NONE] = TEXT_COLOR_SYSTEM_WHITE,
-    [TIER_COMMON] = TEXT_COLOR_SYSTEM_WHITE,
-    [TIER_UNCOMMON] = TEXT_COLOR_SYSTEM_GREEN,
-    [TIER_RARE] = TEXT_COLOR_SYSTEM_BLUE,
-    [TIER_LEGENDARY] = TEXT_COLOR_SYSTEM_GOLD,
-};
-
-static void SayInItsColor(int item)
-{
-    SayColor(sTierColors[Gear_TierOf(item)]);
-    SayItem(item);
-    SayColor(TEXT_COLOR_SYSTEM_WHITE);
-}
-
 static void Gear_Row(int row)
 {
-    SayInItsColor(gRest.offers[row][0]);
+    Gear_SayInItsColor(gRest.offers[row][0]);
     Say(MSG_REWARD_AND);
-    SayInItsColor(gRest.offers[row][1]);
+    Gear_SayInItsColor(gRest.offers[row][1]);
 }
 
 /* How hard it hits, and who could use it */
@@ -204,6 +186,8 @@ void Reward_Open(ProcPtr parent)
     }
     else if (Prize() == PRIZE_TRAINING && Train_IsPossible())
         Page_Open(&sPageLessons, parent);
+    else if (Prize() != PRIZE_CONSUMABLES)
+        Packs_Open(RollAs(), Prize() == PRIZE_ELITE_PACK, parent);
     else
     {
         if (gRest.offers[0][0] == 0)

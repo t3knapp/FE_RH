@@ -48,6 +48,11 @@
 #define LINE_ABOUT (LINE_ROWS + ROWS)
 #define LINE_SIDE (LINE_ABOUT + ABOUT_LINES)
 #define LETTERS 48
+#define NEW_LINE 1 /* in the words of the game */
+
+/* The game's text has no red. Lines with a relic in them use these colors: the usual ones, with red for green. */
+#define RED_COLORS 8
+#define GREEN_AT 13 /* three shades */
 
 struct PageSeen
 {
@@ -59,6 +64,7 @@ struct PageSeen
 SCRATCH_DATA struct PageSeen gPageSeen = { 0 };
 SCRATCH_DATA static struct Text sTexts[LINES] = { 0 };
 SCRATCH_DATA static u8 sLine = 0, sFirstLine = 0, sColor = 0, sStartAt = 0, sGoTo = 0;
+SCRATCH_DATA static u16 sRedLines = 0;
 
 struct PageProc
 {
@@ -115,7 +121,10 @@ void SayLine(int line)
 
 void SayColor(int color)
 {
-    sColor = color;
+    if (color == COLOR_RELIC)
+        sRedLines |= 1 << sLine;
+
+    sColor = color == COLOR_RELIC ? TEXT_COLOR_SYSTEM_GREEN : color;
 }
 
 void SayAt(int x)
@@ -138,6 +147,17 @@ static char * Digits(int number, char * end)
     while ((number /= 10) != 0);
 
     return end;
+}
+
+void SaySecond(int message)
+{
+    const char * words = GetStringFromIndex(message);
+
+    while (*words != 0 && *words != NEW_LINE)
+        words++;
+
+    if (*words != 0)
+        SayWords(words + 1);
 }
 
 void SayNumber(int number)
@@ -181,6 +201,35 @@ void SayFace(struct Unit * unit)
 
 /* ---------------------------------------------------------------- the screen */
 
+/* Lightest first */
+static CONST_DATA u16 sReds[] = { RGB(31, 13, 11), RGB(25, 7, 7), RGB(14, 5, 6) };
+
+static void MixRed(void)
+{
+    int i;
+
+    for (i = 0; i < 16; i++)
+        PAL_BG_COLOR(RED_COLORS, i) = PAL_BG_COLOR(0, i);
+    for (i = 0; i < ARRAY_COUNT(sReds); i++)
+        PAL_BG_COLOR(RED_COLORS, GREEN_AT + i) = sReds[i];
+
+    EnablePaletteSync();
+}
+
+/* Text gets its colors from its tiles */
+static void PaintRed(void)
+{
+    int line, i;
+
+    for (line = 0; line < LINES; line++)
+        if (sRedLines & (1 << line))
+            for (i = 0; i < sTexts[line].tile_width; i++)
+            {
+                LinePlace(line)[i] = (LinePlace(line)[i] & 0x0FFF) | OAM2_PAL(RED_COLORS);
+                LinePlace(line)[0x20 + i] = (LinePlace(line)[0x20 + i] & 0x0FFF) | OAM2_PAL(RED_COLORS);
+            }
+}
+
 static void SetUpScreen(void)
 {
     SetupBackgrounds(0);
@@ -197,6 +246,7 @@ static void SetUpScreen(void)
     LoadObjUIGfx();
     LoadIconPalettes(4);
     UnpackUiVArrowGfx(ARROW_TILE, ARROW_COLORS);
+    MixRed();
 }
 
 static void MakeTexts(void)
@@ -233,6 +283,7 @@ static void DrawAll(struct PageProc * proc)
         proc->top = gPageSeen.count > ROWS ? gPageSeen.count - ROWS : 0;
 
     CpuFill16(0, gPageSeen.lines, sizeof(gPageSeen.lines));
+    sRedLines = 0;
     gPageSeen.at = proc->at;
     gPageSeen.top = proc->top;
 
@@ -246,7 +297,10 @@ static void DrawAll(struct PageProc * proc)
     DrawUiFrame2(0, ABOUT_TOP, LIST_WIDE, ABOUT_HIGH, 0);
 
     StartLine(LINE_TITLE);
-    Say(page->title);
+    if (page->sayTitle != NULL)
+        page->sayTitle();
+    else
+        Say(page->title);
     PutText(&sTexts[LINE_TITLE], LinePlace(LINE_TITLE));
 
     coins = gRun.coins;
@@ -275,6 +329,7 @@ static void DrawAll(struct PageProc * proc)
         page->beside(proc->at);
     }
 
+    PaintRed();
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
 
