@@ -21,7 +21,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 
 *Early arena sketches. Not every arena or rule in them is in version 1.*
 
-## Where to look
+## Directory
 
 | | |
 |---|---|
@@ -29,19 +29,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 | [Arena pages](docs/arena/) | One page per system: the crowd, fights, houses, classes, items, bosses |
 | [Progress](docs/PROGRESS.md) | What is done and what comes next |
 | [Decisions](docs/DECISIONS.md) | What was decided, when and why |
-| [Fight simulator](devtools/fightsim/) | Plays thousands of fights to test balance, with [reports](docs/devtools/) |
 | [Sacred Stones library](docs/library/) | Stats and rules of the original game, for reference |
-
-## Try the simulator
-
-It needs Python 3.11 or newer and nothing else.
-
-```
-cd devtools/fightsim
-python3 encore.py
-```
-
-This plays 5,000 random fights under a few versions of one rule and compares them. The [simulator's readme](devtools/fightsim/README.md) lists everything else it can do.
 
 ## A fan project
 
