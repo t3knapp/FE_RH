@@ -20,6 +20,19 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 1a Fight rules
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| If the first strike throws someone off balance, do they still hit back in that same exchange? | Yes. They can't from the next attack on | The design says it starts once the exchange is over. In the demo they could not answer | Easy, but it makes the winning weapon much safer to attack with |
+| Does the triangle also change damage by 1, as in the original? | No, only the chance to hit, by 15 | The design names only the chance. The triangle already throws people off balance | Easy: one line |
+| How many strikes when hitting back? | Always one, also with a brave weapon or for someone much faster | "Everyone hits back once a turn", and the design gives the second strike to the attacker | Easy |
+| When does a lost balance end, for someone who acts without walking? | It ends too | Standing still and swinging would otherwise be worse than one step to the side | Easy |
+| Does a hit for 0 damage throw someone off balance? | Yes, any hit that lands | Good footing against heavy armor is what makes armor beatable | Easy: one line |
+| What happened to Wait? | It is Brace now, in the same place. After an attack nobody braces | Bracing costs nothing, so a plain Wait next to it would be a trap for beginners | Easy: a separate command |
+| Does a critical on someone who braces get halved? | Yes: doubled, then halved | "The next hit does half", with no exceptions to learn | Easy |
+| Luck, weapon weight, supports, weapon rank bonuses, and cover from terrain against being hit | They change nothing in a fight. Terrain that adds defense still does | The chance to hit in the design has none of them | Easy, one line each |
+| Experience for fighting | Off. Weapon ranks don't grow either | Levels come from winning bouts, and mastery has its own rules | Easy |
+| The forecast has room for one strike. What if the second is different? | A line below shows it: damage, chance to hit, critical. The large forecast (an option) has no room, so it only shows the first | A braced target takes half once, then full | Easy to drop |
+
 ## 1b The crowd
 
 | Question | What we chose | Why | To change it |

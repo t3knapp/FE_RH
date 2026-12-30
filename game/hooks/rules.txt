@@ -12,3 +12,8 @@ replace EffectWait Rules_Brace
 replace CanUnitUseWeapon Rules_CanUse
 wrap ApplyUnitAction Rules_Act
 wrap CpPerform_PerformAction Rules_RivalActs
+
+# rules_show.c
+wrap PutUnitSpriteIconsOam Rules_PutMarks
+wrap BattleForecast_Init Rules_ForecastStarts
+wrap BattleForecast_LoopDisplay Rules_ForecastShows

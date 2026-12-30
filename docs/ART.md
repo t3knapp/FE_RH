@@ -20,6 +20,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 1a Fight rules
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Off balance, over a fighter on the map | The original's berserk mark, a turning yellow ring | Stars or a wobble that says "about to fall" |
+| Bracing | The blue gem the original puts on someone to protect | A small shield |
+| Disarmed | The original's silence mark, a red cross | A dropped or broken weapon |
+| The same three in the battle picture | Nothing shows there | Maybe a pose or a mark |
+
 ## 1b The crowd
 
 | What | Stand-in now | What it needs |

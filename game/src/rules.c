@@ -6,7 +6,7 @@
 
    The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
 
-#include "fight.h"
+#include "rules.h"
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -24,6 +24,7 @@
 SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
 SCRATCH_DATA static u8 sStrikeCount = 0;
 SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
+SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
 SCRATCH_DATA static u8 sUnbalanced[2] = { 0 }; /* actor, target: off balance once the exchange is over */
 
 void Old_BattleApplyGameStateUpdates(void);
@@ -186,6 +187,12 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 
     if (from == &gBattleTarget)
         gBattleHitIterator->info |= BATTLE_HIT_INFO_RETALIATION;
+    else if (++gSecondStrike.count == 2)
+    {
+        gSecondStrike.damage = DamageOf(&blow, FALSE);
+        gSecondStrike.hit = blow.hit;
+        gSecondStrike.crit = blow.crit;
+    }
 
     gBattleStats.damage = 0;
     landed = blow.alwaysHits || BattleRoll2RN(blow.hit, TRUE);
@@ -314,6 +321,7 @@ static void AllStrikes(void)
 
     ClearBattleHits();
     gBattleHitIterator->info |= BATTLE_HIT_INFO_BEGIN;
+    gSecondStrike.count = 0;
 
     if (Attack(&gBattleActor, &gBattleTarget, 0))
     {
