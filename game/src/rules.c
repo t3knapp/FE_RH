@@ -304,7 +304,6 @@ void Fighter_Falls(struct Unit * unit, struct Unit * by, int how)
 
     if (fall.spared)
     {
-        unit->curHP = 1; /* with none, the game takes them for dead */
         unit->state |= US_HIDDEN | US_NOT_DEPLOYED;
     }
     else
