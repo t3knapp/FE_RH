@@ -6,9 +6,9 @@ import unittest
 from typing import Any
 from unittest import mock
 
-from building import CHANTS, BuildFight, BuildTest
+from building import CHANTS, BuildFight, BuildTest, person_of
 from fighting import Fight
-from resting import Rest, all_rows, go_to, item, page, pick, too_long, wait_page
+from resting import Page, Rest, all_rows, go_to, item, page, pick, too_long, wait_page
 from saving import COPIES, Record, bits, in_save
 from test_packs import NAMES, Offers, Packs
 
@@ -31,7 +31,19 @@ CHARM_STEPS = {"TALL_PLUME": 5, "YOKE": 6, "UNFINISHED_BOOK": 10}
 CHANT_STEPS = {"STAGEHANDS": 4, "SCARS": 6, "TRAP_GALLERY": 7}
 CLASS_STEPS = {"SPEAR": 1, "HEXER": 4, "ENCHANTER": 8}
 PAST_STEPS = {"Thief": 3, "Brawler": 6, "Scholar": 10, "Priest": 11}
-HOUSE_STEPS = {"The Beastmaster": 2, "The Standard Bearer": 5}
+FIGHTERS = {
+    **{"ORSA": ("CRUSHER", 0), "KESH": ("BLADE", 0), "WICK": ("TRAPPER", 0), "TEVAL": ("SHIELD", 0)},
+    **{"YSTRA": ("ARCHER", 0), "MOTH": ("MAGE", 0), "SEN": ("TRAPPER", 0), "VEY": ("BLADE", 0)},
+    **{"BRAM": ("CRUSHER", 0), "CORIN": ("ARCHER", 0), "BERRIN": ("SHIELD", 0), "MIREL": ("SURGEON", 0)},
+    **{"IDRIS": ("SPEAR", 1), "NETTLE": ("SPEAR", 3), "SABRA": ("HEXER", 4), "ROOK": ("BLADE", 6)},
+    **{"TULLY": ("ENCHANTER", 8), "QUILL": ("MAGE", 10), "CAEL": ("SURGEON", 11)},
+    **{"VESPER": ("HEXER", 11)},
+}
+SPECIAL = {
+    **{"FREEDOM": ("DUNMAR", "CRUSHER"), "FIVE_SPARED": ("MARREK", "SPEAR")},
+    **{"LAST_STANDING": ("ASH", "ARCHER"), "THREE_DEMANDS": ("LARK", "ENCHANTER")},
+}
+HOUSE_STEPS = {"The Beastmaster": 2, "The Standard Bearer": 5, "The Crowdpleaser": 9}
 
 
 def after_step(step: int) -> int:
@@ -294,6 +306,51 @@ class Locked(Unlocks, Packs):
                 self.assertEqual(bool(game.call("Promote_IsDue")), titles == "legend")
 
 
+class Fighters(Unlocks):
+    """Someone can join once both of their pasts and their class are open. A few come with a challenge."""
+
+    def test_b36_everyone_comes_with_their_pasts_and_class(self) -> None:
+        for step in range(len(BAR) + 1):
+            with self.subTest(step):
+                self.earlier(after_step(step))
+                game = self.at("ROAD")
+                for name, (job, opens) in FIGHTERS.items():
+                    can = game.call("Unlock_LetsJoin", person_of(name), constant(f"JOB_{job}"))
+                    self.assertEqual(bool(can), opens <= step, name)
+
+    def test_b36_a_first_run_offers_only_the_first_twelve(self) -> None:
+        self.earlier(0)
+        first = {person_of(name) for name, (_, opens) in FIGHTERS.items() if opens == 0}
+        self.assertEqual(len(first), 12)
+        met = set()
+        for seed in range(1, 11):
+            game = self.at("FIGHTERS", 0, seed=seed)
+            wait_page(game)
+            offers = set(game.read(game.place("gOffers"), 5))
+            self.assertEqual(len(offers), 5)
+            met |= offers
+        self.assertLessEqual(met, first)
+        self.assertGreater(len(met), 9)
+        for seed in range(1, 9):
+            game = self.at("REST", 5, seed=seed)
+            for _ in range(8):  # promotions come first
+                if "Time for" in wait_page(game).title:
+                    break
+                game.press("A", 40)
+            pick(game, "Recruit")
+            wait_page(game, "joins")
+            self.assertLessEqual(set(game.read(game.place("gRest") + 26, 3)), first)
+
+    def test_b72_the_special_ones_come_with_their_challenge_alone(self) -> None:
+        for challenge, (name, job) in SPECIAL.items():
+            with self.subTest(name):
+                for done, points in (((), BAR[-1]), ((challenge,), 0)):
+                    self.earlier(points, done)
+                    game = self.at("ROAD")
+                    can = game.call("Unlock_LetsJoin", person_of(name), constant(f"JOB_{job}"))
+                    self.assertEqual(bool(can), bool(done))
+
+
 class FirstPages(Unlocks):
     def test_b38_a_closed_house_says_what_opens_it_and_how_far_that_is(self) -> None:
         self.earlier(points=5, told=(0xFFFFFFFF,) * 4)
@@ -352,10 +409,9 @@ class TheList(Unlocks):
     def test_b38_every_step_and_every_challenge_is_there(self) -> None:
         rows = all_rows(self.open_list(0))
         steps = ["Spear", "Beastmaster", "Thief", "Hexer", "Standard Bearer", "Brawler", "No Escape", "Enchanter"]
-        steps += ["", "Scholar", "Priest"]
+        steps += ["Crowdpleaser", "Scholar", "Priest"]
         for row, name, points in zip(rows, steps, BAR, strict=False):
-            if name:
-                self.assertIn(name, row)
+            self.assertIn(name, row)
             self.assertIn(f"0 of {points}", row)
         for name in ("Vidofnir", "Gleipnir", "Ivaldi", "Latona", "Sieglinde", "Dragonstone", "Shields Up", "Arm Me"):
             self.assertTrue([row for row in rows if name in row], name)
@@ -434,11 +490,7 @@ class News(Unlocks):
                 self.earlier(points, told=(0b1111, 0, 0, 0))
                 fight = self.run_bout()
                 self.lose(fight)
-                for _ in range(40):
-                    if page(fight):
-                        break
-                    fight.press("A", 10)
-                seen = wait_page(fight)
+                seen = self.after_the_summary(fight)
                 text = " ".join(all_rows(fight))
                 self.assertEqual("Thief" in text and "Junk Heap" in text, opened)
                 self.assertIn(f"{points + 2} of {21 if opened else 14}", text)
@@ -448,6 +500,32 @@ class News(Unlocks):
                 self.leave_title(fight)
                 self.assertEqual(self.step(fight), "HOUSE")
                 self.assertIn("house", wait_page(fight).title)
+
+    def after_the_summary(self, fight: BuildFight) -> Page:
+        """First what became of everyone, then the bar"""
+        for _ in range(40):
+            if page(fight):
+                break
+            fight.press("A", 10)
+        self.assertIn("ends", wait_page(fight).title)
+        fight.press("A", 20)
+        seen = wait_page(fight)
+        self.assertNotIn("ends", seen.title)
+        return seen
+
+    def test_b71_giving_up_in_the_arena_counts_if_a_fight_was_finished(self) -> None:
+        for won, worth in ((0, 0), (1, 2)):
+            with self.subTest(won):
+                self.earlier(points=9, told=(0b1111, 0, 0, 0))
+                fight = self.run_bout(won)
+                fight.order("Give up")
+                fight.wait(60)
+                fight.press("L", 10)
+                fight.press("A", 10)
+                self.after_the_summary(fight)
+                self.assertIn(f"{9 + worth} of 14", " ".join(all_rows(fight)))
+                self.leave_title(fight)
+                self.assertEqual(fight.known().points, 9 + worth)
 
     def test_b38_a_fixed_fight_shows_nothing(self) -> None:
         self.earlier(9)
