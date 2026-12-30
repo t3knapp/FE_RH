@@ -44,6 +44,23 @@ TOUGH = {
     ("Favorite", 9): 1.6,
 }
 
+GRAZES, MISSES = TOUGH, {
+    ("Beast Pit", 3): 1.18,
+    ("Collector", 3): 1.55,
+    ("Collector", 6): 1.73,
+    ("Twins", 6): 1.54,
+    ("Favorite", 6): 1.65,
+    ("Twins", 9): 1.52,
+    ("Favorite", 9): 1.63,
+}  # the same for hits that can miss
+
+
+def use(rule):
+    """Play by this rule from now on, against rivals tuned for it. A pool needs this as its initializer."""
+    global TOUGH
+    mastery.use(rule)
+    TOUGH = GRAZES if rule == "grazes" else MISSES
+
 
 def beside(s, x, y):
     """The free tiles closest to this one, itself first."""
@@ -520,8 +537,10 @@ if __name__ == "__main__":
     cli.add_argument("--attack", type=int, default=0, help="how much more attack the Old Champion has")
     cli.add_argument("--health", type=float, default=1, help="how many times their own health the Old Champion has")
     cli.add_argument("--even-out", action="store_true", help="work out TOUGH again, for the rules as written")
+    cli.add_argument("--rule", choices=mastery.RULES, default="grazes", help="what a bad roll does")
     args = cli.parse_args()
-    with Pool() as pool:
+    use(args.rule)
+    with Pool(initializer=use, initargs=(args.rule,)) as pool:
         teams = {}
         for kind in ["typical"] if args.even_out else args.kind:
             for fight in WHERE if args.even_out else args.fight:

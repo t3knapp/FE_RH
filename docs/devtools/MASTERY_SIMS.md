@@ -1,5 +1,7 @@
 # Weapon mastery
 
+> Played with grazes. What changes now that hits can miss: [MISS_SIMS.md](MISS_SIMS.md).
+
 2026-12-29. Would mastery make strong runs run away, and would anyone still pick a class with a new weapon? From `python3 mastery.py 400` in `devtools/fightsim`. **Mastery is Claude's suggestion.** On 2026-12-29 Tyler answered "Kk sounds good" when asked whether a new class's weapon should start with some practice already, read as a yes to that. These results are without it, see [Fixes tried](#fixes-tried).
 
 **The rule tested:** after 3 fights with a kind of weapon, +2 damage with it. After 6, a perk too: swords +10 critical chance, lances +5 damage when hitting back, axes shove the rival one tile after the exchange (or unbalance them against something solid), bows ignore up to 3 defense. The sizes of the perks are guesses. Magic gets the +2 but has no perk yet.
@@ -98,4 +100,4 @@ That is 4% tougher on average, from 6% weaker to 9% tougher. `runs.py`, the Chan
 - **The computer** plays each turn through the rivals' reply and spends roar only when that looks better.
 - **What balanced means here:** rivals are tuned so that a typical team wins about 95% of ordinary fights and 80% of the big ones without mastery. Mastery on top makes the game easier, so it needs tougher rivals. It is healthy if the gain is similar for teams ahead and behind.
 - **Margins** are 95%. With 400 runs they are about 6 points, 9 to 10 for the halves.
-- **What it can't show:** changing weapons during a fight, which would make a second weapon worth more. Killer and trick weapons, charms, the shop, Past Lives, and a person building a team on purpose. Shields and Spears always gain a weapon with their first class, so for them there was no choice to compare. Shoving is also something Tyler hasn't agreed to.
+- **What it can't show:** changing weapons during a fight, which would make a second weapon worth more. Killer and trick weapons, charms, the shop, Past Lives, and a person building a team on purpose. Shields and Spears always gain a weapon with their first class, so for them there was no choice to compare. Shoving is out of version 1, so axes got another perk in [MISS_SIMS.md](MISS_SIMS.md#the-perks).
