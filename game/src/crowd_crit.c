@@ -2,6 +2,7 @@
    everything else, and is paid for when the blow falls (Crowd_SeesStrike). */
 
 #include "crowd.h"
+#include "weapons.h"
 #include "uimenu.h"
 #include "uiselecttarget.h"
 #include "bmitem.h"
@@ -48,7 +49,7 @@ void Crit_ListTargets(struct Unit * unit, int item)
 struct MenuProc * Crit_OpenMenu(const struct MenuDef * def, int subject, int left, int right)
 {
     if (def == &gUnitActionMenuDef)
-        gCrowd.sureCrit = FALSE;
+        gCrowd.sureCrit = gArms.allIn = FALSE;
 
     return Old_StartSemiCenteredOrphanMenu(def, subject, left, right);
 }

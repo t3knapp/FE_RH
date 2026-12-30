@@ -1,0 +1,21 @@
+# weapons.c
+replace ComputeBattleUnitAttack Weapons_Attack
+replace BattleGenerateHitEffects Weapons_Hit
+wrap RegisterMapHpChangeAnim Weapons_MapHealth
+wrap ParseBattleHitToBanimCmd Weapons_SceneHealth
+wrap WeaponSelectMenu_IsAvailable Weapons_IsListed
+replace MakeTargetListForRestore Weapons_ListTroubled
+wrap ExecRestore Weapons_Restore
+wrap ExecStatusStaff Weapons_StatusStaff
+replace MakeTargetListForLatona Weapons_ListForLatona
+wrap SetStaffUseAction Weapons_UseStaff
+wrap GetUnitItemHealAmount Weapons_HealAmount
+replace ExecLatona Weapons_LatonaHeals
+listen blow Weapons_ChangeBlow
+listen strike Weapons_SeeSwing 10 # before any other harm that follows
+listen strike Weapons_SeeStrike
+listen acted Weapons_Paid 10
+listen steps Weapons_ShortenSteps
+listen fall Weapons_CountFallen
+listen bout_begin Weapons_BoutBegins 10
+listen side_begin Weapons_SideBegins 10

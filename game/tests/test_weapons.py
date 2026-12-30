@@ -32,7 +32,6 @@ class Weapons(Rules):
         found = (struct.unpack_from("<4B", data, i * 8) for i in range(14))
         return [(kind, uses, (x, y)) for kind, uses, x, y in found if kind]
 
-
     def pair(self, ours: str) -> Fight:
         """Two rivals two tiles apart, so that the bout goes on without one. Orsa has a sword, and can help."""
         fight = Fight.start("first")

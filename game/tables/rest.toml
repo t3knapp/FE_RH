@@ -23,7 +23,7 @@ uses = 3
 use_help = "HELP_VULNERARY"
 help = "HELP_VULNERARY"
 
-# Every other steel weapon, plain tome and Heal staff
+# Every other steel weapon, plain tome and Heal staff. Plain tomes hit as hard as steel does (REWARDS.md)
 [item.LANCE_STEEL]
 slot = 0x16
 uses = 15
@@ -39,14 +39,21 @@ uses = 15
 [item.ANIMA_FIRE]
 slot = 0x38
 uses = 15
+might = 8
+hit = 85
 
 [item.LIGHT_LIGHTNING]
 slot = 0x3F
 uses = 15
+might = 7
+hit = 90
+crit = 5
 
 [item.DARK_FLUX]
 slot = 0x45
 uses = 15
+might = 10
+hit = 75
 
 [item.STAFF_HEAL]
 slot = 0x4B
@@ -127,7 +134,7 @@ help = "HELP_TRAINING"
 kind = 5
 attributes = 0xB
 uses = 1
-might = 2
+might = 5
 hit = 90
 weight = 4
 crit = 0
@@ -143,7 +150,7 @@ help = "HELP_TRAINING"
 kind = 6
 attributes = 0xB
 uses = 1
-might = 1
+might = 4
 hit = 95
 weight = 6
 crit = 5
@@ -159,7 +166,7 @@ help = "HELP_TRAINING"
 kind = 7
 attributes = 0xB
 uses = 1
-might = 4
+might = 7
 hit = 80
 weight = 8
 crit = 0
