@@ -146,6 +146,8 @@ void Crowd_SeesFall(struct Fall * fall)
         sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED : VERDICT_DIES;
         fall->spared = sVerdict != VERDICT_DIES;
         Fighter_Of(fall->unit)->wounded = fall->spared;
+        Fighter_Of(fall->unit)->fellX = fall->unit->xPos + 1;
+        Fighter_Of(fall->unit)->fellY = fall->unit->yPos + 1;
         SetPopupUnit(fall->unit);
 
         if (fall->how == HARM_STRIKE)

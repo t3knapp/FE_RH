@@ -41,6 +41,26 @@ class Crits:
         self.luck, self.off, self.sure_cost = luck, off, sure_cost
 
 
+HIT = {"sword": 75, "lance": 70, "axe": 65, "bow": 70, "longbow": 70, "farbow": 70, "magic": 90, "fists": 75}  # steel, Fire, and * bare hands
+# How often a shown chance really hits: the game averages two rolls of 0 to 99
+REAL = [sum((a + b) // 2 < shown for a in range(100) for b in range(100)) / 100 for shown in range(101)]
+
+
+def lands(shown):
+    return REAL[shown]
+
+
+class Misses:
+    """Hits can miss, by Fire Emblem's own chance (B81 in docs/DESIGN.md). Without it a bad roll is a graze for half damage.
+
+    sure: does a hit on someone off balance, held or frozen always land, and a critical paid for?
+    Left out: luck, terrain, and better hit from better weapons.
+    """
+
+    def __init__(self, sure=True):
+        self.sure = sure
+
+
 class Fight:
     """One fight. Every extra rule lives in the mechanic, which the fight calls at set moments.
 
@@ -48,6 +68,8 @@ class Fight:
     """
 
     unit = Unit
+    misses = None  # see Misses
+    missed = False  # did the last blow miss?
 
     def __init__(s, units, mechanic, seed, planner=False):
         s.units = [s.unit(*u) for u in units]
@@ -113,6 +135,10 @@ class Fight:
         """How many times its normal damage a's crit deals."""
         return 2
 
+    def chance(s, a, b):
+        """The chance to hit the game would show."""
+        return max(0, min(100, HIT[a.k] + 2 * a.skl - 2 * b.spd + 15 * s.beats(a, b) - 15 * s.beats(b, a)))
+
     def forecast(s, a, x, y, b, reply=False):
         """Solid damage, graze damage, chance of a solid hit, and whether it knocks b off balance.
 
@@ -120,8 +146,12 @@ class Fight:
         """
         sure = s.sure(a, b, reply)
         full = s.full(a, b)
-        pct = 100 if sure else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
         dmg, graze = full * s.times(a) if sure else full, (full + 1) // 2
+        if s.misses:
+            graze = 0
+            pct = 100 if s.misses.sure and (sure or b.off or getattr(b, "still", False)) else lands(s.chance(a, b))
+        else:
+            pct = 100 if sure else max(20, min(100, 65 + 5 * (a.skl - b.skl)))
         if b.br:
             dmg, graze = (dmg + 1) // 2, (graze + 1) // 2
         trips = not b.off and not b.br and (s.beats(a, b) or s.caught(a, x, y, b))
@@ -148,6 +178,10 @@ class Fight:
             full = s.full(a, b)
             crit, dmg = True, full * s.times(a) // (2 if b.br else 1)
         hurt = dmg if solid else graze
+        s.missed = bool(s.misses) and not solid
+        if s.misses:
+            name = f"{'their' if a.foe else 'your'} {'misses' if s.missed else 'hits'}"
+            s.notes[name] = s.notes.get(name, 0) + 1
         b.hp -= hurt
         if s.record:
             s.record.blow(s.units.index(a), s.units.index(b), before, hurt)
@@ -157,6 +191,8 @@ class Fight:
                 for used, name in ((sure and s.crits, "sure crit"), (reply, "hit back")):
                     if used:
                         s.record.used(name)
+        if s.missed:
+            return 0, False
         b.br = False
         b.off = False
         if b.hp > 0 and solid and trips:

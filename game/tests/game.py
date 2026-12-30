@@ -89,11 +89,15 @@ class Game:
 
     def new_run(self, fight: str = "first", animations: bool = False) -> None:
         """From the title to the first turn of a fight. Throws a suspended fight away."""
-        self.write(self.place("gWantedFight"), bytes([constant(f"FIGHT_{fight.upper()}") + 1]))
+        self.want(fight)
         self.leave_title("s")
         self.wait_for_turn()
         if not animations:
             self.animations_off()
+
+    def want(self, fight: str) -> None:
+        """At the title: Start begins this fight in place of a run."""
+        self.write(self.place("gWantedFight"), bytes([constant(f"FIGHT_{fight.upper()}") + 1]))
 
     def start_run(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0) -> None:
         """From the title into a run with this seed. step: begin there, such as "SHOP", after that many wins and with

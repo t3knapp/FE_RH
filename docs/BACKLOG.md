@@ -2,6 +2,17 @@
 
 <!-- Things noticed outside the current task. Not worked on until a milestone picks them up. -->
 
+## From the first playtest, not fixed yet
+
+The report is in pull request 52, and these are its numbers.
+
+- **U4 to U6, U8:** the help should say how many turns a snare holds. Nothing says that someone held isn't off balance, or why the roar didn't move. The off balance mark is small.
+- **D5:** pillars never hit anyone, on either side.
+- **D6:** Orsa's axe hits the captain's sword 44% of the time, so ending the fight with those two is a dull stretch.
+- **D8:** the last archer walked up between two of yours, where a bow can't shoot.
+- **The status pages** still show luck, travel, affinity, condition and funds, which our rules don't have. The terrain box shows avoid.
+- **The title screen** is the original's, and both endings go there without a summary.
+
 ## Shelved ideas
 
 - **The Long Siege** (shelved 2026-12-28 by Tyler, "for now and keep in our back pocket"). Defend one castle all game, with damage carried from battle to battle. Two chapters and the evening between them are playable, at version 7.1. Everything is on the branch [`claude/project-thread-3jmiwd`](https://github.com/t3knapp/FE_RH/tree/claude/project-thread-3jmiwd): design in `docs/`, prototype in `spikes/chapter-1`, next steps in `docs/NEXT.md`. Do not delete that branch.

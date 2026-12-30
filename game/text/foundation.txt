@@ -21,7 +21,7 @@ A gladiator of the empire.
 The bout is yours.[A]
 
 ## BOUT_LOST
-Your noble has fallen.
+The bout is lost.
 The run ends here.[A]
 
 ## ARENA_COLONNADE

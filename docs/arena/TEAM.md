@@ -121,7 +121,16 @@ Charms are in [CHARMS.md](CHARMS.md) and [PACKS.md](PACKS.md).
 **A fighter gets better with a kind of weapon by using it.** This is Claude's suggestion, made when Tyler asked about weapon proficiency. It is not approved. Any fighter can use any tier, and nothing is locked behind a rank.
 
 - **After 3 fights with a kind of weapon:** +2 damage with it.
-- **After 6:** a perk for that kind as well.
+- **After 6:** a perk for that kind as well. The sizes are Claude's working numbers:
+
+| Weapon | Perk |
+|---|---|
+| Sword | +10 critical chance |
+| Lance | Attacking someone beside you also hits the rival right behind them, for a plain hit's damage. Not when hitting back, never a critical, and only if the attack lands |
+| Axe | +10 hit |
+| Bow | Ignores up to 3 defense |
+| Magic | None yet, only the +2 |
+
 - **A new class's weapon starts with 2 fights of practice.** Asked whether it should start with some, Tyler said "Kk sounds good" (2026-12-29). With 3, about three in four fighters switch weapon. With 2 it is about half, so it stays a choice.
 
-In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. The first lance perk did almost nothing. The new one also hits the rival right behind your target, and adds about 7 points of fights won. These were played with grazes and are being run again with misses. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md).
+In simulated runs it lifted runs finished from 43% to 52%, and teams that were ahead didn't run away with it. With hits that can miss it adds the same 9 points. Both steps together are worth 9 to 11 points of fights won with any of the four weapons. Tables and method: [MASTERY_SIMS.md](../devtools/MASTERY_SIMS.md) and [MISS_SIMS.md](../devtools/MISS_SIMS.md).

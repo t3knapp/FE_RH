@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from game import CHARACTER, Game, constant, symbol
 
 ACTOR, TARGET = "gBattleActor", "gBattleTarget"
-FIGHTER = 8  # bytes in struct Fighter
+FIGHTER = 12  # bytes in struct Fighter
 STATES = ("offBalance", "braced", "hasHitBack", "disarmed", "held", "wounded", "owes", "snares")
 STATE = {name: i for i, name in enumerate(STATES)}
 STATS = {"max_health": 0x12, "health": 0x13, "power": 20, "skill": 21, "speed": 22, "defense": 23, "resistance": 24}

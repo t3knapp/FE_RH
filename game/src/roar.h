@@ -25,6 +25,8 @@
 struct Record
 {
     u32 runs; /* how many were started */
+    u32 options[2]; /* as the player left them. options.c */
+    u32 optionsKept; /* 0 until they have changed any */
 };
 
 extern struct Record gRecord;

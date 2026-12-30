@@ -3,6 +3,7 @@
 Pillars stand at (6, 3), (8, 3), (7, 4), (7, 5), (6, 7) and (8, 7). So (7, 3) has one way out, over (7, 2).
 """
 
+import struct
 import unittest
 
 from fighting import Fight
@@ -56,6 +57,18 @@ class Floor(unittest.TestCase):
         self.game.walk(who, *stand)
         self.game.choose("Push")
         self.game.press("A", 40)
+
+    def lift(self, who: str, whom: str) -> None:
+        """Carry someone, as the original's Rescue leaves the two. Our menus don't have it."""
+        game = self.game
+        rows = game.u32(symbol("gBmMapUnit"))
+        x, y = game.unit(whom).at
+        game.write(game.u32(rows + 4 * y) + x, b"\0")
+        for one, other, state in ((who, whom, 0x10), (whom, who, 0x21)):
+            address = game.unit_address(one)
+            game.write(address + 0x0C, struct.pack("<I", game.unit(one).state | state))
+            game.write(address + 0x1B, bytes([game.unit(other).slot]))
+        game.write(game.unit_address(whom) + 0x10, bytes(game.unit(who).at))
 
     def hide(self, trap: str, at: tuple[int, int]) -> None:
         """With a Trapper's menu open."""
@@ -201,9 +214,8 @@ class Pillars(Floor):
         self.game.stand("captain", (13, 8))
         self.hold("captain")
         self.game.stand("lord", (7, 2))
-        self.game.walk("orsa", 7, 3)
-        self.game.choose("Rescue")
-        self.game.press("A", 90)
+        self.game.act("orsa", (7, 3))
+        self.lift("orsa", "lord")
         self.assertTrue(self.game.unit("lord").state & 0x20, "carried")
         self.game.set("orsa", health=5)
         self.push("kesh", (5, 3))

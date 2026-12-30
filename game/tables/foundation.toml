@@ -49,7 +49,8 @@ terrain = "WALL_REGULAR"
 # The noble before any house or class. As strong as LORD in devtools/fightsim/warlord.py, less their weapon.
 [class.Lord]
 slot = 2
-weapons = ["Sword"]
+weapons = ["Sword"] # until another is picked, see noble.c
+moves = { Sword = 3, Lance = 1, Axe = 25, Bow = 38, None = 4 } # stand-ins, docs/ART.md
 hp = 17
 pow = 4
 skl = 4
@@ -133,8 +134,9 @@ red = [
     { who = "rival_brute", hp = 15, pow = 3, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
 ]
 
-# The first real fight, from docs/SIGNOFF.md. Rivals are the fight 1 ones of devtools/fightsim/stages.py. Its
-# attack counts the weapon, and theirs come out right with iron.
+# The first real fight, from docs/SIGNOFF.md. Rivals are the fight 1 ones of devtools/fightsim/stages.py, then made
+# sturdier by the rule of docs/devtools/STURDY_SIMS.md: half again the health, three quarters of the attack, but
+# never less than their weapon does by itself. The attack there counts the weapon, and here it doesn't.
 [fight.first]
 arena = "colonnade"
 blue = [
@@ -144,9 +146,9 @@ blue = [
     { who = "wick", items = ["SWORD_STEEL"] },
 ]
 red = [
-    { who = "captain", hp = 16, pow = 2, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
-    { who = "rival", hp = 13, pow = 1, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
-    { who = "rival_brute", hp = 15, pow = 3, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
-    { who = "rival_archer", hp = 10, pow = 1, skl = 4, spd = 3, def = 1, res = 0, items = ["BOW_IRON"] },
-    { who = "rival_blade", hp = 12, pow = 1, skl = 4, spd = 5, def = 1, res = 0, items = ["SWORD_IRON"] },
+    { who = "captain", hp = 24, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 20, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 23, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+    { who = "rival_archer", hp = 15, pow = 0, skl = 4, spd = 3, def = 1, res = 0, items = ["BOW_IRON"] },
+    { who = "rival_blade", hp = 18, pow = 0, skl = 4, spd = 5, def = 1, res = 0, items = ["SWORD_IRON"] },
 ]

@@ -2,6 +2,7 @@
 
 #include "rules.h"
 #include "bksel.h"
+#include "bmmap.h"
 #include "bmudisp.h"
 #include "ctc.h"
 #include "fontgrp.h"
@@ -26,6 +27,24 @@ static CONST_DATA u32 sRope[16] = {
     0xF44FF000, 0x0F444444, 0x00FFFFF4, 0x000000F4,
 };
 
+/* Where one of ours fell: a gravestone for the dead, a heart for whoever the crowd let live. 16 rows of eight
+   dots, the leftmost lowest */
+static CONST_DATA u32 sGrave[16] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00FFFF00,
+    0x0FEEEEF0, 0xFEEDDEEF, 0xFEEDDEEF, 0xFEDDDDEF,
+    0xFEDDDDEF, 0xFEEDDEEF, 0xFEEDDEEF, 0xFEEDDEEF,
+    0xFEEEEEEF, 0xFFFFFFFF, 0x00000000, 0x00000000,
+};
+
+static CONST_DATA u32 sHeart[16] = {
+    0x00000000, 0x00000000, 0x00000000, 0x0FF00FF0,
+    0xFCCFFCCF, 0xFCCCCECF, 0xFCCCCECF, 0xFCCCCCCF,
+    0xFCCCCCCF, 0x0FCCCCF0, 0x0FCCCCF0, 0x00FCCF00,
+    0x00FCCF00, 0x000FF000, 0x00000000, 0x00000000,
+};
+
+static CONST_DATA u16 sTallMark[] = { 1, OAM0_SHAPE_8x16, OAM1_SIZE_8x16, 0 };
+
 void Old_PutUnitSpriteIconsOam(void);
 void Old_BattleForecast_Init(struct BattleForecastProc * proc);
 void Old_BattleForecast_LoopDisplay(struct BattleForecastProc * proc);
@@ -33,15 +52,49 @@ void Old_BattleForecast_LoopDisplay(struct BattleForecastProc * proc);
 extern u16 * CONST_DATA sBerserkIconSprites[];
 extern u16 * CONST_DATA sSilenceIconSprites[];
 
-static void PutMark(struct Unit * unit, int dx, int dy, const u16 * sprite, int tile)
+static void PutMarkAt(int x, int y, int dx, int dy, const u16 * sprite, int tile)
 {
-    int x = unit->xPos * 16 - gBmSt.camera.x;
-    int y = unit->yPos * 16 - gBmSt.camera.y;
+    x = x * 16 - gBmSt.camera.x;
+    y = y * 16 - gBmSt.camera.y;
 
     if (x < -16 || x > DISPLAY_WIDTH || y < -16 || y > DISPLAY_HEIGHT)
         return;
 
     CallARM_PushToSecondaryOAM(OAM1_X(0x200 + x + dx), OAM0_Y(0x100 + y + dy), sprite, tile);
+}
+
+static void PutMark(struct Unit * unit, int dx, int dy, const u16 * sprite, int tile)
+{
+    PutMarkAt(unit->xPos, unit->yPos, dx, dy, sprite, tile);
+}
+
+/* They stay until the fight is over, and give way to anyone who stands there. */
+static void PutFallenMarks(void)
+{
+    s8 anyone = FALSE;
+    int i;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + MOST_FIGHTERS; i++)
+    {
+        struct Fighter * fighter = Fighter_Of(GetUnit(i));
+
+        if (fighter->fellX == 0)
+            continue;
+
+        anyone = TRUE;
+
+        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0)
+            PutMarkAt(fighter->fellX - 1, fighter->fellY - 1, 4, 0, sTallMark, OAM2_CHR(fighter->wounded ? HEART_TILE : GRAVE_TILE) | OAM2_LAYER(2));
+    }
+
+    if (!anyone)
+        return;
+
+    /* each frame, because battles draw over it. The second row of tiles is 0x20 further on */
+    RegisterDataMove(sGrave, OBJ_CHR_ADDR(GRAVE_TILE), CHR_SIZE);
+    RegisterDataMove(sGrave + 8, OBJ_CHR_ADDR(GRAVE_TILE + 0x20), CHR_SIZE);
+    RegisterDataMove(sHeart, OBJ_CHR_ADDR(HEART_TILE), CHR_SIZE);
+    RegisterDataMove(sHeart + 8, OBJ_CHR_ADDR(HEART_TILE + 0x20), CHR_SIZE);
 }
 
 void Rules_PutMarks(void)
@@ -50,6 +103,7 @@ void Rules_PutMarks(void)
     int i;
 
     Old_PutUnitSpriteIconsOam();
+    PutFallenMarks();
 
     for (i = 1; i < 0xC0; i++)
     {
@@ -108,6 +162,27 @@ static void PutSecondStrike(int column)
     PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
+/* A halved hit looks like a weak one, so say why. */
+static void PutBraced(int column)
+{
+    s8 twice = gSecondStrike.count >= 2;
+
+    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
+
+    ClearText(&sSecondText);
+    Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, GetStringFromIndex(twice ? MSG_BRACED_HALF_THEN : MSG_BRACED_HALF));
+
+    if (twice)
+        Text_InsertDrawNumberOrBlank(&sSecondText, 104, TEXT_COLOR_SYSTEM_BLUE, gSecondStrike.damage);
+
+    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
+}
+
+static bool HitsSomeoneBraced(void)
+{
+    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->braced;
+}
+
 void Rules_ForecastShows(struct BattleForecastProc * proc)
 {
     int column = proc->side < 0 ? 0 : 30 - SECOND_WIDTH;
@@ -121,7 +196,9 @@ void Rules_ForecastShows(struct BattleForecastProc * proc)
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
     TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
 
-    if (SecondStrikeDiffers())
+    if (HitsSomeoneBraced())
+        PutBraced(column);
+    else if (SecondStrikeDiffers())
         PutSecondStrike(column);
 
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);

@@ -1,5 +1,6 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
+#include "options.h"
 #include "run.h"
 #include "bm.h"
 #include "bmitem.h"
@@ -37,7 +38,7 @@ static void NewRun(void)
 {
     InitRN(GetGameClock());
     WriteNewGameSave(0, FALSE, 1, 1);
-    gPlaySt.config.disableAutoEndTurns = TRUE; /* with everyone done there may still be roar to spend */
+    Options_Bring();
     CpuFill16(0, run_start, run_end - run_start);
 
     gRecord.runs++;
@@ -74,6 +75,7 @@ void Start_FromTitle(ProcPtr proc)
     if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))
     {
         ReadSuspendSave(SAVE_ID_SUSPEND);
+        Options_Bring(); /* they may have changed after it was saved */
 
         if (gRun.step == STEP_NONE || gRun.step == STEP_FIGHT)
         {

@@ -79,6 +79,21 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 | The original has an option that ends your turn once everyone has gone. It is off, but what if you turn it on? | The turn still waits while you could buy an encore, and ends by itself when you can't | An encore is for exactly that moment | Easy |
 | One test of the floor failed once the rivals were joined in, and `CLAUDE.md` says to ask before touching a test | Changed how it is set up, not what it checks | It measured a rival with nobody in reach. Rivals now brace then, which halves the hit it measured | Say so if you want to be asked after all |
 
+## Fixes 1, after the first playtest
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| One hit felled almost every rival, so setting someone up was worth nothing. And whoever stepped forward on turn 1 died. What changes? | Rivals have half again the health and three quarters of the attack, and start further apart. In fight 1 their health went from 10 to 16 up to 15 to 24, and their attack from 6 to 11 down to 5 to 8 | Before, 39% stood after the first hit, now 84%. Whoever went forward fell 75% of the time, now 8%. Wins went from 23 to 21 of 24, and turns from 4 to 5 ([numbers](devtools/STURDY_SIMS.md)) | Easy: two numbers |
+| Should that count for all nine fights? | Yes, as a rule for all of them. It comes on top of the 0.65 in B67 of the design, which has a line about it now | Wins stay the same in fights 2 to 8. Fight 1 of a run gets about 11 points harder and may need a weaker team | Easy |
+| Which weapons can the noble pick? | Steel sword, lance, axe or bow, once, on the first turn of a fight | The sign-off page says "a weapon you pick". No magic yet, since the noble has no magic to use it with | Easy |
+| How do you drop a fight you suspended? | "Give up" in the map menu. It asks first, with the cursor on No. Holding Select while you press Start on the title still works too | You had to know the button before | Easy |
+| Rescue, Trade and Discard | Gone from the menus. Whoever uses an item still can | Our rules have no carrying, and throwing away your only weapon ends the fight for that fighter | Easy to bring back |
+| Do the options last when you start a new run? | Yes, they stay as you left them | They were reset every time | Easy |
+| What is left of someone who fell? | A gravestone where they fell, or a heart if the crowd let them live | Both simply vanished before | Easy, and see the art list |
+| When all of yours are down, the words said the noble had fallen, even if they lived | They say the bout is lost | True in every case | Easy: one line of text |
+| A menu hides the roar meter for a moment. The design says it is always visible | It hides while a menu lies over it | It showed through the menu | Easy, but the menu has to move then |
+| One older test carried a fighter with Rescue, which is gone. `CLAUDE.md` says to ask before touching a test | The test now sets up the carrying by itself. What it checks is unchanged | You said to go with my gut | Say so if you want to be asked after all |
+
 ## 2a Run and road
 
 | Question | What we chose | Why | To change it |

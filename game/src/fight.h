@@ -18,7 +18,11 @@ struct Fighter
     u8 wounded;    /* 1b. Fell, and the crowd let them live */
     u8 owes;       /* 2c. A captain the player once spared: the first of ours they bring down lives */
     u8 snares;     /* 1c. How many caught them this bout */
+    u8 fellX;      /* 1b. One more than where they fell, for the mark there. 0 while they stand */
+    u8 fellY;
 };
+
+#define MOST_FIGHTERS 16 /* on a side */
 
 /* Never NULL. A unit past the 16th of its side shares the last place, so no fight may have more. */
 struct Fighter * Fighter_Of(struct Unit * unit);

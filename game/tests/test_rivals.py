@@ -3,6 +3,8 @@
 import unittest
 from collections.abc import Iterable
 
+from fighting import FIGHTER
+
 from game import UNIT, Game, symbol
 
 ACTED = 0x400  # the game's own mark on a rival who had their go this turn
@@ -51,7 +53,7 @@ class Rivals(unittest.TestCase):
     def fighter(self, game: Game, who: str) -> int:
         """Where our own notes on someone are."""
         slot = game.unit(who).slot
-        return game.place("gFighters") + 8 * ((slot & 0x3F) - 1 + (16 if slot > 0x80 else 0))
+        return game.place("gFighters") + FIGHTER * ((slot & 0x3F) - 1 + (16 if slot > 0x80 else 0))
 
     def hurt(self, game: Game, who: str) -> int:
         unit = game.unit(who)

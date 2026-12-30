@@ -26,6 +26,8 @@ static CONST_DATA EventListScr Scene_WonInRun[];
 static CONST_DATA EventListScr Scene_Free[];
 static CONST_DATA EventListScr Scene_Lost[];
 
+void Noble_PicksWeapon(ProcPtr proc);
+
 /* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
 static CONST_DATA u8 sRivalPlan[4] = { 0, 0, 0, 0 };
 
@@ -236,6 +238,16 @@ static CONST_DATA EventListScr Scene_Lost[] = {
     ENDA
 };
 
+static CONST_DATA EventListScr Scene_FirstTurn[] = {
+    ASMC(Noble_PicksWeapon)
+    ENDA
+};
+
+static CONST_DATA EventListScr sFirstTurn[] = {
+    TURN(0, Scene_FirstTurn, 1, 1, FACTION_BLUE)
+    END_MAIN
+};
+
 static CONST_DATA EventListScr sNever[] = { END_MAIN };
 static CONST_DATA EventListScr * sNoTutorial[] = { 0 };
 static CONST_DATA u8 sNoTraps[] = { TRAP_NONE };
@@ -249,7 +261,7 @@ static CONST_DATA EventListScr sWhenAnything[] = {
 };
 
 CONST_DATA struct ChapterEventGroup gArenaEvents = {
-    .turnBasedEvents = sNever,
+    .turnBasedEvents = sFirstTurn,
     .characterBasedEvents = sNever,
     .locationBasedEvents = sNever,
     .miscBasedEvents = sWhenAnything,

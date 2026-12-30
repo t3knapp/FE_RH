@@ -3,7 +3,8 @@
 Every file can hold any of these, and a name may be used only once over all files:
 
     [numbers]            NAME = 3          a number the C code knows by that name
-    [class.Name]         slot, stats, growth  on top of docs/arena/classes/data/classes.json
+    [class.Name]         slot, stats, growth  on top of docs/arena/classes/data/classes.json. Also moves, how they
+                                           fight on the battle screen with each weapon, by the game's own animations
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, help for a message name, and
                                            captain = true
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
@@ -31,6 +32,7 @@ SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "ter
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure
+BY_KIND, EMPTY_HANDS = 0x100, 9  # in a list of battle animations: this goes for a whole kind of weapon, and for none
 EVERY_WEAPON = 181  # rank A. The next one up, S, gives a bonus of its own
 CHARACTER, CLASS, ITEM = 52, 84, 36  # bytes in one entry of the game's tables
 
@@ -178,6 +180,10 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at + 0x13, bytes([63, 31, 31, 31, 31, 31, 25]))  # the most the game can store
         rom.write(at + 0x1B, bytes(entry["growth"][stat] for stat in STATS[:6]))  # which stats a level favors
         rom.write(at + 0x2C, bytes(EVERY_WEAPON if kind in entry["weapons"] else 0 for kind in KINDS))
+        if "moves" in entry:
+            kinds = {**{kind: i for i, kind in enumerate(KINDS)}, "None": EMPTY_HANDS}
+            moves = [struct.pack("<HH", BY_KIND | kinds[kind], number) for kind, number in entry["moves"].items()]
+            rom.write_u32(at + 0x34, rom.append(b"".join(moves) + bytes(4)))
     for name, person in tables["person"].items():
         at = symbols["gCharacterData"].address + (person["id"] - 1) * CHARACTER
         rom.write(at, struct.pack("<HH", message[f"NAME_{constant(name)}"], message[person.get("help", "HELP_PERSON")]))
