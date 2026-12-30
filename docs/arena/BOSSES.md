@@ -21,7 +21,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - **You see it coming.** Whatever the boss will do next because of their rule shows on screen the turn before.
 - **They replace the school twists** in [TEAMS.md](TEAMS.md). One rule a fight is enough.
 - **Target:** a typical team wins about 80% of big fights, as in [RUN.md](RUN.md). The simulator sets health and stats to reach it.
-- **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). **The Old Champion gets twice the health and 6 more attack** than they left with, which makes them about as hard as an ordinary last fight (84% won against 79%). So "no extra boost" below no longer holds. **The Collector stays as written:** nothing tried makes racing for the weapons pay, so the weapons are bait, because you know where the Collector is going. Tyler, 2026-12-30: "Sure let's call V1 good for now." All of it was played with grazes and is being run again with misses.
+- **Tested since:** [BOSS_SIMS.md](../devtools/BOSS_SIMS.md). **The Old Champion gets twice the health and 6 more attack** than they left with, which makes them about as hard as an ordinary last fight (84% won against 79%). So "no extra boost" below no longer holds. **The Collector stays as written:** nothing tried makes racing for the weapons pay, so the weapons are bait, because you know where the Collector is going. Tyler, 2026-12-30: "Sure let's call V1 good for now." It was played again with misses, and holds ([MISS_SIMS.md](../devtools/MISS_SIMS.md)): the Old Champion is at 86% against 79%. **What changed is the Twins against a Warlord alone,** see the next section.
 
 ## Who can turn up where
 
@@ -33,6 +33,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 - **Why this order:** the first two punish being slow, which is the first thing to learn. The Twins and the Favorite need a team that can plan a big turn, so they wait.
 - **The first run is fixed** so that it teaches the crowd: first it throws things, then it pays for the big double turn, then it turns on you.
+- **A Warlord who goes in alone never meets the Twins in the second big fight,** only the Collector or the Favorite. In a very first run, the Favorite and the Twins trade places. Alone, the Twins are won 45% of the time there, against 59% for an ordinary big fight, and 1 fight in 5 never ends. In the last big fight they may still turn up: 63% against 72%. Our pick, not Tyler's.
 - **The Old Champion** needs a run you've won with at least one other fighter. After that, about one last fight in four.
 
 ## 1. The Collector
@@ -129,7 +130,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **The bent rule: this one isn't made up. It's the best fighter from your last winning team,** with the class, powers and gear they had when they walked free.
 
-- **Exactly as you left them.** No extra boost, unlike the champions you meet on the road. They finished a run, so they're strong enough.
+- **As you left them, with twice the health and 6 more attack.** Without that they went down too easily in the tests.
 - They lead a team built around their class, as in [TEAMS.md](TEAMS.md).
 - The map shows their name, their gear and the laurel from the start of the last circuit. You know this build. Now beat it.
 - **It counts as the run's one returning champion,** so nobody from the hall turns up on the road that run.

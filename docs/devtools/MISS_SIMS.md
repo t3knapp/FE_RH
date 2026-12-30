@@ -45,7 +45,19 @@ Fights 6 and 9, 300 of each, as in [MASTERY_SIMS.md](MASTERY_SIMS.md).
 | **Axes, shove** | +5 ±4 | **-2 ±3** | +4 ±4 |
 
 - **The new lance perk still works,** and puts lances level with swords and bows.
-- **The axe's shove has stopped helping.** Axes also miss the most, with 65 hit. They need another perk, such as +10 or +15 hit. That one isn't simulated.
+- **The axe's shove has stopped helping,** and shoving is out of version 1 anyway. Axes also miss the most, with 65 hit.
+
+**An axe perk that adds hit works.** 400 of each fight, same teams and dice:
+
+| Axe perk | Won | It adds | With the +2 |
+|---|---|---|---|
+| None | 80% | | +6 ±3 |
+| Shove | 78% | -2 ±3 | +3 ±3 |
+| **+10 hit** | **86%** | **+6 ±3** | **+11 ±3** |
+| +15 hit | 91% | +10 ±3 | +16 ±3 |
+| +20 hit | 92% | +11 ±3 | +17 ±3 |
+
+**So +10 hit,** which puts axes level with swords (+10), bows (+10) and lances (+9). With 15 they would be clearly ahead.
 
 ## The bosses
 
@@ -66,6 +78,16 @@ The same 150 teams of each kind as in [BOSS_SIMS.md](BOSS_SIMS.md), and 70 lone 
 | Old Champion, as written | 9 | 93% (-3) | 83% (+4) | 79% (-4) | 86% (+3) |
 
 - **The Twins are now unfair to a Warlord alone in fight 6:** 45% won, where an ordinary fight is 62% (-17 ±9). With grazes it was even. One miss, and the other Twin is back up, so those fights drag on for nearly 8 turns.
+- **Checked again with new dice,** 450 fights at fight 6 and 420 at fight 9, by the same lone Warlords:
+
+| | Fight 6 | Against ordinary | Fight 9 | Against ordinary |
+|---|---|---|---|---|
+| Ordinary big fight | 59% | | 72% | |
+| Collector | 51% | -7 ±5 | | |
+| **Twins** | **45%** | **-13 ±5** | 63% | -9 ±5 |
+| Favorite | 58% | 0 ±5 | 73% | +1 ±5 |
+
+  21% of the Twins fights in fight 6 never end within 20 turns, which counts as not won. **So a Warlord alone shouldn't meet them there.** The margins treat every fight as its own, though each team fought three to six times, so they are a little wider than shown.
 - **Everything else said about the bosses holds.** The Beast Pit is still close to hopeless for a Warlord alone, and no boss singles out a poorly built team.
 - **The Old Champion still needs help, a little more than before.** Won, against 79% for the ordinary fight: 95% as written, 89% with twice the health, 86% with twice the health and 6 more attack (+7 ±5).
 - **Racing the Collector still doesn't pay:** between -3 and +3 points, all inside the margin, with weapons as written or sooner.
