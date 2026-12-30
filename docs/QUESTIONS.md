@@ -26,6 +26,13 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 1d Rivals who plan
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Do rivals gang up on the noble? | No, not for a scratch. But a rival who has a fair chance to fell them takes it | Everyone hunting the noble would make every fight about hiding one person | Easy: one number, `FELLING_LORD` in `game/src/rivals.c` |
+| What does a rival do who can't reach anyone? | Walks closer and braces, so your first hit on them is halved | The simulator's rivals did, and our win rates come from it | Easy: one line |
+| May a rival step onto a marked tile? | Only if nobody can be attacked from any other tile. Then they do | The design says it for staying. We read it the same way for walking there | Easy |
+| Do rivals wait for each other? | Yes. If one can knock someone off balance and another gains from it, the first goes first. They plan one step ahead, no more | It is the same "one sets up, the next finishes" as yours, and you can still see it coming | Some work to make them plan further |
+
 ## Join 1
 
 ## 2a Run and road

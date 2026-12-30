@@ -20,7 +20,7 @@ def between(a: Tile, b: Tile) -> int:
 
 class Rivals(unittest.TestCase):
     def fight(self, **places: Tile) -> Game:
-        """The first fight with only these people in it, standing here. Ours are hard to fell and easy to hit."""
+        """The first fight with only these people in it, standing here. All are hard to fell, and ours easy to hit."""
         game = Game.start("first")
         self.addCleanup(game.close)
         for who in (*RIVALS, *OURS):
@@ -29,8 +29,8 @@ class Rivals(unittest.TestCase):
                 game.write(address + 0x0C, b"\x05\0\0\0")  # down and gone
                 continue
             game.write(address + 0x10, bytes(places[who]))
+            game.write(address + 0x12, b"\x3c\x3c")
             if who in OURS:
-                game.write(address + 0x12, b"\x3c\x3c")
                 game.write(address + SPEED, b"\0")
         self.redraw_places(game)
         return game
@@ -123,6 +123,14 @@ class MarkedTiles(Rivals):
         game.end_turn()
         self.assertGreater(self.hurt(game, "wick"), 0)
 
+    def test_b16_a_rival_without_a_weapon_leaves_too(self) -> None:
+        game = self.fight(lord=(1, 1), rival_archer=(9, 7))
+        marked = {(x, y) for x in range(1, 10) for y in range(1, 9)} - {(1, 1)}
+        self.mark(game, marked)
+        game.write(game.unit_address("rival_archer") + 30, b"\0\0")
+        game.end_turn()
+        self.assertNotIn(game.unit("rival_archer").at, marked)
+
     def test_b16_a_held_rival_stays_on_a_marked_tile(self) -> None:
         for lord, reached in (((1, 1), False), ((11, 8), True)):
             with self.subTest(reached=reached):
@@ -174,14 +182,14 @@ class Plans(Rivals):
     def test_b79_a_rival_picks_the_one_who_is_off_balance(self) -> None:
         for off in ("wick", "kesh"):
             with self.subTest(off):
-                game = self.fight(lord=(1, 1), kesh=(5, 3), wick=(5, 6), captain=(9, 5))
+                game = self.fight(lord=(1, 1), kesh=(3, 3), wick=(3, 6), captain=(6, 5))
                 game.write(self.fighter(game, off) + OFF_BALANCE, b"\x01")
                 game.end_turn()
                 self.assertGreater(self.hurt(game, off), 0)
 
     def test_b79_rivals_catch_someone_between_them(self) -> None:
         """Two swords against a sword. Neither beats it, but one on each side does."""
-        game = self.fight(kesh=(4, 5), lord=(1, 1), captain=(5, 5), rival_blade=(8, 6))
+        game = self.fight(kesh=(4, 5), lord=(1, 1), captain=(5, 5), rival_blade=(6, 6))
         game.write(self.fighter(game, "captain") + HELD, b"\x01")
         done = self.watch(game)
         self.assertEqual([who for who, _ in done], ["rival_blade", "captain"])

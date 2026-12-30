@@ -360,13 +360,13 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     }
 }
 
-static bool8 HasWeapon(struct Unit * unit)
+static bool8 HasStaff(struct Unit * unit)
 {
     int slot;
 
     for (slot = 0; slot < UNIT_ITEM_COUNT; slot++)
     {
-        if (CanUnitUseWeapon(unit, unit->items[slot]))
+        if (CanUnitUseStaff(unit, unit->items[slot]))
             return TRUE;
     }
 
@@ -444,7 +444,7 @@ void Rivals_Decide(void)
         return;
     }
 
-    if (!HasWeapon(gActiveUnit)) /* someone with a staff, say. The game knows what to do with those */
+    if (HasStaff(gActiveUnit)) /* the game knows what to do with those */
     {
         AiUpdateNoMoveFlag(gActiveUnit);
         Old_AiDecideMain();
