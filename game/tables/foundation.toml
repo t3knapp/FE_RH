@@ -94,6 +94,7 @@ id = 0x80
 name = "Captain"
 class = "Hero"
 captain = true
+help = "HELP_CAPTAIN"
 
 [person.rival]
 id = 0x81

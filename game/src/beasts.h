@@ -66,6 +66,7 @@ bool Beast_IsLegendPower(struct Unit * unit, int job);
 /* ---------------------------------------------------------------- claws */
 
 bool Is_Claw(int item);
+int Claws_Of(int job);                         /* the item of a class, without its tier. 0 for people */
 int Beast_Claws(struct Unit * unit);           /* the item. 0 for people */
 void Beast_Arm(struct Unit * unit, int tier); /* gives it claws of a TIER_, and nothing else */
 

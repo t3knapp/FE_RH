@@ -1,0 +1,10 @@
+# What a team's type, trait and captain do in a bout: src/teams.c
+listen bout_begin Teams_BoutBegins 70 # once the roar and everyone's memory are as new
+listen bout_won Teams_BoutWon
+listen blow Teams_ChangeBlow 12 # the Ox looks at the armor alone
+listen strike Teams_SeeStrike 60
+listen side_begin Teams_SideBegins
+listen harm Teams_StopHarm 95 # behind everyone who changes it
+listen fall Teams_SeeFall 80
+listen acted Teams_GiantStands 5
+listen rivals_done Teams_GiantStands 5

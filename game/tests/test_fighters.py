@@ -22,7 +22,8 @@ OPEN_AT_FIRST = ("BLADE", "CRUSHER", "SHIELD", "ARCHER", "MAGE", "SURGEON", "TRA
 FIRST_PASTS, LATER_PASTS = {1, 2, 3, 7}, {4, 5, 6, 8}  # soldier, sailor, duelist and performer; the rest of pasts.h
 SPARED = struct.Struct("<BB")
 GONE = 0x80  # on a job: joined, or finished
-STEP = 4  # in struct Run
+STEP, SIZE = 4, 8  # in struct Run
+MATES, MATE, STARTED = 24, 12, 8  # struct Mate in struct Run, and the class they began as
 ROLLED = 26  # where struct Rest keeps who was rolled
 
 
@@ -55,6 +56,9 @@ class Quirks(BuildTest):
     def plays(self, who: str, ours: int = SWORD_STEEL, theirs: int = SWORD_STEEL, **more) -> BuildFight:
         fight = self.duel(ours, theirs, **more)
         fight.write(fight.place("gRun") + STEP, bytes([STEPS.index("FIGHT")]))
+        fight.write(fight.place("gRun") + SIZE, b"\3")
+        for place in range(3):  # a fixed fight's people aren't a run's until they began as something
+            fight.write(fight.place("gRun") + MATES + place * MATE + STARTED, bytes([constant("JOB_TRAPPER")]))
         self.becomes(fight, "kesh", who)
         self.who = who
         return fight
@@ -71,12 +75,11 @@ class Quirks(BuildTest):
         return seen
 
     def nobody(self, fight: BuildFight) -> None:
-        """The same place, taken by someone whose quirk has nothing to do with it"""
-        self.becomes(fight, self.who, "tully")
-        self.who = "tully"
+        """The same person, as in a fixed fight, where quirks don't count"""
+        fight.write(fight.place("gRun") + STEP, b"\0")
 
     def adds(self, who: str, side: int = 0, change=None, **more) -> tuple[int, int, int]:
-        """What who has in the forecast that somebody else in the same place has not: damage, hit, critical"""
+        """What who's quirk changes in the forecast: damage, hit, critical"""
         fight = self.plays(who, **more)
         if change:
             change(fight)
@@ -103,12 +106,6 @@ class Quirks(BuildTest):
         self.assertEqual(self.adds("teval", change=lambda f: f.stand("orsa", (3, 6))), (0, 0, 0))
 
     def test_bram_counts_the_rivals_beside_him(self) -> None:
-        def crowd(fight: BuildFight) -> None:
-            fight.stand("rival_blade", (3, 8))
-            fight.stand("rival_brute", (2, 7))
-            fight.set_state("rival", "braced", 1)  # or two on opposite sides would only change the balance
-            fight.stand("tully" if self.who == "tully" else self.who, (3, 6))
-
         fight = self.plays("bram", more=("rival_blade", "rival_brute"))
         alone = self.look(fight)[0].damage
         fight.stand("rival_blade", (3, 8))
@@ -386,11 +383,12 @@ class Spared(RoadTest):
         pick(game, name)
         wait_page(game)
         joined = next(u for u in game.units("blue") if u.person == captain)
-        self.assertEqual(joined.job, job)
+        place = joined.slot - 1
+        began = game.read(game.place("gRun") + MATES + place * MATE + STARTED, 1)[0]
+        self.assertEqual(began, job)  # by the third bout they have a second class already, like any recruit
         self.assertEqual(len(joined.items), 1)
         self.assertEqual(game.read(game.place("gSpared") + 1, 1)[0], job | GONE)
-        place = joined.slot - 1
-        epithet = game.read(game.place("gRun") + 24 + place * 12 + 2, 1)[0]
+        epithet = game.read(game.place("gRun") + MATES + place * MATE + 2, 1)[0]
         self.assertIn(epithet, EPITHETS, "the crowd remembers what it called them")
         self.assertEqual({self.count(p) for p in (0, 1)}, {True})
 

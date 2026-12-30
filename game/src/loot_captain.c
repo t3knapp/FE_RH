@@ -2,6 +2,7 @@
 
 #include "loot.h"
 #include "beasts.h"
+#include "teams.h"
 #include "classes.h"
 #include "weapons.h"
 #include "crowd.h"
@@ -56,6 +57,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
     Crowd_Cheer(FINISH_ROAR);
     Tell_captain_finished(by);
+    Team_CaptainFinished(sKneeling.person);
 
     if (sKneeling.item != 0)
     {
@@ -71,9 +73,14 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 
 static u8 Spare_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
 {
+    int i;
+
     Crowd_Pay(SPARE_COSTS);
 
-    if (gSparedCount < MOST_SPARED)
+    for (i = 0; i < gSparedCount && gSpared[i].person != sKneeling.person; i++)
+        ;
+
+    if (i == gSparedCount && gSparedCount < MOST_SPARED) /* nobody twice */
     {
         gSpared[gSparedCount].person = sKneeling.person;
         gSpared[gSparedCount].job = sKneeling.job;
@@ -166,7 +173,7 @@ void Captain_SeesFall(struct Fall * fall)
         return;
 
     sKneeling.waits = 1;
-    sKneeling.person = unit->pCharacterData->number;
+    sKneeling.person = Team_RealPerson(unit->pCharacterData->number);
     sKneeling.job = unit->pClassData->number;
     sKneeling.by = fall->by != NULL && UNIT_FACTION(fall->by) == FACTION_BLUE ? fall->by->index : 0;
     sKneeling.x = unit->xPos;

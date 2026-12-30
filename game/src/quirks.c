@@ -120,7 +120,7 @@ static int CountFallen(void)
     int i, count = 0;
 
     for (i = 0; i < gRun.size && i < FIGHT_MOST; i++)
-        if (Build_At(i) != NULL && Build_At(i)->curHP == 0)
+        if (Build_At(i) != NULL && Fighter_Of(Build_At(i))->fellX != 0)
             count++;
 
     return count;
