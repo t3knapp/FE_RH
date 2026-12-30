@@ -275,6 +275,21 @@ Tyler, 2026-12-30: "If you have questions that you encounter. Go with your gut f
 
 ## 4a Arenas
 
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How do the demo's 9 by 8 boards fit the real 15 by 10 arenas? | Stretched. Five fire lanes with two walls in them, a pool in the middle of the Cistern with one way in from the top and one from the bottom, the lion in the very middle with a winch on each side | Every team has a way across in every phase, and the middle is what you fight over | Easy: each arena is a drawing made of letters in `game/arenas/` |
+| Does someone who flies get wet? | No. Fire, the lion and a falling edge still get them | They aren't in the water, but the rest would be a free pass | Easy: one line |
+| Can a rule that saves someone at 1 health save them from the falling edge? | No. The crowd still lets them live at 5 roar, and they are out of the bout | The page says "Anyone on it is gone" | Easy |
+| What happens to a weapon that lies on the edge when it falls? | It slides to the nearest free tile | Losing a good weapon to the floor would feel like a bug | Easy |
+| Who does the lion bite if two are equally weak? | The rival | It should help you when nothing else decides | Easy: one line |
+| How long can the lion's chain get? | From one tile to four. It starts at two | At four it covers most of the middle. At zero the arena would be plain | Easy: three numbers |
+| Can rivals turn a winch? | No | The design page leaves it out for now | Some work |
+| How do rivals treat water? | They wade in if it is worth it, and count 3 more damage for each of yours who could reach them there | Water hurts nobody by itself. Avoiding it at any price would lock half the arena | Easy |
+| How often is a bout won by downing the captain alone? | One stop in each round of three. Never a blood bout, never in a run's first round | Often enough to plan the road by, and the first bouts stay plain | Easy |
+| Isn't that much easier? | They bring one more rival | You don't need to down them all, so there is one more in the way. Not simulated | Easy: one line |
+| Where do you see what wins? | At the top right of the road map, for the stop under the hand | The box below was full | Easy |
+| Where do you read an arena's rule? | One line under the menu before the bout, and one word in the corner for the tile under the cursor, such as "Burns!" or "Falls!" | The stripes say where and when, and the words say what | Easy |
+
 ## 4b Bosses
 
 | Question | What we chose | Why | To change it |

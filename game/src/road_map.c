@@ -24,6 +24,7 @@
 
 #define BOX_TOP 10 /* in tiles, the box with the words */
 #define BOX_HIGH 10
+#define GOAL_X 17 /* in tiles, at the top */
 #define FIGHTERS_Y 136
 #define FIGHTERS_APART(count) ((count) > 5 ? 4 : 5) /* in tiles, so that MUSTER_MOST fit */
 
@@ -47,6 +48,8 @@ struct RoadMap
 
 /* What is on the screen. Tests read it. */
 SCRATCH_DATA struct RoadMap gRoadMap = { 0 };
+
+SCRATCH_DATA u16 gRoadGoal = 0; /* MSG_: what wins the bout under the hand */
 
 struct RoadProc
 {
@@ -107,6 +110,10 @@ static void Box_Draw(void)
     ResetTextFont();
     Say(1, 0, TEXT_COLOR_SYSTEM_WHITE, MSG_CIRCUIT);
     Words(8, 0, TEXT_COLOR_SYSTEM_BLUE, gRoadMap.circuit == 1 ? "1" : gRoadMap.circuit == 2 ? "2" : "3");
+
+    gRoadGoal = stop->kind == BOUT_CAPTAIN ? MSG_ROAD_GOAL_CAPTAIN : MSG_ROAD_GOAL_ALL;
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, GOAL_X, 0), 29 - GOAL_X, 1, 0);
+    Say(GOAL_X, 0, TEXT_COLOR_SYSTEM_WHITE, gRoadGoal);
 
     /* A big bout says its rule, and that there is none if it has no boss */
     gRoadMap.title = stop->type == TEAM_BOSS ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type];

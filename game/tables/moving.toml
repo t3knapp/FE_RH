@@ -1,0 +1,347 @@
+# The four arenas that move: src/moving.c. docs/arena/BAD_FOOTING.md has the rules.
+
+[numbers]
+FIRE_DAMAGE = 8 # in the first circuit. Harm_Now makes more of it later, and of the bite
+BITE_DAMAGE = 12
+SOAKED_DAMAGE = 3 # more from every hit, for whoever is in the water
+CHAIN_AT_FIRST = 2 # tiles that the lion reaches
+CHAIN_LEAST = 1
+CHAIN_MOST = 4
+
+# Slow to cross
+[terrain.WATER]
+cost = 2
+defense = 0
+avoid = 0
+
+[tile.lane_1]
+on = "sand"
+draw = ["lane"]
+
+[tile.lane_1_snare]
+on = "sand"
+draw = ["lane", "snare"]
+
+[tile.lane_1_spikes]
+on = "sand"
+draw = ["lane", "spikes"]
+
+[tile.lane_1_marked]
+on = "sand"
+draw = ["lane", "stripes"]
+
+[tile.lane_1_marked_snare]
+on = "sand"
+draw = ["lane", "stripes", "snare"]
+
+[tile.lane_1_marked_spikes]
+on = "sand"
+draw = ["lane", "stripes", "spikes"]
+
+[tile.lane_2]
+on = "sand"
+draw = ["lane"]
+
+[tile.lane_2_snare]
+on = "sand"
+draw = ["lane", "snare"]
+
+[tile.lane_2_spikes]
+on = "sand"
+draw = ["lane", "spikes"]
+
+[tile.lane_2_marked]
+on = "sand"
+draw = ["lane", "stripes"]
+
+[tile.lane_2_marked_snare]
+on = "sand"
+draw = ["lane", "stripes", "snare"]
+
+[tile.lane_2_marked_spikes]
+on = "sand"
+draw = ["lane", "stripes", "spikes"]
+
+[tile.low]
+on = "sand"
+draw = ["low"]
+
+[tile.low_snare]
+on = "sand"
+draw = ["low", "snare"]
+
+[tile.low_spikes]
+on = "sand"
+draw = ["low", "spikes"]
+
+[tile.low_marked]
+on = "sand"
+draw = ["low", "stripes"]
+
+[tile.low_marked_snare]
+on = "sand"
+draw = ["low", "stripes", "snare"]
+
+[tile.low_marked_spikes]
+on = "sand"
+draw = ["low", "stripes", "spikes"]
+
+[tile.water]
+on = "sand"
+draw = ["water"]
+terrain = "WATER"
+
+[tile.water_snare]
+on = "sand"
+draw = ["water", "snare"]
+terrain = "WATER"
+
+[tile.water_spikes]
+on = "sand"
+draw = ["water", "spikes"]
+terrain = "WATER"
+
+[tile.water_marked]
+on = "sand"
+draw = ["water", "stripes"]
+terrain = "WATER"
+
+[tile.water_marked_snare]
+on = "sand"
+draw = ["water", "stripes", "snare"]
+terrain = "WATER"
+
+[tile.water_marked_spikes]
+on = "sand"
+draw = ["water", "stripes", "spikes"]
+terrain = "WATER"
+
+[tile.lane_1_fire]
+on = "sand"
+draw = ["fire"]
+
+[tile.lane_2_fire]
+on = "sand"
+draw = ["fire"]
+
+[tile.hole]
+on = "sand"
+draw = ["hole"]
+terrain = "WALL_REGULAR"
+
+[tile.winch]
+on = "sand"
+draw = ["winch"]
+terrain = "WALL_REGULAR"
+
+[tile.lion]
+on = "sand"
+draw = ["lion"]
+terrain = "WALL_REGULAR"
+
+# Our own drawings
+
+[drawing.lane]
+colors = { d = "8a6a48", b = "583c28" }
+rows = """
+................
+dddddddddddddddd
+dbbbbbbbbbbbbbbd
+d..............d
+d..............d
+dddddddddddddddd
+dbbbbbbbbbbbbbbd
+d..............d
+d..............d
+dddddddddddddddd
+dbbbbbbbbbbbbbbd
+d..............d
+d..............d
+dddddddddddddddd
+dbbbbbbbbbbbbbbd
+................
+"""
+
+[drawing.fire]
+colors = { r = "d84020", o = "f88820", y = "f8e070", d = "8a6a48", b = "583c28" }
+rows = """
+................
+dddddddddddddddd
+dbbbbbbbbbbrbbbd
+d.....r....r...d
+dr...rr...rr...d
+drdddrrdddrorddd
+rrbbbrorbbrorbbd
+ro..roor.roor..r
+ror.roor.rooor.r
+oordrooorroyorrr
+oorrooyorooyorro
+oyoroyyoroyyooro
+oyoroyyoooyyyooo
+yyoooyyyooyyyooo
+yyooyyyyoyyyyooy
+yyyoyyyyoyyyyyoy
+"""
+
+[drawing.low]
+colors = { b = "c0a070", d = "987850", l = "d0b888" }
+rows = """
+dbbbbbbbbblbbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbd
+bbbbbbbbbbbdbbbb
+bbbbblbdbbbbbbbb
+bbbdbbbbbbblbbbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+lbbbbbbbbbbbbbdb
+bbbbbblbbbdbbbbb
+bbbbbbdbbbbblbbb
+bbdbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+blbbbbbbbbbbbbbb
+bbbbbbblbbbbbdbb
+bbbbbbbbbdbbblbb
+"""
+
+[drawing.water]
+colors = { b = "4888c8", w = "a8d8f0", d = "3068a8" }
+rows = """
+bbbbbbbbbbbbbbbb
+bbwwbbwwbbbbbbbb
+bbbbwwbbbbbbbbbb
+bbbbbbbbbdddddbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbwwbbwwb
+bbbbbbbbbbbwwbbb
+dddddbbbbbbbbbbb
+bbbbbbbbbbbbbbbb
+bbwwbbwwbbbbbbbb
+bbbbwwbbbbbbbbbb
+bbbbbbbbbdddddbb
+bbbbbbbbbbbbbbbb
+bbbbbbbbbwwbbwwb
+bbbbbbbbbbbwwbbb
+dddddbbbbbbbbbbb
+"""
+
+[drawing.hole]
+colors = { k = "181420", s = "383048" }
+rows = """
+skkkkkkkkkkkkkkk
+kkkkkkkkkkkkkskk
+kkkkkkkkkkkkkkkk
+kkskkkkkkkkkkkkk
+kkkkkkkkkkkkkkks
+kkkkkkkkkkkkkkkk
+kkkkskkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkskkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkskkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkskkkkk
+"""
+
+[drawing.winch]
+colors = { o = "303848", w = "c8c8d0", d = "503018", b = "906038" }
+rows = """
+................
+.......oo.......
+......owwo......
+..o....oo....o..
+.owo.oowwoo.owo.
+..owooddddoowo..
+...oodbbbbdoo...
+...odbbwwbbdo...
+...odbwoowbdo...
+...odbwoowbdo...
+...odbbwwbbdo...
+...oodbbbbdoo...
+..owooddddoowo..
+.owoooooooooowo.
+..oobbbbbbbboo..
+...oooooooooo...
+"""
+
+[drawing.lion]
+colors = { o = "402018", m = "a85020", y = "e8b050", e = "f8f8f8", w = "f8f8f8", r = "a02028" }
+rows = """
+.....oooooo.....
+...oommmmmmoo...
+..ommmmmmmmmmo..
+.ommmyyyyyymmmo.
+.ommyyyyyyyymmo.
+ommyyyyyyyyyymmo
+ommyoeyyyyeoymmo
+ommyooyyyyooymmo
+ommyyyyooyyyymmo
+ommmyyyooyyymmmo
+ommmyoowwooymmmo
+.ommywrrrrwymmo.
+.ommmyrrrrymmmo.
+..ommmwyywmmmo..
+...oommmmmmoo...
+.....oooooo.....
+"""
+
+# For tests, and to try an arena alone
+
+[fight.fire_lanes]
+arena = "fire_lanes"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 40, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 40, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 40, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]
+
+[fight.cistern]
+arena = "cistern"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 40, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 40, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 40, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]
+
+[fight.lions_chain]
+arena = "lions_chain"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 40, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 40, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 40, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]
+
+[fight.sinking_floor]
+arena = "sinking_floor"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 40, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 40, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 40, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]

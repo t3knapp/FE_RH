@@ -17,7 +17,9 @@ OURS = ("lord", "orsa", "kesh", "wick")
 RIVALS = ("captain", "rival", "rival_brute")
 WALL, WATER = 0x1A, 0x3C
 INSIDE = {(x, y) for x in range(1, 14) for y in range(1, 9)}
+SWORD_IRON = 0x01
 STUCK = 99  # turns, more than any test takes
+WIDE = {1: 0, 2: 0, 3: 1, 4: 2, 5: 2, 6: 1, 7: 0, 8: 0}  # how far the low ground goes from the middle, by row
 Spots = set[tuple[int, int]]
 
 
@@ -224,7 +226,6 @@ class FireLanes(Moving):
 
 
 class Cistern(Moving):
-    WIDE = {1: 0, 2: 0, 3: 1, 4: 2, 5: 2, 6: 1, 7: 0, 8: 0}  # by row, on each side of the middle
     LOW = {(x, y) for x, y in INSIDE if abs(x - 7) <= WIDE[y]}
 
     def test_b16_it_floods_for_two_turns_and_drains_for_two(self) -> None:
@@ -366,7 +367,7 @@ class LionsChain(Moving):
     def test_the_chain_is_never_longer_than_four_or_shorter_than_one(self) -> None:
         self.begin("lions_chain", "lord", "captain")
         for command, other, tiles in (("Pull in", "Let out", 1), ("Let out", "Pull in", 4)):
-            for _ in range(3):
+            for _ in range(4):
                 self.game.set("lord", health=17)
                 self.game.stand("lord", (3, 8))
                 self.game.walk("lord", 5, 8)
@@ -402,6 +403,7 @@ class LionsChain(Moving):
         self.begin("lions_chain", "lord", "rival")
         self.game.stand("lord", (1, 4))
         self.game.stand("rival", (11, 4))
+        self.game.set("rival", defense=31)  # so that the noble can't hurt them
         self.free("rival")
         for _ in range(3):
             before = self.health("rival")
@@ -514,12 +516,12 @@ class SinkingFloor(Moving):
         self.game.stand("captain", (10, 5))
         self.game.stand("orsa", (1, 4))
         axe = self.game.unit("orsa").items[0]
-        old = struct.pack("<BB2B2x", constant("ITEM_SWORD_IRON"), 7, 13, 8)  # and one that lay there before
+        old = struct.pack("<BB2B4x", SWORD_IRON, 7, 13, 8)  # and one that lay there before
         self.game.write(self.game.place("gSand"), old)
         self.game.end_turn()
-        data = self.game.read(self.game.place("gSand"), 14 * 6)
-        lying = {(data[i], data[i + 1]): (data[i + 2], data[i + 3]) for i in range(0, len(data), 6) if data[i]}
-        self.assertEqual({*lying}, {axe, (constant("ITEM_SWORD_IRON"), 7)})
+        data = self.game.read(self.game.place("gSand"), 14 * 8)
+        lying = {(data[i], data[i + 1]): (data[i + 2], data[i + 3]) for i in range(0, len(data), 8) if data[i]}
+        self.assertEqual({*lying}, {axe, (SWORD_IRON, 7)})
         for at in lying.values():
             self.assertNotIn(at, ring(0))
             self.assertIn(at, ring(1), "the nearest tile")
@@ -601,6 +603,27 @@ class CaptainsBouts(RunTest):
         game.wait(60)
         self.assertFalse(game.day_is_on())
         self.assertNotEqual(game.message, "BOUT_WON")
+
+
+class BeforeABout(RunTest):
+    def test_b16_the_arena_says_its_rule_while_places_are_chosen(self) -> None:
+        self.begin(seed=1, step="ROAD", won=3)
+        self.wait_for("ROAD")
+        arenas = [stop[0] for stop in self.road().stops[:3]]
+        self.game.close()
+        for stop, arena in enumerate(arenas):
+            rule = next(
+                (
+                    r
+                    for r in ("FIRE_LANES", "CISTERN", "LIONS_CHAIN", "SINKING_FLOOR")
+                    if constant(f"ARENA_{r}") == arena
+                ),
+                "",
+            )
+            game = self.begin(seed=1, step="READY", won=3, stop=stop)
+            game.wait(200)
+            self.assertEqual(game.message, f"RULE_{rule}" if rule else "")
+            game.close()
 
 
 if __name__ == "__main__":

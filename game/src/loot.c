@@ -2,6 +2,7 @@
    it. */
 
 #include "loot.h"
+#include "moving.h"
 #include "classes.h"
 #include "pasts.h"
 #include "weapons.h"
@@ -105,6 +106,24 @@ s8 Sand_Drop(int x, int y, int item, int from, int owner)
 s8 Sand_DropBeside(int x, int y, int item, int from, int owner)
 {
     return DropFrom(1, x, y, item, from, owner);
+}
+
+void Sand_LeavesHoles(void)
+{
+    int i;
+
+    for (i = 0; i < MOST_SAND; i++)
+    {
+        struct OnSand thing = gSand[i];
+
+        if (thing.item == 0 || Floor_IsOpen(thing.x, thing.y))
+            continue;
+
+        gSand[i].item = 0;
+
+        if (!Sand_DropBeside(thing.x, thing.y, thing.item, thing.from, thing.owner))
+            gSand[i] = thing; /* it is still the team's after the bout */
+    }
 }
 
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
@@ -446,7 +465,11 @@ char * Sand_GroundName(int terrain)
         return GetStringFromIndex(kind == CASE_FULL ? MSG_CASE_FULL : MSG_CASE_EMPTY);
 
     if (thing == NULL)
-        return GetStringFromIndex(gUnknown_0880D374[terrain]);
+    {
+        int name = Moving_GroundName(gBmSt.playerCursor.x, gBmSt.playerCursor.y);
+
+        return GetStringFromIndex(name != 0 ? name : gUnknown_0880D374[terrain]);
+    }
 
     kind = GetItemType(thing->item);
     return GetStringFromIndex(kind < ARRAY_COUNT(kinds) ? kinds[kind] : MSG_KIND_OTHER);
