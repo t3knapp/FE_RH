@@ -1,0 +1,193 @@
+/* A player for measure.py: what a decent person would do next, by the game's own sums. It is never in the hack.
+
+   measure.py puts this behind a copy of src/rivals.c with the two sides swapped, so ours are weighed as rivals are:
+   the same practice battles, setting someone up for a friend, finishing whoever is off balance. What it adds is care:
+   a person looks at who could hit them back on the other side's turn, and minds losing someone for good. */
+
+#include "crowd.h"
+
+#define RISK_PERCENT 45      /* of all that could be done to them there. They won't all go for the same one */
+#define LOSING_SOMEONE 1800  /* if all of it together could bring them down */
+#define LOSING_THE_NOBLE 4500
+#define PATIENCE 6           /* turns of keeping out of reach */
+#define A_STEP_AWAY 25       /* for whoever waits: don't lose touch */
+
+enum
+{
+    PILOT_NOBODY,
+    PILOT_ATTACKS,
+    PILOT_WAITS,
+};
+
+/* What to do next. measure.py reads it and presses the buttons. */
+struct Pilot
+{
+    u8 what, unit, x, y, target, slot, again, spare;
+    s32 worth;
+};
+
+SCRATCH_DATA struct Pilot gPilot = { 0 };
+
+/* In hundredths: how much a person minds danger now. A last rival can only go for one of us, and running about for
+   turns on end wins nothing. */
+static int Pilot_Nerves(void)
+{
+    int i, ours = 0, rivals = 0, minds = 100;
+
+    for (i = 1; i <= OURS; i++)
+    {
+        rivals += OnTheSand(GetUnit(FACTION_BLUE + i)) ? 1 : 0; /* the sides are swapped here */
+        ours += OnTheSand(GetUnit(FACTION_RED + i)) ? 1 : 0;
+    }
+
+    if (rivals == 1 && ours > 1)
+        minds /= ours;
+
+    if (gPlaySt.chapterTurnNumber > PATIENCE)
+        minds = minds * PATIENCE / gPlaySt.chapterTurnNumber / 2;
+
+    return minds;
+}
+
+/* In hundredths of a health point: the most that rivals could do to someone here on their turn */
+static int Pilot_Risk(struct Unit * unit, int x, int y, bool8 braced)
+{
+    int i, sum = 0, worst = 0, risk;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++) /* the sides are swapped here: these are rivals */
+    {
+        struct Unit * rival = GetUnit(i);
+        int item, range, damage, hit;
+
+        if (!OnTheSand(rival))
+            continue;
+
+        item = GetUnitEquippedWeapon(rival);
+        range = item != 0 ? GetItemMaxRange(item) : 0;
+
+        if (range == 0 || RECT_DISTANCE(rival->xPos, rival->yPos, x, y)
+                > (Trouble_IsStuck(rival) ? 0 : UNIT_MOV(rival)) + range)
+            continue;
+
+        damage = rival->pow + GetItemMight(item) - (GetItemAttributes(item) & IA_MAGIC ? unit->res : unit->def);
+        hit = rival->skl * 2 + GetItemHit(item) - unit->spd * 2;
+
+        if (damage <= 0 || hit <= 0)
+            continue;
+
+        if (hit > 100)
+            hit = 100;
+        if (rival->spd - unit->spd >= 4)
+            damage *= 2;
+
+        sum += damage * hit;
+        worst += damage;
+    }
+
+    if (braced)
+    {
+        sum = sum * 3 / 4;
+        worst = worst * 3 / 4;
+    }
+
+    risk = sum * RISK_PERCENT / 100;
+
+    if (worst >= unit->curHP)
+    {
+        int dear = unit->pCharacterData->number == PID_LORD ? LOSING_THE_NOBLE
+            : gCrowd.roar - 1 >= Crowd_LivesAt() ? LOSING_SOMEONE / 2 : LOSING_SOMEONE;
+
+        /* from just possible to as good as sure */
+        int sure = sum / 100 >= unit->curHP ? 100 : 40;
+
+        risk += dear * sure / 100;
+    }
+
+    return risk * Pilot_Nerves() / 100;
+}
+
+/* The best place to wait, with gBmMapMovement as ShowReach left it. Says what it is worth, which is never above 0. */
+static int Pilot_Hold(struct Unit * unit, struct Plan * plan)
+{
+    int x, y, i, best = -0x7FFFFFFF;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+        {
+            int worth, nearest = 0xFF;
+
+            if (!Rival_CanStopAt(unit, x, y) || IS_MARKED(x, y))
+                continue;
+
+            for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+                if (OnTheSand(GetUnit(i)) && RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y) < nearest)
+                    nearest = RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y);
+
+            worth = -Pilot_Risk(unit, x, y, TRUE) - nearest * A_STEP_AWAY;
+
+            if (worth > best)
+            {
+                best = worth;
+                plan->x = x;
+                plan->y = y;
+            }
+        }
+
+    return best;
+}
+
+static bool8 HasGone(struct Unit * unit)
+{
+    return (unit->state & US_UNSELECTABLE) != 0;
+}
+
+/* again: weigh those who have gone, for an encore. */
+void Pilot_Think(int again)
+{
+    int id, most = -0x7FFFFFFF, soonest = -1;
+    struct Unit * active = gActiveUnit;
+
+    CpuFill16(0, &gPilot, sizeof(gPilot));
+    CpuFill16(0, GAINS, OURS * sizeof(GAINS[0]));
+
+    for (id = FACTION_RED + 1; id <= FACTION_RED + OURS; id++)
+        if (OnTheSand(GetUnit(id)) && HasGone(GetUnit(id)) == again)
+        {
+            gActiveUnit = GetUnit(id);
+            ShowReach(gActiveUnit);
+            FillGains(gActiveUnit);
+        }
+
+    for (id = FACTION_RED + 1; id <= FACTION_RED + OURS; id++)
+    {
+        struct Unit * unit = GetUnit(id);
+        struct Plan attack, hold;
+        int waits, gain;
+
+        if (!OnTheSand(unit) || HasGone(unit) != again)
+            continue;
+
+        gActiveUnit = unit;
+        ShowReach(unit);
+        waits = Pilot_Hold(unit, &hold);
+        BestAttack(unit, &attack);
+        gain = attack.target != 0 ? attack.worth - ATTACKING - waits : -1;
+
+        if (gain > 0 ? attack.soon > soonest || (attack.soon == soonest && gain > most)
+                     : soonest < 0 && gPilot.what != PILOT_ATTACKS && (gPilot.what == PILOT_NOBODY || waits > most))
+        {
+            struct Plan * plan = gain > 0 ? &attack : &hold;
+
+            gPilot.what = gain > 0 ? PILOT_ATTACKS : PILOT_WAITS;
+            gPilot.unit = id;
+            gPilot.x = plan->x;
+            gPilot.y = plan->y;
+            gPilot.target = gain > 0 ? attack.target : 0;
+            gPilot.slot = attack.slot;
+            gPilot.worth = most = gain > 0 ? gain : waits;
+            soonest = gain > 0 ? attack.soon : -1;
+        }
+    }
+
+    gActiveUnit = active;
+}

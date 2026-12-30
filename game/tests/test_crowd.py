@@ -196,6 +196,7 @@ class Pay(Crowd):
 
     def test_b7_traps_pay_on_our_turn(self) -> None:
         self.begin()
+        self.game.write(self.game.place("gPasts") + 1, b"\0")  # two Performers would get one more roar
         self.spring()
         self.assertEqual(self.roar, 4)
         self.assertFalse(self.fall("rival", "wick", TRAP))

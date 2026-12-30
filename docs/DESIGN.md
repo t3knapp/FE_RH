@@ -191,7 +191,7 @@ Working title: **The Roar**.
 - **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
 - **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
-- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it.
+- **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit).
 - **B19:** Each bout type ends when its own win condition is met.
 
 **The day between**
@@ -258,7 +258,7 @@ Working title: **The Roar**.
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
 - **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion.
-- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
+- **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
 - **B51:** Each trouble (held, burning, frozen, shocked, cracked, blinded, lured) does the same thing whatever caused it: a trap, a class trick, a weapon or an item.

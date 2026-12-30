@@ -19,6 +19,7 @@
 #define UNBALANCING 100    /* even with nobody left to use it */
 #define IN_THE_OPEN 60     /* for each of ours who could reach them there */
 #define HURT_PERCENT 60    /* their own health counts less than ours */
+#define BESIDE_US 200      /* for someone who only shoots from afar, to stop next to one of ours */
 
 #define WADING 2 /* tiles that they walk further rather than end in the water */
 
@@ -205,6 +206,25 @@ static int Danger(int x, int y)
     return count;
 }
 
+/* Whether nothing they carry reaches the next tile. A mage's does. */
+static bool8 OnlyShoots(struct Unit * unit)
+{
+    int item = unit->items[0];
+
+    return item == 0 ? unit->ranks[ITYPE_BOW] != 0 : GetItemMinRange(item) > 1;
+}
+
+static bool8 IsBesideUs(int x, int y)
+{
+    int i;
+
+    for (i = FACTION_BLUE + 1; i <= FACTION_BLUE + OURS; i++)
+        if (OnTheSand(GetUnit(i)) && RECT_DISTANCE(GetUnit(i)->xPos, GetUnit(i)->yPos, x, y) == 1)
+            return TRUE;
+
+    return FALSE;
+}
+
 static bool8 InRange(struct Unit * target, int x, int y, int item)
 {
     int distance = RECT_DISTANCE(target->xPos, target->yPos, x, y);
@@ -295,6 +315,9 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int dan
 
                 worth -= Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))
                     + gBmMapMovement[y][x];
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y))
+                    worth -= BESIDE_US;
 
                 if (best->target == 0 || worth > best->worth)
                 {
@@ -456,6 +479,9 @@ static void Walk(struct Unit * rival, struct Plan * plan)
                     continue;
 
                 cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;
+
+                if (OnlyShoots(rival) && IsBesideUs(x, y)) /* rather a few steps back */
+                    cost += 4 * 256;
 
                 if (best == 0 || cost < best)
                 {

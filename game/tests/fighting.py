@@ -108,7 +108,7 @@ class Fight(Game):
         self.write(data, struct.pack("<8I", *four, routine(function) | 1, 0, main, old))
         self.write(code, struct.pack("<20HI", *steps, data))
         self.write(main, struct.pack("<I", code | 1))
-        for _ in range(60):  # some take more than one frame
+        for _ in range(self.patience):  # some take more than one frame
             self.wait(2)
             if self.u32(main) == old:
                 break

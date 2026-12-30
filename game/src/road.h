@@ -67,6 +67,7 @@ void Start_House(ProcPtr proc);  /* the first screens of a run */
 void Start_Weapon(ProcPtr proc);
 void Start_Past(ProcPtr proc);   /* builds_page.c */
 void Start_Fighters(ProcPtr proc);
+int Start_Back(ProcPtr proc);    /* for B on any of them but the first */
 void Start_Chant(ProcPtr proc);  /* chants_page.c */
 
 /* Every rival, bosses too: more health and less attack than the simulator's tables. docs/devtools/STURDY_SIMS.md */

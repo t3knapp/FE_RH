@@ -49,11 +49,11 @@ Version 1 has all ten types and the scratch teams. The numbers are proposals, an
 
 | Team | What it does in the game |
 |---|---|
-| **The Coven** | Casters and at most one healer. From the second circuit their captain's magic drains health |
-| **Netters** | From the second circuit their captain throws a net |
+| **The Coven** | Casters and at most one healer. From the second circuit their captain's magic drains health. They have 88% of the usual strength, because few people resist magic |
+| **Netters** | From the second circuit their captain throws a net. 88% of the usual strength too |
 | **The Menagerie** | One handler and three beasts. When the handler falls, the beasts are loose: they attack whoever is nearest, each other too, and the crowd likes it |
-| **The Two Captains** | Each has a quarter more health and attack than a captain usually has. When one falls, the other does 4 more damage and takes 3 more |
-| **The Giant** | Three health bars, each 60% of a usual captain's health. One blow never goes through to the next bar. Two keepers at 70% strength |
+| **The Two Captains** | Each has 94% of a usual captain's strength, for they have nobody else. When one falls, the other does 4 more damage and takes 3 more |
+| **The Giant** | Three health bars, each 85% of a usual captain's health. One blow never goes through to the next bar. Two keepers at 80% strength |
 | **The Mirror** | The classes of your own team, with the strength that is usual for the bout |
 
 | Trait | What it does |
@@ -69,6 +69,15 @@ Version 1 has all ten types and the scratch teams. The numbers are proposals, an
 - **A scratch team costs what any team costs** at that bout. With four people, each has a little less health. The wild card holds a trick weapon in the first two circuits, or has a class that others only get later.
 - **Old faces:** every third circuit has one scratch team with two gladiators exactly as strong as in the second bout of the run.
 - Schools have no favorite types yet.
+
+### Can everyone beat them?
+
+- **How it was tested:** a computer player with four plain people, or three in the first circuit, played each type on the Colonnade: 4 to 8 bouts each at the second, fifth and eighth bout. The people had no pasts, powers, charms or special weapons. Their numbers were raised until some of the bouts against the four older types were won.
+- **What was compared:** the seven new types with the four older ones, by bouts won and by the health the rivals had left.
+- **What came of it:** at first the Coven, the Netters and the Two Captains were never beaten, and the Giant always was. Their numbers were changed, twice. In the last rounds every one of those four was beaten at each of the three bouts, about as often as the older types. The numbers in the game now lie between the last two rounds, and were not played again.
+- **Blind spots:** few bouts each, so a difference under about a third says little. The player is a simple one, there was only one arena, and no trait was left out. The Mirror mirrors the plain team, so a real team with strong classes meets something else.
+- **What would count as balanced:** no type that is won against half as often as the average, or never.
+- **To play it again:** `game/tests/bland_team.py`.
 
 ## Schools and types
 

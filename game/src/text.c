@@ -2,6 +2,7 @@
    of ours takes the place of the game's (GAME_ in text/), its number stands in the game's table. */
 
 #include "roar.h"
+#include "rest.h"
 #include "teams.h"
 #include "trouble.h"
 #include "bmlib.h"
@@ -32,6 +33,9 @@ char * Words_GetInBuffer(int index, char * buffer)
 
     if (index < MSG_FIRST && (u32) gMsgTable[index] < ROM_START)
         index = (int) gMsgTable[index];
+
+    if (index == MSG_BOUT_WON && Pay_Say(buffer))
+        return buffer;
 
     if (index == MSG_ABOUT_TROUBLES)
     {

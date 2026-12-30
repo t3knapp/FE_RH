@@ -29,7 +29,11 @@ BLAND = {  # health, attack with the weapon, speed, defense, skill
     7: (35, 22, 13, 9, 9),
     8: (36, 24, 14, 10, 10),
 }
-HARDY = {2: (1.2, 0), 5: (2, 4), 8: (1.7, 12)}  # times that health, and more attack: about half of the bouts against the
+HARDY = {
+    2: (1.2, 0),
+    5: (2, 4),
+    8: (1.7, 12),
+}  # times that health, and more attack: about half of the bouts against the
 # four old types are won then
 STEEL = ((0x03, 8), (0x20, 11), (0x03, 8), (0x2E, 9))  # what each carries, and what it does by itself
 PATIENCE = 14  # turns
@@ -219,7 +223,9 @@ def main() -> None:
         endings = [one[0] for one in some]
         means = [sum(one[i] for one in some) / len(some) for i in (1, 2, 3)]
         odd = sorted({e for e in endings if e not in ("won", "lost")})
-        print(f"{name:13} {endings.count('won'):2} of {len(some)}  {means[0]:.1f} {means[1]:5.1f} {means[2]:4.1f}  {odd}")
+        print(
+            f"{name:13} {endings.count('won'):2} of {len(some)}  {means[0]:.1f} {means[1]:5.1f} {means[2]:4.1f}  {odd}"
+        )
 
 
 if __name__ == "__main__":

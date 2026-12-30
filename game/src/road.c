@@ -9,6 +9,7 @@
 #define ROAD_STOPS 6 /* without the big one */
 #define FIRST_ROUND 3
 #define SCRATCH_STOPS 2 /* in each circuit */
+#define FROM_NOWHERE(to) (5 - (to)) /* the one stop of the first round without a road to it, see ROAD_LEADS */
 #define COUNT(list) ((int) (sizeof(list) / sizeof(*(list))))
 
 static CONST_DATA u8 sArenas[] = {
@@ -31,7 +32,7 @@ struct BossFight
 };
 
 static CONST_DATA struct BossFight sBosses[] = {
-    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { 155, 173 } },
+    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { COLLECTOR_TEAM, COLLECTOR_TEAM_LATER } },
 };
 
 /* health, attack with the weapon counted, speed, defense, skill. From RIVAL and CAPTAIN in warlord.py, on a straight
@@ -102,7 +103,7 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
 
 #define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE || (kind) == KIND_HEXER)
 #define MOST_SHOOTERS 2 /* in a scratch team */
-#define BLOOD_CAPTAIN 115 /* a blood bout's captain, in hundredths */
+#define BLOOD_CAPTAIN 130 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
 
 /* Who is in each type of team. The first two after the captain are always from the first list. The Menagerie's others
    are beasts too. The Mirror and scratch teams aren't here. */
@@ -213,11 +214,12 @@ static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int 
         stops[i].type = types[i];
 }
 
-/* The first three stops have an arena each, and the second round none of those. So no way meets one twice (B4). */
+/* The first three stops have an arena each. The second round has the two others, and one of the first again, at the stop
+   that no road leads to from there. So no way meets one twice (B4), and no choice is between two of a kind. */
 static void DealArenas(struct Dice * dice, struct Stop * stops)
 {
     u8 arenas[COUNT(sArenas)];
-    int i, left = COUNT(arenas) - FIRST_ROUND;
+    int i, again = Dice_Roll(dice, FIRST_ROUND), next = FIRST_ROUND;
 
     for (i = 0; i < COUNT(arenas); i++)
         arenas[i] = sArenas[i];
@@ -225,10 +227,10 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
     Dice_Shuffle(dice, arenas, COUNT(arenas));
 
     for (i = 0; i < FIRST_ROUND; i++)
-    {
         stops[i].arena = arenas[i];
-        stops[FIRST_ROUND + i].arena = arenas[FIRST_ROUND + i % left];
-    }
+
+    for (i = 0; i < FIRST_ROUND; i++)
+        stops[FIRST_ROUND + i].arena = i == again ? arenas[FROM_NOWHERE(FIRST_ROUND + i)] : arenas[next++];
 }
 
 /* Never the same boss twice in a run (B73). So the circuits before are dealt first. NULL if nobody is left. */
@@ -271,7 +273,8 @@ static void DealCircuit(struct Stop * stops, int circuit)
     Dice_Start(&dice, ROLL_ROAD, circuit);
     CpuFill16(0, stops, sizeof(struct Stop) * STOPS);
 
-    /* A run's first bout is a fair one. Later circuits can start with blood. */
+    /* A run never starts with blood. Later circuits can. One of the first three may still be harder than the others,
+       and pays more. */
     first = circuit == 1 ? FIRST_ROUND : 0;
     blood = first + Dice_Roll(&dice, ROAD_STOPS - first);
     harder = circuit == 1 ? 1 : 2;
@@ -281,7 +284,7 @@ static void DealCircuit(struct Stop * stops, int circuit)
 
     while (harder > 0)
     {
-        i = first + Dice_Roll(&dice, ROAD_STOPS - first);
+        i = Dice_Roll(&dice, ROAD_STOPS);
 
         if (stops[i].danger == 1)
         {
@@ -626,6 +629,8 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     making.type = type;
     if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
         making.strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
+    else if (place != STOP_BIG && muster->stop.danger == 3)
+        making.strength = making.strength * BLOOD_TEAM / 100;
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
 
     if (CIRCUIT_OF(bout) > 1 && type != TEAM_SCRATCH && type != TEAM_BOSS)

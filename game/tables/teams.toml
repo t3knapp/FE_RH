@@ -2,12 +2,12 @@
 
 [numbers]
 GIANT_BARS = 3
-TRICKSTERS_STRENGTH = 90 # the Coven and the Netters, in hundredths: few people have much resistance
+TRICKSTERS_STRENGTH = 88 # the Coven and the Netters, in hundredths: few people have much resistance
 VETERANS = 108 # in hundredths of the others' health, attack, speed, defense and skill
 WELL_FED = 120 # in hundredths of the others' health
-TWO_CAPTAINS_STRENGTH = 110 # in hundredths of a captain's, for each of them. They have nobody else with them
-GIANT_HEALTH = 70 # one of the bars, in hundredths of a captain's health
-KEEPER_STRENGTH = 70 # the Giant's two keepers, in hundredths
+TWO_CAPTAINS_STRENGTH = 94 # in hundredths of a captain's, for each of them. They have nobody else with them
+GIANT_HEALTH = 85 # one of the bars, in hundredths of a captain's health
+KEEPER_STRENGTH = 80 # the Giant's two keepers, in hundredths
 BACK_STRENGTH = 110 # a captain whom the player spared, and who is back, in hundredths
 
 [person.rival_hexer]

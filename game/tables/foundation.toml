@@ -99,7 +99,7 @@ small_face = 1
 
 [person.rival]
 id = 0x81
-name = "Rival"
+name = "Lancer"
 class = "Spear"
 small_face = 3
 

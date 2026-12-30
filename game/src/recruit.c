@@ -94,7 +94,7 @@ static struct Unit * Meet(int row)
 
 static bool HasJoined(int row)
 {
-    return gRest.recruits[row] == 0;
+    return (gRest.recruits[row] & HAS_JOINED) != 0;
 }
 
 static bool IsRecruit(int row)
@@ -116,7 +116,9 @@ static void Recruit_Row(int row)
     else if (HasJoined(row))
     {
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        Say(MSG_RECRUIT_JOINED);
+        Say(GetCharacterData(gRest.recruits[row] & ~HAS_JOINED)->nameTextId);
+        SayAt(48);
+        Say(MSG_RECRUIT_IS_IN);
     }
     else
     {
@@ -196,7 +198,7 @@ static void Joins(int row)
         spared->job |= SPARED_GONE;
     }
 
-    gRest.recruits[row] = 0;
+    gRest.recruits[row] |= HAS_JOINED;
     Run_Save();
 }
 
@@ -303,19 +305,22 @@ static CONST_DATA struct Page sPageRecruit = {
     .back = Recruit_Back,
 };
 
-static bool IsRolled(int person)
+static bool IsRolled(int place, bool alike)
 {
-    int i;
+    int i, j, size;
+    const struct Recruit * roster = Team_Roster(&size);
 
     for (i = 0; i < ROLLED; i++)
-        if (gRest.recruits[i] == person)
-            return TRUE;
+        for (j = 0; j < size; j++)
+            if (roster[j].person == gRest.recruits[i] && (j == place || (alike && roster[j].job == roster[place].job)))
+                return TRUE;
 
     return FALSE;
 }
 
-/* Someone who could still turn up. known: from among those who were here before. */
-static bool CanTurnUp(int i, bool known)
+/* Someone who could still turn up. known: from among those who were here before. other: with a class that none of
+   those rolled already has. */
+static bool CanTurnUp(int i, bool known, bool other)
 {
     int size;
     const struct Recruit * one = Team_Roster(&size) + i;
@@ -323,16 +328,16 @@ static bool CanTurnUp(int i, bool known)
     if (gRun.house == HOUSE_BEASTMASTER && !Beast_IsOpen(1 + i / 2)) /* two of each kind */
         return FALSE;
 
-    return !Team_Has(one->person) && !IsRolled(one->person) && (sKnown >> i & 1) == known;
+    return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known;
 }
 
-static int RollPerson(bool known)
+static int RollPerson(bool known, bool other)
 {
     int i, size, count = 0;
     const struct Recruit * roster = Team_Roster(&size);
 
     for (i = 0; i < size; i++)
-        if (CanTurnUp(i, known))
+        if (CanTurnUp(i, known, other))
             count++;
 
     if (count == 0)
@@ -340,7 +345,7 @@ static int RollPerson(bool known)
 
     count = Rest_Roll(count);
 
-    for (i = 0; !CanTurnUp(i, known) || count-- != 0; i++)
+    for (i = 0; !CanTurnUp(i, known, other) || count-- != 0; i++)
         ;
 
     return roster[i].person;
@@ -374,9 +379,12 @@ void Recruit_Open(int madeFor, ProcPtr parent)
 
     for (i = 0; i < ROLLED; i++)
     {
-        int person = RollPerson(FALSE);
+        int person = RollPerson(FALSE, TRUE);
 
-        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE);
+        if (person == 0)
+            person = RollPerson(FALSE, FALSE);
+
+        gRest.recruits[i] = person != 0 ? person : RollPerson(TRUE, FALSE);
     }
 
     i = RollCaptain();

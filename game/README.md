@@ -24,6 +24,7 @@ The last one fetches the headers and source of the [decomp](https://github.com/F
 | Play 20 whole circuits by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_circuits.py`, after a build. It also adds up money, gear, wounds and levels. About two and a half minutes. `random_circuits.py 12 0 late` plays 12 from fight 4 or 7 on, with strong builds, relics and charms |
 | Play every team type with a plain team | `FE8_ROM=path/to/game.gba python3 game/tests/bland_team.py 6 5`, after a build: six bouts for each, at the fifth bout. Two to six minutes |
 | Try 600 strong builds by chance | `FE8_ROM=path/to/game.gba python3 game/tests/random_builds.py`, after a build. Does each first strike do what the forecast said? About half a minute |
+| Measure how often fights are won | `python3 game/tests/measure.py path/to/game.gba runs 48`, then the same with `big 2`. A computer player plays whole first circuits in a build of its own. See [CIRCUIT_1_REAL.md](../docs/devtools/CIRCUIT_1_REAL.md) |
 | Run one test file | `python3 game/check.py path/to/game.gba test_foundation` |
 | Check without the game | `python3 game/check.py --no-game`, as GitHub does |
 
