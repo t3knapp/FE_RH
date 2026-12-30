@@ -4,7 +4,7 @@
     python3 build.py path/to/game.gba      writes build/the-roar.gba and build/the-roar.ups
     python3 build.py --check               compiles everything without the game, to find mistakes
 
-The input file is only read, never changed. README.md says what to install first.
+The input file is only read, never changed. The project files say what to install first.
 """
 
 import argparse

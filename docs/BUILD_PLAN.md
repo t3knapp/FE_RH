@@ -73,7 +73,7 @@ Each wave ends with a game Tyler can play. Pieces inside a wave run side by side
 | `game/tables/<piece>.toml` | Its numbers |
 | `game/tests/test_<piece>.py` | Its tests |
 
-[game/README.md](../game/README.md) says how the files work and what to install.
+[game/README.md](../game/README.md) says how the files work. What to install is in the private project files, in `arena/build-steps/`.
 
 Shared files (`game/build.py`, `game/src/roar.h`, `game/tests/game.py`) belong to the foundation. A piece that needs a change there keeps it small and says so in its PR. The join thread sorts out clashes.
 
