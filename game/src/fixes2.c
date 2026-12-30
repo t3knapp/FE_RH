@@ -4,6 +4,7 @@
 #include "classes.h"
 #include "collector.h"
 #include "crowdpleaser.h"
+#include "hall.h"
 #include "loot.h"
 #include "page.h"
 #include "road.h"
@@ -130,6 +131,8 @@ static void End_Begins(ProcPtr proc)
 
 static CONST_DATA struct ProcCmd sEnd[] = {
     PROC_CALL(End_Begins),
+    PROC_YIELD,
+    PROC_CALL(Hall_TellEnd),
     PROC_YIELD,
     PROC_CALL(Unlocks_TellEnd),
     PROC_YIELD,

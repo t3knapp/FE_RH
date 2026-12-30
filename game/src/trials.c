@@ -9,6 +9,7 @@
 #include "classes.h"
 #include "crowd.h"
 #include "fight.h"
+#include "hall.h"
 #include "houses.h"
 #include "loot.h"
 #include "pasts.h"
@@ -25,10 +26,12 @@
 
 #define EATERS 4 /* everyone but the noble */
 
+/* What one of the others has done in this run */
 struct Eater
 {
     u16 foods; /* a bit for each FORM_ that it ate */
     u8 person; /* PID_ */
+    u8 downs;  /* rivals they brought down */
 };
 
 struct Trials
@@ -145,6 +148,10 @@ static void RunEnds(bool isFree)
         return;
 
     CountSpared();
+
+    if (isFree)
+        Hall_Enter();
+
     Record_Save();
 }
 
@@ -242,6 +249,30 @@ void Trials_SeeStrike(struct Strike * strike)
     gTrials.weapon = strike->item;
 }
 
+/* Its own place, or the one of somebody who is gone */
+static struct Eater * EaterOf(int person)
+{
+    struct Eater * eater;
+
+    for (eater = gTrials.eaters; eater < gTrials.eaters + EATERS; eater++)
+        if (eater->person == person)
+            return eater;
+
+    for (eater = gTrials.eaters; eater < gTrials.eaters + EATERS - 1; eater++)
+        if (eater->person == 0 || !Team_Has(eater->person))
+            break;
+
+    eater->person = person;
+    eater->foods = 0;
+    eater->downs = 0;
+    return eater;
+}
+
+int Trials_Downs(int person)
+{
+    return EaterOf(person)->downs;
+}
+
 static bool IsBesideNoble(struct Unit * unit)
 {
     struct Unit * noble = Team_Get(0);
@@ -269,6 +300,9 @@ static void RivalFell(struct Unit * by, int how)
 
     if (by == NULL || !IsOurs(by))
         return;
+
+    if (by != Team_Get(0) && EaterOf(by->pCharacterData->number)->downs < 0xFF)
+        EaterOf(by->pCharacterData->number)->downs++;
 
     if (how == HARM_STRIKE || how == HARM_SPLASH)
     {
@@ -350,24 +384,6 @@ void Trials_SeeDemandMet(void)
 }
 
 /* ---------------------------------------------------------------- meals */
-
-/* Its own place, or the one of somebody who is gone */
-static struct Eater * EaterOf(int person)
-{
-    struct Eater * eater;
-
-    for (eater = gTrials.eaters; eater < gTrials.eaters + EATERS; eater++)
-        if (eater->person == person)
-            return eater;
-
-    for (eater = gTrials.eaters; eater < gTrials.eaters + EATERS - 1; eater++)
-        if (eater->person == 0 || !Team_Has(eater->person))
-            break;
-
-    eater->person = person;
-    eater->foods = 0;
-    return eater;
-}
 
 void Trials_SeeMeal(struct Meal * meal)
 {

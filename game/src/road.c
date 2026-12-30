@@ -5,7 +5,10 @@
 #include "beasts.h"
 #include "bosses.h"
 #include "captains.h"
+#include "gear.h"
+#include "hall.h"
 #include "houses.h"
+#include "quirks.h"
 #include "bmitem.h"
 
 #define ROAD_STOPS 6 /* without the big one */
@@ -165,7 +168,7 @@ static bool RecruitsFit(int a, int b)
     return a / FIRST_ROUND == b / FIRST_ROUND || (a < b ? !ROAD_LEADS(a, b) : !ROAD_LEADS(b, a));
 }
 
-static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood)
+static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood, bool hasHero)
 {
     u8 rest[3] = { PRIZE_TRAINING, PRIZE_PACK, PRIZE_CONSUMABLES };
     int a, b, i, next = 0;
@@ -179,7 +182,7 @@ static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood)
     Dice_Shuffle(dice, rest, COUNT(rest));
 
     for (i = 0; i < ROAD_STOPS; i++)
-        stops[i].prize = i == blood ? PRIZE_ELITE_PACK : i == a || i == b ? PRIZE_RECRUIT : rest[next++];
+        stops[i].prize = i == blood ? (hasHero ? PRIZE_CHARM : PRIZE_ELITE_PACK) : i == a || i == b ? PRIZE_RECRUIT : rest[next++];
 }
 
 /* Whether a bout against them can be won with the captain. The Giant and one of two would be too few, and nobody would
@@ -187,8 +190,10 @@ static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood)
 #define CAPTAIN_WINS(type) ((type) != TEAM_GIANT && (type) != TEAM_TWO_CAPTAINS && (type) != TEAM_MENAGERIE)
 
 /* No type twice in a circuit. A blood bout is never a scratch team, and a run never starts against the Killers or the
-   Giant. Both rounds need someone for a captain's bout. */
-static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int blood)
+   Giant. Both rounds need someone for a captain's bout. Whoever comes from the hall needs a team that anyone can lead. */
+/* If the Old Champion was a captain once, the last circuit has no Two Captains. So it has a name to spare, and nobody
+   else has theirs (captains.c). */
+static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int blood, bool hasHero)
 {
     u8 pool[TEAM_BOSS - TEAM_LONG_REACH];
     u8 types[ROAD_STOPS];
@@ -207,11 +212,13 @@ static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int 
             types[i] = i < SCRATCH_STOPS ? TEAM_SCRATCH : pool[i];
         Dice_Shuffle(dice, types, ROAD_STOPS);
 
-        good = types[blood] != TEAM_SCRATCH;
+        good = types[blood] != TEAM_SCRATCH && (!hasHero || Captain_CanLead(types[blood]));
 
         for (i = 0; i < ROAD_STOPS; i++)
         {
             if (circuit == 1 && i < FIRST_ROUND && (types[i] == TEAM_KILLERS || types[i] == TEAM_GIANT))
+                good = FALSE;
+            if (types[i] == TEAM_TWO_CAPTAINS && circuit == BOUTS / BOUTS_A_CIRCUIT && Road_CaptainIsOld())
                 good = FALSE;
             if (i != blood && CAPTAIN_WINS(types[i]))
                 wins[i / FIRST_ROUND]++;
@@ -298,11 +305,24 @@ static const struct BossFight * BossOf(int circuit)
     return found;
 }
 
+bool Road_HasOldChampion(void)
+{
+    const struct BossFight * boss = BossOf(3);
+
+    return boss != NULL && boss->boss == BOSS_OLD_CHAMPION;
+}
+
+bool Road_CaptainIsOld(void)
+{
+    return Road_HasOldChampion() && Is_OnceCaptain(gChampion.person);
+}
+
 static void DealCircuit(struct Stop * stops, int circuit)
 {
     struct Dice dice;
     const struct BossFight * boss = BossOf(circuit);
     int i, first, blood, harder;
+    bool hasHero = Hall_LeadsIn(circuit) != 0;
 
     Dice_Start(&dice, ROLL_ROAD, circuit);
     CpuFill16(0, stops, sizeof(struct Stop) * STOPS);
@@ -328,8 +348,8 @@ static void DealCircuit(struct Stop * stops, int circuit)
     }
 
     DealArenas(&dice, stops);
-    DealTypes(&dice, stops, circuit, blood);
-    DealPrizes(&dice, stops, blood);
+    DealTypes(&dice, stops, circuit, blood, hasHero);
+    DealPrizes(&dice, stops, blood, hasHero);
 
     for (i = 0; i < STOPS; i++)
         stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);
@@ -359,6 +379,19 @@ void Road_StopAt(struct Stop * stop, int circuit, int place)
 
     DealCircuit(stops, circuit);
     *stop = stops[place];
+}
+
+int Road_BloodAt(int circuit)
+{
+    struct Stop stops[STOPS];
+    int i;
+
+    DealCircuit(stops, circuit);
+
+    for (i = 0; stops[i].danger != 3; i++)
+        ;
+
+    return i;
 }
 
 /* The number of the bout that Road_Here means */
@@ -497,6 +530,42 @@ static void KindOfJob(struct Kind * kind, int job)
         kind->heavy = ITEM_LIGHT_LIGHTNING;
         kind->heavyMight = Might(ITEM_LIGHT_LIGHTNING);
     }
+}
+
+/* Someone from the hall, once they have the numbers of a captain in this bout: more of what they were best at, and a
+   weapon one grade above their team's. Their own, if it is no better than that. */
+static void MakeHero(struct Spawn * spawn, const struct Kind * kind, const struct Hero * hero)
+{
+    static CONST_DATA u8 better[] = {
+        [ITYPE_SWORD] = ITEM_FINE_SWORD, [ITYPE_LANCE] = ITEM_FINE_LANCE, [ITYPE_AXE] = ITEM_FINE_AXE,
+        [ITYPE_BOW] = ITEM_FINE_BOW, [ITYPE_STAFF] = ITEM_STAFF_MEND, [ITYPE_ANIMA] = ITEM_ANIMA_ELFIRE,
+        [ITYPE_LIGHT] = ITEM_LIGHT_SHINE, [ITYPE_DARK] = ITEM_DARK_LUNA,
+    };
+    int type = Job_WeaponType(hero->as.job), item = hero->as.items[0];
+    int i, first = 0, second = 0;
+
+    for (i = 1; i < 6; i++) /* not health */
+        if (first == 0 || hero->as.stats[i] > hero->as.stats[first])
+        {
+            second = first;
+            first = i;
+        }
+        else if (second == 0 || hero->as.stats[i] > hero->as.stats[second])
+            second = i;
+
+    if (Claws_Of(hero->as.job) == 0) /* those get better in teams.c */
+    {
+        if (Gear_TierOf(item) != TIER_UNCOMMON || !(GetItemAttributes(item) & (IA_WEAPON | IA_STAFF)))
+            item = better[type < 0 ? ITYPE_STAFF : type];
+
+        Hold(spawn, item);
+
+        if (type >= 0 && Might(item) > kind->heavyMight)
+            spawn->stats[1] = Clamp(spawn->stats[1] + Might(item) - kind->heavyMight, 31);
+    }
+
+    spawn->stats[first] = Clamp(spawn->stats[first] + HERO_MORE, 31);
+    spawn->stats[second] = Clamp(spawn->stats[second] + HERO_MORE, 31);
 }
 
 static int DealTrait(struct Dice * dice, int type, int count)
@@ -690,6 +759,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 {
     struct Dice dice;
     struct Spared * back;
+    const struct Hero * hero;
     struct Making making;
     struct Picking picking;
     int i, type, oldFrom;
@@ -701,6 +771,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     muster->count = CountOf(muster);
     type = muster->stop.type;
     back = Captain_Announce(muster);
+    hero = muster->hero != 0 ? &gRecord.hall[muster->hero - 1] : NULL;
 
     making.bout = bout;
     making.strength = sStrength[bout - 1];
@@ -745,6 +816,11 @@ void Road_Muster(struct Muster * muster, int bout, int place)
             picking.shooters += Job_WeaponType(SPARED_JOB(back)) >= ITYPE_BOW; /* bows and all magic */
             now.strength = now.strength * BACK_STRENGTH / 100;
         }
+        else if (i == 0 && hero != NULL)
+        {
+            KindOfJob(&kind, hero->as.job);
+            picking.shooters += Job_WeaponType(hero->as.job) >= ITYPE_BOW;
+        }
         else
         {
             number = PickKind(&picking, i, i >= oldFrom);
@@ -769,6 +845,9 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 
         MakeRival(&dice, &muster->rivals[i], &now, &kind, i == 0 || type == TEAM_TWO_CAPTAINS);
 
+        if (i == 0 && hero != NULL)
+            MakeHero(&muster->rivals[0], &kind, hero);
+
         if (type == TEAM_SCRATCH && i == WILD_PLACE)
         {
             if (Dice_Roll(&dice, 2) == 0)
@@ -782,7 +861,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         muster->rivals[1].person = PID_CAPTAIN_TWO;
 
     /* The Coven drains, once the player has seen one that doesn't */
-    if (type == TEAM_COVEN && CIRCUIT_OF(bout) > 1 && back == NULL)
+    if (type == TEAM_COVEN && CIRCUIT_OF(bout) > 1 && back == NULL && hero == NULL)
         Hold(&muster->rivals[0], ITEM_DARK_NOSFERATU);
 
     if (type == TEAM_SCRATCH || type == TEAM_MENAGERIE || type == TEAM_MIRROR)

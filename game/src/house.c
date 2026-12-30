@@ -1,5 +1,6 @@
 /* The first screens of a run (HOUSES.md): the house, the noble's weapon, and who comes along. */
 
+#include "hall.h"
 #include "houses.h"
 #include "beasts.h"
 #include "page.h"
@@ -365,7 +366,7 @@ static void Fighters_Meet(ProcPtr proc)
     Dice_Start(&dice, ROLL_FIGHTERS, 0);
 
     for (i = 0; i < size; i++)
-        if (gRun.house == HOUSE_BEASTMASTER || Unlock_LetsJoin(roster[i].person, roster[i].job))
+        if (gRun.house == HOUSE_BEASTMASTER || (!Hall_IsAway(roster[i].person) && Unlock_LetsJoin(roster[i].person, roster[i].job)))
             left[count++] = roster[i].person;
 
     for (i = 0; i < OFFERS; i++)
@@ -373,7 +374,8 @@ static void Fighters_Meet(ProcPtr proc)
         /* One of each of the first five kinds, which are all that a new pack can have */
         if (gRun.house == HOUSE_BEASTMASTER)
         {
-            gOffers.people[i] = left[i * 2 + Dice_Roll(&dice, 2)];
+            which = i * 2 + Dice_Roll(&dice, 2);
+            gOffers.people[i] = left[Hall_IsAway(left[which]) ? which ^ 1 : which];
             continue;
         }
 

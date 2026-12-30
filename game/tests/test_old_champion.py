@@ -1,15 +1,16 @@
-"""The Old Champion on Memory Lane, in the real game: B78, with a made-up champion until piece 5b keeps real ones."""
+"""The Old Champion on Memory Lane, in the real game: B78, with a made-up champion in the hall."""
 
-import struct
 import unittest
 from typing import cast
+from unittest import mock
 
 from fighting import Fight
+from saving import Record
 from test_boss_road import CHAMPION_ITEMS, CHAMPION_STATS, champion
 from test_moving import OURS, STUCK, Moving, ring
 from test_run import RunTest
 
-from game import constant
+from game import Game, constant
 
 PILLARS = {(6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)}
 THEIRS = ("old_champion", "rival", "rival_brute", "rival_archer")
@@ -91,6 +92,7 @@ class MemoryLane(Lane):
 
     def test_b78_each_floor_is_the_same_after_switching_off(self) -> None:
         game = self.begin("old_champion", "lord", "rival")
+        game.stand("rival", (10, 5))  # where the floor holds until then, or the fight would be won on turn 5
         for turn in (2, 3, 4, 6):
             self.to_turn(turn)
             game.act("lord", game.unit("lord").at)
@@ -102,10 +104,12 @@ class MemoryLane(Lane):
 
 class Champion(RunTest):
     def test_b78_they_have_the_class_and_gear_and_more_of_everything(self) -> None:
+        best = champion() + bytes((0, 0, 1, 0))  # struct Hero: no epithets, the best of the last team, not retired
+        change = mock.patch.object(Game, "record", Record(points=80, ended=1, runs=9, hall=best.ljust(240, b"\0")))
+        change.start()
+        self.addCleanup(change.stop)
         game = self.begin()
         game.power_cycle()
-        game.write(game.place("gRecord"), struct.pack("<I", 9))
-        game.write(game.place("gChampion"), champion())
         for seed in range(1, 60):
             game.start_run(seed, step="READY", won=8, stop=6)
             game.wait_for_turn()
@@ -113,7 +117,6 @@ class Champion(RunTest):
             if boss:
                 break
             game.power_cycle()
-            game.write(game.place("gChampion"), champion())
         else:
             self.fail("never came")
         self.assertEqual(boss.job, constant("JOB_SWORDMASTER"))

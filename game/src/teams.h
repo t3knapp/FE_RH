@@ -12,6 +12,9 @@ int Team_RealPerson(int person);
 /* The player had a captain finished. person as Team_RealPerson has it */
 void Team_CaptainFinished(int person);
 
+/* If a team is led by someone from the hall (B43): that one's place there. NULL for every other rival */
+const struct Hero * Team_HeroOf(struct Unit * unit);
+
 /* What else to say in place of a message about the captain, for Words_GetInBuffer */
 int Team_Words(int message);
 

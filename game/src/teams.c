@@ -2,6 +2,7 @@
 
 #include "teams.h"
 #include "beasts.h"
+#include "bosses.h"
 #include "builds.h"
 #include "captains.h"
 #include "crowd.h"
@@ -28,12 +29,14 @@ struct TeamHere
 {
     u8 type;    /* TEAM_. All of it is 0 in a fixed fight */
     u8 trait;   /* TRAIT_ */
-    u8 names[2];    /* one more than CAPTAIN numbers. 0: they have none */
+    u8 people[2];   /* PID_ of who the captains really are. 0: they have no name */
     u8 epithets[2]; /* theirs */
     u8 bars : 2;    /* the Giant's, behind the one that is on */
     u8 isBack : 1;
     u8 isGone : 1; /* the one who was back was finished */
     u8 hit : 2;    /* one bit for each captain: since a side's turn began */
+    u8 endured : 1; /* the Undying from the hall has lived through a blow */
+    u8 hero;        /* whoever leads them is from the hall (hall.h). One more than their place there, or 0 */
 };
 
 RUN_DATA static struct TeamHere sTeam = { 0 };
@@ -41,10 +44,16 @@ RUN_DATA static struct TeamHere sTeam = { 0 };
 /* 0 or 1 for the captains of a run's team, and -1 for everyone else */
 static int WhichCaptain(struct Unit * unit)
 {
-    if (sTeam.names[0] == 0 || UNIT_FACTION(unit) != FACTION_RED || unit->pCharacterData == NULL)
+    if (sTeam.people[0] == 0 || UNIT_FACTION(unit) != FACTION_RED || unit->pCharacterData == NULL)
         return -1;
 
     return unit->pCharacterData->number == PID_CAPTAIN ? 0 : unit->pCharacterData->number == PID_CAPTAIN_TWO ? 1 : -1;
+}
+
+/* Someone from the hall has two epithets, and any other captain one */
+static bool Has(int which, int epithet)
+{
+    return which >= 0 && (sTeam.epithets[which] == epithet || (sTeam.hero != 0 && sTeam.epithets[1] == epithet));
 }
 
 static struct Unit * FindCaptain(int which)
@@ -76,13 +85,20 @@ void Teams_BoutBegins(void)
     Road_Muster(&muster, gRun.won + 1, gRun.stop);
     sTeam.type = muster.stop.type;
     sTeam.trait = muster.trait;
-    sTeam.names[0] = muster.name + 1;
+    sTeam.people[0] = PID_ENZO + muster.name;
     sTeam.epithets[0] = muster.epithet;
     sTeam.isBack = muster.isBack;
 
+    if (muster.hero != 0)
+    {
+        sTeam.hero = muster.hero;
+        sTeam.people[0] = gRecord.hall[muster.hero - 1].as.person;
+        sTeam.epithets[1] = gRecord.hall[muster.hero - 1].epithets[1];
+    }
+
     if (sTeam.type == TEAM_TWO_CAPTAINS)
     {
-        sTeam.names[1] = muster.second + 1;
+        sTeam.people[1] = PID_ENZO + muster.second;
         sTeam.epithets[1] = Captain_Epithet(muster.second);
     }
 
@@ -97,16 +113,25 @@ void Teams_BoutBegins(void)
 
     for (i = FACTION_RED + 1; i <= FACTION_RED + MOST_FIGHTERS; i++)
         if (Build_IsUp(GetUnit(i)) && Is_Beast(GetUnit(i)))
-            Beast_Arm(GetUnit(i), CIRCUIT_OF(muster.bout) == 1 ? TIER_COMMON : TIER_UNCOMMON);
+            Beast_Arm(GetUnit(i), (CIRCUIT_OF(muster.bout) == 1 ? TIER_COMMON : TIER_UNCOMMON)
+                + (Team_HeroOf(GetUnit(i)) != NULL)); /* one grade better */
 }
 
 /* ---------------------------------------------------------------- who they are */
+
+const struct Hero * Team_HeroOf(struct Unit * unit)
+{
+    return sTeam.hero != 0 && WhichCaptain(unit) == 0 ? &gRecord.hall[sTeam.hero - 1] : NULL;
+}
 
 int Team_RealPerson(int person)
 {
     int which = person == PID_CAPTAIN ? 0 : person == PID_CAPTAIN_TWO ? 1 : -1;
 
-    return which >= 0 && sTeam.names[which] != 0 ? PID_ENZO + sTeam.names[which] - 1 : person;
+    if (person == PID_OLD_CHAMPION && gBout.fight == FIGHT_OF_RUN && gChampion.person != 0)
+        return gChampion.person;
+
+    return which >= 0 && sTeam.people[which] != 0 ? sTeam.people[which] : person;
 }
 
 int Team_Words(int message)
@@ -117,14 +142,17 @@ int Team_Words(int message)
     {
         const struct CharacterData * person = GetCharacterData(which == 0 ? PID_CAPTAIN : PID_CAPTAIN_TWO);
 
-        if (sTeam.names[which] == 0 || gRun.step != STEP_FIGHT)
+        if (sTeam.people[which] == 0 || gRun.step != STEP_FIGHT)
             continue;
 
         if (message == person->nameTextId)
             return GetCharacterData(Team_RealPerson(person->number))->nameTextId;
         if (message == person->descTextId)
-            return Epithet_Skill(sTeam.epithets[which]);
+            return sTeam.hero != 0 ? MSG_HALL_HELP : Epithet_Skill(sTeam.epithets[which]);
     }
+
+    if (gRun.step == STEP_FIGHT && message == GetCharacterData(PID_OLD_CHAMPION)->nameTextId)
+        return GetCharacterData(Team_RealPerson(PID_OLD_CHAMPION))->nameTextId;
 
     return message;
 }
@@ -154,23 +182,38 @@ static bool IsWild(struct Unit * unit)
     return sTeam.type == TEAM_TWO_CAPTAINS && which >= 0 && FindCaptain(1 - which) == NULL;
 }
 
+static bool HasCompany(struct Unit * unit)
+{
+    int i;
+
+    for (i = FACTION_RED + 1; i <= FACTION_RED + MOST_FIGHTERS; i++)
+        if (GetUnit(i)->index != unit->index && Build_IsUp(GetUnit(i)) && Build_Distance(unit, GetUnit(i)) <= PEERLESS_ALONE)
+            return TRUE;
+
+    return FALSE;
+}
+
 void Teams_ChangeBlow(struct Blow * blow)
 {
     struct Unit * from = &blow->from->unit;
     struct Unit * to = &blow->to->unit;
     int which;
 
-    if (sTeam.names[0] == 0)
+    if (sTeam.people[0] == 0)
         return;
 
     if (UNIT_FACTION(from) == FACTION_RED && blow->from->weapon != 0)
     {
         which = WhichCaptain(from);
 
-        if (which >= 0 && sTeam.epithets[which] == EPITHET_OX && blow->damage < OX_LEAST)
+        if (Has(which, EPITHET_OX) && blow->damage < OX_LEAST)
             blow->damage = OX_LEAST;
-        if (which >= 0 && sTeam.epithets[which] == EPITHET_GIANTSLAYER && Bar_HealthOf(to) > from->curHP)
+        if (Has(which, EPITHET_GIANTSLAYER) && Bar_HealthOf(to) > from->curHP)
             blow->damage += GIANTSLAYER_DAMAGE;
+        if (Has(which, EPITHET_PEERLESS) && !HasCompany(from))
+            blow->crit += PEERLESS_CRIT;
+        if (Has(which, EPITHET_CLOSER) && Build_CountUp(FACTION_BLUE) <= CLOSER_RIVALS)
+            blow->damage += CLOSER_DAMAGE;
         if (sTeam.trait == TRAIT_DESPERATE && from->curHP * 2 < from->maxHP)
             blow->damage += DESPERATE_DAMAGE;
         if (IsWild(from))
@@ -182,10 +225,12 @@ void Teams_ChangeBlow(struct Blow * blow)
     if (which < 0 || blow->from->weapon == 0)
         return;
 
-    if (sTeam.epithets[which] == EPITHET_GHOST)
+    if (Has(which, EPITHET_GHOST))
         blow->hit -= GHOST_AVOID;
-    if (sTeam.epithets[which] == EPITHET_WALL && (blow->already != 0 || (sTeam.hit >> which & 1)))
+    if (Has(which, EPITHET_WALL) && (blow->already != 0 || (sTeam.hit >> which & 1)))
         blow->damage -= WALL_GUARDS;
+    if (Has(which, EPITHET_UNDYING) && !sTeam.endured)
+        blow->endures = TRUE;
     if (IsWild(to))
         blow->damage += WILD_TAKES;
     if (sTeam.bars != 0)
@@ -198,6 +243,9 @@ void Teams_SeeStrike(struct Strike * strike)
 
     if (which >= 0 && strike->landed)
         sTeam.hit |= 1 << which;
+
+    if (strike->endured && Has(which, EPITHET_UNDYING))
+        sTeam.endured = TRUE;
 }
 
 void Teams_SideBegins(const u8 * side)

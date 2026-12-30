@@ -1,7 +1,9 @@
 /* Captains with names (captains.h). Everything here comes from the run's seed and from gSpared. */
 
 #include "captains.h"
+#include "bosses.h"
 #include "deeds.h"
+#include "hall.h"
 #include "quirks.h"
 #include "road.h"
 #include "bmitem.h"
@@ -14,6 +16,29 @@
 #define ROLL_BACK 1
 #define ROLL_EPITHET 200
 
+/* If someone from the hall was a captain once, their name is that of the stop where they lead. So nobody else has it */
+static void KeepName(u8 * names)
+{
+    int circuit = Hall_Circuit(), person = Hall_Returns();
+    int i, at;
+
+    if (Road_CaptainIsOld()) /* and that of the Old Champion is one that nobody reads: road.c deals no Two Captains there */
+    {
+        person = gChampion.person;
+        at = (BOUTS / BOUTS_A_CIRCUIT - 1) * NAMES_A_CIRCUIT + SECOND_NAME;
+    }
+    else if (circuit == 0 || !Is_OnceCaptain(person))
+        return;
+    else
+        at = (circuit - 1) * NAMES_A_CIRCUIT + Road_BloodAt(circuit);
+
+    for (i = 0; names[i] != person - PID_ENZO; i++)
+        ;
+
+    names[i] = names[at];
+    names[at] = person - PID_ENZO;
+}
+
 static void NamesOf(u8 * names)
 {
     struct Dice dice;
@@ -24,6 +49,7 @@ static void NamesOf(u8 * names)
 
     Dice_Start(&dice, ROLL_NAMES, ROLL_ORDER);
     Dice_Shuffle(&dice, names, CAPTAINS);
+    KeepName(names);
 }
 
 int Captain_Epithet(int name)
@@ -63,7 +89,7 @@ static struct Spared * WhoIsBack(const u8 * names, int circuit, int place)
         struct Stop stop;
 
         Road_StopAt(&stop, circuit, i);
-        if (Captain_CanLead(stop.type))
+        if (Captain_CanLead(stop.type) && !(stop.danger == 3 && Hall_LeadsIn(circuit) != 0))
             open[count++] = i;
     }
 
@@ -73,7 +99,7 @@ static struct Spared * WhoIsBack(const u8 * names, int circuit, int place)
         struct Dice dice;
 
         if ((spared->job & SPARED_GONE) || !Is_OnceCaptain(spared->person)
-            || CircuitOfName(names, spared->person - PID_ENZO) >= circuit)
+            || spared->person == Hall_Returns() || CircuitOfName(names, spared->person - PID_ENZO) >= circuit)
             continue;
 
         Dice_Start(&dice, ROLL_NAMES, ROLL_BACK + circuit * MOST_SPARED + i);
@@ -101,6 +127,13 @@ struct Spared * Captain_Announce(struct Muster * muster)
     muster->name = names[(circuit - 1) * NAMES_A_CIRCUIT + muster->place];
     muster->second = names[(circuit - 1) * NAMES_A_CIRCUIT + SECOND_NAME];
 
+    if (muster->stop.danger == 3 && Hall_LeadsIn(circuit) != 0)
+    {
+        muster->hero = Hall_LeadsIn(circuit);
+        muster->epithet = gRecord.hall[muster->hero - 1].epithets[0];
+        return NULL;
+    }
+
     if (circuit > 1 && gSparedCount != 0)
         back = WhoIsBack(names, circuit, muster->place);
 
@@ -120,7 +153,7 @@ struct Spared * Spared_Of(int person)
 {
     int i;
 
-    if (!Is_OnceCaptain(person))
+    if (!Is_OnceCaptain(person) && (person == 0 || person != Hall_Returns()))
         return NULL;
 
     for (i = 0; i < gSparedCount; i++)

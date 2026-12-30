@@ -16,16 +16,17 @@ import struct
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 
 from building import EPITHETS, dress_up
 from fighting import Fight
 from keeping import CLAWS, claws, kind_of
 from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import item, page, too_long
-from saving import Record
+from saving import Hero, Record, hall_of
 from test_classes import WEAPONS
 
-from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, symbol
+from game import DEAD, HOUSES, STEPS, TITLE, UNIT, Unit, constant, symbol
 
 RUN, MATES, MATE = 84, 24, 12  # struct Run, where its mates begin, and how long one is
 PURSES = (3, 5, 7)  # by circuit
@@ -101,6 +102,31 @@ class Journey(Fight):
 BEFORE_LEVELS = ("Now open", "Your first Chant")  # pages that can come first of all after a win
 
 
+JOBS = (  # with a weapon each, for those in the hall
+    *(("SWORDMASTER", "SWORD_STEEL"), ("GENERAL", "GUARD_LANCE"), ("SNIPER", "BOW_STEEL"), ("SAGE", "ANIMA_FIRE")),
+    *(("BERSERKER", "AXE_KILLER"), ("DRUID", "DARK_FLUX"), ("BISHOP", "LIGHT_SHINE"), ("SURGEON", "STAFF_HEAL")),
+    *(("RANGER", "BOW_BRAVE"), ("PALADIN", "LANCE_STEEL"), ("GREAT_HOUND", "FANGS"), ("BONES", "BONE_BLADE")),
+)
+STARTS = ("BLADE", "CRUSHER", "SPEAR", "ARCHER")
+
+
+def a_hall(dice: random.Random) -> bytes:
+    """Twelve who won before, two of whom were captains once. The first is the best of the last team"""
+    people = dice.sample([constant("PID_ENZO") + n for n in range(21)], 2) + dice.sample(range(2, 26), 10)
+    dice.shuffle(people)
+    heroes = []
+    for i, person in enumerate(people):
+        job, weapon = dice.choice(JOBS)
+        second, legend = (constant(f"JOB_{dice.choice(STARTS)}") for _ in range(2))
+        stats = tuple(dice.randrange(4, 25) for _ in range(5))
+        names = tuple(dice.sample(range(1, len(EPITHETS)), 2))
+        first = constant(f"JOB_{dice.choice(STARTS)}")
+        worn = (item(weapon), item("VULNERARY"), 0, 0)
+        who = person, constant(f"JOB_{job}"), first, second, legend, 9
+        heroes.append(Hero(*who, (40, *stats), worn, names, best=int(i == 0)))
+    return hall_of(*heroes)
+
+
 class Traveller(Player):
     game: Journey
 
@@ -117,10 +143,10 @@ class Traveller(Player):
             if whole:  # enough for the house it plays, at least
                 points = max(points, (0, 8, 29, 62)[seed % 4])
             self.game.record = Record(points=points, done=self.dice.getrandbits(17), ended=seed % 4)
+        if seed % 8 > 3:
+            self.game.record = replace(self.game.record or Record(), runs=9, hall=a_hall(self.dice))
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
-        if whole and seed % 8 > 3:  # other bosses than those of a first run
-            self.game.write(self.game.place("gRecord"), (9).to_bytes(4, "little"))
 
     def switch_off(self) -> None:
         """And on again. Nothing is lost, and nothing is there twice."""
@@ -251,13 +277,20 @@ class Traveller(Player):
             seen = page(game)
             if seen:
                 break
-            game.press("A", 10)
+            if game.message == "FREE":
+                game.press("A", 10)
+            else:  # the page is on its way, and would be pressed away
+                game.wait(5)
         else:
             raise Oddity("free, and nothing is said")
         if "free" not in seen.title or seen.count != len(list(game.units("blue"))) or too_long(game):
             raise Oddity(f"the last page is {seen}")
         game.wait(60)
         game.screenshot(f"free_{self.seed}")
+        if seen.count > 1:  # then who enters the hall (B39)
+            entered = game.known().heroes[: seen.count - 1]
+            if not {hero.person for hero in entered} <= {unit.person for unit in game.units("blue")}:
+                raise Oddity(f"in the hall are {entered}")
         for _ in range(60):
             game.press("A", 10)
             if game.step == "HOUSE" and page(game):

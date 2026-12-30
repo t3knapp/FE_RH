@@ -118,6 +118,7 @@ enum
     ROLL_BOSS,
     ROLL_CHANT, /* 3e: what the crowd offers to sing */
     ROLL_NAMES, /* 4c: the captains' names and epithets, and where those come back whom the player spared */
+    ROLL_HALL,  /* 5b: whether someone from the hall is on the road, who, and where */
 };
 
 struct Dice
@@ -214,6 +215,7 @@ struct Muster
     u8 epithet; /* EPITHET_ of the captain, deeds.h */
     u8 trait;   /* TRAIT_, road.h */
     u8 isBack;  /* the player spared this captain in an earlier circuit */
+    u8 hero;    /* someone from the hall leads them: one more than their place there. 0 otherwise (B43) */
 };
 
 void Road_Muster(struct Muster * muster, int bout, int place);

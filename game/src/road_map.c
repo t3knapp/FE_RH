@@ -5,6 +5,7 @@
 #include "bosses.h"
 #include "classes.h"
 #include "deeds.h"
+#include "hall.h"
 #include "bm.h"
 #include "bmio.h"
 #include "chapterdata.h"
@@ -36,11 +37,18 @@
 #define DOT_TILE 0x200
 #define FAINT_TILE 0x201
 #define PIP_TILE 0x202
+#define LEAF_TILE 0x203 /* the laurel */
+#define GEAR_X 21 /* in tiles, in the box: what the Old Champion carries beside their weapon */
+#define OLD_NAME_X 23
+#define CHARM_X 23
+#define NAMES_WIDE 144 /* dots, for whoever is from the hall */
 #define DOTS 7
 
 #define THEIRS 0xD000 /* the palettes of figures on the map */
 #define GRAY 0xF000
+#define GREEN 0xE000
 #define DARKEST 16
+#define NO_STOP 0xFF
 
 struct RoadMap
 {
@@ -49,6 +57,7 @@ struct RoadMap
     struct Stop stops[STOPS];
     struct Muster muster; /* who waits there. count is 0 unless it is next */
     u16 title, below; /* MSG_: the first words of the box, and those below */
+    u8 laurel; /* the stop where someone from the hall waits or the Old Champion does, or NO_STOP */
 };
 
 /* What is on the screen. Tests read it. */
@@ -120,6 +129,31 @@ static void AddTo(char * text, int message)
     GetStringFromIndexInBuffer(message, text);
 }
 
+/* "Vesper, the Ox, the Closer", or only one of them if there is no room */
+static void Hero_Draw(int x, int y, const struct Hero * hero)
+{
+    char text[64];
+    int i;
+
+    GetStringFromIndexInBuffer(GetCharacterData(hero->as.person)->nameTextId, text);
+
+    for (i = 0; i < 2 && hero->epithets[i] != 0; i++)
+    {
+        char * end = text;
+
+        while (*end != 0)
+            end++;
+
+        AddTo(text, MSG_ROAD_COMMA);
+        AddTo(text, Epithet_Name(hero->epithets[i]));
+
+        if (GetStringTextLen(text) > NAMES_WIDE)
+            *end = 0;
+    }
+
+    Words(x, y, TEXT_COLOR_SYSTEM_GOLD, text);
+}
+
 /* "Enzo, the Ox", or "Enzo and Vance" */
 static void Captain_Draw(int x, int y)
 {
@@ -138,6 +172,7 @@ static void Box_Draw(void)
 {
     const struct Stop * stop = &gRoadMap.stops[gRoadMap.at];
     int y = BOX_TOP + 1;
+    int i;
 
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 1, y), 28, BOX_HIGH - 3, 0);
 
@@ -162,18 +197,30 @@ static void Box_Draw(void)
     else
     {
         Say(DANGER_X, 0, TEXT_COLOR_SYSTEM_GOLD, gRoadMap.below);
-        Say(PRIZE_X, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
+        Say(gRoadMap.muster.hero != 0 ? CHARM_X : PRIZE_X, y + 2, TEXT_COLOR_SYSTEM_BLUE, gRoadWords.prizes[stop->prize]);
+    }
+
+    /* Who the Old Champion is, and what they carry, can be read from the circuit's first day on (B78) */
+    if (stop->boss == BOSS_OLD_CHAMPION)
+    {
+        Say(OLD_NAME_X, y, TEXT_COLOR_SYSTEM_GOLD, GetCharacterData(gChampion.person)->nameTextId);
+
+        for (i = 0; i < ARRAY_COUNT(gChampion.items); i++)
+            if (gChampion.items[i] != 0)
+                DrawIcon(TILEMAP_LOCATED(gBG0TilemapBuffer, GEAR_X + i * 2, y + 4), GetItemIconId(gChampion.items[i]), OAM2_PAL(4));
     }
 
     if (gRoadMap.muster.count != 0)
     {
-        if (stop->type != TEAM_BOSS)
+        if (gRoadMap.muster.hero != 0)
+            Hero_Draw(4, y + 2, &gRecord.hall[gRoadMap.muster.hero - 1]);
+        else if (stop->type != TEAM_BOSS)
             Captain_Draw(2, y + 2);
         Say(2, y + 4, TEXT_COLOR_SYSTEM_GREEN, gRoadWords.demands[stop->demand]);
         if (gRoadMap.muster.trait != TRAIT_NONE)
             Say(TRAIT_X, y + 4, TEXT_COLOR_SYSTEM_WHITE, gRoadWords.traits[gRoadMap.muster.trait]);
     }
-    else
+    else if (stop->boss != BOSS_OLD_CHAMPION)
         Say(2, y + 4, TEXT_COLOR_SYSTEM_GRAY, IsAhead(gRoadMap.at) ? MSG_ROAD_LATER : MSG_ROAD_SHUT);
 
     BG_EnableSyncByMask(BG0_SYNC_BIT);
@@ -229,6 +276,33 @@ static void PutWay(int from, int to)
         PutSprite(6, x + wide * i / DOTS, y + high * i / DOTS, gObject_8x8, OAM2_CHR(tile) | OAM2_LAYER(2));
 }
 
+static void PutLaurel(int x, int y, int apart)
+{
+    int i;
+
+    for (i = 0; i < 2; i++)
+        PutSprite(3, x + i * apart, y, i != 0 ? gObject_8x8_HFlipped : gObject_8x8, OAM2_CHR(LEAF_TILE) | OAM2_LAYER(0) | GREEN);
+}
+
+/* Around whoever is back from the hall, and by their name in the box */
+static void PutLaurels(void)
+{
+    int at = gRoadMap.laurel;
+
+    if (at == NO_STOP)
+        return;
+
+    PutLaurel(NODE_X(at) - 2, NODE_Y(at) + 9, 12);
+
+    if (gRoadMap.at != at)
+        return;
+
+    if (at == STOP_BIG)
+        PutLaurel(OLD_NAME_X * 8 - 17, (BOX_TOP + 1) * 8 + 4, 8);
+    else if (gRoadMap.muster.hero != 0)
+        PutLaurel(15, (BOX_TOP + 3) * 8 + 4, 8);
+}
+
 /* About 90 sprites. The game has room for 128 and hangs past that, so only once a frame. */
 static void Road_Show(void)
 {
@@ -255,6 +329,7 @@ static void Road_Show(void)
     for (i = 0; i < muster->count; i++)
         PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS, muster->rivals[i].job);
 
+    PutLaurels();
     SyncUnitSpriteSheet();
 }
 
@@ -275,8 +350,13 @@ static void Road_Draw(ProcPtr proc)
     ResetUnitSprites();
     ApplyUnitSpritePalettes();
     RegisterDataMove(sDots, OBJ_CHR_ADDR(DOT_TILE), sizeof(sDots));
+    RegisterDataMove(gLaurel, OBJ_CHR_ADDR(LEAF_TILE), CHR_SIZE);
 
     gRoadMap.circuit = CIRCUIT_OF(gRun.won + 1);
+
+    gRoadMap.laurel = Hall_LeadsIn(gRoadMap.circuit) != 0 ? Road_BloodAt(gRoadMap.circuit) : NO_STOP;
+    if (gRoadMap.circuit == 3 && Road_HasOldChampion())
+        gRoadMap.laurel = STOP_BIG;
 
     for (i = 0; i < STOPS; i++)
     {

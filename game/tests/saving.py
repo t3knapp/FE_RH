@@ -10,12 +10,44 @@ from dataclasses import astuple, dataclass
 COPIES = (0x0E00691C, 0x0E00691C + 0x438)
 HEAD = 16  # mark, size, turn, sum
 ALL = 0xFFFFFFFF
-LAYOUT = struct.Struct("<4I 4I 4I I 3H 2B H 2B")
+LAYOUT = struct.Struct("<4I 4I 4I I 3H 2B H 2B 240s")
+HERO = struct.Struct("<6B 6B 4B 2B 2B")  # struct Hero in src/hall.h
 CHALLENGES = (  # as in src/unlocks.h
     *("THREE_PASTS", "TWO_AT_ONCE", "FULL_ROAR", "SAVED_THREE", "AROUND_NOBLE", "FOUR_FOODS", "NOBODY_FELL"),
     *("OFF_THE_SAND", "NO_ROAR_SPENT", "ALL_SPARED", "FREEDOM", "FIVE_SPARED", "LAST_STANDING", "THREE_DEMANDS"),
     *("BEAT_WINGED", "BEAT_HORNED", "FIGHT_SIX"),
 )
+
+
+@dataclass
+class Hero:
+    """One fighter in the hall, as they were when they won"""
+
+    person: int
+    job: int  # what they look like
+    first: int = 0
+    second: int = 0
+    legend: int = 0
+    level: int = 9
+    stats: tuple[int, ...] = (40, 12, 12, 12, 8, 4)  # health, power, skill, speed, defense, resistance
+    items: tuple[int, ...] = (3, 0, 0, 0)
+    epithets: tuple[int, ...] = (0, 0)
+    best: int = 0
+    retired: int = 0
+
+    def pack(self) -> bytes:
+        who = (self.person, self.job, self.first, self.second, self.legend, self.level)
+        return HERO.pack(*who, *self.stats, *self.items, *self.epithets, self.best, self.retired)
+
+    @classmethod
+    def unpack(cls, data: bytes) -> "Hero":
+        n = HERO.unpack(data)
+        return cls(n[0], n[1], n[2], n[3], n[4], n[5], n[6:12], n[12:16], n[16:18], n[18], n[19])
+
+
+def hall_of(*heroes: Hero) -> bytes:
+    """The newest first"""
+    return b"".join(hero.pack() for hero in heroes).ljust(240, b"\0")
 
 
 @dataclass
@@ -33,9 +65,10 @@ class Record:
     run: int = 0
     counted: int = 0
     spare: int = 0
+    hall: bytes = bytes(240)
 
     def pack(self) -> bytes:
-        numbers: list[int] = []
+        numbers: list[int | bytes] = []
         for value in astuple(self):
             numbers += value if isinstance(value, tuple) else (value,)
         return LAYOUT.pack(*numbers)
@@ -44,6 +77,11 @@ class Record:
     def unpack(cls, data: bytes) -> "Record":
         n = LAYOUT.unpack(data[: LAYOUT.size])
         return cls(n[0], n[1:4], n[4:8], n[8:12], *n[12:])
+
+    @property
+    def heroes(self) -> list[Hero]:
+        everyone = [Hero.unpack(self.hall[i : i + HERO.size]) for i in range(0, len(self.hall), HERO.size)]
+        return [hero for hero in everyone if hero.person]
 
     @property
     def challenges(self) -> set[str]:

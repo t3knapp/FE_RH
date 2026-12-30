@@ -51,19 +51,11 @@ extern struct Favorite gFavorite;
 /* ---------------------------------------------------------------- the Old Champion */
 
 /* The best fighter of the last winning team, never the noble, as they were when it won. person is 0 if there is none.
-   Piece 5b fills it in from the save, and has to do that whenever the game is switched on: nothing here is kept. */
-struct Champion
-{
-    u8 person;
-    u8 job;    /* JOB_ of what they look like */
-    u8 first;  /* JOB_ of the class they began as, and of the powers they added, as in struct Mate */
-    u8 second;
-    u8 legend;
-    u8 level;
-    u8 stats[6]; /* health, power, skill, speed, defense, resistance */
-    u8 items[4]; /* ITEM_ */
-};
-
+   hall.c fills it in from the record whenever a game begins, and it stays the same for the whole run. */
 extern struct Champion gChampion;
+
+/* Whether this rival, the Old Champion or one from the hall who leads a team, has the power of a class. Those they
+   picked later only count from the level on at which they are picked. */
+bool Champion_HasPower(struct Unit * unit, int job);
 
 #endif

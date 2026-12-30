@@ -1,0 +1,29 @@
+# The hall of champions: src/hall_page.c. At most 34 letters a line
+
+## HALL_TITLE
+Hall of champions
+
+## HALL_ENTERED
+They enter the hall
+
+## TEAM_HALL_HELP
+Fighters who won their freedom.
+
+## HALL_EMPTY
+Nobody yet
+
+## HALL_EMPTY_HELP
+Win a run, and your fighters
+are remembered here.
+
+## HALL_RETIRED
+Beaten once more, and retired.
+
+## HALL_BEST
+Best of the last team that won.
+
+## HALL_MAY_RETURN
+May come back to fight you.
+
+## HALL_HELP
+Back from the hall of champions.

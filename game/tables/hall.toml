@@ -1,0 +1,5 @@
+# The hall of champions: src/hall.c. docs/arena/PROGRESSION.md has the rules.
+
+[numbers]
+HERO_ONE_IN = 3 # runs without the Old Champion that have someone from the hall on the road
+HERO_MORE = 2 # in each of the two stats they were best at

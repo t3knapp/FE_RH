@@ -3,6 +3,7 @@
 
 #include "roar.h"
 #include "crowdpleaser.h"
+#include "hall.h"
 #include "rest.h"
 #include "teams.h"
 #include "trouble.h"
@@ -43,6 +44,9 @@ char * Words_GetInBuffer(int index, char * buffer)
         Trouble_About(buffer);
         return buffer;
     }
+
+    if (index == MSG_HALL_HELP && Hall_Help(buffer))
+        return buffer;
 
     if (index >= MSG_FIRST)
     {

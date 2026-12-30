@@ -6,6 +6,7 @@
 #include "captains.h"
 #include "classes.h"
 #include "gear.h"
+#include "hall.h"
 #include "houses.h"
 #include "mastery.h"
 #include "page.h"
@@ -32,6 +33,12 @@ void Recruit_KnowTheTeam(void)
             sKnown |= 1 << i;
 }
 
+/* Someone from the hall whom the player spared joins with the build they had, as far as their level goes */
+static const struct Hero * HeroOf(int person)
+{
+    return person != 0 && person == Hall_Returns() ? &gRecord.hall[Hall_LeadsIn(Hall_Circuit()) - 1] : NULL;
+}
+
 /* What they learned before, and what they bring. Always the same for the same person after the same bout. */
 static void Prepare(struct Unit * unit, struct Mate * mate)
 {
@@ -40,12 +47,12 @@ static void Prepare(struct Unit * unit, struct Mate * mate)
     if (Is_Beast(unit))
     {
         Beast_Fatten(mate);
-        Promote_Recruit(unit, mate, gRest.after + 1);
+        Promote_Recruit(unit, mate, gRest.after + 1, NULL);
         Beast_Arm(unit, gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON);
         return;
     }
 
-    Promote_Recruit(unit, mate, gRest.after + 1);
+    Promote_Recruit(unit, mate, gRest.after + 1, HeroOf(unit->pCharacterData->number));
 
     unit->items[0] = Gear_RollWeapon(gRest.after < 4 ? TIER_COMMON : TIER_UNCOMMON, unit, NULL, 0);
     unit->items[1] = 0;
@@ -60,6 +67,9 @@ static void Prepare(struct Unit * unit, struct Mate * mate)
 static int StartJob(int person)
 {
     struct Spared * spared = Spared_Of(person);
+
+    if (HeroOf(person) != NULL)
+        return HeroOf(person)->as.first;
 
     return spared != NULL ? Spared_StartJob(spared) : GetCharacterData(person)->defaultClass;
 }
@@ -195,7 +205,10 @@ static void Joins(int row)
 
     if (spared != NULL) /* the crowd remembers what it called them */
     {
-        Team_Mate(unit)->epithets[0] = Captain_Epithet(person - PID_ENZO);
+        const struct Hero * hero = HeroOf(person);
+
+        Team_Mate(unit)->epithets[0] = hero != NULL ? hero->epithets[0] : Captain_Epithet(person - PID_ENZO);
+        Team_Mate(unit)->epithets[1] = hero != NULL ? hero->epithets[1] : 0;
         spared->job |= SPARED_GONE;
     }
 
@@ -332,7 +345,7 @@ static bool CanTurnUp(int i, bool known, bool other)
     if (gRun.house != HOUSE_BEASTMASTER && !Unlock_LetsJoin(one->person, one->job))
         return FALSE;
 
-    return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known;
+    return !Team_Has(one->person) && !IsRolled(i, other) && (sKnown >> i & 1) == known && !Hall_IsAway(one->person);
 }
 
 static int RollPerson(bool known, bool other)
@@ -355,17 +368,15 @@ static int RollPerson(bool known, bool other)
     return roster[i].person;
 }
 
-/* A captain whom the player spared, by the run's dice, or 0. They don't join beasts. */
+/* A captain whom the player spared, by the run's dice, or 0. Beasts only join beasts, and people people. */
 static int RollCaptain(void)
 {
     u8 open[MOST_SPARED];
     int i, count = 0;
 
-    if (gRun.house == HOUSE_BEASTMASTER)
-        return 0;
-
     for (i = 0; i < gSparedCount; i++)
-        if (Spared_Of(gSpared[i].person) != NULL)
+        if (Spared_Of(gSpared[i].person) != NULL
+            && (Claws_Of(SPARED_JOB(&gSpared[i])) != 0) == (gRun.house == HOUSE_BEASTMASTER))
             open[count++] = gSpared[i].person;
 
     return count == 0 || Rest_Roll(2) == 0 ? 0 : open[Rest_Roll(count)];
