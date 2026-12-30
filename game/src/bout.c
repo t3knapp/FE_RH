@@ -72,6 +72,7 @@ void Bout_Load(void)
 
     if (gBout.fight == FIGHT_OF_RUN)
     {
+        gBout.kind = BOUT_MELEE;
         Run_FillArena();
         gBout.hadRivals = TRUE;
     }
@@ -79,6 +80,8 @@ void Bout_Load(void)
     {
         const struct Fight * fight = &gFights[gBout.fight];
         int i;
+
+        gBout.kind = fight->kind;
 
         for (i = 0; i < fight->count; i++)
         {
@@ -125,7 +128,10 @@ s8 Bout_IsWon(struct EventInfo * info)
     {
         struct Unit * unit = GetUnit(i);
 
-        if (UNIT_IS_VALID(unit) && !(unit->state & US_DEAD))
+        if (!UNIT_IS_VALID(unit) || (unit->state & US_DEAD))
+            continue;
+
+        if (gBout.kind == BOUT_MELEE || (unit->pCharacterData->attributes & CA_BOSS))
             return FALSE;
     }
 
@@ -194,6 +200,7 @@ static CONST_DATA EventListScr Scene_Opening[] = {
 };
 
 static CONST_DATA EventListScr Scene_Won[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_WON)
     FADI(16)
@@ -203,6 +210,7 @@ static CONST_DATA EventListScr Scene_Won[] = {
 
 /* The game loads the next arena by itself. day.c comes in between, and says which one it is. */
 static CONST_DATA EventListScr Scene_WonInRun[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Won)
     TIP(MSG_BOUT_WON)
     FADI(16)
@@ -211,6 +219,7 @@ static CONST_DATA EventListScr Scene_WonInRun[] = {
 };
 
 static CONST_DATA EventListScr Scene_Free[] = {
+    ASMC(Tell_bout_prizes)
     ASMC(Bout_Won)
     ASMC(Bout_Forget)
     TIP(MSG_FREE)

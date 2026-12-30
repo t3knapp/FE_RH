@@ -22,6 +22,7 @@ enum
     VERDICT_NONE,
     VERDICT_DIES,
     VERDICT_LIVES,
+    VERDICT_OWED, /* a captain held back. CROWD.md, "Your thumb" */
 };
 
 SCRATCH_DATA static u8 sVerdict = 0;
@@ -36,6 +37,7 @@ void Crowd_Cheer(int change)
         roar = ROAR_MAX;
 
     gCrowd.roar = roar;
+    Tell_cheered(&gCrowd.roar);
 }
 
 /* ---------------------------------------------------------------- what the crowd likes */
@@ -117,12 +119,23 @@ static CONST_DATA struct PopupInstruction sPopupDies[] = {
     POPUP_END
 };
 
+static CONST_DATA struct PopupInstruction sPopupOwed[] = {
+    POPUP_SOUND(SONG_5A),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_VERDICT_OWED),
+    POPUP_END
+};
+
 void Crowd_ShowVerdict(ProcPtr proc)
 {
+    static const struct PopupInstruction * CONST_DATA popups[] = { 0, sPopupDies, sPopupLives, sPopupOwed };
+
     if (sVerdict == VERDICT_NONE)
         return;
 
-    NewPopup_Simple(sVerdict == VERDICT_LIVES ? sPopupLives : sPopupDies, VERDICT_FRAMES, 0, proc);
+    NewPopup_Simple(popups[sVerdict], VERDICT_FRAMES, 0, proc);
     sVerdict = VERDICT_NONE;
 }
 
@@ -130,9 +143,9 @@ void Crowd_SeesFall(struct Fall * fall)
 {
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
-        fall->spared = gCrowd.roar >= ROAR_LIVES;
+        sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED : VERDICT_DIES;
+        fall->spared = sVerdict != VERDICT_DIES;
         Fighter_Of(fall->unit)->wounded = fall->spared;
-        sVerdict = fall->spared ? VERDICT_LIVES : VERDICT_DIES;
         SetPopupUnit(fall->unit);
 
         if (fall->how == HARM_STRIKE)

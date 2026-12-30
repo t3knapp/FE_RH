@@ -1,0 +1,8 @@
+# What the crowd throws, and what a captain's life is worth to it. docs/arena/CROWD.md has the rules.
+
+[numbers]
+ROAR_GIFT = 8
+GIFT_WEAPON_USES = 10
+GIFT_ELIXIR_USES = 1
+FINISH_ROAR = 2
+SPARE_COSTS = 1

@@ -1,28 +1,29 @@
 id = 8 # never reuse one: a suspended fight remembers it
 title = "ARENA_TROPHY_HALL"
 backdrop = 0
-# Plain and unmoving for now. Piece 2c puts the glass cases in and takes this file over.
+# Five glass cases, never two beside one tile, and two pillars to push.
 also = [
-    "rubble", "rubble_marked",
+    "rubble", "pillar_marked", "case_full",
     "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
-    "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+    "rubble_marked", "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
 ]
 map = """
 1-------------2
+|......C......|
+|..C.......C..|
+|......P......|
 |.............|
-|....#...#....|
 |.............|
-|.............|
-|.............|
-|.............|
-|....#...#....|
+|......P......|
+|..C.......C..|
 |.............|
 3-------------4
 """
 
 [key]
 "." = "sand"
-"#" = "wall"
+"P" = "pillar"
+"C" = "case"
 "-" = "wall"
 "|" = "wall_side"
 "1" = "wall_nw"

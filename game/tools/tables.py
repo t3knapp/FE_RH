@@ -4,13 +4,16 @@ Every file can hold any of these, and a name may be used only once over all file
 
     [numbers]            NAME = 3          a number the C code knows by that name
     [class.Name]         slot, stats, growth  on top of docs/arena/classes/data/classes.json
-    [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, and help for a message name
+    [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, help for a message name, and
+                                           captain = true
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
     [set.name]           tile set numbers  where tiles are cut from
-    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it
+    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it,
+                                           and its terrain too if that differs
     [drawing.name]       colors, rows      a drawing of ours, 16 by 16. "." lets the tile show through
     [terrain.NAME]       cost, defense, avoid  changes to a kind of ground, for whoever doesn't fly
-    [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME
+    [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME. With kind = "captain" it is won
+                                           when their captain is down
 """
 
 import json
@@ -27,6 +30,7 @@ Table = dict[str, Any]
 SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "terrain", "fight")
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
+BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure
 EVERY_WEAPON = 181  # rank A. The next one up, S, gives a bonus of its own
 CHARACTER, CLASS, ITEM = 52, 84, 36  # bytes in one entry of the game's tables
 
@@ -145,10 +149,14 @@ def fights_code(tables: Table, arenas: dict[str, Table]) -> str:
                     f" {{ {', '.join(map(str, stats))} }}, {{ {items} }} }},"
                 )
         ident = re.sub(r"\W+", "_", name)
+        kind = fight.get("kind", "melee").upper()
+        if kind == "CAPTAIN" and not any(tables["person"][who["who"]].get("captain") for who in fight["red"]):
+            raise SystemExit(f"fight {name}: a captain's bout needs a captain")
         if spawns:
             lines += [f"static CONST_DATA struct Spawn sSpawns_{ident}[] = {{", *spawns, "};", ""]
         rows.append(
-            f"    {{ ARENA_{constant(fight['arena'])}, {len(spawns)}, {f'sSpawns_{ident}' if spawns else '0'} }},"
+            f"    {{ ARENA_{constant(fight['arena'])}, BOUT_{kind}, {len(spawns)},"
+            f" {f'sSpawns_{ident}' if spawns else '0'} }},"
         )
     lines += ["CONST_DATA struct Fight gFights[] = {", *rows, "};", ""]
     lines += ["CONST_DATA struct Starts gStarts[] = {"]
@@ -175,7 +183,7 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at, struct.pack("<HH", message[f"NAME_{constant(name)}"], message[person.get("help", "HELP_PERSON")]))
         rom.write(at + 5, struct.pack("<BHBB", tables["class"][person["class"]]["slot"], person.get("face", 0), 0, 0))
         rom.write(at + 0x0B, bytes([1]) + bytes(8 + 8 + 7))  # level 1, and nothing on top of the class
-        rom.write(at + 0x28, struct.pack("<II", 0, 0))  # no traits of the original owner, nor their friends
+        rom.write(at + 0x28, struct.pack("<II", BOSS if person.get("captain") else 0, 0))  # and no friends
         rom.write(symbols["gAnimCharaPalConfig"].address + person["id"] * 7, bytes(7))  # nor their battle colors
     for name, entry in tables["item"].items():
         at = symbols["gItemData"].address + entry["slot"] * ITEM

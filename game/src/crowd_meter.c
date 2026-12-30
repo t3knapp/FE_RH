@@ -128,6 +128,7 @@ static void Meter_Start(void)
     sShown = 0;
     sHop = 0;
     Proc_Start(sProc_Meter, PROC_TREE_4);
+    Tell_map_starts(0);
 }
 
 /* A new fight, and one that goes on */

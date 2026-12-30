@@ -1,0 +1,25 @@
+# What lies on the sand, what the crowd throws, and captains who kneel: src/loot*.c
+moment sand_end   # struct SandEnd: a move ended on something that lies there. src/loot.h
+
+# loot.c
+listen bout_begin Sand_Forget 10
+listen bout_end Sand_BoutEnds 20 # before anyone writes down what our people carry
+listen fall Sand_SeesFall 60
+listen acted Sand_SeesMoveEnd
+listen errand Sand_TemptsRival 60
+listen map_starts Sand_MapStarts
+wrap PutUnitSpritesOam Sand_Show
+replace GetTerrainName Sand_GroundName
+unit_command gTakeCommand 5
+
+# loot_throw.c
+listen bout_begin Throw_BoutBegins 10
+listen side_begin Throw_SideBegins 60
+listen cheered Throw_SeesRoar
+listen acted Throw_Tells 60
+
+# loot_captain.c
+listen bout_begin Captain_BoutBegins 10
+listen fall Captain_PaysBack 10 # before the crowd has its say
+listen fall Captain_SeesFall 70
+listen fallen Captain_Asks

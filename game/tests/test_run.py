@@ -625,6 +625,7 @@ class Demand(RunTest):
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
             if game.terrain(x + dx, y + dy) == game.terrain(x, y) and (x + dx, y + dy) not in taken
         )
+        game.is_captain("captain", False)  # or they kneel, and a menu waits
         game.stand("captain", spot)
         game.set("captain", health=health, max_health=60, defense=0, speed=20)
         game.carry("captain", 0, 0)  # they don't hit back

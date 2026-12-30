@@ -10,11 +10,12 @@ import random
 import struct
 from dataclasses import dataclass
 
-from game import Game, symbol
+from game import CHARACTER, Game, constant, symbol
 
 ACTOR, TARGET = "gBattleActor", "gBattleTarget"
 FIGHTER = 8  # bytes in struct Fighter
-STATE = {name: i for i, name in enumerate(("offBalance", "braced", "hasHitBack", "disarmed", "held", "wounded"))}
+STATES = ("offBalance", "braced", "hasHitBack", "disarmed", "held", "wounded", "owes", "snares")
+STATE = {name: i for i, name in enumerate(STATES)}
 STATS = {"max_health": 0x12, "health": 0x13, "power": 20, "skill": 21, "speed": 22, "defense": 23, "resistance": 24}
 
 
@@ -53,6 +54,12 @@ class Fight(Game):
             x, y = self.unit(name).at
             self.write(self.u32(rows + 4 * y) + x, b"\0")
             self.write(self.unit_address(name), bytes(4) if self.unit(name).slot > 0x80 else self._down(name))
+
+    def is_captain(self, who: str, yes: bool) -> None:
+        """Captains kneel when they fall, and a menu waits for the player. Tests that only need someone to bring down
+        make the captain an ordinary rival first."""
+        traits = symbol("gCharacterData") + (constant(f"PID_{who.upper()}") - 1) * CHARACTER + 0x28
+        self.send(f"o {traits:x} {(0x8000 if yes else 0).to_bytes(4, 'little').hex()}")
 
     def _down(self, who: str) -> bytes:
         address = self.unit_address(who)

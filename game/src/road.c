@@ -17,6 +17,19 @@ static CONST_DATA u8 sStrength[BOUTS] = {
     FIGHT_1_STRENGTH, 83, 144, 123, 148, 167, 133, 126, 160,
 };
 
+/* The same with a boss, whose rule counts for something too */
+struct BossFight
+{
+    u8 boss;
+    u8 circuits; /* one bit each: where they can turn up (BOSSES.md) */
+    u8 arena;
+    u8 strength[2]; /* in the first circuit, and later */
+};
+
+static CONST_DATA struct BossFight sBosses[] = {
+    { BOSS_COLLECTOR, 1 << 1 | 1 << 2, ARENA_TROPHY_HALL, { 155, 173 } },
+};
+
 /* health, attack with the weapon counted, speed, defense, skill. From RIVAL and CAPTAIN in warlord.py, on a straight
    line between the bouts it has */
 static CONST_DATA u8 sOrdinary[BOUTS][5] = {
@@ -162,9 +175,41 @@ static void DealArenas(struct Dice * dice, struct Stop * stops)
     }
 }
 
+/* Never the same boss twice in a run (B73). So the circuits before are dealt first. NULL if nobody is left. */
+static const struct BossFight * BossOf(int circuit)
+{
+    const struct BossFight * found = NULL;
+    u32 seen = 0;
+    int i, now;
+
+    for (now = 1; now <= circuit; now++)
+    {
+        u8 open[COUNT(sBosses)];
+        struct Dice dice;
+        int count = 0;
+
+        for (i = 0; i < COUNT(sBosses); i++)
+            if ((sBosses[i].circuits & 1 << now) && !(seen & 1 << i))
+                open[count++] = i;
+
+        found = NULL;
+
+        if (count == 0)
+            continue;
+
+        Dice_Start(&dice, ROLL_BOSS, now);
+        i = open[Dice_Roll(&dice, count)];
+        seen |= 1 << i;
+        found = &sBosses[i];
+    }
+
+    return found;
+}
+
 static void DealCircuit(struct Stop * stops, int circuit)
 {
     struct Dice dice;
+    const struct BossFight * boss = BossOf(circuit);
     int i, first, blood, harder;
 
     Dice_Start(&dice, ROLL_ROAD, circuit);
@@ -196,10 +241,10 @@ static void DealCircuit(struct Stop * stops, int circuit)
     for (i = 0; i < STOPS; i++)
         stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);
 
-    stops[STOP_BIG].arena = ARENA_TROPHY_HALL;
+    stops[STOP_BIG].arena = boss != NULL ? boss->arena : ARENA_TROPHY_HALL; /* no road leads there otherwise (B4) */
     stops[STOP_BIG].type = TEAM_BOSS;
     stops[STOP_BIG].danger = 3;
-    stops[STOP_BIG].boss = BOSS_COLLECTOR;
+    stops[STOP_BIG].boss = boss != NULL ? boss->boss : BOSS_NONE;
 }
 
 void Road_StopAt(struct Stop * stop, int circuit, int place)
@@ -286,12 +331,15 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 {
     struct Dice dice;
     int i, shooters = 0;
+    u32 met = 1 << KIND_HEAVY; /* the simulator's bosses never had one of those with them */
     int strength = sStrength[bout - 1];
 
     CpuFill16(0, muster, sizeof(*muster));
     muster->bout = bout;
     muster->place = place;
     Road_StopAt(&muster->stop, CIRCUIT_OF(bout), place);
+    if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
+        strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) > 1];
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
 
     /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */
@@ -308,7 +356,10 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         {
             do
                 kind = i == 0 ? KIND_SWORD + Dice_Roll(&dice, KIND_HEAVY + 1) : Dice_Roll(&dice, KIND_RUNNER);
-            while (SHOOTS(kind) && shooters == MOST_SHOOTERS);
+            while ((SHOOTS(kind) && shooters == MOST_SHOOTERS) || (type == TEAM_BOSS && i != 0 && (met & 1 << kind)));
+
+            if (i != 0) /* whoever stands beside a boss is one of a kind */
+                met |= 1 << kind;
         }
         else if (i == 0)
             kind = sTypes[type].captain;
@@ -328,7 +379,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
 CONST_DATA struct RoadWords gRoadWords = {
     { MSG_TEAM_SCRATCH, MSG_TEAM_LONG_REACH, MSG_TEAM_IRON_WALL, MSG_TEAM_PACK, MSG_TEAM_KILLERS, MSG_TEAM_BOSS },
     { MSG_PRIZE_NONE, MSG_PRIZE_RECRUIT, MSG_PRIZE_TRAINING, MSG_PRIZE_PACK, MSG_PRIZE_ELITE_PACK, MSG_PRIZE_CONSUMABLES },
-    { MSG_PRIZE_NONE, MSG_BOSS_COLLECTOR },
-    { MSG_PRIZE_NONE, MSG_BOSS_COLLECTOR_RULE },
+    { MSG_BOSS_NONE, MSG_BOSS_COLLECTOR },
+    { MSG_BOSS_NONE_RULE, MSG_BOSS_COLLECTOR_RULE },
     { MSG_PRIZE_NONE, MSG_DEMAND_FIRST_BLOOD, MSG_DEMAND_LAST_BLOW, MSG_DEMAND_ALL_BLOOD },
 };

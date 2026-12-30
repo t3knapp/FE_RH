@@ -1,2 +1,3 @@
 # rivals.c
+moment errand  # struct Errand: is there somewhere they want to go? src/fight.h
 wrap AiDecideMain Rivals_Decide

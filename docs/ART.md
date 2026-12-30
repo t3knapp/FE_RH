@@ -72,6 +72,15 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 2c Loot, captains, the Collector
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Weapons on the sand | The game's small item pictures | Fine as they are. Maybe a shadow under them |
+| Something in the air | The same picture, blinking and bobbing where it will land | A shadow that grows, or a mark on the sand |
+| A captain | The small shield the original draws over bosses | A mark of the arena's own, maybe a plume |
+| The captain kneels | A plain menu over the map. The captain is already gone from the sand | The captain on their knees, and the crowd's thumb |
+| The Collector | The original's General and its colors | Someone hung with other people's weapons, and a face |
+| The glass cases | Ours, drawn in a few colors: empty, and with a sword in it whatever the weapon is | The weapon that is really in there, and glass that breaks |
+
 ## 3a Levels and classes
 
 ## 3b Tricks and troubles

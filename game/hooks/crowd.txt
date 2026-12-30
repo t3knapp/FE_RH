@@ -1,3 +1,6 @@
+moment cheered     # u8: the roar has just changed to this
+moment map_starts  # the map is on the screen again, and its pictures and colors have to be put back
+
 # crowd.c
 listen bout_begin Crowd_BoutBegins
 listen side_begin Crowd_SideBegins

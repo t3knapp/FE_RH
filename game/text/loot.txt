@@ -1,0 +1,47 @@
+## TAKE_HELP
+Pick up what lies here. You
+can still act.
+
+## TAKE_FULL
+Your hands are full.
+
+## RIVAL_TAKES
+ takes the 
+
+## GIFT_COMES
+The crowd throws you a gift: 
+
+## CAPTAIN_KNEELS
+The captain kneels. Your call.
+
+## FINISH_HELP
+Gain 2 roar, and take their
+weapon.
+
+## SPARE_HELP
+Lose 1 roar. They will
+remember it.
+
+## VERDICT_OWED
+ falls. The captain holds back.
+
+## KIND_SWORD
+Sword
+
+## KIND_LANCE
+Lance
+
+## KIND_AXE
+Axe
+
+## KIND_BOW
+Bow
+
+## KIND_STAFF
+Staff
+
+## KIND_TOME
+Tome
+
+## KIND_OTHER
+Potion

@@ -22,6 +22,7 @@ class Floor(unittest.TestCase):
         assert isinstance(game, Fight)
         self.game = game
         self.addCleanup(self.game.close)
+        self.game.is_captain("captain", False)
 
     # ---------------------------------------------------------------- setting the scene
 

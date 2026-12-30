@@ -89,6 +89,7 @@ face = 0x24
 id = 0x80
 name = "Captain"
 class = "Hero"
+captain = true
 
 [person.rival]
 id = 0x81
@@ -115,6 +116,22 @@ class = "Archer"
 arena = "colonnade"
 blue = [{ who = "lord", items = ["SWORD_STEEL"] }]
 red = []
+
+# The same place and people, but it is over when the captain is down.
+[fight.captain]
+arena = "colonnade"
+kind = "captain"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "orsa", items = ["AXE_STEEL"] },
+    { who = "kesh", items = ["SWORD_STEEL"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 16, pow = 2, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 13, pow = 1, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 15, pow = 3, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+]
 
 # The first real fight, from docs/SIGNOFF.md. Rivals are the fight 1 ones of devtools/fightsim/stages.py. Its
 # attack counts the weapon, and theirs come out right with iron.

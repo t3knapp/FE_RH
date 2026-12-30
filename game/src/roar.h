@@ -44,10 +44,18 @@ struct Spawn
     u8 items[4];
 };
 
+/* How a bout is won */
+enum
+{
+    BOUT_MELEE,   /* nobody of theirs is left */
+    BOUT_CAPTAIN, /* their captain is down */
+};
+
 /* One fight, as the tables have it. */
 struct Fight
 {
     u8 arena; /* ARENA_, which is also the chapter's number */
+    u8 kind;  /* BOUT_ */
     u8 count;
     const struct Spawn * spawns;
 };
@@ -73,6 +81,7 @@ struct Bout
 {
     u8 fight;     /* FIGHT_, or FIGHT_OF_RUN */
     u8 hadRivals; /* an arena with nobody in it can't be won */
+    u8 kind;      /* BOUT_ */
 };
 
 extern struct Bout gBout;

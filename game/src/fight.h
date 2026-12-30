@@ -16,7 +16,8 @@ struct Fighter
     u8 disarmed;   /* 1a. Their weapon was knocked loose */
     u8 held;       /* 1c. Turns of their own that they still can't move */
     u8 wounded;    /* 1b. Fell, and the crowd let them live */
-    u8 spare[2];
+    u8 owes;       /* 2c. A captain the player once spared: the first of ours they bring down lives */
+    u8 snares;     /* 1c. How many caught them this bout */
 };
 
 /* Never NULL. A unit past the 16th of its side shares the last place, so no fight may have more. */
@@ -75,6 +76,19 @@ struct Fall
 
 /* Tells fall, then takes them off the sand: dead, or alive and out of this fight. Call it for anyone at 0. */
 void Fighter_Falls(struct Unit * unit, struct Unit * by, int how);
+
+/* moment errand: is there somewhere that this rival wants to go? Whoever says so sets found and the tile, which
+   Rival_CanStopAt has to allow. An attack comes before it, unless first is set. Then they only attack from there. */
+struct Errand
+{
+    struct Unit * unit;
+    u8 found;
+    u8 first;
+    u8 x, y;
+};
+
+/* Whether a rival can end a move there. Only while listening to errand. */
+s8 Rival_CanStopAt(struct Unit * rival, int x, int y);
 
 /* moment trap_sprung: a unit stepped on a hidden trap. 1c tells it. */
 struct Sprung

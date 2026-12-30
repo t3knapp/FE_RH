@@ -113,6 +113,9 @@ int main(int argc, char ** argv)
         else if (sscanf(line, "p %x %7999s", &address, word) == 2)
             for (i = 0; sscanf(word + i * 2, "%2x", &value) == 1; i++)
                 core->busWrite8(core, address + i, value);
+        else if (sscanf(line, "o %x %7999s", &address, word) == 2) /* over the game's own numbers, in this copy only */
+            for (i = 0; sscanf(word + i * 2, "%2x", &value) == 1; i++)
+                core->rawWrite8(core, address + i, -1, value);
         else if (sscanf(line, "r %x %d", &address, &n) == 2)
         {
             for (i = 0; i < n; i++)

@@ -53,7 +53,7 @@ static void ShowReach(struct Unit * rival)
         GenerateUnitMovementMap(rival);
 }
 
-static bool8 CanStopAt(struct Unit * rival, int x, int y)
+s8 Rival_CanStopAt(struct Unit * rival, int x, int y)
 {
     int there = gBmMapUnit[y][x];
 
@@ -72,6 +72,15 @@ static int ChanceToFell(int hit, int crit, int damage, int strikes, int health)
         return hit * hit / 100;
 
     return 100 - (100 - one) * (100 - one) / 100;
+}
+
+/* With gBmMapMovement as ShowReach left it. */
+static void AskErrand(struct Unit * rival, struct Errand * errand)
+{
+    errand->unit = rival;
+    errand->found = FALSE;
+    errand->first = FALSE;
+    Tell_errand(errand);
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -194,8 +203,10 @@ static int GainForOthers(struct Unit * rival, int id, int x, int y)
 }
 
 /* Puts the best attack on this target in best, if it beats what is there. Tiles that the floor changes next only
-   count when marked is TRUE, and what a set-up does for the others when withOthers is. */
-static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked, bool8 withOthers)
+   count when marked is TRUE, and what a set-up does for the others when withOthers is. With only, no other tile
+   counts at all. */
+static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked, bool8 withOthers,
+    const struct Errand * only)
 {
     struct Unit * target = GetUnit(id);
     int slot, x, y;
@@ -216,7 +227,10 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
             {
                 int worth, soon = SOONEST_SPARE;
 
-                if (!InRange(target, x, y, item) || !CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                    continue;
+
+                if (only != NULL && (x != only->x || y != only->y))
                     continue;
 
                 worth = Weigh(rival, target, x, y, slot);
@@ -255,9 +269,11 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
 /* Standing on a marked tile is the last resort, whoever could be hit from there. */
 static void BestAttack(struct Unit * rival, struct Plan * best)
 {
+    struct Errand errand;
     int id;
     bool8 marked;
 
+    AskErrand(rival, &errand);
     best->target = 0;
     best->worth = 0;
     best->soon = SOONEST_SPARE;
@@ -265,7 +281,7 @@ static void BestAttack(struct Unit * rival, struct Plan * best)
     for (marked = FALSE; marked <= TRUE && best->target == 0; marked++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
-            WeighTarget(rival, id, best, marked, TRUE);
+            WeighTarget(rival, id, best, marked, TRUE, errand.first ? &errand : NULL);
     }
 }
 
@@ -274,7 +290,7 @@ static bool8 CanAttackFrom(struct Unit * rival, struct Unit * target, int x, int
 {
     int slot;
 
-    if (!CanStopAt(rival, x, y) || IS_MARKED(x, y))
+    if (!Rival_CanStopAt(rival, x, y) || IS_MARKED(x, y))
         return FALSE;
 
     for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
@@ -303,13 +319,13 @@ static void FillGains(struct Unit * rival)
             continue;
 
         now.target = then.target = 0;
-        WeighTarget(rival, id, &now, FALSE, FALSE);
+        WeighTarget(rival, id, &now, FALSE, FALSE, NULL);
 
         if (now.target == 0)
             continue;
 
         fighter->offBalance = TRUE;
-        WeighTarget(rival, id, &then, FALSE, FALSE);
+        WeighTarget(rival, id, &then, FALSE, FALSE, NULL);
         fighter->offBalance = FALSE;
 
         gain->more = then.worth - now.worth;
@@ -341,6 +357,7 @@ static int WalkFrom(int x, int y, struct Unit * goal)
 /* Toward the nearest of ours, but not onto a marked tile if there is any other. */
 static void Walk(struct Unit * rival, struct Plan * plan)
 {
+    struct Errand errand;
     struct Unit * goal = NULL;
     int id, x, y;
     int nearest = 0, best = 0;
@@ -372,6 +389,14 @@ static void Walk(struct Unit * rival, struct Plan * plan)
 
     GenerateExtendedMovementMapOnRange(goal->xPos, goal->yPos, GetUnitMovementCost(rival));
     ShowReach(rival);
+    AskErrand(rival, &errand);
+
+    if (errand.found)
+    {
+        plan->x = errand.x;
+        plan->y = errand.y;
+        return;
+    }
 
     for (marked = FALSE; marked <= TRUE && best == 0; marked++)
     {
@@ -381,7 +406,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
             {
                 int cost;
 
-                if (!CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
                     continue;
 
                 cost = WalkFrom(x, y, goal) * 256 + gBmMapMovement[y][x] + 1;

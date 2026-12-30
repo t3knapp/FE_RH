@@ -2,6 +2,11 @@
 moment fallen   # ProcPtr: someone fell to a pillar or a trap, and the screen has shown it.
                 # The floor waits for anything started with Proc_StartBlocking on what it is given
 
+moment acted    # ProcPtr: gActiveUnit's move is over, and no trap stopped it. They may have fallen. Everything waits
+                # for whatever is started with Proc_StartBlocking on what it is given
+
+moment floor_laid  # the map was just read afresh, and floor.c has drawn its part
+
 replace ApplyEnabledMapChanges Floor_Lay
 listen bout_begin Floor_Forget
 listen bout_end Floor_Forget
