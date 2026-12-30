@@ -39,6 +39,7 @@ void Start_FromTitle(ProcPtr proc)
     if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))
     {
         ReadSuspendSave(SAVE_ID_SUSPEND);
+        Options_Bring(); /* they may have changed after it was saved */
         Proc_Goto(proc, LGAMECTRL_RESUME);
         return;
     }

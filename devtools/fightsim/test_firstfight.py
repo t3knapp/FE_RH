@@ -53,6 +53,13 @@ class Counting(unittest.TestCase):
         f.blow(f.units[0], f.units[1], False)
         return f.notes
 
+    def test_rivals_of_the_first_fight_hit_as_often_as_iron_does(self):
+        with floor(WIDE, HIGH, STONE):
+            f = first(1, before=True)
+        axe, noble = f.units[6], f.units[0]
+        plain = mastery.MasterFight.chance(f, axe, noble)
+        self.assertEqual((axe.k, f.chance(axe, noble)), ("axe", plain + 10))
+
     def test_a_set_up_that_leaves_them_standing(self):
         notes = self.fight(30, True)
         self.assertEqual((notes["your hits set up"], notes["your set ups stand"]), (1, 1))

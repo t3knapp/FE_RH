@@ -66,6 +66,15 @@ class Options(Screen):
         game.new_run(animations=True)
         self.assertEqual(self.options(), chosen)
 
+    def test_options_changed_right_before_the_power_goes_are_there_when_the_fight_goes_on(self) -> None:
+        game = self.begin_with_animations()
+        self.change_the_first()
+        chosen = self.options()
+        game.power_cycle()
+        game.leave_title()
+        game.wait_for_turn()
+        self.assertEqual(self.options(), chosen)
+
     def test_the_turn_does_not_end_by_itself_unless_someone_wants_it_to(self) -> None:
         self.begin_with_animations()
         ends_by_hand = self.options()[1] >> 6 & 1
@@ -279,8 +288,10 @@ class Numbers(Screen):
     def test_kesh_lives_through_a_first_step_forward_if_every_blow_lands(self) -> None:
         game = self.begin()
         game.attack("kesh", (9, 2), "rival_blade", "hit", "hit")
+        before = game.unit("kesh").health
         game.pass_turn(*["hit"] * 3)
         self.assertGreater(game.unit("kesh").health, 0)
+        self.assertLess(game.unit("kesh").health, before - 5, "more than one of them hit back")
 
 
 if __name__ == "__main__":

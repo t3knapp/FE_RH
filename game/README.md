@@ -43,6 +43,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 - **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
 - **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.
 - **What outlives a run goes at the end of `struct Record`.** Nothing in it ever moves, so new versions can read old saves.
+- **A class can have its own battle poses,** with `moves` in its table: one number for each kind of weapon, from the original's list. Without it, it moves like the class it looks like.
 - **A fight is named `ARENA_`, a person `PID_`, a class `JOB_`, an item `ITEM_`, a tile `TILE_`,** all from the tables. The original game's own names come from the decomp's headers.
 - **A tile is only in an arena that uses it.** List tiles that code lays down later under `also`.
 

@@ -64,10 +64,11 @@ class Watched(mastery.MasterFight):
     """Counts what setting someone up was worth, and who steps forward on turn 1."""
 
     lead = None  # who has to attack first
+    iron = False  # all rivals hold iron, whatever their attack
     front = frozenset()
 
     def chance(s, a, b):
-        return min(100, super().chance(a, b) + SURER.get(a.k, 0) * (a.foe and a.pow < STEEL.get(a.k, 0)))
+        return min(100, super().chance(a, b) + SURER.get(a.k, 0) * (a.foe and (s.iron or a.pow < STEEL.get(a.k, 0))))
 
     def count(s, what, n=1):
         s.notes[what] = s.notes.get(what, 0) + n
@@ -127,7 +128,7 @@ def first(seed, before=False, shape=(1, 1), lead=None):
         theirs = [(k, *sturdy(k, hp, attack, shape), *more[:3], True, *at, *more[3:]) for (k, hp, attack, *more), at in zip(WAS, WAS_AT)]
     f = Watched([*ours, *theirs], runs.RunRules(True), seed * 7 + 1, True)
     f.misses, f.crits = Misses(), Crits()
-    f.mine, f.ahead, f.lead = len(ours), runs.CASES["thinks ahead"].ahead, lead
+    f.mine, f.ahead, f.lead, f.iron = len(ours), runs.CASES["thinks ahead"].ahead, lead, True
     return f
 
 
