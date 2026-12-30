@@ -100,23 +100,9 @@ static void Buy_About(int row)
 /* Who can use it. Nobody is worth knowing too. */
 static void Buy_Beside(int row)
 {
-    int i, slot, lines = 0, item = ForSale(row, &slot);
+    int slot;
 
-    Say(MSG_SHOP_FOR);
-
-    for (i = 0; i < Team_Size(); i++)
-        if (Gear_CanUse(Team_Get(i), item))
-        {
-            SayLine(++lines);
-            SayName(Team_Get(i));
-        }
-
-    if (lines == 0)
-    {
-        SayLine(1);
-        SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        Say(MSG_SHOP_NOBODY);
-    }
+    Gear_SayUsers(ForSale(row, &slot));
 }
 
 SCRATCH_DATA static s8 sBuying = 0; /* the slot of the stock, or -1 */

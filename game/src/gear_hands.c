@@ -19,7 +19,60 @@ static void SayStat(int message, int number)
     SayColor(TEXT_COLOR_SYSTEM_WHITE);
 }
 
-void Gear_Describe(int item)
+void Gear_SayRule(int item)
+{
+    int message = GetItemUseDescId(item);
+
+    Say(message);
+    SayLine(1);
+    SaySecond(message);
+}
+
+static CONST_DATA u8 sTierColors[] = {
+    [TIER_NONE] = TEXT_COLOR_SYSTEM_WHITE,
+    [TIER_COMMON] = TEXT_COLOR_SYSTEM_WHITE,
+    [TIER_UNCOMMON] = TEXT_COLOR_SYSTEM_GREEN,
+    [TIER_RARE] = TEXT_COLOR_SYSTEM_BLUE,
+    [TIER_LEGENDARY] = TEXT_COLOR_SYSTEM_GOLD,
+    [TIER_RELIC] = COLOR_RELIC,
+};
+
+void Gear_SayInItsColor(int item)
+{
+    SayColor(sTierColors[Gear_TierOf(item)]);
+    SayItem(item);
+    SayColor(TEXT_COLOR_SYSTEM_WHITE);
+}
+
+void Gear_SayUsers(int item)
+{
+    int i, lines = 0;
+
+    Say(MSG_SHOP_FOR);
+
+    if (Gear_KindOf(item) != GEAR_WEAPON)
+    {
+        SayLine(1);
+        Say(MSG_GEAR_ANYONE);
+        return;
+    }
+
+    for (i = 0; i < Team_Size(); i++)
+        if (Gear_CanUse(Team_Get(i), item))
+        {
+            SayLine(++lines);
+            SayName(Team_Get(i));
+        }
+
+    if (lines == 0)
+    {
+        SayLine(1);
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(MSG_SHOP_NOBODY);
+    }
+}
+
+static void SayNumbers(int item)
 {
     if (GetItemAttributes(item) & IA_WEAPON)
     {
@@ -39,15 +92,48 @@ void Gear_Describe(int item)
         Say(MSG_GEAR_VULNERARY);
     else
         Say(GetItemUseDescId(item));
+}
 
-    SayLine(1);
-
+void Gear_SayUses(int item)
+{
     if (GetItemAttributes(item) & IA_UNBREAKABLE)
         Say(MSG_GEAR_ENDLESS);
     else
     {
         SayStat(MSG_GEAR_USES, GetItemUses(item));
         Say(MSG_GEAR_OF);
+        SayNumber(GetItemMaxUses(item));
+    }
+}
+
+#define USES_AT 184
+
+void Gear_Describe(int item)
+{
+    int rule = GetItemDescId(item);
+
+    if (Gear_KindOf(item) == GEAR_CHARM)
+    {
+        Gear_SayRule(item);
+        return;
+    }
+
+    SayNumbers(item);
+    SayLine(1);
+
+    if (Gear_KindOf(item) != GEAR_WEAPON || rule < MSG_FIRST)
+    {
+        Gear_SayUses(item);
+        return;
+    }
+
+    Say(rule);
+
+    if (!(GetItemAttributes(item) & IA_UNBREAKABLE))
+    {
+        SayAt(USES_AT);
+        SayNumber(GetItemUses(item));
+        Say(MSG_GEAR_SLASH);
         SayNumber(GetItemMaxUses(item));
     }
 }
@@ -423,7 +509,9 @@ static void Room_About(int row)
 {
     int item = Team_Get(sHanding.toMember)->items[Room_Slot(row)];
 
-    Gear_Describe(item);
+    SayNumbers(item);
+    SayLine(1);
+    Gear_SayUses(item);
     SayAt(96);
     Say(sGoesTo[Room_Goes(item)]);
 }
