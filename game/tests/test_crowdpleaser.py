@@ -52,7 +52,9 @@ class Bar(RunTest):
     def front(self, animations: bool = False) -> None:
         """Everyone in their place, with plain numbers"""
         game = self.game
-        if not animations:
+        if animations:  # there is only a scene for a class that the original gave this weapon
+            game.write(game.unit_address("captain") + 4, game.read(game.unit_address("kesh") + 4, 4))
+        else:
             game.animations_off()
         for unit in list(game.units("red"))[1:]:
             game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
@@ -214,7 +216,11 @@ class OneBar(Bar):
 
     def test_b100_with_battle_scenes_too(self) -> None:
         game = self.bout(animations=True)
-        self.attack("hit", "crit")
+        self.game.aim("kesh", self.places["kesh"], "captain")
+        game.dice("hit", "crit")
+        game.press("A", 100)
+        self.assertTrue(game.find_proc("gProc_ekrBattle"), "a scene")
+        game.settle()
         self.assertEqual(self.bar, FULL - 3)
         game.wait(20)
         self.pass_turn("hit", "miss")

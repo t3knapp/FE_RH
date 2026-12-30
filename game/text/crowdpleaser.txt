@@ -27,12 +27,12 @@ roar.
 Roar
 
 ## BAR_GOAL_LONG
-Beat every rival before the
-roar is gone.
+Beat every rival. Keep
+the roar alive.
 
 ## BAR_GOAL_CAPTAIN_LONG
-Beat their captain before the
-roar is gone.
+Beat their captain. Keep
+the roar alive.
 
 ## BAR_ENCORE_HELP
 Someone who has gone goes

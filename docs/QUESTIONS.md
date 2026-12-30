@@ -333,6 +333,23 @@ The Warlord is in here too.
 
 ## 4e Crowdpleaser
 
+The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built".
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What does healing do, when nobody has health? | It guards: the next hit on that person costs nothing. One guard at a time | The page says healers guard and never refill the bar. Items and staves now do the same, so that a Vulnerary isn't dead weight | Some work |
+| Can you spend the last of the bar? | No. Everything costs 2, and you need at least 3 | Pressing Encore should not be able to end a run | Easy: one line |
+| Does a Chant for 1 roar cost 1? | No, 2 | "Nothing may cost less than 2 here", from the simulations | Easy |
+| What ends the run? | The empty bar, whoever was hit, and the turn drain too | B100 | Decided |
+| What about the noble falling? | Doesn't matter here. Only the bar does | "The Lord is as safe as anyone" | Decided |
+| Do Shield and General help at all? | They take off twice as much as in other houses | A hit costs 2 however hard it is, so 2 less damage would nearly never change anything | Easy, one number |
+| What does burning cost? | 2 a turn for someone with 25 health or less, and nothing for the rest | The same fifth as for a hit. It does 5 a turn in the first circuit, and more later | Easy. Not simulated |
+| When does the crowd throw its gift? | When the bar comes back to 8 after being lower | The run starts with 10, so the gift would come for free in each bout | Easy |
+| Does patching up fill it? | 4, up to 10. Nothing else fills it between bouts | The page's number | Easy, one number |
+| Do you get coins for leftover roar? | No | You keep the roar itself | Easy: one line |
+| Slow, armored teams never finished a run in the simulations. Is that solved? | No. The experiment that helped them isn't built | You haven't seen it, and it changes how armor works | Some work |
+| Show-Offs, the Bouquet and a legendary Hero | Work as in any house | Nothing says otherwise. They are the first suspects for too strong | Easy |
+
 ## Join 4
 
 ## 5a Unlocks and challenges

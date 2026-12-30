@@ -55,19 +55,42 @@ Whole runs finished. Compare only within this table, because its computer player
 
 The full tables and scripts are in the project files under `arena/sims/roar-as-life`.
 
-## What else has to change here
+## How it is built
 
-Everything that touches personal health needs its own version in this house. Proposals for the main ones:
+**All of this is Claude's proposal,** built on 2026-12-30 (piece 4e) so that there is something to play. The choices are rows in [QUESTIONS.md](../QUESTIONS.md) under 4e.
 
-- **Chants:** no encore under 2. Loyal Crowd, Scars and Season Tickets are left out, and Arm Me gives weapons only ([CHANTS.md](CHANTS.md)).
-- **Pasts:** Brawler and Priest do nothing as written ([PAST_LIVES.md](PAST_LIVES.md)).
-- **Items:** healing, Firewater and Pure Water need another effect ([CONSUMABLES.md](CONSUMABLES.md)). Show-Offs is a healing pack here ([PACKS.md](PACKS.md)).
-- **Classes:** the Berserker, Druid, Bishop, Shield and General.
-- **Bosses:** a boss who only gains damage does nothing to this house ([BOSSES.md](BOSSES.md)).
-- **Recruits:** nobody dies one at a time, so Recruit only fills the fourth place or swaps someone.
+- **In a bout everyone shows the roar as their health,** out of 10. What they really have only decides what a hit costs: less than a fifth of it is nothing.
+- **Healing is a guard.** The next hit on that person that would cost something doesn't. One guard at a time, and a small shield shows it. It works with a full bar too.
+- **Nothing the crowd sells can be bought with the last 2.** So spending never ends a run by itself.
+- **When the bar is empty,** there is no verdict. The bout and the run are over, whoever was hit.
+
+| What | In this house |
+|---|---|
+| Vulnerary, Raw Steak, healing staves, the Surgeon, the Bishop | A guard for whoever they would heal |
+| Elixir | A guard for the whole team |
+| Firewater | Costs 2 roar |
+| Devil weapons, Eclipse | 1 roar a swing, never the last one |
+| Weapons that drink, the Druid | A guard once the exchange is over. The Druid only when they attack, a legend also when they hit back |
+| Ember Ring | Fire guards them |
+| Pillars, traps, burning | The same rule as a hit: 2, or nothing under a fifth. A guard stops them |
+| Berserker | Goes by what is missing from the bar. A legend's hits cost 1 less while the roar is 8 or more |
+| Shield and General | Take off twice as much, because only getting a hit under a fifth helps |
+| Brawler | Goes by the bar: under half, or under three quarters |
+| Priest | Roar you pay guards one of them, or two with three Priests |
+| The Undying, a captain who owes you, Latona | The blow that would empty the bar costs nothing. Latona also saves you from the turn, once a circuit |
+| Ivaldi | Spends all but 1, and nobody hits back |
+| Chants | All cost 2. Loyal Crowd, Scars, Season Tickets, Headliner and Stagehands aren't offered. Arm Me gives weapons only |
+| Sparing a captain | Costs 2 |
+| The crowd's gift | Only when the bar has been under 8 in this bout and comes back to it. Always a weapon |
+| The Yoke | Isn't offered |
+| A win | Pays the purse and nothing for the roar, which you keep |
+
+**Works as written, and may be too strong here:** Show-Offs and the Bouquet, because more roar is more life, and a legendary Hero, who hits harder with more roar.
+
+**Does nothing here:** a Bishop's legend, and the epithet the Beloved, because nobody falls one at a time.
 
 ## Still open
 
-- Every number above, and whether the armor experiment goes in.
-- What a win pays. Coins for leftover roar would pay twice for the same thing.
-- Whether it is fun. Nobody has played it.
+- Every number above, and whether the armor experiment goes in. It is not built.
+- What a win pays. Built without coins for leftover roar, which would pay twice for the same thing.
+- Whether it is fun. Nobody has played it, and nothing in this form is simulated.

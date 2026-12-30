@@ -165,6 +165,13 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 ## 4e Crowdpleaser
 
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The bar on the map | A heart in place of the thumb, on blue, and on red with 3 or less | A bar that you see drain, with the crowd behind it |
+| A guard | A small blue shield on the figure's corner | A mark of our own, and something you see when it stops a hit |
+| The end of the run | The words "The roar is gone." | The arena going quiet |
+| The health number in windows | The roar, and still called HP | The word Roar there |
+
 ## 5a Unlocks and challenges
 
 ## 5b The hall and champions

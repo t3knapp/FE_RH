@@ -38,6 +38,7 @@ void Old_RestartBattleMap(void);
 
 SCRATCH_DATA static u32 sTiles[2 * ROW / 4] = { 0 }; /* u32, or the copy to the screen reads it crooked */
 SCRATCH_DATA static u8 sShown = 0; /* the roar in sTiles, plus one */
+SCRATCH_DATA static u8 sHasHeart = 0; /* what is in sTiles. It stays while a lost run is already forgotten */
 SCRATCH_DATA static u8 sHop = 0;
 
 /* "ROAR", a row at a time, 15 dots wide */
@@ -79,14 +80,15 @@ static void DrawPlate(int roar)
 {
     int x, y;
 
+    sHasHeart = Bar_IsOn();
     CpuFill16(DARK * 0x1111, sTiles, sizeof(sTiles));
 
     /* the hand looks much the same both ways, so the color behind it tells them apart at a glance */
     for (y = 1; y < 15; y++)
         for (x = 1; x < 15; x++)
-            Dot(x, y, (Bar_IsOn() ? roar > HEART_LOW : roar >= Crowd_LivesAt()) ? LIVES : DIES);
+            Dot(x, y, (sHasHeart ? roar > HEART_LOW : roar >= Crowd_LivesAt()) ? LIVES : DIES);
 
-    if (Bar_IsOn())
+    if (sHasHeart)
         for (y = 0; y < 9; y++)
             for (x = 0; x < 10; x++)
                 if (sHeart[y] >> (9 - x) & 1)
@@ -146,7 +148,7 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove(sTiles, OBJ_CHR_ADDR(TILE), ROW);
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
-    if (!Bar_IsOn())
+    if (!sHasHeart)
         CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sHandDown, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
     CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(2));
 }

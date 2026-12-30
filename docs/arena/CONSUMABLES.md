@@ -69,7 +69,7 @@ Proposals. Tyler hasn't seen these.
 ## What isn't settled
 
 - **Spikes and burning do fixed damage** (9, and 5 a turn). That is a lot in fight 1 and little in fight 9, and the fight rules still have to make it grow.
-- **The Crowdpleaser has no personal health,** so healing, Firewater and Pure Water need another effect there.
+- **The Crowdpleaser has no personal health.** Healing guards there, and Firewater costs roar ([CROWDPLEASER.md](CROWDPLEASER.md)).
 - **Beasts can't carry items.** Raw Steak is their one reason to want a kit.
 - **Prices:** half a weapon of the same tier, rounded up, so 3, 5 and 10 coins ([REWARDS.md](REWARDS.md)).
 

@@ -147,13 +147,13 @@ class Player:
         if roar > 10:
             raise Oddity(f"roar {roar}")
         places: dict[tuple[int, int], int] = {}
-        ours = [u.person for u in list(game.units("blue"))[:4]] if self.lives_off_the_roar() else []
+        shared = self.lives_off_the_roar()
         for unit in game.units():
             if unit.state & GONE:
                 continue
             if unit.health == 0:
                 raise Oddity(f"{unit} stands at 0 health")
-            if unit.slot < 0x80 and unit.person in ours and (unit.health, unit.max_health) != (roar, 10):
+            if shared and unit.person < constant("PID_CAPTAIN") and (unit.health, unit.max_health) != (roar, 10):
                 raise Oddity(f"{unit} doesn't have the roar for health, which is {roar}")
             if unit.at in places:
                 raise Oddity(f"{unit} shares a tile with {places[unit.at]:#x}")
