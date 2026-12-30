@@ -4,6 +4,8 @@
 #include "bmsave.h"
 #include "bm.h"
 
+void Old_UndeployEveryone(void);
+
 RUN_DATA struct Run gRun = { 0 };
 
 void Run_Save(void)
@@ -71,6 +73,19 @@ void Run_FillArena(void)
         muster.rivals[i].y = starts->red[i][1];
         Bout_Spawn(&muster.rivals[i]);
     }
+}
+
+/* The original puts everybody on the sand once a bout has opened. A fifth on the team watches, or they would count
+   as someone who can still fight. */
+void Run_BenchTheRest(void)
+{
+    int i;
+
+    Old_UndeployEveryone();
+
+    if (gBout.fight == FIGHT_OF_RUN)
+        for (i = FIGHT_MOST; i < gRun.size; i++)
+            Team_Get(i)->state |= US_HIDDEN | US_NOT_DEPLOYED;
 }
 
 bool Run_IsLast(void)
