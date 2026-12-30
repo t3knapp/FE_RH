@@ -118,6 +118,19 @@ class Miss(unittest.TestCase):
         self.assertEqual({k: v for k, v in f.notes.items() if "hit" in k or "miss" in k}, {"your misses": 1, "their hits": 1})
 
 
+class Planning(unittest.TestCase):
+    def test_a_hit_that_cannot_land_promises_nothing_behind_either(self):
+        """Two rivals in a line, the one in front too fast to hit. Running through is worth no more than any other lance."""
+        value = {}
+        for perk in ("back", "through"):
+            f = fight("lance", 2, ((2, 3),), ((3, 3), (4, 3)))
+            f.misses, f.lance = Misses(), perk
+            you, front, _ = f.units
+            front.spd = 60
+            value[perk] = f.options(you)[front][0]
+        self.assertEqual(value["back"], value["through"])
+
+
 class Tools(unittest.TestCase):
     def test_grazes_stay_the_default(self):
         self.assertIsNone(Fight.misses)
