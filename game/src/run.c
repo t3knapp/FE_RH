@@ -1,0 +1,87 @@
+/* The run and its dice. */
+
+#include "run.h"
+#include "bmsave.h"
+#include "bm.h"
+
+RUN_DATA struct Run gRun = { 0 };
+
+void Run_Save(void)
+{
+    WriteSuspendSave(SAVE_ID_SUSPEND);
+}
+
+/* Mixes so that neighbors have nothing in common */
+static u32 Stir(u32 n)
+{
+    n = (n ^ (n >> 16)) * 0x45D9F3B;
+    n = (n ^ (n >> 16)) * 0x45D9F3B;
+    return n ^ (n >> 16);
+}
+
+void Dice_Start(struct Dice * dice, int purpose, int which)
+{
+    dice->state = Stir(Stir(gRun.seed + purpose * 0x9E3779B9) + which);
+}
+
+int Dice_Roll(struct Dice * dice, int below)
+{
+    dice->state += 0x9E3779B9;
+    return (Stir(dice->state) >> 8) % below;
+}
+
+/* ---------------------------------------------------------------- in and out of a bout */
+
+/* Everyone on the sand, ours at the starts of this arena in the order of the team */
+void Run_FillArena(void)
+{
+    struct Muster muster;
+    const struct Starts * starts = gStarts;
+    int i;
+
+    gRun.step = STEP_FIGHT;
+
+    while (starts->arena != gPlaySt.chapterIndex)
+        starts++;
+
+    for (i = 0; i < gRun.size; i++)
+    {
+        struct Unit * unit = Team_Get(i);
+        struct Mate * mate = Team_Mate(unit);
+
+        if (i >= FIGHT_MOST)
+            continue;
+
+        if (mate->hurt)
+        {
+            unit->curHP = (unit->maxHP + 1) / 2;
+            mate->hurt = FALSE; /* for this bout only, unless they fall in it (B10) */
+        }
+
+        unit->state = 0;
+        unit->xPos = starts->blue[i][0];
+        unit->yPos = starts->blue[i][1];
+    }
+
+    Road_Muster(&muster, gRun.won + 1, gRun.stop);
+
+    for (i = 0; i < muster.count; i++)
+    {
+        muster.rivals[i].x = starts->red[i][0];
+        muster.rivals[i].y = starts->red[i][1];
+        Bout_Spawn(&muster.rivals[i]);
+    }
+}
+
+bool Run_IsLast(void)
+{
+    return gRun.won >= BOUTS - 1;
+}
+
+void Run_Won(void)
+{
+    gRun.won++;
+    gRun.step = STEP_WON;
+    Tell_bout_won(0);
+    Run_Save();
+}

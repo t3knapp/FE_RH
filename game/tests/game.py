@@ -21,6 +21,10 @@ ROM = BUILD / "the-roar.gba"
 SHOTS = Path(os.environ.get("ROAR_SHOTS", BUILD / "shots"))
 
 UNIT, CHARACTER = 0x48, 52
+STEPS = (  # as in src/run.h
+    *("NONE", "HOUSE", "WEAPON", "FIGHTERS", "WON", "LEVEL", "REWARD", "REST", "SHOP", "ROAD", "NAME", "READY"),
+    *("FIGHT", "FREE"),
+)
 MOVED, DEAD = 0x2, 0x4
 TITLE = 400  # frames until the title listens
 
@@ -91,10 +95,16 @@ class Game:
         if not animations:
             self.animations_off()
 
+    def start_run(self, seed: int = 1, step: str = "", won: int = 0, stop: int = 0) -> None:
+        """From the title into a run with this seed. step: begin there, such as "SHOP", after that many wins and with
+        the noble, Orsa and Kesh. Otherwise it begins at the beginning. Throws whatever was suspended away."""
+        self.write(self.place("gWantedRun"), struct.pack("<I4B", seed, STEPS.index(step) if step else 0, won, stop, 0))
+        self.leave_title("s")
+
     def leave_title(self, held: str = "") -> None:
         """Press Start until the title is gone. held: buttons to keep down meanwhile."""
         for _ in range(60):
-            if self.map_is_up():
+            if self.map_is_up() or self.day_is_on():
                 return
             self.hold(held + "S", 3)
             if held:
@@ -171,11 +181,15 @@ class Game:
     def map_is_up(self) -> bool:
         return self.find_proc("gProc_BMapMain") != 0
 
+    def day_is_on(self) -> bool:
+        """A run is between two bouts."""
+        return self.find_proc("sProc_Day") != 0
+
     def find_proc(self, script: str) -> int:
-        """The address of a running routine of the game's, or 0. They sit in one list of 64."""
+        """The address of a running routine, the game's or ours, or 0. They sit in one list of 64."""
         start, size = symbol("sProcArray"), 0x6C
         data = self.read(start, 64 * size)
-        wanted = symbol(script).to_bytes(4, "little")
+        wanted = (_symbols[script] if script in _symbols else self.place(script)).to_bytes(4, "little")
         return next((start + i for i in range(0, len(data), size) if data[i : i + 4] == wanted), 0)
 
     @property

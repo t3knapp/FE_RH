@@ -62,10 +62,24 @@ struct Fight
 
 extern CONST_DATA struct Fight gFights[];
 
+/* Where teams stand at first in each arena, as arenas/ has it */
+#define STARTS_BLUE 5
+#define STARTS_RED 8
+
+struct Starts
+{
+    u8 arena; /* ARENA_ */
+    u8 blueCount, redCount;
+    u8 blue[STARTS_BLUE][2];
+    u8 red[STARTS_RED][2];
+};
+
+extern CONST_DATA struct Starts gStarts[];
+
 /* The bout that is on. */
 struct Bout
 {
-    u8 fight;     /* FIGHT_ */
+    u8 fight;     /* FIGHT_, or FIGHT_OF_RUN */
     u8 hadRivals; /* an arena with nobody in it can't be won */
     u8 kind;      /* BOUT_ */
 };
@@ -73,7 +87,7 @@ struct Bout
 extern struct Bout gBout;
 
 /* Start from the title: which fight. Tests write here before they press Start. It is FIGHT_ plus one,
-   and 0 is the usual start. */
+   and 0 is the usual start, a new run. run.h has the same for a run. */
 extern u8 gWantedFight;
 
 struct Unit * Bout_Spawn(const struct Spawn * spawn);

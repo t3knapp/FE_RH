@@ -1,0 +1,72 @@
+# The road map and the first screens of a run
+
+## TEAM_SCRATCH
+Scratch team
+
+## TEAM_LONG_REACH
+Long Reach
+
+## TEAM_IRON_WALL
+Iron Wall
+
+## TEAM_PACK
+The Pack
+
+## TEAM_KILLERS
+The Killers
+
+## TEAM_BOSS
+The big one
+
+## PRIZE_NONE
+Your choice
+
+## PRIZE_RECRUIT
+A recruit
+
+## PRIZE_TRAINING
+Training
+
+## PRIZE_PACK
+Item pack
+
+## PRIZE_ELITE_PACK
+Elite pack
+
+## PRIZE_CONSUMABLES
+Supplies
+
+## BOSS_COLLECTOR
+The Collector
+
+## BOSS_COLLECTOR_RULE
+Each weapon they grab
+makes them stronger.
+
+## DEMAND_FIRST_BLOOD
+Down someone by turn 2
+
+## DEMAND_LAST_BLOW
+Your noble strikes the last blow
+
+## DEMAND_ALL_BLOOD
+Everyone standing draws blood
+
+## FREE
+The crowd is on its feet.
+You are free.[A]
+
+## ARENA_FIRE_LANES
+Fire Lanes
+
+## ARENA_CISTERN
+The Cistern
+
+## ARENA_LIONS_CHAIN
+The Lion's Chain
+
+## ARENA_SINKING_FLOOR
+The Sinking Floor
+
+## ARENA_TROPHY_HALL
+The Trophy Hall

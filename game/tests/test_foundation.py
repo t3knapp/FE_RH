@@ -141,7 +141,9 @@ class FirstFight(unittest.TestCase):
                 game.leave_title()
                 game.wait_for_turn()
                 self.assertEqual(game.u32(game.place("gRecord")), 2, "Start should have begun a new run")
-                self.assertEqual(len(list(game.units())), 9)
+                self.assertEqual(game.turn, 1)
+                self.assertTrue(all(u.alive and u.health == u.max_health for u in game.units()))
+                self.assertEqual({u.slot > 0x80 for u in game.units()}, {True, False}, "both teams should be there")
 
     def _pass_the_turn(self, game: Game) -> None:
         turn = game.turn

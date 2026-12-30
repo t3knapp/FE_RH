@@ -1,0 +1,35 @@
+id = 2 # never reuse one: a suspended fight remembers it
+title = "ARENA_FIRE_LANES"
+backdrop = 0
+# Plain and unmoving for now. Piece 4a makes its lanes burn.
+also = [
+    "rubble", "rubble_marked",
+    "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
+    "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+]
+map = """
+1-------------2
+|.............|
+|.............|
+|......#......|
+|.............|
+|.............|
+|......#......|
+|.............|
+|.............|
+3-------------4
+"""
+
+[key]
+"." = "sand"
+"#" = "wall"
+"-" = "wall"
+"|" = "wall_side"
+"1" = "wall_nw"
+"2" = "wall_ne"
+"3" = "wall_sw"
+"4" = "wall_se"
+
+[starts]
+blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+red = [[10, 4], [9, 5], [9, 3], [11, 3], [10, 6], [11, 5], [9, 6], [11, 6]]

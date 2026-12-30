@@ -1,0 +1,8 @@
+# run.c, bout.c
+moment bout_won     # a run's bout is won. See run.h. Tell bout_end comes just before it
+moment muster       # struct Muster: who waits at a stop, for the map and for the bout
+
+# day.c
+replace GameControl_ChapterSwitch Day_KeepTeam
+replace GameControl_CallPostChapterSaveMenu Day_AfterBout
+replace GetBattleMapKind Day_MapKind

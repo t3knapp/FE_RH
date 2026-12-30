@@ -1,0 +1,119 @@
+/* The day between two bouts: which screen comes when, and in and out of the arena. Every finished screen is saved,
+   so switching off comes back to the one that was open. */
+
+#include "road.h"
+#include "crowd.h"
+#include "bm.h"
+#include "bmio.h"
+#include "bmsave.h"
+#include "worldmap.h"
+#include "gamecontrol.h"
+#include "mu.h"
+
+void Team_Settle(void);
+
+/* Open the screen of this step. One with nothing to choose opens nothing. */
+static void Day_Open(ProcPtr proc)
+{
+    gCrowd.watching = FALSE; /* or the roar of the last bout shows over the next arena while it is still black */
+
+    switch (gRun.step)
+    {
+    case STEP_HOUSE:
+        Start_House(proc);
+        break;
+
+    case STEP_WEAPON:
+        Start_Weapon(proc);
+        break;
+
+    case STEP_FIGHTERS:
+        Start_Fighters(proc);
+        break;
+
+    case STEP_WON:
+        Team_Settle();
+        break;
+
+    case STEP_LEVEL:
+        Rest_Level(proc);
+        break;
+
+    case STEP_REWARD:
+        Reward_Open(proc);
+        break;
+
+    case STEP_REST:
+        Rest_Open(proc);
+        break;
+
+    case STEP_SHOP:
+        Shop_Open(proc);
+        break;
+
+    case STEP_ROAD:
+        gRun.named = PRIZE_NONE;
+        Road_Open(proc);
+        break;
+
+    case STEP_NAME:
+        if (gRun.stop == STOP_BIG && gRun.won + 1 < BOUTS)
+            Reward_Name(proc);
+        break;
+    }
+}
+
+static void Day_Next(ProcPtr proc)
+{
+    if (gRun.step == STEP_READY)
+        return;
+
+    gRun.step = gRun.step == STEP_FIGHTERS ? STEP_ROAD : gRun.step + 1;
+    Run_Save();
+
+    if (gRun.step != STEP_READY)
+        Proc_Goto(proc, 0);
+}
+
+static void Day_Over(void)
+{
+    struct Stop stop;
+
+    Road_Here(&stop);
+    gPlaySt.chapterIndex = stop.arena;
+    gBout.fight = FIGHT_OF_RUN;
+}
+
+static CONST_DATA struct ProcCmd sProc_Day[] = {
+    PROC_NAME("DAY"),
+    PROC_SLEEP(1),
+PROC_LABEL(0),
+    PROC_CALL(Day_Open),
+    PROC_SLEEP(0),
+    PROC_CALL(Day_Next),
+    PROC_CALL(Day_Over),
+    PROC_END
+};
+
+/* From the title, a new run or one that was switched off between bouts. The arena follows. */
+void Day_Start(ProcPtr proc)
+{
+    Proc_StartBlocking(sProc_Day, proc);
+}
+
+/* The original would heal everyone here, and then ask where to save. */
+void Day_AfterBout(ProcPtr proc)
+{
+    if (gRun.step != STEP_NONE)
+        Day_Start(proc);
+}
+
+void Day_KeepTeam(ProcPtr proc)
+{
+}
+
+/* The original takes some chapter numbers for chance meetings on its world map. */
+u32 Day_MapKind(void)
+{
+    return BATTLEMAP_KIND_STORY;
+}

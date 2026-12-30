@@ -1,0 +1,334 @@
+/* What a circuit's road holds, all of it from the run's seed: arenas, teams, dangers and prizes (PATH.md), and
+   the rivals at each stop (TEAMS.md). Nothing is remembered. Asked twice, it answers the same. road_map.c draws. */
+
+#include "road.h"
+
+#define ROAD_STOPS 6 /* without the big one */
+#define FIRST_ROUND 3
+#define COUNT(list) ((int) (sizeof(list) / sizeof(*(list))))
+
+static CONST_DATA u8 sArenas[] = {
+    ARENA_COLONNADE, ARENA_FIRE_LANES, ARENA_CISTERN, ARENA_LIONS_CHAIN, ARENA_SINKING_FLOOR,
+};
+
+/* How strong the rivals of each bout are, in hundredths of the tables below. The simulator's, tuned for a typical
+   team to win 95% on the road and 80% of the big ones, with hits that can miss. The first is also B67's setting. */
+static CONST_DATA u8 sStrength[BOUTS] = {
+    FIGHT_1_STRENGTH, 83, 144, 123, 148, 167, 133, 126, 160,
+};
+
+/* health, attack with the weapon counted, speed, defense, skill. From RIVAL and CAPTAIN in warlord.py, on a straight
+   line between the bouts it has */
+static CONST_DATA u8 sOrdinary[BOUTS][5] = {
+    { 20, 10, 4, 3, 4 }, { 20, 10, 4, 3, 4 }, { 20, 10, 4, 3, 4 },
+    { 22, 11, 5, 4, 5 }, { 24, 13, 6, 5, 5 }, { 26, 14, 7, 6, 6 },
+    { 28, 16, 8, 7, 8 }, { 30, 19, 10, 8, 9 }, { 30, 19, 10, 8, 9 },
+};
+
+static CONST_DATA u8 sCaptain[BOUTS][5] = {
+    { 26, 13, 6, 5, 6 }, { 26, 13, 6, 5, 6 }, { 26, 13, 6, 5, 6 },
+    { 29, 15, 7, 6, 7 }, { 33, 16, 9, 7, 7 }, { 36, 18, 10, 8, 8 },
+    { 40, 20, 12, 9, 10 }, { 45, 23, 13, 10, 11 }, { 45, 23, 13, 10, 11 },
+};
+
+enum
+{
+    KIND_SWORD,
+    KIND_AXE,
+    KIND_LANCE,
+    KIND_HEAVY,
+    KIND_BOW,
+    KIND_MAGE,
+    KIND_RUNNER,
+    KINDS,
+};
+
+/* What makes a kind of rival different from the tables, after the strength is counted in */
+struct Kind
+{
+    u8 person;
+    u8 job;
+    u8 light, heavy;           /* its weapon while attacks are low, and once they are high enough */
+    u8 lightMight, heavyMight; /* what those do */
+    s8 shape[6];               /* health, attack, speed, defense, skill, resistance */
+};
+
+static CONST_DATA struct Kind sKinds[KINDS] = {
+    { PID_RIVAL_BLADE, JOB_BLADE, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -1, -1, 2, -1, 1, 0 } },
+    { PID_RIVAL_BRUTE, JOB_CRUSHER, ITEM_AXE_IRON, ITEM_AXE_STEEL, 8, 11, { 2, 2, -1, 0, -1, 0 } },
+    { PID_RIVAL, JOB_SPEAR, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, 7, 10, { 0, 0, 0, 1, 0, 0 } },
+    { PID_RIVAL_GUARD, JOB_SHIELD, ITEM_LANCE_IRON, ITEM_LANCE_STEEL, 7, 10, { 4, 0, -2, 3, -1, -1 } },
+    { PID_RIVAL_ARCHER, JOB_ARCHER, ITEM_BOW_IRON, ITEM_BOW_STEEL, 6, 9, { -3, 0, 0, -1, 1, 0 } },
+    { PID_RIVAL_CASTER, JOB_MAGE, ITEM_ANIMA_FIRE, ITEM_ANIMA_FIRE, 5, 5, { -4, -1, 0, -2, 0, 3 } },
+    { PID_RIVAL_RUNNER, JOB_TRAPPER, ITEM_SWORD_IRON, ITEM_SWORD_STEEL, 5, 8, { -3, -2, 3, -1, 0, 0 } },
+};
+
+#define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE)
+#define MOST_SHOOTERS 2 /* in a scratch team */
+#define BLOOD_CAPTAIN 115 /* a blood bout's captain, in hundredths */
+
+/* Who is in each type of team. The first two after the captain are always from the first list. */
+struct Type
+{
+    u8 signature[3];
+    u8 filler[3];
+    u8 captain; /* KIND_ */
+};
+
+static CONST_DATA struct Type sTypes[] = {
+    [TEAM_LONG_REACH] = { { KIND_BOW, KIND_MAGE, KIND_BOW }, { KIND_HEAVY, KIND_MAGE, KIND_LANCE }, KIND_BOW },
+    [TEAM_IRON_WALL] = { { KIND_HEAVY, KIND_HEAVY, KIND_HEAVY }, { KIND_AXE, KIND_BOW, KIND_MAGE }, KIND_HEAVY },
+    [TEAM_PACK] = { { KIND_SWORD, KIND_RUNNER, KIND_RUNNER }, { KIND_SWORD, KIND_LANCE, KIND_RUNNER }, KIND_SWORD },
+    [TEAM_KILLERS] = { { KIND_SWORD, KIND_AXE, KIND_BOW }, { KIND_SWORD, KIND_AXE, KIND_BOW }, KIND_SWORD },
+};
+
+static void Shuffle(struct Dice * dice, u8 * list, int size)
+{
+    int i;
+
+    for (i = size - 1; i > 0; i--)
+    {
+        int j = Dice_Roll(dice, i + 1);
+        u8 kept = list[i];
+
+        list[i] = list[j];
+        list[j] = kept;
+    }
+}
+
+/* ---------------------------------------------------------------- a circuit's stops */
+
+static bool RecruitsFit(int a, int b)
+{
+    /* In one round, or with no road from one to the other: then four of the six ways meet exactly one (B68) */
+    return a / FIRST_ROUND == b / FIRST_ROUND || (a < b ? !ROAD_LEADS(a, b) : !ROAD_LEADS(b, a));
+}
+
+static void DealPrizes(struct Dice * dice, struct Stop * stops, int blood)
+{
+    u8 rest[3] = { PRIZE_TRAINING, PRIZE_PACK, PRIZE_CONSUMABLES };
+    int a, b, i, next = 0;
+
+    do
+    {
+        a = Dice_Roll(dice, ROAD_STOPS);
+        b = Dice_Roll(dice, ROAD_STOPS);
+    } while (a == b || a == blood || b == blood || !RecruitsFit(a, b));
+
+    Shuffle(dice, rest, COUNT(rest));
+
+    for (i = 0; i < ROAD_STOPS; i++)
+        stops[i].prize = i == blood ? PRIZE_ELITE_PACK : i == a || i == b ? PRIZE_RECRUIT : rest[next++];
+}
+
+/* No type twice in a circuit. A blood bout is never a scratch team, and a run never starts against the Killers. */
+static void DealTypes(struct Dice * dice, struct Stop * stops, int circuit, int blood)
+{
+    u8 types[ROAD_STOPS] = {
+        TEAM_SCRATCH, TEAM_SCRATCH, TEAM_LONG_REACH, TEAM_IRON_WALL, TEAM_PACK, TEAM_KILLERS,
+    };
+    int i;
+    bool good;
+
+    do
+    {
+        Shuffle(dice, types, ROAD_STOPS);
+        good = types[blood] != TEAM_SCRATCH;
+
+        if (circuit == 1)
+            for (i = 0; i < FIRST_ROUND; i++)
+                good = good && types[i] != TEAM_KILLERS;
+    } while (!good);
+
+    for (i = 0; i < ROAD_STOPS; i++)
+        stops[i].type = types[i];
+}
+
+/* The first three stops have an arena each, and the second round none of those. So no way meets one twice (B4). */
+static void DealArenas(struct Dice * dice, struct Stop * stops)
+{
+    u8 arenas[COUNT(sArenas)];
+    int i, left = COUNT(arenas) - FIRST_ROUND;
+
+    for (i = 0; i < COUNT(arenas); i++)
+        arenas[i] = sArenas[i];
+
+    Shuffle(dice, arenas, COUNT(arenas));
+
+    for (i = 0; i < FIRST_ROUND; i++)
+    {
+        stops[i].arena = arenas[i];
+        stops[FIRST_ROUND + i].arena = arenas[FIRST_ROUND + i % left];
+    }
+}
+
+static void DealCircuit(struct Stop * stops, int circuit)
+{
+    struct Dice dice;
+    int i, first, blood, harder;
+
+    Dice_Start(&dice, ROLL_ROAD, circuit);
+    CpuFill16(0, stops, sizeof(struct Stop) * STOPS);
+
+    /* A run's first bout is a fair one. Later circuits can start with blood. */
+    first = circuit == 1 ? FIRST_ROUND : 0;
+    blood = first + Dice_Roll(&dice, ROAD_STOPS - first);
+    harder = circuit == 1 ? 1 : 2;
+
+    for (i = 0; i < ROAD_STOPS; i++)
+        stops[i].danger = i == blood ? 3 : 1;
+
+    while (harder > 0)
+    {
+        i = first + Dice_Roll(&dice, ROAD_STOPS - first);
+
+        if (stops[i].danger == 1)
+        {
+            stops[i].danger = 2;
+            harder--;
+        }
+    }
+
+    DealArenas(&dice, stops);
+    DealTypes(&dice, stops, circuit, blood);
+    DealPrizes(&dice, stops, blood);
+
+    for (i = 0; i < STOPS; i++)
+        stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);
+
+    stops[STOP_BIG].arena = ARENA_TROPHY_HALL;
+    stops[STOP_BIG].type = TEAM_BOSS;
+    stops[STOP_BIG].danger = 3;
+    stops[STOP_BIG].boss = BOSS_COLLECTOR;
+}
+
+void Road_StopAt(struct Stop * stop, int circuit, int place)
+{
+    struct Stop stops[STOPS];
+
+    DealCircuit(stops, circuit);
+    *stop = stops[place];
+}
+
+/* The number of the bout that Road_Here means */
+static int BoutHere(void)
+{
+    bool over = (gRun.step >= STEP_WON && gRun.step <= STEP_SHOP) || gRun.step == STEP_FREE;
+
+    return over ? gRun.won : gRun.won + 1;
+}
+
+void Road_Here(struct Stop * stop)
+{
+    Road_StopAt(stop, CIRCUIT_OF(BoutHere()), gRun.stop);
+
+    if (gRun.stop == STOP_BIG)
+        stop->prize = gRun.named;
+}
+
+bool Road_IsOpen(int place)
+{
+    switch (gRun.won % BOUTS_A_CIRCUIT)
+    {
+    case 0:
+        return place < FIRST_ROUND;
+
+    case 1:
+        return place >= FIRST_ROUND && place < STOP_BIG && ROAD_LEADS(gRun.round1, place);
+
+    default:
+        return place == STOP_BIG;
+    }
+}
+
+/* ---------------------------------------------------------------- the rivals at a stop */
+
+static int Clamp(int n, int most)
+{
+    return n < 0 ? 0 : n > most ? most : n;
+}
+
+static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int number, bool captain, int strength, int type)
+{
+    const struct Kind * kind = &sKinds[number];
+    const u8 * row = captain ? sCaptain[bout - 1] : sOrdinary[bout - 1];
+    int n[6];
+    int i;
+
+    for (i = 0; i < 5; i++)
+        n[i] = (row[i] * strength + 50) / 100 + kind->shape[i];
+
+    n[0] += Dice_Roll(dice, 3) - 1;
+    n[1] += Dice_Roll(dice, 3) - 1;
+    n[5] = (row[3] * strength + 50) / 100 / 3 + kind->shape[5];
+
+    if (type == TEAM_KILLERS) /* thin, and out for a critical, which goes by skill */
+    {
+        n[0] -= KILLERS_LESS_HEALTH;
+        n[4] += KILLERS_MORE_SKILL;
+    }
+
+    CpuFill16(0, spawn, sizeof(*spawn));
+    spawn->faction = FACTION_RED;
+    spawn->person = captain ? PID_CAPTAIN : kind->person;
+    spawn->job = kind->job;
+    spawn->level = bout;
+    spawn->items[0] = n[1] >= kind->heavyMight ? kind->heavy : kind->light;
+    spawn->stats[0] = Clamp(n[0], 63);
+    spawn->stats[1] = Clamp(n[1] - (n[1] >= kind->heavyMight ? kind->heavyMight : kind->lightMight), 31);
+    spawn->stats[2] = Clamp(n[4], 31);
+    spawn->stats[3] = Clamp(n[2], 31);
+    spawn->stats[4] = Clamp(n[3], 31);
+    spawn->stats[5] = Clamp(n[5], 31);
+}
+
+void Road_Muster(struct Muster * muster, int bout, int place)
+{
+    struct Dice dice;
+    int i, shooters = 0;
+    int strength = sStrength[bout - 1];
+
+    CpuFill16(0, muster, sizeof(*muster));
+    muster->bout = bout;
+    muster->place = place;
+    Road_StopAt(&muster->stop, CIRCUIT_OF(bout), place);
+    Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
+
+    /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */
+    muster->count = bout < BOUTS_A_CIRCUIT ? 3 : 4;
+    if (place != STOP_BIG && muster->stop.danger > 1)
+        muster->count++;
+
+    for (i = 0; i < muster->count; i++)
+    {
+        int type = muster->stop.type;
+        int kind;
+
+        if (type == TEAM_SCRATCH || type == TEAM_BOSS)
+        {
+            do
+                kind = i == 0 ? KIND_SWORD + Dice_Roll(&dice, KIND_HEAVY + 1) : Dice_Roll(&dice, KIND_RUNNER);
+            while (SHOOTS(kind) && shooters == MOST_SHOOTERS);
+        }
+        else if (i == 0)
+            kind = sTypes[type].captain;
+        else if (i <= 2)
+            kind = sTypes[type].signature[Dice_Roll(&dice, 3)];
+        else
+            kind = sTypes[type].filler[Dice_Roll(&dice, 3)];
+
+        shooters += SHOOTS(kind);
+        MakeRival(&dice, &muster->rivals[i], bout, kind, i == 0,
+            i == 0 && muster->stop.danger == 3 && place != STOP_BIG ? strength * BLOOD_CAPTAIN / 100 : strength, type);
+    }
+
+    Tell_muster(muster);
+}
+
+CONST_DATA struct RoadWords gRoadWords = {
+    { MSG_TEAM_SCRATCH, MSG_TEAM_LONG_REACH, MSG_TEAM_IRON_WALL, MSG_TEAM_PACK, MSG_TEAM_KILLERS, MSG_TEAM_BOSS },
+    { MSG_PRIZE_NONE, MSG_PRIZE_RECRUIT, MSG_PRIZE_TRAINING, MSG_PRIZE_PACK, MSG_PRIZE_ELITE_PACK, MSG_PRIZE_CONSUMABLES },
+    { MSG_PRIZE_NONE, MSG_BOSS_COLLECTOR },
+    { MSG_PRIZE_NONE, MSG_BOSS_COLLECTOR_RULE },
+    { MSG_PRIZE_NONE, MSG_DEMAND_FIRST_BLOOD, MSG_DEMAND_LAST_BLOW, MSG_DEMAND_ALL_BLOOD },
+};

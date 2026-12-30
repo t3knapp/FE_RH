@@ -1,7 +1,8 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
-#include "roar.h"
+#include "run.h"
 #include "bm.h"
+#include "bmitem.h"
 #include "bmsave.h"
 #include "gamecontrol.h"
 #include "hardware.h"
@@ -13,6 +14,24 @@
 extern u8 run_start[], run_end[];
 
 SCRATCH_DATA u8 gWantedFight = 0;
+SCRATCH_DATA struct WantedRun gWantedRun = { 0 };
+
+void Day_Start(ProcPtr proc);
+
+/* A run that tests can start in the middle */
+static void SkipAhead(void)
+{
+    static CONST_DATA u8 team[3] = { PID_LORD, PID_ORSA, PID_KESH };
+    static CONST_DATA u8 items[3] = { ITEM_SWORD_STEEL, ITEM_AXE_STEEL, ITEM_SWORD_STEEL };
+    int i;
+
+    gRun.step = gWantedRun.step;
+    gRun.won = gWantedRun.won;
+    gRun.stop = gWantedRun.stop;
+
+    for (i = 0; i < 3; i++)
+        UnitAddItem(Team_Add(team[i], GetCharacterData(team[i])->defaultClass), MakeNewItem(items[i]));
+}
 
 static void NewRun(void)
 {
@@ -24,9 +43,22 @@ static void NewRun(void)
     gRecord.runs++;
     Record_Save();
 
-    gBout.fight = gWantedFight != 0 ? gWantedFight - 1 : FIGHT_FIRST;
+    if (gWantedFight != 0)
+    {
+        gBout.fight = gWantedFight - 1;
+        gPlaySt.chapterIndex = gFights[gBout.fight].arena;
+    }
+    else
+    {
+        gRun.seed = gWantedRun.seed != 0 ? gWantedRun.seed : GetGameClock() + gRecord.runs * 0x10001;
+        gRun.step = STEP_HOUSE;
+
+        if (gWantedRun.step != STEP_NONE)
+            SkipAhead();
+    }
+
     gWantedFight = 0;
-    gPlaySt.chapterIndex = gFights[gBout.fight].arena;
+    CpuFill16(0, &gWantedRun, sizeof(gWantedRun));
 
     Tell_run_begin(0);
 }
@@ -39,12 +71,20 @@ void Start_FromTitle(ProcPtr proc)
     if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))
     {
         ReadSuspendSave(SAVE_ID_SUSPEND);
-        Proc_Goto(proc, LGAMECTRL_RESUME);
-        return;
-    }
 
-    NewRun();
+        if (gRun.step == STEP_NONE || gRun.step == STEP_FIGHT)
+        {
+            Proc_Goto(proc, LGAMECTRL_RESUME);
+            return;
+        }
+    }
+    else
+        NewRun();
+
     Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
+
+    if (gRun.step != STEP_NONE)
+        Day_Start(proc); /* the arena waits for it */
 }
 
 /* The original story and its world map would come first otherwise. */
