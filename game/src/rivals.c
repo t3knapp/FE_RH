@@ -577,17 +577,37 @@ static void LookAround(struct Plan * best)
     BestAttack(gActiveUnit, best);
 }
 
+/* What the game decided by itself. It knows nothing about floors, so only an attack or a staff may end where it hurts. */
+static bool MindsTheFloor(void)
+{
+    bool acts = gAiDecision.actionPerformed;
+    int danger = Floor_Danger(
+        acts ? gAiDecision.xMove : gActiveUnit->xPos, acts ? gAiDecision.yMove : gActiveUnit->yPos);
+
+    return danger <= (acts && gAiDecision.actionId != AI_ACTION_NONE ? WorstDanger(gActiveUnit) : SafestDanger(gActiveUnit));
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
 
-    if (gPlaySt.faction != FACTION_RED || (gAiState.flags & AI_FLAG_BERSERKED))
+    if (gPlaySt.faction != FACTION_RED)
     {
         Old_AiDecideMain();
         return;
     }
 
-    if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
+    if (gAiState.flags & AI_FLAG_BERSERKED) /* against anyone, their own too */
+    {
+        Old_AiDecideMain();
+        ShowReach(gActiveUnit);
+
+        if (MindsTheFloor())
+            return;
+
+        LookAround(&plan);
+    }
+    else if (gActiveUnit->state & US_HAS_MOVED_AI) /* a trap stopped them, and they go on */
         LookAround(&plan);
     else
         PickNext(&plan);
@@ -604,9 +624,7 @@ void Rivals_Decide(void)
         Old_AiDecideMain();
         ShowReach(gActiveUnit);
 
-        /* but nothing about floors that fall away */
-        if (Floor_Danger(gAiDecision.actionPerformed ? gAiDecision.xMove : gActiveUnit->xPos,
-                gAiDecision.actionPerformed ? gAiDecision.yMove : gActiveUnit->yPos) <= WorstDanger(gActiveUnit))
+        if (MindsTheFloor())
             return;
     }
 
