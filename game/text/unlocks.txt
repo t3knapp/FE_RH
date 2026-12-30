@@ -98,9 +98,6 @@ Opened at
 ## UNLOCKED_POINTS
  points.
 
-## UNLOCKED_BY_CHALLENGE
-A challenge you met opened it.
-
 # The challenges, two lines each
 ## CHALLENGE_THREE_PASTS
 Win a fight with three pasts
