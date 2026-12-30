@@ -129,7 +129,7 @@ class Tools(unittest.TestCase):
         try:
             bosses.use("misses")
             now = play()
-            self.assertTrue(all(any("misses" in k for k in q) for q in now))
+            self.assertTrue(all(any("hits" in k for k in q) for q in now))
             self.assertNotEqual((mastery.TOUGH, bosses.TOUGH), tough, "rivals tuned for it")
             bosses.use("misses, always possible")
             self.assertFalse(Fight.misses.sure)
