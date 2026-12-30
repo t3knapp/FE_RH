@@ -136,6 +136,11 @@ class Pilot(Journey):
                 continue
             self.wait(4)
             shown = self.menu()
+            while shown[-1] not in ("Wait", "End"):  # a long menu takes the game a few frames to put together
+                self.wait(4)
+                if shown == self.menu():
+                    break
+                shown = self.menu()
             if "End" not in shown:
                 return shown
             self.press("B", 30)  # the first A came too soon, and picked nobody up

@@ -43,7 +43,7 @@ LATER = ("SWORDMASTER", "BERSERKER", "PALADIN", "GENERAL", "SNIPER", "SAGE", "RO
 # The simulator's rows for an ordinary rival and for a captain: health and attack by bout, and each bout's strength
 ORDINARY = ((20, 10), (20, 10), (20, 10), (22, 11), (24, 13), (26, 14), (28, 16), (30, 19), (30, 19))
 CAPTAIN = ((26, 13), (26, 13), (26, 13), (29, 15), (33, 16), (36, 18), (40, 20), (45, 23), (45, 23))
-STRENGTH = (50, 83, 144, 105, 138, 167, 122, 126, 160)
+STRENGTH = (50, 83, 144, 105, 133, 167, 126, 130, 160)
 SLACK = 1.12  # one die more or less for each, and rounding
 
 

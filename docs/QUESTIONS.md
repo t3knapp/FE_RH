@@ -430,6 +430,22 @@ The whole list is in [CROWDPLEASER.md](arena/CROWDPLEASER.md), "How it is built"
 
 ## Join 4
 
+The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their margins and blind spots.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How many whole runs should be won? | About 1 in 3, for a decent computer player. It wins @ALL@ | "Yeah 1/3 sounds okay for now" | Easy: the strengths below |
+| How strong are rivals on the road, now that nine bouts are played? | Bouts 4, 5 and 7 are easier: 105, 138 and 122 in place of 123, 148 and 133 | The computer player won only 65% of fourth bouts and 67% of seventh ones. The road should be near 95% | Easy, one number a bout |
+| How strong is the Collector's team? | 122 in place of 135 in the first circuit, 137 in place of 151 later | With fewer names the Collector was beaten only 62% of the time. The aim is about 80% | Easy, two numbers |
+| How well do rivals resist magic? | Two thirds as well as they turn aside steel. It was next to nothing | The playtest's casters hit for double | Easy, one number. Guards take less of it, so that a mage is still the answer to armor |
+| When does a hit cost the Crowdpleaser roar? | From a third of that fighter's health on. It was a fifth | This house won about 1 run in 20, and now @CROWD@. A quarter gave 5 of 24 and a third 8 of 24, before the other changes | Easy, one number |
+| Do pillars get stronger later? | Yes: 12, then 18, then 24, like the fire and the lion | Later on, 12 was hardly worth a turn | Easy, one number |
+| What does falling over the edge cost the Crowdpleaser? | A hit, and that person is out of this bout | There is no health to lose, and just putting them back would make the edge harmless | Easy |
+| And a team of Showmen? | They take 1 roar as the bout begins, never the last one | Roar is that house's life | Easy |
+| What became of everyone, on the page of freedom | One line for each of the 24 fighters and 14 beasts, one for each house's noble, and a shorter truth for the dead. All are Claude's words | B33 asks for one line each | Easy: `game/text/join4.txt`. Rewrite any you like |
+| The guide in the map's menu says other things in the Crowdpleaser's house | What roar is there, what things cost, and that nobody falls alone | The rules are different there | Easy: `game/text/crowdpleaser.txt` |
+| How does the computer player play a Warlord? | With three people. With two it won 1 run in 12 | The design says fewer people make the noble stronger. For this player that isn't enough to make up for them | Open. Worth a look when you play a Warlord alone |
+
 ## 5a Unlocks and challenges
 
 | Question | What we chose | Why | To change it |
