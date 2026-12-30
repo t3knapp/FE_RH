@@ -25,6 +25,9 @@ extern struct Crowd gCrowd;
 /* Changes the roar, within its limits. */
 void Crowd_Cheer(int change);
 
+/* Whether an encore can be bought now: enough roar, none yet this turn, and someone who has gone. */
+bool Crowd_SellsEncore(void);
+
 /* Shows how the crowd judged whoever of ours fell last, and keeps proc waiting meanwhile. Does nothing if
    nobody was judged since. After a strike this happens by itself. After any other harm, call it after
    Fighter_Falls. */

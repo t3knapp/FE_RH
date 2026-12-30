@@ -7,6 +7,7 @@
 #include "fontgrp.h"
 #include "hardware.h"
 #include "uiutils.h"
+#include "variables.h"
 
 #define UNDER_FORECAST 16 /* the row below the small forecast. The big one leaves no room */
 #define SECOND_WIDTH 16 /* as far as it can go without lying over whoever is aimed at */
@@ -16,6 +17,14 @@
 #define BLUE_GEM 0x811
 
 SCRATCH_DATA static struct Text sSecondText = { 0 };
+
+/* A rope around the feet: two tiles of 8 rows, eight dots a row with the leftmost lowest */
+static CONST_DATA u32 sRope[16] = {
+    0x00000000, 0xFFFFFF00, 0x444444F0, 0x000FF44F,
+    0x000FF44F, 0x444444F0, 0x4FFFFF00, 0x4F000000,
+    0x00000000, 0x00FFFFFF, 0x0F444444, 0xF44FF000,
+    0xF44FF000, 0x0F444444, 0x00FFFFF4, 0x000000F4,
+};
 
 void Old_PutUnitSpriteIconsOam(void);
 void Old_BattleForecast_Init(struct BattleForecastProc * proc);
@@ -37,6 +46,7 @@ static void PutMark(struct Unit * unit, int dx, int dy, const u16 * sprite, int 
 
 void Rules_PutMarks(void)
 {
+    s8 anyoneHeld = FALSE;
     int i;
 
     Old_PutUnitSpriteIconsOam();
@@ -58,7 +68,16 @@ void Rules_PutMarks(void)
 
         if (fighter->disarmed)
             PutMark(unit, 8, -4, sSilenceIconSprites[4], 0);
+
+        if (fighter->held)
+        {
+            PutMark(unit, 0, 9, gObject_16x8, HELD_TILE);
+            anyoneHeld = TRUE;
+        }
     }
+
+    if (anyoneHeld) /* each frame, because battles draw over it */
+        RegisterDataMove(sRope, OBJ_CHR_ADDR(HELD_TILE), sizeof(sRope));
 }
 
 void Rules_ForecastStarts(struct BattleForecastProc * proc)

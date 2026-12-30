@@ -1,0 +1,3 @@
+# The first real fight: where its pieces meet.
+listen fallen Crowd_ShowVerdict # whoever a pillar or a trap fells is judged like anyone else
+replace PlayerPhase_HandleAutoEnd Join1_EndTurnByItself

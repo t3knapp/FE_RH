@@ -34,7 +34,7 @@ class Joined(Floor, Crowd):
         for _ in range(1500):
             up = self.game.find_proc("ProcScr_Popup") != 0
             if up and not shown:
-                self.game.wait(8)
+                self.game.wait(24)  # until its words are there
                 said.append(self.game.message)
                 self.game.screenshot(f"join1_{said[-1].lower()}")
             shown = up

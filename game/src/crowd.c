@@ -208,14 +208,19 @@ static CONST_DATA struct SelectInfo sEncorePick = {
     .onCancel = Encore_LetGo,
 };
 
-static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)
+bool Crowd_SellsEncore(void)
 {
     ListWhoHasGone();
 
-    if (GetSelectTargetCount() == 0)
-        return MENU_NOTSHOWN;
+    return GetSelectTargetCount() != 0 && gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed;
+}
 
-    return gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed ? MENU_ENABLED : MENU_DISABLED;
+static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    if (Crowd_SellsEncore())
+        return MENU_ENABLED;
+
+    return GetSelectTargetCount() != 0 ? MENU_DISABLED : MENU_NOTSHOWN;
 }
 
 static u8 Encore_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
