@@ -241,6 +241,19 @@ static void DealCircuit(struct Stop * stops, int circuit)
     for (i = 0; i < STOPS; i++)
         stops[i].demand = DEMAND_FIRST_BLOOD + Dice_Roll(&dice, DEMAND_ALL_BLOOD);
 
+    /* One of each round is won with the captain. Never a blood bout, nor a run's first. Rolled last, so that the
+       rest of the road is as it was without them. */
+    for (i = first; i < ROAD_STOPS; i += FIRST_ROUND)
+    {
+        int place;
+
+        do
+            place = i + Dice_Roll(&dice, FIRST_ROUND);
+        while (place == blood);
+
+        stops[place].kind = BOUT_CAPTAIN;
+    }
+
     stops[STOP_BIG].arena = boss != NULL ? boss->arena : ARENA_TROPHY_HALL; /* no road leads there otherwise (B4) */
     stops[STOP_BIG].type = TEAM_BOSS;
     stops[STOP_BIG].danger = 3;
@@ -347,6 +360,9 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     /* Three at first, for a team of three. Danger adds one more, and blood a better captain too. */
     muster->count = bout < BOUTS_A_CIRCUIT ? 3 : 4;
     if (place != STOP_BIG && muster->stop.danger > 1)
+        muster->count++;
+
+    if (muster->stop.kind == BOUT_CAPTAIN) /* they don't all have to go down, so there is one more in the way */
         muster->count++;
 
     for (i = 0; i < muster->count; i++)

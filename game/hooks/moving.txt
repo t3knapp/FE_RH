@@ -1,0 +1,7 @@
+# The four arenas that move: src/moving.c. floor.c shows what they do, on rivals_done
+listen bout_begin Moving_BoutBegins 60 # once floor.c has forgotten the last bout
+listen floor_laid Moving_IsLaid
+listen blow Water_ChangesBlow
+listen trouble Water_SeesTrouble
+unit_command gLetOutCommand 21
+unit_command gPullInCommand 22

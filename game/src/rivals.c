@@ -4,6 +4,7 @@
 #include "fight.h"
 #include "charms.h"
 #include "trouble.h"
+#include "moving.h"
 #include "bmidoten.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -18,6 +19,8 @@
 #define UNBALANCING 100    /* even with nobody left to use it */
 #define IN_THE_OPEN 60     /* for each of ours who could reach them there */
 #define HURT_PERCENT 60    /* their own health counts less than ours */
+
+#define WADING 2 /* tiles that they walk further rather than end in the water */
 
 /* A set-up is worth going first for when it helps someone by this much. */
 #define WORTH_WAITING 100
@@ -62,6 +65,35 @@ s8 Rival_CanStopAt(struct Unit * rival, int x, int y)
     return gBmMapMovement[y][x] <= MAP_MOVEMENT_MAX && (there == 0 || there == (u8)rival->index);
 }
 
+/* The least danger there is among the tiles they can end their move on. With gBmMapMovement as ShowReach left it. */
+static int SafestDanger(struct Unit * rival)
+{
+    int x, y, danger, safest = DANGER_GONE;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+    {
+        for (x = 0; x < gBmMapSize.x; x++)
+        {
+            if (!Rival_CanStopAt(rival, x, y))
+                continue;
+
+            danger = Floor_Danger(x, y);
+
+            if (danger < safest)
+                safest = danger;
+        }
+    }
+
+    return safest;
+}
+
+/* Tiles that the floor changes next are the last resort, and one that falls away isn't even that, unless they can't
+   get off it: then it makes no difference. */
+static int WorstDanger(struct Unit * rival)
+{
+    return SafestDanger(rival) == DANGER_GONE ? DANGER_GONE : DANGER_HURTS;
+}
+
 /* The chance in percent that any of these strikes fells them. */
 static int ChanceToFell(int hit, int crit, int damage, int strikes, int health)
 {
@@ -85,6 +117,11 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
 
     if (Trouble_By(rival, TROUBLE_LURED) == NULL) /* they have only one thing in mind */
         Tell_errand(errand);
+
+    /* Only an attack is worth getting hurt for, or what they want above all: that is how the Collector is lured */
+    if (errand->found
+        && Floor_Danger(errand->x, errand->y) > (errand->first ? WorstDanger(rival) : SafestDanger(rival)))
+        errand->found = errand->first = FALSE;
 }
 
 /* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
@@ -207,10 +244,10 @@ static int GainForOthers(struct Unit * rival, int id, int x, int y)
     return most;
 }
 
-/* Puts the best attack on this target in best, if it beats what is there. Tiles that the floor changes next only
-   count when marked is TRUE, and what a set-up does for the others when withOthers is. With only, no other tile
-   counts at all. */
-static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 marked, bool8 withOthers,
+/* Puts the best attack on this target in best, if it beats what is there. Tiles more dangerous than danger don't
+   count, and what a set-up does for the others only when withOthers is TRUE. With only, no other tile counts at
+   all. */
+static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int danger, bool8 withOthers,
     const struct Errand * only)
 {
     struct Unit * target = GetUnit(id);
@@ -233,7 +270,7 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
             {
                 int worth, soon = SOONEST_SPARE;
 
-                if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
                     continue;
 
                 if (only != NULL && (x != only->x || y != only->y))
@@ -256,7 +293,8 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
                         soon = SOONEST_SETUP;
                 }
 
-                worth -= Danger(x, y) * IN_THE_OPEN + gBmMapMovement[y][x];
+                worth -= Danger(x, y) * (IN_THE_OPEN + (Floor_WillSoak(x, y) ? SOAKED_DAMAGE * HURT_PERCENT : 0))
+                    + gBmMapMovement[y][x];
 
                 if (best->target == 0 || worth > best->worth)
                 {
@@ -272,31 +310,30 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, bool8 m
     }
 }
 
-/* Standing on a marked tile is the last resort, whoever could be hit from there. */
 static void BestAttack(struct Unit * rival, struct Plan * best)
 {
     struct Errand errand;
-    int id;
-    bool8 marked;
+    int id, danger, worst;
 
     AskErrand(rival, &errand);
+    worst = WorstDanger(rival);
     best->target = 0;
     best->worth = 0;
     best->soon = SOONEST_SPARE;
 
-    for (marked = FALSE; marked <= TRUE && best->target == 0; marked++)
+    for (danger = DANGER_NONE; danger <= worst && best->target == 0; danger++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
-            WeighTarget(rival, id, best, marked, TRUE, errand.first ? &errand : NULL);
+            WeighTarget(rival, id, best, danger, TRUE, errand.first ? &errand : NULL);
     }
 }
 
-/* Whether they can attack the target from here, without standing on a marked tile. */
+/* Whether they can attack the target from here, without standing where the floor hurts next. */
 static bool8 CanAttackFrom(struct Unit * rival, struct Unit * target, int x, int y)
 {
     int slot;
 
-    if (!Rival_CanStopAt(rival, x, y) || IS_MARKED(x, y))
+    if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) != DANGER_NONE)
         return FALSE;
 
     for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
@@ -325,13 +362,13 @@ static void FillGains(struct Unit * rival)
             continue;
 
         now.target = then.target = 0;
-        WeighTarget(rival, id, &now, FALSE, FALSE, NULL);
+        WeighTarget(rival, id, &now, DANGER_NONE, FALSE, NULL);
 
         if (now.target == 0)
             continue;
 
         fighter->offBalance = TRUE;
-        WeighTarget(rival, id, &then, FALSE, FALSE, NULL);
+        WeighTarget(rival, id, &then, DANGER_NONE, FALSE, NULL);
         fighter->offBalance = FALSE;
 
         gain->more = then.worth - now.worth;
@@ -360,7 +397,7 @@ static int WalkFrom(int x, int y, struct Unit * goal)
     return steps <= MAP_MOVEMENT_EXTENDED ? steps : 200 + RECT_DISTANCE(x, y, goal->xPos, goal->yPos);
 }
 
-/* Toward the nearest of ours, but not onto a marked tile if there is any other. */
+/* Toward the nearest of ours, but not where the floor hurts if there is any other tile. */
 static void Walk(struct Unit * rival, struct Plan * plan)
 {
     struct Errand errand;
@@ -368,7 +405,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
     struct Unit * lured = Trouble_By(rival, TROUBLE_LURED);
     int id, x, y;
     int nearest = 0, best = 0;
-    bool8 marked;
+    int danger, worst;
 
     plan->x = rival->xPos;
     plan->y = rival->yPos;
@@ -405,7 +442,9 @@ static void Walk(struct Unit * rival, struct Plan * plan)
         return;
     }
 
-    for (marked = FALSE; marked <= TRUE && best == 0; marked++)
+    worst = WorstDanger(rival);
+
+    for (danger = DANGER_NONE; danger <= worst && best == 0; danger++)
     {
         for (y = 0; y < gBmMapSize.y; y++)
         {
@@ -413,10 +452,10 @@ static void Walk(struct Unit * rival, struct Plan * plan)
             {
                 int cost;
 
-                if (!Rival_CanStopAt(rival, x, y) || (!marked && IS_MARKED(x, y)))
+                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
                     continue;
 
-                cost = WalkFrom(x, y, goal) * 256 + gBmMapMovement[y][x] + 1;
+                cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;
 
                 if (best == 0 || cost < best)
                 {
@@ -518,7 +557,12 @@ void Rivals_Decide(void)
     {
         AiUpdateNoMoveFlag(gActiveUnit);
         Old_AiDecideMain();
-        return;
+        ShowReach(gActiveUnit);
+
+        /* but nothing about floors that fall away */
+        if (Floor_Danger(gAiDecision.actionPerformed ? gAiDecision.xMove : gActiveUnit->xPos,
+                gAiDecision.actionPerformed ? gAiDecision.yMove : gActiveUnit->yPos) <= WorstDanger(gActiveUnit))
+            return;
     }
 
     Walk(gActiveUnit, &plan);
