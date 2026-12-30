@@ -194,6 +194,15 @@ class WithChants(Challenges):
                 self.win(fight)
                 self.does(fight, "NOBODY_FELL", yes)
 
+    def test_b72_shields_up_not_when_the_edge_took_someone(self) -> None:
+        """The Crowdpleaser's people fall out of the bout, and nobody falls."""
+        fight = self.bout(2, "CROWDPLEASER")
+        fight.call("Bar_BoutBegins")
+        fight.call("Bar_FallsOut", fight.unit_address("orsa"))
+        fight.roar = 5
+        self.win(fight)
+        self.does(fight, "NOBODY_FELL", False)
+
     def test_b72_arm_me_the_last_blow_with_a_weapon_off_the_sand(self) -> None:
         for found, yes in ((True, True), (False, False)):
             with self.subTest(found):
@@ -221,6 +230,19 @@ class WithChants(Challenges):
                     fight.call("Crowd_Pay", 1)
                 self.win(fight)
                 self.does(fight, "NO_ROAR_SPENT", yes)
+
+    def test_b72_season_tickets_not_with_all_the_roar_in_one_spell(self) -> None:
+        fight = self.bout(2)
+        fight.roar = 5
+        fight.plain("kesh", item("LIGHT_IVALDI"))
+        fight.write(fight.unit_address("kesh") + 0x28, bytes([181] * 8))
+        fight.walk("kesh", *fight.unit("kesh").at)
+        fight.choose("All roar")
+        fight.press("A", 30)
+        fight.dice("hit")
+        fight.press("A", 30)
+        self.to_the_end(fight)
+        self.does(fight, "NO_ROAR_SPENT", False)
 
 
 class WithMercy(Challenges):

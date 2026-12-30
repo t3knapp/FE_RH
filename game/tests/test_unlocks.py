@@ -12,7 +12,7 @@ from resting import Page, Rest, all_rows, go_to, item, page, pick, too_long, wai
 from saving import COPIES, Record, bits, in_save
 from test_packs import NAMES, Offers, Packs
 
-from game import DEAD, STEPS, TITLE, Game, constant, symbol
+from game import DEAD, STEPS, TITLE, UNIT, Game, constant, symbol
 
 BAR = (3, 8, 14, 21, 29, 37, 45, 53, 62, 71, 80)  # points that open each step
 
@@ -44,6 +44,7 @@ SPECIAL = {
     **{"LAST_STANDING": ("ASH", "ARCHER"), "THREE_DEMANDS": ("LARK", "ENCHANTER")},
 }
 HOUSE_STEPS = {"The Beastmaster": 2, "The Standard Bearer": 5, "The Crowdpleaser": 9}
+AWAY = 1 << 3  # off the sand, but alive
 
 
 def after_step(step: int) -> int:
@@ -130,6 +131,37 @@ class TheBar(Unlocks):
         self.assertEqual((fight.known().points, fight.known().ended, fight.known().won), (12, 4, 0))
         self.leave_title(fight)
         self.assertEqual((fight.known().points, fight.known().ended), (12, 4), "once")
+
+    def ends(self, fight: BuildFight, points: int) -> None:
+        """The game says that it is lost, and the run is worth two"""
+        for _ in range(60):
+            if fight.message == "BOUT_LOST":
+                break
+            fight.press("A", 5)
+        self.assertEqual(fight.message, "BOUT_LOST")
+        self.leave_title(fight)
+        self.assertEqual((fight.known().points, fight.known().ended), (points + 2, 2))
+
+    def test_b71_a_lost_first_fight_counts_when_the_roar_was_all_they_had(self) -> None:
+        for won, felled in ((0, False), (4, True)):  # the last rival can go down with it
+            with self.subTest(won=won):
+                self.earlier(points=10)
+                fight = self.at("READY", won, house="CROWDPLEASER")
+                fight.wait_for_turn()
+                if felled:
+                    for unit in list(fight.units("red")):
+                        fight.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+                fight.write(fight.place("gCrowd"), b"\0")
+                fight.act("orsa", fight.unit("orsa").at)
+                self.ends(fight, 10)
+
+    def test_b71_a_lost_first_fight_counts_when_the_crowd_spared_everyone(self) -> None:
+        self.earlier(points=10)
+        fight = self.run_bout()
+        for who in ("lord", "orsa", "kesh"):
+            fight.write(fight.unit_address(who) + 12, struct.pack("<I", AWAY))
+        fight.call("Bout_NobodyLeft")  # the game does this when none of ours is there to be asked
+        self.ends(fight, 10)
 
     def test_b71_freedom_is_worth_two_beside_the_last_fight(self) -> None:
         self.earlier(points=10)
