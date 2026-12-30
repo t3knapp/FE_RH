@@ -84,8 +84,12 @@ def all_rows(game: Game) -> list[str]:
     rows = {}
     for _ in range(seen.count):
         rows[seen.at] = seen.row
-        game.press("D", 4)
-        seen = wait_page(game)
+        before = seen.at
+        for _ in range(10):  # a page that takes long to draw misses a short press
+            game.press("D", 4)
+            seen = wait_page(game)
+            if seen.at != before:
+                break
     return [rows[i] for i in sorted(rows)]
 
 

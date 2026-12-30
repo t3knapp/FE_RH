@@ -228,10 +228,10 @@ class Player:
                 self.game.wait(5)
             else:
                 return
+            self.game.wait(12)  # the game takes a few frames to put a long one together
             offered = self.game.menu()
-            if not offered:  # it is only just opening
-                self.game.wait(5)
-                continue
+            if not offered:
+                raise Oddity("a menu with nothing in it")
             liked = [c for c in LIKED if c in offered]
             command = self.dice.choice(liked if liked and self.dice.random() < 0.8 else offered)
             self.seen[command if command.isprintable() and command.isascii() else "another"] += 1

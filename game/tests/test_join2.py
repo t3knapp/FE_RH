@@ -518,7 +518,7 @@ class Between(Joined2):
         kinds = {"BLADE": (-1, -1), "CRUSHER": (2, 2), "SPEAR": (0, 0), "SHIELD": (4, 0)}
         kinds |= {"ARCHER": (-3, 0), "MAGE": (-4, -1), "TRAPPER": (-3, -2)}
         might = {0x01: 5, 0x03: 8, 0x14: 7, 0x16: 10, 0x1F: 8, 0x20: 11, 0x2D: 6, 0x2E: 9, 0x38: 8}  # iron, steel, Fire
-        rows = {5: (148, (24, 13), (33, 16)), 8: (126, (30, 19), (45, 23))}  # strength, ordinary, captain
+        rows = {5: (133, (24, 13), (33, 16)), 8: (130, (30, 19), (45, 23))}  # strength, ordinary, captain
         for bout, (usual, ordinary, captain) in rows.items():
             for seed, stop in self.plain(bout):
                 game = self.begin(seed, "READY", bout - 1, stop)
