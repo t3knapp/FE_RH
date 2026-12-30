@@ -2,9 +2,11 @@
 
    The game works a whole exchange out before it shows any of it. So the strikes are written down as they are
    worked out, and the other pieces hear of them once the screen has caught up. A practice battle, for the
-   forecast and for the rivals' choices, goes through the same code and leaves nothing behind. */
+   forecast and for the rivals' choices, goes through the same code and leaves nothing behind.
 
-#include "fight.h"
+   The game's own functions around this are explained where the decomp has them, in bmbattle.c. */
+
+#include "rules.h"
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
@@ -12,17 +14,81 @@
 #include "bmphase.h"
 #include "bmsave.h"
 #include "bmtrick.h"
+#include "uimenu.h"
 
-#define TWICE 4 /* this much faster strikes twice */
+#define TWICE 4             /* this much faster strikes twice */
+#define EASY_CRIT 30        /* more chance of a critical against someone off balance */
+#define MOST_CRIT 75        /* nobody gets a better chance than this for free */
+#define DISARMED_ATTACK 4   /* what a loose weapon costs */
 
 SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
 SCRATCH_DATA static u8 sStrikeCount = 0;
+SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
+SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
 SCRATCH_DATA static u8 sUnbalanced[2] = { 0 }; /* actor, target: off balance once the exchange is over */
 
 void Old_BattleApplyGameStateUpdates(void);
+u32 Old_ApplyUnitAction(ProcPtr proc);
+void Old_CpPerform_PerformAction(ProcPtr proc);
 
 #define IS_PRACTICE (gBattleStats.config & BATTLE_CONFIG_SIMULATE)
-#define IS_SOMEONE(bu) ((bu)->unit.index != 0) /* a wall that can be broken has no number */
+#define IS_SOMEONE(bu) (((bu)->unit.index & 0x3F) != 0) /* a wall that can be broken has no number */
+#define SIDE(bu) ((bu) == &gBattleTarget)
+
+/* One side's sums, for a fight and for the weapon lists alike. There, the other side is nobody. */
+void Rules_Sums(struct BattleUnit * bu, struct BattleUnit * other)
+{
+    ComputeBattleUnitDefense(bu, other);
+
+    bu->wTriangleDmgBonus = 0; /* the triangle is about aim and balance */
+    ComputeBattleUnitAttack(bu, other);
+
+    if (IS_SOMEONE(bu) && Fighter_Of(&bu->unit)->disarmed)
+    {
+        bu->battleAttack -= DISARMED_ATTACK;
+
+        if (bu->battleAttack < 0)
+            bu->battleAttack = 0;
+    }
+
+    bu->battleSpeed = bu->unit.spd;
+    bu->battleHitRate = bu->unit.skl * 2 + GetItemHit(bu->weapon) + bu->wTriangleHitBonus;
+    bu->battleAvoidRate = bu->battleSpeed * 2;
+    bu->battleCritRate = bu->unit.skl + GetItemCrit(bu->weapon);
+    bu->battleDodgeRate = 0;
+    bu->battleSilencerRate = 0;
+}
+
+/* The original's rules, and one of ours: nobody draws a bow with one good hand. */
+s8 Rules_CanUse(struct Unit * unit, int item)
+{
+    static CONST_DATA u32 locks[][2] = {
+        { IA_LOCK_1, CA_LOCK_1 }, { IA_LOCK_2, CA_LOCK_2 }, { IA_LOCK_4, CA_LOCK_4 },
+        { IA_LOCK_5, CA_LOCK_5 }, { IA_LOCK_6, CA_LOCK_6 }, { IA_LOCK_7, CA_LOCK_7 },
+    };
+    int i, traits = GetItemAttributes(item);
+
+    if (item == 0 || !(traits & IA_WEAPON))
+        return FALSE;
+
+    if (GetItemType(item) == ITYPE_BOW && (unit->index & 0x3F) != 0 && Fighter_Of(unit)->disarmed)
+        return FALSE;
+
+    for (i = 0; i < ARRAY_COUNT(locks); i++)
+        if ((traits & locks[i][0]) && !(UNIT_CATTRIBUTES(unit) & locks[i][1]))
+            return FALSE;
+
+    if (traits & IA_LOCK_3) /* a monster's own weapon asks for no rank */
+        return (UNIT_CATTRIBUTES(unit) & CA_LOCK_3) != 0;
+
+    if ((traits & IA_UNUSABLE) && !IsItemUnsealedForUnit(unit, item))
+        return FALSE;
+
+    if (unit->statusIndex == UNIT_STATUS_SILENCED && (traits & IA_MAGIC))
+        return FALSE;
+
+    return unit->ranks[GetItemType(item)] >= GetItemRequiredExp(item);
+}
 
 static s8 IsEnemyAt(struct BattleUnit * from, struct BattleUnit * to, int x, int y)
 {
@@ -66,21 +132,47 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
 {
     blow->from = from;
     blow->to = to;
-    blow->hit = from->battleEffectiveHitRate;
-    blow->damage = from->battleAttack - to->battleDefense;
-    blow->crit = from->battleEffectiveCritRate;
+    blow->hit = sBase[SIDE(from)].hit;
+    blow->damage = sBase[SIDE(from)].damage;
+    blow->crit = sBase[SIDE(from)].crit;
     blow->alwaysHits = FALSE;
     blow->paidCrit = FALSE;
     blow->halved = FALSE;
 
     if (IS_SOMEONE(to))
-        Tell_blow(blow);
+    {
+        struct Fighter * fighter = Fighter_Of(&to->unit);
 
-    if (blow->alwaysHits)
+        blow->alwaysHits = fighter->offBalance || fighter->held;
+        blow->halved = fighter->braced;
+
+        if (fighter->offBalance)
+            blow->crit += EASY_CRIT;
+
+        Tell_blow(blow);
+    }
+
+    if (blow->alwaysHits || blow->hit > 100)
         blow->hit = 100;
+
+    if (blow->hit < 0)
+        blow->hit = 0;
+
+    if (blow->crit > MOST_CRIT && !blow->paidCrit)
+        blow->crit = MOST_CRIT;
+
+    if (blow->crit < 0)
+        blow->crit = 0;
 
     if (blow->damage < 0)
         blow->damage = 0;
+}
+
+static int DamageOf(struct Blow * blow, s8 crit)
+{
+    int damage = crit ? blow->damage * 2 : blow->damage;
+
+    return blow->halved ? (damage + 1) / 2 : damage;
 }
 
 static void Strike(struct BattleUnit * from, struct BattleUnit * to)
@@ -95,6 +187,12 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
 
     if (from == &gBattleTarget)
         gBattleHitIterator->info |= BATTLE_HIT_INFO_RETALIATION;
+    else if (++gSecondStrike.count == 2)
+    {
+        gSecondStrike.damage = DamageOf(&blow, FALSE);
+        gSecondStrike.hit = blow.hit;
+        gSecondStrike.crit = blow.crit;
+    }
 
     gBattleStats.damage = 0;
     landed = blow.alwaysHits || BattleRoll2RN(blow.hit, TRUE);
@@ -102,7 +200,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     if (landed)
     {
         crit = blow.crit >= 100 || BattleRoll1RN(blow.crit, FALSE);
-        gBattleStats.damage = crit ? blow.damage * 3 : blow.damage;
+        gBattleStats.damage = DamageOf(&blow, crit);
 
         if (gBattleStats.damage > BATTLE_MAX_DAMAGE)
             gBattleStats.damage = BATTLE_MAX_DAMAGE;
@@ -119,6 +217,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     }
 
     BattleGenerateHitEffects(from, to);
+    from->wexpMultiplier = 0; /* practice comes from our own rules */
 
     if (landed && IS_SOMEONE(to))
     {
@@ -128,7 +227,7 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         fighter->braced = FALSE;
 
         if (!IS_PRACTICE && unbalances)
-            sUnbalanced[to == &gBattleTarget] = TRUE;
+            sUnbalanced[SIDE(to)] = TRUE;
     }
 
     if (!IS_PRACTICE && IS_SOMEONE(to))
@@ -195,13 +294,22 @@ s8 Rules_StrikesTwice(struct BattleUnit ** from, struct BattleUnit ** to)
     return gBattleActor.battleSpeed - gBattleTarget.battleSpeed >= TWICE;
 }
 
+static void Remember(struct BattleUnit * from, struct BattleUnit * to)
+{
+    struct Base * base = &sBase[SIDE(from)];
+
+    base->hit = from->battleEffectiveHitRate;
+    base->damage = from->battleAttack - to->battleDefense;
+    base->crit = from->battleEffectiveCritRate;
+}
+
 /* Put the numbers of the next strike where the forecast and the battle screen look for them. */
 static void Show(struct BattleUnit * from, struct BattleUnit * to)
 {
     struct Blow blow;
 
     Weigh(&blow, from, to);
-    from->battleAttack = to->battleDefense + blow.damage;
+    from->battleAttack = to->battleDefense + DamageOf(&blow, FALSE);
     from->battleEffectiveHitRate = blow.hit;
     from->battleEffectiveCritRate = blow.crit;
 }
@@ -213,6 +321,7 @@ static void AllStrikes(void)
 
     ClearBattleHits();
     gBattleHitIterator->info |= BATTLE_HIT_INFO_BEGIN;
+    gSecondStrike.count = 0;
 
     if (Attack(&gBattleActor, &gBattleTarget, 0))
     {
@@ -260,6 +369,14 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     actorNow->offBalance = FALSE;
     actorNow->braced = FALSE;
 
+    if (targetNow != NULL && (targetNow->hasHitBack || targetNow->offBalance))
+    {
+        gBattleTarget.weapon = 0;
+        gBattleTarget.canCounter = FALSE; /* or the game takes the weapon from them for good */
+    }
+
+    Remember(&gBattleActor, &gBattleTarget);
+    Remember(&gBattleTarget, &gBattleActor);
     Show(&gBattleActor, &gBattleTarget);
     Show(&gBattleTarget, &gBattleActor);
     AllStrikes();
@@ -270,6 +387,53 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
         if (targetNow != NULL)
             *targetNow = targetBefore;
     }
+}
+
+/* The game's experience. Levels come from winning a bout. */
+void Rules_NoLessons(void)
+{
+}
+
+/* How many strikes the forecast shows for one attack. */
+void Rules_CountStrikes(struct BattleUnit * bu, u8 * strikes, int * uses)
+{
+    int count = SIDE(bu) == 0 && (bu->weaponAttributes & IA_BRAVE) ? 2 : 1;
+
+    while (count-- > 0 && *uses > 0)
+    {
+        *strikes += 1;
+        *uses -= 1;
+    }
+}
+
+/* Wait has become Brace. After an attack there is nothing left to brace with. */
+u8 Rules_Brace(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    gActionData.unitActionType = UNIT_ACTION_WAIT;
+
+    if (!(gActiveUnit->state & US_CANTOING))
+        Fighter_Of(gActiveUnit)->braced = TRUE;
+
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+}
+
+u32 Rules_Act(ProcPtr proc)
+{
+    struct Fighter * fighter = Fighter_Of(GetUnit(gActionData.subjectIndex));
+
+    fighter->offBalance = FALSE;
+
+    if (gActionData.unitActionType != UNIT_ACTION_WAIT)
+        fighter->braced = FALSE;
+
+    return Old_ApplyUnitAction(proc);
+}
+
+/* Rivals who only walk don't come by Rules_Act. Whether they brace is up to whoever plans for them. */
+void Rules_RivalActs(ProcPtr proc)
+{
+    Fighter_Of(gActiveUnit)->offBalance = FALSE;
+    Old_CpPerform_PerformAction(proc);
 }
 
 /* The screen has shown the exchange, and the units have their new health. */
@@ -302,15 +466,11 @@ void Fighter_Falls(struct Unit * unit, struct Unit * by, int how)
     fall.spared = FALSE;
     Tell_fall(&fall);
 
+    /* they keep 0 health: the game puts anyone with more back on the sand after their own attack */
     if (fall.spared)
-    {
-        unit->curHP = 1; /* with none, the game takes them for dead */
         unit->state |= US_HIDDEN | US_NOT_DEPLOYED;
-    }
     else
-    {
         UnitKill(unit);
-    }
 }
 
 void Rules_FellInBattle(struct Unit * unit, struct Unit * by)
