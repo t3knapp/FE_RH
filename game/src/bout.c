@@ -5,6 +5,8 @@
 #include "bosses.h"
 #include "gear.h"
 #include "crowdpleaser.h"
+#include "fixes5.h"
+#include "teams.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -235,7 +237,7 @@ void Bout_NobodyLeft(void)
 
 #define TIP(msg) \
     TUTORIALTEXTBOXSTART \
-    SVAL(EVT_SLOT_B, 0xffffffff) \
+    ASMC(Words_FindRoom) \
     TEXTSHOW(msg) \
     TEXTEND \
     REMA
@@ -294,6 +296,7 @@ static CONST_DATA EventListScr Scene_Lost[] = {
 };
 
 static CONST_DATA EventListScr Scene_FirstTurn[] = {
+    ASMC(Teams_GiantBegins)
     ASMC(Noble_PicksWeapon)
     ENDA
 };

@@ -93,6 +93,12 @@ def all_rows(game: Game) -> list[str]:
     return [rows[i] for i in sorted(rows)]
 
 
+def say_yes(game: Game) -> None:
+    """To the question whether they are sure, which follows on a choice for the whole run"""
+    wait_page(game, "Sure?")
+    game.press("A", 10)
+
+
 def wait_past(game: Game, step: str) -> None:
     """Waits until the day has gone on from this step to a later one."""
     for _ in range(80):

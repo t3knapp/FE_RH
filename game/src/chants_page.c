@@ -88,7 +88,12 @@ SCRATCH_DATA static u8 sFirstOffers[FIRST_OFFERS] = { 0 };
 
 static int First_Count(void)
 {
-    return FIRST_OFFERS;
+    int count = 0;
+
+    while (count < FIRST_OFFERS && sFirstOffers[count] != CHANT_NONE)
+        count++;
+
+    return count;
 }
 
 static void First_Row(int row)
@@ -101,11 +106,21 @@ static void First_About(int row)
     SayChantAbout(sFirstOffers[row]);
 }
 
-static int First_Pick(ProcPtr proc, int row)
+static void First_Learn(int row)
 {
     Chant_Learn(sFirstOffers[row], 0);
     Run_Save(); /* in the first run no step of the day ends here */
-    return PAGE_CLOSES;
+}
+
+static int First_Pick(ProcPtr proc, int row)
+{
+    Page_AskAgain(proc, First_About, First_Learn, row);
+    return PAGE_STAYS;
+}
+
+static bool First_IsOver(void)
+{
+    return Chant_Count() != 0;
 }
 
 static CONST_DATA struct Page sPageFirst = {
@@ -114,6 +129,7 @@ static CONST_DATA struct Page sPageFirst = {
     .row = First_Row,
     .about = First_About,
     .pick = First_Pick,
+    .isOver = First_IsOver,
 };
 
 /* Before anyone has swung a sword the first run has enough to pick, so there it comes after fight 1. */
@@ -137,8 +153,14 @@ void Start_Chant(ProcPtr proc)
 
     for (i = 0; i < FIRST_OFFERS; i++)
     {
-        int which = Dice_Roll(&dice, count);
+        int which;
 
+        sFirstOffers[i] = CHANT_NONE;
+
+        if (count == 0) /* rather two to pick from than one of them twice */
+            continue;
+
+        which = Dice_Roll(&dice, count);
         sFirstOffers[i] = left[which];
         left[which] = left[--count];
     }

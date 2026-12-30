@@ -15,6 +15,8 @@ struct SecondStrike
 
 extern struct SecondStrike gSecondStrike;
 
+int Rules_TheirStrikes(void); /* of whoever is aimed at in the forecast, when it is their turn */
+
 /* The best chance of a critical that this one can have without paying (B87) */
 int Crit_Most(struct Unit * unit);
 

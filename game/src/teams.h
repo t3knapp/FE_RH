@@ -18,6 +18,8 @@ const struct Hero * Team_HeroOf(struct Unit * unit);
 /* What else to say in place of a message about the captain, for Words_GetInBuffer */
 int Team_Words(int message);
 
+int Teams_BarsBehind(struct Unit * unit); /* the Giant has more than one health bar: how many come after this one */
+void Teams_GiantBegins(ProcPtr proc);
 bool Teams_AreShowmen(void); /* the crowd likes them: 1 roar less to begin with */
 
 #endif

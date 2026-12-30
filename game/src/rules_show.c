@@ -5,6 +5,7 @@
 #include "consumables.h"
 #include "crowd.h"
 #include "loot.h"
+#include "teams.h"
 #include "trouble.h"
 #include "bksel.h"
 #include "bmmap.h"
@@ -17,6 +18,7 @@
 
 #define UNDER_FORECAST 16 /* the row below the small forecast. The big one leaves no room */
 #define A_LINE_STAYS 90   /* frames */
+#define MOST_LINES 4
 #define SECOND_WIDTH 16 /* as far as it can go without lying over whoever is aimed at */
 
 /* The game's own pictures stand in for ours. docs/ART.md */
@@ -168,78 +170,101 @@ static s8 SecondStrikeDiffers(void)
             || gSecondStrike.crit != gBattleActor.battleEffectiveCritRate);
 }
 
-static void PutSecondStrike(int column)
+static void PutSecondStrike(void)
 {
-    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
-
-    ClearText(&sSecondText);
     Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, "2nd");
     Text_InsertDrawNumberOrBlank(&sSecondText, 32, TEXT_COLOR_SYSTEM_BLUE, gSecondStrike.damage);
     Text_InsertDrawNumberOrBlank(&sSecondText, 60, TEXT_COLOR_SYSTEM_BLUE, gSecondStrike.hit);
     Text_InsertDrawString(&sSecondText, 68, TEXT_COLOR_SYSTEM_GOLD, "%");
     Text_InsertDrawString(&sSecondText, 80, TEXT_COLOR_SYSTEM_GOLD, "Crit");
     Text_InsertDrawNumberOrBlank(&sSecondText, 104, TEXT_COLOR_SYSTEM_BLUE, gSecondStrike.crit);
-    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
 /* A halved hit looks like a weak one, so say why. */
-static void PutBraced(int column)
+static void PutBraced(void)
 {
     s8 twice = gSecondStrike.count >= 2;
 
-    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
-
-    ClearText(&sSecondText);
     Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, GetStringFromIndex(twice ? MSG_BRACED_HALF_THEN : MSG_BRACED_HALF));
 
     if (twice)
         Text_InsertDrawNumberOrBlank(&sSecondText, 104, TEXT_COLOR_SYSTEM_BLUE, gSecondStrike.damage);
-
-    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
 /* The forecast shows two dashes for them. */
-static void PutOffBalance(int column)
+static void PutOffBalance(void)
 {
-    DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
-
-    ClearText(&sSecondText);
     Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD, GetStringFromIndex(MSG_OFF_BALANCE_FORECAST));
-    PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
 }
 
-static bool HitsSomeoneOffBalance(void)
+/* In our turn they hit back once, and that is all the numbers above say */
+static void PutTheirTurn(void)
 {
-    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->offBalance;
+    Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD,
+        GetStringFromIndex(Rules_TheirStrikes() > 2 ? MSG_THEIR_TURN_4 : MSG_THEIR_TURN_2));
 }
 
-static bool HitsSomeoneBraced(void)
+static void PutBars(void)
 {
-    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0 && Fighter_Of(&gBattleTarget.unit)->braced;
+    Text_InsertDrawString(&sSecondText, 0, TEXT_COLOR_SYSTEM_GOLD,
+        GetStringFromIndex(Teams_BarsBehind(&gBattleTarget.unit) > 1 ? MSG_BARS_LEFT_2 : MSG_BARS_LEFT_1));
+}
+
+static bool AimsAtSomeone(void)
+{
+    return gBattleActor.weapon != 0 && gBattleTarget.unit.index != 0;
+}
+
+/* Everything there is to say under the forecast. How many lines */
+static int FindLines(void (**lines)(void))
+{
+    int count = 0;
+
+    if (AimsAtSomeone() && Fighter_Of(&gBattleTarget.unit)->braced)
+        lines[count++] = PutBraced;
+    else
+    {
+        if (SecondStrikeDiffers())
+            lines[count++] = PutSecondStrike;
+        if (AimsAtSomeone() && Fighter_Of(&gBattleTarget.unit)->offBalance)
+            lines[count++] = PutOffBalance;
+    }
+
+    if (AimsAtSomeone() && UNIT_FACTION(&gBattleTarget.unit) == FACTION_RED && Rules_TheirStrikes() > 1)
+        lines[count++] = PutTheirTurn;
+    if (AimsAtSomeone() && Teams_BarsBehind(&gBattleTarget.unit) != 0)
+        lines[count++] = PutBars;
+
+    return count;
 }
 
 void Rules_ForecastShows(struct BattleForecastProc * proc)
 {
     int column = proc->side < 0 ? 0 : 30 - SECOND_WIDTH;
-    bool both;
+    void (*lines[MOST_LINES])(void);
+    int count;
 
     Old_BattleForecast_LoopDisplay(proc);
 
-    both = HitsSomeoneOffBalance() && SecondStrikeDiffers();
+    if (proc->frameKind != 1)
+        return;
 
-    /* it counts from 0 each time it draws new numbers. Two things to say take turns on the one line */
-    if (proc->frameKind != 1 || (proc->unk_2C > 1 && !(both && proc->unk_2C % A_LINE_STAYS == 0)))
+    count = FindLines(lines);
+
+    /* it counts from 0 each time it draws new numbers. Several things to say take turns on the one line */
+    if (proc->unk_2C > 1 && !(count > 1 && proc->unk_2C % A_LINE_STAYS == 0))
         return;
 
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
     TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, column, UNDER_FORECAST), SECOND_WIDTH - 1, 3, 0);
 
-    if (HitsSomeoneBraced())
-        PutBraced(column);
-    else if (SecondStrikeDiffers() && !(both && proc->unk_2C / A_LINE_STAYS % 2 == 1))
-        PutSecondStrike(column);
-    else if (HitsSomeoneOffBalance())
-        PutOffBalance(column);
+    if (count != 0)
+    {
+        DrawUiFrame2(column, UNDER_FORECAST, SECOND_WIDTH, 4, 0);
+        ClearText(&sSecondText);
+        lines[proc->unk_2C / A_LINE_STAYS % count]();
+        PutText(&sSecondText, TILEMAP_LOCATED(gBG0TilemapBuffer, column + 1, UNDER_FORECAST + 1));
+    }
 
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }

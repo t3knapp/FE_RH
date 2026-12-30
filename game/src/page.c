@@ -21,6 +21,7 @@
 
 #define ROWS 5
 #define ABOUT_LINES 2
+#define SLOW_FRAMES 60
 #define TALL_LINES 3
 #define SIDE_LINES 5
 
@@ -79,6 +80,7 @@ struct PageProc
     /* 00 */ PROC_HEADER;
     /* 2C */ const struct Page * page;
     /* 30 */ int at, top;
+    /* 38 */ int wait; /* frames until it takes a button */
 };
 
 /* ---------------------------------------------------------------- saying things */
@@ -226,10 +228,13 @@ static void MixRed(void)
     EnablePaletteSync();
 }
 
-/* Text gets its colors from its tiles */
+/* Text gets its colors from its tiles. The usual ones are only sure to be there once words are drawn */
 static void PaintRed(void)
 {
     int line, i;
+
+    if (sRedLines != 0)
+        MixRed();
 
     for (line = 0; line < LINES; line++)
         if (sRedLines & (1 << line))
@@ -256,7 +261,6 @@ static void SetUpScreen(void)
     LoadObjUIGfx();
     LoadIconPalettes(4);
     UnpackUiVArrowGfx(ARROW_TILE, ARROW_COLORS);
-    MixRed();
 }
 
 static void MakeTexts(void)
@@ -363,6 +367,7 @@ static void Page_Begins(struct PageProc * proc)
 {
     proc->at = sStartAt;
     proc->top = 0;
+    proc->wait = proc->page->slow ? SLOW_FRAMES : 0;
     sStartAt = 0;
 
     if (IsOnPage(proc))
@@ -416,6 +421,12 @@ static void Move(struct PageProc * proc, int by)
 static void Page_Waits(struct PageProc * proc)
 {
     int answer;
+
+    if (proc->wait != 0)
+    {
+        proc->wait--;
+        return;
+    }
 
     gPageSeen.ready = TRUE;
     DisplayUiHand(12, (LIST_TOP + 1 + (proc->at - proc->top) * 2) * 8);

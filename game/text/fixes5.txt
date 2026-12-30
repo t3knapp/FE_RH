@@ -1,0 +1,38 @@
+# What the last playtest of version 1 found: src/fixes5.c and those it names
+
+# Before the very first run. Each fits on one line of the list
+## WELCOME_TITLE
+Before you begin
+## WELCOME_1
+Gladiator, win 9 bouts to go free.
+## WELCOME_2
+Each bout says who you must beat.
+## WELCOME_3
+Your fallen live at roar 5 and up.
+## WELCOME_4
+The rules: A on the sand, Guide.
+## WELCOME_5
+Options there skips battle scenes.
+
+## ASK_TITLE
+For the whole run. Sure?
+## ASK_YES
+Yes
+## ASK_NO
+No, look again
+
+# Under the forecast
+## THEIR_TURN_2
+On their turn: 2 hits
+## THEIR_TURN_4
+On their turn: 4 hits
+## BARS_LEFT_1
+Then 1 more health bar
+## BARS_LEFT_2
+Then 2 more health bars
+
+# The Giant, on the road and as their bout begins
+## ROAD_GIANT
+Giant, 3 bars
+## GIANT_BEGINS
+ has three health bars!

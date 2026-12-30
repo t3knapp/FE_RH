@@ -1,6 +1,7 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "fixes5.h"
 #include "bosses.h"
 #include "beasts.h"
 #include "teams.h"
@@ -14,6 +15,7 @@
 #include "bmio.h"
 #include "bmitem.h"
 #include "bmudisp.h"
+#include "ctc.h"
 #include "fontgrp.h"
 #include "functions.h"
 #include "hardware.h"
@@ -32,6 +34,7 @@ RUN_DATA u8 gSparedCount = 0;
 /* Who kneels. They are off the sand already, so what the choice needs is kept here. */
 struct Kneeling
 {
+    u8 isSeen; /* the choice is on the screen, and so are they */
     u8 waits; /* for the player's answer */
     u8 person;
     u8 job;
@@ -133,17 +136,35 @@ static CONST_DATA struct MenuDef sThumb = {
     .onHelpBox = MenuStdHelpBox,
 };
 
+#define THEIR_COLORS 0xD000 /* of figures on the map */
+#define CHOICE_HIGH 6 /* tiles */
+#define DRAWN_LAST 13 /* the marks are drawn too late in a frame for any other group of figures */
+
+/* Off the sand or not: the crowd looks at them */
+void Captain_PutKneeling(void * nothing)
+{
+    if (sKneeling.isSeen)
+        PutUnitSpriteForClassId(DRAWN_LAST, sKneeling.x * 16 - gBmSt.camera.x, sKneeling.y * 16 - gBmSt.camera.y,
+            THEIR_COLORS | OAM2_LAYER(2), sKneeling.job);
+}
+
 static void Kneel_Ask(ProcPtr proc)
 {
+    struct MenuRect rect = sThumb.rect;
+
+    sKneeling.isSeen = TRUE;
+    Menu_FindRoom(&rect, CHOICE_HIGH, sKneeling.x, sKneeling.y);
+
     LoadUiFrameGraphics();
     ResetTextFont();
     ClearBg0Bg1();
     StartSubtitleHelp(proc, GetStringFromIndex(Twin_Is(sKneeling.person) ? MSG_TWINS_KNEEL : MSG_CAPTAIN_KNEELS));
-    StartMenu(&sThumb, proc);
+    StartMenuAt(&sThumb, rect, proc);
 }
 
 static void Kneel_Answered(ProcPtr proc)
 {
+    sKneeling.isSeen = FALSE;
     EndSubtitleHelp();
     ClearBg0Bg1();
 }
@@ -198,6 +219,7 @@ void Captain_Asks(ProcPtr proc)
 
 void Captain_BoutBegins(void)
 {
+    sKneeling.isSeen = FALSE;
     sKneeling.waits = 0;
 }
 

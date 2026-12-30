@@ -18,6 +18,7 @@ void Old_RestartBattleMap(void);
 #define LEFT 104
 #define TOP 0
 #define ABOVE_FIGHTERS 1 /* they are on layer 2, and one on the top row would cover the number */
+#define IN_FRONT 0       /* as the cursor's frame is, which would cover it when it lies on the top row */
 
 /* Where the original keeps drawings of weather, which no arena has. It asks for 4 tiles in 2 rows. */
 #define TILE 0x18
@@ -26,9 +27,10 @@ void Old_RestartBattleMap(void);
 
 #define HAND_TILE 6
 
-/* The Favorite's, half as wide. The game leaves those tiles alone while the map is up */
+/* The Favorite's, half as wide, on tiles that nothing uses: a corner of the first four rows. From 0x300 on they are
+   those of faces in menus */
 #define THEIR_LEFT (LEFT + WIDE * 8)
-#define THEIR_TILE 0x308
+#define THEIR_TILE 0x5E
 #define THEIR_WIDE 2
 
 /* Colors of the game's palette for small things on the map */
@@ -151,7 +153,7 @@ static void DrawTheirs(int roar)
         Digit(sTheirTiles, THEIR_WIDE, 5, roar);
 }
 
-static void PutTheirs(void)
+static void PutTheirs(int layer)
 {
     if (gFavorite.unit == 0)
         return;
@@ -164,20 +166,28 @@ static void PutTheirs(void)
 
     RegisterDataMove(sTheirTiles, OBJ_CHR_ADDR(THEIR_TILE), THEIR_WIDE * CHR_SIZE);
     RegisterDataMove((u8 *) sTheirTiles + THEIR_WIDE * CHR_SIZE, OBJ_CHR_ADDR(THEIR_TILE + 0x20), THEIR_WIDE * CHR_SIZE);
-    CallARM_PushToSecondaryOAM(THEIR_LEFT, TOP, sSquare, OAM2_CHR(THEIR_TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
+    CallARM_PushToSecondaryOAM(THEIR_LEFT, TOP, sSquare, OAM2_CHR(THEIR_TILE) | OAM2_LAYER(layer));
 }
 
 /* A window of the game's lies over some of the plate. Half a plate would look like part of the window. */
 static bool IsCovered(void)
 {
-    int x, y;
+    int x, y, wide = gFavorite.unit != 0 ? WIDE + THEIR_WIDE : WIDE;
 
     for (y = TOP / 8; y < TOP / 8 + 2; y++)
-        for (x = LEFT / 8; x < LEFT / 8 + WIDE; x++)
+        for (x = LEFT / 8; x < LEFT / 8 + wide; x++)
             if (gBG0TilemapBuffer[y * 0x20 + x] != 0 || gBG1TilemapBuffer[y * 0x20 + x] != 0)
                 return TRUE;
 
     return FALSE;
+}
+
+static void PutPlates(int y, int layer)
+{
+    if (!sHasHeart)
+        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(layer));
+    CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(layer));
+    PutTheirs(layer);
 }
 
 static void Meter_Show(ProcPtr proc)
@@ -205,10 +215,9 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove(sTiles, OBJ_CHR_ADDR(TILE), ROW);
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
-    if (!sHasHeart)
-        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sSquare, OAM2_CHR(HAND_TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
-    CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(ABOVE_FIGHTERS));
-    PutTheirs();
+    if (gBmSt.playerCursor.y * 16 - gBmSt.camera.y <= 16)
+        PutPlates(y, IN_FRONT);
+    PutPlates(y, ABOVE_FIGHTERS);
 }
 
 static CONST_DATA struct ProcCmd sProc_Meter[] = {
@@ -224,7 +233,7 @@ static void Meter_Start(void)
     sShown = 0;
     sTheirShown = 0;
     sHop = 0;
-    Proc_Start(sProc_Meter, PROC_TREE_4);
+    Proc_Start(sProc_Meter, PROC_TREE_3); /* before the fighters are put, or they shine through where the hand is empty */
     Tell_map_starts(0);
 }
 

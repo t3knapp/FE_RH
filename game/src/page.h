@@ -21,6 +21,7 @@ struct Page
     int (*pick)(ProcPtr proc, int row); /* A. May open another page on proc, and this one waits for it */
     int (*back)(ProcPtr proc); /* B. NULL if there is no way back */
     bool (*isOver)(void);      /* asked after each pick: TRUE closes it. May be NULL */
+    u8 slow;   /* TRUE to be read first: for a while it takes no button */
 };
 
 /* What pick and back answer */
@@ -42,6 +43,10 @@ void Page_StartAt(int row);
 void Page_GoTo(int row);
 
 int Page_CloseAlways(ProcPtr proc);
+
+/* Call it in pick, and answer PAGE_STAYS: "Is that what you want?" on a small page over this one, with about(row) under it.
+   yes(row) is called if so. The page below closes with its own isOver. */
+void Page_AskAgain(ProcPtr proc, void (*about)(int row), void (*yes)(int row), int row);
 
 /* From a menu over the map: the arena goes dark, open opens a page on proc, and once it is closed the map is back.
    Answer the menu with what this answers. */

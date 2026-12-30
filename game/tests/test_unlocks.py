@@ -8,7 +8,7 @@ from unittest import mock
 
 from building import CHANTS, BuildFight, BuildTest, person_of
 from fighting import Fight
-from resting import Page, Rest, all_rows, go_to, item, page, pick, too_long, wait_page
+from resting import Page, Rest, all_rows, go_to, item, page, pick, say_yes, too_long, wait_page
 from saving import COPIES, Record, bits, in_save
 from test_packs import NAMES, Offers, Packs
 
@@ -587,6 +587,7 @@ class FirstRun(Unlocks):
         rows = all_rows(self.found(fight, "Chant"))
         self.assertEqual(len(rows), 3)
         fight.press("A", 20)
+        say_yes(fight)
         self.assertNotIn("Chant", wait_page(fight).title)
         self.assertNotEqual(fight.read(fight.place("gChants"), 1), b"\0")
 

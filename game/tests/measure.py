@@ -401,7 +401,9 @@ class Days:
 
     def on(self, seen: Page) -> None:
         game, dice, title = self.game, self.dice, seen.title
-        if title.startswith("Take up to two"):
+        if title.endswith("Sure?"):
+            self.pick(seen, 0)
+        elif title.startswith("Take up to two"):
             taken = game.read(game.place("gOffers") + 7, 1)[0]
             self.pick(seen, 5 if taken == 2 else dice.randrange(5) if taken == 0 else (seen.at + 1) % 5)
         elif title.startswith("Time for one"):

@@ -364,6 +364,7 @@ static CONST_DATA struct Page sPageNews = {
     .about = News_About,
     .pick = News_Pick,
     .back = News_Back,
+    .slow = TRUE,
 };
 
 void Unlocks_TellNews(ProcPtr proc)

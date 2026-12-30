@@ -473,15 +473,18 @@ int Gear_RollWeapon(int tier, struct Unit * unit, const u16 * taken, int count)
     return Roll(tier, &wish);
 }
 
+/* Never one of those that are taken: 0 if there is nothing else */
 int Gear_RollStock(int tier, const u16 * taken, int count)
 {
     struct Wish wish;
+    int item;
 
     wish.unit = NULL;
     wish.taken = taken;
     wish.count = count;
     wish.noBasics = TRUE;
-    return Roll(tier, &wish);
+    item = Roll(tier, &wish);
+    return IsTaken(ITEM_INDEX(item), taken, count) ? 0 : item;
 }
 
 /* ---------------------------------------------------------------- nobody goes in bare handed */

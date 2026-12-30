@@ -124,6 +124,7 @@ static CONST_DATA struct Page sPageEntered = {
     .beside = Hall_Beside,
     .pick = Hall_Pick,
     .back = Page_CloseAlways,
+    .slow = TRUE,
 };
 
 void Hall_Read(ProcPtr proc)

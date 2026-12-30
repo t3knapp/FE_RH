@@ -207,6 +207,9 @@ static void FillMixed(u16 * things, int fight)
     things[0] = Gear_RollWeapon(Gear_RollTier(fight), NULL, NULL, 0);
     things[1] = Gear_RollWeapon(Gear_RollTier(fight), NULL, things, 1);
     things[2] = 0;
+
+    if (ITEM_INDEX(things[1]) == ITEM_INDEX(things[0])) /* the only one that this team can use */
+        things[1] = 0;
 }
 
 static bool TeamHas(int item)

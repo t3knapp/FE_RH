@@ -1,6 +1,7 @@
 /* The menus of a fight, less what our rules don't have, and with a way to drop a fight. */
 
 #include "roar.h"
+#include "fixes5.h"
 #include "event.h"
 #include "eventcall.h"
 #include "EAstdlib.h"
@@ -30,13 +31,13 @@ u8 Menus_Discard(const struct MenuItemDef * def, int number)
 #define ASK(msg) \
     EVBIT_MODIFY(0x4) \
     TUTORIALTEXTBOXSTART \
-    SVAL(EVT_SLOT_B, 0xffffffff) \
+    ASMC(Words_FindRoom) \
     TEXTSHOW(msg) \
     TEXTEND
 
 #define TELL(msg) \
     TUTORIALTEXTBOXSTART \
-    SVAL(EVT_SLOT_B, 0xffffffff) \
+    ASMC(Words_FindRoom) \
     TEXTSHOW(msg) \
     TEXTEND
 

@@ -100,7 +100,8 @@ class Journey(Fight):
         return self.coins, self.things(), [(u.person, u.max_health, self.level(u.slot)) for u in self.units("blue")]
 
 
-BEFORE_LEVELS = ("Now open", "Your first Chant")  # pages that can come first of all after a win
+# pages that can come first of all after a win
+BEFORE_LEVELS = ("Now open", "Your first Chant", "For the whole run. Sure?")
 
 
 JOBS = (  # with a weapon each, for those in the hall

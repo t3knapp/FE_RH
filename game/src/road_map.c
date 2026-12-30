@@ -195,6 +195,8 @@ static void Box_Draw(void)
 
     /* A big bout says its rule, and that there is none if it has no boss */
     gRoadMap.title = stop->type == TEAM_BOSS ? gRoadWords.bosses[stop->boss] : gRoadWords.types[stop->type];
+    if (stop->type == TEAM_GIANT)
+        gRoadMap.title = MSG_ROAD_GIANT;
     gRoadMap.below = stop->type == TEAM_BOSS ? gRoadWords.bossRules[stop->boss] : sDangers[stop->danger];
 
     Say(2, y, TEXT_COLOR_SYSTEM_GOLD, gRoadMap.title);

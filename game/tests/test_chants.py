@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from building import CHANTS, BuildFight, BuildTest
-from resting import Rest, all_rows, coins, pick, set_coins, wait_page, wait_past
+from resting import Rest, all_rows, coins, pick, say_yes, set_coins, wait_page, wait_past
 
 SILVER = {0x04, 0x17, 0x22, 0x30}
 
@@ -234,6 +234,7 @@ class Getting(unittest.TestCase):
         rows = all_rows(game)
         self.assertEqual(len(set(rows)), 3)
         game.press("A", 6)
+        say_yes(game)
         wait_past(game, "CHANT")
         self.assertEqual(len(owned(game)), 1)
 

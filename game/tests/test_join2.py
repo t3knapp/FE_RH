@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 from random_circuits import Journey
-from resting import all_rows, go_to, hold, page, pick, wait_page
+from resting import all_rows, go_to, hold, page, pick, say_yes, wait_page
 
 from game import TITLE, UNIT, constant, symbol
 
@@ -326,6 +326,8 @@ class Circuit(Joined2):
                 go_to(game, "Grindstone")
             for _ in range(3 if step == "FIGHTERS" else 1):  # take the first two, and go
                 game.press("A", 10)
+            if step in ("CHANT", "QUARTERS"):
+                say_yes(game)
             self.leave(step)
         self.assertEqual(len(list(game.units("blue"))), 3)
 

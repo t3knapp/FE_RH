@@ -305,7 +305,7 @@ class Game:
             if self.is_our_turn():
                 return
             step = STEPS[self.read(self.place("gRun") + 4, 1)[0] % len(STEPS)]
-            beginning = step in ("WEAPON", "PAST", "FIGHTERS")  # where B goes back
+            beginning = step in ("WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS")  # where B goes back
             self.press("B" if i % 6 == 5 and not beginning else "A", 20)
             if not beginning:
                 self.press("B", 5)

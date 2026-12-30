@@ -135,6 +135,7 @@ static CONST_DATA struct Page sPageEnd = {
     .about = End_About,
     .pick = End_Pick,
     .back = Page_CloseAlways,
+    .slow = TRUE,
 };
 
 static void End_Begins(ProcPtr proc)

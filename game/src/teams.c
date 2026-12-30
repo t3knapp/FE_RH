@@ -255,6 +255,21 @@ void Teams_SideBegins(const u8 * side)
 
 /* ---------------------------------------------------------------- the Giant */
 
+int Teams_BarsBehind(struct Unit * unit)
+{
+    return WhichCaptain(unit) == 0 ? sTeam.bars : 0;
+}
+
+/* Before our first turn. A scene calls it, and waits */
+void Teams_GiantBegins(ProcPtr proc)
+{
+    if (sTeam.bars == 0)
+        return;
+
+    News_Say(FindCaptain(0), MSG_GIANT_BEGINS, 0);
+    News_Show(proc);
+}
+
 void Teams_StopHarm(struct Harm * harm)
 {
     if (sTeam.bars != 0 && WhichCaptain(harm->unit) == 0 && harm->damage >= harm->unit->curHP)

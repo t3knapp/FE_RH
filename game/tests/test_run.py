@@ -4,7 +4,7 @@ import struct
 import unittest
 
 from fighting import Fight
-from resting import all_rows, page, pick
+from resting import all_rows, page, pick, say_yes
 
 from game import STEPS, UNIT, constant, symbol
 
@@ -521,6 +521,8 @@ class SwitchingOff(RunTest):
                     game.press("A")
                     game.press("A")
                 game.press("A", 5)
+                if step in ("CHANT", "QUARTERS"):
+                    say_yes(game)
                 self.leave(step)
 
     def test_b40_in_the_middle_of_a_run(self) -> None:

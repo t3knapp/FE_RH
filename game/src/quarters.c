@@ -66,13 +66,23 @@ static void Quarters_About(int row)
     SaySecond(sWords[row + 1].about);
 }
 
+static void Quarters_MoveIn(int row)
+{
+    gQuarters.kind = row + 1;
+}
+
 static int Quarters_Pick(ProcPtr proc, int row)
 {
     if (IsUseless(row))
         return PAGE_REFUSES;
 
-    gQuarters.kind = row + 1;
-    return PAGE_CLOSES;
+    Page_AskAgain(proc, Quarters_About, Quarters_MoveIn, row);
+    return PAGE_STAYS;
+}
+
+static bool Quarters_IsOver(void)
+{
+    return gQuarters.kind != QUARTERS_NONE;
 }
 
 static CONST_DATA struct Page sPageQuarters = {
@@ -81,6 +91,7 @@ static CONST_DATA struct Page sPageQuarters = {
     .row = Quarters_Row,
     .about = Quarters_About,
     .pick = Quarters_Pick,
+    .isOver = Quarters_IsOver,
 };
 
 void Quarters_Open(ProcPtr proc)

@@ -3,7 +3,7 @@
 import unittest
 from unittest import mock
 
-from resting import coins, hold, item, page, pick, set_coins, too_long, wait_page, wait_past
+from resting import coins, hold, item, page, pick, say_yes, set_coins, too_long, wait_page, wait_past
 from saving import Record, bits
 from test_patrons import Bargain
 
@@ -44,6 +44,7 @@ class QuartersTest(unittest.TestCase):
             game.start_run(1, "CHANT", 0)
             wait_page(game, "Chant")
             game.press("A", 10)
+            say_yes(game)
             wait_past(game, "CHANT")
         return game
 
@@ -61,6 +62,7 @@ class Choice(QuartersTest):
                     wait_page(game)
                 game.screenshot("quarters")
                 pick(game, row)
+                say_yes(game)
                 wait_past(game, "QUARTERS")
                 self.assertEqual(game.read(game.place("gQuarters"), 1)[0], number)
 
@@ -69,6 +71,7 @@ class Choice(QuartersTest):
         game.write(game.place("gRun") + 7, bytes([HOUSES.index("CROWDPLEASER")]))
         wait_page(game, "Chant")
         game.press("A", 10)
+        say_yes(game)
         seen = wait_page(game, "quarters")
         pick(game, "Infirmary cot")
         self.assertEqual(wait_page(game).title, seen.title, "refused")

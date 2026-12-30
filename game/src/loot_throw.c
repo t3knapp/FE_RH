@@ -8,6 +8,7 @@
 #include "bm.h"
 #include "bmitem.h"
 #include "bmmap.h"
+#include "eventinfo.h"
 #include "popup.h"
 #include "rng.h"
 #include "soundwrapper.h"
@@ -214,10 +215,19 @@ static CONST_DATA struct ProcCmd sTell[] = {
     PROC_END,
 };
 
-/* Once whoever made the crowd shout is done. */
+s8 Bout_IsWon(struct EventInfo * info);
+s8 Bout_IsLost(struct EventInfo * info);
+
+/* Once whoever made the crowd shout is done. What would land after the last blow never does, so nobody hears of it. */
 void Throw_Tells(ProcPtr proc)
 {
     int i;
+
+    if (Bout_IsLost(NULL) || Bout_IsWon(NULL))
+    {
+        Throw_BoutBegins();
+        return;
+    }
 
     for (i = 0; i < MOST_THROWN; i++)
         if (gThrown[i].item != 0 && !gThrown[i].told)

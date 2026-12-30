@@ -15,6 +15,7 @@
 #include "mu.h"
 
 void Team_Settle(void);
+void Welcome_Open(ProcPtr proc);
 
 /* Open the screen of this step. One with nothing to choose opens nothing. */
 static void Day_Open(ProcPtr proc)
@@ -103,6 +104,13 @@ static void Day_TellsNews(ProcPtr proc)
         Unlocks_TellNews(proc);
 }
 
+/* Before the first screen of the very first run: what this is about */
+static void Day_Welcomes(ProcPtr proc)
+{
+    if (gRun.step == STEP_HOUSE && gRecord.runs <= 1 && Unlock_IsFirstRun())
+        Welcome_Open(proc);
+}
+
 static void Day_FirstChant(ProcPtr proc)
 {
     if (gRun.step > STEP_WON && gRun.step <= STEP_READY && Start_ChantIsDue())
@@ -134,6 +142,8 @@ static CONST_DATA struct ProcCmd sProc_Day[] = {
     PROC_NAME("DAY"),
     PROC_SLEEP(1),
 PROC_LABEL(0),
+    PROC_CALL(Day_Welcomes),
+    PROC_YIELD,
     PROC_CALL(Day_TellsNews),
     PROC_YIELD,
     PROC_CALL(Day_FirstChant),

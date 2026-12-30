@@ -358,6 +358,18 @@ s8 Rules_StrikesTwice(struct BattleUnit ** from, struct BattleUnit ** to)
         >= (Quirk_Is(&gBattleActor.unit, PID_VEY) ? VEY_FASTER : TWICE);
 }
 
+/* How often a rival strikes when it is their turn. The forecast is about ours, and there they strike once (B80) */
+int Rules_TheirStrikes(void)
+{
+    int item = GetUnitEquippedWeapon(&gBattleTarget.unit);
+    int strikes = item != 0 && (GetItemAttributes(item) & IA_BRAVE) ? 2 : 1;
+
+    if (item == 0 || GetItemWeaponEffect(item) == WPN_EFFECT_HPHALVE)
+        return strikes;
+
+    return gBattleTarget.battleSpeed - gBattleActor.battleSpeed >= TWICE ? 2 * strikes : strikes;
+}
+
 static void Remember(struct BattleUnit * from, struct BattleUnit * to)
 {
     struct Base * base = &sBase[SIDE(from)];

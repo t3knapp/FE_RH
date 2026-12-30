@@ -480,7 +480,7 @@ class Around(RunTest):
     def leave_for_the_title(self) -> None:
         for _ in range(3):  # who enters the hall comes on a page of its own
             if page(self.game):
-                self.game.press("A", 30)
+                self.game.press("A", 120)
         self.game.wait(400)
         self.game.leave_title()
         self.wait_for("HOUSE")
