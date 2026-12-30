@@ -144,6 +144,8 @@ void Rules_PutMarks(void)
         Smoke_Show();
     }
 
+    Tell_marks(0);
+
     if (anyoneHeld) /* each frame, because battles draw over it */
         RegisterDataMove(sRope, OBJ_CHR_ADDR(HELD_TILE), sizeof(sRope));
 }

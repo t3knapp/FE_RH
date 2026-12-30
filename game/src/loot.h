@@ -68,6 +68,19 @@ struct SandEnd
     u8 handled;
 };
 
+/* moment taken: someone took this off the sand, in a bout. */
+struct Taken
+{
+    struct Unit * unit;
+    int item;
+};
+
+/* TRUE if the crowd can throw something more. */
+s8 Throw_HasRoom(void);
+
+/* Shows what is on its way, if the player hasn't read about it yet. */
+void Throw_Tells(ProcPtr proc);
+
 /* TRUE if something can land there: open, and nobody and nothing on it or about to be. */
 s8 Throw_CanLand(int x, int y);
 

@@ -1,5 +1,6 @@
 # What lies on the sand, what the crowd throws, and captains who kneel: src/loot*.c
 moment sand_end   # struct SandEnd: a move ended on something that lies there. src/loot.h
+moment taken      # struct Taken: someone took something off the sand
 
 # loot.c
 listen bout_begin Sand_Forget 10
@@ -20,6 +21,7 @@ listen cheered Throw_SeesRoar
 listen acted Throw_Tells 60
 
 # loot_captain.c
+moment captain_finished # struct Unit * who had brought them down, or NULL: the player had them finished
 listen bout_begin Captain_BoutBegins 10
 listen fall Captain_PaysBack 10 # before the crowd has its say
 listen fall Captain_SeesFall 70

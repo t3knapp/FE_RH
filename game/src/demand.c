@@ -3,6 +3,8 @@
 
 #include "road.h"
 #include "crowd.h"
+#include "pasts.h"
+#include "builds.h"
 #include "bm.h"
 
 #define DEMAND_PAYS 2
@@ -12,6 +14,7 @@ struct Demand
 {
     u8 kind; /* DEMAND_, or DEMAND_NONE once it is met */
     u8 bloody; /* who of ours has hurt a rival, one bit each */
+    u8 again;  /* this is the second one, which three Performers get */
 };
 
 RUN_DATA struct Demand gDemand = { 0 };
@@ -22,6 +25,7 @@ void Demand_Begins(void * nothing)
 
     gDemand.kind = DEMAND_NONE;
     gDemand.bloody = 0;
+    gDemand.again = FALSE;
 
     if (gBout.fight == FIGHT_OF_RUN)
     {
@@ -30,9 +34,23 @@ void Demand_Begins(void * nothing)
     }
 }
 
+/* With three Performers the crowd wants something more: whatever can still be done after the first. */
+static void AskAgain(int met)
+{
+    if (gDemand.again || met == DEMAND_LAST_BLOW || !Past_IsBig(PAST_PERFORMER))
+        return;
+
+    gDemand.again = TRUE;
+    gDemand.kind = met == DEMAND_FIRST_BLOOD ? DEMAND_ALL_BLOOD : DEMAND_LAST_BLOW;
+    News_Say(NULL, MSG_DEMAND_AGAIN, gRoadWords.demands[gDemand.kind]);
+}
+
 static void Meet(void)
 {
+    int met = gDemand.kind;
+
     gDemand.kind = DEMAND_NONE;
+    AskAgain(met);
     Crowd_Cheer(DEMAND_PAYS);
 }
 
@@ -69,11 +87,14 @@ void Demand_SeesStrike(struct Strike * strike)
 {
     int i;
 
-    if (gDemand.kind != DEMAND_ALL_BLOOD || !strike->landed || strike->damage == 0
+    if (!strike->landed || strike->damage == 0
         || UNIT_FACTION(strike->from) != FACTION_BLUE || strike->from->index > 8)
         return;
 
     gDemand.bloody |= 1 << (strike->from->index - 1);
+
+    if (gDemand.kind != DEMAND_ALL_BLOOD)
+        return;
 
     for (i = 0; i < gRun.size; i++)
         if (IsUp(Team_Get(i)) && !(gDemand.bloody >> i & 1))

@@ -34,4 +34,22 @@ enum
 
 bool Chant_Has(int chant);
 
+/* What an encore costs for this one now. It is taken for granted that they get it. */
+int Chants_EncoreCosts(struct Unit * unit);
+
+int Chant_Tier(int chant); /* TIER_, gear.h */
+int Chant_Count(void);     /* how many are owned */
+int Chant_Owned(int slot); /* CHANT_NONE past the last */
+
+/* Takes the first free slot, or that one, whose Chant is gone then */
+void Chant_Learn(int chant, int slot);
+
+/* chants_page.c. What it is called, and two lines about it on a page */
+void SayChant(int chant);
+void SayChantAbout(int chant);
+
+void Chants_Read(ProcPtr proc); /* those that are owned */
+void Chants_Shop(ProcPtr proc);
+bool Chants_ForSale(void); /* the bigger shop has some left */
+
 #endif

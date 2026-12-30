@@ -77,10 +77,6 @@ That's everyone
 The others go home.
 ## RECRUIT_JOINED
 Joined you
-## RECRUIT_ROOM
-There is room for them.
-## RECRUIT_FULL
-Someone has to leave for them.
 ## LEAVE_TITLE
 Who leaves?
 ## LEAVE_HELP
@@ -91,12 +87,6 @@ Gone for good, with their gear.
 Choose your reward
 ## REWARD_AND
 , 
-## REWARD_FOR
- for 
-## REWARD_MIGHT
-, might 
-## REWARD_ANYONE
- for anyone
 ## REWARD_ONE
 A long lesson for one
 ## REWARD_ONE_HELP

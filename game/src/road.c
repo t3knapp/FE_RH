@@ -319,7 +319,7 @@ static void MakeRival(struct Dice * dice, struct Spawn * spawn, int bout, int nu
     spawn->faction = FACTION_RED;
     spawn->person = captain ? PID_CAPTAIN : kind->person;
     spawn->job = kind->job;
-    spawn->level = bout;
+    spawn->level = captain ? bout + CAPTAIN_LEVELS : bout;
     spawn->items[0] = n[1] >= kind->heavyMight ? kind->heavy : kind->light;
     spawn->stats[0] = Clamp(n[0], RIVAL_HEALTH_MOST);
     spawn->stats[1] = Clamp(n[1] - (n[1] >= kind->heavyMight ? kind->heavyMight : kind->lightMight), 31);

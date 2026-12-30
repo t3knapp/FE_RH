@@ -4,6 +4,7 @@
 #include "charms.h"
 #include "gear.h"
 #include "page.h"
+#include "pasts.h"
 #include "run.h"
 #include "fontgrp.h"
 
@@ -248,7 +249,7 @@ void Rest_Level(ProcPtr parent)
             struct Unit * unit = Team_Get(i);
 
             Rest_Dice(ROLL_LEVEL, unit->pCharacterData->number);
-            Gain(unit, A_LEVEL, &sGains[i]);
+            Gain(unit, A_LEVEL + Past_ExtraExp(unit), &sGains[i]);
 
             if (Team_Mate(unit)->hurt)
                 unit->curHP = (unit->maxHP + 1) / 2;

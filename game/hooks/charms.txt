@@ -1,6 +1,6 @@
 # Charms and trading places: src/charms.c, src/charm_moves.c. src/charms.h explains what others can ask
 moment goes_on     # struct GoesOn: an action is over. Does whoever did it go on?
-moment encore       # struct Unit: one of ours goes again. The roar for it is spent already
+moment encore       # struct Unit: one of ours goes again. The roar for it is spent right after
 
 # charms.c
 listen bout_begin Charms_BoutBegins

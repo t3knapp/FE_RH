@@ -3,6 +3,7 @@
 
 #include "loot.h"
 #include "weapons.h"
+#include "pasts.h"
 #include "collector.h"
 #include "bm.h"
 #include "bmitem.h"
@@ -107,8 +108,14 @@ s8 Sand_DropBeside(int x, int y, int item, int from, int owner)
 
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 {
+    struct Taken taken;
+
     if (!UnitAddItem(unit, thing->item))
         return FALSE;
+
+    taken.unit = unit;
+    taken.item = thing->item;
+    Tell_taken(&taken);
 
     if (thing->from == FROM_COLLECTORS_CROWD && UNIT_FACTION(unit) == FACTION_BLUE)
         Collector_SeesTaken(unit, thing->item);
@@ -188,9 +195,33 @@ void Sand_BoutWon(void)
 
 /* ------------------------------------------------------------------------------------------------- taking */
 
+/* What the active one can take: what they stand on, or the nearest weapon as far as they reach. */
+static struct OnSand * InReach(void)
+{
+    struct OnSand * best = Sand_At(gActiveUnit->xPos, gActiveUnit->yPos);
+    int i, nearest = Past_Reach(gActiveUnit) + 1;
+
+    if (best != NULL)
+        return best;
+
+    for (i = 0; i < MOST_SAND; i++)
+    {
+        int distance = RECT_DISTANCE(gSand[i].x, gSand[i].y, gActiveUnit->xPos, gActiveUnit->yPos);
+
+        if (gSand[i].item != 0 && distance < nearest && (GetItemAttributes(gSand[i].item) & IA_WEAPON)
+            && gBmMapUnit[gSand[i].y][gSand[i].x] == 0)
+        {
+            best = &gSand[i];
+            nearest = distance;
+        }
+    }
+
+    return best;
+}
+
 static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
 {
-    if (Sand_At(gActiveUnit->xPos, gActiveUnit->yPos) == NULL || (gActiveUnit->state & US_CANTOING))
+    if (InReach() == NULL || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
     return GetUnitItemCount(gActiveUnit) < UNIT_ITEM_COUNT ? MENU_ENABLED : MENU_DISABLED;
@@ -205,7 +236,7 @@ static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
         return MENU_ACT_SND6B;
     }
 
-    Sand_Give(gActiveUnit, Sand_At(gActiveUnit->xPos, gActiveUnit->yPos));
+    Sand_Give(gActiveUnit, InReach());
     gBmSt.taken_action |= TAKEN_ACTION_SAND;
     gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
     PlaySoundEffect(SONG_5A);

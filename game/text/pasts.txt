@@ -1,0 +1,85 @@
+# Pasts: src/builds_page.c. At most 34 letters a line
+
+## PAST_TITLE
+Who were you before?
+
+## PASTS_TITLE
+Pasts
+
+## PAST_AND
+ and 
+
+## PAST_OF_THREE
+ on the team
+
+## PAST_SOLDIER
+Soldier
+
+## PAST_SOLDIER_TWO
+2: +2 with lances on hurt rivals
+
+## PAST_SOLDIER_THREE
+3: lances strike along with others
+
+## PAST_SAILOR
+Sailor
+
+## PAST_SAILOR_TWO
+2: an axe's spare damage goes on
+
+## PAST_SAILOR_THREE
+3: axes hit a second one for half
+
+## PAST_DUELIST
+Duelist
+
+## PAST_DUELIST_TWO
+2: +10 critical with swords
+
+## PAST_DUELIST_THREE
+3: for all, and swords can disarm
+
+## PAST_THIEF
+Thief
+
+## PAST_THIEF_TWO
+2: use and hit hard with any find
+
+## PAST_THIEF_THREE
+3: all do, and reach two tiles
+
+## PAST_BRAWLER
+Brawler
+
+## PAST_BRAWLER_TWO
+2: +5 damage under half health
+
+## PAST_BRAWLER_THREE
+3: all, under three quarters
+
+## PAST_PRIEST
+Priest
+
+## PAST_PRIEST_TWO
+2: roar you pay heals them, 4 each
+
+## PAST_PRIEST_THREE
+3: heals all, and guards them by 3
+
+## PAST_PERFORMER
+Performer
+
+## PAST_PERFORMER_TWO
+2: first critical and down pay 1
+
+## PAST_PERFORMER_THREE
+3: the crowd wants a second thing
+
+## PAST_SCHOLAR
+Scholar
+
+## PAST_SCHOLAR_TWO
+2: a level more after fights 3, 6
+
+## PAST_SCHOLAR_THREE
+3: the whole team gets it

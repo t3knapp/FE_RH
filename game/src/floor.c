@@ -297,6 +297,9 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
 {
     int left = unit->curHP - damage;
 
+    if (damage > 0)
+        Tell_harmed(unit);
+
     if (left > 0)
     {
         unit->curHP = left;

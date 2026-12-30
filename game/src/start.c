@@ -1,6 +1,7 @@
 /* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
 
 #include "options.h"
+#include "pasts.h"
 #include "run.h"
 #include "bm.h"
 #include "bmitem.h"
@@ -29,6 +30,7 @@ static void SkipAhead(void)
     gRun.step = gWantedRun.step;
     gRun.won = gWantedRun.won;
     gRun.stop = gWantedRun.stop;
+    Past_OfNoble(gWantedRun.past);
 
     for (i = 0; i < 3; i++)
         UnitAddItem(Team_Add(team[i], GetCharacterData(team[i])->defaultClass), MakeNewItem(items[i]));
