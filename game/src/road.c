@@ -119,7 +119,9 @@ static CONST_DATA struct Kind sKinds[KINDS] = {
 
 #define SHOOTS(kind) ((kind) == KIND_BOW || (kind) == KIND_MAGE || (kind) == KIND_HEXER)
 #define MOST_SHOOTERS 2 /* in a scratch team */
-#define BLOOD_CAPTAIN 130 /* a blood bout's captain, in hundredths, on top of BLOOD_TEAM */
+/* A blood bout's team, and its captain on top of that, in hundredths */
+#define BLOOD_FOR_TEAM(bout) (CIRCUIT_OF(bout) == 1 ? BLOOD_TEAM : BLOOD_TEAM_LATER)
+#define BLOOD_FOR_CAPTAIN(bout) (CIRCUIT_OF(bout) == 1 ? BLOOD_CAPTAIN : BLOOD_CAPTAIN_LATER)
 
 /* Who is in each type of team. The first two after the captain are always from the first list. The Menagerie's others
    are beasts too. The Mirror and scratch teams aren't here. */
@@ -607,7 +609,7 @@ static int UsualPoints(const struct Making * making, bool captain, int strength)
 static void Fit(struct Muster * muster, const struct Making * making, int usual)
 {
     int i, cost = 0;
-    int captain = muster->stop.danger == 3 ? making->strength * BLOOD_CAPTAIN / 100 : making->strength;
+    int captain = muster->stop.danger == 3 ? making->strength * BLOOD_FOR_CAPTAIN(muster->bout) / 100 : making->strength;
     int most = UsualPoints(making, TRUE, captain) + (usual - 1) * UsualPoints(making, FALSE, making->strength);
     bool canGive = TRUE;
 
@@ -789,7 +791,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
     if (place == STOP_BIG && BossOf(CIRCUIT_OF(bout)) != NULL)
         making.strength = BossOf(CIRCUIT_OF(bout))->strength[CIRCUIT_OF(bout) - 1];
     else if (place != STOP_BIG && muster->stop.danger == 3)
-        making.strength = making.strength * BLOOD_TEAM / 100;
+        making.strength = making.strength * BLOOD_FOR_TEAM(bout) / 100;
 
     muster->strength = making.strength;
     Dice_Start(&dice, ROLL_TEAM, bout * STOPS + place);
@@ -837,7 +839,7 @@ void Road_Muster(struct Muster * muster, int bout, int place)
         }
 
         if (i == 0 && muster->stop.danger == 3 && place != STOP_BIG)
-            now.strength = now.strength * BLOOD_CAPTAIN / 100;
+            now.strength = now.strength * BLOOD_FOR_CAPTAIN(bout) / 100;
 
         if (type == TEAM_TWO_CAPTAINS)
             now.strength = now.strength * TWO_CAPTAINS_STRENGTH / 100;

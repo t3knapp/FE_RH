@@ -525,7 +525,7 @@ class Between(Joined2):
                 game.wait_for_turn()
                 game.call("Road_StopAt", 0x0203FE00, (bout + 2) // 3, stop)
                 blood = game.read(0x0203FE00 + 2, 1)[0] == 3  # its danger
-                strength = usual * constant("BLOOD_TEAM") // 100 / 100 if blood else usual / 100
+                strength = usual * constant("BLOOD_TEAM_LATER") // 100 / 100 if blood else usual / 100
                 thinner = []  # than an ordinary one. All the Killers are, by 6
                 for i, u in enumerate(game.units("red")):
                     kind = next(k for k in kinds if constant(f"JOB_{k}") == u.job)

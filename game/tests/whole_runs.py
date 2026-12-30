@@ -13,7 +13,7 @@ ROAR_WARLORDS says, for each empty place makes the noble stronger. All houses pl
 What earlier runs left is ROAR_SAVE: "new" for a very first run, which only has the Warlord, "open" with everything
 unlocked and nobody in the hall (as it is without it), "hall" with everything and twelve champions. ROAR_DEALS says how
 many of ten patrons' offers are taken, 0 without it. With ROAR_ROAD=blood it goes to every blood bout it can reach,
-which is where someone from the hall can wait.
+which is where someone from the hall can wait, and with ROAR_ROAD=later only from the second circuit on.
 """
 
 import json
@@ -173,7 +173,10 @@ class WholeDays(Days):
             game.wait(6)
             return
         open_now = [i for i in range(7) if game.call("Road_IsOpen", i) & 0xFF]
-        if os.environ.get("ROAR_ROAD") == "blood" and any(dangers[i] == 3 for i in open_now):
+        wants_blood = os.environ.get("ROAR_ROAD") == "blood" or (
+            os.environ.get("ROAR_ROAD") == "later" and game.won >= 3
+        )
+        if wants_blood and any(dangers[i] == 3 for i in open_now):
             wanted = 3
         else:
             wanted = min(dangers[i] for i in open_now)
