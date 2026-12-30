@@ -1,7 +1,9 @@
-/* The roar on screen: a hand that points up when the fallen live and down when they die, and the number. It
-   sits at the top middle, the one spot no window of the game's covers, and behind any window that opens. */
+/* The roar on screen: a hand that points up when the fallen live and down when they die, and the number. Where the
+   roar is what the team lives off, a heart takes the hand's place. It sits at the top middle, the one spot no window
+   of the game's covers, and behind any window that opens. */
 
 #include "crowd.h"
+#include "crowdpleaser.h"
 #include "bmio.h"
 #include "ctc.h"
 #include "bmlib.h"
@@ -28,6 +30,10 @@ void Old_RestartBattleMap(void);
 #define LIVES 7 /* blue */
 #define DIES 12 /* red */
 
+#define HEART_LEFT 3
+#define HEART_TOP 4
+#define HEART_LOW 3 /* so few left, and the heart is on red */
+
 #define HOP_FRAMES 16
 
 SCRATCH_DATA static u32 sTiles[2 * ROW / 4] = { 0 }; /* u32, or the copy to the screen reads it crooked */
@@ -36,6 +42,9 @@ SCRATCH_DATA static u8 sHop = 0;
 
 /* "ROAR", a row at a time, 15 dots wide */
 static CONST_DATA u16 sWord[5] = { 0x6226, 0x5555, 0x6576, 0x5555, 0x5255 };
+
+/* 10 dots wide */
+static CONST_DATA u16 sHeart[9] = { 0x186, 0x3CF, 0x3FF, 0x3FF, 0x3FF, 0x1FE, 0x0FC, 0x078, 0x030 };
 
 static CONST_DATA u16 sPlate[] = { 1, OAM0_SHAPE_32x16, OAM1_SIZE_32x16, 0 };
 static CONST_DATA u16 sHandDown[] = { 1, OAM0_SHAPE_16x16, OAM1_SIZE_16x16, 0 };
@@ -75,7 +84,13 @@ static void DrawPlate(int roar)
     /* the hand looks much the same both ways, so the color behind it tells them apart at a glance */
     for (y = 1; y < 15; y++)
         for (x = 1; x < 15; x++)
-            Dot(x, y, roar >= Crowd_LivesAt() ? LIVES : DIES);
+            Dot(x, y, (Bar_IsOn() ? roar > HEART_LOW : roar >= Crowd_LivesAt()) ? LIVES : DIES);
+
+    if (Bar_IsOn())
+        for (y = 0; y < 9; y++)
+            for (x = 0; x < 10; x++)
+                if (sHeart[y] >> (9 - x) & 1)
+                    Dot(HEART_LEFT + x, HEART_TOP + y, LIGHT);
 
     for (y = 0; y < 5; y++)
         for (x = 0; x < 15; x++)
@@ -131,7 +146,8 @@ static void Meter_Show(ProcPtr proc)
     RegisterDataMove(sTiles, OBJ_CHR_ADDR(TILE), ROW);
     RegisterDataMove((u8 *) sTiles + ROW, OBJ_CHR_ADDR(TILE + 0x20), ROW);
 
-    CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sHandDown, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
+    if (!Bar_IsOn())
+        CallARM_PushToSecondaryOAM(LEFT, y, gCrowd.roar >= Crowd_LivesAt() ? sHandUp : sHandDown, OAM2_CHR(HAND_TILE) | OAM2_LAYER(2));
     CallARM_PushToSecondaryOAM(LEFT, y, sPlate, OAM2_CHR(TILE) | OAM2_LAYER(2));
 }
 

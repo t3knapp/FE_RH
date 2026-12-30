@@ -2,6 +2,7 @@
    of ours takes the place of the game's (GAME_ in text/), its number stands in the game's table. */
 
 #include "roar.h"
+#include "crowdpleaser.h"
 #include "trouble.h"
 #include "bmlib.h"
 
@@ -27,7 +28,7 @@ static int GoalOfBout(int index)
 
 char * Words_GetInBuffer(int index, char * buffer)
 {
-    index = GoalOfBout(index);
+    index = Bar_Words(GoalOfBout(index));
 
     if (index < MSG_FIRST && (u32) gMsgTable[index] < ROM_START)
         index = (int) gMsgTable[index];
@@ -56,7 +57,7 @@ char * Words_GetInBuffer(int index, char * buffer)
 
 char * Words_Get(int index)
 {
-    index = GoalOfBout(index);
+    index = Bar_Words(GoalOfBout(index));
 
     if (index != sActiveMsg)
     {

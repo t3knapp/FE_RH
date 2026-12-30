@@ -1,0 +1,10 @@
+# The Crowdpleaser: src/crowdpleaser.c, and its words in crowdpleaser_words.c. src/crowdpleaser.h explains
+listen bout_begin Bar_BoutBegins 95 # when everyone has the health they fight with
+listen bout_end Bar_BoutEnds 5 # before anyone else looks at it
+listen cheered Bar_SeesRoar 5
+listen blow Bar_LastChance 98 # behind whoever else keeps somebody up
+listen strike Bar_SeesStrike 60
+listen answer Bar_Answer
+listen marks Bar_PutMarks
+wrap AddUnitHp Bar_AddHealth
+wrap SetUnitHp Bar_SetHealth

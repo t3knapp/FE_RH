@@ -1,6 +1,7 @@
 /* The rules of the famous weapons. docs/arena/RELICS.md. Garm needs none: its numbers are in tables/weapons.toml. */
 
 #include "relics.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "classes.h"
 #include "pasts.h"
@@ -121,6 +122,25 @@ s8 Relic_Saves(struct Unit * unit)
     return FALSE;
 }
 
+/* The same for a team that lives and falls together. now: use it up */
+s8 Relic_SavesTeam(s8 now)
+{
+    int i, circuit = CIRCUIT_OF(gRun.won + 1);
+
+    if (gArms.savedIn == circuit)
+        return FALSE;
+
+    for (i = 0; i < gRun.size; i++)
+        if (IsOnTheSand(Team_Get(i)) && Relic_Has(Team_Get(i), ITEM_STAFF_LATONA))
+        {
+            if (now)
+                gArms.savedIn = circuit;
+            return TRUE;
+        }
+
+    return FALSE;
+}
+
 /* ------------------------------------------------------------------------------------------ what a hit does */
 
 /* The nearest other of theirs, not further than the chain is long */
@@ -164,6 +184,12 @@ static void PullChain(struct Strike * strike)
 
             return;
         }
+}
+
+/* A team that lives off the roar keeps the last of it */
+static int AllOfIt(void)
+{
+    return Bar_IsOn() ? gCrowd.roar - 1 : gCrowd.roar;
 }
 
 void Relics_SeeStrike(struct Strike * strike)
@@ -212,7 +238,7 @@ void Relics_SeeStrike(struct Strike * strike)
         if (isAllIn)
         {
             gArms.gaveAll = TRUE;
-            Crowd_Cheer(-gCrowd.roar);
+            Crowd_Cheer(-AllOfIt());
         }
         break;
     }
@@ -225,7 +251,7 @@ void Relics_ChangeBlow(struct Blow * blow)
 {
     if (gArms.allIn && blow->from == &gBattleActor && gSecondStrike.count == 0
         && ITEM_INDEX(blow->from->weaponBefore) == ITEM_LIGHT_IVALDI)
-        blow->damage += ALL_IN_DAMAGE * gCrowd.roar;
+        blow->damage += ALL_IN_DAMAGE * AllOfIt();
 }
 
 static bool IvaldiReaches(void)
@@ -248,7 +274,7 @@ static u8 AllIn_IsAvailable(const struct MenuItemDef * def, int number)
     if ((gActiveUnit->state & US_HAS_MOVED) || gArms.gaveAll || !IvaldiReaches())
         return MENU_NOTSHOWN;
 
-    return gCrowd.roar != 0 ? MENU_ENABLED : MENU_DISABLED;
+    return AllOfIt() != 0 ? MENU_ENABLED : MENU_DISABLED;
 }
 
 static u8 AllIn_Chosen(struct MenuProc * menu, struct MenuItemProc * item)

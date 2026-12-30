@@ -54,7 +54,7 @@ struct Fighter * Fighter_Of(struct Unit * unit);
 extern u32 gMarkedRows[ARENA_ROWS];
 #define IS_MARKED(x, y) ((gMarkedRows[y] >> (x)) & 1)
 
-#define ENDURES_ALWAYS 2
+#define ENDURES_ALWAYS 2 /* crowdpleaser.h has two more */
 
 /* moment blow: one side's numbers against the other, for the forecast, for the rivals' choices and for the
    real thing alike, so all three agree. Listeners change the numbers. 1a tells it. */
@@ -89,7 +89,7 @@ struct Strike
     u8 hittingBack;
     u8 felled;
     u8 element;    /* 3b: ELEMENT_ that was on the weapon and landed */
-    u8 endured;    /* it would have felled them, but for Blow.endures */
+    u8 endured;    /* it would have felled them, but for this Blow.endures */
     u8 item;       /* the weapon, without its uses. It may have broken since */
     u8 full;       /* the damage, also what went beyond their health */
     u8 fromHealth; /* as it was when the strike fell */
@@ -116,6 +116,7 @@ enum
     HARM_FLOOR,
     HARM_SPLASH,  /* a blow at someone else that reached them too */
     HARM_TROUBLE, /* burning, a spark or coming undone */
+    HARM_PRICE,   /* what someone's own weapon or drink costs them */
 };
 
 /* moment fall: someone's health is 0, before they leave the sand. 1a tells it for strikes, 1c for the rest.

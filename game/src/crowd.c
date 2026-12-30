@@ -2,6 +2,7 @@
    is on screen. */
 
 #include "crowd.h"
+#include "crowdpleaser.h"
 #include "builds.h"
 #include "chants.h"
 #include "classes.h"
@@ -38,6 +39,9 @@ void Crowd_Cheer(int change)
 {
     int roar = gCrowd.roar + change;
 
+    if (Bar_IsEmpty()) /* the run is over, and no cheer brings it back */
+        return;
+
     if (roar < 0)
         roar = 0;
     if (roar > ROAR_MAX)
@@ -51,6 +55,16 @@ void Crowd_Pay(int points)
 {
     Crowd_Cheer(-points);
     Tell_roar_paid(&points);
+}
+
+int Crowd_Price(int costs)
+{
+    return Bar_IsOn() ? BAR_PRICE : costs;
+}
+
+bool Crowd_Affords(int needs)
+{
+    return Bar_IsOn() ? gCrowd.roar > BAR_PRICE : gCrowd.roar >= needs;
 }
 
 int Crowd_LivesAt(void)
@@ -108,7 +122,12 @@ void Crowd_SideBegins(const u8 * side)
         return;
 
     if (gPlaySt.chapterTurnNumber > 1)
-        Crowd_Cheer(gCrowd.attacked ? -1 : -2);
+    {
+        if (Bar_IsOn())
+            Bar_Drains(gCrowd.attacked ? 1 : 2);
+        else
+            Crowd_Cheer(gCrowd.attacked ? -1 : -2);
+    }
 
     gCrowd.attacked = FALSE;
     gCrowd.encoreUsed = FALSE;
@@ -122,7 +141,7 @@ void Crowd_SeesStrike(const struct Strike * strike)
     gCrowd.attacked = TRUE;
 
     if (strike->paidCrit && gCrowd.sureCrit)
-        Crowd_Pay(ROAR_CRIT_COSTS);
+        Crowd_Pay(Crowd_Price(ROAR_CRIT_COSTS));
     gCrowd.sureCrit = FALSE;
 
     if (UNIT_FACTION(strike->to) != FACTION_RED)
@@ -208,6 +227,9 @@ void Crowd_ShowVerdict(ProcPtr proc)
 void Crowd_SeesFall(struct Fall * fall)
 {
     if (Is_Risen(fall->unit)) /* they are dead already, and the crowd knows it */
+        return;
+
+    if (UNIT_FACTION(fall->unit) == FACTION_BLUE && Bar_IsOn()) /* there is nothing left to judge */
         return;
 
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
@@ -304,7 +326,7 @@ bool Crowd_SellsEncore(void)
 
     ListWhoHasGone();
 
-    return GetSelectTargetCount() != 0 && gCrowd.roar >= ROAR_ENCORE_NEEDS && !gCrowd.encoreUsed;
+    return GetSelectTargetCount() != 0 && Crowd_Affords(ROAR_ENCORE_NEEDS) && !gCrowd.encoreUsed;
 }
 
 static u8 Encore_IsAvailable(const struct MenuItemDef * def, int number)

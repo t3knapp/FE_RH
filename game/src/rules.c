@@ -9,6 +9,7 @@
 #include "rules.h"
 #include "beasts.h"
 #include "classes.h"
+#include "crowdpleaser.h"
 #include "pasts.h"
 #include "relics.h"
 #include "trouble.h"
@@ -200,7 +201,8 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
     int hpBefore = to->unit.curHP, item = ITEM_INDEX(from->weapon); /* it may break */
     int full = 0, shared = 0;
     int element = ELEMENT_NONE;
-    s8 landed, crit = FALSE, unbalances, endured = FALSE;
+    int endured = FALSE;
+    s8 landed, crit = FALSE, unbalances;
 
     Weigh(&blow, from, to);
     unbalances = Blow_Unbalances(from, to);
@@ -230,10 +232,14 @@ static void Strike(struct BattleUnit * from, struct BattleUnit * to)
         if (blow.sharer != 0)
             shared = (crit ? blow.damage * blow.times : blow.damage) - full;
 
-        if (blow.endures && full >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
+        if (Bar_Covers(&to->unit))
+            gBattleStats.damage = Bar_Takes(&to->unit, full, crit);
+
+        if (blow.endures && gBattleStats.damage >= hpBefore && (blow.endures == ENDURES_ALWAYS || !sEndured[SIDE(to)]))
         {
-            sEndured[SIDE(to)] = endured = TRUE;
-            gBattleStats.damage = hpBefore - 1;
+            sEndured[SIDE(to)] = TRUE;
+            endured = blow.endures;
+            gBattleStats.damage = Bar_Covers(&to->unit) ? 0 : hpBefore - 1;
         }
 
         sLanded[SIDE(from)]++;
@@ -360,7 +366,8 @@ static void Show(struct BattleUnit * from, struct BattleUnit * to)
     struct Blow blow;
 
     Weigh(&blow, from, to);
-    from->battleAttack = to->battleDefense + DamageOf(&blow, FALSE);
+    from->battleAttack = to->battleDefense
+        + (Bar_Covers(&to->unit) ? Bar_Shows(&to->unit, DamageOf(&blow, FALSE), FALSE) : DamageOf(&blow, FALSE));
     from->battleEffectiveHitRate = blow.hit;
     from->battleEffectiveCritRate = blow.crit;
 }
@@ -406,8 +413,10 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     struct Fighter * actorNow = Fighter_Of(actor);
     struct Fighter * targetNow = target != NULL ? Fighter_Of(target) : NULL;
     s8 always = FALSE;
+    u8 guards;
 
     gSecondStrike.count = 0;
+    guards = Bar_Guards();
 
     if (target != NULL && Relic_AlwaysHitsBack(&gBattleTarget))
     {
@@ -463,6 +472,8 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
         *actorNow = actorBefore;
         if (targetNow != NULL)
             *targetNow = targetBefore;
+
+        Bar_SetGuards(guards);
     }
 }
 
@@ -519,6 +530,8 @@ void Rules_AfterExchange(void)
     int i, count = sStrikeCount;
 
     Old_BattleApplyGameStateUpdates();
+    Bar_Follows(GetUnit(gBattleActor.unit.index)); /* before anyone cheers: a bar that this emptied stays empty */
+    Bar_Follows(GetUnit(gBattleTarget.unit.index));
 
     if (sUnbalanced[0] && gBattleActor.unit.curHP != 0)
         Fighter_Of(&gBattleActor.unit)->offBalance = TRUE;

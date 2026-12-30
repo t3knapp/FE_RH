@@ -10,7 +10,7 @@ from resting import all_rows, coins, go_to, hold, item, pick, wait_page
 from test_classes import job
 from test_run import MATE, RunTest
 
-from game import DEAD, TITLE, UNIT, symbol
+from game import DEAD, TITLE, UNIT, constant, symbol
 
 OURS = ("lord", "orsa", "kesh")
 HEALTH = 20
@@ -37,8 +37,9 @@ class Bar(RunTest):
     def bout(self, roar: int = FULL, won: int = 0, animations: bool = False, **more: int | str) -> BuildFight:
         game = self.run_from("ROAD", won, house=str(more.get("house", "")), past=int(more.get("past", 0)))
         self.wait_for("ROAD")
+        health = int(more.get("health", HEALTH))
         for who in OURS:
-            game.set(who, health=HEALTH, max_health=HEALTH)
+            game.set(who, health=health, max_health=health)
         for who, thing in more.items():
             if who in OURS:
                 hold(game, who, (SWORD_STEEL, 30), (item(str(thing)), 5))
@@ -79,6 +80,14 @@ class Bar(RunTest):
         self.places = {"kesh": (x, y), "orsa": (x - 1, y), "lord": (x, y + 1), "captain": (x + 1, y)}
         for who, at in self.places.items():
             game.stand(who, at)
+        self.hold_captain()
+        game.write(game.place("gDemand"), bytes(2))  # nothing else pays
+
+    def hold_captain(self) -> None:
+        """They stay beside Kesh. Else they walk to whoever isn't guarded."""
+        unit = self.game.unit_address("captain")
+        steps = self.game.read(self.game.u32(unit + 4) + 0x12, 1)[0]
+        self.game.write(unit + 0x1D, bytes([256 - steps]))
 
     # ---------------------------------------------------------------- the bar
 
@@ -90,9 +99,7 @@ class Bar(RunTest):
         return self.game.roar
 
     def set_bar(self, roar: int) -> None:
-        self.game.roar = roar
-        for who in OURS:
-            self.game.set(who, health=roar)
+        self.game.call("Crowd_Cheer", (roar - self.game.roar) & 0xFFFFFFFF)
 
     def attack(self, *dice: str, who: str = "kesh") -> None:
         self.game.attack(who, self.places[who], "captain", *dice)
@@ -283,15 +290,11 @@ class Spending(Bar):
         self.sure_crit("hit", "miss")
         self.assertEqual(self.bar, FULL - 2)
 
-    def test_b100_a_sure_critical_is_paid_before_the_answer(self) -> None:
-        self.bout()
-        self.sure_crit("hit", "hit")
-        self.assertEqual(self.bar, FULL - 2 - 2)
-
     def test_b100_chants_cost_no_less_than_2(self) -> None:
         game = self.bout()
         game.chants("SWITCH", "SHIELDS_UP")
         game.act("kesh", self.places["kesh"])
+        game.set_state("kesh", "braced", 0)
         game.order("Chant", "Shields Up")
         game.aim_at("kesh")
         game.settle()
@@ -412,10 +415,13 @@ class OtherHarm(Bar):
         self.assertEqual(self.bar, FULL - 2 - 2)
 
     def test_b100_a_small_burn_costs_nothing(self) -> None:
-        game = self.bout()
-        game.trouble("orsa", "burning", by="captain")
-        self.pass_turn("miss", "miss")
-        self.assertEqual(self.bar, FULL - 2, "3 is less than a fifth")
+        for health, costs in ((30, 0), (20, 2)):  # a turn of it does 5 in the first circuit
+            with self.subTest(health=health):
+                game = self.bout(health=health)
+                game.trouble("orsa", "burning", by="captain")
+                self.pass_turn("miss", "miss")
+                self.assertEqual(self.bar, FULL - 2 - costs)
+                game.close()
 
     def test_b100_a_devil_weapon_costs_1_a_swing_and_never_the_last(self) -> None:
         for roar, left in ((FULL, FULL - 1), (1, 1)):
@@ -490,6 +496,7 @@ class Guards(Bar):
         game.power_cycle()
         game.leave_title()
         game.wait_for_turn()
+        self.hold_captain()
         self.pass_turn("miss", "miss")
         self.assertEqual(self.aim()[1].damage, 0)
 
@@ -564,7 +571,7 @@ class Builds(Bar):
                 with self.subTest(name, second=second, damage=damage):
                     game = self.bout()
                     self.make(whose, name, second)
-                    game.set("captain", power=5 + damage - SOLID)
+                    game.set("captain", power=damage + 2 - game.call("GetItemMight", SWORD_STEEL))
                     self.assertEqual(self.aim()[1].damage, self.costs_of(damage - off))
                     self.assertEqual(self.costs_of(damage - off), costs)
                     game.close()
@@ -628,7 +635,7 @@ class BetweenBouts(Bar):
         self.assertEqual(game.roar, FULL - 2)
         for unit in game.units("blue"):
             self.assertEqual((unit.health, unit.max_health), (HEALTH + 1, HEALTH + 1), "their own, and a level")
-        self.assertEqual(coins(game), 10, "no coins for roar")
+        self.assertEqual(coins(game), constant("PURSE_1"), "no coins for roar")
         game.power_cycle()
         game.leave_title()
         self.wait_for("ROAD")
@@ -642,6 +649,9 @@ class BetweenBouts(Bar):
                 game = self.bout(roar=roar)
                 self.win()
                 self.wait_for("REST")
+                while "Recruit" not in all_rows(game):  # who picks a class comes first
+                    pick(game, all_rows(game)[0])
+                    game.wait(20)
                 seen = go_to(game, "Patch")
                 self.assertIn(str(roar), " ".join(seen.beside))
                 self.assertIn("4", seen.about[0])

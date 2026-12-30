@@ -104,6 +104,7 @@ class Traveller(Player):
         self.start = 3 + 3 * (seed % 2) if late else 0
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
+        self.left = 0  # of the roar, after a win
         self.game = Journey()
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
@@ -182,6 +183,7 @@ class Traveller(Player):
     def rest(self) -> None:
         """The bout is won and the words are up. On to the first page, and add up what it says."""
         game = self.game
+        self.left = game.roar
         fallen = {u.person for u in game.units("blue") if u.state & DEAD}
         before = {u.person: (u, game.level(u.slot)) for u in game.units("blue") if u.person not in fallen}
         things = game.things()
@@ -201,6 +203,8 @@ class Traveller(Player):
             half = (new.max_health + 1) // 2
             gains = 1 + game.call("Past_ExtraExp", game.unit_address_of(new.slot)) // 100  # Scholars learn more
             rested = min(new.max_health, old.health + gains + (new.max_health + 2) // 3)
+            if self.lives_off_the_roar():
+                rested = new.max_health
             if new.health != (rested if old.health else half) or game.fell_and_lives(new.slot) != (old.health == 0):
                 raise Oddity(f"{old} rested and is {new}")
             if game.level(new.slot) != level + gains:
@@ -225,6 +229,8 @@ class Traveller(Player):
                 game.animations_off()
             if game.won == self.start + 3:
                 return f"through, with {len(list(game.units('blue')))} of ours"
+            if self.lives_off_the_roar() and self.left and game.roar not in (self.left, min(10, self.left + 4)):
+                raise Oddity(f"{self.left} roar was left, and now there is {game.roar}")
             if self.start and game.won == self.start:
                 self.arm()
             if self.seed % 5:
@@ -240,7 +246,8 @@ class Traveller(Player):
             if ending != "BOUT_WON":
                 break
             tickets = 12 in game.read(game.place("gChants"), 3)  # Season Tickets
-            if (game.won, game.coins) != (number, coins + PURSES[(number - 1) // 3] + game.roar * (1 + tickets)):
+            paid = 0 if self.lives_off_the_roar() else game.roar * (1 + tickets)
+            if (game.won, game.coins) != (number, coins + PURSES[(number - 1) // 3] + paid):
                 raise Oddity(f"bout {number} with {coins} coins and {game.roar} roar: {game.won}, {game.coins}")
             self.rest()
             self.seen["bouts with everyone's deeds counted"] += 1

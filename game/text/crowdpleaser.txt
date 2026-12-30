@@ -1,0 +1,230 @@
+# The Crowdpleaser. A name that starts with BAR_ and goes on like another message takes its place in that house, by the
+# list in src/crowdpleaser_words.c
+
+## HOUSE_CROWD
+The Crowdpleaser
+
+## HOUSE_CROWD_POWER
+Nobody has health. The roar is it.
+
+## HOUSE_CROWD_BURDEN
+When it is gone, so are you all.
+
+## BAR_LOST
+The roar is gone.
+
+## BAR_OWED
+ holds back. That was the debt.
+
+## BAR_TURN_SAVED
+Latona saves the last roar!
+
+## BAR_CANT_SPARE
+You can't spend the last 2
+roar.
+
+## BAR_ROAR
+Roar
+
+## BAR_GOAL_LONG
+Beat every rival before the
+roar is gone.
+
+## BAR_GOAL_CAPTAIN_LONG
+Beat their captain before the
+roar is gone.
+
+## BAR_ENCORE_HELP
+Someone who has gone goes
+again. That costs 2 roar.
+
+## BAR_ENCORE_POOR
+You can't spend the last 2
+roar. They keep you alive.
+
+## BAR_SURE_CRIT_HELP
+Pay 2 roar for a certain
+critical on a rival who is
+off balance.
+
+## BAR_SURE_CRIT_POOR
+You can't spend the last 2
+roar.
+
+## BAR_CHANT_POOR
+You can't spend the last 2
+roar.
+
+## BAR_CHANT_SHIELDS_UP_1
+2 roar: one who has gone braces.
+
+## BAR_SHIELDS_UP_HELP
+2 roar: someone who has gone
+braces.
+
+## BAR_CHANT_SWITCH_1
+2 roar: two neighbors on your team
+
+## BAR_SWITCH_HELP
+2 roar: two of yours side by
+side trade places.
+
+## BAR_CHANT_ARM_ME_1
+2 roar: a silver weapon
+
+## BAR_SPARE_HELP
+Lose 2 roar. They will
+remember it.
+
+## BAR_ALL_IN_HELP
+Spend all roar but one on one
+spell. Each adds 3 damage, and
+nobody hits back.
+
+## BAR_ALL_IN_POOR
+You can't spend the last of
+your roar.
+
+## BAR_RULE_LIGHT_IVALDI
+Once a fight: roar for damage.
+
+## BAR_RULE_STAFF_LATONA
+Once a circuit, saves the roar.
+
+## BAR_GEAR_VULNERARY
+Guards against the next hit
+
+## BAR_HELP_VULNERARY
+Guards you against
+the next hit.
+
+## BAR_RULE_RAW_STEAK
+Guards you against the next hit.
+
+## BAR_USE_RAW_STEAK
+Guards you against
+the next hit.
+
+## BAR_RULE_ELIXIR
+Guards all of you, one hit each.
+
+## BAR_USE_ELIXIR
+Guards all of you
+against a hit each.
+
+## BAR_RULE_FIREWATER
+Costs 2 roar.
+4 more damage this fight.
+
+## BAR_USE_FIREWATER
+Lose 2 roar. Hit
+4 harder this
+fight.
+
+## BAR_RULE_EMBER_RING
+Fire guards you.
+
+## BAR_USE_EMBER_RING
+Fire guards you
+against a hit.
+
+## BAR_RULE_DEVIL_SWORD
+Costs 1 roar a swing.
+
+## BAR_RULE_DEVIL_LANCE
+Costs 1 roar a swing.
+
+## BAR_RULE_AXE_DEVIL
+Costs 1 roar a swing.
+
+## BAR_RULE_DARK_ECLIPSE
+Costs 1 roar a swing.
+
+## BAR_RULE_DARK_NOSFERATU
+A hit guards you.
+
+## BAR_RULE_SWORD_RUNESWORD
+Magic. A hit guards you.
+
+## BAR_SKILL_UNDYING
+Stops one blow that ends it all.
+
+## BAR_POWER_SHIELD_B
+4 less damage.
+
+## BAR_POWER_GENERAL_A
+Teammates beside take 6 less.
+
+## BAR_POWER_GENERAL_B
+They take 4 less themselves.
+
+## BAR_POWER_SURGEON_A
+Guards a teammate beside them
+
+## BAR_POWER_DRUID_A
+Guarded against a hit after
+
+## BAR_POWER_DRUID_B
+they hit on your turn.
+
+## BAR_POWER_DRUID_LEGEND_A
+Guarded after every hit of
+
+## BAR_POWER_DRUID_LEGEND_B
+theirs.
+
+## BAR_POWER_BISHOP_A
+Guards everyone within 2 tiles
+
+## BAR_POWER_BISHOP_B
+when they down a rival.
+
+## BAR_POWER_BISHOP_LEGEND_A
+Nobody falls here, so this
+
+## BAR_POWER_BISHOP_LEGEND_B
+is never needed.
+
+## BAR_POWER_BERSERKER_A
+1 more attack for each roar
+
+## BAR_POWER_BERSERKER_B
+that is missing, or a bit more.
+
+## BAR_POWER_BERSERKER_LEGEND_A
+A hit costs them 1 roar less
+
+## BAR_POWER_BERSERKER_LEGEND_B
+while there are 8 or more.
+
+## BAR_HELP_HEAL
+Guard a teammate beside them
+against the next hit. This is
+your action for the turn.
+
+## BAR_PAST_BRAWLER_TWO
+2: +5 damage with 4 roar or less
+
+## BAR_PAST_BRAWLER_THREE
+3: all, with 7 roar or less
+
+## BAR_PAST_PRIEST_TWO
+2: roar you pay guards one
+
+## BAR_PAST_PRIEST_THREE
+3: guards two, and all take 3 less
+
+## BAR_REST_PATCH_HELP
+4 more roar, up to 10.
+
+## BAR_REST_PATCH_HURT
+You could use it.
+
+## BAR_REST_PATCH_FINE
+The roar is full already.
+
+## BAR_HEALTH_TITLE
+The crowd is back
+
+## BAR_HEALTH_ABOUT
+This is what the next fight has.

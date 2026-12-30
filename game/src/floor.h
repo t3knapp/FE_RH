@@ -26,8 +26,8 @@ void Floor_Draw(int x, int y);
    proc waits for that. */
 s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, int how);
 
-/* Start showing someone get hurt. Wait a frame, then Floor_HurtShown. */
-void Floor_ShowHurt(struct Unit * unit, int damage);
+/* Start showing someone get hurt. how is HARM_. Wait a frame, then Floor_HurtShown. */
+void Floor_ShowHurt(struct Unit * unit, int damage, int how);
 void Floor_HurtShown(void);
 
 /* A unit from the number we wrote down, or NULL if they are gone. */

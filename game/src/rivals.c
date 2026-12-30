@@ -2,6 +2,7 @@
    best plan goes. The sums come from the game's practice battle, so they are the forecast's own. */
 
 #include "fight.h"
+#include "crowdpleaser.h"
 #include "charms.h"
 #include "trouble.h"
 #include "bmidoten.h"
@@ -93,6 +94,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     struct BattleHit * strike;
     int damage, hit, crit, dealt, fell, worth;
     int strikes = 0, answers = 0;
+    int health = target->curHP; /* what felling them takes */
 
     BattleGenerateSimulation(rival, target, x, y, slot);
 
@@ -114,19 +116,25 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
     if (damage < 0)
         damage = 0;
 
-    fell = ChanceToFell(hit, crit, damage, strikes, target->curHP);
+    if (Bar_Covers(target)) /* a hit costs them points of the roar, which are worth more than health */
+    {
+        damage *= BAR_WORTH;
+        health *= BAR_WORTH;
+    }
+
+    fell = ChanceToFell(hit, crit, damage, strikes, health);
     dealt = strikes * hit * damage * (100 + crit) / 100;
 
-    if (dealt > target->curHP * 100)
-        dealt = target->curHP * 100;
+    if (dealt > health * 100)
+        dealt = health * 100;
 
     worth = ATTACKING + dealt + fell * FELLING / 100;
 
-    if (target->pCharacterData->number == PID_LORD)
+    if (target->pCharacterData->number == PID_LORD || Bar_Covers(target)) /* anyone's end is the run's */
         worth += fell * FELLING_LORD / 100;
 
     /* The practice battle stops when someone falls, but the blow that fells them can still miss. */
-    if (answers == 0 && target->curHP <= damage && gBattleTarget.weapon != 0)
+    if (answers == 0 && health <= damage && gBattleTarget.weapon != 0)
         answers = 1;
 
     if (answers != 0)

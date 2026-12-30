@@ -1,6 +1,7 @@
 /* One bout: who stands where, and when it is over. */
 
 #include "run.h"
+#include "crowdpleaser.h"
 #include "bm.h"
 #include "bmsave.h"
 #include "bmmap.h"
@@ -173,7 +174,7 @@ s8 Bout_IsLost(struct EventInfo * info)
 {
     struct Unit * lord = GetUnitFromCharId(PID_LORD);
 
-    return lord != NULL && (lord->state & US_DEAD) != 0;
+    return Bar_IsEmpty() || (lord != NULL && (lord->state & US_DEAD) != 0);
 }
 
 s8 Bout_IsWonInRun(struct EventInfo * info)
@@ -260,6 +261,7 @@ static CONST_DATA EventListScr Scene_Free[] = {
 };
 
 static CONST_DATA EventListScr Scene_Lost[] = {
+    ASMC(Bar_SaysLost)
     ASMC(Bout_Forget)
     TIP(MSG_BOUT_LOST)
     FADI(16)
