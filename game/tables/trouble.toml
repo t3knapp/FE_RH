@@ -11,5 +11,23 @@ SINGE_DAMAGE = 2 # a Mage's own burn, once
 ENCHANTED_DAMAGE = 2
 ENCHANTED_HITS = 2
 TRICK_REACH = 3
+TROUBLE_TILE = 0x29C # marks: four, and two in the row below. Beside the pictures of what lies on the sand
 HARM_CIRCUIT_2 = 150 # in hundredths of the first
 HARM_CIRCUIT_3 = 200
+
+# To try the tricks in, until the road offers people who know them
+[fight.tricks]
+arena = "colonnade"
+blue = [
+    { who = "lord", items = ["SWORD_STEEL"] },
+    { who = "vey", class = "Enchanter", items = ["ANIMA_FIRE"] },
+    { who = "moth", class = "Hexer", items = ["DARK_FLUX"] },
+    { who = "wick", items = ["SWORD_STEEL"] },
+]
+red = [
+    { who = "captain", hp = 40, pow = 0, skl = 5, spd = 6, def = 2, res = 1, items = ["SWORD_IRON"] },
+    { who = "rival", hp = 40, pow = 0, skl = 3, spd = 3, def = 3, res = 0, items = ["LANCE_IRON"] },
+    { who = "rival_brute", hp = 40, pow = 0, skl = 2, spd = 2, def = 2, res = 0, items = ["AXE_IRON"] },
+    { who = "rival_archer", hp = 40, pow = 0, skl = 4, spd = 3, def = 1, res = 0, items = ["BOW_IRON"] },
+    { who = "rival_blade", hp = 40, pow = 0, skl = 4, spd = 5, def = 1, res = 0, items = ["SWORD_IRON"] },
+]

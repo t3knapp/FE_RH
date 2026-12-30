@@ -17,6 +17,16 @@ FIGHTER = 16  # bytes in struct Fighter
 MOST = 10  # MOST_FIGHTERS
 STATES = ("offBalance", "braced", "hasHitBack", "disarmed", "held", "wounded", "owes", "snares")
 STATE = {name: i for i, name in enumerate(STATES)}
+# As in trouble.h: number, then where in struct Fighter how many turns are left stands, first bit and how many bits
+TROUBLES = {
+    "held": (0, 4, 0, 8),
+    "burning": (1, 10, 0, 2),
+    "frozen": (2, 10, 2, 2),
+    "shocked": (3, 10, 4, 2),
+    "cracked": (4, 10, 6, 2),
+    "blinded": (5, 11, 0, 2),
+    "lured": (6, 11, 2, 2),
+}
 STATS = {"max_health": 0x12, "health": 0x13, "power": 20, "skill": 21, "speed": 22, "defense": 23, "resistance": 24}
 
 
@@ -76,6 +86,39 @@ class Fight(Game):
 
     def set_state(self, who: str, what: str, value: int = 1) -> None:
         self.write(self._fighter(who) + STATE[what], bytes([value]))
+
+    # ---------------------------------------------------------------- troubles
+
+    def troubles(self, who: str) -> frozenset[str]:
+        """What is wrong with someone."""
+        fighter = self.read(self._fighter(who), FIGHTER)
+        return frozenset(name for name, (_, at, bit, size) in TROUBLES.items() if fighter[at] >> bit & (1 << size) - 1)
+
+    def call(self, function: str, *numbers: int) -> int:
+        """Call one of our own functions, for what a script can't bring about. The game's routine for one frame is
+        swapped for a few steps that do it. Says what the function answered."""
+        code, data, main = 0x0203FF00, 0x0203FF40, symbol("gMainCallback")
+        assert not any(self.read(code, 0x80)), "this memory should be free"
+        old = self.u32(main)
+        # push {r4, lr}; r4 = data; r0 to r3 and r4 from it; bl to the last bx r4; the answer goes behind them;
+        # the old routine goes back; return
+        steps = [0xB510, 0x4C09, 0x6820, 0x6861, 0x68A2, 0x68E3, 0x6924, 0xF000, 0xF808, 0x4C05, 0x6160, 0x69A0]
+        steps += [0x69E1, 0x6001, 0xBC10, 0xBC02, 0x4708, 0x4720, 0, 0]
+        four = (*numbers, 0, 0, 0, 0)[:4]
+        self.write(data, struct.pack("<8I", *four, self.place(function) | 1, 0, main, old))
+        self.write(code, struct.pack("<20HI", *steps, data))
+        self.write(main, struct.pack("<I", code | 1))
+        self.wait(2)
+        assert self.u32(main) == old, "our steps never ran"
+        answer = self.u32(data + 20)
+        self.write(code, b"\0" * 0x80)
+        return answer
+
+    def trouble(self, who: str, *which: str, by: str = "lord") -> None:
+        """Give someone troubles as a trap, a trick, a weapon or an item does. What follows is shown once someone has
+        acted."""
+        for name in which:
+            self.call("Trouble_Give", self.unit_address(who), TROUBLES[name][0], self.unit_address(by))
 
     def dice(self, *strikes: str) -> None:
         self.write(symbol("gRNSeeds"), struct.pack("<3H", *seeds(strikes)))

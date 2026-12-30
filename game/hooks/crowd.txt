@@ -7,6 +7,7 @@ listen side_begin Crowd_SideBegins
 listen strike Crowd_SeesStrike
 listen trap_sprung Crowd_SeesTrap
 listen fall Crowd_SeesFall
+listen undone Crowd_SeesUndone
 map_command gEncoreCommand 10
 
 # crowd_crit.c

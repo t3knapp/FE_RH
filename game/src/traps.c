@@ -1,6 +1,8 @@
 /* The Trapper's traps, and what they do to whoever walks into them. LOW_BLOWS.md has the rules. */
 
 #include "floor.h"
+#include "trouble.h"
+#include "tricks.h"
 #include "bm.h"
 #include "bmidoten.h"
 #include "bmio.h"
@@ -21,12 +23,13 @@
 #include "constants/songs.h"
 
 #define TAKEN_ACTION_TRAP (1 << 4) /* the game uses the first four */
-#define HELD_TURNS 2               /* the one they are in, and the next */
 
 struct Hidden
 {
     u8 x, y;
-    u8 kind;
+    u8 kind : 2;
+    u8 element : 2;
+    u8 enchanter : 4; /* the number of one of ours */
     u8 by;
 };
 
@@ -79,6 +82,53 @@ void Trap_Remove(int x, int y)
         trap->kind = TRAP_KIND_NONE;
 }
 
+s8 Trap_CanHide(int x, int y)
+{
+    return gBmMapUnit[y][x] == 0 && Floor_IsOpen(x, y) && Trap_At(x, y) == TRAP_KIND_NONE && FindRoom() != NULL;
+}
+
+s8 Trap_Hide(int x, int y, int kind, struct Unit * by)
+{
+    struct Hidden * trap = FindRoom();
+
+    if (!Trap_CanHide(x, y))
+        return FALSE;
+
+    trap->x = x;
+    trap->y = y;
+    trap->kind = kind;
+    trap->element = ELEMENT_NONE;
+    trap->by = by != NULL ? by->index : 0;
+    Floor_Draw(x, y);
+    RenderBmMap();
+    return TRUE;
+}
+
+void Trap_Enchant(int x, int y, int element, struct Unit * by)
+{
+    struct Hidden * trap = Find(x, y);
+
+    if (trap == NULL)
+        return;
+
+    trap->element = element;
+    trap->enchanter = by != NULL ? by->index & 0xF : 0;
+}
+
+int Trap_ElementAt(int x, int y)
+{
+    struct Hidden * trap = Find(x, y);
+
+    return trap != NULL ? trap->element : ELEMENT_NONE;
+}
+
+s8 Trap_Enchanted(int number, int * x, int * y)
+{
+    *x = sTraps[number].x;
+    *y = sTraps[number].y;
+    return sTraps[number].kind != TRAP_KIND_NONE && sTraps[number].element != ELEMENT_NONE;
+}
+
 void Traps_Forget(void)
 {
     CpuFill16(0, sTraps, sizeof(sTraps));
@@ -92,8 +142,7 @@ static s8 CanHideAt(int x, int y)
 {
     int distance = ABS(x - gActiveUnit->xPos) + ABS(y - gActiveUnit->yPos);
 
-    return distance > 0 && distance <= TRAP_REACH && gBmMapUnit[y][x] == 0 && Floor_IsOpen(x, y)
-        && Trap_At(x, y) == TRAP_KIND_NONE;
+    return distance > 0 && distance <= TRAP_REACH && Trap_CanHide(x, y);
 }
 
 /* The movement map is what the blue tiles are drawn from. FALSE if there is nowhere. */
@@ -124,7 +173,7 @@ static u8 CanTrap(const struct MenuItemDef * def, int number)
 {
     int x, y;
 
-    if (gActiveUnit->pClassData->number != JOB_TRAPPER || (gBmSt.taken_action & TAKEN_ACTION_TRAP))
+    if (!Trick_Knows(gActiveUnit, JOB_TRAPPER) || (gBmSt.taken_action & TAKEN_ACTION_TRAP))
         return MENU_NOTSHOWN;
 
     if (FindRoom() == NULL)
@@ -160,14 +209,7 @@ static void Hiding_Choose(struct WarpSelectProc * proc)
     {
         if (CanHideAt(x, y))
         {
-            struct Hidden * trap = FindRoom();
-
-            trap->x = x;
-            trap->y = y;
-            trap->kind = sHiding;
-            trap->by = gActiveUnitId;
-            Floor_Draw(x, y);
-            RenderBmMap();
+            Trap_Hide(x, y, sHiding, gActiveUnit);
             PlaySoundEffect(SONG_SE_SYS_WINDOW_SELECT1);
             Proc_Break(proc);
             return;
@@ -252,7 +294,14 @@ void Traps_StepsLeft(int x, int y, int movement, int unitId)
     if (movement < MAP_MOVEMENT_EXTENDED && unit != NULL && unit->pCharacterData != NULL
         && unit->xPos == x && unit->yPos == y)
     {
-        if (Fighter_Of(unit)->held)
+        struct Steps steps;
+
+        steps.unit = unit;
+        steps.movement = movement;
+        Tell_steps(&steps);
+        movement = steps.movement;
+
+        if (Trouble_IsStuck(unit))
             movement = 0;
         else if (sWalker == (u8) unit->index)
             movement = movement > sStepsTaken ? movement - sStepsTaken : 0;
@@ -320,11 +369,13 @@ struct SpringProc
     PROC_HEADER;
     s16 kind;
     s16 by;
+    u8 element;
+    u8 enchanter;
 };
 
 static int DamageOf(int kind)
 {
-    return kind == TRAP_KIND_SNARE ? SNARE_DAMAGE : SPIKES_DAMAGE;
+    return Harm_Now(kind == TRAP_KIND_SNARE ? SNARE_DAMAGE : SPIKES_DAMAGE);
 }
 
 static void Spring_Show(struct SpringProc * proc)
@@ -335,6 +386,8 @@ static void Spring_Show(struct SpringProc * proc)
     gActiveUnit->yPos = trap->y;
     proc->kind = trap->kind;
     proc->by = trap->by;
+    proc->element = trap->element;
+    proc->enchanter = trap->enchanter;
     trap->kind = TRAP_KIND_NONE;
     Floor_Draw(trap->x, trap->y);
     RenderBmMap();
@@ -344,28 +397,49 @@ static void Spring_Show(struct SpringProc * proc)
     Floor_ShowHurt(gActiveUnit, DamageOf(proc->kind));
 }
 
+/* An enchanted trap goes off all around. */
+static void Spring_Element(struct SpringProc * proc, struct Unit * sprung)
+{
+    struct Unit * by = Floor_Whose(proc->enchanter);
+    int trouble = Trouble_OfElement(proc->element);
+    int i;
+
+    Trouble_Give(sprung, trouble, by);
+
+    for (i = FACTION_RED + 1; i < FACTION_RED + 0x40; i++)
+    {
+        struct Unit * unit = GetUnit(i);
+
+        if (unit != NULL && UNIT_IS_VALID(unit) && RECT_DISTANCE(unit->xPos, unit->yPos, sprung->xPos, sprung->yPos) == 1)
+            Trouble_Give(unit, trouble, by);
+    }
+}
+
 static void Spring_Hurt(struct SpringProc * proc)
 {
     struct Sprung sprung;
+    s8 fell;
 
     sprung.unit = gActiveUnit;
     sprung.by = Floor_Whose(proc->by);
     Tell_trap_sprung(&sprung);
 
-    if (Floor_Hurts(proc, gActiveUnit, sprung.by, DamageOf(proc->kind), HARM_TRAP))
-    {
-        Tell_fallen(proc);
-        return;
-    }
+    fell = Floor_Hurts(proc, gActiveUnit, sprung.by, DamageOf(proc->kind), HARM_TRAP);
 
     if (proc->kind == TRAP_KIND_SNARE)
-    {
-        struct Fighter * fighter = Fighter_Of(gActiveUnit);
+        Trouble_Give(gActiveUnit, TROUBLE_HELD, sprung.by);
 
-        /* a captain tears through every snare but the first, or one Trapper could hold them for the whole fight */
-        fighter->held = (gActiveUnit->pCharacterData->attributes & CA_BOSS) && fighter->snares != 0 ? 1 : HELD_TURNS;
-        fighter->snares++;
-    }
+    if (proc->element != ELEMENT_NONE)
+        Spring_Element(proc, gActiveUnit);
+
+    if (fell)
+        Tell_fallen(proc);
+}
+
+static void Spring_GoOn(struct SpringProc * proc)
+{
+    if (!UNIT_IS_VALID(gActiveUnit) || gActiveUnit->curHP == 0)
+        return;
 
     /* They choose again from here. So the list of rivals goes one back, and what the game does at the end of
        someone's turn is skipped. */
@@ -382,6 +456,19 @@ static CONST_DATA struct ProcCmd sSpring[] = {
     PROC_CALL(Floor_HurtShown),
     PROC_CALL(Spring_Hurt),
     PROC_SLEEP(0),
+    PROC_CALL(Trouble_Settle),
+    PROC_SLEEP(0),
+    PROC_CALL(Spring_GoOn),
+    PROC_SLEEP(0),
+    PROC_END,
+};
+
+static CONST_DATA struct ProcCmd sAfterwards[] = {
+    PROC_CALL(Tricks_Do),
+    PROC_CALL(Trouble_Settle),
+    PROC_SLEEP(0),
+    PROC_CALL(Tell_acted),
+    PROC_SLEEP(0),
     PROC_END,
 };
 
@@ -391,8 +478,8 @@ bool Traps_Spring(ProcPtr proc)
     if (gActionData.unitActionType != UNIT_ACTION_TRAPPED || UNIT_FACTION(gActiveUnit) != FACTION_RED
         || Trap_At(gActionData.xMove, gActionData.yMove) == TRAP_KIND_NONE)
     {
-        Tell_acted(proc);
-        return FALSE; /* wait for whatever a listener started */
+        Proc_StartBlocking(sAfterwards, proc);
+        return FALSE;
     }
 
     Proc_StartBlocking(sSpring, proc);
@@ -421,19 +508,7 @@ void Traps_SaveBetweenRivals(ProcPtr proc)
     sGoesAgain = 0;
 }
 
-/* The other side's turn is over, and with it one of the turns that they were held for. */
 void Traps_NextSide(u8 * side)
 {
-    int other = *side == FACTION_BLUE ? FACTION_RED : FACTION_BLUE;
-    int i;
-
     sWalker = 0;
-
-    for (i = other + 1; i < other + 0x40; i++)
-    {
-        struct Unit * unit = GetUnit(i);
-
-        if (unit != NULL && UNIT_IS_VALID(unit) && Fighter_Of(unit)->held)
-            Fighter_Of(unit)->held--;
-    }
 }

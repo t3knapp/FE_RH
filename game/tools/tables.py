@@ -14,7 +14,7 @@ Every file can hold any of these, and a name may be used only once over all file
     [drawing.name]       colors, rows      a drawing of ours, 16 by 16. "." lets the tile show through
     [terrain.NAME]       cost, defense, avoid  changes to a kind of ground, for whoever doesn't fly
     [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME. With kind = "captain" it is won
-                                           when their captain is down
+                                           when their captain is down. Someone in it can have another class
 """
 
 import json
@@ -146,7 +146,7 @@ def fights_code(tables: Table, arenas: dict[str, Table]) -> str:
                 raise SystemExit(f"fight {name}: {fight['arena']} has only {len(starts)} places for {side}")
             for who, (x, y) in zip(fight[side], starts, strict=False):
                 person = tables["person"][who["who"]]
-                job = tables["class"][person["class"]]
+                job = tables["class"][who.get("class", person["class"])]
                 stats = [who.get(stat, job[stat]) for stat in STATS[:6]]
                 items = ", ".join(f"ITEM_{item}" for item in who["items"])
                 spawns.append(

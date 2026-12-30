@@ -1,0 +1,125 @@
+## COMES_UNDONE
+ comes undone!
+
+## ENCHANT
+Enchant
+
+## HELP_ENCHANT
+Put fire, frost or spark on a
+weapon or a trap. This is your
+action for the turn.
+
+## FIRE
+Fire
+
+## HELP_FIRE
+The next two hits do 2 more and
+burn, for two turns.
+
+## FROST
+Frost
+
+## HELP_FROST
+The next two hits do 2 more and
+freeze: they can't walk.
+
+## SPARK
+Spark
+
+## HELP_SPARK
+The next two hits do 2 more. The
+spark jumps to another nearby.
+
+## ENCHANT_WHERE
+Whose weapon, or which trap?
+
+## CURSE
+Curse
+
+## HELP_CURSE
+Curse a rival within 3 tiles.
+This is your action for the
+turn.
+
+## CRACK
+Crack
+
+## HELP_CRACK
+Every hit on them does 5 more,
+for two turns.
+
+## BLIND
+Blind
+
+## HELP_BLIND
+Their hits do half, for two
+turns.
+
+## LURE
+Lure
+
+## HELP_LURE
+They come after you and nobody
+else, for two turns.
+
+## CURSE_WHO
+Curse whom?
+
+# The stat screen's line for what is wrong with someone, and what R says about each
+## HELD
+Held
+
+## BURNING
+Burning
+
+## FROZEN
+Frozen
+
+## SHOCKED
+Shocked
+
+## CRACKED
+Cracked
+
+## BLINDED
+Blinded
+
+## LURED
+Lured
+
+## SEVERAL
+Several
+
+## ABOUT_HELD
+Held: can't walk.
+
+## ABOUT_BURNING
+Burning: hurts as a turn begins.
+
+## ABOUT_FROZEN
+Frozen: can't walk.
+
+## ABOUT_SHOCKED
+Shocked: it jumped to another.
+
+## ABOUT_CRACKED
+Cracked: hits do 5 more.
+
+## ABOUT_BLINDED
+Blinded: hits for half.
+
+## ABOUT_LURED
+Lured: goes for one of you only.
+
+## ABOUT_FIRE
+Fire on their weapon.
+
+## ABOUT_FROST
+Frost on their weapon.
+
+## ABOUT_SPARK
+Spark on their weapon.
+
+# Put together from the lines above
+## ABOUT_TROUBLES
+Nothing.

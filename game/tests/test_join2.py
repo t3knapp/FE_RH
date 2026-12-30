@@ -368,8 +368,8 @@ class Circuit(Joined2):
             if not seen:
                 game.wait(5)
                 continue
-            if "makes room" in seen.title:  # switching off goes back to the page before it
-                self.look("makes_room")
+            if "makes room" in seen.title or seen.title == "Before and after":  # switching off doesn't bring it back
+                self.look(seen.title.lower().replace(" ", "_"))
                 game.press("A", 10)
                 continue
             self.on(seen.title, game.step.lower())
