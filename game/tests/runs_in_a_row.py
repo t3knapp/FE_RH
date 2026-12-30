@@ -38,12 +38,27 @@ class FreshSave(Journey):
         super().choose(command)
 
     def spare_ours(self) -> None:
-        """No floor falls under any of ours. They walk at random, onto what is striped too."""
+        """They walk at random, onto what falls next too. Whoever stands there steps to the nearest floor that stays"""
+        rows = struct.unpack("<16I", self.read(self.place("gMarkedRows"), 64))
         for unit in self.units("blue"):
-            x, y = unit.at
-            row = self.place("gMarkedRows") + 4 * y
-            if unit.alive and y < 16:
-                self.write(row, struct.pack("<I", self.u32(row) & ~(1 << x)))
+            if not unit.alive or not self.stripes(rows, unit.at):
+                continue
+            taken = {other.at for color in ("blue", "red") for other in self.units(color)}
+            free = [
+                (x, y)
+                for x in range(1, 14)
+                for y in range(1, 9)
+                if (x, y) not in taken and not self.stripes(rows, (x, y)) and self.call("Floor_IsOpen", x, y) & 0xFF
+            ]
+            if free:
+                at = min(free, key=lambda spot: abs(spot[0] - unit.at[0]) + abs(spot[1] - unit.at[1]))
+                self.write(self.unit_address_of(unit.slot) + 0x10, bytes(at))
+                self.call("RefreshEntityBmMaps")
+                self.call("RefreshUnitSprites")
+
+    @staticmethod
+    def stripes(rows: tuple[int, ...], at: tuple[int, int]) -> bool:
+        return bool(rows[at[1]] >> at[0] & 1)
 
 
 class Runs(Traveller):
@@ -181,10 +196,11 @@ class Runs(Traveller):
         game.wait_for_turn()
         game.animations_off()
         game.write(symbol("sActiveMsg"), bytes(4))
-        game.write(symbol("gUnitArrayBlue") + 12, bytes([DEAD | 1, 0, 0, 0]))
         other = next((u for u in game.units("blue") if u.slot != 1 and u.alive and u.health), None)
         if not other:
-            raise Oddity("the noble is alone, so the script can't lose the run")
+            self.fall_alone()
+            return
+        game.write(symbol("gUnitArrayBlue") + 12, bytes([DEAD | 1, 0, 0, 0]))
         game.point(*other.at)
         game.press("A", 40)
         game.press("A", 20)
@@ -194,6 +210,23 @@ class Runs(Traveller):
                 return
             game.wait(5)
         raise Oddity("the noble is gone, and the run goes on")
+
+    def fall_alone(self) -> None:
+        """Weak, and in nobody's favor, until the rivals have come"""
+        game = self.game
+        for _ in range(10):
+            game.set("lord", health=1, defense=0, resistance=0, speed=0)
+            game.write(game.place("gCrowd"), bytes(1))
+            game.point(*game._empty_spot())
+            game.press("A", 40)
+            game.choose("End")
+            for _ in range(200):
+                if game.message == "BOUT_LOST":
+                    return
+                if game.is_our_turn():
+                    break
+                game.wait(10)
+        raise Oddity("nobody went for the noble")
 
     # ------------------------------------------------------------ after a run
 

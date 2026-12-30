@@ -12,7 +12,8 @@ ROAR_WARLORDS says, for each empty place makes the noble stronger. All houses pl
 
 What earlier runs left is ROAR_SAVE: "new" for a very first run, which only has the Warlord, "open" with everything
 unlocked and nobody in the hall (as it is without it), "hall" with everything and twelve champions. ROAR_DEALS says how
-many of ten patrons' offers are taken, 0 without it.
+many of ten patrons' offers are taken, 0 without it. With ROAR_ROAD=blood it goes to every blood bout it can reach,
+which is where someone from the hall can wait.
 """
 
 import json
@@ -164,7 +165,11 @@ class WholeDays(Days):
             game.wait(6)
             return
         open_now = [i for i in range(7) if game.call("Road_IsOpen", i) & 0xFF]
-        if shown[0] not in open_now or dangers[shown[0]] > min(dangers[i] for i in open_now):
+        if os.environ.get("ROAR_ROAD") == "blood" and any(dangers[i] == 3 for i in open_now):
+            wanted = 3
+        else:
+            wanted = min(dangers[i] for i in open_now)
+        if shown[0] not in open_now or dangers[shown[0]] != wanted:
             game.press("D", 8)
             return
         self.rounds = 0
@@ -213,6 +218,8 @@ def one_run(job: tuple[str, int]) -> list[dict[str, object]]:
             team = [describe(game, u) for u in game.units("blue")]
             where: dict[str, object] = {"bout": bout, "danger": days.danger, "arena": days.arena, "kind": days.kind}
             where |= {"boss": boss_of(game), "deal": deal, "quarters": quarters_of(game)}
+            heroes = [u for u in game.units("red") if game.call("Team_HeroOf", game.unit_address_of(u.slot))]
+            where["led by"] = "someone from the hall" if heroes else ""
             result = game.bout()
             found.append({"house": house, "seed": seed, **where, **result, "team": team})
             if not result["won"]:
@@ -256,7 +263,7 @@ def report(rows: list[dict[str, object]]) -> None:
         add_up(f"  {arenas.get(arena, arena)}", [r for r in road if r["arena"] == arena])
     for kind, name in enumerate(("melee", "captain's bout")):
         add_up(f"  {name}", [r for r in road if r["kind"] == kind])
-    for what in ("deal", "boss", "quarters"):
+    for what in ("deal", "boss", "quarters", "led by"):
         print(f"\n== By {what}")
         for name in sorted({str(r.get(what, "")) for r in rows if "won" in r}):
             of = [r for r in rows if "won" in r and r.get(what, "") == name]
