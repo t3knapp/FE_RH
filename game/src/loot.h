@@ -17,13 +17,15 @@ enum
     FROM_COLLECTORS_CROWD, /* the crowd wants all but one of them back */
 };
 
+#define TEAMS_OWN 0xFF /* a finished captain's. It comes along after a win, whoever picks it up or doesn't */
+
 /* One thing on the sand. */
 struct OnSand
 {
     u16 item; /* with the uses it has left. 0: nothing here */
     u8 x, y;
     u8 from;
-    u8 owner; /* our unit who dropped it, or 0 */
+    u8 owner; /* our unit who dropped it, TEAMS_OWN, or 0 */
 };
 
 /* One thing that lands soon. */

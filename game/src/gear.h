@@ -27,7 +27,7 @@ int Gear_Room(int kind); /* how many of a kind one person carries */
 int Gear_Held(struct Unit * unit, int kind);
 void Gear_Tidy(void);
 int Gear_TakeSurplus(void); /* out of the hands of someone with more than they may carry. 0 if nobody has */
-void Gear_Keep(int item);   /* from someone who is gone. Between bouts only */
+void Gear_Keep(int item);   /* from someone who is gone. Once the bout is won */
 bool Gear_CanUse(struct Unit * unit, int item);
 bool Gear_TeamCanUse(int item);
 

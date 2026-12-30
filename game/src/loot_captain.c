@@ -58,7 +58,7 @@ static u8 Finish_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
         if (by != NULL && UNIT_IS_VALID(by) && by->curHP != 0 && GetUnitItemCount(by) < UNIT_ITEM_COUNT)
             sKneeling.waits = 2; /* handed over once the menu is gone */
         else
-            Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, 0);
+            Sand_Drop(sKneeling.x, sKneeling.y, sKneeling.item, FROM_FALLEN, TEAMS_OWN);
     }
 
     return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;

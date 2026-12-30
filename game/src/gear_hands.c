@@ -92,6 +92,17 @@ static u16 * Refillable(struct Unit * unit)
     return NULL;
 }
 
+/* What is in the new one goes in, as far as it fits */
+static void Refill(u16 * held)
+{
+    int uses = GetItemUses(*held) + GetItemUses(sHanding.item);
+
+    if (uses > GetItemMaxUses(*held))
+        uses = GetItemMaxUses(*held);
+
+    *held = ITEM_INDEX(*held) | uses << 8;
+}
+
 enum
 {
     FITS,
@@ -330,7 +341,7 @@ static int Give_Pick(ProcPtr proc, int row)
 
     case REFILLS:
         LeaveOldPlace();
-        *Refillable(unit) = MakeNewItem(ITEM_VULNERARY);
+        Refill(Refillable(unit));
         return HandedOver();
 
     case NEEDS_ROOM:
