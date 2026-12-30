@@ -224,6 +224,7 @@ static struct Unit * Meet(int row)
     sGuest.spd = job->baseSpd;
     sGuest.def = job->baseDef;
     sGuest.res = job->baseRes;
+    sGuest.maxHP = sGuest.curHP = job->baseHP;
 
     return &sGuest;
 }

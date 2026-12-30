@@ -218,7 +218,7 @@ Working title: **The Roar**.
 
 - **B31:** *Dropped. Freedom can't be bought.*
 - **B32:** *Dropped, for the same reason.*
-- **B33:** Winning the last bout ends the run in freedom for the noble and every teammate still alive. *Proposal, 2026-12-30:* the last page names the dead of the run too, and says that they fell.
+- **B33:** Winning the last bout ends the run in freedom for the noble and every teammate still alive. *Proposal, 2026-12-30:* the last page names the dead of the run too, up to eight, and says that they fell.
 - **B34:** *Parked: the uprising ([why](arena/RUN.md)).*
 - **B35:** *Dropped. Nobody is left behind any more.*
 
@@ -254,7 +254,7 @@ Working title: **The Roar**.
 - **B98:** A Vulnerary heals a third of the user's health, three times. A new one refills the one a fighter holds.
 - **B50:** The team never has more than four people, noble included, or five with the extra bunk, and at most four fight.
 - **B53:** Every rest sells vulneraries and a steel weapon, plain tome or Heal staff for every weapon type, and costs no rest action. The bigger shop comes before bouts 3, 6 and 9, and adds other weapons, consumables, Chants and mending. Charms and relics are never sold.
-- **B54:** Each circuit has exactly one blood bout, and at least one route avoids it.
+- **B54:** Each circuit has exactly one blood bout, and at least one route avoids it. *Proposal, 2026-12-30:* the Crowdpleaser's first circuit has none (B100).
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
 - **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.

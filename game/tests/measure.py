@@ -60,8 +60,7 @@ def swapped_rivals(source: str) -> str:
         ("s8 Rival_CanStopAt(", "static s8 Pilot_CanStopAt("),
         ("Rival_CanStopAt(", "Pilot_CanStopAt("),
         ("static int Danger(", "int Pilot_NotUsed("),
-        ("Floor_Danger(x, y) == DANGER_NONE && Danger(x, y) == 0", "Floor_Danger(x, y) == DANGER_NONE"),
-        ("(outside && Danger(x, y) != 0)", "FALSE"),  # that they hold back on turn 1 is the rivals' rule alone
+        ("outside = gPlaySt.chapterTurnNumber == 1 && lured == NULL;", "outside = FALSE;"),  # the rivals' rule alone
         ("    return gBmMapMovement[y][x] <=", "    if (!Floor_IsOpen(x, y)) /* wings carry them over it */\n"
          "        return FALSE;\n\n    return gBmMapMovement[y][x] <="),
         ("        GenerateUnitMovementMap(rival);",   # as the player is shown it: some only fly beside a friend

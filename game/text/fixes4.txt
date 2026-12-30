@@ -158,8 +158,8 @@ what it costs them.
 ## RULE_HOUSES_1
 The Warlord
 ## RULE_HOUSES_1_ABOUT
-Stronger for each empty place on
-the team. Twice that with a class.
+Stronger for each empty place. Two
+times that with a second class.
 ## RULE_HOUSES_2
 The Beastmaster
 ## RULE_HOUSES_2_ABOUT

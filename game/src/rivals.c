@@ -4,6 +4,7 @@
 #include "fight.h"
 #include "crowdpleaser.h"
 #include "charms.h"
+#include "classes.h"
 #include "trouble.h"
 #include "moving.h"
 #include "bmidoten.h"
@@ -433,6 +434,52 @@ static int WalkFrom(int x, int y, struct Unit * goal)
     return steps <= MAP_MOVEMENT_EXTENDED ? steps : 200 + RECT_DISTANCE(x, y, goal->xPos, goal->yPos);
 }
 
+SCRATCH_DATA static u8 sFar[OURS] = { 0 };
+
+/* How far each of ours can walk and then hit, with whatever they carry. 0: not at all */
+static void MeasureOurReach(void)
+{
+    int i, j;
+
+    for (i = 0; i < OURS; i++)
+    {
+        struct Unit * unit = GetUnit(FACTION_BLUE + 1 + i);
+        int range = 0;
+
+        sFar[i] = 0;
+
+        if (!OnTheSand(unit))
+            continue;
+
+        Reach_Of(unit); /* some reach further with the same weapon */
+
+        for (j = 0; j < UNIT_ITEM_COUNT && unit->items[j] != 0; j++)
+            if (CanUnitUseWeapon(unit, unit->items[j]) && GetItemMaxRange(unit->items[j]) > range)
+                range = GetItemMaxRange(unit->items[j]);
+
+        Reach_Of(NULL);
+
+        if (range != 0)
+            sFar[i] = UNIT_MOV(unit) + range;
+    }
+}
+
+static bool InOurReach(int x, int y)
+{
+    int i;
+
+    for (i = 0; i < OURS; i++)
+        if (sFar[i] != 0)
+        {
+            struct Unit * unit = GetUnit(FACTION_BLUE + 1 + i);
+
+            if (RECT_DISTANCE(unit->xPos, unit->yPos, x, y) <= sFar[i])
+                return TRUE;
+        }
+
+    return FALSE;
+}
+
 /* Whether there is a safe tile to stop at that none of ours can attack. With gBmMapMovement as ShowReach left it. */
 static bool AnywhereOutside(struct Unit * rival)
 {
@@ -440,7 +487,7 @@ static bool AnywhereOutside(struct Unit * rival)
 
     for (y = 0; y < gBmMapSize.y; y++)
         for (x = 0; x < gBmMapSize.x; x++)
-            if (Rival_CanStopAt(rival, x, y) && Floor_Danger(x, y) == DANGER_NONE && Danger(x, y) == 0)
+            if (Rival_CanStopAt(rival, x, y) && Floor_Danger(x, y) == DANGER_NONE && !InOurReach(x, y))
                 return TRUE;
 
     return FALSE;
@@ -500,8 +547,11 @@ static void Walk(struct Unit * rival, struct Plan * plan)
        for them would always win. */
     outside = gPlaySt.chapterTurnNumber == 1 && lured == NULL;
 
-    if (outside && !AnywhereOutside(rival))
-        outside = FALSE;
+    if (outside)
+    {
+        MeasureOurReach();
+        outside = AnywhereOutside(rival);
+    }
 
     for (danger = DANGER_NONE; danger <= worst && best == 0; danger++)
     {
@@ -511,7 +561,7 @@ static void Walk(struct Unit * rival, struct Plan * plan)
             {
                 int cost;
 
-                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger || (outside && Danger(x, y) != 0))
+                if (!Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger || (outside && InOurReach(x, y)))
                     continue;
 
                 cost = (WalkFrom(x, y, goal) + (Floor_WillSoak(x, y) ? WADING : 0)) * 256 + gBmMapMovement[y][x] + 1;
@@ -645,7 +695,9 @@ void Rivals_Decide(void)
         Old_AiDecideMain();
         ShowReach(gActiveUnit);
 
-        if (MindsTheFloor())
+        /* With nobody to heal it would send them ahead alone, and on the first turn they hold back like the others */
+        if (MindsTheFloor()
+            && (gPlaySt.chapterTurnNumber != 1 || (gAiDecision.actionPerformed && gAiDecision.actionId != AI_ACTION_NONE)))
             return;
     }
 
