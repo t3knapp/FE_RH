@@ -384,23 +384,14 @@ void Shop_Vulnerary(ProcPtr proc, int amount)
     Old_ExecVulneraryItem(proc, amount);
 }
 
-/* Training weapons are kinds of our own, and the original knows no look for them. They borrow one. */
+/* The original knows no look for kinds of our own. They borrow one: look in tables/. */
 static int LooksLike(int item)
 {
-    static CONST_DATA u8 looks[][2] = {
-        { ITEM_TRAINING_SWORD, ITEM_SWORD_IRON },
-        { ITEM_TRAINING_LANCE, ITEM_LANCE_IRON },
-        { ITEM_TRAINING_AXE, ITEM_AXE_IRON },
-        { ITEM_TRAINING_BOW, ITEM_BOW_IRON },
-        { ITEM_TRAINING_ANIMA, ITEM_ANIMA_FIRE },
-        { ITEM_TRAINING_LIGHT, ITEM_LIGHT_LIGHTNING },
-        { ITEM_TRAINING_DARK, ITEM_DARK_FLUX },
-    };
     int i;
 
-    for (i = 0; i < ARRAY_COUNT(looks); i++)
-        if (ITEM_INDEX(item) == looks[i][0])
-            return looks[i][1];
+    for (i = 0; gItemLooks[i][0] != 0; i++)
+        if (ITEM_INDEX(item) == gItemLooks[i][0])
+            return gItemLooks[i][1];
 
     return item;
 }

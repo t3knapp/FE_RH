@@ -1,0 +1,182 @@
+# What weapons are called, and their rule in one line. Those without one only have numbers.
+# Fine Steel. Fine weapons are 2 stronger than steel, silver about 4 or 5
+## ITEM_FINE_SWORD
+Fine Sword
+## ITEM_FINE_LANCE
+Fine Lance
+## ITEM_FINE_AXE
+Fine Axe
+## ITEM_FINE_BOW
+Fine Bow
+## RULE_SWORD_BRAVE
+Strikes twice.
+## RULE_LANCE_BRAVE
+Strikes twice.
+## RULE_AXE_BRAVE
+Strikes twice.
+## RULE_BOW_BRAVE
+Strikes twice.
+
+# Blood Show: +10, +15 and +20 to criticals
+
+# Armor Buster
+## RULE_SWORD_ARMORSLAYER
+Double weapon damage to armor.
+## RULE_LANCE_HEAVYSPEAR
+Double weapon damage to armor.
+## RULE_AXE_HAMMER
+Double weapon damage to armor.
+## ITEM_RUST
+Rust
+## RULE_RUST
+Cracks them: hits do 5 more.
+## RULE_SWORD_RAPIER
+Triple against armor and riders.
+
+# Long Arm
+## RULE_SWORD_LIGHTBRAND
+Magic from two tiles away.
+## RULE_SWORD_WINDSWORD
+Magic from two tiles away.
+
+# Field Medic
+
+# Show-Offs
+## ITEM_PEACOCK_SWORD
+Peacock Sword
+## RULE_PEACOCK_SWORD
+Fell someone: 1 more roar a turn.
+## ITEM_PARADE_LANCE
+Parade Lance
+## RULE_PARADE_LANCE
+Fell someone: 1 more roar a turn.
+## ITEM_GILDED_AXE
+Gilded Axe
+## RULE_GILDED_AXE
+Fell someone: 1 more roar a turn.
+## ITEM_RIBBON_BOW
+Ribbon Bow
+## RULE_RIBBON_BOW
+Fell someone: 1 more roar a turn.
+## ITEM_FIREWORKS
+Fireworks
+## RULE_FIREWORKS
+Fell someone: 1 more roar a turn.
+
+# No Escape
+## RULE_SWORD_ZANBATO
+Double to riders. Slows anyone.
+## RULE_LANCE_HORSESLAYER
+Double to riders. Slows anyone.
+## RULE_AXE_HALBERD
+Double to riders. Slows anyone.
+## ITEM_WEIGHTED_NET
+Net
+## RULE_WEIGHTED_NET
+Holds them for a turn.
+## ITEM_STAFF_SLEEP
+Sleep
+## RULE_STAFF_SLEEP
+Holds someone far away for a turn.
+
+# Troublemakers. The first four take over the poison weapons
+## ITEM_MATADOR
+Matador
+## RULE_MATADOR
+Lures them to whoever holds it.
+## ITEM_SALT_LANCE
+Salt Lance
+## RULE_SALT_LANCE
+Blinds them.
+## ITEM_TORCH_AXE
+Torch Axe
+## RULE_TORCH_AXE
+Sets them on fire.
+## ITEM_FIRE_ARROWS
+Fire Arrows
+## RULE_FIRE_ARROWS
+Sets them on fire.
+## ITEM_FLASH
+Flash
+## RULE_FLASH
+Blinds them.
+## ITEM_FROSTBITE
+Frostbite
+## RULE_FROSTBITE
+Freezes them.
+
+# Turncoats
+## RULE_SWORD_LANCEREAVER
+Turns the weapon triangle around.
+## RULE_LANCE_AXEREAVER
+Turns the weapon triangle around.
+## RULE_AXE_SWORDREAVER
+Turns the weapon triangle around.
+## RULE_DARK_LUNA
+Ignores resistance.
+## RULE_AXE_SWORDSLAYER
+Double to swords. Turns triangle.
+
+# Stand Fast
+## ITEM_GUARD_SWORD
+Guard Sword
+## RULE_GUARD_SWORD
+2 more defense while in hand.
+## ITEM_GUARD_LANCE
+Guard Lance
+## RULE_GUARD_LANCE
+2 more defense while in hand.
+## ITEM_GUARD_AXE
+Guard Axe
+## RULE_GUARD_AXE
+2 more defense while in hand.
+
+# Death Wish. An effect of 4 costs 3 health a swing, 2 heals for half the damage
+## ITEM_DEVIL_SWORD
+Devil Sword
+## RULE_DEVIL_SWORD
+Costs 3 health a swing.
+## ITEM_DEVIL_LANCE
+Devil Lance
+## RULE_DEVIL_LANCE
+Costs 3 health a swing.
+## RULE_AXE_DEVIL
+Costs 3 health a swing.
+## RULE_DARK_ECLIPSE
+Costs 3 health a swing.
+## RULE_DARK_NOSFERATU
+Heals you for half the damage.
+## RULE_SWORD_RUNESWORD
+Magic. Heals for half the damage.
+
+# Grave Goods
+## ITEM_HEADSTONE
+Headstone
+## RULE_HEADSTONE
+2 more for each who fell, up to 6.
+## ITEM_DIRGE
+Dirge
+## RULE_DIRGE
+2 more for each who fell, up to 6.
+
+# Relics hit like silver and never break
+## RULE_AXE_GARM
+5 health, 1 speed, 1 def, 1 res.
+## RULE_LANCE_SIEGMUND
+Alone, you hit back at everyone.
+## RULE_SWORD_AUDHULMA
+First critical a turn freezes.
+## RULE_BOW_NIDHOGG
+First hit on each disarms them.
+## RULE_ANIMA_EXCALIBUR
+A teammate near you moves again.
+## RULE_SWORD_SIEGLINDE
+Those beside you share your power.
+## RULE_LANCE_VIDOFNIR
+You count twice for your pasts.
+## RULE_LIGHT_IVALDI
+Once a fight: all roar for damage.
+## RULE_DARK_GLEIPNIR
+Chains them to a rival nearby.
+## RULE_STAFF_LATONA
+Once a circuit, saves someone.
