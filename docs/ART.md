@@ -36,6 +36,14 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | The verdict | A plain box of text and two ordinary sounds | The stands, a thumb, and a crowd that cheers or boos |
 | An encore | An ordinary sound | A cheer, and a glow on whoever goes again |
 
+## Fixes 1
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| Where one of yours fell | A gravestone, or a heart if the crowd let them live | Something that lies on the sand, such as a helmet or a flower |
+| The crowd's thumb | The pointing hand again, now on blue for live and on red for die | Still a thumb |
+| The noble with a lance, an axe or a bow | In battle they turn into other people: a cloaked lord, a bare-chested brute, a green-haired archer | The noble's own moves with each weapon |
+
 ## 1c The floor and the Trapper
 
 | What | Stand-in now | What it needs |
