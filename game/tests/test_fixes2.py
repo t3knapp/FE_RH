@@ -15,7 +15,7 @@ from test_rest import Resting
 from test_rivals import Rivals, between
 from test_run import RunTest
 
-from game import UNIT, Game, constant, symbol
+from game import STEPS, UNIT, Game, constant, symbol
 
 VULNERARY = 0x6C
 TWO = bytes([STEEL_SWORD, 20, STEEL_SWORD, 19]) + bytes(6)
@@ -248,6 +248,31 @@ class Forecast(BuildTest):
         fight.wait(100)
         fight.screenshot("fixes2_off_balance_twice")
         self.assertEqual(fight.message, "OFF_BALANCE_FORECAST")
+
+
+class Colors(Loot):
+    def test_b18_what_lies_there_keeps_its_colors_after_a_page(self) -> None:
+        """They turned black, or blue."""
+        for command in ("Team", "Classes"):
+            with self.subTest(command):
+                self.setUp()
+                self.only("lord", "captain")
+                self.put(STEEL_AXE, (5, 5))
+                self.game.wait(10)
+                colors = self.game.read(0x05000200 + 10 * 32, 32)
+                self.assertTrue(any(colors))
+                self.game.write(self.game.place("gRun") + 4, bytes([STEPS.index("FIGHT")]))
+                self.game.point(*self.game._empty_spot())
+                self.game.press("A", 40)
+                self.game.choose(command)
+                self.game.wait(60)
+                for _ in range(6):
+                    self.game.press("B", 20)
+                self.game.wait(60)
+                self.assertTrue(self.game.is_our_turn())
+                self.game.screenshot("fixes2_after_a_page")
+                self.assertEqual(self.icons(), [(5, 5)])
+                self.assertEqual(self.game.read(0x05000200 + 10 * 32, 32), colors)
 
 
 # ---------------------------------------------------------------- the road

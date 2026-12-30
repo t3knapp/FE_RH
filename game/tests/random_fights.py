@@ -209,6 +209,8 @@ class Player:
                 if game.find_proc("sProc_Menu"):
                     break
                 game.wait(5)
+            if not game.find_proc("sProc_Menu"):  # nor can they stop there, a wall or a glass case
+                continue
             if game.menu() == ["Wait"]:  # someone still had a move left after their attack
                 self.seen["went on"] += 1
                 game.choose("Wait")

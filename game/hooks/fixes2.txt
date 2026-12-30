@@ -5,3 +5,6 @@ replace BattleApplyItemExpGains Rules_NoLessons
 replace BattleApplyMiscActionExpGains Rules_NoLessons
 
 wrap BattleGenerateUiStats Collector_ShowsStrength
+
+# Every page and screen comes back to the map by way of this, and some have used our colors.
+wrap RefreshBMapGraphics Sand_MapIsBack

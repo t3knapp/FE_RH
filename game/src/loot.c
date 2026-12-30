@@ -24,8 +24,8 @@
 
 #define TAKEN_ACTION_SAND (1 << 5) /* the game uses the first four, traps the next */
 
-/* Room for drawings that the arena leaves free: two rows, so 14 things and the marks of trouble.c. And the colors of weather, which no arena
-   has. */
+/* Room for drawings that the arena leaves free: two rows, so 14 things and the marks of trouble.c. And the colors of
+   weather, which no arena has. */
 #define TILE 0x280
 #define COLORS 10
 #define MOST_UPLOADS 4
@@ -387,6 +387,14 @@ void Sand_TemptsRival(struct Errand * errand)
 void Sand_MapStarts(void)
 {
     ApplyPalette(item_icon_palette[0], 0x10 + COLORS);
+}
+
+void Old_RefreshBMapGraphics(void);
+
+void Sand_MapIsBack(void)
+{
+    Old_RefreshBMapGraphics();
+    Sand_MapStarts();
 }
 
 /* Battles and whole screens draw over ours, and don't say so. So look each time. TRUE if the icon is there. */

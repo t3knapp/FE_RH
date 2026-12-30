@@ -36,7 +36,6 @@ s8 Throw_LandsAt(int x, int y)
 
 s8 Throw_CanLand(int x, int y)
 {
-
     if (x < 0 || y < 0 || x >= gBmMapSize.x || y >= gBmMapSize.y || Throw_LandsAt(x, y))
         return FALSE;
 
