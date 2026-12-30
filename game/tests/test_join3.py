@@ -197,8 +197,8 @@ class WhereTheyFell(Together):
         self.assertNotEqual(game.unit("rival").at, (4, 4))
 
     def test_b22_choosing_the_fallen_shows_nobodys_health(self) -> None:
-        """The game's health window has nobody to show for someone who fell. It drew whatever an earlier routine had left
-        in its memory, and a long bout leaves things there that stop the game."""
+        """The game's health window has nobody to show for someone who fell. It drew whatever an earlier routine had
+        left in its memory, and a long bout leaves things there that stop the game."""
         game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2))
         self.make("wick", "Hexer", "Necromancer")
         game.set("rival", health=1)
