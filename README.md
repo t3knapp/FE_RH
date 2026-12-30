@@ -12,7 +12,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 
 ## Installation
 
-You need your own legally obtained copy of Fire Emblem: The Sacred Stones (US). No ROM is included, and we can't help you find one.
+You need your own legally obtained copy of Fire Emblem: The Sacred Stones (US).
 
 1. Download [the-colosseum-v1.0.ups](https://github.com/t3knapp/FE_RH/releases/tag/v1.0).
 2. Apply it to an unmodified copy of the game with a UPS patcher, such as [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
