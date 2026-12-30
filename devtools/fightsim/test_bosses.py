@@ -107,6 +107,16 @@ class Collector(unittest.TestCase):
             boss = f.units[1]
             self.assertEqual(((boss.x, boss.y), boss.pow, len(f.held), len(f.sand)), ((5, 2), 20 + more, 1, 1))
 
+    def test_each_weapon_can_count_for_more_and_your_side_knows(self):
+        plain, more = (bosses.battle([Fighter(1)], 6, "Collector", 1, 3, grip=g) for g in (None, 6))
+        self.assertEqual((plain.grip, more.grip), (2, 6))
+        gaps = []
+        for f in (plain, more):
+            before = f.worth()
+            f.held = ("axe",)
+            gaps.append(before - f.worth())
+        self.assertEqual(gaps, [bosses.DROP, bosses.DROP * 3])
+
     def test_a_weapon_picked_up_counts_for_the_blow_that_follows(self):
         f = fight("Collector", ((3, 2),), ((5, 2),))
         f.sand = ((4, 2, "axe"),)
@@ -326,6 +336,16 @@ class OldChampion(unittest.TestCase):
         self.assertEqual((tough[0].max, tough[0].hp), (plain[0].max * 2, plain[0].max * 2))
         self.assertEqual((tough[0].pow, tough[0].df), (plain[0].pow, plain[0].df))
         self.assertEqual([u.max for u in tough[1:]], [u.max for u in plain[1:]])
+
+    def test_more_attack_changes_only_the_champion_too(self):
+        plain, strong = (bosses.battle([Fighter(1)], 9, "Old Champion", 1, 5, champion=Fighter(3), attack=n).live(True) for n in (0, 6))
+        self.assertEqual([b.pow - a.pow for a, b in zip(plain, strong)], [6] + [0] * (len(plain) - 1))
+        self.assertEqual([u.max for u in plain], [u.max for u in strong])
+
+    def test_no_other_boss_changes_with_the_champion(self):
+        for name in ("Collector", "Beast Pit", "Twins", "Favorite"):
+            plain, same = (bosses.battle([Fighter(1)], 6, name, 1, 5, **more).live(True)[0] for more in ({}, dict(health=2, attack=6)))
+            self.assertEqual((same.max, same.pow), (plain.max, plain.pow), name)
 
 
 class Crowdpleaser(unittest.TestCase):
