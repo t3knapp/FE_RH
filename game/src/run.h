@@ -175,6 +175,7 @@ struct Stop
     u8 prize;  /* PRIZE_ */
     u8 boss;   /* BOSS_, 0 on the road */
     u8 demand; /* DEMAND_ */
+    u8 kind;   /* BOUT_: what wins it */
 };
 
 enum

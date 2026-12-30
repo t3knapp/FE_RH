@@ -4,11 +4,11 @@
 FE8_ROM=path/to/game.gba python3 game/tests/random_fights.py [how many, 20] [the first seed, 0]
 
 It half knows what it does: it walks people somewhere and picks any command. In between it presses anything at all, and
-now and then switches off. Every fourth fight has battle animations on. Of every three, one is with an Enchanter and a
-Hexer, and one a strong team's against the Collector. Every second one gives the team pasts, names, practice and
-Chants, and two of every four classes, half of them legends. In one of every five
-the others are beasts, and one of the four houses is on. Everyone who isn't a beast carries a consumable and a charm.
-Needs a finished build.
+now and then switches off. Every fourth fight has battle animations on. Of every seven, one is with an Enchanter and a
+Hexer, one a strong team's against the Collector, and four are in the arenas that move. Every second one gives the team
+pasts, names, practice and Chants, and two of every four classes, half of them legends. In one of every five the others
+are beasts, and one of the four houses is on. Everyone who isn't a beast carries a consumable and a charm. Needs a
+finished build.
 """
 
 import random
@@ -43,6 +43,8 @@ LIKED = (
     "Raise",
     "Get up",
     "Element",
+    "Let out",
+    "Pull in",
     "Item",
     "Swap",
 )
@@ -52,6 +54,8 @@ CONSUMABLES, CHARMS = (
     for file in ("consumables.toml", "charms.toml")
 )
 CONSUMABLES["VULNERARY"] = 0x6C  # the original's
+MOVING = "fire_lanes", "cistern", "lions_chain", "sinking_floor"
+FIGHTS = "first", "tricks", "collector", *MOVING
 
 
 class Oddity(Exception):
@@ -63,11 +67,17 @@ class Player:
         self.seed = seed
         self.dice = random.Random(seed)
         self.seen: Counter[str] = Counter()
-        self.game = Fight.start(("first", "tricks", "collector")[seed % 3], animations=seed % 4 == 0)
-        if seed % 3 == 1:  # with some health, so that there is time for tricks
+        name = FIGHTS[seed % len(FIGHTS)]
+        self.game = Fight.start(name, animations=seed % 4 == 0)
+        if name in MOVING:  # long enough for the floor to act a few times
+            for who in ("lord", "orsa", "kesh", "wick"):
+                self.game.set(who, max_health=60, health=60)
+            for who in ("captain", "rival", "rival_brute"):
+                self.game.set(who, power=8, skill=12)
+        if name == "tricks":  # with some health, so that there is time for tricks
             for who in ("lord", "vey", "moth", "wick"):
                 self.game.set(who, max_health=60, health=60)
-        if seed % 3 == 2:  # strong, or no fight is ever won this way
+        if name == "collector":  # strong, or no fight is ever won this way
             for who in ("lord", "orsa", "kesh", "wick"):
                 self.game.set(who, max_health=60, health=60, power=20, skill=25, defense=12)
         if seed % 2:

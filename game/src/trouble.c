@@ -6,6 +6,7 @@
 #include "crowdpleaser.h"
 #include "charms.h"
 #include "floor.h"
+#include "moving.h"
 #include "run.h"
 #include "bm.h"
 #include "bmmap.h"
@@ -205,12 +206,33 @@ int Harm_Now(int damage)
     return (damage * (circuit == 2 ? HARM_CIRCUIT_2 : HARM_CIRCUIT_3) + 50) / 100;
 }
 
+/* Water carries it to everyone else who stands in it, on both sides. Only their own are shocked too. */
+static void SparkThroughWater(struct Unit * unit, struct Unit * by)
+{
+    int i;
+
+    for (i = 1; i < 0xC0; i++)
+    {
+        struct Unit * other = GetUnit(i);
+
+        if (IsStanding(other) && other != unit && Floor_IsSoaked(other))
+            Queue(UNIT_FACTION(other) == UNIT_FACTION(unit) ? COMING_SPARK : COMING_HARM, other, by,
+                Harm_Now(SHOCKED_DAMAGE), HARM_TROUBLE);
+    }
+}
+
 /* The nearest of their own, and of several the weakest. */
 static void SparkFrom(struct Unit * unit, struct Unit * by)
 {
     struct Unit * found = NULL;
     int nearest = SHOCKED_REACH + 1;
     int i, side = UNIT_FACTION(unit);
+
+    if (Floor_IsSoaked(unit))
+    {
+        SparkThroughWater(unit, by);
+        return;
+    }
 
     for (i = side + 1; i < side + 0x40; i++)
     {
@@ -317,7 +339,7 @@ void Trouble_Singe(struct Unit * unit, struct Unit * by)
 {
     struct Fighter * fighter;
 
-    if (!IsStanding(unit) || Trouble_Has(unit, TROUBLE_BURNING))
+    if (!IsStanding(unit) || Trouble_Has(unit, TROUBLE_BURNING) || Floor_IsSoaked(unit))
         return;
 
     fighter = Fighter_Of(unit);

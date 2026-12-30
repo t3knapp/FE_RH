@@ -51,6 +51,9 @@ s8 Sand_Drop(int x, int y, int item, int from, int owner);
 /* The same, but never on that tile itself. */
 s8 Sand_DropBeside(int x, int y, int item, int from, int owner);
 
+/* Part of the floor is gone: what lay there now lies on the nearest free tile. */
+void Sand_LeavesHoles(void);
+
 /* A weapon or whatever else in the first free hand. FALSE if both are full. */
 s8 Sand_Give(struct Unit * unit, struct OnSand * thing);
 

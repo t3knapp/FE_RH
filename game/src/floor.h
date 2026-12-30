@@ -13,14 +13,31 @@ enum
     TRAP_KIND_SPIKES,
 };
 
-/* TRUE for sand and rubble: whatever can be stood on and has a drawing with a trap in it. */
+/* The kinds of ground that floor.c draws. All but pillars can be stood on and have a drawing with a trap in it. */
+enum
+{
+    GROUND_SAND,
+    GROUND_RUBBLE,
+    GROUND_PILLAR,
+    GROUND_LANE_1, /* these four are moving.c's */
+    GROUND_LANE_2,
+    GROUND_LOW,
+    GROUND_WATER,
+    GROUND_OTHER, /* the floor never draws it again */
+};
+
+int Floor_GroundAt(int x, int y);
 s8 Floor_IsOpen(int x, int y);
+
+/* Another tile from now on, one without stripes or a trap. Floor_Draw adds those. */
+void Floor_Becomes(int x, int y, int tile);
 
 /* Something that stood there is in pieces: rubble from now on. */
 void Floor_Breaks(int x, int y);
 
 /* Redraw one tile, once what is on it changed. RenderBmMap shows it. */
 void Floor_Draw(int x, int y);
+void Floor_DrawAll(void);
 
 /* Takes the health off and lets them fall if none is left. TRUE if they did. Whoever they carried jumps off, and
    proc waits for that. */

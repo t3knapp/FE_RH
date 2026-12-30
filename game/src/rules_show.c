@@ -1,5 +1,6 @@
 /* What the fight rules put on the screen: marks over fighters, and the second strike under the forecast. */
 
+#include "floor.h"
 #include "rules.h"
 #include "consumables.h"
 #include "crowd.h"
@@ -91,7 +92,8 @@ static void PutFallenMarks(void)
 
         anyone = TRUE;
 
-        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0 && Sand_At(fighter->fellX - 1, fighter->fellY - 1) == NULL)
+        if (gBmMapUnit[fighter->fellY - 1][fighter->fellX - 1] == 0 && Floor_IsOpen(fighter->fellX - 1, fighter->fellY - 1)
+            && Sand_At(fighter->fellX - 1, fighter->fellY - 1) == NULL)
             PutMarkAt(fighter->fellX - 1, fighter->fellY - 1, 4, 0, sTallMark, OAM2_CHR(fighter->wounded ? HEART_TILE : GRAVE_TILE) | OAM2_LAYER(2));
     }
 

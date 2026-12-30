@@ -1,27 +1,30 @@
 id = 2 # never reuse one: a suspended fight remembers it
 title = "ARENA_FIRE_LANES"
 backdrop = 0
-# Plain and unmoving for now. Piece 4a makes its lanes burn.
+# Two sets of lanes take turns burning: 1 on odd turns, 2 on even ones.
 also = [
-    "rubble", "rubble_marked",
     "sand_marked", "sand_snare", "sand_spikes", "sand_marked_snare", "sand_marked_spikes",
-    "rubble_snare", "rubble_spikes", "rubble_marked_snare", "rubble_marked_spikes",
+    "lane_1_marked", "lane_1_snare", "lane_1_spikes", "lane_1_marked_snare",
+    "lane_1_marked_spikes", "lane_1_fire", "lane_2_marked", "lane_2_snare",
+    "lane_2_spikes", "lane_2_marked_snare", "lane_2_marked_spikes", "lane_2_fire",
 ]
 map = """
 1-------------2
-|.............|
-|.............|
-|......#......|
-|.............|
-|.............|
-|......#......|
-|.............|
-|.............|
+|....a_a_a....|
+|....a_a_a....|
+|....a_#_a....|
+|....a_a_a....|
+|....a_a_a....|
+|....a_#_a....|
+|....a_a_a....|
+|....a_a_a....|
 3-------------4
 """
 
 [key]
 "." = "sand"
+"a" = "lane_1"
+"_" = "lane_2"
 "#" = "wall"
 "-" = "wall"
 "|" = "wall_side"
@@ -31,6 +34,6 @@ map = """
 "4" = "wall_se"
 
 [starts]
-blue = [[4, 4], [5, 4], [5, 3], [4, 5], [4, 6]]
+blue = [[4, 4], [3, 4], [4, 3], [3, 5], [4, 6]]
 # In depth: the fifth is in reach on turn 1, and only one or two of the others can answer whoever steps forward to them
-red = [[13, 6], [13, 4], [11, 7], [12, 8], [10, 2], [13, 8], [13, 2], [12, 5]]
+red = [[13, 6], [13, 4], [11, 7], [12, 8], [9, 2], [13, 8], [13, 2], [12, 5]]

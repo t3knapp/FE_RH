@@ -12,6 +12,8 @@ The fight is [Pocket Sand](POCKET_SAND.md) on a slightly bigger board, 9 by 8 ti
 | Circuit 2 | **The Lion's Chain** | Each turn the lion bites the weakest in its reach, on either side, for 12. Two winches change the reach | Who is weakest right now? |
 | Circuit 3 | **The Sinking Floor** | The outer ring falls after turn 2, the next after 3, the next after 5. Anyone on it is gone | Can you pin someone on the edge? |
 
+**In the game (2026-12-30):** all five are built, on 15 by 10 tiles. The maps are in `game/arenas/`, the numbers in `game/tables/floor.toml` and `moving.toml`. What was chosen on the way is in [QUESTIONS.md](../QUESTIONS.md) under 1c and 4a.
+
 ## Rules for all five
 
 - **The floor acts once a turn, after the rivals.** Striped tiles show it a whole turn ahead.

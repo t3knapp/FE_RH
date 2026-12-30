@@ -105,7 +105,10 @@ void Bout_Load(void)
 
     if (gBout.fight == FIGHT_OF_RUN)
     {
-        gBout.kind = BOUT_MELEE;
+        struct Stop stop;
+
+        Road_Here(&stop);
+        gBout.kind = stop.kind;
         Run_FillArena();
         gBout.hadRivals = TRUE;
     }
