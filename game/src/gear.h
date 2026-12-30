@@ -22,6 +22,8 @@ enum
     TIER_LEGENDARY,
 };
 
+extern CONST_DATA u8 gItemLooks[][2]; /* a kind of ours, and whose look in battle it borrows. 0 at the end */
+
 int Gear_KindOf(int item);
 int Gear_Room(int kind); /* how many of a kind one person carries */
 int Gear_Held(struct Unit * unit, int kind);

@@ -1,0 +1,10 @@
+# What relics say in a fight. Their names are the original's, their rules are in weapons.txt
+## ALL_IN_HELP
+Spend all your roar on one
+spell. Each adds 3 damage.
+## ALL_IN_POOR
+There is no roar to spend.
+## WIND_WHO
+Whom does the wind carry?
+## VERDICT_SAVED
+ is saved by Latona!

@@ -23,7 +23,7 @@ uses = 3
 use_help = "HELP_VULNERARY"
 help = "HELP_VULNERARY"
 
-# Every other steel weapon, plain tome and Heal staff
+# Every other steel weapon, plain tome and Heal staff. Plain tomes hit as hard as steel does (REWARDS.md)
 [item.LANCE_STEEL]
 slot = 0x16
 uses = 15
@@ -39,14 +39,21 @@ uses = 15
 [item.ANIMA_FIRE]
 slot = 0x38
 uses = 15
+might = 8
+hit = 85
 
 [item.LIGHT_LIGHTNING]
 slot = 0x3F
 uses = 15
+might = 7
+hit = 90
+crit = 5
 
 [item.DARK_FLUX]
 slot = 0x45
 uses = 15
+might = 10
+hit = 75
 
 [item.STAFF_HEAL]
 slot = 0x4B
@@ -54,9 +61,10 @@ uses = 15
 
 # For whoever has nothing to fight with and no coins. 3 weaker than steel, or than the plain tome, and they never
 # break: attributes 0x8. They take places that the original has and never uses, so they don't count against the 49
-# new kinds of item. shop.c lends them the look of the plain ones.
+# new kinds of item.
 [item.TRAINING_SWORD]
 slot = 0xBC
+look = "SWORD_IRON"
 name = "TRAINING_SWORD"
 help = "HELP_TRAINING"
 kind = 0
@@ -72,6 +80,7 @@ icon = 0
 
 [item.TRAINING_LANCE]
 slot = 0xBD
+look = "LANCE_IRON"
 name = "TRAINING_LANCE"
 help = "HELP_TRAINING"
 kind = 1
@@ -87,6 +96,7 @@ icon = 19
 
 [item.TRAINING_AXE]
 slot = 0xBE
+look = "AXE_IRON"
 name = "TRAINING_AXE"
 help = "HELP_TRAINING"
 kind = 2
@@ -102,6 +112,7 @@ icon = 30
 
 [item.TRAINING_BOW]
 slot = 0xBF
+look = "BOW_IRON"
 name = "TRAINING_BOW"
 help = "HELP_TRAINING"
 kind = 3
@@ -117,12 +128,13 @@ icon = 43
 
 [item.TRAINING_ANIMA]
 slot = 0xC2
+look = "ANIMA_FIRE"
 name = "TRAINING_ANIMA"
 help = "HELP_TRAINING"
 kind = 5
 attributes = 0xB
 uses = 1
-might = 2
+might = 5
 hit = 90
 weight = 4
 crit = 0
@@ -132,12 +144,13 @@ icon = 54
 
 [item.TRAINING_LIGHT]
 slot = 0xC3
+look = "LIGHT_LIGHTNING"
 name = "TRAINING_LIGHT"
 help = "HELP_TRAINING"
 kind = 6
 attributes = 0xB
 uses = 1
-might = 1
+might = 4
 hit = 95
 weight = 6
 crit = 5
@@ -147,12 +160,13 @@ icon = 61
 
 [item.TRAINING_DARK]
 slot = 0xC4
+look = "DARK_FLUX"
 name = "TRAINING_DARK"
 help = "HELP_TRAINING"
 kind = 7
 attributes = 0xB
 uses = 1
-might = 4
+might = 7
 hit = 80
 weight = 8
 crit = 0

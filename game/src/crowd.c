@@ -2,6 +2,7 @@
    is on screen. */
 
 #include "crowd.h"
+#include "relics.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bmmap.h"
@@ -24,6 +25,7 @@ enum
     VERDICT_DIES,
     VERDICT_LIVES,
     VERDICT_OWED, /* a captain held back. CROWD.md, "Your thumb" */
+    VERDICT_SAVED, /* Latona. RELICS.md */
 };
 
 SCRATCH_DATA static u8 sVerdict = 0;
@@ -135,9 +137,18 @@ static CONST_DATA struct PopupInstruction sPopupOwed[] = {
     POPUP_END
 };
 
+static CONST_DATA struct PopupInstruction sPopupSaved[] = {
+    POPUP_SOUND(SONG_5A),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_VERDICT_SAVED),
+    POPUP_END
+};
+
 void Crowd_ShowVerdict(ProcPtr proc)
 {
-    static const struct PopupInstruction * CONST_DATA popups[] = { 0, sPopupDies, sPopupLives, sPopupOwed };
+    static const struct PopupInstruction * CONST_DATA popups[] = { 0, sPopupDies, sPopupLives, sPopupOwed, sPopupSaved };
 
     if (sVerdict == VERDICT_NONE)
         return;
@@ -150,9 +161,10 @@ void Crowd_SeesFall(struct Fall * fall)
 {
     if (UNIT_FACTION(fall->unit) == FACTION_BLUE)
     {
-        sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED : VERDICT_DIES;
+        sVerdict = gCrowd.roar >= ROAR_LIVES ? VERDICT_LIVES : fall->spared ? VERDICT_OWED
+            : Relic_Saves(fall->unit) ? VERDICT_SAVED : VERDICT_DIES;
         fall->spared = sVerdict != VERDICT_DIES;
-        Fighter_Of(fall->unit)->wounded = fall->spared;
+        Fighter_Of(fall->unit)->wounded = sVerdict == VERDICT_SAVED ? WOUNDED_BUT_SAVED : fall->spared;
         Fighter_Of(fall->unit)->fellX = fall->unit->xPos + 1;
         Fighter_Of(fall->unit)->fellY = fall->unit->yPos + 1;
         SetPopupUnit(fall->unit);

@@ -1,6 +1,7 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
+#include "weapons.h"
 #include "crowd.h"
 #include "bb.h"
 #include "bm.h"
@@ -170,7 +171,7 @@ void Captain_SeesFall(struct Fall * fall)
 
     for (i = 0; i < UNIT_ITEM_COUNT && sKneeling.item == 0; i++)
         if (GetItemAttributes(unit->items[i]) & IA_WEAPON)
-            sKneeling.item = unit->items[i];
+            sKneeling.item = Weapon_AsLoot(unit->items[i]);
 
     if (fall->how == HARM_STRIKE)
         Captain_Asks(Proc_Find(sProcScr_CombatAction));

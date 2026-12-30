@@ -173,7 +173,8 @@ static u8 CanTrap(const struct MenuItemDef * def, int number)
 {
     int x, y;
 
-    if (!Trick_Knows(gActiveUnit, JOB_TRAPPER) || (gBmSt.taken_action & TAKEN_ACTION_TRAP))
+    if (!Trick_Knows(gActiveUnit, JOB_TRAPPER) || (gBmSt.taken_action & TAKEN_ACTION_TRAP)
+        || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
     if (FindRoom() == NULL)

@@ -7,7 +7,10 @@ Every file can hold any of these, and a name may be used only once over all file
                                            fight on the battle screen with each weapon, by the game's own animations
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, help for a message name, and
                                            captain = true
-    [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours
+    [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours.
+                                           docs/arena/ITEMS.md says which slots are taken. Also look = "AXE_IRON",
+                                           whose battle look it borrows, bonus = { def = 2 } while it is in hand, and
+                                           against = ["Shield"], the classes it is strong against
     [set.name]           tile set numbers  where tiles are cut from
     [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it,
                                            and its terrain too if that differs
@@ -36,6 +39,9 @@ BY_KIND, EMPTY_HANDS = 0x100, 9  # in a list of battle animations: this goes for
 KEPT_TRAITS = 0x5D01  # riding, flying, being a woman, and having been promoted
 EVERY_WEAPON = 181  # rank A. The next one up, S, gives a bonus of its own
 CHARACTER, CLASS, ITEM = 52, 84, 36  # bytes in one entry of the game's tables
+OLD_ITEMS, ITEMS = 206, 255  # how many kinds of item the game has, and how many a unit can tell apart
+ITEM_CODE = (0x08016400, 0x08017800)  # the only code that looks things up in the table of items
+BONUSES = ("hp", "pow", "skl", "spd", "def", "res", "lck", "mov", "con")
 
 # Where a field of an item sits, and how it is stored
 ITEM_FIELDS = {
@@ -56,6 +62,7 @@ ITEM_FIELDS = {
     "use_effect": (0x1E, "B"),
     "effect": (0x1F, "B"),
 }
+ITEM_EXTRAS = {"slot", "look", "bonus", "against"}
 
 
 def read(paths: list[Path], classes: Path) -> Table:
@@ -100,7 +107,11 @@ def check(tables: Table) -> None:
         if not 0 < person["id"] < 0x100:
             raise SystemExit(f"{name}: ids go from 1 to 255")
     for name, entry in tables["item"].items():
-        unknown = set(entry) - {"slot", *ITEM_FIELDS}
+        if not 0 < entry["slot"] < ITEMS:
+            raise SystemExit(f"item {name}: slots go from 1 to {ITEMS - 1}")
+        if set(entry.get("against", [])) - tables["class"].keys() or set(entry.get("bonus", {})) - set(BONUSES):
+            raise SystemExit(f"item {name}: it is against a class or gives a bonus that doesn't exist")
+        unknown = set(entry) - ITEM_EXTRAS - ITEM_FIELDS.keys()
         if unknown:
             raise SystemExit(f"item {name}: {', '.join(unknown)} means nothing. Known: {', '.join(ITEM_FIELDS)}")
     for name, drawing in tables["drawing"].items():
@@ -199,6 +210,39 @@ def classes_code(tables: Table) -> str:
     return "\n".join(lines)
 
 
+def looks_code(tables: Table) -> str:
+    """Which of the original's items each new one looks like in battle, as C."""
+    lines = ["/* Written by build.py from tables/. Do not edit. */", '#include "roar.h"', ""]
+    lines += ["CONST_DATA u8 gItemLooks[][2] = {"]
+    lines += [f"    {{ ITEM_{n}, ITEM_{i['look']} }}," for n, i in tables["item"].items() if "look" in i]
+    return "\n".join([*lines, "    { 0, 0 },", "};", ""])
+
+
+def write_items(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str, int]) -> None:
+    """The game's table of items has no room behind it, so a longer copy takes its place."""
+    old = symbols["gItemData"].address
+    new = rom.append(rom.read(old, OLD_ITEMS * ITEM) + bytes((ITEMS - OLD_ITEMS) * ITEM))
+    for slot in range(OLD_ITEMS, ITEMS):
+        rom.write(new + slot * ITEM + 6, bytes([slot, 9]))  # an item that does nothing
+    for name, entry in tables["item"].items():
+        at = new + entry["slot"] * ITEM
+        assert rom.read(at + 6, 1)[0] == entry["slot"], name
+        for key, value in entry.items():
+            if key in ITEM_FIELDS:
+                offset, kind = ITEM_FIELDS[key]
+                rom.write(at + offset, struct.pack(f"<{kind}", message[value] if isinstance(value, str) else value))
+        if "bonus" in entry:
+            given = struct.pack("9b", *(entry["bonus"].get(stat, 0) for stat in BONUSES))
+            rom.write_u32(at + 0x0C, rom.append(given) if any(given) else 0)
+        if "against" in entry:
+            slots = [tables["class"][job]["slot"] for job in entry["against"]]
+            rom.write_u32(at + 0x10, rom.append(bytes([*slots, 0])) if slots else 0)
+    rom.write(old, rom.read(new, OLD_ITEMS * ITEM))  # for tests, which look there
+    for at in range(*ITEM_CODE, 4):
+        if rom.u32(at) == old:
+            rom.write_u32(at, new)
+
+
 def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str, int]) -> None:
     """Put classes, people and items into the game's tables."""
     for name, entry in tables["class"].items():
@@ -223,10 +267,4 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: Table, message: dict[str
         rom.write(at + 0x0B, bytes([1]) + bytes(8 + 8 + 7))  # level 1, and nothing on top of the class
         rom.write(at + 0x28, struct.pack("<II", BOSS if person.get("captain") else 0, 0))  # and no friends
         rom.write(symbols["gAnimCharaPalConfig"].address + person["id"] * 7, bytes(7))  # nor their battle colors
-    for name, entry in tables["item"].items():
-        at = symbols["gItemData"].address + entry["slot"] * ITEM
-        assert rom.read(at + 6, 1)[0] == entry["slot"], name
-        for key, value in entry.items():
-            if key != "slot":
-                offset, kind = ITEM_FIELDS[key]
-                rom.write(at + offset, struct.pack(f"<{kind}", message[value] if isinstance(value, str) else value))
+    write_items(rom, symbols, tables, message)

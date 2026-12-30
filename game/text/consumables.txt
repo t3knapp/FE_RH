@@ -1,0 +1,38 @@
+# Consumables and what each does
+## ITEM_RAW_STEAK
+Raw Steak
+## RULE_RAW_STEAK
+Heals half your health.
+## ITEM_CALTROPS
+Caltrops
+## RULE_CALTROPS
+Hides spikes on a tile beside you.
+## ITEM_FIREBOMB
+Firebomb
+## RULE_FIREBOMB
+Thrown up to three tiles. Burns
+them and everyone beside them.
+## ITEM_POWDER_KEG
+Powder Keg
+## RULE_POWDER_KEG
+Thrown up to three tiles. Burns
+everyone within two tiles of it.
+## ITEM_WHETSTONE
+Whetstone
+## RULE_WHETSTONE
+Gives a weapon three uses back.
+## ITEM_FIREWATER
+Firewater
+## RULE_FIREWATER
+Costs a third of your health.
+4 more damage this fight.
+## ITEM_BOUQUET
+Bouquet
+## RULE_BOUQUET
+The next one you fell this turn
+pays 2 more roar.
+## ITEM_SMOKE_BOMB
+Smoke Bomb
+## RULE_SMOKE_BOMB
+For a turn, nobody shoots or casts
+into or out of the tiles around.

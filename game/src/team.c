@@ -1,6 +1,7 @@
 /* The team between bouts, and the rack. The noble is always the first. */
 
 #include "run.h"
+#include "fight.h"
 #include "gear.h"
 #include "bmitem.h"
 
@@ -120,8 +121,10 @@ void Team_Settle(void)
 
         if (unit->curHP == 0)
         {
-            Team_Mate(unit)->hurt = TRUE;
-            unit->curHP = (unit->maxHP + 1) / 2;
+            bool isSaved = Fighter_Of(unit)->wounded == WOUNDED_BUT_SAVED;
+
+            Team_Mate(unit)->hurt = !isSaved;
+            unit->curHP = isSaved ? unit->maxHP : (unit->maxHP + 1) / 2;
         }
 
         SetUnitStatus(unit, UNIT_STATUS_NONE);
