@@ -22,8 +22,8 @@ SHOTS = Path(os.environ.get("ROAR_SHOTS", BUILD / "shots"))
 
 UNIT, CHARACTER = 0x48, 52
 STEPS = (  # as in src/run.h
-    *("NONE", "HOUSE", "WEAPON", "FIGHTERS", "WON", "LEVEL", "REWARD", "REST", "SHOP", "ROAD", "NAME", "READY"),
-    *("FIGHT", "FREE"),
+    *("NONE", "HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "WON", "LEVEL", "REWARD", "REST", "SHOP", "ROAD"),
+    *("NAME", "READY", "FIGHT", "FREE"),
 )
 MOVED, DEAD = 0x2, 0x4
 TITLE = 400  # frames until the title listens
@@ -246,7 +246,9 @@ class Game:
         return next(u for u in self.units() if u.person == number)
 
     def unit_address(self, who: str) -> int:
-        slot = self.unit(who).slot
+        return self.unit_address_of(self.unit(who).slot)
+
+    def unit_address_of(self, slot: int) -> int:
         return (
             symbol("gUnitArrayRed") + (slot - 0x81) * UNIT
             if slot > 0x80
