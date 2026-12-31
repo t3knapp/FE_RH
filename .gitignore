@@ -5,8 +5,9 @@
 *.pem
 *.key
 
-# Claude Code personal settings
-.claude/settings.local.json
+# Claude Code files, kept outside this public repository
+/CLAUDE.md
+.claude/
 
 # OS and editor
 .DS_Store
