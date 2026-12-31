@@ -205,6 +205,24 @@ class OnTheSand(Gold):
                 self.assertEqual(golds > 25, legend, f"back on the list, {golds} dots of gold")
                 game.press("B", 60)
 
+    def test_b143_on_the_page_about_the_fight(self) -> None:
+        """Its plate with the time has the same set of colors as the legend elsewhere. It shows the noble first"""
+        for legend in (False, True):
+            with self.subTest(legend=legend):
+                game = self.begin(lord=(3, 6), captain=(9, 6))
+                self.make("lord", "Blade", "Hero", "Assassin", legend="Hero" if legend else "")
+                self.away()
+                game.press("A", 40)
+                game.choose("Status")
+                game.wait(90)
+                game.screenshot(f"gold_status_{legend}")
+                for side in ("ours", "theirs", "ours again"):
+                    self.assertLess(yellow(see(game, (150, 124, 232, 152))), 150, f"the plate, {side}")
+                    golds = count(see(game, (128, 52, 156, 78)), GOLDS)
+                    if side != "theirs":
+                        self.assertEqual(golds > 25, legend, f"{golds} dots of gold, {side}")
+                    game.press("R" if side == "ours" else "L", 40)
+
     def test_b144_never_on_a_rival(self) -> None:
         """Someone whom the rivals took over keeps their notes, and a champion who comes back has the same person"""
         game = self.begin(lord=(3, 6), vey=(5, 6), captain=(9, 6))
@@ -279,6 +297,13 @@ class InBattle(Battle):
             with self.subTest(first):
                 plain, gold = (self.attack(first, legend) for legend in (False, True))
                 self.assertGreater(most(plain, gold, OUR_SIDE, clothes), 60)
+
+    def test_b144_the_necromancers_cloak_too(self) -> None:
+        """It is the largest thing they wear, and often hides the robe"""
+        mauve = {(23, 20, 23), (16, 12, 15), (11, 8, 10)}
+        plain, gold = (self.attack("Necromancer", legend) for legend in (False, True))
+        self.assertGreater(max(count(shot[OUR_SIDE], mauve) for shot in plain), 100)
+        self.assertEqual(max(count(shot[OUR_SIDE], mauve) for shot in gold), 0)
 
     def test_b144_b145_the_rivals_side_stays_as_it_was(self) -> None:
         plain, gold = (self.attack("Hero", legend) for legend in (False, True))
