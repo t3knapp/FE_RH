@@ -226,6 +226,15 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B147: 2026-12-31, the decision was made that the save keeps what was mentioned, that the lessons stop once all were given, and that a button only resets them. It took the place of a box that turns the tutorial on or off for one run.*
 
+**The list of all runs**
+
+- **B151:** A run that ends, and counts for the bar (B71), goes on a list: won or lost, its number, the house, how many of the nine bouts were won, the noble's face, level and weapon, the others with their levels, who fell, who the last bout was lost to, and how many captains were spared. A run given up after at least one win counts as lost, and says so.
+- **B152:** The hall of champions and the list are two sides of one screen. Left and Right turn it, from the opening menu and from the page of the team. Both names stand on top, and the one that is up is lit. The top of the list also has all wins and losses, with those from before there was a list.
+- **B153:** The newest run comes first, and the last 220 stay. A won run has a blue W, a lost one a red L.
+- **B154:** The list holds after switching off. If one run in it is damaged, only that one can't be read. What else is saved never changes because of it.
+
+*B151 to B154 are decided: a list of every run beside the hall, with a blue W or a red L and its basic numbers. The decision was made to turn to it with Left and Right.*
+
 **In a fight**
 
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*

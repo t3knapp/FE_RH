@@ -15,6 +15,8 @@
 #include "pasts.h"
 #include "quarters.h"
 #include "run.h"
+#include "runs.h"
+#include "bmsave.h"
 
 #define SAVED_BY_CROWD 3
 #define AROUND_NOBLE 3
@@ -155,15 +157,17 @@ static void CountSpared(void)
         Challenge_IsDone(CHALLENGE_FIVE_SPARED);
 }
 
-static void RunEnds(bool isFree)
+static void RunEnds(int how)
 {
-    if (!Bar_CountEnd(gTrials.run, isFree))
+    if (!Bar_CountEnd(gTrials.run, how == ENDED_FREE))
         return;
 
     CountSpared();
 
-    if (isFree)
+    if (how == ENDED_FREE)
         Hall_Enter();
+
+    Runs_Keep(how);
 
     Record_Save();
 }
@@ -175,7 +179,7 @@ void Trials_BoutEnds(void)
         return;
 
     if (Bout_IsLost(NULL))
-        RunEnds(FALSE);
+        RunEnds(ENDED_LOST);
     else if (Bout_IsWon(NULL))
     {
         gTrials.manyPasts = ArePastsShared();
@@ -183,7 +187,7 @@ void Trials_BoutEnds(void)
             gTrials.fell = TRUE;
     }
     else if (gRun.won != 0 || Standing() == 0) /* given up in the middle, or the crowd let all of them live */
-        RunEnds(FALSE);
+        RunEnds(Standing() != 0 ? ENDED_GIVEN_UP : ENDED_LOST);
 }
 
 /* Fallen, or still on the sand when only their captain had to go */
@@ -238,14 +242,17 @@ void Trials_BoutWon(void)
     if (gRun.won == BOUTS)
     {
         Challenge_IsDone(CHALLENGE_FREEDOM);
-        RunEnds(TRUE);
+        RunEnds(ENDED_FREE);
     }
 }
 
 void Trials_GiveUp(void)
 {
-    if (Save_LookAtRun() && gRun.step != STEP_NONE && gRun.won != 0)
-        RunEnds(FALSE);
+    if (!Save_LookAtRun() || gRun.step == STEP_NONE || gRun.won == 0)
+        return;
+
+    ReadSuspendSave(SAVE_ID_SUSPEND); /* the team too, for the list of runs. The new run clears it all */
+    RunEnds(ENDED_GIVEN_UP);
 }
 
 /* ---------------------------------------------------------------- what happens in a bout */

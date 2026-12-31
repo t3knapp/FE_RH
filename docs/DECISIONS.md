@@ -2,6 +2,12 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - A list of all runs beside the hall
+
+- **Decision made:** a list of every run with a blue W or a red L and its basic numbers, turned to from the hall with Left and Right (B151 to B154). Rejected: a row of its own on the opening menu, which would have made all rows lower
+- **How:** each run has its own 32 bytes and check sum in the place of the original's second and third game, which we never use. So a damaged one costs only itself, and the record of unlocks is never at risk. Rejected: adding it to that record, where only about 23 runs would have fit
+- **Also decided:** a run given up after a win is an L, as the bar already counts it
+
 ## 2026-12-31 - The picked figures on the map
 
 - **Decided:** each picture, and that rivals keep the original figures. Trappers, Surgeons, Hexers and Enchanters look new on both sides, since the original has no such class (B130, B131)

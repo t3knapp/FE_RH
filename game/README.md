@@ -27,6 +27,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 - **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
 - **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. What is forgotten is nearly full: a screen can borrow the original's `gPrepItemTexts` for its texts, as `src/credits.c` does. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.
 - **What outlives a run goes at the end of `struct Record`.** Nothing in it ever moves, so new versions can read old saves.
+- **The list of all runs** (`src/runs.h`) is the only thing in the place of the original's second and third game. Nothing else may go there, and `struct EndedRun` never changes, because old saves hold it.
 - **Something locked is one row in `gLocks`,** in `src/unlocks.c`: what it is, and the step of the bar or the challenge that opens it. Ask `Unlock_IsOpen`. New rows go at the end, because the save knows them by their place. Tests begin with everything open. `Game.record` says otherwise.
 - **A class can have its own battle poses,** with `moves` in its table: one number for each kind of weapon, from the original's list. Without it, it moves like the class it looks like.
 - **A fight is named `ARENA_`, a person `PID_`, a class `JOB_`, an item `ITEM_`, a tile `TILE_`,** all from the tables. The original game's own names come from the decomp's headers.

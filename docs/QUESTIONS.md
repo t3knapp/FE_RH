@@ -664,6 +664,14 @@ You said "Menu and arenas are good". These are the choices underneath.
 | How do you change the game's name? | One line in `devtools/title/lettering.py`, and then its script writes `game/pictures/name.txt`. The script needs numpy, the game doesn't | You plan to rename it | Easy |
 | **We changed older tests** | The helpers that press through the title now know the menu, one test of whole runs waits for the house page instead of pressing on, and one of the shop waits until it is open. What they check stayed the same | A run no longer begins right after the title | Leave it |
 
+## The list of all runs (version 1.1)
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Which number does a run have? | How many had ended with it, so W and L together are the newest number | Runs given up before the first win don't count anywhere, and would leave gaps | Easy |
+| What stands beside "Lost to"? | The kind of team or the boss, not the captain's name | It says more about what went wrong | Some work |
+| How many of the dead are named? | The first four, then "+2" | The line is full | Leave it |
+
 ## The arenas (art, version 1.1)
 
 | Question | What we chose | Why | To change it |
