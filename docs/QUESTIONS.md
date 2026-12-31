@@ -562,3 +562,18 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | How do you learn that a Giant has three health bars? | The road says "Giant, 3 bars", a line says so before turn 1, the health box shows "x3", and the forecast says how many come after | The tester lost a run to it without knowing | Easy |
 | A gift earned with the last blow | Isn't thrown, and nobody announces it | It would land a turn after the bout is over | Some work, if you would rather have it |
 | Where do questions and the kneeling menu show? | Where they cover the fewest fighters. The captain stays in sight | They covered the people you decide about | Easy |
+
+## The crowd's moments (art, version 1.1)
+
+You said yes to the drawings. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How long is earned roar on the battle screen? | About a second: it drops in with the old number, turns to the new one with "+2", and leaves | "very briefly after the fight" | Easy: one number |
+| What if the fight is shown on the map, not on the battle screen? | Nothing new. The meter up there hops, as before | It is always in sight there | Easy |
+| Roar that comes a moment later, for a demand met by the fall or a Hero's down | It is in the number on the battle screen already | Else you would see "+1", and two more on the map | Leave it |
+| A blow that earns roar and spends all of it | Nothing drops in | "+1" beside a 0 only confuses | Easy |
+| Where does the large thumb stand? | Right above the words, and both go where they cover the fewest fighters. Your own is beside the menu | You decide about people, so you should see them | Easy |
+| In the Favorite's fight there is no room for the wide meter | Ours is narrower there: thumb, number and a thin bar | Their own meter is beside it | Easy, if theirs moves |
+| The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
+| **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |

@@ -164,6 +164,12 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
+- **B101:** The meter shows a thumb, up when the fallen live and down when they die, the number, and a bar of ten steps with a white line where the thumb turns. For the Crowdpleaser a heart takes the thumb's place.
+- **B102:** When the crowd judges a fallen fighter, a large thumb with a gold cuff shows above its words, and neither covers whoever stands on the sand if there is room elsewhere.
+- **B103:** A beaten captain is seen on one knee while the player decides. Beside the choice is the player's own thumb, with a blue cuff: down on Finish, up on Spare.
+- **B104:** After the blows of an attack that earned roar, the battle screen shows the meter with the new total and how much was earned, for about a second. It shows nothing if nothing was earned. What follows on the map, such as a splash that brings someone else down, shows on the meter there.
+
+*B101 to B104 are decided: Tyler, 2026-12-30, said yes to [building the drawings](DECISIONS.md) and asked "in the battle screen if you earn roar for it to display there very briefly after the fight".*
 
 **In a fight**
 
@@ -328,6 +334,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M4: Builds** - B20 to B25, B49, B51, B57, B58, B60, B69, B93 to B99. Levels, classes, epithets, pasts, packs, Chants, charms, relics
 - **M5: A whole run** - B33, B46, B47, B55, B56, B59, B61 to B66, B75 to B77, B100. Nine bouts, team types and scratch teams, the five arenas and the boss stages, patrons, the houses finished by then, the way out
 - **M6: Progression** - B36 to B39, B42 to B45, B48, B71, B72, B78. Unlocks, the hall, returning champions, the Old Champion, quarters
+- **After version 1: Art** - B101 to B104 first, the crowd's moments
 - **M7: The rest** - more arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks

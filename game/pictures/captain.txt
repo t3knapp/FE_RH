@@ -1,0 +1,31 @@
+# A beaten captain on one knee, in the colors that the original gives the rivals' figures on the map.
+
+K = 15  # outline
+r = 7  # cloth, darkest
+R = 8  # cloth, dark
+O = 9  # cloth
+o = 10  # cloth, light
+s = 2  # steel
+S = 3  # steel, light
+g = 4  # steel, dark
+y = 6  # skin
+Y = 12  # gold
+d = 13  # shadow
+
+## KNEELING
+......ooo.......
+....ooOOOo......
+...KKKKKOOr.....
+..KoOOOOKOr.....
+..KSKKgRKrr.....
+..KyyKRRKKK.....
+...KKKKoORRK....
+.KoOSKOOORRrK...
+.KOORKYOORRrrK..
+..KKyyKKORRRrK..
+..KoOOORKRRRrrK.
+..KOOKKORKRRrrK.
+..KOOKKORKRRrrK.
+..KSsKKKOORKRrrK
+.KSSsKddKKSSKKrK
+.KKKKKdddKKKKKKK

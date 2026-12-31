@@ -29,6 +29,20 @@ int Crowd_Cheer(int change); /* by how much it did change */
 /* The same, on top of what the attack may pay: a finished captain */
 int Crowd_CheerOnTop(int change);
 
+/* How much was earned since counting began, without what was spent again: with all the roar in one blow, nothing */
+void Crowd_CountEarned(void);
+int Crowd_Earned(void);
+
+/* How much of this Crowd_Cheer would let in now */
+int Crowd_WouldPay(int change);
+
+/* moment fall_pays: a fall that everyone will hear of later, and what they will then cheer for. Add to roar */
+struct FallPays
+{
+    struct Fall fall;
+    int roar;
+};
+
 /* Someone is about to do what the player or the rival chose. */
 void Crowd_ActionBegins(void);
 void Crowd_ActionEnds(ProcPtr proc);

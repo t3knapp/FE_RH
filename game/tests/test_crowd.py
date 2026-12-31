@@ -6,12 +6,14 @@ from typing import cast
 
 from fighting import Fight
 
-from game import DEAD, MOVED, symbol
+from game import DEAD, MOVED, names, symbol
 
 HIDDEN, NOT_DEPLOYED = 0x1, 0x8
 BLUE, RED = 0, 0x80
 STRIKE, TRAP = 0, 1  # how someone fell, from fight.h
 OTHERS = {"orsa", "kesh", "wick", "rival", "rival_brute", "rival_blade", "rival_archer"}
+
+METER = 0xB148  # its first tile, and its set of colors
 
 
 class Crowd(unittest.TestCase):
@@ -31,19 +33,20 @@ class Crowd(unittest.TestCase):
         self.game.write(self.game.place("gCrowd"), bytes([value]))
 
     def finger(self) -> str:
-        """Which way the hand on the meter points, from what is on the screen."""
-        sprites = self.game.read(0x07000000, 1024)
-        for y, x, look in (struct.unpack_from("<3H", sprites, i * 8) for i in range(128)):
-            if look & 0x3FF == 6 and y & 0x300 != 0x200 and y & 0xFF < 16:
-                return "up" if x & 0x2000 else "down"
+        """Which way the thumb on the meter points, from what is on the screen."""
+        if plate := self.plate():
+            for way, name in (("up", "LIVES"), ("down", "DIES")):
+                picture = self.game.read(names()["places"][f"gPicture_{name}"], 128)
+                if plate[:64] + plate[192:256] == picture:
+                    return way
         return "none"
 
     def plate(self) -> bytes:
-        """What the meter's plate, with the word and the number, looks like now. Empty if it isn't on the screen."""
+        """What the meter looks like now, two rows of 6 tiles. Empty if it isn't on the screen."""
         sprites = self.game.read(0x07000000, 1024)
         for y, x, look in (struct.unpack_from("<3H", sprites, i * 8) for i in range(128)):
-            if look & 0x3FF == 0x18 and y & 0x300 != 0x200 and y & 0xFF < 16 and x & 0x1FF == 104:
-                return self.game.read(0x06010300, 128) + self.game.read(0x06010700, 128)
+            if look & 0xF3FF == METER and y & 0x300 != 0x200 and y & 0xFF < 16 and x & 0x1FF == 104:
+                return self.game.read(0x06012900, 192) + self.game.read(0x06012D00, 192)
         return b""
 
     # ---------------------------------------------------------------- telling a moment ourselves
