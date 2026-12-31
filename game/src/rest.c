@@ -276,6 +276,7 @@ static CONST_DATA struct Page sPageRest = {
     .beside = Rest_Beside,
     .pick = Rest_Pick,
     .back = Rest_Back,
+    .lessons = AT_REST,
 };
 
 /* ---------------------------------------------------------------- everyone is patched up */

@@ -1,0 +1,12 @@
+# The old gambler, who teaches the game
+
+# gambler.c
+listen bout_begin Gambler_BoutBegins
+wrap PlayerPhase_MainIdle Gambler_WatchesTurn
+wrap PlayerPhase_ApplyUnitMovement Gambler_WatchesWalk
+
+# options.c
+replace GetGameOption Options_Get
+wrap Config_Init Options_Show
+wrap PutGameOptionRow Options_PutRow
+wrap DrawOptionValueTexts Options_PutValues

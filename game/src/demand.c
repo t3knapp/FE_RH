@@ -34,6 +34,11 @@ void Demand_Begins(void * nothing)
     }
 }
 
+int Demand_Now(void)
+{
+    return gDemand.kind;
+}
+
 /* With three Performers the crowd wants something more: whatever can still be done after the first. */
 static void AskAgain(int met)
 {

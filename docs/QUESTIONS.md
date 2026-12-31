@@ -597,3 +597,18 @@ You said yes to the drawings. These are the choices underneath.
 | In the Favorite's fight there is no room for the wide meter | Ours is narrower there: thumb, number and a thin bar | Their own meter is beside it | Easy, if theirs moves |
 | The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
 | **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |
+
+## The old gambler (version 1.1)
+
+You said yes to the whole page of lessons. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Does your save from 1.0 get the lessons? | He asks once, as the next run starts. "I know it all" keeps him quiet | You know the rules already, but may want to hear him | Leave it |
+| Does he interrupt with two lessons in a row? | Yes, up to two a turn and two when a screen opens. Warnings about bosses and kneeling captains come on top | More would be a lecture, fewer would leave things unsaid in the first bout | Easy: one number each |
+| Trading places: when does he tell you? | When one of the two is under half health | Two neighbors are there on turn 1, when it is no use yet | Easy |
+| Where is his switch? | Last row in Options: on, off, start over | "just the options" | Easy |
+| What does "Start over" do to the hello? | Nothing. He says every lesson once more, but doesn't ask again if you are new | You just told him | Easy |
+| His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
+| **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
+| **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |

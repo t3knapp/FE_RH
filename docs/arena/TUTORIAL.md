@@ -4,13 +4,15 @@ He teaches the game, one thing at a time, when you first run into it.
 
 **What Tyler said,** 2026-12-30: "We need a tutorial that explains mechanics. I want it to be kind of a sleazy old gambler explaining the mechanics through dialogue. Not all at once but appears when you first encounter a mechanic." Then: "Start designing the tutorial as well", and "Art + tutorial changes that we are working on will make up v1.1".
 
-**Decided,** by those words: a sleazy old gambler, teaching through dialogue, each thing at first contact. **Everything else here is a proposal.** Nothing is built.
+**Decided,** by those words: a sleazy old gambler, teaching through dialogue, each thing at first contact. Then, 2026-12-31, "Build all of it", for this whole page, and "Title screen no gambler, just the options".
+
+**It is built,** as B111 to B121 in [DESIGN.md](../DESIGN.md). The lines on this page are the ones in the game.
 
 ## Who he is
 
 - **He has a bet on you.** That is why he helps: if you die, he loses money. It gives every tip a selfish reason.
 - **He jokes about everything but the rules.** He cheats, owes money and has had several wives. But what he says about the game is always true, and always complete enough to act on.
-- **He is one man in three places:** the face of the [opening menu](https://claude.ai/artifact/CZCGASfwQP2TjMdzGKYK9c), the teacher, and the patron called the Gambler who is already in the game ("double or nothing"). In the first run his help is free. From the second run on he also wants to deal.
+- **He is one man in two places:** the teacher, and the patron called the Gambler ("double or nothing"). In the first run his help is free. From the second run on he also wants to deal.
 - **He has no name.** People call him the old gambler.
 
 ## When he speaks
@@ -18,7 +20,7 @@ He teaches the game, one thing at a time, when you first run into it.
 1. **Once each.** A lesson comes the first time it matters, and never again. The save remembers it, over all runs.
 2. **Just before you need it.** He speaks when you can use the thing, or when it is about to hurt you. Not after.
 3. **Short.** At most three boxes of two lines. One tap each, and Start skips the whole talk. The very first hello has one box more.
-4. **Two lessons a turn at most.** The rest wait for a later turn, and come only if they still fit. Lessons marked *always* don't wait, because a choice or a danger is right there.
+4. **Two lessons a turn at most.** The rest wait for a later turn, and come only if they still fit. Lessons marked *always* don't wait, because a choice or a danger is right there. When a screen between bouts opens, two at most as well.
 5. **Never during the rivals' turn.** What happens there is explained as your turn begins. Only a kneeling captain can't wait.
 6. **You can send him away.** His first question is whether you are new here. "I know it all" turns him off. Options turns him back on, or has him start over.
 7. **The Guide stays as it is.** It is the place to read a rule again. He is only for the first time.
@@ -27,7 +29,7 @@ He takes the place of the "Before you begin" page.
 
 ## What he looks like in a fight
 
-His face and a speech box at the bottom of the screen, over the arena, with the same look as in the opening menu. The roar and the thumb at the top stay in sight, because he points at them.
+His face and a speech box at the bottom of the screen, over the arena. The roar and the thumb at the top stay in sight, because he points at them. He stands at the right, or at the left when fewer fighters are under him there, and never over the one the lesson is about. On a page he stands where the side of the page was.
 
 ## The lessons
 
@@ -67,7 +69,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 |---|---|---|
 | **Forecast, two hits** | First time someone would strike twice | Four points faster, and you<br>strike twice. So do they. |
 | **Weapon on the sand** | First weapon lies there | Finders keepers. Pick Take, or<br>end your move on top of it.<br><br>Be quick, though. The other<br>side has sticky fingers too. |
-| **Knocked loose** | One of yours loses their weapon | Butterfingers! With no weapon<br>they hit for 4 less.<br><br>It's lying right beside them.<br>Fetch it before a rival does. |
+| **Knocked loose** | A weapon is first knocked out of a rival's hands | Butterfingers! With no weapon<br>they hit for 4 less.<br><br>It's lying right beside them.<br>Fetch it before they do. |
 | **The gift** | The roar reaches 8 | Eight! They're throwing gifts.<br>Look for the marked tile.<br><br>It lands next turn, once a<br>bout. Mine was a fish. |
 | **Striped tiles** | First striped tile on the map | Stripes mean trouble. It hits<br>after the rivals' turn.<br><br>So don't stand there. Better:<br>make sure that they do. |
 | **Pillars** | First time someone can push one | That pillar's loose. Push it<br>and it falls on the stripes.<br><br>Crowd pays if it hits a rival<br>and you attacked that turn. |
@@ -104,12 +106,12 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | Lesson | When | What he says |
 |---|---|---|
 | **The Collector** (always) | That bout begins | The Collector. A weapon lands<br>each turn. Get there first!<br><br>Each one makes them stronger.<br>A critical knocks one loose.<br><br>At 5 roar or more, they land<br>nearer you. So please them. |
-| **The Twins** (always) | That bout begins | Twins. Down one, and they get<br>back up next turn.<br><br>So wear both down, then drop<br>them in one turn. Save 4 roar. |
+| **The Twins** (always) | That bout begins | Twins. Down one, and they get<br>back up next turn.<br><br>So wear both down first, then<br>drop them in the same turn. |
 | **The Favorite** (always) | That bout begins | The crowd's Favorite. They<br>have a roar of their own.<br><br>At 4 they go twice. Down one<br>of their friends to spoil it. |
 | **The Beast Pit** (always) | That bout begins | No captain, just teeth. More<br>come on turns 3 and 5.<br><br>Kill fast, and you only ever<br>fight a few. Dawdle, and... |
 | **The Old Champion** (always) | That bout begins | Remember them? You made them.<br>I won a fortune that day.<br><br>Twice the health they left<br>with. You know their tricks. |
 | **The Giant** (always) | First Giant | Big one. Three health bars, so<br>down them three times.<br><br>Don't spend it all on the<br>first bar. They all do. |
-| **Hall champion** (always) | First old fighter of yours who returns | That mark by the name? One of<br>yours, from an old run.<br><br>No hard feelings, I hope. My<br>money's on you. Mostly. |
+| **Hall champion** (always) | First old fighter of yours who returns | See a mark by a name? One of<br>yours, from an old run.<br><br>No hard feelings, I hope. My<br>money's on you. Mostly. |
 
 ### From the second run on
 
@@ -123,51 +125,19 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | **Beastmaster** | First run with them | Beasts don't hold weapons.<br>They eat them.<br><br>What they eat, they become. Go<br>on, spoil them. Not my hat. |
 | **Crowdpleaser** | First run with them | Here nobody has health. The<br>roar is your life. All of it.<br><br>Run dry and you're all dead.<br>My doctor hates this house. |
 
-## Three catches
+## Two catches
 
-- **Classes from bosses.** Tyler wants classes to come from beating bosses in 1.1. The three lessons on classes name no level, so they fit either way. The Guide's page on classes would need to change.
 - **The Crowdpleaser has other prices.** There the roar is the team's life. In that house he holds back every lesson that names a price in roar, and gives it in a later run with another house.
-- **Words that change.** If a rule's number changes, his line must change with it. A test should compare the numbers he names with the numbers in the rules.
+- **Words that change.** If a rule's number changes, his line must change with it. Tests compare many of the numbers he names with the numbers in the rules.
 
-## What it should do, ready to test
+## When exactly, where the table leaves it open
 
-These become B-numbers in [DESIGN.md](../DESIGN.md) once Tyler agrees.
-
-1. On an empty save, the gambler greets the player before the house choice and asks if they are new.
-2. After "I know it all", he gives no lesson in any run until he is turned back on in Options.
-3. Each lesson comes the first time its moment arrives, and never a second time, also after the game was switched off or a new run began.
-4. No more than two lessons come in one turn, leaving out those marked *always*.
-5. A lesson that has to wait is dropped for now if its moment has passed. It counts as not given.
-6. No lesson comes up while the rivals act, except a kneeling captain.
-7. The lesson on the thumb comes before turn 3's first move at the latest.
-8. Start ends a talk at once, and the lesson counts as given.
-9. A save from version 1.0 still loads. Its owner is asked the same first question when the next run begins.
-10. In the Crowdpleaser's house, no lesson names a price that isn't true there.
-11. Every line fits its box.
-
-## Does it fit the game?
-
-Looked up in the game's source, not built or measured yet.
-
-- **Talking heads:** the original has a portrait with a speech box over the map, with text, skipping and choices built in. The hack doesn't use it so far.
-- **His face:** the one drawn for the menu has the size and the color count of an original portrait.
-- **The moments:** the hack already has a signal for most of them, such as a captain falling, a trap going off, or the roar changing.
-- **Memory:** one yes or no per lesson. The saved record has plenty of room, and old saves stay good.
-- **The biggest risk:** boxes, menus and the roar display share the same layer of the screen. The roar hides itself when something covers it, so his box has to stay low. That should be tried first.
-
-## Order of building
-
-1. The hello, the question, the switch in Options, and the lesson on the roar. That proves the face, the box and the memory.
-2. The rest of the first bout. **Then Tyler plays it,** before more is written.
-3. Later on the sand, and between bouts.
-4. Bosses, houses and everything from the second run on.
-
-## For Tyler to choose
-
-| Question | Proposal | Why |
-|---|---|---|
-| How sleazy? | Greedy, crooked, a bit gross. No swearing, and he never leers at anyone | Funny for longer. You hear him a lot in a first run |
-| Is he also the patron, the Gambler? | Yes | One character people remember, and his free help turns out to have a price |
-| Does he warn you about each boss? | Yes, once each | The Collector is where first runs end |
+| What | How it is |
+|---|---|
+| When a lesson counts as given | As its talk ends, or is ended with Start. Switched off in the middle, he starts again |
+| Trading places | When one of the two is under half health, for that is what the lesson is good for |
+| Reward | On a page of packs only |
+| A kneeling Twin | No lesson, for a Twin who falls first gets back up |
+| The road | The map goes on behind him, so you see what he means |
 
 **Left out, easy to add later:** a line after a lost run, and his own comments on how you play.

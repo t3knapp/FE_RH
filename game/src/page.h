@@ -6,6 +6,7 @@
 
    A page is a table of functions. They say what is on it with the Say functions, and what a pick does. */
 
+#include "gambler.h"
 #include "roar.h"
 
 struct Page
@@ -22,6 +23,8 @@ struct Page
     int (*back)(ProcPtr proc); /* B. NULL if there is no way back */
     bool (*isOver)(void);      /* asked after each pick: TRUE closes it. May be NULL */
     u8 slow;   /* TRUE to be read first: for a while it takes no button */
+    u8 lessons; /* AT_ of what the old gambler has to say here, gambler.h */
+    bool (*first)(ProcPtr proc); /* called again until it says FALSE, before any button. May be NULL */
 };
 
 /* What pick and back answer */
@@ -47,6 +50,9 @@ int Page_CloseAlways(ProcPtr proc);
 /* Call it in pick, and answer PAGE_STAYS: "Is that what you want?" on a small page over this one, with about(row) under it.
    yes(row) is called if so. The page below closes with its own isOver. */
 void Page_AskAgain(ProcPtr proc, void (*about)(int row), void (*yes)(int row), int row);
+
+/* In first and pick: the old gambler says this over the lower box, and proc, the page, waits */
+void Page_LetSpeak(ProcPtr proc, int message);
 
 /* From a menu over the map: the arena goes dark, open opens a page on proc, and once it is closed the map is back.
    Answer the menu with what this answers. */

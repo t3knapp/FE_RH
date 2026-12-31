@@ -359,39 +359,6 @@ class GiantOnTheRoad(InTheBout):
 
 
 class FirstMinutes(unittest.TestCase):
-    def first(self, record: Record) -> Fight:
-        with mock.patch.object(Game, "record", record):
-            game = Fight()
-            self.addCleanup(game.close)
-            game.wait(TITLE)
-            game.start_run(1)
-        return game
-
-    def test_b36_five_lines_before_the_very_first_run(self) -> None:
-        game = self.first(Record())
-        seen = wait_page(game, "Before you begin")
-        self.assertEqual(len(seen.rows), 5)
-        for words in ("Gladiator", "beat", "roar", "Guide", "Options"):
-            self.assertIn(words, " ".join(seen.rows))
-        self.assertEqual(too_long(game), [])
-        game.screenshot("fixes5_before_you_begin")
-        game.press("A", 6)
-        wait_page(game, "house")
-
-    def test_b36_and_never_again(self) -> None:
-        seen = wait_page(self.first(Record(runs=1)))
-        self.assertNotIn("Before", seen.title)
-
-    def test_b36_a_hasty_press_does_not_close_it(self) -> None:
-        game = self.first(Record())
-        for _ in range(60):
-            if game.find_proc("sProc_Page"):
-                break
-            game.wait(2)
-        for _ in range(6):
-            game.press("A", 4)
-        self.assertIn("Before", wait_page(game).title)
-
     def test_the_guide_and_the_options_are_where_it_says(self) -> None:
         with Fight.start("first") as game:
             game.point(*game._empty_spot())

@@ -171,6 +171,22 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B101 to B104 are decided: Tyler, 2026-12-30, said yes to [building the drawings](DECISIONS.md) and asked "in the battle screen if you earn roar for it to display there very briefly after the fight".*
 
+**The old gambler** ([his lessons](arena/TUTORIAL.md))
+
+- **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".
+- **B112:** While he is turned off he gives no lesson in any run. Options has a row for him: on, off, or start over, which gives every lesson once more.
+- **B113:** Each lesson comes the first time its moment arrives, and never a second time, also after the game was switched off or a new run began.
+- **B114:** No more than two lessons come in one turn, and no more than two when a screen between bouts opens. Those marked *always* don't count.
+- **B115:** A lesson that has to wait is dropped for now if its moment has passed. It counts as not given.
+- **B116:** No lesson comes up while the rivals act, except a kneeling captain's.
+- **B117:** The lesson on the thumb comes before turn 3's first move at the latest.
+- **B118:** Start ends a talk at once, and the lesson counts as given.
+- **B119:** A save from version 1.0 still loads with all it knew. Its owner is asked the same first question when the next run begins.
+- **B120:** Every number he names is the rule's. In the Crowdpleaser's house he holds back each lesson that isn't true there.
+- **B121:** Every line of his fits its box, and his face and box leave the roar in sight.
+
+*B111 to B121 are decided: Tyler, 2026-12-31, picked "Build all of it" for the page with all his lessons and these rules.*
+
 **In a fight**
 
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*

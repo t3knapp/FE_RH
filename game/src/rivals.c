@@ -638,6 +638,49 @@ static void PickNext(struct Plan * best)
     gActiveUnit = GetUnit(gActiveUnitId);
 }
 
+/* Whether a critical from a rival who can reach them now could bring them down, by what the rivals' own forecast says. For
+   the old gambler, gambler.c */
+bool Rivals_CouldEnd(struct Unit * target)
+{
+    int i, slot, x, y;
+
+    for (i = FACTION_RED + 1; i <= FACTION_RED + OURS; i++)
+    {
+        struct Unit * rival = GetUnit(i);
+
+        if (!OnTheSand(rival))
+            continue;
+
+        ShowReach(rival);
+
+        for (slot = 0; slot < UNIT_ITEM_COUNT && rival->items[slot] != 0; slot++)
+        {
+            if (!CanUnitUseWeapon(rival, rival->items[slot]))
+                continue;
+
+            for (y = 0; y < gBmMapSize.y; y++)
+            {
+                for (x = 0; x < gBmMapSize.x; x++)
+                {
+                    if (!InRange(target, x, y, rival->items[slot]) || !Rival_CanStopAt(rival, x, y))
+                        continue;
+
+                    BattleGenerateSimulation(rival, target, x, y, slot);
+
+                    if (gBattleActor.weapon != 0 && gBattleActor.battleEffectiveCritRate > 0 && gBattleActor.battleEffectiveHitRate > 0
+                        && (gBattleActor.battleAttack - gBattleTarget.battleDefense) * 2 >= target->curHP)
+                        return TRUE;
+
+                    y = gBmMapSize.y; /* it is the same from their other tiles, but for the ground */
+                    break;
+                }
+            }
+        }
+    }
+
+    return FALSE;
+}
+
 void Old_AiDecideMain(void);
 
 /* For someone who goes on: nobody else's plan counts */

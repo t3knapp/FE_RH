@@ -326,6 +326,7 @@ static CONST_DATA struct Page sPageOffer = {
     .about = Offer_About,
     .pick = Offer_Pick,
     .back = Offer_Back,
+    .lessons = AT_PATRON,
 };
 
 /* Nothing is saved before the player answers. So the dice bring the same offer again. */

@@ -382,25 +382,25 @@ static void Pick_FirstTitle(void)
     SayName(Who());
 }
 
-#define PICK_PAGE(name) \
+#define PICK_PAGE(name, at) \
     { \
         .title = name, .side = TRUE, .count = Pick_Count, .row = Pick_Row, .about = Pick_About, \
-        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back, \
+        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back, .lessons = at, \
     }
 
 static CONST_DATA struct Page sPagePick[] = {
     [DUE_FIRST] = {
         .sayTitle = Pick_FirstTitle, .side = TRUE, .count = Pick_Count, .row = Pick_Row, .about = Pick_About,
-        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back,
+        .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back, .lessons = AT_CLASS,
     },
-    [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE),
-    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE),
+    [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE, AT_SECOND_CLASS),
+    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE, AT_LEGEND),
 };
 
 static CONST_DATA struct Page sPageForm[] = {
-    [DUE_FIRST] = PICK_PAGE(MSG_PICK_FORM_TITLE),
-    [DUE_SECOND] = PICK_PAGE(MSG_PICK_FORM_SECOND_TITLE),
-    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_FORM_LEGEND_TITLE),
+    [DUE_FIRST] = PICK_PAGE(MSG_PICK_FORM_TITLE, AT_NOTHING),
+    [DUE_SECOND] = PICK_PAGE(MSG_PICK_FORM_SECOND_TITLE, AT_NOTHING),
+    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_FORM_LEGEND_TITLE, AT_NOTHING),
 };
 
 /* ---------------------------------------------------------------- the page that asks who the legend is */

@@ -388,6 +388,7 @@ static CONST_DATA struct Page sPageShop = {
     .pick = Shop_Pick,
     .back = Shop_Back,
     .isOver = Shop_IsOver,
+    .lessons = AT_SHOP,
 };
 
 static void OpenShop(ProcPtr parent)

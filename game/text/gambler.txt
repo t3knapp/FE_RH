@@ -1,0 +1,351 @@
+# Everything the old gambler says. docs/arena/TUTORIAL.md has the same words, and when he says them.
+# Two lines of at most 30 letters a box, and [A] ends one
+
+## OLDMAN_HELLO
+Well, well. Fresh meat.
+Chin up, noble. Good teeth![A]
+Win nine bouts and you walk
+free. Lose, and I lose money.[A]
+See, I've got coin on you. So
+I'll whisper what I know.[A]
+First time on the sand?
+
+## OLDMAN_TEACH
+Smart. Listen to me and you'll
+die rich. Or at least late.
+
+## OLDMAN_KNOWS
+Suit yourself, champ. I'm in
+Options when it goes wrong.
+
+## OLDMAN_WEAPON
+Sword beats axe, axe beats
+lance, lance beats sword.[A]
+Know that one rule and you've
+outsmarted half my debtors.
+
+## OLDMAN_WARLORD
+Fewer friends, stronger you.
+Works for me at parties, too.[A]
+But two hands guard one back.
+First time? Bring somebody.
+
+## OLDMAN_GOAL
+The box says who has to fall.
+Do that and you've won.
+
+## OLDMAN_ROAR
+That's the roar up there. The
+crowd's love, from 0 to 10.[A]
+Down a rival or land a
+critical, and up it goes.
+
+## OLDMAN_BRACE
+Nobody to hit? Pick Wait. That
+makes them brace.[A]
+The next hit on them does only
+half. Cheapest trick I know.
+
+## OLDMAN_SINKS
+The crowd's bored already. You
+lose 1 roar each new turn.[A]
+And 1 more if none of yours
+attacked. So go hit someone!
+
+## OLDMAN_THUMB
+See the thumb by the roar? It
+says who lives if they fall.[A]
+At 5 roar or more, the crowd
+saves them. Under 5, they die.[A]
+And if it's you who dies, it's
+all over. Mind my investment.
+
+## OLDMAN_CRITICALS
+One critical from them does
+double. It could end you.[A]
+Step back, brace or heal. I've
+seen big bets die that way.
+
+## OLDMAN_OFF_BALANCE
+Yellow mark? Off balance. Hit
+them now: you can't miss.[A]
+They can't hit back, either.
+Mind you, it works on yours.
+
+## OLDMAN_SETUP
+Hit with the weapon that beats
+theirs, and they stagger.[A]
+Or catch them between two of
+yours. Then a friend finishes.
+
+## OLDMAN_SURE_CRIT
+Got 3 roar? Pick Sure crit on
+someone who's off balance.[A]
+Double damage, no luck needed.
+I love a bet that's fixed.
+
+## OLDMAN_ENCORE
+The crowd wants more! For 3
+roar, someone goes again.[A]
+You need 4 to ask, and it's
+once a turn. Spend it well.
+
+## OLDMAN_CAPTAIN
+Oh, they're on their knees.
+Finish them: 2 roar, a weapon.[A]
+Or spare them for 1 roar. They
+may join you, or owe you one.
+
+## OLDMAN_TWO_HITS
+Four points faster, and you
+strike twice. So do they.
+
+## OLDMAN_ON_SAND
+Finders keepers. Pick Take, or
+end your move on top of it.[A]
+Be quick, though. The other
+side has sticky fingers too.
+
+## OLDMAN_LOOSE
+Butterfingers! With no weapon
+they hit for 4 less.[A]
+It's lying right beside them.
+Fetch it before they do.
+
+## OLDMAN_GIFT
+Eight! They're throwing gifts.
+Look for the marked tile.[A]
+It lands next turn, once a
+bout. Mine was a fish.
+
+## OLDMAN_STRIPES
+Stripes mean trouble. It hits
+after the rivals' turn.[A]
+So don't stand there. Better:
+make sure that they do.
+
+## OLDMAN_PILLAR
+That pillar's loose. Push it
+and it falls on the stripes.[A]
+Crowd pays if it hits a rival
+and you attacked that turn.
+
+## OLDMAN_DEMAND
+The crowd has a wish. Read it
+up there and make it true.[A]
+It pays 2 roar. They're cheap
+dates, but they do pay.
+
+## OLDMAN_TRAPS
+Your Trapper can hide a trap
+three tiles off, then attack.[A]
+Rivals never see it coming.
+I'd marry that one.
+
+## OLDMAN_MEDICINE
+Drink up, you're leaking. That
+heals a third of your health.[A]
+Three sips, then it's empty.
+No, I don't share mine.
+
+## OLDMAN_TROUBLES
+Burnt, frozen, blinded: those
+are troubles. Pile them up.[A]
+The third different one undoes
+them. Big harm, 2 roar.
+
+## OLDMAN_ENCHANT
+An Enchanter lights up a
+weapon instead of attacking.[A]
+The next two hits do 2 more,
+and leave a trouble.
+
+## OLDMAN_CURSE
+A Hexer curses instead of
+attacking, up to 3 tiles off.[A]
+Reminds me of my third wife.
+Lovely woman. Stay back.
+
+## OLDMAN_SWAP
+Two side by side can swap
+places. Get the hurt one out!
+
+## OLDMAN_LEVEL
+Everyone grows from a win,
+even those who sat and bled.
+
+## OLDMAN_CHANT
+Chants! Teach the crowd one
+and your roar does new tricks.[A]
+Three at most, so choose like
+it's your money. It's mine.
+
+## OLDMAN_REWARD
+Pick what you can use now. A
+fine axe is no good to a bow.
+
+## OLDMAN_REST
+Time for one thing only: find
+a fighter, train, or patch up.[A]
+Whoever fell comes back with
+half their health. Hint, hint.
+
+## OLDMAN_SHOP
+A coin for each roar left when
+you win. Plus the purse.[A]
+Weapons wear out. Never go out
+there with your last one.
+
+## OLDMAN_BIG_SHOP
+The good stuff's out today. So
+is somebody nasty. Spend it!
+
+## OLDMAN_ROAD
+Your road. Each stop shows who
+waits and what they pay.[A]
+Pick the poison that suits
+your team. I'll take bets.
+
+## OLDMAN_DANGER
+Danger 2 is one more rival and
+a better prize. Greedy? Good.
+
+## OLDMAN_BLOOD
+Blood bout. One more, all of
+them stronger. Best prizes.[A]
+There's a way around it. Real
+gamblers know when to fold.
+
+## OLDMAN_PASTS
+Two with the same past? They
+share a trick. Three: better.
+
+## OLDMAN_NAME
+The crowd gave you a name!
+Better than what I call you.[A]
+Each name does something. Two
+a head, so earn good ones.
+
+## OLDMAN_CLASS
+Time to pick a class. That's
+their trade from here on.[A]
+You'll get a second one later,
+so think in pairs.
+
+## OLDMAN_SECOND_CLASS
+Now the other half. Pick what
+makes the first one filthy.
+
+## OLDMAN_LEGEND
+A legend! I knew you when you
+were cheap. Go on, show off.
+
+## OLDMAN_FULL_TEAM
+No room left. Take one in and
+one goes, with all their gear.
+
+## OLDMAN_COLLECTOR
+The Collector. A weapon lands
+each turn. Get there first![A]
+Each one makes them stronger.
+A critical knocks one loose.[A]
+At 5 roar or more, they land
+nearer you. So please them.
+
+## OLDMAN_TWINS
+Twins. Down one, and they get
+back up next turn.[A]
+So wear both down first, then
+drop them in the same turn.
+
+## OLDMAN_FAVORITE
+The crowd's Favorite. They
+have a roar of their own.[A]
+At 4 they go twice. Down one
+of their friends to spoil it.
+
+## OLDMAN_BEAST_PIT
+No captain, just teeth. More
+come on turns 3 and 5.[A]
+Kill fast, and you only ever
+fight a few. Dawdle, and...
+
+## OLDMAN_OLD_CHAMPION
+Remember them? You made them.
+I won a fortune that day.[A]
+Twice the health they left
+with. You know their tricks.
+
+## OLDMAN_GIANT
+Big one. Three health bars, so
+down them three times.[A]
+Don't spend it all on the
+first bar. They all do.
+
+## OLDMAN_HALL_CHAMPION
+See a mark by a name? One of
+yours, from an old run.[A]
+No hard feelings, I hope. My
+money's on you. Mostly.
+
+## OLDMAN_PATRONS
+Rich friends of mine. Do as
+they ask, and they pay well.[A]
+Break your word, and you pay.
+You can always say no.
+
+## OLDMAN_OWN_DEAL
+Oh, this one's mine. One more
+rival, and double the purse.[A]
+What, you thought the advice
+was free forever?
+
+## OLDMAN_UNLOCKS
+Something new for next time.
+Even losers open doors here.
+
+## OLDMAN_QUARTERS
+Pick where you sleep. It helps
+for this whole run.
+
+## OLDMAN_BEARER
+All eight tiles around this
+one share their power.[A]
+So stay close and stay up
+front. Yes, both. Sorry.
+
+## OLDMAN_BEASTMASTER
+Beasts don't hold weapons.
+They eat them.[A]
+What they eat, they become. Go
+on, spoil them. Not my hat.
+
+## OLDMAN_CROWDPLEASER
+Here nobody has health. The
+roar is your life. All of it.[A]
+Run dry and you're all dead.
+My doctor hates this house.
+
+# The question on the first page of a new save
+## OLDMAN_ASKS
+First time on the sand?
+## OLDMAN_ANSWER_TEACH
+Teach me
+## OLDMAN_ANSWER_KNOWS
+I know it all
+
+# In Options
+## OLDMAN_OPTION
+Gambler
+## OLDMAN_ON
+ON
+## OLDMAN_OFF
+OFF
+## OLDMAN_AGAIN
+Start over
+## OLDMAN_ON_HELP
+The old gambler teaches you
+## OLDMAN_OFF_HELP
+The old gambler keeps quiet
+## OLDMAN_AGAIN_HELP
+He says everything once more

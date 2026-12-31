@@ -106,6 +106,7 @@ int Trials_Downs(int person); /* how many rivals this one of the team, not the n
 
 void Unlock_SayOpener(int opener); /* on one line of a page: what the bar needs for it, and how much there is */
 void Unlocks_Read(ProcPtr proc);   /* the list of everything */
+bool Unlocks_HasNews(void);
 void Unlocks_TellNews(ProcPtr proc); /* what opened since the player was told last. No page if there is nothing */
 void Unlocks_TellEnd(ProcPtr proc);  /* the same once a run is over, with the bar */
 
