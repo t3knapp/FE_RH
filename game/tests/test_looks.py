@@ -283,6 +283,107 @@ class Bosses(Looks):
             self.game.end_turn()
 
 
+def apart(a: tuple[int, int, int], b: tuple[int, int, int]) -> bool:
+    """Two colors that nobody takes for the same."""
+    return sum(abs(p - q) for p, q in zip(a, b, strict=True)) >= 90
+
+
+def differ(a: Look, b: Look) -> int:
+    """How many of the 256 dots nobody takes for the same."""
+    return sum(apart(p, q) for p, q in zip(a, b, strict=True))
+
+
+def fiery(look: Look) -> int:
+    return sum(red >= 180 and red - blue >= 100 and red - green >= 60 for red, green, blue in look)
+
+
+class Drawings(unittest.TestCase):
+    """The painter itself. The tests above show that the game has its pictures in the right places, and these that there
+    is something to see on them.
+    """
+
+    def test_b122_things_stand_out_from_the_floor(self) -> None:
+        for arena, view, things in (
+            ("colonnade", "plain", ["pillar", "rubble"]),
+            ("fire_lanes", "plain", ["lane_1", "lane_2"]),
+            ("cistern", "dry", ["low"]),
+            ("lions_chain", "plain", ["lion", "winch"]),
+            ("sinking_floor", "edge_1", ["hole"]),
+            ("trophy_hall", "plain", ["case", "pillar", "rubble"]),
+            ("butchers_yard", "plain", ["gate", "gate_rattles", "meat", "bait"]),
+            ("hall_of_mirrors", "plain", ["mirror_1", "mirror_2"]),
+            ("big_stage", "dark", ["statue", "rubble"]),
+            ("memory_lane", "pillars", ["pillar", "rubble"]),
+            ("memory_lane", "fire", ["lane_1", "lane_2"]),
+            ("memory_lane", "edge_1", ["hole"]),
+        ):
+            scene = painter(arena)
+            looks = dict(scene.all_tiles())
+            bare = [look for (v, tile, _, _), look in looks.items() if (v, tile) == (view, "sand")]
+            for thing in things:
+                spots = [(x, y) for v, tile, x, y in looks if (v, tile) == (view, thing)]
+                self.assertTrue(spots, (arena, thing))
+                for x, y in spots:
+                    with self.subTest(arena=arena, thing=thing, at=(x, y)):
+                        self.assertGreaterEqual(min(differ(looks[view, thing, x, y], sand) for sand in bare), 40)
+
+    def test_b122_the_two_pairs_of_mirrors_have_other_frames(self) -> None:
+        scene = painter("hall_of_mirrors")
+        for (view, tile, x, y), look in scene.all_tiles():
+            if tile == "mirror_1":
+                self.assertGreaterEqual(differ(look, scene.tile(view, "mirror_2", x, y)), 20)
+
+    def test_b123_a_lane_that_burns_is_full_of_flames(self) -> None:
+        for arena in ("fire_lanes", "memory_lane"):
+            for (view, tile, x, y), look in painter(arena).all_tiles():
+                if tile.endswith("_fire"):
+                    with self.subTest(arena=arena, tile=tile, at=(x, y)):
+                        idle = painter(arena).tile(view, tile.removesuffix("_fire"), x, y)
+                        self.assertGreaterEqual(differ(look, idle), 60)
+                        self.assertGreaterEqual(fiery(look), fiery(idle) + 20)
+
+    def test_b123_water_is_blue_and_dry_ground_is_not(self) -> None:
+        scene = painter("cistern")
+        for (_, tile, x, y), look in scene.all_tiles():
+            if tile in ("low", "water"):
+                with self.subTest(tile=tile, at=(x, y)):
+                    blue = sum(b > r for r, _, b in look)
+                    self.assertGreaterEqual(blue, 128) if tile == "water" else self.assertLess(blue, 64)
+                    if tile == "water":
+                        self.assertGreaterEqual(differ(look, scene.tile("dry", "low", x, y)), 128)
+
+    def test_b123_the_light_is_brighter_than_the_dark(self) -> None:
+        scene = painter("big_stage")
+        for (view, tile, x, y), look in scene.all_tiles():
+            if tile == "sand_lit" and view == "lit":
+                with self.subTest(at=(x, y)):
+                    dark = scene.tile("dark", "sand", x, y)
+                    self.assertGreaterEqual(differ(look, dark), 200)
+                    self.assertGreater(sum(map(sum, look)), sum(map(sum, dark)) + 256 * 90)
+
+    def test_b123_each_case_shows_its_own_kind_of_weapon(self) -> None:
+        import sprites
+
+        scene = painter("trophy_hall")
+        x, y = next((x, y) for _, tile, x, y in dict(scene.all_tiles()) if tile == "case")
+        empty = scene.tile("plain", "case", x, y)
+        shapes = {
+            kind: {i for i, letter in enumerate("".join(rows.split())) if letter != "."}
+            for kind, rows in sprites.ARMS.items()
+        }
+        self.assertEqual({*shapes}, {*WEAPONS})
+        for kind in WEAPONS:
+            look = scene.tile(kind, "case_full", x, y)
+            changed = {i for i in range(256) if look[i] != empty[i]}
+            best = min(shapes, key=lambda other: len(changed ^ shapes[other]))
+            self.assertGreaterEqual(len(changed), 12, kind)
+            self.assertEqual(best, kind)
+        red = {
+            kind: sum(r > 2 * b and r > 2 * g for r, g, b in scene.tile(kind, "case_full", x, y)) for kind in WEAPONS
+        }
+        self.assertEqual(max(red, key=lambda kind: red[kind]), "tome", "the book is red")
+
+
 class Traps(unittest.TestCase):
     """B124, on the pictures themselves: every tile that a mark, a trap or rubble can be on."""
 
@@ -300,14 +401,10 @@ class Traps(unittest.TestCase):
                     else:
                         bare = "_".join(part for part in tile.split("_") if part != what)
                     without = scene.tile(view, bare, x, y)
-                    changed = sum(self.apart(a, b) for a, b in zip(look, without, strict=True))
+                    changed = differ(look, without)
                     with self.subTest(arena=name, view=view, tile=tile, at=(x, y)):
                         self.assertGreaterEqual(changed, 20)
             self.assertLessEqual({*arena.get("also", [])}, {tile for (_, tile, _, _), _ in scene.all_tiles()})
-
-    def apart(self, a: tuple[int, int, int], b: tuple[int, int, int]) -> bool:
-        """Two colors that nobody takes for the same."""
-        return sum(abs(p - q) for p, q in zip(a, b, strict=True)) >= 90
 
 
 class Crowd(Looks):
