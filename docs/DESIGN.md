@@ -183,7 +183,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 **The old gambler** ([his lessons](arena/TUTORIAL.md))
 
 - **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".
-- **B112:** While he is turned off he gives no lesson in any run. Options has a row for him: on, off, or reset, which is the same as "Reset tutorial" (B143).
+- **B112:** While he is turned off he gives no lesson in any run. Options has a row for him: on, off, or reset, which is the same as "Reset tutorial" (B147).
 - **B113:** Each lesson comes the first time its moment arrives, and never a second time, also after the game was switched off or a new run began. Once all were given he is silent. Only a reset brings them back.
 - **B114:** No more than two lessons come in one turn, and no more than two when a screen between bouts opens. Those marked *always* don't count.
 - **B115:** A lesson that has to wait is dropped for now if its moment has passed. It counts as not given.
@@ -218,13 +218,13 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B140:** The name on the title is a drawing of its own, made from one line of text. Another name changes that one file and nothing else.
 - **B141:** Credits opens a screen that says for each thing we use what it is and who made it, and no more. It is as long as it has to be, and Up and Down move through all of it. Everything on it fits its place.
 - **B142:** The screen shows what is in `game/credits.txt`, and everyone in that list is named in the readme's Credits too, except the creator of this game, who is only named in the game.
-- **B143:** Once the old gambler has given a lesson, New run shows its own rows first, with "Reset tutorial" among them. It makes him forget all he has said and turns him on, so every lesson comes once more. Nothing else changes, and a line below says so. While there is nothing to reset, the row isn't there.
+- **B147:** Once the old gambler has given a lesson, New run shows its own rows first, with "Reset tutorial" among them. It makes him forget all he has said and turns him on, so every lesson comes once more. Nothing else changes, and a line below says so. While there is nothing to reset, the row isn't there.
 
 *B135 to B140: Tyler, 2026-12-31, said "Menu and arenas are good" to the playable drawing of both, and "Title screen no gambler, just the options". The question before a run ends was in that drawing. The rest is Claude's proposal.*
 
 *B141 and B142: Tyler, 2026-12-31, "In the main menu of the game, we have a section at the bottom called credits, and clicking opens a screen with all assets used and credited correctly", and "Keep it brief, asset and who it was made by". On the creator: "Sure, you can put tilernap as the creator." One list for the screen and the readme is Claude's proposal.*
 
-*B143: Tyler, 2026-12-31, first "When making new game have a box for tutorial that is on first run and default off after so players can redo if they want", then in its place "Maybe keep flags on what has been mentioned and once all are clear you stop getting tutorial messages. Then the button only resets all flags and is something like reset tutorial".*
+*B147: 2026-12-31, the decision was made that the save keeps what was mentioned, that the lessons stop once all were given, and that a button only resets them. It took the place of a box that turns the tutorial on or off for one run.*
 
 **In a fight**
 

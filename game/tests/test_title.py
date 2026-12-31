@@ -337,7 +337,7 @@ class TitleTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- the tutorial
 
-    def test_b143_reset_tutorial(self) -> None:
+    def test_b147_reset_tutorial(self) -> None:
         """He has given some of them, and may have been turned off since"""
         for mode, taught in ((TEACHES, (5, 0)), (TEACHES, (0, 1)), (QUIET, (5, 6))):
             with self.subTest(mode=mode, taught=taught):
@@ -360,7 +360,7 @@ class TitleTest(unittest.TestCase):
                 game.wait_for_day()
                 self.assertEqual((game.step(), game.known().gambler), ("HOUSE", STARTS_OVER))
 
-    def test_b143_begin_resets_nothing(self) -> None:
+    def test_b147_begin_resets_nothing(self) -> None:
         game = self.begin()
         game.record = replace(EVERYTHING, gambler=TEACHES, taught=(5, 6))
         game.open_menu()
@@ -369,7 +369,7 @@ class TitleTest(unittest.TestCase):
         game.wait_for_day()
         self.assertEqual((game.step(), game.known().taught), ("HOUSE", (5, 6)))
 
-    def test_b143_beside_the_question(self) -> None:
+    def test_b147_beside_the_question(self) -> None:
         """The run that waits is still there after a reset"""
         game = self.with_a_run()
         game.open_menu()

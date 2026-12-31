@@ -1,6 +1,6 @@
 # 2026-12-31: Reset tutorial
 
-For version 1.1, on Tyler's "Maybe keep flags on what has been mentioned and once all are clear you stop getting tutorial messages. Then the button only resets all flags and is something like reset tutorial" (B143).
+For version 1.1. The decision was made to stop the lessons once all were given, and to have a button that only resets them (B147).
 
 ## What happened
 
@@ -10,4 +10,4 @@ For version 1.1, on Tyler's "Maybe keep flags on what has been mentioned and onc
 
 ## What is next
 
-- Tyler's rows are in [QUESTIONS.md](../QUESTIONS.md) under "The old gambler".
+- The choices underneath are in [QUESTIONS.md](../QUESTIONS.md) under "The old gambler".
