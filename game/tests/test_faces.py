@@ -1,8 +1,9 @@
-"""The faces that were picked, in the real game: B128, B129 and B134. With ROAR_ART set, the community's are in the
-build. Without it, the original's. These tests hold for both."""
+"""The faces that were picked, in the real game: B128, B129, B134 and B155. With ROAR_ART set, the community's are in
+the build. Without it, the original's. These tests hold for both."""
 
 import os
 import struct
+import sys
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,10 @@ from test_patrons import NAMES, PatronTest
 from test_run import RunTest
 
 from game import CHARACTER, HERE, TITLE, constant, names, symbol
+
+sys.path.insert(0, str(HERE / "tools"))
+import portraits  # noqa: E402
+from rom import Rom, lz77_unpack  # noqa: E402
 
 FACE_ENTRY = 28  # bytes in one entry of the game's table of portraits
 OLD_FACES = 172
@@ -79,6 +84,29 @@ class Picked(unittest.TestCase):
                 self.assertEqual((card, blinks), (0, 1))
                 for x, y in ((x1, y1), (x2, y2)):
                     self.assertTrue(x <= 8 and y <= 8, "on the face")
+
+    @unittest.skipUnless(HAS_ART, "without the community's pictures there are no new ones")
+    def test_b155_every_small_face_is_cut_from_the_large_one(self) -> None:
+        rom = Rom((HERE / "build/the-roar.gba").read_bytes())
+        for sheet in sorted(COLLECTED.glob("*.png")):
+            with self.subTest(sheet.stem):
+                entry = self.game.read(self.game.call("GetPortraitData", face(sheet.stem)), FACE_ENTRY)
+                _, small, colors = struct.unpack_from("<3I", entry)
+                tiles = lz77_unpack(rom, small)
+                self.assertEqual(len(tiles), 16 * 32)
+                dots = [dot for byte in tiles for dot in (byte & 15, byte >> 4)]  # eight by eight for each tile
+                rows = [[dots[(y // 8 * 4 + x // 8) * 64 + y % 8 * 8 + x % 8] for x in range(32)] for y in range(32)]
+                picked = portraits.read(sheet, trim=True)
+                shades = struct.unpack("<16H", self.game.read(colors, 32))
+                self.assertEqual({i: shades[i] for i in picked.colors}, picked.colors)
+                places = [
+                    (x, y) for y in range(49) for x in range(65) if portraits.cut(picked.face, (x, y), (32, 32)) == rows
+                ]
+                self.assertEqual(len(places), 1, "each dot is one of the large face, in its place")
+                left, top = places[0]
+                eyes = picked.eyes
+                self.assertTrue(top < eyes.top * 8 + 8 < top + 28, "with the eyes")
+                self.assertTrue(left < eyes.left * 8 + 16 < left + 32, "with the eyes")
 
     def test_b134_the_originals_faces_are_all_still_there(self) -> None:
         for number in (1, 2, 0x14, OLD_FACES):

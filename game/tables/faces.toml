@@ -1,156 +1,222 @@
 # Whose portraits come from the community: tools/faces.py. The pictures aren't in this repository, docs/ART.md has the
 # artists. Without them everyone keeps the original's.
 #
+# close: where the close-up is cut from the large face, in dots from its left and top. It is 32 by 32 and takes the place
+# of the artist's own small face, wherever the game shows a small one. Without it that one stays.
 # trim: this one has a few colors too many, and its artist lets others edit it. Never add it to one who doesn't.
 
 # The noble: a man and a woman for each house
 
 [face.warlord_man]
+close = [23, 19]
 like = 0x14
 
 [face.warlord_woman]
+close = [23, 21]
 like = 0x02
 
 [face.beastmaster_man]
+close = [18, 12]
 like = 0x14
 
 [face.beastmaster_woman]
+close = [29, 22]
 like = 0x02
 
 [face.bearer_man]
+close = [24, 11]
 like = 0x14
 
 [face.bearer_woman]
+close = [24, 19]
 like = 0x02
 
 [face.crowdpleaser_man]
+close = [29, 27]
 like = 0x14
 
 [face.crowdpleaser_woman]
+close = [32, 30]
 like = 0x02
 
 # Fighters
 
 [face.orsa]
+close = [26, 27]
 
 [face.kesh]
+close = [28, 19]
 
 [face.wick]
+close = [27, 17]
 
 [face.teval]
+close = [26, 21]
 
 [face.ystra]
+close = [25, 27]
 
 [face.cael]
+close = [30, 22]
 
 [face.moth]
+close = [24, 22]
 trim = true
 
 [face.sen]
+close = [24, 27]
 
 [face.vey]
+close = [29, 19]
 
 [face.dunmar]
+close = [25, 19]
 
 [face.corin]
+close = [28, 19]
 
 [face.berrin]
+close = [23, 19]
 
 [face.idris]
+close = [26, 27]
 
 [face.tully]
+close = [22, 19]
 
 [face.vesper]
+close = [22, 27]
 
 [face.ash]
+close = [24, 19]
 
 [face.bram]
+close = [24, 19]
 
 [face.mirel]
+close = [28, 18]
 
 [face.nettle]
+close = [34, 27]
 
 [face.sabra]
+close = [26, 23]
 
 [face.rook]
+close = [23, 22]
 
 [face.quill]
+close = [26, 20]
 
 [face.marrek]
+close = [23, 11]
 
 [face.lark]
+close = [20, 27]
 
 # Captains
 
 [face.enzo]
+close = [29, 19]
 
 [face.hild]
+close = [24, 22]
 trim = true
 
 [face.bruna]
+close = [24, 19]
 
 [face.osric]
+close = [25, 19]
 
 [face.tamsin]
+close = [32, 27]
 
 [face.gorr]
+close = [26, 11]
 
 [face.ilse]
+close = [24, 19]
 
 [face.dace]
+close = [27, 13]
 
 [face.ruk]
+close = [25, 19]
 
 [face.selka]
+close = [31, 27]
 
 [face.harl]
+close = [26, 22]
 
 [face.nessa]
+close = [30, 27]
 
 [face.torv]
+close = [27, 11]
 
 [face.oda]
+close = [22, 21]
 trim = true
 
 [face.crane]
+close = [23, 23]
 
 [face.yorick]
+close = [25, 11]
 
 [face.petra]
+close = [26, 27]
 
 [face.vance]
+close = [30, 20]
 
 [face.sigrid]
+close = [24, 16]
 
 [face.kolt]
+close = [29, 19]
 
 [face.jarrah]
+close = [25, 19]
 
 # Bosses
 
 [face.collector]
+close = [24, 13]
 
 [face.twin_1]
+close = [26, 27]
 of = "castor"
 
 [face.twin_2]
+close = [24, 27]
 of = "pol"
 trim = true
 
 [face.favorite]
+close = [28, 19]
 
 # Patrons. Without the pictures they have none
 
 [face.wine_merchant]
+close = [23, 19]
 
 [face.old_general]
+close = [23, 11]
 
 [face.widow]
+close = [22, 27]
 
 [face.physician]
+close = [23, 29]
 
 [face.gambler]
+close = [26, 19]
 
 [face.animal_trader]
+close = [24, 11]
 
 [face.censor]
+close = [24, 19]

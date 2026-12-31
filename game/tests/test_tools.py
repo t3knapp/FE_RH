@@ -308,6 +308,15 @@ class Portraits(unittest.TestCase):
         self.assertEqual((len(found.small), len(found.small[0]), found.small[0][0]), (32, 32, 0))
         self.assertEqual(found.colors[found.small[9][9]], 0x1F)
 
+    def test_b155_a_close_up_has_the_dots_of_the_large_face(self) -> None:
+        portrait = portraits.read(self.written(full_png(self.full())))
+        found = faces.small(portrait, (40, 30))
+        self.assertEqual(found, [row[40:72] for row in portrait.face[30:62]])
+        self.assertEqual(faces.small(portrait, None), portrait.small, "or the artist's own")
+        for outside in ((65, 0), (0, 49), (-1, 0)):
+            with self.subTest(outside), self.assertRaises(SystemExit):
+                faces.small(portrait, outside)
+
     def test_b128_the_mouth_at_rest_is_the_one_that_fits_the_face(self) -> None:
         for smiling, normal in ((0, 1), (1, 0)):
             with self.subTest(normal=normal):
