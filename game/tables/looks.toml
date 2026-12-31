@@ -1,5 +1,5 @@
 # Who looks like what on the map, by class. tools/figures.py says how a picture gets into the game, src/figures.c who
-# wears it. The pictures are the community's, in map/figures.zip of the folder for --art. Tyler picked each, 2026-12-31.
+# wears it. The pictures are the community's, in map/figures.zip of the folder for --art. Each was picked on 2026-12-31.
 #
 # her = the original's class with the woman's figure, if it draws one
 # always = true: everyone of the class wears the new figure, rivals too. Otherwise it is for someone of ours with a second
