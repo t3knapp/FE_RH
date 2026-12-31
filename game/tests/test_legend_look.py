@@ -362,6 +362,31 @@ class InBattle(Battle):
         self.redraw()
         self.assertTrue(self.is_gold(tile(self.game.unit("vey").at)))
 
+    def test_b143_gold_as_the_sand_comes_back(self) -> None:
+        """For a moment before they turn gray. A page seen before the battle changes nothing about it"""
+        for page in ("", "Status", "Unit"):
+            with self.subTest(page):
+                game = self.begin(animations=True, vey=(3, 6), captain=(5, 6))
+                self.crown("vey")
+                self.redraw()
+                if page:
+                    self.away()
+                    game.press("A", 40)
+                    game.choose(page)
+                    game.wait(90)
+                    game.press("B", 90)
+                game.aim("vey", (4, 6), "captain")
+                game.dice("hit", "hit")
+                self.watch(lambda game=game: game.press("A", 0), f"gold_back_{page}")
+                while game.find_proc("gProc_ekrBattle"):
+                    game.wait(2)
+                golds = []
+                for _ in range(30):
+                    golds.append(count(see(game, (40, 80, 112, 112)), GOLDS))
+                    game.wait(2)
+                self.assertGreater(max(golds), 25, golds)
+                self.assertLess(golds[-1], 25, "gray now")
+
 
 class BeastInBattle(Battle, BeastFight):
     def attack(self, first: str, legend: bool) -> Shots:
