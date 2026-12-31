@@ -1,12 +1,17 @@
-/* Who looks like what on the map. figures.h explains. */
+/* Who looks like what, on the map and in battle. figures.h explains. */
 
 #include "figures.h"
 #include "classes.h"
 #include "houses.h"
 #include "teams.h"
+#include "anime.h"
+#include "bmitem.h"
+#include "ekrbattle.h"
 
 int Old_GetUnitSMSId(struct Unit * unit);
 struct MuProc * Old_StartMu(struct Unit * unit);
+u16 Old_GetBattleAnimationId(struct Unit * unit, const struct BattleAnimDef * moves, u16 weapon, u32 * place);
+void Old_EfxPlaySEwithCmdCtrl(struct Anim * anim, int order);
 
 bool Look_IsWoman(int person)
 {
@@ -48,13 +53,18 @@ static int FigureOf(int * job, bool isWoman, bool hasSecond)
     if (isWoman && look->her != 0)
         *job = look->her;
 
-    return look->always || hasSecond ? look->figures[isWoman] : 0;
+    return look->figures[isWoman][hasSecond];
+}
+
+static bool HasSecond(struct Unit * unit)
+{
+    return Is_OurPerson(unit) && Team_Mate(unit)->second != 0;
 }
 
 static int FigureOfUnit(struct Unit * unit, int * job)
 {
     *job = unit->pClassData->number;
-    return FigureOf(job, IsWoman(unit), Is_OurPerson(unit) && Team_Mate(unit)->second != 0);
+    return FigureOf(job, IsWoman(unit), HasSecond(unit));
 }
 
 static int IconOf(int figure, int job)
@@ -120,4 +130,75 @@ const void * Look_WalkImage(struct MuProc * mu)
 const void * Look_WalkMotion(u16 job)
 {
     return WalkOf(job)->anim;
+}
+
+/* -------------------------------------------------------------- in battle */
+
+#define NO_POSE 0xFFFF
+#define SOUND 0x48 /* an order in an animation */
+
+static int PoseWith(u16 weapon)
+{
+    static const s8 poses[] = {
+        POSE_SWORD, POSE_LANCE, POSE_AXE, POSE_BOW, POSE_STAFF, POSE_MAGIC, POSE_MAGIC, POSE_MAGIC,
+    };
+    int kind;
+
+    if (weapon == 0)
+        return POSE_UNARMED;
+
+    kind = GetItemType(weapon);
+    if (kind == ITYPE_AXE && GetItemMaxRange(weapon) > 1)
+        return POSE_THROWN_AXE;
+
+    return kind <= ITYPE_DARK ? poses[kind] : -1;
+}
+
+/* The number of the battle animation */
+u16 Look_Pose(struct Unit * unit, const struct BattleAnimDef * moves, u16 weapon, u32 * place)
+{
+    const struct Look * look = LookOf(unit->pClassData->number);
+    int pose = PoseWith(weapon);
+
+    if (look != NULL && pose >= 0)
+    {
+        int number = gPoses[look - gLooks][IsWoman(unit)][HasSecond(unit)][pose];
+
+        if (number != 0)
+        {
+            *place = 0;
+            return number;
+        }
+    }
+
+    if (look != NULL && look->her != 0 && IsWoman(unit))
+    {
+        u16 number = Old_GetBattleAnimationId(unit, GetClassData(look->her)->pBattleAnimDef, weapon, place);
+
+        if (number != NO_POSE)
+            return number;
+    }
+
+    return Old_GetBattleAnimationId(unit, moves, weapon, place);
+}
+
+/* In place of the game's own: whose colors. That goes by the class for archers and snipers, so a new figure would get the
+ * colors of the original's. All of the original's for one class have the same colors, so nothing else changes */
+int Look_PoseColors(int number, enum ekr_battle_unit_position side)
+{
+    return number;
+}
+
+/* The original has an order for each sound in its animations. The community's name others by their number */
+void Look_Sound(struct Anim * anim, int order)
+{
+    int sound = order == SOUND ? (anim->pScrCurrent[-1] & 0xFFFF00) >> 8 : 0;
+
+    if (sound == 0)
+        Old_EfxPlaySEwithCmdCtrl(anim, order);
+    else if (GetAISLayerId(anim) == 0)
+    {
+        EfxPlaySE(sound, 0x100);
+        M4aPlayWithPostionCtrl(sound, anim->xPosition, 1);
+    }
 }

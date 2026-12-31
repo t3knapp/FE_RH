@@ -18,6 +18,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
+import animations  # noqa: E402
+
 import arenas  # noqa: E402
 import compiler  # noqa: E402
 import credits  # noqa: E402
@@ -139,6 +141,7 @@ def main() -> None:
     table = tables.read(files("tables", "toml"), CLASSES)
     portraits = faces.read(table, args.art)
     look = figures.read(table, args.art)
+    poses = animations.read(table, args.art)
     arena = arenas.read(files("arenas", "toml"), table)
     text = {**words.read(files("text", "txt")), **tables.names(table)}
     message = {name: words.FIRST + i for i, name in enumerate(text)}
@@ -153,6 +156,7 @@ def main() -> None:
         **tables.constants(table),
         **faces.constants(portraits),
         **figures.constants(look),
+        **animations.constants(poses),
         **arenas.constants(arena, table),
     }
     write_header(constants, plugs, out)
@@ -161,6 +165,7 @@ def main() -> None:
     (out / "classes_table.c").write_text(tables.classes_code(table))
     (out / "looks.c").write_text(tables.looks_code(table))
     (out / "figures_table.c").write_text(figures.code(table, look))
+    (out / "poses.c").write_text(animations.code(table, poses))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
     header, drawn = pictures.code(files("pictures", "txt"), args.art)
@@ -177,6 +182,7 @@ def main() -> None:
             "classes_table.c",
             "looks.c",
             "figures_table.c",
+            "poses.c",
             "moments.c",
             "way_back.s",
         )
@@ -197,6 +203,7 @@ def main() -> None:
     tables.write(rom, symbols, table, message)
     faces.write(rom, symbols, table, portraits)
     figures.write(rom, symbols, ours, table, look)
+    animations.write(rom, symbols, poses, out / "animations")
     arenas.write(rom, symbols, ours, arena, table, message, text, decomp)
     plug_in(rom, symbols, ours, plugs)
     for name in text:

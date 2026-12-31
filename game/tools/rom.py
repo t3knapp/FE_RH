@@ -66,6 +66,33 @@ def lz77_store(data: bytes) -> bytes:
     return bytes(out)
 
 
+def lz77_pack(data: bytes) -> bytes:
+    """The same, made smaller: what came before in the last 4096 bytes is named instead of said again."""
+    out, seen, at = bytearray(struct.pack("<I", 0x10 | len(data) << 8)), {}, 0
+    while at < len(data):
+        flags, block = 0, bytearray()
+        for bit in range(7, -1, -1):
+            if at >= len(data):
+                break
+            back, size = at - seen.get(data[at : at + 3], -1), 0
+            if 2 <= back <= min(at, 4096):  # the console can't look only one byte back
+                size = 3
+                while size < 18 and at + size < len(data) and data[at + size] == data[at + size - back]:
+                    size += 1
+            if size and at + 3 <= len(data):
+                flags |= 1 << bit
+                block += struct.pack(">H", (size - 3) << 12 | back - 1)
+            else:
+                size = 1
+                block.append(data[at])
+            for i in range(at, at + size):
+                if i == at or data[i : i + 3] != data[i - 1 : i + 2]:  # in a row of the same, the first will do
+                    seen[data[i : i + 3]] = i
+            at += size
+        out += bytes([flags]) + block
+    return bytes(out)
+
+
 def plain_store(data: bytes) -> bytes:
     """What the game takes in place of compressed data, and copies much faster."""
     return struct.pack("<I", len(data) + 4 << 8) + data

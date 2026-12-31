@@ -2,10 +2,17 @@
 # wears it. The pictures are the community's, in map/figures.zip of the folder for --art. Tyler picked each, 2026-12-31.
 #
 # her = the original's class with the woman's figure, if it draws one
-# always = true: the original never looks like this class of ours, so everyone wears the new figure, rivals too.
-#          Otherwise it is for someone of ours with a second class (B131)
-# last_first = true: the three pictures of someone who was picked are drawn the other way round than the original's
+# always = true: everyone of the class wears the new figure, rivals too. Otherwise it is for someone of ours with a second
+#          class (B131). Where there is a picture only for a woman, the man keeps the original's
+# man_first, woman_first = the picture that everyone wears where the original draws only a woman or only a man
+# last_first = true: the three pictures of someone who was picked are drawn the other way round than the original's.
+#          A list of names: only in these pictures
+# cloth = colors of the battle animation that are blue on us, and which red they are on a rival, as in the original
 # man, woman = the name of the picture. Usually it is the class's own name, as in "trapper_man"
+
+# The noble with a sword. With another weapon they are of that class
+[look.Lord]
+always = true
 
 # The starting classes
 [look.Blade]
@@ -17,18 +24,31 @@ her = 26
 [look.Mage]
 her = 38
 
+[look.Crusher] # a woman
+always = true
+last_first = true
+cloth = { 68e8f8 = "f89040", 5888f8 = "d80000", 3838d0 = "800008" }
+
+[look.Spear] # a woman. This artist drew her in red
+always = true
+cloth = { a8f8f8 = "f8a870", 5898f8 = "f03028", 4068f0 = "b03020", 2020a8 = "580008" }
+
 [look.Trapper]
 always = true
+cloth = { 58d0f8 = "f89040", 5888f8 = "f02010", 3838d0 = "a01800" }
 
 [look.Surgeon]
 always = true
+cloth = { a0e0f0 = "f8c8a0", 70b0d8 = "f08050", 4868c0 = "c83820", 1830a8 = "801008" }
 
 [look.Hexer]
 always = true
+cloth = { 68e8f8 = "f89040", 5898f8 = "e00000", 1858d8 = "680000" }
 last_first = true
 
 [look.Enchanter]
 always = true
+cloth = { 60b8f0 = "f89040", 3858c8 = "d80000", 1010a8 = "800008" }
 
 # The first classes
 [look.Swordmaster]
@@ -42,9 +62,13 @@ her = 18
 woman = "hero_woman_B"
 
 [look.Berserker]
+woman_first = "berserker_woman"
+cloth = { 58d8b0 = "f89040", 48a0c8 = "d80000", 2858a0 = "800008" }
 
 [look.Warrior] # the man keeps the original's
 man = ""
+woman_first = "warrior_woman_first"
+cloth = { 68e8f8 = "f8a868", 5888f8 = "d81810", 3030c0 = "781810" }
 
 [look.General]
 man = "general_all"
@@ -70,6 +94,8 @@ man = ""
 
 [look.Rogue]
 woman = "rogue_woman_A"
+woman_first = "rogue_woman_first"
+cloth = { 58f0f8 = "f8b050", 5898f8 = "d80000", 3838c0 = "800008" }
 
 [look.Sage]
 her = 40
@@ -83,6 +109,8 @@ her = 42
 her = 44
 
 [look.Valkyrie]
-last_first = true
+man_first = "valkyrie_man_first"
+cloth = { 58b0f0 = "f89040", 2060e8 = "d80000", 2028a8 = "800008" }
+last_first = ["valkyrie_man", "valkyrie_woman"]
 
 [look.Necromancer]

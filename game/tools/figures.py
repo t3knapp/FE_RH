@@ -44,13 +44,20 @@ class Standing(NamedTuple):
     tiles: bytes
 
 
+def worn(look: dict[str, Any], who: str, second: str) -> tuple[str, str]:
+    """What anyone of a class wears, and what one of ours with a second class does. "" for the original's"""
+    return look.get(f"{who}_first", second if look.get("always") else ""), second
+
+
 def _named(tables: dict[str, Any]) -> list[tuple[str, str, int]]:
-    """Class, name and motion of every figure that the table asks for, whether there is a picture or not"""
+    """Class, name and motion of every figure that the table asks for, whether there is a picture or not. Four for each
+    class: a man's two and a woman's two"""
     found = []
     for job, look in tables["look"].items():
         for who in WHO:
-            name = look.get(who, f"{job.lower().replace(' ', '_')}_{who}")
-            found.append((job, name, (who == "woman" and look.get("her")) or tables["class"][job]["slot"]))
+            motion = (who == "woman" and look.get("her")) or tables["class"][job]["slot"]
+            names = worn(look, who, look.get(who, f"{job.lower().replace(' ', '_')}_{who}"))
+            found += [(job, name, motion) for name in names]
     return found
 
 
@@ -63,8 +70,8 @@ def read(tables: dict[str, Any], art: Path | None) -> list[Figure]:
     found: dict[str, Figure] = {}
     for job, name, motion in _named(tables):
         if {f"{name}_stand.png", f"{name}_walk.png"} <= there:
-            turned = tables["look"][job].get("last_first", False)
-            found.setdefault(name, Figure(name, motion, pictures, turned))
+            turned = tables["look"][job].get("last_first", [])
+            found.setdefault(name, Figure(name, motion, pictures, turned is True or name in turned))
     return list(found.values())
 
 
@@ -104,9 +111,10 @@ def code(numbers: dict[str, Any], found: list[Figure]) -> str:
     lines = ["/* Written by build.py from tables/. Do not edit. */", '#include "figures.h"', ""]
     lines += ["CONST_DATA struct Look gLooks[] = {"]
     for i, (job, look) in enumerate(numbers["look"].items()):
-        man, woman = figures[2 * i : 2 * i + 2]
-        always = str(look.get("always", False)).upper()
-        lines.append(f"    {{ JOB_{tables.constant(job)}, {look.get('her', 0)}, {always}, {{ {man}, {woman} }} }},")
+        two = [
+            f"{{ {first}, {second or first} }}" for first, second in (figures[4 * i :][:2], figures[4 * i + 2 :][:2])
+        ]
+        lines.append(f"    {{ JOB_{tables.constant(job)}, {look.get('her', 0)}, {{ {', '.join(two)} }} }},")
     women = [f"PID_{tables.constant(name)}, " for name, person in numbers["person"].items() if person.get("woman")]
     return "\n".join(
         [
