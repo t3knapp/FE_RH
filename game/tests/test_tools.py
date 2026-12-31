@@ -12,6 +12,7 @@ from pathlib import Path
 from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
+import credits  # noqa: E402
 import portraits  # noqa: E402
 
 import hooks  # noqa: E402
@@ -154,6 +155,32 @@ class Pictures(unittest.TestCase):
         rows = found.pictures["NAME_OF_GAME"]
         self.assertEqual((len(rows[0]), len(rows)), (240, 48))
         self.assertLess(max(found.colors), 16)
+
+
+class Credits(unittest.TestCase):
+    def lines(self, text: str) -> list[tuple[str, str]]:
+        return [(line.what, line.who) for line in credits.read(written(text))]
+
+    def test_b132_a_line_for_each_thing(self) -> None:
+        text = "# a note\n## Faces\nThe gambler: Eden\n\n## Code\nCompiler: pret\n"
+        ours = [("Faces", ""), ("The gambler", "Eden"), ("", ""), ("Code", ""), ("Compiler", "pret")]
+        self.assertEqual(self.lines(text), ours)
+
+    def test_b132_many_makers_take_more_lines(self) -> None:
+        """A name is never cut in two"""
+        found = self.lines("## Battle figures\nRogue, woman: Leo_Link, Epicer, Kanto Emblem, Seliost1\n")
+        self.assertEqual(found[1:], [("Rogue, woman", "Leo_Link, Epicer,"), ("", "Kanto Emblem,"), ("", "Seliost1")])
+
+    def test_b132_mistakes_stop_the_build(self) -> None:
+        wrong = ("A: B", "## A\nNobody made this", "## A\nThing:", "## A\n" + "x" * 17 + ": B", "## A\nB: " + "x" * 21)
+        for text in (*wrong, "## A\nB: Andr\u00e9", "## A\nB: C\nB: D", "## A\nB: C, , D"):
+            with self.subTest(text), self.assertRaises(SystemExit):
+                self.lines(text)
+
+    def test_b133_the_readme_names_everyone(self) -> None:
+        readme = (HERE.parent / "README.md").read_text().split("## Credits")[1]
+        for name in credits.makers(HERE / "credits.txt"):
+            self.assertIn(name, readme)
 
 
 def png(rows: list[list[int]], colors: list[tuple[int, int, int]], kind: int = 0) -> bytes:

@@ -1,4 +1,4 @@
-"""The title and the opening menu, in the real game: B126 to B130. B131 is in test_tools.py."""
+"""The title and the opening menu, in the real game: B126 to B130 and B132. B131 and B133 are in test_tools.py."""
 
 import sys
 import unittest
@@ -10,9 +10,11 @@ from saving import TEACHES, Record
 from game import HERE, STEPS, TITLE, Game, names, symbol
 
 sys.path.insert(0, str(HERE / "tools"))
+import credits  # noqa: E402
 import pictures  # noqa: E402
 
-ALL = ["Continue", "New run", "Champions", "Unlocks", "Options"]
+ALL = ["Continue", "New run", "Champions", "Unlocks", "Options", "Credits"]
+SHOWN = 8  # lines of the credits at once
 HAND = 0x06010000  # its picture on every page
 OPTIONS = 0x40  # struct PlaySt: where its options are
 
@@ -66,6 +68,23 @@ class Opening(Game):
             self.press("D", 6)
         raise AssertionError(f"{text} is not in {self.wait_menu().rows}")
 
+    def wait_credits(self) -> list[tuple[str, str]]:
+        """What the credits show, line by line: struct CreditsSeen in src/credits.c"""
+        for _ in range(60):
+            if self.find_proc("sProc_Credits") and self.read(self.place("gCreditsSeen"), 1)[0]:
+                rows = self.read(self.place("gCreditsSeen") + 4, 8 * SHOWN)
+                places = [int.from_bytes(rows[i : i + 4], "little") for i in range(0, len(rows), 4)]
+                texts = [self.read(at, 48).split(b"\0")[0].decode("ascii") if at else "" for at in places]
+                return list(zip(texts[::2], texts[1::2], strict=True))
+            self.wait(5)
+        self.screenshot("no_credits")
+        raise AssertionError("the credits never opened")
+
+    def credits_too_long(self) -> list[int]:
+        """The texts whose letters run out of their room. struct Text: byte 2 is where it ends, 4 its tiles"""
+        texts = self.read(self.place("sCreditTexts"), 2 * SHOWN * 8)
+        return [i // 8 for i in range(0, len(texts), 8) if texts[i + 2] > texts[i + 4] * 8]
+
     def step(self) -> str:
         return STEPS[self.read(self.place("gRun") + 4, 1)[0]]
 
@@ -87,6 +106,7 @@ ROW = {
     "MENU_CHAMPIONS": "Champions",
     "MENU_UNLOCKS": "Unlocks",
     "MENU_OPTIONS": "Options",
+    "MENU_CREDITS": "Credits",
     "MENU_YES": "Yes, end it",
     "MENU_NO": "No, wait",
 }
@@ -205,7 +225,7 @@ class TitleTest(unittest.TestCase):
     def test_b127_the_coin_goes_round(self) -> None:
         game = self.begin()
         game.open_menu()
-        for key, row in (("D", "Champions"), ("D", "Unlocks"), ("U", "Champions"), ("U", "New run"), ("U", "Options")):
+        for key, row in (("D", "Champions"), ("D", "Unlocks"), ("U", "Champions"), ("U", "New run"), ("U", "Credits")):
             game.press(key, 6)
             self.assertEqual(game.wait_menu().row, row)
         game.press("D", 6)
@@ -308,6 +328,35 @@ class TitleTest(unittest.TestCase):
         game.press("B", 60)
         self.assertTrue(game.title_is_up())
         self.assertEqual(game.open_menu().rows, ALL)
+
+    # ---------------------------------------------------------------- credits
+
+    def test_b132_everyone_is_on_it_and_fits(self) -> None:
+        game = self.begin()
+        game.open_menu()
+        game.pick_row("Credits")
+        first = game.wait_credits()
+        lines = [(line.what, line.who) for line in credits.read(HERE / "credits.txt")]
+        self.assertGreater(len(lines), len(first), "it has to move for the rest")
+        self.assertEqual(first, lines[: len(first)])
+        game.press("U", 6)
+        self.assertEqual(game.wait_credits(), first, "nothing is above the first line")
+
+        seen = list(first)
+        for _ in lines[len(first) :]:
+            game.press("D", 6)
+            now = game.wait_credits()
+            self.assertEqual(now[:-1], seen[-len(first) + 1 :], "it moves by one line")
+            seen.append(now[-1])
+            self.assertEqual(game.credits_too_long(), [])
+        self.assertEqual(seen, lines)
+        game.press("D", 6)
+        self.assertEqual(game.wait_credits(), lines[-len(first) :], "nothing is below the last line")
+        game.press("U", 6)
+        self.assertEqual(game.wait_credits(), lines[-len(first) - 1 : -1], "and back up")
+
+        game.press("B", 60)
+        self.assertEqual(game.wait_menu().row, "Credits")
 
     def test_b130_options_hold(self) -> None:
         """The first one, battle animations, and the last, the old gambler"""
