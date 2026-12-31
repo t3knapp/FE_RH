@@ -25,7 +25,7 @@ Nothing plays differently. The order in which rules run is the same as before, l
 | `tests/test_join1.py` to `test_join5.py` | `test_whole_fight.py`, `test_whole_circuit.py`, `test_whole_builds.py`, `test_whole_run.py`, `test_between_runs.py` |
 
 - Two functions have new names: `Fixes4_PutMarks` is `Coming_PutMarks`, `Join1_EndTurnByItself` is `Turn_EndsByItself`.
-- Tests moved word for word: 1,556 before the move and 1,556 after, none changed or dropped. Five test classes have a new name, because their file already had one of that name: `OverAWeapon`, `MeterOnTop`, `FirstRoads`, `GuideCoversAll`, `TheirTurn`.
+- Tests moved word for word. Every test from before is there after, with the same body: 1,556 with the new one. Two classes, `InTheBout` and `Winners`, used to run a second time because `test_fixes5` imported them. Now they run once. Five test classes have a new name, because their file already had one of that name: `OverAWeapon`, `MeterOnTop`, `FirstRoads`, `GuideCoversAll`, `TheirTurn`.
 - What several test files use to look at the screen is in `tests/seeing.py`.
 - Pictures that tests save keep their old names, such as `fixes2_pay`.
 
