@@ -116,61 +116,83 @@ static int ViewOfTile(int x, int y)
     return gBmMapBaseTiles[y][x] == TILE_CASE_FULL ? ViewOfCase(x, y) : VIEW_TROPHY_HALL_PLAIN;
 }
 
+static bool IsEachItsOwn(int arena)
+{
+    return arena == ARENA_BIG_STAGE || arena == ARENA_TROPHY_HALL;
+}
+
+/* The pictures for the state the arena is in. They are counted from 1. NULL: it has none */
+static const u16 * const * PlanesNow(int arena)
+{
+    const struct ArenaLooks * looks = &gArenaLooks[arena];
+
+    if (arena >= ARENAS_END || looks->columns == NULL)
+        return NULL;
+
+    return looks->planes + (IsEachItsOwn(arena) ? 0 : ViewOfArena(arena) * looks->columnCount) - 1;
+}
+
+static inline void DrawTile(u16 * out, const struct ArenaLooks * looks, const u16 * const * planes, bool each, int tile,
+    int fog, int x, int y)
+{
+    const u16 * corners;
+    int colors = (fog != 0 ? COLORS : FOG_COLORS) << 12;
+
+    if (planes != NULL)
+    {
+        int column = looks->columns[tile >> 2];
+
+        if (column != 0)
+        {
+            const u16 * plane = planes[each ? column + ViewOfTile(x, y) * looks->columnCount : column];
+
+            if (plane != NULL && plane[y * LOOKS_ACROSS + x] != 0)
+                tile = plane[y * LOOKS_ACROSS + x];
+        }
+    }
+
+    corners = sTilesetConfig + tile;
+
+    out[0x00] = corners[0] + colors;
+    out[0x01] = corners[1] + colors;
+    out[0x20] = corners[2] + colors;
+    out[0x21] = corners[3] + colors;
+}
+
+/* In place of the game's own, like the two below. This one draws a row that comes back when the map moves: a line of help
+   below moves it up a little. */
+void Looks_DrawTile(u16 * screen, int screenX, int screenY, int x, int y)
+{
+    int arena = gPlaySt.chapterIndex;
+
+    DrawTile(screen + screenY * 0x40 + screenX * 2, &gArenaLooks[arena], PlanesNow(arena), IsEachItsOwn(arena),
+        gBmMapBaseTiles[y][x], gBmMapFog[y][x], x, y);
+}
+
 /* The whole map is drawn each time a menu closes. That must not cost a frame, so the state of the arena is worked out
    once, and each row is found once. */
 static void DrawMap(u16 * screen)
 {
     int arena = gPlaySt.chapterIndex;
-    const struct ArenaLooks * looks = arena < ARENAS_END ? &gArenaLooks[arena] : NULL;
-    const u16 * const * planes = NULL;
-    bool each = arena == ARENA_BIG_STAGE || arena == ARENA_TROPHY_HALL;
+    const u16 * const * planes = PlanesNow(arena);
+    bool each = IsEachItsOwn(arena);
+    int left = gBmSt.camera.x >> 4, top = gBmSt.camera.y >> 4;
     int x, y;
 
-    if (looks != NULL && looks->columns != NULL)
-        planes = looks->planes + (each ? 0 : ViewOfArena(arena) * looks->columnCount) - 1; /* columns begin at 1 */
-
-    gBmSt.mapRenderOrigin.x = gBmSt.camera.x >> 4;
-    gBmSt.mapRenderOrigin.y = gBmSt.camera.y >> 4;
+    gBmSt.mapRenderOrigin.x = left;
+    gBmSt.mapRenderOrigin.y = top;
 
     for (y = 0; y < SCREEN_HIGH; y++)
     {
-        int row = gBmSt.mapRenderOrigin.y + y;
-        const u16 * tiles = gBmMapBaseTiles[row] + gBmSt.mapRenderOrigin.x;
-        const u8 * fog = gBmMapFog[row] + gBmSt.mapRenderOrigin.x;
+        const u16 * tiles = gBmMapBaseTiles[top + y];
+        const u8 * fog = gBmMapFog[top + y];
         u16 * out = screen + y * 0x40;
 
-        for (x = 0; x < SCREEN_WIDE; x++, out += 2)
-        {
-            int tile = tiles[x];
-            const u16 * corners;
-            int colors;
-
-            if (planes != NULL)
-            {
-                int column = looks->columns[tile >> 2];
-
-                if (column != 0)
-                {
-                    const u16 * plane = planes[each ? column + ViewOfTile(x, row) * looks->columnCount : column];
-
-                    if (plane != NULL && plane[row * LOOKS_ACROSS + x] != 0)
-                        tile = plane[row * LOOKS_ACROSS + x];
-                }
-            }
-
-            corners = sTilesetConfig + tile;
-            colors = (fog[x] != 0 ? COLORS : FOG_COLORS) << 12;
-
-            out[0x00] = corners[0] + colors;
-            out[0x01] = corners[1] + colors;
-            out[0x20] = corners[2] + colors;
-            out[0x21] = corners[3] + colors;
-        }
+        for (x = left; x < left + SCREEN_WIDE; x++, out += 2)
+            DrawTile(out, &gArenaLooks[arena], planes, each, tiles[x], fog[x], x, top + y);
     }
 }
 
-/* These two are in place of the game's own, and the only ways a map is drawn: no arena is larger than the screen, so
-   none ever scrolls. */
 void Looks_DrawMap(void)
 {
     DrawMap(gBG3TilemapBuffer);
