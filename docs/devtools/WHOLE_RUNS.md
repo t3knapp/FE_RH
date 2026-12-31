@@ -97,6 +97,23 @@ None of the 64 runs that went to every blood bout reached freedom. Everyone in s
 - **What counts as balanced:** about 1 whole run in 3. For a blood bout about two of three, for it can be avoided and pays the best pack.
 - **Blind spots:** the player takes all deals or none, where a person picks the good ones. It doesn't choose its quarters for a reason. A first run was only played as a Warlord with three people, for that is the only house open then. Third-circuit blood bouts are few, 15 at the new numbers.
 
+## One legend after the second boss (1.1)
+
+The player now makes one fighter a legend after bout 6 (B57). It was level 9 and two epithets before. What was asked: does that change how many whole runs are won?
+
+| | Before | With the legend |
+|---|---|---|
+| **Whole runs won** | 26 of 93 (28%, ±9) | **25 of 93 (27%, ±9)** |
+| Bouts 7, 8, 9 won | 38 of 40, 33 of 38, 26 of 33 | 39 of 40, 35 of 39, 25 of 35 |
+
+**No difference that shows.** 7 runs were won only with it, and 8 only without. So the bosses keep their strength.
+
+- **Control:** the same 96 runs in version 1.0, seeds 0 to 23 for each house, everything unlocked, no deals. Three were left out, because the player's own bookkeeping stopped in at least one of the two. Up to the second boss each pair was the same fight for fight.
+- **Varied:** only the rule for legends. The player picks who and which power by dice.
+- **Margin:** 95% of the time.
+- **What counts as balanced:** about 1 whole run in 3, and no gap to before that is bigger than luck.
+- **Blind spots:** a person picks the best legend and builds the last three fights around it, and this player doesn't. It doesn't use the commands of a class. So for a person the legend is worth more. The simulator, which plays a class's powers, gave about 14 runs in 100 for it. Only 40 of the 93 runs got as far as a legend.
+
 ## Method
 
 - **The player** is the one from [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md): it weighs every attack by the game's own sums, keeps out of reach when hurt, drinks, heals and buys encores. New for whole runs: it goes where there is the least danger, sees to it that nobody runs out of weapons, brings both Twins down together, and minds the roar when it is the Crowdpleaser's life.
