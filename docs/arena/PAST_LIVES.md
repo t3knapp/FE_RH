@@ -36,10 +36,10 @@
 
 | | First class | Champion | Level 9 |
 |---|---|---|---|
-| No extra lessons | 3 | 6 | 9 |
-| Scholar | 3 | 5 | 7 |
-| One lesson each circuit, as early as possible | 2 | 5 | 7 |
-| Scholar and those lessons | 2 | 4 | 6 |
+| No extra lessons | 4 | 6 | 9 |
+| Scholar | 4 | 5 | 7 |
+| One lesson each circuit, as early as possible | 3 | 5 | 7 |
+| Scholar and those lessons | 3 | 4 | 6 |
 
 ## What the simulator says
 

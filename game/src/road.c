@@ -38,16 +38,17 @@ struct BossFight
     u8 strength[3]; /* by circuit. 0: they never turn up there (BOSSES.md) */
 };
 
+/* From easy to hard. docs/arena/TRAINING_AND_BOSSES.md */
 static CONST_DATA struct BossFight sBosses[] = {
-    { BOSS_COLLECTOR, ARENA_TROPHY_HALL, { COLLECTOR_TEAM, COLLECTOR_TEAM_LATER, 0 } },
-    { BOSS_BEAST_PIT, ARENA_BUTCHERS_YARD, { PIT_STRENGTH, 0, 0 } },
-    { BOSS_TWINS, ARENA_HALL_OF_MIRRORS, { 0, TWINS_STRENGTH, TWINS_STRENGTH_LAST } },
-    { BOSS_FAVORITE, ARENA_BIG_STAGE, { 0, FAVORITE_STRENGTH, FAVORITE_STRENGTH_LAST } },
+    { BOSS_COLLECTOR, ARENA_TROPHY_HALL, { COLLECTOR_TEAM, 0, 0 } },
+    { BOSS_FAVORITE, ARENA_BIG_STAGE, { 0, FAVORITE_STRENGTH, 0 } },
+    { BOSS_BEAST_PIT, ARENA_BUTCHERS_YARD, { 0, PIT_STRENGTH, 0 } },
+    { BOSS_TWINS, ARENA_HALL_OF_MIRRORS, { 0, 0, TWINS_STRENGTH } },
     { BOSS_OLD_CHAMPION, ARENA_MEMORY_LANE, { 0, 0, CHAMPION_TEAM } }, /* only their team's. Not dealt like the others */
 };
 
 /* A player's very first run, so that it teaches the crowd */
-static CONST_DATA u8 sFirstRun[] = { BOSS_COLLECTOR, BOSS_TWINS, BOSS_FAVORITE };
+static CONST_DATA u8 sFirstRun[] = { BOSS_COLLECTOR, BOSS_FAVORITE, BOSS_TWINS };
 
 #define CHAMPION_ONE_IN 4 /* last fights, if there is one */
 
@@ -283,12 +284,9 @@ static const struct BossFight * FightOf(int boss)
     return &sBosses[i];
 }
 
-/* A Warlord may be alone, and alone the Twins are too much for a second big fight (BOSSES.md). It goes by the house and
-   not by who is with them, so that the map never changes. */
 static bool CanMeet(int boss, int circuit)
 {
-    return FightOf(boss)->strength[circuit - 1] != 0 && boss != BOSS_OLD_CHAMPION
-        && !(boss == BOSS_TWINS && circuit == 2 && gRun.house == HOUSE_WARLORD);
+    return FightOf(boss)->strength[circuit - 1] != 0 && boss != BOSS_OLD_CHAMPION;
 }
 
 /* Never the same boss twice in a run (B73). So the circuits before are dealt first. NULL if nobody is left. */
@@ -299,7 +297,7 @@ static const struct BossFight * BossOf(int circuit)
     int i, now;
 
     if (gRecord.runs <= 1)
-        return FightOf(sFirstRun[circuit > 1 && gRun.house == HOUSE_WARLORD ? 4 - circuit : circuit - 1]);
+        return FightOf(sFirstRun[circuit - 1]);
 
     for (now = 1; now <= circuit; now++)
     {

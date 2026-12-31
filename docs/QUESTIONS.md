@@ -598,6 +598,17 @@ You said yes to the drawings. These are the choices underneath.
 | The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
 | **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |
 
+## 1.1, training and the order of the bosses
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How much weaker is the first boss's fight? | A fifth. The plan you approved said about a tenth | In the real game a tenth left it at about half won. Now it is 72% with one trained and 95% with two | Easy: two numbers |
+| The first circuit's blood bout became a wall, as nobody has a class in bout 2 | Its captain has no extra strength any more: 28 of 42 won. It was 5 of 22 without this, and 16 of 21 in 1.0 | It pays the best pack, so it should be hard, but not lost | Easy: one number |
+| Can beginners beat a gladiator alone (B58)? | Some can now, in the first boss's fight. Nobody beats the boss alone | With a team that has few classes, those beside the boss had to get weaker | Leave it |
+| Are the Twins really the hardest of the four? | They come last, as you approved. But in whole runs the computer player beat them 32 times in 35, more often than any other boss | A simpler player found them the hardest, so it depends on who plays. All in all it is still 1 run in 3 | Easy: make them stronger, or swap them with the Favorite |
+| Does a recruit from before the first boss have a class? | No, they get it right after that boss, like the others | Else recruiting would beat training | Easy |
+| **We changed older tests** | Those that asked for a class at level 3 (one of the gambler's too), for the old places of the bosses, for the blood bout's old numbers, and the duel of B58 | The rules changed first, on your word | Say so if you want to look at each |
+
 ## The old gambler (version 1.1)
 
 You said yes to the whole page of lessons. These are the choices underneath.

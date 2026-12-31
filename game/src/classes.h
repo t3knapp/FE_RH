@@ -4,7 +4,7 @@
 /* The 28 classes: who has which power, and what a promotion gives. docs/arena/classes/classes.md has the rules.
 
    A power goes by the class it comes from. Someone keeps the trick of their starting class for good, and adds the
-   power of their first class at level 3 and of a second one at level 6. One of those two can become a legend.
+   power of their first class at level 4 and of a second one at level 6. One of those two can become a legend.
 
    power_blows.c has what the powers do to blows, power_strikes.c what follows a hit or a fall, power_moves.c how far they
    go and shoot, power_commands.c the commands, and promote.c the picks. */
@@ -12,7 +12,7 @@
 #include "run.h"
 #include "uimenu.h"
 
-#define FIRST_LEVEL 3
+#define FIRST_LEVEL 4 /* everyone is there after the first boss, and with a lesson before that */
 #define SECOND_LEVEL 6
 #define LEGEND_LEVEL 9
 
@@ -91,7 +91,7 @@ extern CONST_DATA s8 gLegendGains[6];
 
 /* What they started as. Of the noble, the class that goes with their weapon */
 int Class_Start(struct Unit * unit, const struct Mate * mate);
-int Class_First(struct Unit * unit); /* 0 before level 3 */
+int Class_First(struct Unit * unit); /* 0 before level 4 */
 
 /* How many of their three picks they have made: the forms of a beast, the classes of anyone else */
 int Class_Picks(struct Unit * unit, const struct Mate * mate);

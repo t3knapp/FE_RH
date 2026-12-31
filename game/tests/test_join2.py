@@ -545,11 +545,11 @@ class Between(Joined2):
                     self.assertTrue(max(thinner) <= 1 and min(thinner) >= -1 or 5 <= min(thinner) <= max(thinner) <= 7)
 
     def test_b67_the_collector_is_sturdier_too(self) -> None:
-        """40 health and 20 attack with the lance, until the rule."""
+        """32 health and 16 attack with the lance, until the rule. 40 and 20 before 1.1"""
         game = self.begin(step="READY", won=2, stop=6)
         game.wait_for_turn()
         boss = game.unit("collector")
-        self.assertEqual((boss.max_health, boss.stats[0] + 10), (60, 15))
+        self.assertEqual((boss.max_health, boss.stats[0] + 10), (48, 12))
 
     def test_b40_a_captain_with_much_health_keeps_it_when_the_power_goes(self) -> None:
         game = self.begin(step="READY", won=7, stop=4)
