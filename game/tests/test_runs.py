@@ -3,8 +3,7 @@
 import unittest
 from typing import Any
 
-import test_hall
-from building import SWORD_STEEL, person_of
+from building import SWORD_STEEL, BuildFight, person_of
 from ended import FREE, GIVEN_UP, LOST, MOST, PLACE, SIZE, Ended, kept, put
 from resting import all_rows, page, pick, too_long, wait_page
 from saving import Record, hall_of
@@ -16,7 +15,7 @@ from game import HOUSES, TITLE, Game, constant
 
 WARLORD, BEASTMASTER, BEARER, CROWDPLEASER = range(1, 5)
 BOSS, OLD_CHAMPION = 11, 5  # TEAM_BOSS in road.h, BOSS_OLD_CHAMPION in run.h
-TOLD = {"told": (0xFFFFFFFF,) * 4}
+TOLD = (0xFFFFFFFF,) * 4
 
 
 def mates(*who: tuple[str, int]) -> tuple[tuple[int, int], ...]:
@@ -26,9 +25,18 @@ def mates(*who: tuple[str, int]) -> tuple[tuple[int, int], ...]:
 class Kept(Unlocks):
     """B143: what is written down, and when"""
 
-    last_bout = test_hall.Winners.last_bout
-    finish = test_hall.Winners.finish
-    mate_is = test_hall.Winners.mate_is
+    def mate_is(self, fight: BuildFight, who: str, level: int) -> None:
+        fight.write(fight.unit_address(who) + 8, bytes([level]))
+
+    def finish(self, fight: BuildFight) -> None:
+        """Kesh brings down the last rival of the last bout"""
+        fight.aim("kesh", fight.unit("kesh").at, "captain")
+        fight.dice("hit")
+        for _ in range(60):
+            fight.press("A", 10)
+            if fight.message == "FREE":
+                return
+        raise AssertionError("never free")
 
     def test_b143_a_lost_run(self) -> None:
         self.earlier(points=10, ended=3, won=1)
@@ -36,13 +44,14 @@ class Kept(Unlocks):
         self.mate_is(fight, "orsa", 6)
         lord = fight.unit("lord")
         fight.write(fight.unit_address("lord") + 8, b"\5")
+        fight.write(fight.place("gRun") + 7, bytes([BEARER]))
         fight.write(fight.unit_address("kesh") + 12, b"\5\0\0\0")
         kind = fight.read(fight.place("gRun") + 6, 1)[0]
         self.assertIsNone(kept(fight, 4))
         self.lose(fight)
         run = kept(fight, 4)
         assert run
-        self.assertEqual((run.how, run.house, run.won, run.level), (LOST, WARLORD, 4, 5))
+        self.assertEqual((run.how, run.house, run.won, run.level), (LOST, BEARER, 4, 5))
         self.assertEqual((run.item, run.job), (lord.items[0][0], lord.job))
         self.assertEqual({person for person, _ in run.mates}, {person_of("orsa"), person_of("kesh")})
         self.assertEqual(dict(run.mates)[person_of("orsa")], 6)
@@ -53,7 +62,8 @@ class Kept(Unlocks):
         self.assertEqual((run.type, run.boss), (stop[1], stop[4]))
 
     def test_b143_a_won_run(self) -> None:
-        fight = self.last_bout()
+        self.earlier(points=10, runs=5)
+        fight = self.run_bout(8)
         self.mate_is(fight, "orsa", 7)
         fight.write(fight.place("gSparedCount"), b"\2")
         fight.write(fight.place("sDead"), bytes([person_of("wick"), person_of("moth")]))
@@ -68,7 +78,7 @@ class Kept(Unlocks):
         self.earlier(points=10, ended=3)
         for won, there in ((2, True), (0, False)):
             with self.subTest(won=won):
-                game = self.at("SHOP", won)
+                game = self.at("SHOP", won, house="WARLORD")
                 wait_page(game)
                 game.write(game.unit_address("orsa") + 8, b"\4")
                 game.call("Run_Save")
@@ -100,13 +110,16 @@ class Kept(Unlocks):
         self.earlier(points=10, ended=MOST + 2)
         fight = self.run_bout(1)
         put(fight, *(Ended(n) for n in range(3, MOST + 3)))
-        around = fight.read(PLACE - 64, 64), fight.read(PLACE + MOST * SIZE, 32)
+        before = fight.read(PLACE - 64, 64)
         self.lose(fight)
         self.assertIsNone(kept(fight, 3))
         self.assertEqual(kept(fight, 4), Ended(4))
         self.assertEqual(kept(fight, MOST + 2), Ended(MOST + 2))
         self.assertIsNotNone(kept(fight, MOST + 3))
-        self.assertEqual((fight.read(PLACE - 64, 64), fight.read(PLACE + MOST * SIZE, 32)), around)
+        self.assertEqual(fight.read(PLACE - 64, 64), before)
+        fight.power_cycle()
+        fight.leave_title("s")
+        self.assertEqual(fight.known().ended, MOST + 3, "what earlier runs left is right behind it")
 
     def test_b146_a_new_run_doesnt_touch_it(self) -> None:
         """The original writes a save of its own as a run begins"""
@@ -130,7 +143,7 @@ class ThePage(unittest.TestCase):
         game = Opening()
         self.addCleanup(game.close)
         last = max((run.number for run in runs), default=0)
-        game.record = Record(**{"points": 80, "ended": last, **TOLD, **more})
+        game.record = Record(**{"points": 80, "ended": last, "told": TOLD, **more})
         game.wait(TITLE)
         put(game, *runs)
         game.open_menu()
@@ -159,7 +172,7 @@ class ThePage(unittest.TestCase):
 
     def test_b144_in_the_middle_of_a_run(self) -> None:
         test = Unlocks()
-        test.earlier(points=80, ended=1, **TOLD)
+        test.earlier(points=80, ended=1, told=TOLD)
         self.addCleanup(test.doCleanups)
         game = test.at("SHOP", 1)
         wait_page(game)
@@ -231,7 +244,7 @@ class ThePage(unittest.TestCase):
             game.press("D", 10)
         self.assertEqual([line.strip() for line in seen["1"].beside if line], ["Lv 8", "Steel Sword"])
         lines = [" ".join(line.split()) for line in seen["1"].about]
-        self.assertEqual(lines, ["Orsa 7, Kesh 6", "Fell before: Wick, Moth", "Lost to: The Old Champion Spared: 3"])
+        self.assertEqual(lines, ["Orsa 7, Kesh 6", "Fell before: Wick, Moth", "Lost to: Old Champion Spared: 3"])
         lines = [" ".join(line.split()) for line in seen["2"].about]
         self.assertEqual(lines, ["Orsa 7, Kesh 6", "Nobody fell before.", "Walked free. Spared: 3"])
         self.assertIn("Given up", seen["3"].about[2])

@@ -24,6 +24,7 @@ struct Page
     bool (*isOver)(void);      /* asked after each pick: TRUE closes it. May be NULL */
     u8 slow;   /* TRUE to be read first: for a while it takes no button */
     u8 lessons; /* AT_ of what the old gambler has to say here, gambler.h */
+    const struct Page * turn; /* its other side: Left and Right go there, and it has a longer title. May be NULL */
     bool (*first)(ProcPtr proc); /* called again until it says FALSE, before any button. May be NULL */
 };
 

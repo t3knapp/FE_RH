@@ -33,11 +33,13 @@ class Ended:
     gone: tuple[int, ...] = ()  # who died before the last bout
 
     def pack(self) -> bytes:
-        mates = [n for mate in self.mates for n in mate]
+        mates = [*self.mates, *[(0, 0)] * 4][:4]
         run = (self.number, self.house, self.won, self.how, self.type, self.boss, self.spared)
         noble = (self.level, self.item, self.looks, self.job)
         gone = (*self.gone, 0, 0, 0, 0)[:4]
-        data = LAYOUT.pack(*run, *noble, *(mates + [0] * 8)[:8], self.fell, self.dead, *gone, 0, 0)
+        data = LAYOUT.pack(
+            *run, *noble, *(who for who, _ in mates), *(level for _, level in mates), self.fell, self.dead, *gone, 0, 0
+        )
         return data + struct.pack("<I", add_up(data, len(data)))
 
 
@@ -53,5 +55,7 @@ def kept(game: Game, number: int) -> Ended | None:
     n = LAYOUT.unpack(data[: LAYOUT.size])
     if n[0] != number or int.from_bytes(data[-4:], "little") != add_up(data[:-4], LAYOUT.size):
         return None
-    mates = tuple((n[i], n[i + 1]) for i in range(11, 19, 2) if n[i])
-    return Ended(*n[:11], mates, n[19], n[20], tuple(who for who in n[21:25] if who))
+    run = Ended(*n[:11])
+    run.mates = tuple((who, level) for who, level in zip(n[11:15], n[15:19], strict=True) if who)
+    run.fell, run.dead, run.gone = n[19], n[20], tuple(who for who in n[21:25] if who)
+    return run

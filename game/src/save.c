@@ -5,9 +5,12 @@
    saving still leaves the older one. Copy 0 of ours always belongs to copy 0 of the game's.
 
    The record goes where the game kept link arena teams, in two copies too. Only the older one is ever written over,
-   so whatever happens in the middle of saving, the other is still whole. */
+   so whatever happens in the middle of saving, the other is still whole.
+
+   The list of all runs goes where the game kept its second and third game. We only ever write its first (start.c). */
 
 #include "roar.h"
+#include "runs.h"
 #include "agb_sram.h"
 #include "bmsave.h"
 
@@ -211,4 +214,34 @@ void Record_Load(void)
         LoadFirstRecord();
     else
         ReadSramFast(RecordAt(copy) + sizeof(head), &gRecord, head.size < sizeof(gRecord) ? head.size : sizeof(gRecord));
+}
+
+/* ---------------------------------------------------------------- the list of all runs */
+
+#define RUNS_PLACE ((u8 *) gSram + 0x4D8C)
+#define RUNS_ROOM (0x691C - 0x4D8C) /* up to the record */
+typedef char RunsFit[RUNS_MOST * sizeof(struct EndedRun) <= RUNS_ROOM ? 1 : -1];
+typedef char EndedRunStays[sizeof(struct EndedRun) == 32 ? 1 : -1];
+
+/* Each has one place by its number, so a new one is written over the oldest and touches no other */
+static u8 * PlaceOfRun(int number)
+{
+    return RUNS_PLACE + (number - 1) % RUNS_MOST * sizeof(struct EndedRun);
+}
+
+static u32 SumOf(const struct EndedRun * run)
+{
+    return AddUp((const u8 *) run, sizeof(*run) - sizeof(run->sum));
+}
+
+void Save_KeepRun(struct EndedRun * run)
+{
+    run->sum = SumOf(run);
+    WriteAndVerifySramFast(run, PlaceOfRun(run->number), sizeof(*run));
+}
+
+bool Save_ReadRun(struct EndedRun * run, int number)
+{
+    ReadSramFast(PlaceOfRun(number), run, sizeof(*run));
+    return run->number == number && run->how != ENDED_NONE && run->sum == SumOf(run);
 }
