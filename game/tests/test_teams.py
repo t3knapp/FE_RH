@@ -7,8 +7,11 @@ from dataclasses import dataclass
 
 from fighting import Fight
 from resting import item
+from seeing import messages
 
-from game import CHARACTER, DEAD, TITLE, UNIT, constant, symbol
+from game import CHARACTER, DEAD, TITLE, UNIT, constant, names, symbol
+
+BARS = 6  # in struct TeamHere, teams.c
 
 TYPES = (
     *("SCRATCH", "LONG_REACH", "IRON_WALL", "PACK", "KILLERS", "COVEN", "NETTERS"),
@@ -570,3 +573,78 @@ class InTheBout(RoadTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Giant(InTheBout):
+    def letters(self) -> int:
+        """In how many columns of dots of the box, top left, the name has any"""
+        game = self.game
+        columns = set()
+        for x in range(5, 12):
+            for y in (1, 2):
+                at = symbol("gBG0TilemapBuffer") + 2 * (y * 32 + x)
+                tile = int.from_bytes(game.read(at, 2), "little") & 0x3FF
+                dots = game.read(0x06000000 + tile * 32, 32)
+                columns |= {x * 8 + i for i in range(8) for row in range(8) if dots[row * 4 + i // 2] >> i % 2 * 4 & 15}
+        return len(columns)
+
+    def test_b55_the_giants_bars_are_announced_and_shown(self) -> None:
+        game = self.fight("GIANT")
+        giant = game.unit("captain")
+        game.point(*giant.at)
+        game.wait(40)
+        game.screenshot("fixes5_giant_box")
+        three = self.letters()
+        game.write(game.place("sTeam") + BARS, b"\0")
+        game.point(8, 5)
+        game.wait(40)
+        game.point(*giant.at)
+        game.wait(40)
+        self.assertGreater(three, self.letters() + 4, "Enzo x3 against Enzo")
+        game.write(game.place("sTeam") + BARS, b"\2")
+        x, y = game.unit("orsa").at
+        spot = next(
+            s
+            for s in ((x + 1, y), (x, y + 1), (x - 1, y))
+            if game.terrain(*s) == game.terrain(x, y) and s not in {u.at for u in game.units()}
+        )
+        game.stand("captain", spot)
+        game.aim("orsa", (x, y), "captain")
+        said = messages(game, 300)
+        game.screenshot("fixes5_giant_forecast")
+        self.assertIn("BARS_LEFT_2", said)
+
+    def test_b55_the_first_turn_begins_with_it(self) -> None:
+        seed, bout, place, _ = self.find("GIANT", 1)
+        self.game.close()
+        self.game = game = Fight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(seed, "READY", bout - 1, place)
+        for _ in range(1500):
+            if game.message == "GIANT_BEGINS":
+                break
+            game.press("A", 1) if game.find_proc("sProc_Menu") else game.wait(2)
+        self.assertEqual((game.message, game.turn), ("GIANT_BEGINS", 1))
+        game.wait(20)
+        game.screenshot("fixes5_giant_begins")
+        game.wait_for_turn()
+
+
+class GiantOnTheRoad(InTheBout):
+    def test_b3_the_road_says_three_bars(self) -> None:
+        seed, bout, place, _ = self.find("GIANT", 1)
+        self.game.close()
+        self.game = game = Fight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(seed, "ROAD", bout - 1)
+        for key in "RRRDDDLLLUUURDRDLDLURURD":
+            game.wait(20)
+            if game.read(game.place("gRoadMap"), 1)[0] == place:
+                break
+            game.press(key, 10)
+        self.assertEqual(game.read(game.place("gRoadMap"), 1)[0], place)
+        game.screenshot("fixes5_giant_road")
+        wanted = names()["messages"]["ROAD_GIANT"].to_bytes(2, "little")
+        self.assertIn(wanted, game.read(game.place("gRoadMap"), 240))

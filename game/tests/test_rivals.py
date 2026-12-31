@@ -4,8 +4,9 @@ import unittest
 from collections.abc import Iterable
 
 from fighting import FIGHTER, MOST
+from test_twins import job
 
-from game import UNIT, Game, symbol
+from game import UNIT, Game, constant, symbol
 
 ACTED = 0x400  # the game's own mark on a rival who had their go this turn
 RIVALS = ("captain", "rival", "rival_brute", "rival_archer", "rival_blade")
@@ -212,3 +213,61 @@ class Plans(Rivals):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Archers(Rivals):
+    def test_b79_an_archer_does_not_stop_beside_us_for_nothing(self) -> None:
+        """Two tiles from the noble are as good as any others, but Orsa stands next to some of them."""
+        game = self.fight(rival_archer=(9, 4), lord=(5, 4), orsa=(7, 3))
+        self.watch(game)
+        at = game.unit("rival_archer").at
+        self.assertGreater(self.hurt(game, "lord") + self.hurt(game, "orsa"), 0)
+        self.assertGreater(min(between(at, game.unit(who).at) for who in ("lord", "orsa")), 1)
+
+    def test_b79_nor_when_they_only_walk(self) -> None:
+        game = self.fight(rival_archer=(9, 4), lord=(8, 2), orsa=(9, 2))
+        slot = game.unit("rival_archer").slot
+        game.write(symbol("gUnitArrayRed") + (slot - 0x81) * UNIT + 30, bytes(2))  # nothing to shoot with
+        self.watch(game)
+        self.assertGreater(min(between(game.unit("rival_archer").at, game.unit(w).at) for w in ("lord", "orsa")), 1)
+
+
+class FirstTurn(Rivals):
+    def reach_of(self, game, who: str) -> int:
+        unit = game.unit(who)
+        return game.read(game.u32(game.unit_address(who) + 4) + 0x12, 1)[0] + 1 if unit else 0
+
+    def test_b79_whoever_reaches_nobody_keeps_out_of_our_reach(self) -> None:
+        game = self.fight(lord=(3, 8), rival=(13, 8))
+        reach = self.reach_of(game, "lord")
+        game.end_turn()
+        self.assertGreater(between(game.unit("rival").at, (3, 8)), reach)
+        self.assertLess(game.unit("rival").at[0], 13, "as near as that lets them")
+
+    def test_b79_out_of_reach_of_everything_we_carry(self) -> None:
+        game = self.fight(orsa=(3, 8), lord=(1, 1), rival=(13, 8))
+        two = bytes([constant("ITEM_AXE_STEEL"), 30, constant("ITEM_AXE_HANDAXE"), 20])
+        game.write(game.unit_address("orsa") + 30, two.ljust(10, b"\0"))
+        reach = self.reach_of(game, "orsa") + 1
+        game.end_turn()
+        self.assertGreater(between(game.unit("rival").at, (3, 8)), reach)
+
+    def test_b79_a_healer_with_nobody_to_heal_holds_back_too(self) -> None:
+        game = self.fight(lord=(3, 8), rival=(13, 7), rival_brute=(12, 8))
+        healer = game.unit_address("rival_brute")
+        table = symbol("gClassData") + (job("Surgeon") - 1) * 84
+        game.write(healer + 4, table.to_bytes(4, "little"))
+        game.write(healer + 0x28, game.read(table + 0x2C, 8))
+        game.write(healer + 30, bytes([constant("ITEM_STAFF_HEAL"), 30]).ljust(10, b"\0"))
+        reach = self.reach_of(game, "lord")
+        game.end_turn()
+        self.assertGreater(between(game.unit("rival_brute").at, (3, 8)), reach)
+
+    def test_b79_only_on_the_first_turn(self) -> None:
+        game = self.fight(lord=(3, 8), rival=(13, 8))
+        reach = self.reach_of(game, "lord")
+        game.end_turn()
+        game.write(game.unit_address("rival") + 0x10, bytes((13, 8)))
+        self.redraw_places(game)
+        game.end_turn()
+        self.assertLessEqual(between(game.unit("rival").at, (3, 8)), reach)

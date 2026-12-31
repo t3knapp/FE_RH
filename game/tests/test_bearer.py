@@ -1,9 +1,13 @@
 """The Standard Bearer: whoever stands around the noble fights like them. B62, docs/arena/HOUSES.md."""
 
+from typing import Any
+
 import test_classes
 from test_classes import HEALTH
 
-from game import HOUSES
+from game import HOUSES, symbol
+
+COLUMN = 9  # of the stat screen, in tiles
 
 HOUSE = 7  # in struct Run
 AT, BESIDE, CORNER, AWAY = (3, 4), (2, 4), (2, 3), (1, 4)
@@ -163,3 +167,29 @@ class Turns(Bearer):
         self.noble("Shield", "General")
         self.assertIsNone(self.spot("wick", (3, 3)))
         game.screenshot("bearer_flight")
+
+
+class Numbers:
+    game: Any
+
+    def shown(self, who: str, name: str) -> list[bool]:
+        """Whether our heading and the lines under it have words"""
+        game = self.game
+        game.point(*game.unit(who).at)
+        game.hold("r", 3)
+        game.wait(60)
+        rows = [game.read(symbol("gUiTmScratchA") + 2 * (32 * y + COLUMN), 8) for y in (3, 5, 7)]
+        game.screenshot(f"fixes4_stats_{name}")
+        game.press("B", 60)
+        return [any(row) for row in rows]
+
+
+class LentPowers(Bearer, Numbers):
+    def test_b62_lent_powers_show_on_whoever_has_them(self) -> None:
+        game = self.begin(wick=(2, 4), lord=(3, 4), rival=(12, 2))
+        self.make("wick", "Mage")
+        self.noble("Crusher", "Swordmaster", "Warrior")
+        self.assertEqual(self.shown("wick", "lent"), [True, True, True])
+        self.assertEqual(self.shown("lord", "noble"), [False] * 3)
+        game.stand("lord", (6, 4))
+        self.assertEqual(self.shown("wick", "alone"), [False] * 3)

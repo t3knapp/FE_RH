@@ -2,7 +2,13 @@
 
 import unittest
 
+from building import BuildTest
 from fighting import Fight
+from resting import item
+from seeing import messages
+from test_loot import IRON_LANCE, Loot
+
+from game import symbol
 
 SWORD_IRON, SWORD_STEEL, SWORD_KILLER = 0x01, 0x03, 0x0D
 SWORD_BRAVE, LANCE_IRON, AXE_IRON, AXE_STEEL = 0x0B, 0x14, 0x1F, 0x20
@@ -389,3 +395,96 @@ class Growth(Rules):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Forecast(BuildTest):
+    def test_b9_the_forecast_says_why_nobody_hits_back(self) -> None:
+        fight = self.begin("rival")
+        fight.plain("lord", 0x03)
+        fight.stand("rival", (10, 2))
+        fight.plain("rival", 0x03)
+        fight.set_state("rival", "offBalance")
+        _, theirs = fight.aim("lord", (11, 2), "rival")
+        self.assertFalse(theirs.strikes)
+        self.assertEqual(fight.message, "OFF_BALANCE_FORECAST")
+        fight.screenshot("fixes2_off_balance")
+
+    def test_b9_it_says_so_too_when_a_second_strike_needs_the_same_line(self) -> None:
+        """They take turns, each long enough to read."""
+        fight = self.begin("rival")
+        fight.plain("lord", 0x03)
+        fight.set("lord", speed=20)
+        fight.stand("rival", (10, 2))
+        fight.plain("rival", 0x03)
+        fight.set_state("rival", "offBalance")
+        fight.aim("lord", (11, 2), "rival")
+        fight.screenshot("fixes2_off_balance_second")
+        fight.wait(100)
+        fight.screenshot("fixes2_off_balance_twice")
+        self.assertEqual(fight.message, "OFF_BALANCE_FORECAST")
+
+
+class Criticals(BuildTest):
+    def test_b87_forty_is_the_most_before_level_6(self) -> None:
+        fight = self.run_bout()
+        at = fight.unit("kesh").at
+        fight.set("kesh", skill=31)
+        fight.past("DUELIST", big=True)
+        fight.set_state("captain", "offBalance")
+        for level, most in ((1, 40), (3, 40), (5, 40), (6, 75), (9, 75)):
+            fight.write(fight.unit_address("kesh") + 8, bytes([level]))
+            self.assertEqual(fight.aim("kesh", at, "captain")[0].crit, most, f"level {level}")
+            for _ in range(4):
+                fight.press("B", 30)
+
+    def test_b88_a_paid_critical_is_still_certain(self) -> None:
+        fight = self.run_bout()
+        fight.set_state("captain", "offBalance")
+        fight.roar = 5
+        fight.walk("kesh", *fight.unit("kesh").at)
+        fight.choose("Sure crit")
+        fight.press("A", 30)
+        self.assertEqual(fight.forecast()[0].crit, 100)
+
+    def test_b87_the_ceiling_is_ours_alone(self) -> None:
+        fight = self.run_bout()
+        fight.plain("captain", SWORD_STEEL, skill=31, health=40)
+        fight.set_state("kesh", "offBalance")
+        fight.write(symbol("gPlaySt") + 0x0F, b"\x80")
+        fight.call("BattleGenerateSimulation", fight.unit_address("captain"), fight.unit_address("kesh"), 0xFFFFFFFF, 0)
+        self.assertGreater(fight.forecast()[0].crit, 40)
+
+
+class TheirTurn(Loot):
+    def look(self, theirs: int, weapon: int, **more: int) -> set[str]:
+        self.begin()
+        self.only("lord", "captain", "rival")
+        self.game.stand("captain", (12, 3))
+        self.game.stand("rival", (5, 5))
+        self.game.carry("rival", weapon)
+        self.game.set("lord", speed=8)
+        self.game.set("rival", speed=theirs, **more)
+        self.game.aim("lord", (4, 5), "rival")
+        return messages(self.game, 210)
+
+    def test_b80_the_forecast_says_who_strikes_twice_on_their_turn(self) -> None:
+        iron, brave = IRON_LANCE, item("LANCE_BRAVE")
+        for speed, weapon, line in ((20, iron, "2"), (8, iron, ""), (8, brave, "2"), (20, brave, "4")):
+            with self.subTest(speed=speed, weapon=weapon):
+                said = {one for one in self.look(speed, weapon) if one.startswith("THEIR_TURN")}
+                self.game.screenshot(f"fixes5_their_turn_{speed}_{weapon}")
+                self.assertEqual(said, {f"THEIR_TURN_{line}"} if line else set())
+
+    def test_b80_and_so_they_do(self) -> None:
+        self.look(20, IRON_LANCE, power=5, skill=31)
+        self.game.press("B", 20)
+        self.game.press("B", 20)
+        self.game.press("B", 20)
+        self.game.press("B", 20)
+        self.game.set("lord", health=50, max_health=50, defense=0)
+        self.game.stand("lord", (4, 5))
+        _, theirs = self.game.aim("lord", (4, 5), "rival")
+        for _ in range(4):
+            self.game.press("B", 20)
+        self.game.pass_turn("hit", "miss", "hit")
+        self.assertEqual(self.game.unit("lord").health, 50 - 2 * theirs.damage)

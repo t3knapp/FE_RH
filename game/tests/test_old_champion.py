@@ -7,6 +7,7 @@ from unittest import mock
 from fighting import Fight
 from saving import Record
 from test_boss_road import CHAMPION_ITEMS, CHAMPION_STATS, champion
+from test_favorite import Marks
 from test_moving import OURS, STUCK, Moving, ring
 from test_run import RunTest
 
@@ -141,3 +142,19 @@ class Powers(Lane):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MemoryNext(Lane, Marks):
+    def test_b16_b78_the_floor_that_changes_next_is_marked(self) -> None:
+        game = self.begin("old_champion", "lord", "rival")
+        game.stand("rival", (13, 8))
+        marked = []
+        for turn in range(1, 7):
+            game.wait(20)
+            marked.append(bool(self.frame(game)))
+            if turn == 2:
+                self.assertEqual(self.ground_name((7, 2)), "GROUND_CHANGES")
+                self.assertNotEqual(self.ground_name((1, 1)), "GROUND_CHANGES")
+                game.screenshot("fixes4_memory_changes")
+            game.end_turn()
+        self.assertEqual(marked, [False, True, False, True, False, False])

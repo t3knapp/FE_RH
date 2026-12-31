@@ -3,8 +3,8 @@
 from fighting import Fight
 from random_circuits import MATE, MATES, Journey
 from resting import item, wait_page
-from test_join2 import Joined2
 from test_weapons import Weapons
+from test_whole_circuit import Joined2
 
 FLOOR, DEAD = 2, 1 << 2
 STURDY = {"health": 60, "max_health": 60}

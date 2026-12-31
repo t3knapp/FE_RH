@@ -5,6 +5,7 @@ import sys
 import unittest
 from dataclasses import dataclass, replace
 
+from fighting import Fight
 from resting import page, wait_page
 from saving import EVERYTHING, QUIET, STARTS_OVER, TEACHES, Record
 from test_gambler import hear
@@ -445,3 +446,13 @@ class TitleTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FirstMinutes(unittest.TestCase):
+    def test_the_guide_and_the_options_are_where_it_says(self) -> None:
+        with Fight.start("first") as game:
+            game.point(*game._empty_spot())
+            game.press("A", 40)
+            shown = [row.strip() for row in game.menu()]
+        self.assertIn("Guide", shown)
+        self.assertIn("Options", shown)

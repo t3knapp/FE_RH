@@ -1,11 +1,17 @@
 """What beasts do in a fight: their tricks, their claws and the forms that food gives them. B63 to B65."""
 
+import struct
 import unittest
 from typing import Any
 
+import keeping
 from keeping import BIG, KINDS, MIGHT, BeastFight, claws, diet, tier
+from seeing import sprites
+from test_bearer import Numbers
 
 from game import constant, symbol
+
+BEAST = constant("PID_RIVAL_BEAST")  # has no portrait. That of the class is used
 
 AT, NEXT = (3, 4), (4, 4)
 ELIXIR = 0x6D  # the original's, as it is
@@ -517,3 +523,39 @@ class Eating(BeastFight):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BeastStats(BeastFight, Numbers):
+    def test_b63_what_a_beast_ate_is_on_its_stat_screen(self) -> None:
+        self.begin(wick=(3, 4), lord=(1, 4), rival=(12, 2))
+        self.beast("wick", "Hound", belly=("BRUTE", "SHELLCRACKER"), forms=("BRUTE",))
+        self.assertEqual(self.shown("wick", "beast"), [True, True, True])
+        self.beast("wick", "Hound")
+        self.assertEqual(self.shown("wick", "beast_hungry"), [True, True, False])
+
+
+class Portrait(keeping.BeastFight):
+    def test_b63_a_beast_has_no_broken_face_beside_its_claws(self) -> None:
+        for kind in ("Hound", "Spider", "Dead one", "Bones", "Eye", "Winged", "Horned"):
+            with self.subTest(kind):
+                game = self.begin(wick=(3, 4), rival=(4, 4))
+                self.beast("wick", kind)
+                game.walk("wick", 3, 4)
+                game.write(game.unit_address("wick"), struct.pack("<I", symbol("gCharacterData") + (BEAST - 1) * 52))
+                game.choose("Attack")
+                game.wait(30)
+                game.screenshot(f"fixes5_claws_{kind[:4]}")
+                face = game.u32(symbol("gFaces"))
+                self.assertTrue(face, "the game closes one when the window goes")
+                self.assertTrue(game.u32(face + 0x30) & 1 << 14, "it is drawn")
+                self.assertEqual([s for s in sprites(game) if s[2] >= 0x300 and s[2] < 0x380 and s[1] < 160], [])
+                game.press("B", 20)
+                self.assertIn("Attack", game.menu())
+                game.close()
+
+    def test_people_keep_their_faces(self) -> None:
+        game = self.begin(wick=(3, 4), rival=(4, 4))
+        game.walk("wick", 3, 4)
+        game.choose("Attack")
+        game.wait(30)
+        self.assertFalse(game.u32(game.u32(symbol("gFaces")) + 0x30) & 1 << 14)

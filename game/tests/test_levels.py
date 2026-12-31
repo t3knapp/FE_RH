@@ -5,7 +5,8 @@ import json
 import unittest
 from pathlib import Path
 
-from resting import Page, Rest, all_rows, page, pick, too_long, wait_page
+from building import HEAL, BuildTest
+from resting import Page, Rest, all_rows, go_to, hold, item, page, pick, set_coins, too_long, wait_page
 
 from game import STEPS, constant, symbol
 
@@ -416,3 +417,67 @@ class Recruits(Growing):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Lessons(BuildTest):
+    def test_b20_a_staff_teaches_nothing(self) -> None:
+        fight = self.begin("rival")
+        fight.plain("kesh", HEAL)
+        fight.stand("kesh", (12, 3))
+        fight.plain("lord", 0x03, health=5)
+        fight.walk("kesh", 12, 3)
+        fight.choose("Staff")
+        fight.press("A", 30)
+        fight.aim_at("lord")
+        fight.settle()
+        self.assertGreater(fight.unit("lord").health, 5)
+        self.assertEqual(fight.read(fight.unit_address("kesh") + 9, 1), b"\0")
+
+
+class Words(Growing):
+    def test_the_team_page_says_whole_sentences(self) -> None:
+        game = self.rest()
+        game.press("S", 20)
+        wait_page(game, "Your team")
+        seen = go_to(game, "Pasts, names and Chants")
+        self.assertTrue(" ".join(seen.about).endswith("."), seen.about)
+        self.assertEqual(too_long(game), [])
+
+    def growing(self, name: str, level: int = 4, first: str = "") -> tuple[Page, Page]:
+        """Kesh picks a class: the page to pick from, and what it did"""
+        game = self.rest()
+        self.make(game, "kesh", level, "Blade", first)
+        self.next_day(game)
+        asked = go_to(game, name)
+        self.assertEqual(too_long(game), [])
+        pick(game, name)
+        return asked, wait_page(game, "Before")
+
+    def test_an_assassin_is_not_a_assassin(self) -> None:
+        for name, words in (("Assassin", "an Assassin."), ("Hero", "a Hero.")):
+            with self.subTest(name):
+                _, seen = self.growing(name)
+                self.assertIn(f"is now {words}", seen.about[0])
+
+    def test_b53_mending_says_whose_it_is(self) -> None:
+        game = Rest.at("SHOP", 2, 1)
+        self.addCleanup(game.close)
+        set_coins(game, 9)
+        hold(game, "orsa", (item("AXE_STEEL"), 2))
+        pick(game, "Mend")
+        self.assertIn("Orsa", " ".join(wait_page(game, "Mend").about))
+        game.screenshot("fixes3_mend")
+
+    def test_b23_the_pick_says_what_is_smaller_as_a_second_class(self) -> None:
+        for name, whole, small in (("Assassin", "once a turn", "once a fight"), ("Swordmaster", "triple", "critical")):
+            with self.subTest(name):
+                asked, _ = self.growing(name)
+                self.assertIn(whole, " ".join(asked.about).lower())
+                asked, _ = self.growing(name, 6, "Hero")
+                self.assertIn(small, " ".join(asked.about).lower())
+                self.assertNotIn(whole, " ".join(asked.about).lower())
+
+    def test_what_did_not_change_is_not_shown_as_a_change(self) -> None:
+        """Moves 6 to 6, for one"""
+        _, seen = self.growing("Hero", 6, "Swordmaster")
+        self.assertNotRegex(" ".join(seen.rows + seen.beside), r"(\d+) to \1\b")

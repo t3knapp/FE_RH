@@ -3,10 +3,35 @@
 import struct
 import unittest
 
-from fighting import Fight
+from fighting import Fight, Side
+from resting import Rest
+from test_classes import CLASSES, WEAPONS, Powers
 from test_run import BIG, RunTest
 
-from game import HOUSES, constant, names, symbol
+from game import HOUSES, TITLE, constant, names, symbol
+
+
+def odds(ours: Side, hit: int, damage: int, health: tuple[int, int]) -> float:
+    """How often we are the one left, if both take turns to attack and the other always answers."""
+    standing = {health: 1.0}
+    won = lost = 0.0
+    while sum(standing.values()) > 0.001:
+        for we_strike in (True, False, False, True):
+            after: dict[tuple[int, int], float] = {}
+            chance, hurt, crit = (ours.hit / 100, ours.damage, ours.crit / 100) if we_strike else (hit / 100, damage, 0)
+            for (us, them), often in standing.items():
+                ends = ((1 - chance, 0), (chance * (1 - crit), hurt), (chance * crit, 3 * hurt))
+                for share, points in ends:
+                    left = (us, them - points) if we_strike else (us - points, them)
+                    if left[1] <= 0:
+                        won += often * share
+                    elif left[0] <= 0:
+                        lost += often * share
+                    else:
+                        after[left] = after.get(left, 0) + often * share
+            standing = after
+    return won / (won + lost)
+
 
 BOSSES = ("NONE", "COLLECTOR", "BEAST_PIT", "TWINS", "FAVORITE", "OLD_CHAMPION")  # BOSS_ in src/run.h
 STAGES = {
@@ -147,3 +172,34 @@ class TheirTeams(RunTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Alone(Powers):
+    """Since 1.1 the first big bout is for a team that is mostly without classes, so the rule is about its boss alone
+    (docs/arena/TRAINING_AND_BOSSES.md). Both hold steel of the same kind."""
+
+    def test_b58_a_starter_alone_loses_to_the_first_boss(self) -> None:
+        with Rest() as run:
+            run.wait(TITLE)
+            run.start_run(1, step="READY", won=2, stop=6)
+            run.wait_for_turn()
+            boss = run.unit("collector")
+        power, skill, speed, defense, _ = boss.stats
+        health, attack = boss.max_health, power + 10  # with a steel lance
+        found = {}
+        for name in (made for made in CLASSES if CLASSES[made]["kind"] == "starter"):
+            base = CLASSES[name]["base"]
+            kind = CLASSES[name]["weapons"][0]
+            game = self.begin(wick=(2, 4), rival=(12, 2))
+            self.make("wick", name, weapon=WEAPONS[kind])
+            game.set("wick", max_health=base["hp"], health=base["hp"], power=base["pow"], speed=base["spd"])
+            game.set("wick", defense=base["def"], skill=base["skl"])
+            game.carry("rival", constant("ITEM_" + WEAPONS[kind]))  # so that neither has the better of it
+            game.set("rival", max_health=health, health=health, speed=speed, defense=defense, skill=skill)
+            game.stand("rival", (4 if kind == "Bow" else 3, 4))
+            ours, _ = self.look("wick", (2, 4), "rival")
+            hit = 70 + 2 * skill - 2 * base["spd"]  # with a steel lance
+            found[name] = round(odds(ours, hit, attack - base["def"], (base["hp"], health)), 2)
+            game.close()
+        self.assertEqual(len(found), 10)
+        self.assertLess(max(found.values()), 0.5, found)

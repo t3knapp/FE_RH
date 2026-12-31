@@ -3,13 +3,18 @@
 import struct
 import unittest
 
+from resting import Rest, hold, item, pick, wait_page
+from seeing import covered, sprites
 from test_crowd import BLUE, RED
-from test_join1 import TOUGH, Joined
+from test_whole_fight import TOUGH, Joined
 
-from game import DEAD, constant, symbol
+from game import DEAD, STEPS, constant, symbol
 
 STEEL_SWORD, IRON_LANCE, STEEL_AXE = 0x03, 0x14, 0x20
+VULNERARY = 0x6C
+TWO = bytes([STEEL_SWORD, 20, STEEL_SWORD, 19]) + bytes(6)
 FALLEN, GIFT = 0, 1
+TOLD = 6  # in struct Thrown, loot.h
 Thing = tuple[int, int, tuple[int, int], int]  # which, uses left, where, and from what
 
 
@@ -429,3 +434,267 @@ class Kinds(Loot):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Saved(Loot):
+    def test_b10_whoever_the_crowd_saves_keeps_their_weapon(self) -> None:
+        for roar, keeps in ((5, True), (4, False)):
+            with self.subTest(roar=roar):
+                self.begin()
+                self.game.is_captain("captain", True)
+                self.under_the_pillar()
+                self.game.set("captain", **TOUGH)
+                sword = self.game.unit("kesh").items[0]
+                self.roar = roar
+                self.game.end_turn()
+                left = [thing[:2] for thing in self.sand()]
+                self.assertEqual((self.game.unit("kesh").items, left), ([sword], []) if keeps else ([], [sword]))
+
+    def test_b18_a_grave_does_not_hide_what_the_dead_leave(self) -> None:
+        self.under_the_pillar()
+        self.game.set("captain", **TOUGH)
+        self.roar = 0
+        self.game.end_turn()
+        ((_, _, at, _),) = self.sand()
+        self.game.wait(20)
+        self.assertIn(at, self.icons())
+        self.assertNotIn(constant("GRAVE_TILE"), self.tiles())
+        self.game.screenshot("fixes2_what_the_dead_leave")
+        self.game.write(self.game.place("gSand"), bytes(14 * 8))
+        self.game.wait(20)
+        self.assertIn(constant("GRAVE_TILE"), self.tiles(), "once it is taken, their grave shows")
+
+    def tiles(self) -> set[int]:
+        sprites = self.game.read(0x07000000, 1024)
+        found = (struct.unpack_from("<3H", sprites, i * 8) for i in range(128))
+        return {look & 0x3FF for y, _, look in found if y & 0x300 != 0x200 and y & 0xFF < 160}
+
+
+class Hands(Loot):
+    def carrying(self, who: str, items: bytes) -> None:
+        self.game.write(self.game.unit_address(who) + 30, items.ljust(10, b"\0"))
+
+    def test_b28_a_third_weapon_stays_on_the_sand(self) -> None:
+        self.only("lord", "kesh", "captain")
+        self.carrying("kesh", TWO)
+        self.put(IRON_LANCE, (4, 6))
+        self.game.walk("kesh", 4, 6)
+        self.game.choose("Take")
+        self.assertIn("Take", self.game.menu(), "it can't be chosen")
+        self.game.screenshot("fixes2_two_weapons")
+        self.game.press("B", 10)
+        self.game.choose("Wait")
+        self.game.settle()
+        self.assertEqual((len(self.sand()), len(self.game.unit("kesh").items)), (1, 2))
+
+    def test_b28_a_vulnerary_is_not_a_weapon(self) -> None:
+        self.only("lord", "kesh", "captain")
+        self.carrying("kesh", bytes([STEEL_SWORD, 20, VULNERARY, 3]))
+        self.put(IRON_LANCE, (4, 6))
+        self.game.act("kesh", (4, 6))
+        self.game.settle()
+        self.assertEqual((self.sand(), len(self.game.unit("kesh").items)), ([], 3))
+
+    def test_b28_nor_does_a_captains_weapon_make_three(self) -> None:
+        self.only("lord", "captain", "rival")
+        self.carrying("lord", TWO)
+        self.beat_captain("Finish them")
+        self.assertEqual([thing[2] for thing in self.sand()], [(5, 5)])
+        self.assertEqual(len(self.game.unit("lord").items), 2)
+
+    def test_b18_two_who_fall_on_one_tile_both_leave_theirs(self) -> None:
+        """The playtest saw one of two vanish. With the first one's still ours, and with two of the second's."""
+        self.only("lord", "rival", "captain")
+        self.put(STEEL_AXE, (5, 5))
+        self.game.write(self.game.place("gSand") + 13 * 8 + 5, b"\2")
+        self.game.write(self.game.unit_address("rival") + 30, bytes([IRON_LANCE, 9, STEEL_SWORD, 9]))
+        self.fell()
+        self.assertEqual({thing[0] for thing in self.sand()}, {STEEL_AXE, IRON_LANCE, STEEL_SWORD})
+        self.assertEqual(len({thing[2] for thing in self.sand()}), 3)
+
+
+class Colors(Loot):
+    def test_b18_what_lies_there_keeps_its_colors_after_a_page(self) -> None:
+        """They turned black, or blue."""
+        for command in ("Team", "Classes"):
+            with self.subTest(command):
+                self.setUp()
+                self.only("lord", "captain")
+                self.put(STEEL_AXE, (5, 5))
+                self.game.wait(10)
+                colors = self.game.read(0x05000200 + 10 * 32, 32)
+                self.assertTrue(any(colors))
+                self.game.write(self.game.place("gRun") + 4, bytes([STEPS.index("FIGHT")]))
+                self.game.point(*self.game._empty_spot())
+                self.game.press("A", 40)
+                self.game.choose("Guide")
+                self.game.choose(command)
+                self.game.wait(60)
+                for _ in range(6):
+                    self.game.press("B", 20)
+                self.game.wait(60)
+                self.assertTrue(self.game.is_our_turn())
+                self.game.screenshot("fixes2_after_a_page")
+                self.assertEqual(self.icons(), [(5, 5)])
+                self.assertEqual(self.game.read(0x05000200 + 10 * 32, 32), colors)
+
+
+class OverAWeapon(Loot):
+    def carrying(self, who: str, *items: int) -> None:
+        self.game.write(self.game.unit_address(who) + 30, b"".join(bytes([i, 20]) for i in items).ljust(10, b"\0"))
+
+    def test_b18_attacking_over_a_weapon_leaves_it(self) -> None:
+        """The menu has Take as well, and it wasn't chosen."""
+        self.only("lord", "captain", "rival")
+        self.hold("rival")
+        self.game.set("rival", health=40, max_health=40)
+        self.put(STEEL_AXE, (4, 5))
+        self.game.stand("rival", (5, 5))
+        self.game.attack("lord", (4, 5), "rival", "hit", "miss")
+        self.assertIn(STEEL_AXE, [thing for thing, *_ in self.sand()])
+        self.assertNotIn(STEEL_AXE, [thing for thing, _ in self.game.unit("lord").items])
+
+    def test_b28_a_second_item_stays_on_the_sand(self) -> None:
+        for holds, takes in (((STEEL_AXE,), True), ((STEEL_AXE, VULNERARY), False)):
+            with self.subTest(holds):
+                self.begin()
+                self.only("lord", "kesh", "captain")
+                self.carrying("kesh", *holds)
+                self.put(item("FIREBOMB"), (4, 6), kind=1)
+                self.game.act("kesh", (4, 6))
+                self.game.settle()
+                self.assertEqual(len(self.game.unit("kesh").items), 2)
+                self.assertEqual(self.sand() == [], takes)
+
+
+class Captain(Loot):
+    def test_b19_a_captains_weapon_that_goes_to_the_rack_is_told(self) -> None:
+        self.only("lord", "captain", "rival")
+        self.hold("rival")
+        self.carrying_two()
+        self.game.stand("captain", (5, 5))
+        self.game.set("captain", health=1, speed=0)
+        self.game.aim("lord", (4, 5), "captain")
+        self.game.dice("hit")
+        self.game.press("A", 30)
+        for _ in range(60):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(5)
+        self.game.choose("Finish them")
+        said = set()
+        for _ in range(60):
+            said.add(self.game.message)
+            if "CAPTAIN_WEAPON" in said:
+                self.game.wait(20)
+                self.game.screenshot("fixes4_captains_weapon")
+                break
+            self.game.wait(3)
+        self.assertIn("CAPTAIN_WEAPON", said)
+
+    def carrying_two(self) -> None:
+        two = bytes([STEEL_SWORD, 20, STEEL_SWORD, 20])
+        self.game.write(self.game.unit_address("lord") + 30, two.ljust(10, b"\0"))
+
+
+class Kneeling(Loot):
+    def kneel(self, at: tuple[int, int]) -> None:
+        self.only("lord", "captain", "rival", "orsa", "kesh")
+        self.hold("rival")
+        self.game.stand("captain", at)
+        self.game.set("captain", health=1, speed=0)
+        self.game.stand("lord", (at[0] - 1, at[1]))
+        self.game.aim("lord", (at[0] - 1, at[1]), "captain")
+        self.game.dice("hit")
+        self.game.press("A", 30)
+        for _ in range(60):
+            if self.game.find_proc("sProc_Menu"):
+                break
+            self.game.wait(5)
+        self.game.wait(10)
+        self.assertEqual(self.game.menu(), ["Finish them", "Spare them"])
+
+    def test_b12_the_captain_is_seen_while_the_crowd_waits(self) -> None:
+        for at in ((5, 5), (7, 4), (3, 7), (10, 3)):
+            with self.subTest(at):
+                self.begin()
+                self.kneel(at)
+                there = [
+                    one
+                    for one in sprites(self.game)
+                    if abs(one[0] - at[0] * 16) <= 8 and at[1] * 16 - one[1] in (0, 16)
+                ]
+                self.assertTrue(there, "nobody is drawn there")
+                self.assertFalse(covered(self.game, at), "under the menu")
+                self.assertFalse(covered(self.game, self.game.unit("lord").at), "who struck is under the menu")
+                self.game.screenshot(f"fixes5_kneels_{at[0]}_{at[1]}")
+                self.game.choose("Finish them")
+                self.game.settle()
+                self.assertEqual([one for one in sprites(self.game) if one in there and one[4] == 13], [])
+
+    def test_b40_the_question_covers_nobody_if_there_is_room(self) -> None:
+        self.only("lord", "captain", "orsa", "kesh")
+        for who, at in (("lord", (6, 4)), ("orsa", (7, 5)), ("kesh", (8, 4)), ("captain", (9, 5))):
+            self.game.stand(who, at)
+        self.game.point(1, 8)
+        self.game.press("A", 40)
+        self.game.choose("Suspend")
+        self.game.wait(60)
+        box = [one for one in sprites(self.game) if one[3] == 0 and one[1] < 150 and 24 < one[0] < 216]
+        self.game.screenshot("fixes5_suspend")
+        self.assertTrue(box)
+        self.assertEqual([one for one in box if 56 <= one[1] < 96], [])
+
+
+class Gift(Loot):
+    def blow(self, last: bool) -> tuple[bool, bool]:
+        """The noble's kill brings the roar to eight, and it is the last blow or it isn't. Whether the bout is won
+        after it, and whether anyone was told of a gift."""
+        self.begin()
+        self.only("lord", "rival", *(() if last else ("rival_brute",)))
+        self.hold("rival")
+        self.roar = 7
+        self.game.stand("rival", (5, 5))
+        self.game.set("rival", health=1, speed=0)
+        self.game.aim("lord", (4, 5), "rival")
+        self.game.dice("crit")
+        self.game.press("A", 5)
+        won = told = False
+        for _ in range(150):
+            won |= self.game.message == "BOUT_WON"
+            told |= bool(self.thrown()) and self.game.read(self.game.place("gThrown") + TOLD, 1) == b"\1"
+            self.game.wait(2)
+        self.assertEqual(self.roar, 8)
+        return won, told
+
+    def test_b8_a_gift_for_the_last_blow_is_not_announced(self) -> None:
+        self.assertEqual(self.blow(last=True), (True, False))
+        self.assertEqual(self.thrown(), [])
+
+    def test_b8_any_other_gift_still_is(self) -> None:
+        self.assertEqual(self.blow(last=False), (False, True))
+        self.assertEqual(len(self.thrown()), 1)
+
+
+class RedLine(unittest.TestCase):
+    def test_b28_the_words_beside_the_red_ones_keep_their_colors(self) -> None:
+        game = Rest.at("SHOP", won=2, seed=1)
+        self.addCleanup(game.close)
+        wait_page(game)
+        for who in ("lord", "orsa", "kesh"):
+            hold(game, who, (STEEL_SWORD, 20), (STEEL_AXE, 20))
+        game.write(game.place("gRun") + 14, bytes([STEEL_SWORD, 20] * 4))
+        game.write(game.place("gRun") + 12, b"\x63\0")
+        pick(game, "Buy")
+        wait_page(game, "Buy")
+        pick(game, "Steel Axe")
+        wait_page(game, "Who takes it")
+        pick(game, "Orsa")
+        seen = wait_page(game, "room")
+        self.assertIn("Rack is full. It is lost!", seen.about[1])
+        self.assertIn("Uses", seen.about[1])
+        game.wait(20)
+        game.screenshot("fixes5_red_line")
+        usual, red = (struct.unpack("<16H", game.read(0x05000000 + place * 32, 32)) for place in (0, 8))
+        self.assertEqual(red[1:13], usual[1:13])
+        self.assertNotEqual(red[13:], usual[13:])

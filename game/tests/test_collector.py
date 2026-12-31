@@ -4,8 +4,8 @@ import struct
 import unittest
 
 from test_crowd import BLUE
-from test_join1 import TOUGH
-from test_loot import FALLEN, IRON_LANCE, STEEL_AXE, STEEL_SWORD, Loot
+from test_loot import FALLEN, IRON_LANCE, STEEL_AXE, STEEL_SWORD, TWO, Loot
+from test_whole_fight import TOUGH
 
 from game import constant, symbol
 
@@ -498,3 +498,80 @@ RUBBLE = 0x1C
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HallHands(Hall):
+    def test_b74_two_weapons_are_full_hands(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.hold("collector")
+        self.game.write(self.game.unit_address("lord") + 30, TWO)
+        self.put(STEEL_AXE, (3, 8), kind=CROWD)
+        self.game.act("lord", (3, 8))
+        self.game.settle()
+        self.assertEqual(self.sand(), [])
+        self.assertEqual({item for item, _ in self.game.unit("lord").items}, {STEEL_SWORD})
+
+
+class Seen(Hall):
+    def strength(self, who: str) -> int:
+        """The attack that the stat screen shows."""
+        self.game.point(*self.game.unit(who).at)
+        self.game.press("r", 60)
+        found = struct.unpack("<h", self.game.read(symbol("gBattleActor") + 0x5A, 2))[0]
+        self.game.screenshot(f"fixes2_stats_{who}")
+        self.game.press("B", 60)
+        return found
+
+    def test_b74_the_stat_screen_counts_what_is_on_show(self) -> None:
+        self.alone("rival")
+        before = self.strength("collector")
+        other = self.strength("rival")
+        self.show(STEEL_AXE, STEEL_LANCE, STEEL_AXE)
+        self.assertEqual(self.strength("collector"), before + 3)
+        self.assertEqual(self.strength("rival"), other)
+
+    def test_b74_a_line_says_what_each_one_does(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.show(STEEL_AXE)
+        self.put(STEEL_AXE, (9, 7), kind=CROWD)
+        self.end()
+        self.watch("fixes2_collector_grows")
+        said = []
+        for _ in range(60):
+            said.append(self.game.message)
+            self.game.wait(4)
+        self.assertIn("COLLECTOR_GROWS", said)
+        self.game.wait_for_turn()
+
+    def test_b74_a_marked_tile_does_not_look_like_a_weapon_that_lies_there(self) -> None:
+        self.alone()
+        tile = constant("MARK_TILE")
+        self.game.wait(5)
+        self.assertEqual(self.corners(tile), [])
+        spot = (8, 8)
+        self.game.write(self.game.place("gThrown"), bytes([STEEL_AXE, 20, *spot, CROWD, 2, 1, 0]))
+        self.put(STEEL_AXE, (6, 8), kind=CROWD)
+        for frame in range(4):  # it never blinks out
+            self.game.wait(9)
+            self.assertEqual(self.corners(tile), [spot] * 4, frame)
+        self.game.screenshot("fixes2_mark_and_weapon")
+        self.assertEqual(self.ground_box(spot), "LANDS_NEXT")
+        self.assertEqual(self.ground_box((6, 8)), "KIND_AXE")
+
+    def ground_box(self, at: tuple[int, int]) -> str:
+        self.game.point(*at)
+        self.game.wait(20)
+        self.game.write(symbol("sActiveMsg"), bytes(4))
+        self.game.call("Sand_GroundName", 1)
+        return self.game.message
+
+    def corners(self, tile: int) -> list[tuple[int, int]]:
+        sprites = self.game.read(0x07000000, 1024)
+        found = (struct.unpack_from("<3H", sprites, i * 8) for i in range(128))
+        return [
+            ((x & 0x1FF) // 16, (y & 0xFF) // 16)
+            for y, x, look in found
+            if look & 0x3FF == tile and y & 0x300 != 0x200 and y & 0xFF < 160
+        ]
