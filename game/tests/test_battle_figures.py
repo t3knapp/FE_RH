@@ -323,7 +323,6 @@ class Fights(Powers):
         self.fights("Bishop", "Valkyrie", "Necromancer")
 
 
-@unittest.skipUnless(HAS_ART, "without the community's animations there are no new ones")
 class Legends(Battle):
     """The one legend is gold in every figure they can have: the original's man and woman, and the picked ones"""
 
@@ -348,6 +347,7 @@ class Legends(Battle):
                         self.assertGreater(self.gold(name, who, second), 60)
 
 
+@unittest.skipUnless(HAS_ART, "without the community's animations there are no new ones")
 class EveryPicture(unittest.TestCase):
     """What is in the game against what the artists drew, for each animation from its first to its last step"""
 
