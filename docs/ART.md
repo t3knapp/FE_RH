@@ -100,6 +100,8 @@ From the same collection and commit. Its artists ask for credit. A class that is
 | Hexer, both | TAS20xx |
 | Enchanter, a man | Leo_Link, L95, Pikmin, UltraFenix |
 | Enchanter, a woman | Leo_Link, L95 |
+| Crusher, a woman | Alusq |
+| Spear, a woman | Yellowtoad |
 | Swordmaster, a man | L95 |
 | Swordmaster, a woman | L95, darkjaden |
 | Assassin, a man | SkidMarc25 |
@@ -109,6 +111,7 @@ From the same collection and commit. Its artists ask for credit. A class that is
 | Berserker, a woman | Pikmin, DerTheVaporeon |
 | Warrior, a woman | Pushwall, FEGirls |
 | Rogue, both | StreetHero, blood |
+| Rogue, a woman without a second class | Not known to the collection |
 | Sniper, both | ArcherBias |
 | Ranger, a woman | flasuban |
 | General | Nuramon, The_Big_Dededester |
@@ -122,8 +125,52 @@ From the same collection and commit. Its artists ask for credit. A class that is
 | Mage Knight, both | Pikmin, Nuramon, DerTheVaporeon |
 | Bishop, both | Not known to the collection. The same figure in battle is by MrNight48 |
 | Valkyrie, both | UltraFenix |
+| Valkyrie, a man without a second class | DerTheVaporeon |
 | Necromancer, a man | Rasdel |
 | Necromancer, a woman | Bowgun |
+| The noble with a sword, a man | Teraspark |
+
+### Figures in battle
+
+From the same collection and commit, whose readme says that every battle animation is free to use and to edit. Some of them began as the original game's own. A class that isn't here has the original's figure.
+
+| Figure | Artists |
+|---|---|
+| Trapper, a man | Solum, Seliost1 |
+| Trapper, a woman | Dutch Introvert |
+| Surgeon, both | Teraspark |
+| Hexer, both | BatimatheBat, Leo_Link |
+| Enchanter, both | Leo_Link, L95, flasuban |
+| Crusher, a woman | Black Mage |
+| Spear, a woman | Dr0zz |
+| Swordmaster, a man | Cybaster, Seliost1 |
+| Swordmaster, a woman | SteamingTofu, Seliost1 |
+| Assassin, a man | SkidMarc25 |
+| Assassin, a woman | Mycahel, Seliost1 |
+| Hero, both | Nuramon, CasualElf |
+| Berserker, a man | tatata |
+| Berserker, a woman | eCut, Skitty |
+| Warrior, a man | Pushwall |
+| Warrior, a woman | Temp, helmfried, Pushwall |
+| Rogue, both | Leo_Link, Epicer, Kanto Emblem, Seliost1, UltraFenix, CrimsonFox, Sable Mage |
+| Rogue, a woman without a second class | Temp, Black Mage, Wan |
+| General | TheBlindArcher, DerTheVaporeon, Nuramon, The_Big_Dededester, UltraFenix, SaintRubenio, tatata |
+| Great Knight | Nuramon |
+| Paladin, a man | SALVAGED, Obsidian Daddy, ZoramineFae, UltraxBlade |
+| Paladin, a woman | SALVAGED, HGS, Levin64, RJ_Exists, Obsidian Daddy, WhatIsAnAubin, UltraFenix |
+| Wyvern Lord, with a lance | Leo_Link, jj09 |
+| Sniper, both | Nuramon, SaintRubenio, VelvetKitsune |
+| Ranger, both | Leo_Link, Jey the Count, knabepicer, Ririki, SALVAGED |
+| Sage, both | MrNight48, DerTheVaporeon |
+| Druid, a man | Dejais |
+| Druid, a woman | VelvetKitsune, Author_Pendragon |
+| Mage Knight, both | Leo_Link, UltraFenix, BatimatheBat, Itranc |
+| Bishop, both | MrNight48, DerTheVaporeon, 7743 |
+| Valkyrie, both | UltraFenix, Leo_Link, GabrielKnight, Aruka, Feier |
+| Valkyrie, a man without a second class | DerTheVaporeon, Isaac, Pikmin1211 |
+| Necromancer, a man | Eldritch Abomination, Shin19 |
+| Necromancer, a woman | TytheBub |
+| The noble with a sword, a man | Teraspark |
 
 ## Colors and room
 
@@ -133,8 +180,7 @@ From the same collection and commit. Its artists ask for credit. A class that is
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The noble's figure | Eirika's, also for a man | A man and a woman |
-| Orsa | The figure of the axe class, a man | She is a woman |
+| Nothing any more. The noble and Orsa have figures of their own, on the map and in battle | | |
 
 ## 1a Fight rules
 

@@ -646,6 +646,18 @@ You picked these too. These are the choices underneath.
 | Hexer, Sniper and Valkyrie looked odd when picked | We turned the order of three pictures around | Their artists drew them the other way round than the class whose steps they take | Easy, in `tables/looks.toml` |
 | Which figure does someone show with a first class and no second? | The original's for that class | The new look comes with the second | Easy |
 
+## Figures in battle (version 1.1)
+
+The pictures are all picked. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| A Wyvern Lord with a sword? | The original's Wyvern Lord | The picked one was only drawn with a lance | Pick another figure, or have one drawn |
+| Someone without a weapon, whose artist drew no such pose? | They stand as if they held one | Better than an empty place | Easy |
+| Capes that wave while waiting | They hold still | The game has one order for it, made for its own capes | Some work |
+| The Warrior and the Ranger who are men | New in battle, the original's on the map | Nothing better was found for the map | Easy, once there is a picture |
+| What do rivals wear? | Red, in the classes that look new on both sides. We chose the reds | The artists drew one set of colors | Easy, in `tables/looks.toml` |
+
 ## The title and the opening menu (version 1.1)
 
 You said "Menu and arenas are good". These are the choices underneath.

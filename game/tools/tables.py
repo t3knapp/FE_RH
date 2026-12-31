@@ -10,7 +10,8 @@ Every file can hold any of these, and a name may be used only once over all file
     [face.name]          a portrait that isn't ours, see faces.py. of = "name" says whose it is if they are called
                                            otherwise, like = 0x02 which of the original's is used without it,
                                            trim = true that colors may be joined if there are too many
-    [look.Class]         the figures that a class wears on the map, see looks.toml and figures.py
+    [look.Class]         the figures that a class wears on the map and in battle, see looks.toml, figures.py and
+                                           animations.py
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours.
                                            docs/arena/ITEMS.md says which slots are taken. Also look = "AXE_IRON",
                                            whose battle look it borrows, bonus = { def = 2 } while it is in hand, and
