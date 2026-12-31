@@ -196,11 +196,11 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B139:** What is changed in Options from the menu holds in the next run and after switching off.
 - **B140:** The name on the title is a drawing of its own, made from one line of text. Another name changes that one file and nothing else.
 - **B141:** Credits opens a screen that says for each thing we use what it is and who made it, and no more. It is as long as it has to be, and Up and Down move through all of it. Everything on it fits its place.
-- **B142:** The screen shows what is in `game/credits.txt`, and everyone in that list is named in the readme's Credits too.
+- **B142:** The screen shows what is in `game/credits.txt`, and everyone in that list is named in the readme's Credits too, except the creator of this game, who is only named in the game.
 
 *B135 to B140: Tyler, 2026-12-31, said "Menu and arenas are good" to the playable drawing of both, and "Title screen no gambler, just the options". The question before a run ends was in that drawing. The rest is Claude's proposal.*
 
-*B141 and B142: Tyler, 2026-12-31, "In the main menu of the game, we have a section at the bottom called credits, and clicking opens a screen with all assets used and credited correctly", and "Keep it brief, asset and who it was made by". One list for the screen and the readme is Claude's proposal.*
+*B141 and B142: Tyler, 2026-12-31, "In the main menu of the game, we have a section at the bottom called credits, and clicking opens a screen with all assets used and credited correctly", and "Keep it brief, asset and who it was made by". On the creator: "Sure, you can put tilernap as the creator." One list for the screen and the readme is Claude's proposal.*
 
 **In a fight**
 

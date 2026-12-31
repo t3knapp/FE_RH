@@ -59,7 +59,8 @@ def read(path: Path) -> list[Line]:
 
 
 def makers(path: Path) -> list[str]:
-    return sorted({name for _, names in entries(path) for name in names})
+    """Everyone the readme has to name. The creator of this game is only named in the game"""
+    return sorted({name for what, names in entries(path) if what != "Creator" for name in names})
 
 
 def code(path: Path) -> str:
