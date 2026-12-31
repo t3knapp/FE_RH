@@ -16,6 +16,7 @@ from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
 from typing import NamedTuple
+from zipfile import Path as ZipPath
 
 Rows = list[list[int]]  # of color numbers. 0 is see-through
 Color = tuple[int, int, int]
@@ -83,20 +84,22 @@ def lay_over(face: Rows, part: Rows, colors: dict[int, int]) -> Part:
     return Part(first, top, rows)
 
 
-def read_png(path: Path) -> list[list[Color | None]]:
-    """What each dot looks like, or None if it is clear. https://www.w3.org/TR/png-3/"""
+def read_png(path: Path | ZipPath, wanted: tuple[int, int] | None = SHEET) -> list[list[Color | None]]:
+    """What each dot looks like, or None if it is clear. None: any size. https://www.w3.org/TR/png-3/"""
     data = path.read_bytes()
     if not data.startswith(SIGNATURE):
         raise SystemExit(f"{path} is not a PNG picture")
     chunks: dict[bytes, bytes] = {}
     at = len(SIGNATURE)
-    while at < len(data):
+    while b"IEND" not in chunks:  # some have a loose byte behind it
         size, name = struct.unpack_from(">I4s", data, at)
         chunks[name] = chunks.get(name, b"") + data[at + 8 : at + 8 + size]
         at += size + 12
     wide, high, bits, kind, _, _, laced = struct.unpack(">IIBBBBB", chunks[b"IHDR"])
-    if (wide, high) != SHEET or kind not in CHANNELS or (kind != 3 and bits != 8) or laced:
-        raise SystemExit(f"{path}: it needs {SHEET[0]} by {SHEET[1]} dots in color, and no interlacing")
+    if (wide, high) != (wanted or (wide, high)):
+        raise SystemExit(f"{path}: it needs {wanted} dots")
+    if kind not in CHANNELS or (kind != 3 and bits != 8) or laced:
+        raise SystemExit(f"{path}: it needs color, and no interlacing")
     step = CHANNELS[kind]
     packed, length = zlib.decompress(chunks[b"IDAT"]), (wide * bits * step + 7) // 8
     lines, above = [], bytes(length)

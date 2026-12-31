@@ -6,6 +6,7 @@ import struct
 import sys
 import tempfile
 import unittest
+import zipfile
 import zlib
 from itertools import product
 from pathlib import Path
@@ -15,6 +16,7 @@ from game import HERE
 sys.path.insert(0, str(HERE / "tools"))
 import credits  # noqa: E402
 import faces  # noqa: E402
+import figures  # noqa: E402
 import hooks  # noqa: E402
 import pictures  # noqa: E402
 import portraits  # noqa: E402
@@ -372,6 +374,73 @@ class Portraits(unittest.TestCase):
         path = Path(folder.name) / "someone.png"
         path.write_bytes(data)
         return path
+
+
+class Figures(unittest.TestCase):
+    COLORS = tuple((i * 16, 255 - i * 16, 128) for i in range(16))  # as the game has them for one side
+
+    def art(self, wide: int, high: int, walk: int = 480, color: int = 5) -> tuple[Path, list[list[int]]]:
+        """A folder with one figure, and which color each dot of it has"""
+        dice = random.Random(wide * high)
+        stand = [[dice.randrange(16) for _ in range(wide)] for _ in range(high)]
+        stand[0][0] = 0
+        steps = [[color] * 32 for _ in range(walk)]
+        steps[0][0] = 0
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (folder / "map").mkdir()
+        with zipfile.ZipFile(folder / "map/figures.zip", "w") as art:
+            for kind, rows in (("stand", stand), ("walk", steps)):
+                art.writestr(f"trapper_man_{kind}.png", full_png([[self.COLORS[dot] for dot in row] for row in rows]))
+        return folder, stand
+
+    def own(self) -> list[int]:
+        return [portraits.screen_color(*color) for color in self.COLORS]
+
+    TABLES = {"look": {"Trapper": {"always": True}}, "class": {"Trapper": {"slot": 13}, "Blade": {"slot": 19}}}
+
+    def test_b130_a_figure_is_cut_into_the_games_tiles(self) -> None:
+        for size, shape in (((16, 48), 0), ((16, 96), 1), ((32, 96), 2)):
+            with self.subTest(size):
+                folder, stand = self.art(*size)
+                found = figures.read(self.TABLES, folder)
+                self.assertEqual([figure.name for figure in found], ["trapper_man"], "a woman's is missing")
+                made = figures.standing(found[0], self.own())
+                self.assertEqual((made.shape, made.tiles), (shape, faces.tiles(stand)))
+
+    def test_b130_someone_walking_has_room_for_every_step(self) -> None:
+        for high in (480, 488):
+            folder, _ = self.art(16, 48, walk=high)
+            tiles = figures.walking(figures.read(self.TABLES, folder)[0], self.own())
+            self.assertEqual(len(tiles), 32 * 256, "the original has 240 pieces of 32 bytes, and at most 5 more")
+            self.assertEqual(tiles[32:64], bytes([0x55] * 32))
+
+    def test_b131_a_picture_drawn_the_other_way_round_is_turned(self) -> None:
+        """Three pictures of someone who was picked close the sheet. Some artists begin with the last of them"""
+        folder, _ = self.art(16, 48)
+        steps = [[1 + row // 32 % 15] * 32 for row in range(480)]
+        with zipfile.ZipFile(folder / "map/figures.zip", "a") as art:
+            for kind, rows in (("stand", steps[:48]), ("walk", steps)):
+                art.writestr(f"trapper_woman_{kind}.png", full_png([[self.COLORS[dot] for dot in row] for row in rows]))
+        turned = {**self.TABLES, "look": {"Trapper": {"always": True, "last_first": True}}}
+        plain, other = (figures.walking(figures.read(t, folder)[1], self.own()) for t in (self.TABLES, turned))
+        block = 16 * 32
+        first = 12 * block
+        self.assertEqual(plain[:first], other[:first], "walking stays as it is")
+        picked = [plain[first + i * block : first + (i + 1) * block] for i in range(3)]
+        self.assertEqual(len(set(picked)), 3)
+        self.assertEqual(other[first : first + 3 * block], b"".join(reversed(picked)))
+        self.assertEqual(plain[first + 3 * block :], other[first + 3 * block :])
+
+    def test_b130_a_picture_that_does_not_fit_is_refused(self) -> None:
+        folder, _ = self.art(24, 48)
+        with self.assertRaisesRegex(SystemExit, "trapper_man_stand"):
+            figures.standing(figures.read(self.TABLES, folder)[0], self.own())
+        folder, _ = self.art(16, 48)
+        with self.assertRaisesRegex(SystemExit, "color"):
+            figures.standing(figures.read(self.TABLES, folder)[0], self.own()[:4] * 4)
+
+    def test_b134_without_a_folder_there_are_none(self) -> None:
+        self.assertEqual(figures.read(self.TABLES, None), [])
 
 
 if __name__ == "__main__":

@@ -24,6 +24,7 @@ void House_SayName(int house); /* on a page */
 
 /* The noble's own face, as the player chose it for this run. 0 in the fixed fights */
 int Noble_Face(void);
+bool Noble_IsWoman(void);
 
 /* recruit.c. Someone goes and nobody comes, which only a Warlord wants. */
 void Recruit_LetGo(ProcPtr parent);

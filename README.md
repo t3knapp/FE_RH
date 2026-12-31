@@ -49,6 +49,7 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 - [The Sacred Stones decompilation](https://github.com/FireEmblemUniverse/fireemblem8u) by the Fire Emblem Universe community, which the code is written against
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
 - The portraits are from the [community's free collection](https://github.com/Klokinator/FE-Repo), by Alusq, amema003, AtelierLabs, BoneManSeth, CapibaraInSpace, Citrus, claire45, Crusticus, Cygnus, darkjaden, Dave, Eden, Epicer, Fatman, Garytop, Hatsuru, Its_Just_Jay, JiroPaiPai, Kanna, LaurentLacroix, Lenh, Levin, Lonkfromcalifornia, Lord-of-Admirals, MeatofJustice, Melia, Mexicancactus2911, monk-han, Nickt, Peerless, RandomWizard, SaintRubenio, Smokeyguy77, VelvetKitsune, Wasdye, Wasspix2, XVI, Zeldacrafter, ZessDynamite and ZoramineFae. [Who made which](docs/ART.md#from-the-community-so-far)
+- The new figures on the map are from the same collection, by ArcherBias, blood, Bowgun, darkjaden, DerTheVaporeon, FEGirls, flasuban, Hypergammaspaces, L95, Leo_Link, NYZgamer3, Nuramon, Pikmin, Pushwall, Rasdel, SkidMarc25, Stormblight, StreetHero, TAS20xx, Teraspark, The_Big_Dededester, UltraFenix and VelvetKitsune, and four whose artist the collection lists as Unknown. [Who made which](docs/ART.md#figures-on-the-map)
 - The title's letters are [Cinzel](https://github.com/NDISCOVER/Cinzel) by The Cinzel Project
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
