@@ -21,3 +21,9 @@ Step 3 of three from the plan for the looks: faces, then figures on the map, the
 ## What is next
 
 - The gold look for the one legend, which has its own piece.
+
+## Joined with the gold legends
+
+- Every figure a legend can have in battle was looked at, a man and a woman, before and after the second class. All picked ones turned gold as they were.
+- Three worn before the second class did not: Sage and Bishop as a woman, Valkyrie as a man. They have rows in `legend_colors.c` now, and a test goes through all of them.
+- The test of the Necromancer's cloak now uses a legend without a second class, since only the original's figure has that cloak. The decision was made to change it.

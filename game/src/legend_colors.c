@@ -362,5 +362,27 @@ CONST_DATA struct GoldLook gGoldLooks[] = {
         },
     },
 
+    /* Worn until the second class: the original's women who have other colors than the men, and the picked man for a
+       class that the original only draws as a woman */
+    {
+        JOB_SAGE,
+        {
+            { RGB(13, 29, 31), BRIGHT }, { RGB(11, 17, 31), GOLD }, { RGB(5, 5, 22), BRONZE },
+        },
+    },
+    {
+        JOB_BISHOP,
+        {
+            { RGB(17, 29, 30), PALE }, { RGB(11, 17, 31), BRIGHT }, { RGB(6, 11, 25), GOLD },
+            { RGB(4, 4, 17), BRONZE },
+        },
+    },
+    {
+        JOB_VALKYRIE,
+        {
+            { RGB(11, 22, 30), BRIGHT }, { RGB(4, 12, 29), GOLD }, { RGB(4, 5, 21), BRONZE },
+        },
+    },
+
     { 0 },
 };
