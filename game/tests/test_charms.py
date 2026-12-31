@@ -246,7 +246,8 @@ class Hopping(Bout):
                 wait(1)
                 if hop := fight.find_proc("sHopSteps"):
                     unit, mover = fight.u32(hop + 0x2C), fight.u32(hop + 0x30)
-                    walkers.add((unit, fight.u32(mover + 0x2C)))
+                    if mover >> 24 == 2:  # until then nobody walks yet, and the place holds something old
+                        walkers.add((unit, fight.u32(mover + 0x2C)))
 
         with mock.patch.object(fight, "wait", watch):
             fight.pass_turn("hit", "miss")
