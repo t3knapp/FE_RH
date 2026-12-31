@@ -389,17 +389,17 @@ class Widow(PatronTest):
         game.settle()
 
     def test_b47_she_stays_away_where_nobody_could_be_spared(self) -> None:
-        game = self.start("ROAD", 2, BIG)
+        game = self.start("ROAD", 5, BIG)
         game.wait(60)
         game.write(game.place("gRecord"), struct.pack("<I", 9))  # other bosses than those of a first run
-        met = {"BEAST_PIT": 0, "COLLECTOR": 0}
+        met = {"BEAST_PIT": 0, "FAVORITE": 0}
         for seed in SEEDS:
-            widow = game.comes(seed, 2, BIG) == "WIDOW"
-            game.call("Road_StopAt", SCRAP, 1, BIG)
+            widow = game.comes(seed, 5, BIG) == "WIDOW"
+            game.call("Road_StopAt", SCRAP, 2, BIG)
             boss = BOSSES[game.read(SCRAP + 4, 1)[0]]
             met[boss] += widow
         self.assertEqual(met["BEAST_PIT"], 0)
-        self.assertGreater(met["COLLECTOR"], 0)
+        self.assertGreater(met["FAVORITE"], 0)
 
 
 class Physician(PatronTest):

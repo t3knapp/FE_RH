@@ -11,8 +11,9 @@ It builds a copy of the hack with pilot.c in it, in build/measure, so the hack i
 player weighs attacks by the game's own sums, sets rivals up, keeps out of reach, drinks, heals and buys encores. It
 pushes nothing over, sets no traps and casts no tricks, so a person who does should win more.
 
-The second command changes the rivals who stand beside the boss, or with "boss" before the numbers the boss alone, in
-memory only. Every variant has the same teams and the same dice, so differences are the numbers'.
+The second command changes the rivals who stand beside the boss, or with "boss" before the numbers the boss alone,
+or with "all" everyone, in memory only. Every variant has the same teams and the same dice, so differences are the
+numbers'.
 """
 
 import json
@@ -568,13 +569,13 @@ def big_bout(job: tuple[int, int, tuple[str, ...]]) -> dict[str, object]:
 
 
 def change(game: Pilot, variant: tuple[str, ...]) -> None:
-    whom = "boss" if variant and variant[0] == "boss" else "others"
-    numbers = [int(n) for n in variant if n != "boss"]
+    whom = variant[0] if variant and variant[0] in ("boss", "all") else "others"
+    numbers = [int(n) for n in variant if n not in ("boss", "all")]
     if not numbers:
         return
     health, attack, speed, defense = numbers
     for unit in game.units("red"):
-        if (unit.person == constant("PID_COLLECTOR")) != (whom == "boss"):
+        if whom != "all" and (unit.person == constant("PID_COLLECTOR")) != (whom == "boss"):
             continue
         might = game.read(symbol("gItemData") + unit.items[0][0] * 36 + 0x15, 1)[0]
         power, skill, fast, sturdy, resists = unit.stats

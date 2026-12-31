@@ -16,7 +16,7 @@ STAGES = {
     "FAVORITE": "BIG_STAGE",
     "OLD_CHAMPION": "MEMORY_LANE",
 }
-MAY_BE = ({"COLLECTOR", "BEAST_PIT"}, {"COLLECTOR", "TWINS", "FAVORITE"}, {"TWINS", "FAVORITE"})
+MAY_BE = ({"COLLECTOR"}, {"FAVORITE", "BEAST_PIT"}, {"TWINS"})  # from easy to hard: TRAINING_AND_BOSSES.md
 SCRATCH = 0x0203FE00
 CHAMPION_STATS = (44, 14, 18, 20, 9, 6)
 CHAMPION_ITEMS = [0x03, 0x01]
@@ -63,8 +63,8 @@ class Dealt(RunTest):
 
     def test_b73_the_very_first_run_is_fixed(self) -> None:
         for seed in (1, 2, 3, 4):
-            self.assertEqual(self.deal(seed, runs=1), ("COLLECTOR", "TWINS", "FAVORITE"))
-            self.assertEqual(self.deal(seed, runs=1, house="WARLORD"), ("COLLECTOR", "FAVORITE", "TWINS"))
+            for house in ("", "WARLORD"):
+                self.assertEqual(self.deal(seed, runs=1, house=house), ("COLLECTOR", "FAVORITE", "TWINS"))
 
     def test_b73_a_warlord_never_meets_the_twins_in_the_second(self) -> None:
         for seed in range(1, 31):
@@ -98,7 +98,7 @@ class OnTheMap(RunTest):
                 self.assertEqual(self.shown(game, boss.lower())[0], f"BOSS_{boss}")
 
     def test_b73_the_first_run_as_it_is_drawn(self) -> None:
-        for won, boss in ((3, "TWINS"), (6, "FAVORITE")):
+        for won, boss in ((3, "FAVORITE"), (6, "TWINS")):
             game = self.begin(step="ROAD", won=won)
             self.assertEqual(self.shown(game, boss.lower()), [f"BOSS_{boss}", f"BOSS_{boss}_RULE"])
 
@@ -117,14 +117,14 @@ class TheirTeams(RunTest):
         raise AssertionError(f"never came to {wanted}")
 
     def test_b76_two_twins_and_nobody_else(self) -> None:
-        for won in (5, 8):
+        for won in (8,):
             game = self.meet(won, 9, "HALL_OF_MIRRORS")
             people = [u.person for u in game.units("red")]
             self.assertEqual(people, [constant("PID_CASTOR"), constant("PID_POL")])
             game.screenshot(f"twins_after_{won}")
 
     def test_b77_the_favorite_and_three_ordinary_fighters(self) -> None:
-        for won in (5, 8):
+        for won in (5,):
             game = self.meet(won, 9, "BIG_STAGE")
             people = [u.person for u in game.units("red")]
             self.assertEqual(people[0], constant("PID_FAVORITE"))
@@ -132,7 +132,7 @@ class TheirTeams(RunTest):
             self.assertNotIn(constant("PID_CAPTAIN"), people)
 
     def test_b75_six_beasts_but_two_at_first(self) -> None:
-        game = self.meet(2, 9, "BUTCHERS_YARD")
+        game = self.meet(5, 9, "BUTCHERS_YARD")
         self.assertEqual(len(list(game.units("red"))), 2)
         for unit in game.units("red"):
             game.write(game.place("gFighters") + (unit.slot - 0x81 + 10) * 16 + 4, b"\x63")

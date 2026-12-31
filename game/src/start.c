@@ -1,12 +1,14 @@
-/* From the title straight to the sand. A suspended fight goes on where it was, unless Select is held. */
+/* From the title or its menu (menu.c) into a run: a new one, or the one that was switched off. */
 
 #include "hall.h"
 #include "houses.h"
+#include "menu.h"
 #include "options.h"
 #include "pasts.h"
 #include "run.h"
 #include "unlocks.h"
 #include "bm.h"
+#include "bmio.h"
 #include "bmitem.h"
 #include "bmsave.h"
 #include "gamecontrol.h"
@@ -83,34 +85,57 @@ static void NewRun(void)
         Run_Save(); /* so that switching off on the first screen comes back to the same run */
 }
 
-void Start_FromTitle(ProcPtr proc)
+bool Start_HasRun(void)
+{
+    return IsValidSuspendSave(SAVE_ID_SUSPEND);
+}
+
+/* The day, or the arena if there is none */
+static void Begin(ProcPtr gameControl)
+{
+    Proc_Goto(gameControl, LGAMECTRL_EXEC_BM_EXT);
+
+    if (gRun.step != STEP_NONE)
+        Day_Start(gameControl); /* the arena waits for it */
+}
+
+void Start_Continue(ProcPtr gameControl)
+{
+    ReadSuspendSave(SAVE_ID_SUSPEND);
+    Options_Bring(); /* they may have changed after it was saved */
+
+    if (gRun.step == STEP_NONE || gRun.step == STEP_FIGHT)
+        Proc_Goto(gameControl, LGAMECTRL_RESUME);
+    else
+        Begin(gameControl);
+}
+
+void Start_NewRun(ProcPtr gameControl)
+{
+    Trials_GiveUp();
+    NewRun();
+    Begin(gameControl);
+}
+
+/* The title is gone. With Select held a new run begins at once, without the menu. */
+void Start_FromTitle(ProcPtr gameControl)
 {
     gBmSt.lock = 0; /* a lost fight leaves this set, and the next one would never start */
     Record_Load();
     Hall_FindChampion();
     Unlock_CatchUp();
 
-    if (IsValidSuspendSave(SAVE_ID_SUSPEND) && !(gKeyStatusPtr->heldKeys & SELECT_BUTTON))
+    if (gKeyStatusPtr->heldKeys & SELECT_BUTTON)
     {
-        ReadSuspendSave(SAVE_ID_SUSPEND);
-        Options_Bring(); /* they may have changed after it was saved */
-
-        if (gRun.step == STEP_NONE || gRun.step == STEP_FIGHT)
-        {
-            Proc_Goto(proc, LGAMECTRL_RESUME);
-            return;
-        }
-    }
-    else
-    {
-        Trials_GiveUp();
-        NewRun();
+        Start_NewRun(gameControl);
+        return;
     }
 
-    Proc_Goto(proc, LGAMECTRL_EXEC_BM_EXT);
-
-    if (gRun.step != STEP_NONE)
-        Day_Start(proc); /* the arena waits for it */
+    /* No run is on, but the last one may still be in memory */
+    CpuFill16(0, run_start, run_end - run_start);
+    InitPlayConfig(0, 0);
+    Options_Bring();
+    Menu_Open(gameControl);
 }
 
 /* The original story and its world map would come first otherwise. */

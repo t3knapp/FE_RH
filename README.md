@@ -45,9 +45,11 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 
 ## Credits
 
+- Fire Emblem: The Sacred Stones by Nintendo and Intelligent Systems, the original game
 - [The Sacred Stones decompilation](https://github.com/FireEmblemUniverse/fireemblem8u) by the Fire Emblem Universe community, which the code is written against
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
 - The portraits are from the [community's free collection](https://github.com/Klokinator/FE-Repo), by Alusq, amema003, AtelierLabs, BoneManSeth, CapibaraInSpace, Citrus, claire45, Crusticus, Cygnus, darkjaden, Dave, Eden, Epicer, Fatman, Garytop, Hatsuru, Its_Just_Jay, JiroPaiPai, Kanna, LaurentLacroix, Lenh, Levin, Lonkfromcalifornia, Lord-of-Admirals, MeatofJustice, Melia, Mexicancactus2911, monk-han, Nickt, Peerless, RandomWizard, SaintRubenio, Smokeyguy77, VelvetKitsune, Wasdye, Wasspix2, XVI, Zeldacrafter, ZessDynamite and ZoramineFae. [Who made which](docs/ART.md#from-the-community-so-far)
+- The title's letters are [Cinzel](https://github.com/NDISCOVER/Cinzel) by The Cinzel Project
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
 Developed with assistance from Claude Opus 5.6 and Claude Fable 5.2.

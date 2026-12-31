@@ -10,7 +10,7 @@ target-version = "py311"
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.ruff.lint.isort]
-known-local-folder = ["arenas", "compiler", "faces", "game", "hooks", "pictures", "portraits", "rom", "tables", "words"]
+known-local-folder = ["arenas", "compiler", "credits", "faces", "game", "hooks", "pictures", "portraits", "rom", "scenes", "sprites", "tables", "words"]
 
 [tool.mypy]
 files = ["game/build.py", "game/check.py", "game/tools", "game/tests"]

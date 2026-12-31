@@ -1,4 +1,4 @@
-"""Classes picked at levels 3 and 6, and the legend after the second boss, in the real game: B22, B23, B24, B57 and
+"""Classes picked at levels 4 and 6, and the legend after the second boss, in the real game: B22, B23, B24, B57 and
 B60, and recruits who have picked."""
 
 import json
@@ -69,7 +69,7 @@ class FirstClass(Growing):
             for first in classes:
                 with self.subTest(start=start, first=first), Rest.at("REST") as game:
                     wait_page(game)
-                    self.make(game, "kesh", 3, start)
+                    self.make(game, "kesh", 4, start)
                     before = self.numbers(game, "kesh")
                     seen = self.next_day(game)
                     self.assertIn("Pick a class", seen.title)
@@ -83,14 +83,48 @@ class FirstClass(Growing):
                     for kind in CLASSES[first]["weapons"]:
                         self.assertGreater(ranks[KINDS.index(kind)], 0, kind)
 
-    def test_b22_nobody_picks_before_level_3(self) -> None:
-        game = self.rest()
+    def test_b22_nobody_picks_before_level_4(self) -> None:
+        game = self.rest(won=2)
+        self.make(game, "kesh", 3, "Blade")
         self.assertNotIn("class", self.next_day(game).title)
 
-    def test_b22_the_level_after_a_fight_leads_straight_to_the_pick(self) -> None:
+    def test_b22_a_lesson_brings_the_class_before_the_first_boss_and_nothing_else_does(self) -> None:
+        for won, taught in ((1, True), (2, True), (2, False)):
+            with self.subTest(won=won, taught=taught):
+                game = self.rest(won=won)
+                for who in PLACES:
+                    game.write(game.unit_address(who) + LEVEL, bytes([won + 1]))
+                if taught:
+                    pick(game, "Train")
+                    wait_page(game, "Who gets a lesson")
+                    pick(game, "Kesh")
+                    game.wait(20)
+                    seen = wait_page(game)
+                    while "class" not in seen.title and "shop" not in seen.title:
+                        game.press("A", 40)
+                        seen = wait_page(game)
+                else:
+                    seen = self.next_day(game)
+                level = game.read(game.unit_address("kesh") + LEVEL, 1)[0]
+                self.assertEqual(level, won + 1 + taught)
+                self.assertEqual("Pick a class for Kesh" in seen.title, taught and won == 2, seen.title)
+
+    def test_b22_whoever_had_a_lesson_after_the_first_bout_picks_after_the_second(self) -> None:
         game = self.rest("LEVEL", won=2)
-        for who in PLACES:
+        self.make(game, "kesh", 4, "Blade")
+        for who in ("lord", "orsa"):
             game.write(game.unit_address(who) + LEVEL, b"\3")
+        game.press("A", 40)
+        self.assertEqual(wait_page(game).title, "Pick a class for Kesh")
+        pick(game, "Hero")
+        wait_page(game, "Before")
+        game.press("A", 40)
+        self.assertNotIn("class", wait_page(game).title)
+
+    def test_b22_the_level_after_a_fight_leads_straight_to_the_pick(self) -> None:
+        game = self.rest("LEVEL", won=3)
+        for who in PLACES:
+            game.write(game.unit_address(who) + LEVEL, b"\4")
         game.press("A", 40)
         titles = []
         for _ in range(6):
@@ -102,12 +136,12 @@ class FirstClass(Growing):
 
     def test_b22_the_noble_grows_along_the_path_of_their_weapon(self) -> None:
         game = self.rest()
-        game.write(game.unit_address("lord") + LEVEL, b"\3")
+        game.write(game.unit_address("lord") + LEVEL, b"\4")
         self.assertEqual([row.strip() for row in self.next_day(game).rows], PATHS["Blade"])
 
     def test_b22_there_is_no_way_past_the_pick_and_switching_off_brings_it_back(self) -> None:
         game = self.rest()
-        self.make(game, "kesh", 3, "Blade")
+        self.make(game, "kesh", 4, "Blade")
         self.next_day(game)
         game.press("B", 20)
         self.assertIn("Pick a class", wait_page(game).title)
@@ -251,7 +285,7 @@ class Legends(Growing):
 class BeforeAndAfter(Growing):
     def test_b60_old_and_new_numbers_stand_side_by_side(self) -> None:
         game = self.rest()
-        self.make(game, "kesh", 3, "Blade")
+        self.make(game, "kesh", 4, "Blade")
         old = self.numbers(game, "kesh")
         self.next_day(game)
         pick(game, "Swordmaster")
@@ -267,7 +301,7 @@ class BeforeAndAfter(Growing):
 class Ahead(Growing):
     def test_b24_exp_and_the_classes_ahead_can_be_read_between_fights(self) -> None:
         game = self.rest()
-        self.make(game, "kesh", 2, "Blade")
+        self.make(game, "kesh", 3, "Blade")
         game.write(game.unit_address("kesh") + EXP, bytes([40]))
         self.make(game, "orsa", 4, "Crusher", "Hero")
         game.press("S", 20)
@@ -356,13 +390,15 @@ class Recruits(Growing):
         mate = game.read(game.place("gRun") + MATES + (slot - 1) * MATE, MATE)
         return unit.job, mate[START], mate[SECOND]
 
-    def test_after_fight_1_they_have_no_class_of_their_own_yet(self) -> None:
-        now, start, second = self.classes(*self.recruit(1))
-        self.assertEqual((now, second), (start, 0))
+    def test_b22_before_the_first_boss_they_have_no_class_of_their_own_yet(self) -> None:
+        for won in (1, 2):
+            with self.subTest(won=won):
+                now, start, second = self.classes(*self.recruit(won))
+                self.assertEqual((now, second), (start, 0))
 
-    def test_from_fight_2_on_they_have_a_first_class_and_from_5_on_two(self) -> None:
+    def test_b22_from_fight_3_on_they_have_a_first_class_and_from_5_on_two(self) -> None:
         by_job = {job(name): name for name in CLASSES}
-        for won in (2, 4, 5, 7, 8):
+        for won in (3, 4, 5, 7, 8):
             with self.subTest(won=won):
                 game, slot = self.recruit(won)
                 now, start, second = self.classes(game, slot)

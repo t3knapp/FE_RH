@@ -260,7 +260,8 @@ class NineBouts(unittest.TestCase):
         self.assertEqual(too_long(game), [])
         for _ in range(60):
             game.press("A", 10)
-            if game.step == "HOUSE" and page(game):
+            if game.step == "HOUSE":  # through the title and its menu
+                wait_page(game)
                 break
         self.assertEqual((game.step, game.won, game.coins, game.things()), ("HOUSE", 0, 0, {}), "and the next begins")
 

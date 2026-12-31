@@ -468,7 +468,7 @@ class Recruits(Unlocks):
             mate = self.game.read(self.game.place("gRun") + MATES + place * MATE, MATE)
             self.assertEqual(tuple(mate[2:4]), VESPER.epithets)
             unit = list(self.game.units("blue"))[place]
-            self.assertEqual((mate[8], unit.job), (VESPER.first, VESPER.job))
+            self.assertEqual((mate[8], unit.job), (VESPER.first, VESPER.first), "no class before the first boss")
             return
         raise AssertionError(f"never turned up in {seeds}")
 

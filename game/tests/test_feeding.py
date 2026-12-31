@@ -270,8 +270,8 @@ class Growing(Keeper):
             *(b - a for a, b in zip(self.before.stats, now.stats, strict=True)),
         )
 
-    def test_b65_a_form_at_level_3_from_the_last_three_foods(self) -> None:
-        seen = self.grown(3, belly=("LEECH", "SPITTER", "FRENZIED"))
+    def test_b65_a_form_at_level_4_from_the_last_three_foods(self) -> None:
+        seen = self.grown(4, belly=("LEECH", "SPITTER", "FRENZIED"))
         self.assertEqual([row.strip() for row in seen.rows], ["Leech", "Spitter", "Frenzied"])
         self.game.screenshot("first_form")
         pick(self.game, "Spitter")
@@ -281,10 +281,10 @@ class Growing(Keeper):
         self.assertEqual(kind_of(self.game.unit(self.who(self.hound)).job), "Hound")
 
     def test_b65_brute_if_it_ate_nothing(self) -> None:
-        self.assertEqual([row.strip() for row in self.grown(3).rows], ["Brute"])
+        self.assertEqual([row.strip() for row in self.grown(4).rows], ["Brute"])
 
-    def test_b65_nothing_before_level_3(self) -> None:
-        self.assertNotIn("form", self.grown(2, belly=("LEECH",)).title)
+    def test_b65_nothing_before_level_4(self) -> None:
+        self.assertNotIn("form", self.grown(3, belly=("LEECH",)).title)
 
     def test_b65_another_at_level_6_and_a_bigger_beast(self) -> None:
         seen = self.grown(6, belly=("LEECH", "SPITTER", "FRENZIED"), forms=("SPITTER",))

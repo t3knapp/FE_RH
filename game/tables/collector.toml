@@ -12,56 +12,10 @@ class = "General" # the one figure that swings sword, lance and axe
 captain = true
 
 [tile.case]
-on = "sand"
-draw = ["case"]
 terrain = "WALL_REGULAR"
 
 [tile.case_full]
-on = "sand"
-draw = ["case", "trophy"]
 terrain = "WALL_REGULAR"
-
-[drawing.case]
-colors = { o = "303848", g = "88b8d0", w = "e8f0f8", b = "785028", d = "503018" }
-rows = """
-.oooooooooooooo.
-.owwwwwwwwwwwwo.
-.owggggggggggwo.
-.owgwgggggggggo.
-.owwggggggggggo.
-.owgggggggggggo.
-.owgggggggggggo.
-.owgggggggggggo.
-.owggggggggggwo.
-.owgggggggggwgo.
-.owggggggggwggo.
-.oooooooooooooo.
-.obbbbbbbbbbbbo.
-.obddddddddddbo.
-.obbbbbbbbbbbbo.
-.oooooooooooooo.
-"""
-
-[drawing.trophy]
-colors = { o = "303848", w = "e8f0f8", y = "f8d038", s = "785028" }
-rows = """
-................
-................
-.......ow.......
-.......ow.......
-.......ow.......
-.......ow.......
-.......ow.......
-.......ow.......
-.....yyyyyy.....
-.......ss.......
-.......yy.......
-................
-................
-................
-................
-................
-"""
 
 # For tests, and to try the boss alone
 [fight.collector]
