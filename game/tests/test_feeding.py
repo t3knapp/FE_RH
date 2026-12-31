@@ -12,7 +12,6 @@ from game import HOUSES, TITLE, Game, constant, symbol
 
 SWORD, LANCE, AXE = 0x03, 0x16, 0x20
 LEVEL = 8  # in struct Unit
-EPITHETS = 2  # in struct Mate
 
 
 class Day(Rest, Fight):
@@ -307,7 +306,7 @@ class Growing(Keeper):
         game.write(noble + LEVEL, bytes([7]))
         game.write(noble + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_HERO") - 1)))
         game.write(mate(game, "lord") + 8, bytes([constant("JOB_BLADE"), constant("JOB_ASSASSIN")]))
-        for beast in [unit.slot for unit in game.units("blue")][1:]:
+        for beast in (hound, self.who(self.spider)):
             game.write(game.unit_address(beast) + LEVEL, bytes([7]))
             feed(game, beast, forms=("LEECH", "BRUTE"))
         self.before = game.unit(hound)

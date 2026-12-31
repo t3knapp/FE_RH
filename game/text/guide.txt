@@ -436,8 +436,7 @@ And none in the bout after that.
 Two each
 
 ## RULE_NAMES_2_ABOUT
-Nobody gets a third. A legend
-needs both.
+Nobody gets a third.
 
 ## RULE_NAMES_3
 The deeds
@@ -467,11 +466,11 @@ The power of a second class. Four
 of them are smaller that way.
 
 ## RULE_GROWTH_3
-Level 9
+The legend
 
 ## RULE_GROWTH_3_ABOUT
-With two names, one of the two
-powers becomes a legend's.
+Beat the second boss, and one of
+yours becomes a legend.
 
 ## RULE_PATRONS
 Patrons

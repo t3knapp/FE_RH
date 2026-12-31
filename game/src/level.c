@@ -210,8 +210,6 @@ void Level_SayHealth(struct Unit * unit)
     SayNumber(unit->maxHP);
 }
 
-#define LEGEND_AT 88
-
 static void Level_About(int row)
 {
     struct Unit * unit = Team_Get(row);
@@ -224,14 +222,7 @@ static void Level_About(int row)
         SayGain(MSG_GEAR_OF, unit->maxHP, sGains[row].health);
     }
 
-    if (unit->level >= LEGEND_LEVEL && Class_Picks(unit, Team_Mate(unit)) == 2 && Epithet_Count(unit) < EPITHETS_MOST)
-    {
-        SayAt(LEGEND_AT); /* why there is no legend to pick */
-        Say(MSG_LEGEND_LACKS);
-        SayNumber(Epithet_Count(unit));
-        Say(MSG_LEGEND_LACKS_OF);
-    }
-    else if (unit->exp != 0)
+    if (unit->exp != 0)
     {
         Say(MSG_LEVEL_EXP);
         SayNumber(unit->exp);
