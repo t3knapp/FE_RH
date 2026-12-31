@@ -1,6 +1,6 @@
 """The Warlord, and choosing a house: B1 and B61. docs/arena/HOUSES.md has the numbers."""
 
-from resting import all_rows, go_to, pick, wait_page
+from resting import all_rows, go_past, go_to, pick, wait_page
 from test_run import MATE, RunTest
 
 from game import constant
@@ -72,6 +72,7 @@ class Choosing(House):
                 game = super().begin()
                 wait_page(game, "house")
                 pick(game, name)
+                go_past(game, "Who are")
                 seen = wait_page(game, "weapon")
                 self.assertEqual(self.field(HOUSE), house)
                 self.assertEqual(seen.count, 4)
@@ -83,7 +84,7 @@ class Choosing(House):
             game = super().begin(seed=7)
             wait_page(game, "house")
             pick(game, house)
-            for title in ("weapon", ""):
+            for title in ("Who are", "weapon", ""):
                 wait_page(game, title)
                 game.press("A", 6)
             self.wait_for("FIGHTERS")
@@ -102,7 +103,7 @@ class Choosing(House):
                     game = super().begin(seed=7)
                     wait_page(game, "house")
                     pick(game, house)
-                    for page in ("weapon", ""):
+                    for page in ("Who are", "weapon", ""):
                         wait_page(game, page)
                         game.press("A", 6)
                     self.wait_for("FIGHTERS")

@@ -196,6 +196,18 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B111 to B121 are decided: Tyler, 2026-12-31, picked "Build all of it" for the page with all his lessons and these rules.*
 
+**Faces and looks** ([where each picture comes from](ART.md))
+
+- **B128:** Every fighter, captain, boss and patron shows the face that was picked for them wherever the game shows a face. A captain has the same face as a rival and after joining you.
+- **B129:** After the house, the player chooses whether the noble is a man or a woman, and sees the face of each. Each house has two faces of its own. The choice survives switching off, and a save from an earlier version still loads.
+- **B130:** Trappers, Surgeons, Hexers and Enchanters have figures of their own on the map and in battle, on both sides, in that side's colors.
+- **B131:** Someone on the player's team who has a second class shows the picked figure of their first class, on the map, walking and in battle. A rival never does.
+- **B132:** A look changes pictures only. Hits, damage, range and movement stay the same.
+- **B133:** Every look works with every weapon its class can hold, near and far, for a hit, a miss, a critical and being hit, and without a weapon.
+- **B134:** A build without the folder of community pictures works as before, with the original's pictures.
+
+*B128 to B134 are decided: Tyler, 2026-12-31, picked "Build all three steps" for the plan with these rules, after picking each picture. The faces (B128, B129) come first, then the map, then battle.*
+
 **The title and the opening menu**
 
 - **B135:** The game opens on a title of its own, after the original's warning and its makers' names: the name of this game, the Colosseum at dusk, and "Press Start". It stays until the player presses something. The original's opening film, title and parade of classes never show.
@@ -374,7 +386,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M4: Builds** - B20 to B25, B49, B51, B57, B58, B60, B69, B93 to B99. Levels, classes, epithets, pasts, packs, Chants, charms, relics
 - **M5: A whole run** - B33, B46, B47, B55, B56, B59, B61 to B66, B75 to B77, B100. Nine bouts, team types and scratch teams, the five arenas and the boss stages, patrons, the houses finished by then, the way out
 - **M6: Progression** - B36 to B39, B42 to B45, B48, B71, B72, B78. Unlocks, the hall, returning champions, the Old Champion, quarters
-- **After version 1: Art** - B101 to B104 first, the crowd's moments
+- **After version 1: Art** - B101 to B104 first, the crowd's moments. Then B128 to B134, faces and looks
 - **M7: The rest** - more arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks

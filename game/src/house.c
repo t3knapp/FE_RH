@@ -80,6 +80,74 @@ void Start_House(ProcPtr proc)
     Page_Open(&sPageHouse, proc);
 }
 
+/* ---------------------------------------------------------------- the noble */
+
+enum
+{
+    NOBLE_WOMAN,
+    NOBLE_MAN,
+    NOBLES,
+};
+
+RUN_DATA static u8 sNoble = 0; /* NOBLE_. Only their looks */
+
+static CONST_DATA u16 sNobleFaces[][NOBLES] = {
+    [HOUSE_WARLORD - 1] = { FACE_WARLORD_WOMAN, FACE_WARLORD_MAN },
+    [HOUSE_BEASTMASTER - 1] = { FACE_BEASTMASTER_WOMAN, FACE_BEASTMASTER_MAN },
+    [HOUSE_STANDARD_BEARER - 1] = { FACE_BEARER_WOMAN, FACE_BEARER_MAN },
+    [HOUSE_CROWDPLEASER - 1] = { FACE_CROWDPLEASER_WOMAN, FACE_CROWDPLEASER_MAN },
+};
+
+int Noble_Face(void)
+{
+    return gRun.house != HOUSE_NONE ? sNobleFaces[gRun.house - 1][sNoble] : 0;
+}
+
+static int Noble_Count(void)
+{
+    return NOBLES;
+}
+
+static void Noble_Row(int row)
+{
+    Say(row == NOBLE_WOMAN ? MSG_NOBLE_WOMAN : MSG_NOBLE_MAN);
+}
+
+static void Noble_About(int row)
+{
+    House_SayName(gRun.house);
+    SayLine(1);
+    SayColor(TEXT_COLOR_SYSTEM_GRAY);
+    Say(MSG_NOBLE_LOOKS);
+}
+
+static int Noble_Large(int row)
+{
+    return sNobleFaces[gRun.house - 1][row];
+}
+
+static int Noble_Pick(ProcPtr proc, int row)
+{
+    sNoble = row;
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageNoble = {
+    .title = MSG_NOBLE_TITLE,
+    .count = Noble_Count,
+    .row = Noble_Row,
+    .about = Noble_About,
+    .large = Noble_Large,
+    .pick = Noble_Pick,
+    .back = Start_Back,
+};
+
+void Start_Noble(ProcPtr proc)
+{
+    Page_StartAt(sNoble);
+    Page_Open(&sPageNoble, proc);
+}
+
 /* ---------------------------------------------------------------- the weapon */
 
 /* The noble is an ordinary Lord with any weapon. But the original can only draw a Lord with a sword, so with
