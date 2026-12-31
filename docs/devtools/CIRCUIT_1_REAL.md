@@ -55,6 +55,26 @@
 - **Blind spots:** this player never uses the floor against rivals. It pushes nobody into fire, turns no winch and sets nobody up for the lion. Later circuits aren't measured.
 - **The player was wrong at first here too.** It pressed A while the floor showed its stripes, picked the noble up by mistake and left them on a ring that fell. And it didn't count fire, bites or water as danger. Before that was fixed, bout 1 at danger 2 read 71%.
 
+## With the first class at level 4 (1.1)
+
+2026-12-31. Only a fighter with a lesson has a class for the Collector now ([TRAINING_AND_BOSSES.md](../arena/TRAINING_AND_BOSSES.md)). What was asked: how weak must that fight be, so that training wins it?
+
+| Collector's bout won, in the real game | Two trained | One trained | Nobody trained | All |
+|---|---|---|---|---|
+| As strong as in 1.0 | 16 of 38 | 7 of 32 | 0 of 4 | 31% (±11) |
+| Only the three beside him 15% weaker | 23 of 38 | 10 of 32 | 0 of 4 | 44% (±11) |
+| Everyone 12% weaker | 29 of 38 | 16 of 31 | 0 of 4 | 61% (±11) |
+| **Everyone 20% weaker, now in the game** | **35 of 37** | **23 of 32** | **1 of 4** | **80% (±9)** |
+| Everyone 28% weaker | 38 of 38 | 25 of 32 | 2 of 4 | 87% (±7) |
+
+- **It had to be a fifth and not a tenth.** The simulator's tenth was for an ordinary big fight. The Collector's own rule makes his harder.
+- **The first circuit's blood bout** got a wall too, since nobody has a class in bout 2: 5 of 22 won. With 1.02 for everyone and another 1.22 for the captain (1.14 and 1.30 before) it is **31 of 42** (73%, ±13), where 1.0 had 76%. With 1.07 and 1.26 it was 25 of 42.
+- **B58 is about the Collector alone now.** With those beside him at 1.02, some starters beat one of them in a duel.
+- **Control:** the same 37 teams with the same two throws of the dice in each row, saved from 64 runs. For the blood bout the same 42 runs (56 were started).
+- **Margin:** 95% of the time. "Nobody trained" is only two teams, so it says little.
+- **What counts as balanced:** about 80% for a team that trained, as before, and clearly less for one that didn't.
+- **Blind spots:** as above. This player recruits first and trains with what rests are left, so most teams had one or two trained. The 20% was picked on these same teams. The whole runs in [WHOLE_RUNS.md](WHOLE_RUNS.md) are the second check.
+
 ## A mistake worth remembering
 
 **My first numbers were wrong.** They said 66% where the truth was near 100%. When only the Collector was left, the player ran from them for 20 turns, and I counted that as a loss. A turn that hung on a rider's second move counted as one too. Both are fixed: the player goes at a last rival together, and gives up running after six turns. **Look at how fights are lost before you believe how many are.**

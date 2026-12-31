@@ -7,7 +7,7 @@ from collections import defaultdict
 
 from building import HEAL, BuildTest
 from fighting import Fight, Side
-from resting import go_to, page, pick, wait_page
+from resting import Rest, go_to, page, pick, wait_page
 from test_classes import CLASSES, WEAPONS, Powers
 from test_collector import CROWD, STEEL_LANCE, Hall
 from test_join1 import TOUGH
@@ -16,7 +16,7 @@ from test_rest import Resting
 from test_rivals import Rivals, between
 from test_run import RunTest
 
-from game import CHARACTER, STEPS, UNIT, Game, constant, symbol
+from game import CHARACTER, STEPS, TITLE, UNIT, Game, constant, symbol
 
 VULNERARY = 0x6C
 TWO = bytes([STEEL_SWORD, 20, STEEL_SWORD, 19]) + bytes(6)
@@ -386,14 +386,17 @@ def odds(ours: Side, hit: int, damage: int, health: tuple[int, int]) -> float:
 
 
 class Alone(Powers):
-    """What B58 calls ordinary is one of those in the big bout (docs/DESIGN.md), as road.c makes them, before what makes
-    one kind of rival different from another. The bouts before it are easier on purpose (B67). Both hold steel."""
+    """Since 1.1 the first big bout is for a team that is mostly without classes, so the rule is about its boss alone
+    (docs/arena/TRAINING_AND_BOSSES.md). Both hold steel of the same kind."""
 
-    def test_b58_a_starter_alone_loses_to_a_gladiator(self) -> None:
-        team = constant("COLLECTOR_TEAM") / 100
-        health = round(20 * team * constant("RIVAL_HEALTH") / 100)
-        attack = round(10 * team * constant("RIVAL_ATTACK") / 100)
-        speed, defense, skill = (round(n * team) for n in (4, 3, 4))
+    def test_b58_a_starter_alone_loses_to_the_first_boss(self) -> None:
+        with Rest() as game:
+            game.wait(TITLE)
+            game.start_run(1, step="READY", won=2, stop=6)
+            game.wait_for_turn()
+            boss = game.unit("collector")
+        power, skill, speed, defense, _ = boss.stats
+        health, attack = boss.max_health, power + 10  # with a steel lance
         found = {}
         for name in (made for made in CLASSES if CLASSES[made]["kind"] == "starter"):
             base = CLASSES[name]["base"]

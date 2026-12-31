@@ -453,10 +453,11 @@ Everyone gets the same for a win,
 whatever they did.
 
 ## RULE_GROWTH_1
-Level 3
+Level 4
 
 ## RULE_GROWTH_1_ABOUT
-A first class, and its power.
+A first class. A lesson brings it
+before the first boss.
 
 ## RULE_GROWTH_2
 Level 6

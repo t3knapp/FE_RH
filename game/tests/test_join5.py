@@ -236,10 +236,9 @@ class NoBloodNoHero(RunTest):
             game.power_cycle()
 
     def test_b54_blood_bouts_have_numbers_of_their_own_after_the_first_circuit(self) -> None:
-        """The first circuit's are as they were measured, and the later ones gentler"""
-        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (114, 130))
-        self.assertLess(constant("BLOOD_TEAM_LATER"), constant("BLOOD_TEAM"))
-        self.assertLess(constant("BLOOD_CAPTAIN_LATER"), constant("BLOOD_CAPTAIN"))
+        """All as they were measured. The first circuit's is met without any class since 1.1"""
+        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (102, 122))
+        self.assertEqual((constant("BLOOD_TEAM_LATER"), constant("BLOOD_CAPTAIN_LATER")), (106, 122))
 
 
 if __name__ == "__main__":

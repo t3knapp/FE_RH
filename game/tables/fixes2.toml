@@ -4,6 +4,5 @@
 MARK_TILE = 0x3C # below the rope of HELD_TILE, whose drawing is only one row high
 
 # In hundredths of an ordinary gladiator's numbers, measured in the game: docs/devtools/CIRCUIT_1_REAL.md
-COLLECTOR_TEAM = 127 # those beside the Collector in the first circuit. 135 until the crowd gave fewer names. Any less, and a Shield wins alone (B58)
-COLLECTOR_TEAM_LATER = 137 # and in a later one. Softened as much
-BLOOD_TEAM = 114 # everyone in a blood bout, on top of what the bout has anyway
+COLLECTOR_TEAM = 102 # those beside the Collector. 127 while everyone had a class by then
+BLOOD_TEAM = 102 # everyone in a blood bout, on top of what the bout has anyway

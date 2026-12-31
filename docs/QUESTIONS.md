@@ -597,3 +597,13 @@ You said yes to the drawings. These are the choices underneath.
 | In the Favorite's fight there is no room for the wide meter | Ours is narrower there: thumb, number and a thin bar | Their own meter is beside it | Easy, if theirs moves |
 | The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
 | **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |
+
+## 1.1, training and the order of the bosses
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How much weaker is the first boss's fight? | A fifth. The plan you approved said about a tenth | In the real game a tenth left it at about half won. Now it is 72% with one trained and 95% with two | Easy: two numbers |
+| The first circuit's blood bout became a wall, as nobody has a class in bout 2 | Made easier too, to about where it was: 73% won | It pays the best pack, so it should be hard, but not lost | Easy: two numbers |
+| Can beginners beat a gladiator alone (B58)? | Some can now, in the first boss's fight. Nobody beats the boss alone | With a team that has few classes, those beside the boss had to get weaker | Leave it |
+| Does a recruit from before the first boss have a class? | No, they get it right after that boss, like the others | Else recruiting would beat training | Easy |
+| **We changed older tests** | Those that asked for a class at level 3, for the old places of the bosses, for the blood bout's old numbers, and the duel of B58 | The rules changed first, on your word | Say so if you want to look at each |

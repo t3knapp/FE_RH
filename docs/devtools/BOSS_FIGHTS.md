@@ -35,6 +35,24 @@ The health and attack rule for all rivals ([STURDY_SIMS.md](STURDY_SIMS.md)) com
 - **The Old Champion's own attack was the trouble,** not their friends. With the team at 145 and at 125 the fight was won 46% both times. With 2 more attack in place of 6 it was 58%, even with the team at 135.
 - **Fights with the Twins drag for this player.** It hits whoever looks best, so they get up again and again. A few went past 20 turns and count as not won. A person who wears both down first should do clearly better.
 
+## In their new places (1.1)
+
+2026-12-31. Bosses go from easy to hard now ([TRAINING_AND_BOSSES.md](../arena/TRAINING_AND_BOSSES.md)). The Beast Pit moved from the first big fight to the second, so it needed a new strength.
+
+| Second big fight | Strength | Won by the simple player |
+|---|---|---|
+| **The Favorite,** the yardstick, unchanged | 157 | 33 of 48 (69%) |
+| The Beast Pit | 105 | 48 of 48 |
+| | 140, 155 | 24 of 24, 24 of 24 |
+| | 170 | 21 of 24 (88%) |
+| | 180 | 26 of 48 (54%) |
+| **The Beast Pit now** | **176** | Not played, between the two rows above |
+
+- **The two strengths don't compare.** The Favorite's is counted from a gladiator of the sixth bout. The beasts have only one table, for the third.
+- **Control:** the same 24 teams from the simulator, both bosses. **Margin:** ±14 points on 48 fights, ±20 on 24.
+- **What counts as balanced:** about as often won as the Favorite.
+- **The Twins and the Old Champion** keep their numbers from the last fight. The Collector is in [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md).
+
 ## Method
 
 - **The player** walks up, takes the best-looking hit by chance to hit, damage and what comes back, and does nothing else. No roar, no sure crits, no traps, no healing, no trade. It doesn't cut meat, step into mirrors, pull statues or stand in the light.
