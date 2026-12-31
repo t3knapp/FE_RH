@@ -2,6 +2,7 @@
 
 #include "page.h"
 #include "classes.h"
+#include "menu.h"
 #include "run.h"
 #include "bm.h"
 #include "bmio.h"
@@ -320,9 +321,12 @@ static void DrawAll(struct PageProc * proc)
         Say(page->title);
     PutText(&sTexts[LINE_TITLE], LinePlace(LINE_TITLE));
 
-    coins = gRun.coins;
-    PutNumber(TILEMAP_LOCATED(gBG0TilemapBuffer, 27, 0), TEXT_COLOR_SYSTEM_BLUE, coins);
-    PutSpecialChar(TILEMAP_LOCATED(gBG0TilemapBuffer, 28, 0), TEXT_COLOR_SYSTEM_GOLD, TEXT_SPECIAL_G);
+    if (!Menu_IsOpen())
+    {
+        coins = gRun.coins;
+        PutNumber(TILEMAP_LOCATED(gBG0TilemapBuffer, 27, 0), TEXT_COLOR_SYSTEM_BLUE, coins);
+        PutSpecialChar(TILEMAP_LOCATED(gBG0TilemapBuffer, 28, 0), TEXT_COLOR_SYSTEM_GOLD, TEXT_SPECIAL_G);
+    }
 
     for (i = 0; i < ROWS_NOW && proc->top + i < gPageSeen.count; i++)
     {

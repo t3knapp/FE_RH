@@ -1,0 +1,28 @@
+# The title and the opening menu: src/title.c and src/menu.c. A row of the menu has room for 64 dots
+
+## TITLE_PRESS
+Press Start
+
+## MENU_CONTINUE
+Continue
+
+## MENU_NEW_RUN
+New run
+
+## MENU_CHAMPIONS
+Champions
+
+## MENU_UNLOCKS
+Unlocks
+
+## MENU_OPTIONS
+Options
+
+## MENU_ENDS_RUN
+This ends the run you have.
+
+## MENU_YES
+Yes, end it
+
+## MENU_NO
+No, wait

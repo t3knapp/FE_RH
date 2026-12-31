@@ -9,6 +9,7 @@ from saving import TEACHES, Record
 from game import STEPS, TITLE, Game, names, symbol
 
 ALL = ["Continue", "New run", "Champions", "Unlocks", "Options"]
+HAND = 0x06010000  # its picture on every page
 OPTIONS = 0x40  # struct PlaySt: where its options are
 
 
@@ -47,12 +48,10 @@ class Opening(Game):
 
     def open_menu(self, key: str = "S") -> Menu:
         self.bring_record()
-        for _ in range(40):
-            if self.title_is_up():
-                self.press(key, 12)
+        for _ in range(60):
             if self.find_proc("sProc_Opening"):
                 return self.wait_menu()
-            self.wait(10)
+            self.press(key, 12)  # the makers' names before the title go away with it too
         raise AssertionError("the title never led to the menu")
 
     def pick_row(self, text: str) -> None:
@@ -114,10 +113,17 @@ class TitleTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- the title
 
-    def test_b122_ours_comes_first_and_stays(self) -> None:
+    def past_the_warning(self) -> Opening:
+        """The first screen waits for a button. What follows comes by itself."""
         game = self.on(NewSave)
+        game.wait(300)
+        game.press("A")
+        return game
+
+    def test_b122_ours_comes_first_and_stays(self) -> None:
+        game = self.past_the_warning()
         seen = 0
-        for i in range(160):  # half a minute on the title. The original shows its classes after 14 seconds
+        for _ in range(160):  # half a minute on the title. The original shows its classes after 14 seconds
             game.wait(20)
             self.assertFalse(game.find_proc("gProcScr_TitleScreen"), "the original's title")
             seen += game.title_is_up()
@@ -125,9 +131,9 @@ class TitleTest(unittest.TestCase):
         self.assertGreater(seen, 90)
 
     def test_b122_the_film_never_plays(self) -> None:
-        game = self.on(NewSave)
+        game = self.past_the_warning()
         last = 0
-        for _ in range(300):
+        for _ in range(400):
             game.wait(5)
             last = last + 1 if game.find_proc("ProcScr_OpAnim") else 0
             self.assertLess(last, 3, "the opening film goes on")
@@ -228,6 +234,7 @@ class TitleTest(unittest.TestCase):
             game.pick_row(row)
             seen = wait_page(game)
             self.assertIn(title, seen.title.lower())
+            hand = game.read(HAND, 128)
             game.press("S", 10)  # between bouts it looks ahead, but here there is no run to look at
             self.assertEqual(wait_page(game).title, seen.title)
             game.press("B", 20)
@@ -236,6 +243,7 @@ class TitleTest(unittest.TestCase):
         game.wait(60)
         self.assertTrue(game.find_proc("sProc_MenuOptions"))
         self.assertIsNone(game.menu_now())
+        self.assertEqual(game.read(HAND, 128), hand, "its hand is still a hand")
         game.press("B", 60)
         self.assertEqual(game.wait_menu().row, "Options")
         game.pick_row("Continue")

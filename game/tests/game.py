@@ -121,17 +121,20 @@ class Game:
         self.leave_title("s")
 
     def leave_title(self, held: str = "") -> None:
-        """Press Start until the title is gone. held: buttons to keep down meanwhile. Without Select there is the opening
-        menu on the way, where Start picks the first row: Continue, or New run if there is nothing to go on with."""
+        """Press Start until the title is gone. held: buttons to keep down meanwhile. Without Select the opening menu
+        is on the way, where Start picks the first row: Continue, or New run if there is nothing to go on with."""
         self.bring_record()
         for _ in range(60):
             if self.map_is_up() or self.day_is_on():
                 return
             self.hold(held + "S", 3)
-            if held:
-                self.hold(held, 12)
-            else:
-                self.wait(12)
+            for _ in range(4):  # some tests change things right after this, before the first screen is drawn
+                if self.map_is_up() or self.day_is_on():
+                    break
+                if held:
+                    self.hold(held, 3)
+                else:
+                    self.wait(3)
         raise AssertionError("the title never went away")
 
     def bring_record(self) -> None:
@@ -214,6 +217,10 @@ class Game:
     def day_is_on(self) -> bool:
         """A run is between two bouts."""
         return self.find_proc("sProc_Day") != 0
+
+    def is_opening(self) -> bool:
+        """The title or its menu is up, where B goes back."""
+        return self.find_proc("sProc_Title") != 0 or self.find_proc("sProc_Opening") != 0
 
     def find_proc(self, script: str) -> int:
         """The address of a running routine, the game's or ours, or 0. They sit in one list of 64."""
@@ -311,8 +318,9 @@ class Game:
                 return
             step = STEPS[self.read(self.place("gRun") + 4, 1)[0] % len(STEPS)]
             beginning = step in ("WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS")  # where B goes back
+            beginning |= self.is_opening()
             self.press("B" if i % 6 == 5 and not beginning else "A", 20)
-            if not beginning:
+            if not beginning and not self.is_opening():
                 self.press("B", 5)
         self.screenshot("stuck")
         raise AssertionError("the game never gave us a turn")
