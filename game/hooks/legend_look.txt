@@ -1,0 +1,9 @@
+# legend_look.c
+listen map_colors Gold_Load
+listen map_starts Gold_StartsToGleam
+wrap GetUnitSpritePalette Gold_OnSand
+replace ApplyUnitMapUiFramePal Gold_NameBox
+wrap UnitList_Setup Gold_OnList
+wrap UpdateBanimFrame Gold_InBattle
+wrap EfxPrepareScreenFx Gold_Panels
+wrap NewEkrGauge Gold_Gauge
