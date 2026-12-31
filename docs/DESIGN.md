@@ -66,7 +66,7 @@
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
 - **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
-- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, and a last legend step at level 9 with two nicknames.
+- **Proposed:** promotions at levels 3 and 6, and nicknames earned by deeds. **Decided by Tyler, 2026-12-30:** one legend a run, whom you pick after the second boss.
 - **Proposed, half answered:** weapon mastery, where a fighter gets better with a kind of weapon by using it ([TEAM.md](arena/TEAM.md)). Asked whether a new class's weapon should start with some practice, Tyler said "Kk sounds good".
 
 ### Past Lives ([the eight](arena/PAST_LIVES.md))
@@ -164,6 +164,28 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B10:** A fighter who fell and lived starts the next bout at half health, unless patched up at a rest first. If they fall again, B9 decides again.
 - **B11:** If the noble dies, the run ends. If the noble falls and lives, the bout goes on.
 - **B12:** A downed captain gives the player a choice to finish or spare, with the effects in CROWD.md.
+- **B101:** The meter shows a thumb, up when the fallen live and down when they die, the number, and a bar of ten steps with a white line where the thumb turns. For the Crowdpleaser a heart takes the thumb's place.
+- **B102:** When the crowd judges a fallen fighter, a large thumb with a gold cuff shows above its words, and neither covers whoever stands on the sand if there is room elsewhere.
+- **B103:** A beaten captain is seen on one knee while the player decides. Beside the choice is the player's own thumb, with a blue cuff: down on Finish, up on Spare.
+- **B104:** After the blows of an attack that earned roar, the battle screen shows the meter with the new total and how much was earned, for about a second. It shows nothing if nothing was earned. What follows on the map, such as a splash that brings someone else down, shows on the meter there.
+
+*B101 to B104 are decided: Tyler, 2026-12-30, said yes to [building the drawings](DECISIONS.md) and asked "in the battle screen if you earn roar for it to display there very briefly after the fight".*
+
+**The old gambler** ([his lessons](arena/TUTORIAL.md))
+
+- **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".
+- **B112:** While he is turned off he gives no lesson in any run. Options has a row for him: on, off, or start over, which gives every lesson once more.
+- **B113:** Each lesson comes the first time its moment arrives, and never a second time, also after the game was switched off or a new run began.
+- **B114:** No more than two lessons come in one turn, and no more than two when a screen between bouts opens. Those marked *always* don't count.
+- **B115:** A lesson that has to wait is dropped for now if its moment has passed. It counts as not given.
+- **B116:** No lesson comes up while the rivals act, except a kneeling captain's.
+- **B117:** The lesson on the thumb comes before turn 3's first move at the latest.
+- **B118:** Start ends a talk at once, and the lesson counts as given.
+- **B119:** A save from version 1.0 still loads with all it knew. Its owner is asked the same first question when the next run begins.
+- **B120:** Every number he names is the rule's. In the Crowdpleaser's house he holds back each lesson that isn't true there.
+- **B121:** Every line of his fits its box, and his face and box leave the roar in sight.
+
+*B111 to B121 are decided: Tyler, 2026-12-31, picked "Build all of it" for the page with all his lessons and these rules.*
 
 **In a fight**
 
@@ -225,7 +247,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 **Between runs**
 
 - **B36:** Unlocks survive losing, starting a new run and turning the game off.
-- **B37:** An unlock can be used in the run where it was earned, except a house or a noble's past, which are picked at the start.
+- **B37:** An unlock can be used in the run where it was earned, except a house or a noble's past, which are picked at the start. What a run opened is shown on its last pages, never between fights.
 - **B38:** Everything locked is listed with what opens it, and the progress so far.
 - **B71:** Each fight won adds one point to the unlock bar, and a run that ends after at least one finished fight adds two more, won or lost. The bar opens the steps in PROGRESSION.md in order.
 - **B72:** Doing a challenge in PROGRESSION.md opens its reward for good, even if the run is lost.
@@ -257,7 +279,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it. *Proposal, 2026-12-30:* the Crowdpleaser's first circuit has none (B100).
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.
+- **B57:** After the second boss (bout 6) is beaten, the player makes one fighter on the team a legend, the noble included, and picks which of their two class powers becomes its legend version (Tyler, 2026-12-30: "Can we have you choose a single unit to be legend after 2nd boss?"). It costs no level and no epithets. A run has one legend: if they die or leave, nobody takes their place, and recruits never are one. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.
@@ -328,6 +350,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M4: Builds** - B20 to B25, B49, B51, B57, B58, B60, B69, B93 to B99. Levels, classes, epithets, pasts, packs, Chants, charms, relics
 - **M5: A whole run** - B33, B46, B47, B55, B56, B59, B61 to B66, B75 to B77, B100. Nine bouts, team types and scratch teams, the five arenas and the boss stages, patrons, the houses finished by then, the way out
 - **M6: Progression** - B36 to B39, B42 to B45, B48, B71, B72, B78. Unlocks, the hall, returning champions, the Old Champion, quarters
+- **After version 1: Art** - B101 to B104 first, the crowd's moments
 - **M7: The rest** - more arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks

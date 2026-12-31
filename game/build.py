@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import struct
 import sys
 import zlib
 from pathlib import Path
@@ -20,6 +21,7 @@ sys.path.insert(0, str(HERE / "tools"))
 import arenas  # noqa: E402
 import compiler  # noqa: E402
 import hooks  # noqa: E402
+import pictures  # noqa: E402
 import tables  # noqa: E402
 import words  # noqa: E402
 from rom import CLEAN_SHA1, SIZE, Rom, make_ups  # noqa: E402
@@ -94,6 +96,24 @@ def plug_in(rom: Rom, symbols: dict[str, compiler.Symbol], ours: dict[str, int],
     add_commands(rom, symbols["gMapMenuDef"].address, [ours[n] for _, n in plugs.map_commands], None)
 
 
+OPTIONS, OPTION_ORDER = 0x08A2E99C, 0x08A2E978  # the game's lists of its options, and of the 13 rows that it shows
+OPTION_SIZE, ROWS_SHOWN, UNSHOWN = 44, 13, 15
+
+
+def show_gambler_option(rom: Rom, message: dict[str, int]) -> None:
+    """One more row in Options, for the old gambler, in place of an option that the game doesn't show. src/options.c has
+    what it does."""
+    at = OPTIONS + UNSHOWN * OPTION_SIZE
+    rest = rom.read(at + 36, OPTION_SIZE - 36)  # its picture, and what changes it
+    assert rom.read(at, 2) == b"\x9f\0" and rom.read(OPTION_ORDER + ROWS_SHOWN, 1) == b"\0"
+    choices = b"".join(
+        struct.pack("<2H2BH", message[f"OLDMAN_{name}_HELP"], message[f"OLDMAN_{name}"], x, wide, 0)
+        for name, x, wide in (("ON", 0x70, 2), ("OFF", 0x87, 3), ("AGAIN", 0xAC, 7))
+    )
+    rom.write(at, struct.pack("<2H", message["OLDMAN_OPTION"], 0) + choices + bytes(8) + rest)
+    rom.write(OPTION_ORDER + ROWS_SHOWN, bytes([UNSHOWN]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("rom", type=Path, nargs="?")
@@ -130,7 +150,13 @@ def main() -> None:
     (out / "looks.c").write_text(tables.looks_code(table))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
-    made = [out / name for name in ("words.c", "fights.c", "classes_table.c", "looks.c", "moments.c", "way_back.s")]
+    header, drawn = pictures.code(files("pictures", "txt"))
+    (out / "pictures.h").write_text(header)
+    (out / "pictures.c").write_text(drawn)
+    made = [
+        out / name
+        for name in ("words.c", "pictures.c", "fights.c", "classes_table.c", "looks.c", "moments.c", "way_back.s")
+    ]
     code, ours = compiler.compile_all([*files("src", "c"), *made], decomp, HERE / "src", out, symbols)
     wanted = [*plugs.replace.values(), *plugs.wrap.values(), *(n for _, n in plugs.unit_commands + plugs.map_commands)]
     for name in wanted:
@@ -151,6 +177,8 @@ def main() -> None:
         if name.startswith("GAME_"):  # ours takes the place of a message of the game's
             rom.write_u32(symbols["gMsgTable"].address + 4 * int(name[5:], 16), message[name])
     rom.write(symbols["gDefeatTalkList"].address, b"\xff\xff")  # nobody has last words from the original story
+
+    show_gambler_option(rom, message)
 
     data = bytes(rom.data)
     (out / "the-roar.gba").write_bytes(data)

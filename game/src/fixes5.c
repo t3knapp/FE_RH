@@ -1,6 +1,5 @@
-/* What the last playtest of version 1 found (docs/playtests/version-1.md) and that belongs to no other file: the page
-   before the very first run, "are you sure", faces for those who have none, names in the forecast, the Giant's bars in
-   the health box, and where a box covers the fewest fighters. */
+/* What the last playtest of version 1 found (docs/playtests/version-1.md) and that belongs to no other file: "are you
+   sure", faces for those who have none, names in the forecast, the Giant's bars in the health box, and where a box covers the fewest fighters. */
 
 #include "fixes5.h"
 #include "page.h"
@@ -14,42 +13,6 @@
 #include "hardware.h"
 #include "player_interface.h"
 #include "constants/faces.h"
-
-/* ---------------------------------------------------------------- before the very first run */
-
-static int Welcome_Count(void)
-{
-    return 5;
-}
-
-static void Welcome_Row(int row)
-{
-    Say(MSG_WELCOME_1 + row);
-}
-
-static void Welcome_About(int row)
-{
-}
-
-static int Welcome_Pick(ProcPtr proc, int row)
-{
-    return PAGE_CLOSES;
-}
-
-static CONST_DATA struct Page sPageWelcome = {
-    .title = MSG_WELCOME_TITLE,
-    .count = Welcome_Count,
-    .row = Welcome_Row,
-    .about = Welcome_About,
-    .pick = Welcome_Pick,
-    .back = Page_CloseAlways,
-    .slow = TRUE,
-};
-
-void Welcome_Open(ProcPtr proc)
-{
-    Page_Open(&sPageWelcome, proc);
-}
 
 /* ---------------------------------------------------------------- are you sure */
 
@@ -175,8 +138,7 @@ void Bars_ShowInBox(struct PlayerInterfaceProc * proc, struct Unit * unit)
 
 /* ---------------------------------------------------------------- where a box covers the fewest */
 
-/* How many fighters are under this, in dots from the corner of the screen */
-static int CountUnder(int left, int top, int right, int bottom)
+int Fighters_Under(int left, int top, int right, int bottom)
 {
     int i, count = 0;
 
@@ -210,7 +172,7 @@ void Menu_FindRoom(struct MenuRect * rect, int high, int x, int y)
     {
         int left = places[i][0] * 8, top = places[i][1] * 8;
         int right = left + rect->w * 8, bottom = top + high * 8;
-        int under = CountUnder(left, top, right, bottom);
+        int under = Fighters_Under(left, top, right, bottom);
 
         if (x + 16 > left && x < right && y + 16 > top && y - 16 < bottom)
             under += NEVER;
@@ -238,7 +200,7 @@ void Words_FindRoom(void)
 
     for (i = 0; i < ARRAY_COUNT(tops); i++)
     {
-        int under = CountUnder(WORDS_LEFT, tops[i] - 8, WORDS_RIGHT, tops[i] + WORDS_HIGH);
+        int under = Fighters_Under(WORDS_LEFT, tops[i] - 8, WORDS_RIGHT, tops[i] + WORDS_HIGH);
 
         if (under < least)
         {

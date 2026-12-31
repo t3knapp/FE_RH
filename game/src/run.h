@@ -85,6 +85,7 @@ struct Run
     u8 round2;
     u16 coins;
     u16 rack[RACK_SIZE]; /* spare items with their uses, as units carry them. No gaps, 0 behind the last */
+    u8 hadLegend; /* TRUE once someone was made the run's one legend, whatever became of them */
     struct Mate mates[TEAM_MOST];
 };
 

@@ -20,4 +20,8 @@ int Rules_TheirStrikes(void); /* of whoever is aimed at in the forecast, when it
 /* The best chance of a critical that this one can have without paying (B87) */
 int Crit_Most(struct Unit * unit);
 
+/* For the battle screen, once the blows are shown: does at once what else would wait for the map, so what they earned
+   is known. FALSE if there were none. */
+bool Rules_ExchangeEnds(void);
+
 #endif

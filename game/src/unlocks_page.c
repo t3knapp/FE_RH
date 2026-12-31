@@ -186,6 +186,17 @@ static CONST_DATA u16 sChallenges[CHALLENGES] = {
     [CHALLENGE_FIGHT_SIX] = MSG_CHALLENGE_FIGHT_SIX,
 };
 
+/* What has to be done for it, on this line and the next */
+static void SayChallenge(int opener, int line, int color)
+{
+    SayLine(line);
+    SayColor(color);
+    Say(sChallenges[opener - BY_CHALLENGE(0)]);
+    SayLine(line + 1);
+    SayColor(color);
+    SaySecond(sChallenges[opener - BY_CHALLENGE(0)]);
+}
+
 static int List_Count(void)
 {
     return OPENERS;
@@ -202,9 +213,7 @@ static void List_About(int row)
 
     if (opener > BAR_STEPS)
     {
-        Say(sChallenges[opener - BY_CHALLENGE(0)]);
-        SayLine(1);
-        SaySecond(sChallenges[opener - BY_CHALLENGE(0)]);
+        SayChallenge(opener, 0, TEXT_COLOR_SYSTEM_WHITE);
         return;
     }
 
@@ -316,16 +325,18 @@ static void News_About(int row)
     {
         lock = &gLocks[NewsAt(row)];
         Say(what[lock->kind]);
+
+        if (lock->opener > BAR_STEPS)
+        {
+            SayChallenge(lock->opener, 1, TEXT_COLOR_SYSTEM_GRAY);
+            return;
+        }
+
         SayLine(1);
         SayColor(TEXT_COLOR_SYSTEM_GRAY);
-        if (lock->opener <= BAR_STEPS)
-        {
-            Say(MSG_UNLOCKED_BY_BAR);
-            SayNumber(Bar_PointsFor(lock->opener));
-            Say(MSG_UNLOCKED_POINTS);
-        }
-        else
-            Say(MSG_UNLOCKED_BY_CHALLENGE);
+        Say(MSG_UNLOCKED_BY_BAR);
+        SayNumber(Bar_PointsFor(lock->opener));
+        Say(MSG_UNLOCKED_POINTS);
     }
     else if (IsNextStep(row))
     {
@@ -358,6 +369,7 @@ static int News_Pick(ProcPtr proc, int row)
 }
 
 static CONST_DATA struct Page sPageNews = {
+    .tall = TRUE,
     .sayTitle = News_Title,
     .count = News_Count,
     .row = News_Row,
@@ -365,7 +377,13 @@ static CONST_DATA struct Page sPageNews = {
     .pick = News_Pick,
     .back = News_Back,
     .slow = TRUE,
+    .lessons = AT_NEWS,
 };
+
+bool Unlocks_HasNews(void)
+{
+    return NewsCount() != 0;
+}
 
 void Unlocks_TellNews(ProcPtr proc)
 {

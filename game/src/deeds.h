@@ -24,7 +24,7 @@ enum
     EPITHETS,
 };
 
-#define EPITHETS_MOST 2 /* a fighter. A legend needs both */
+#define EPITHETS_MOST 2 /* a fighter */
 
 /* Ours only. Always FALSE and 0 for a rival. One that was earned in the bout that is on counts once it is won. */
 bool Epithet_Has(struct Unit * unit, int epithet);

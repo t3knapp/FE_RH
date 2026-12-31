@@ -10,6 +10,7 @@ from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
 import hooks  # noqa: E402
+import pictures  # noqa: E402
 import tables  # noqa: E402
 import words  # noqa: E402
 from rom import apply_ups, make_ups  # noqa: E402
@@ -107,6 +108,24 @@ class Patches(unittest.TestCase):
         clean = bytes(range(256)) * 8
         target = clean[:5] + b"\0\xff\xff" + clean[8:-1] + b"\x01" + b"new\0\0end"
         self.assertEqual(apply_ups(clean, make_ups(clean, target)), target)
+
+
+class Pictures(unittest.TestCase):
+    ROW = "K......." + "\n" + "........\n" * 7
+
+    def test_letters_become_tiles(self) -> None:
+        found = pictures.read(written(f"K = 1 F80800  # a color\n\n## DOT  # a note\n{self.ROW}"))
+        self.assertEqual(found.colors, {1: 0x1F | 1 << 5})
+        self.assertEqual(pictures.tiles(found.pictures["DOT"]), [1, 0, 0, 0, 0, 0, 0, 0])
+
+    def test_tiles_go_from_left_to_right_and_then_down(self) -> None:
+        wide = [[1 + 2 * (y // 8)] * 8 + [2 + 2 * (y // 8)] * 8 for y in range(16)]
+        self.assertEqual([n & 15 for n in pictures.tiles(wide)[::8]], [1, 2, 3, 4])
+
+    def test_mistakes_stop_the_build(self) -> None:
+        for name, text in (("no such color", f"## DOT\n{self.ROW}"), ("half a tile", "K = 1\n## DOT\nK.......\n")):
+            with self.subTest(name), self.assertRaises(SystemExit):
+                pictures.read(written(text))
 
 
 if __name__ == "__main__":

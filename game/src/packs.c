@@ -422,6 +422,7 @@ static CONST_DATA struct Page sPagePacks = {
     .pick = Packs_Pick,
     .back = Packs_Back,
     .isOver = Packs_IsOver,
+    .lessons = AT_REWARD,
 };
 
 void Packs_Open(int fight, int isElite, ProcPtr parent)

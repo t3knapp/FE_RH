@@ -73,9 +73,9 @@ The three actions are Claude's suggestion. How recruiting works is Tyler's, 2026
 | 1 | 2 | Starting class | Common |
 | 2, 3, 4 | 3, 4, 5 | First class | Common, uncommon from fight 4 |
 | 5, 6, 7 | 6, 7, 8 | Both classes | Uncommon |
-| 8 | 9 | Both, one as a legend | Uncommon, and a common item |
+| 8 | 9 | Both | Uncommon, and a common item |
 
-They never bring rare gear or better, a charm or an epithet. Their classes are already picked, so you get what you roll. If legend ends up needing epithets, the last row changes.
+They never bring rare gear or better, a charm or an epithet. Their classes are already picked, so you get what you roll. They are never a legend: a run has one, and you pick them ([GROWTH.md](GROWTH.md#legends)).
 
 **How it fits the rest**
 

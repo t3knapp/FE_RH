@@ -9,7 +9,7 @@ from unittest import mock
 from building import CHANTS, BuildFight, BuildTest, person_of
 from fighting import Fight
 from resting import Page, Rest, all_rows, go_to, item, page, pick, say_yes, too_long, wait_page
-from saving import COPIES, Record, bits, in_save
+from saving import CHALLENGES, COPIES, Record, bits, in_save
 from test_packs import NAMES, Offers, Packs
 
 from game import DEAD, STEPS, TITLE, UNIT, Game, constant, symbol
@@ -324,18 +324,16 @@ class Locked(Unlocks, Packs):
         self.win(fight)
         self.assertTrue(fight.call("Pack_IsOpen", NAMES.index("Stand Fast")))
 
-    def test_b36_legends_wait_until_fight_six_was_won_once(self) -> None:
-        for done, titles in (((), "the road"), (("FIGHT_SIX",), "legend")):
-            with self.subTest(done):
-                self.earlier(BAR[-1], done)
-                game = self.at("LEVEL", 7)
-                wait_page(game)
-                unit, mate = game.unit_address("lord"), game.place("gRun") + 24
-                game.write(unit + 8, b"\x09")  # level
-                game.write(mate + 2, b"\1\2")  # two names
-                game.write(mate + 9, bytes([constant("JOB_HERO")]))
-                game.write(unit + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_ASSASSIN") - 1)))
-                self.assertEqual(bool(game.call("Promote_IsDue")), titles == "legend")
+    def test_b57_a_legend_needs_nothing_opened_first(self) -> None:
+        self.earlier(BAR[-1])
+        game = self.at("LEVEL", 6)
+        wait_page(game)
+        mate = game.place("gRun") + 24
+        game.write(mate + 9, bytes([constant("JOB_HERO")]))
+        game.write(
+            game.unit_address("lord") + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_ASSASSIN") - 1))
+        )
+        self.assertTrue(game.call("Promote_IsDue") & 0xFF)
 
 
 class Fighters(Unlocks):
@@ -490,27 +488,73 @@ class News(Unlocks):
         self.win(fight)
         return fight
 
-    def test_b37_the_day_after_begins_with_what_has_opened(self) -> None:
+    def test_b37_no_page_between_fights_says_what_has_opened(self) -> None:
         fight = self.after_a_win(20)
-        seen = wait_page(fight, "open")
-        rows = all_rows(fight)
-        for name in ("Hexer", "Troublemakers", "Firebomb", "Stagehands"):
-            self.assertTrue([row for row in rows if name in row], name)
-        self.assertFalse([row for row in rows if "Spear" in row and "Bearer" not in row and seen.count < 8])
-        self.assertEqual(too_long(fight), [])
-        go_to(fight, "Hexer")
-        fight.screenshot("unlocks_news")
-
-    def test_b37_it_is_told_once(self) -> None:
-        self.earlier(2)
-        fight = self.run_bout()
-        self.win(fight)
-        wait_page(fight, "open")
-        fight.press("B", 20)
+        self.assertTrue(fight.call("Pack_IsOpen", NAMES.index("Troublemakers")), "it is open all the same")
         self.assertNotIn("open", wait_page(fight).title)
         fight.power_cycle()
         fight.leave_title()
         self.assertNotIn("open", wait_page(fight).title)
+        self.assertEqual(fight.known().told, (0, 0, 0, 0), "it still has to be told")
+
+    def test_b37_the_end_of_a_run_tells_what_its_fights_opened(self) -> None:
+        self.earlier(20, told=(0b111111, 0, 0, 0))  # all that the first three steps opened
+        fight = self.run_bout()
+        self.win(fight)
+        fight.power_cycle()
+        fight.leave_title()
+        self.assertNotIn("open", wait_page(fight).title)
+        fight = self.lost_run(21, told=(0b111111, 0, 0, 0))
+        self.assertIn("open", self.after_the_summary(fight).title)
+        rows = all_rows(fight)
+        for name in ("Hexer", "Troublemakers", "Firebomb", "Stagehands"):
+            self.assertTrue([row for row in rows if name in row], name)
+        self.assertFalse([row for row in rows if "Spear" in row], "told before")
+        self.assertEqual(too_long(fight), [])
+        go_to(fight, "Hexer")
+        fight.screenshot("unlocks_news")
+
+    def lost_run(self, points: int, done: tuple[str, ...] = (), **more: Any) -> BuildFight:
+        self.earlier(points, done, **more)
+        fight = self.run_bout()
+        self.lose(fight)
+        return fight
+
+    def test_b37_it_is_told_once(self) -> None:
+        fight = self.lost_run(2)
+        self.assertIn("open", self.after_the_summary(fight).title)
+        self.leave_title(fight)
+        self.assertIn("house", wait_page(fight).title)
+        fight.power_cycle()
+        fight.leave_title()
+        self.assertIn("house", wait_page(fight).title)
+
+    def test_b37_a_run_given_up_from_the_title_is_told_as_the_next_begins(self) -> None:
+        fight = self.after_a_win(20)
+        wait_page(fight)
+        fight.power_cycle()
+        fight.start_run()  # with Select held, which throws the old one away
+        self.assertIn("open", wait_page(fight).title)
+        self.assertTrue([row for row in all_rows(fight) if "Hexer" in row])
+
+    def test_b37_the_end_names_the_challenge_that_opened_something(self) -> None:
+        fight = self.lost_run(10, ("FULL_ROAR", "NOBODY_FELL"))
+        self.after_the_summary(fight)
+        for row, words in (("Ivaldi", "Win a fight with the roar at 10."), ("Shields Up", "nobody of yours falls")):
+            seen = go_to(fight, row)
+            self.assertIn(words, " ".join(seen.about), row)
+            self.assertEqual(too_long(fight), [])
+        fight.screenshot("unlocks_news_challenge")
+        self.assertIn("8 points", " ".join(go_to(fight, "Beastmaster").about))
+
+    def test_b38_everything_at_once_fits_on_the_last_page(self) -> None:
+        fight = self.lost_run(BAR[-1], CHALLENGES)
+        seen = self.after_the_summary(fight)
+        locks = len(BAR) + len(CHALLENGES)
+        self.assertGreater(seen.count, locks)
+        for _ in range(seen.count):
+            self.assertEqual(too_long(fight), [])
+            fight.press("D", 6)
 
     def test_b37_nothing_new_is_no_page(self) -> None:
         fight = self.after_a_win(9, told=(0xFFFFFFFF,) * 4)

@@ -562,3 +562,53 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | How do you learn that a Giant has three health bars? | The road says "Giant, 3 bars", a line says so before turn 1, the health box shows "x3", and the forecast says how many come after | The tester lost a run to it without knowing | Easy |
 | A gift earned with the last blow | Isn't thrown, and nobody announces it | It would land a turn after the bout is over | Some work, if you would rather have it |
 | Where do questions and the kneeling menu show? | Where they cover the fewest fighters. The captain stays in sight | They covered the people you decide about | Easy |
+
+## 1.1, one legend after the second boss
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Can the noble be the legend? | Yes | You asked for "a single unit", and the noble is one | Easy: one line |
+| What if the legend dies or you let them go? | Nobody takes their place | It makes the pick matter, and losing them hurt | Easy: one line |
+| Can you put the pick off, or skip it? | No. The page stays until you pick, but the second question leads back to the first | Waiting gains nothing | Easy |
+| Does a legend still have to be unlocked? | No. The line "Legends" in the unlocks still opens with your first win of fight 6, and now only tells you about them | That win is the moment you pick one anyway | Easy to drop the line |
+| **We changed older tests** | Four tests asked for level 9, two names or the unlock. They now ask for the pick after fight 6 | The rule changed first, on your word | Say so if you want to look at each |
+
+## Version 1.1: unlocks at the end of a run
+
+You asked for this: "The unlocks we save to the end of a run to display." These are the choices we made on the way. The plan was started without your approval, so say so if you want any of it otherwise.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Can something that opened in the middle of a run be used in that run? | Yes, as before. It is only told at the end, so it can turn up before the list has named it | You asked for when it is shown, not for when it opens | Easy: open it when the run ends. But then no run gets anything from what it opened |
+| When are they shown if a run is given up from the title screen? | As the next run starts, as before | That way of giving up has no last pages | Easy |
+| Does the list say which challenge opened something? | Yes, in place of "A challenge you met opened it" | At the end, the fight in which you met it is long past | Easy |
+
+## The crowd's moments (art, version 1.1)
+
+You said yes to the drawings. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How long is earned roar on the battle screen? | About a second: it drops in with the old number, turns to the new one with "+2", and leaves | "very briefly after the fight" | Easy: one number |
+| What if the fight is shown on the map, not on the battle screen? | Nothing new. The meter up there hops, as before | It is always in sight there | Easy |
+| Roar that comes a moment later, for a demand met by the fall or a Hero's down | It is in the number on the battle screen already | Else you would see "+1", and two more on the map | Leave it |
+| A blow that earns roar and spends all of it | Nothing drops in | "+1" beside a 0 only confuses | Easy |
+| Where does the large thumb stand? | Right above the words, and both go where they cover the fewest fighters. Your own is beside the menu | You decide about people, so you should see them | Easy |
+| In the Favorite's fight there is no room for the wide meter | Ours is narrower there: thumb, number and a thin bar | Their own meter is beside it | Easy, if theirs moves |
+| The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
+| **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |
+
+## The old gambler (version 1.1)
+
+You said yes to the whole page of lessons. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Does your save from 1.0 get the lessons? | He asks once, as the next run starts. "I know it all" keeps him quiet | You know the rules already, but may want to hear him | Leave it |
+| Does he interrupt with two lessons in a row? | Yes, up to two a turn and two when a screen opens. Warnings about bosses and kneeling captains come on top | More would be a lecture, fewer would leave things unsaid in the first bout | Easy: one number each |
+| Trading places: when does he tell you? | When one of the two is under half health | Two neighbors are there on turn 1, when it is no use yet | Easy |
+| Where is his switch? | Last row in Options: on, off, start over | "just the options" | Easy |
+| What does "Start over" do to the hello? | Nothing. He says every lesson once more, but doesn't ask again if you are new | You just told him | Easy |
+| His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
+| **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
+| **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |

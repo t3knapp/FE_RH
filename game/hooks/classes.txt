@@ -16,6 +16,7 @@ listen strike Powers_SeeStrike 60
 listen trap_sprung Powers_SeeTrap 60
 listen trick Powers_SeeTrick
 listen fall Powers_SeeFall 40
+listen fall_pays Powers_WillPay
 listen acted Powers_ActionOver 80
 listen bout_begin Powers_Forget
 listen bout_end Powers_BoutEnds 10

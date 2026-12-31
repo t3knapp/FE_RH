@@ -90,16 +90,13 @@ A beast that can join you now.
 A fighter who can join you now.
 
 ## UNLOCKED_LEGENDS
-From level 9, with two names.
+One a run, after the second boss.
 
 ## UNLOCKED_BY_BAR
 Opened at 
 
 ## UNLOCKED_POINTS
  points.
-
-## UNLOCKED_BY_CHALLENGE
-A challenge you met opened it.
 
 # The challenges, two lines each
 ## CHALLENGE_THREE_PASTS

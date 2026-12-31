@@ -7,9 +7,10 @@
 #include "teams.h"
 #include "classes.h"
 #include "weapons.h"
-#include "crowd.h"
+#include "crowd_look.h"
 #include "crowdpleaser.h"
 #include "gear.h"
+#include "gambler.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmio.h"
@@ -19,6 +20,7 @@
 #include "fontgrp.h"
 #include "functions.h"
 #include "hardware.h"
+#include "pictures.h"
 #include "popup.h"
 #include "soundwrapper.h"
 #include "uimenu.h"
@@ -26,6 +28,7 @@
 #include "constants/songs.h"
 
 extern struct ProcCmd CONST_DATA sProcScr_CombatAction[];
+extern struct ProcCmd CONST_DATA sProc_Menu[];
 void ClearBg0Bg1(void);
 
 RUN_DATA struct Spared gSpared[MOST_SPARED] = { 0 };
@@ -40,6 +43,7 @@ struct Kneeling
     u8 job;
     u8 by; /* our unit who brought them down, or 0 */
     u8 x, y;
+    u8 thumbX, thumbY; /* tiles of the screen */
     u16 item;
 };
 
@@ -136,16 +140,61 @@ static CONST_DATA struct MenuDef sThumb = {
     .onHelpBox = MenuStdHelpBox,
 };
 
-#define THEIR_COLORS 0xD000 /* of figures on the map */
+#define THEIR_COLORS 13 /* of figures on the map */
 #define CHOICE_HIGH 6 /* tiles */
-#define DRAWN_LAST 13 /* the marks are drawn too late in a frame for any other group of figures */
+#define THUMB_WIDE 4
+#define WORDS_BELOW 16 /* dots at the bottom of the screen: what is asked */
+#define KNEELING_WIDE 2
 
-/* Off the sand or not: the crowd looks at them */
+static CONST_DATA u16 sSquare[] = { 1, OAM0_SHAPE_16x16, OAM1_SIZE_16x16, 0 };
+
+/* Off the sand or not: the crowd looks at them. The player's own thumb goes with the menu */
 void Captain_PutKneeling(void * nothing)
 {
-    if (sKneeling.isSeen)
-        PutUnitSpriteForClassId(DRAWN_LAST, sKneeling.x * 16 - gBmSt.camera.x, sKneeling.y * 16 - gBmSt.camera.y,
-            THEIR_COLORS | OAM2_LAYER(2), sKneeling.job);
+    struct MenuProc * menu;
+    int x = sKneeling.x * 16 - gBmSt.camera.x, y = sKneeling.y * 16 - gBmSt.camera.y;
+
+    if (!sKneeling.isSeen)
+        return;
+
+    Picture_Upload(gPicture_KNEELING, TILE_KNEELING, KNEELING_WIDE);
+    CallARM_PushToSecondaryOAM(OAM1_X(0x200 + x), OAM0_Y(0x100 + y), sSquare,
+        OAM2_CHR(TILE_KNEELING) | OAM2_PAL(THEIR_COLORS) | OAM2_LAYER(2));
+
+    menu = Proc_Find(sProc_Menu);
+
+    if (menu != NULL)
+        Thumb_Put(menu->itemCurrent == 0 ? gPicture_MY_THUMB_DOWN : gPicture_MY_THUMB_UP,
+            sKneeling.thumbX * 8, sKneeling.thumbY * 8);
+}
+
+/* Beside the menu, where it covers the fewest, and never whoever kneels. The hand that picks is on the left */
+static void Thumb_FindRoom(struct MenuRect * menu)
+{
+    static CONST_DATA s8 beside[][2] = { { 10, 1 }, { -THUMB_WIDE - 2, 1 }, { 3, -THUMB_WIDE }, { 3, CHOICE_HIGH } };
+    int i, least = 0xFF;
+    int theirX = sKneeling.x * 16 - gBmSt.camera.x, theirY = sKneeling.y * 16 - gBmSt.camera.y;
+
+    for (i = 0; i < ARRAY_COUNT(beside); i++)
+    {
+        int left = (menu->x + beside[i][0]) * 8, top = (menu->y + beside[i][1]) * 8;
+        int right = left + THUMB_WIDE * 8, bottom = top + THUMB_WIDE * 8;
+        int under;
+
+        if (left < 0 || top < 0 || right > DISPLAY_WIDTH || bottom > DISPLAY_HEIGHT - WORDS_BELOW)
+            continue;
+
+        under = Fighters_Under(left, top, right, bottom);
+        if (theirX + 16 > left && theirX < right && theirY + 16 > top && theirY < bottom)
+            under += 0x80;
+
+        if (under < least)
+        {
+            least = under;
+            sKneeling.thumbX = left / 8;
+            sKneeling.thumbY = top / 8;
+        }
+    }
 }
 
 static void Kneel_Ask(ProcPtr proc)
@@ -154,6 +203,7 @@ static void Kneel_Ask(ProcPtr proc)
 
     sKneeling.isSeen = TRUE;
     Menu_FindRoom(&rect, CHOICE_HIGH, sKneeling.x, sKneeling.y);
+    Thumb_FindRoom(&rect);
 
     LoadUiFrameGraphics();
     ResetTextFont();
@@ -198,8 +248,20 @@ static void Kneel_HandOver(ProcPtr proc)
     sKneeling.waits = 0;
 }
 
+/* The Twins kneel by another rule */
+static void Kneel_IsExplained(ProcPtr proc)
+{
+    if (Twin_Is(sKneeling.person))
+        return;
+
+    sKneeling.isSeen = TRUE; /* he talks about someone who can be seen */
+    Gambler_Speaks(AT_KNEELING, NULL, proc);
+}
+
 static CONST_DATA struct ProcCmd sKneel[] = {
     PROC_SLEEP(8),
+    PROC_CALL(Kneel_IsExplained),
+    PROC_SLEEP(0),
     PROC_CALL(Kneel_Ask),
     PROC_SLEEP(0),
     PROC_CALL(Kneel_Answered),

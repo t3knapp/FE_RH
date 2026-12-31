@@ -1,8 +1,9 @@
-/* What the crowd likes, whom it saves, and the encore. crowd_crit.c has the sure critical, crowd_meter.c what
-   is on screen. */
+/* What the crowd likes, whom it saves, and the encore. crowd_crit.c has the sure critical, crowd_look.h
+   what is on screen. */
 
 #include "crowd.h"
 #include "bosses.h"
+#include "crowd_look.h"
 #include "crowdpleaser.h"
 #include "builds.h"
 #include "chants.h"
@@ -43,6 +44,7 @@ SCRATCH_DATA static u8 sVerdict = 0;
 
 SCRATCH_DATA static bool8 sAttackIsOn = FALSE;
 SCRATCH_DATA static u8 sMayPay = 0;
+SCRATCH_DATA static u8 sEarned = 0; /* since the last Crowd_CountEarned, and not spent again */
 
 void Crowd_ActionBegins(void)
 {
@@ -82,9 +84,30 @@ int Crowd_CheerOnTop(int change)
         roar = ROAR_MAX;
 
     gCrowd.roar = roar;
+    sEarned = sEarned + roar > before ? sEarned + roar - before : 0;
     Tell_cheered(&gCrowd.roar);
 
     return roar - before;
+}
+
+void Crowd_CountEarned(void)
+{
+    sEarned = 0;
+}
+
+int Crowd_Earned(void)
+{
+    return sEarned;
+}
+
+int Crowd_WouldPay(int change)
+{
+    if (sAttackIsOn && change > sMayPay)
+        change = sMayPay;
+    if (change > ROAR_MAX - gCrowd.roar)
+        change = ROAR_MAX - gCrowd.roar;
+
+    return Bar_IsEmpty() ? 0 : change;
 }
 
 void Crowd_Pay(int points)
@@ -264,7 +287,7 @@ void Crowd_ShowVerdict(ProcPtr proc)
     if (sVerdict == VERDICT_NONE)
         return;
 
-    NewPopup_Simple(popups[sVerdict], VERDICT_FRAMES, 0, proc);
+    Thumb_WithWords(NewPopup_Simple(popups[sVerdict], VERDICT_FRAMES, 0, proc), sVerdict != VERDICT_DIES);
     sVerdict = VERDICT_NONE;
 }
 
