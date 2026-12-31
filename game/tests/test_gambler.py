@@ -910,6 +910,26 @@ class HisWords(unittest.TestCase):
                         game.write(0x0203FE00, line.encode() + b"\0")
                         self.assertLess(game.call("GetStringTextLen", 0x0203FE00), 27 * 8, line)
 
+    def test_b120_he_calls_the_command_what_the_menu_calls_it(self) -> None:
+        """B120: bracing is the command the menu shows, and no other name is in his mouth"""
+        command = re.search(r"^## GAME_695\n(.+)$", (HERE / "text/rules.txt").read_text(), re.M)
+        assert command, "the name of the command is gone from text/rules.txt"
+        words = " ".join(line for box in lines()["BRACE"] for line in box)
+        self.assertIn(f"Pick {command[1]}.", words)
+        self.assertNotIn("Wait", words)
+
+    def test_b120_sparing_is_said_to_cost(self) -> None:
+        """B120: a spared captain costs roar, so he may not make it sound like a gain"""
+        words = " ".join(line for box in lines()["CAPTAIN"] for line in box)
+        self.assertIn("Spare them: it costs 1 roar.", words)
+        self.assertNotIn("for 1 roar", words)
+
+    def test_b113_what_opened_is_told_the_same_after_a_win(self) -> None:
+        """B113: the lesson on unlocks comes after a won run as well, so it may not call the player a loser"""
+        words = " ".join(line for box in lines()["UNLOCKS"] for line in box)
+        self.assertIn("Win or lose", words)
+        self.assertNotIn("losers", words)
+
     def test_b120_the_numbers_are_the_rules(self) -> None:
         def rule(file: str, name: str) -> int:
             found = re.search(rf"^(?:#define )?{name}(?: =)? (\d+)\b", (HERE / file).read_text(), re.M)
