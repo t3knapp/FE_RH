@@ -116,10 +116,13 @@ static int LegendsSet(void)
 }
 
 /* Two pages have something else in the legend's set, and leave that of a fourth army free. This one, about the fight,
-   has it there already, and loads everyone's colors again for each side */
+   has it there already, and loads everyone's colors again for each side. The last time is for the map: a battle holds up
+   its drawing too, and must not find the page's set here */
 void Gold_Load(void)
 {
-    sSet = Proc_Find(gProcScr_ChapterStatusScreen) != NULL ? COLORS_ON_PAGES : COLORS_OF_LEGEND;
+    bool isPageUp = gBmSt.gameGfxSemaphore != 0 && Proc_Find(gProcScr_ChapterStatusScreen) != NULL;
+
+    sSet = isPageUp ? COLORS_ON_PAGES : COLORS_OF_LEGEND;
     PutShades(LegendsSet(), 0);
 }
 
