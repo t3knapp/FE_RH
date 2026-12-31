@@ -30,6 +30,7 @@ POSES = (
 )
 OLD = 201  # animations in the original
 STILL_ORIGINAL = (("Wyvern Lord", "Sword"),)  # nobody has drawn it
+MONKS_HEAL_ON_THE_MAP = ("Surgeon", "Staff")  # the original's, whose figure a Surgeon has without the art
 DRAWN_RED = ("spear_woman",)  # by the artist
 STAFF, HAND_AXE = "STAFF_HEAL", "AXE_HANDAXE"
 FOLDERS = {"Anima": "Magic", "Light": "Magic", "Dark": "Magic"}
@@ -104,8 +105,9 @@ class BattleFigures(Powers):
         for kind, item in (*arms(name), ("Unarmed", "")):
             with self.subTest(name, who=who, kind=kind):
                 seen, pose = self.pose(who, item), self.picked(look, name, kind)
-                self.assertEqual(seen if pose or seen >= OLD else None, pose)
-                self.assertNotEqual(seen, 0xFFFF, "there is always something to show")
+                self.assertEqual(seen if pose or OLD <= seen < 0xFFFF else None, pose)
+                if HAS_ART or (name, kind) != MONKS_HEAL_ON_THE_MAP:
+                    self.assertNotEqual(seen, 0xFFFF, "there is always something to show")
 
     def test_b130_the_new_starting_classes_have_their_own_on_both_sides(self) -> None:
         self.two()
@@ -276,7 +278,7 @@ class Fights(Powers):
 
     def test_b130_b133_staves(self) -> None:
         for name in (*NEW, *FIRST):
-            if "Staff" in CLASSES[name]["weapons"]:
+            if "Staff" in CLASSES[name]["weapons"] and (HAS_ART or (name, "Staff") != MONKS_HEAL_ON_THE_MAP):
                 for who in ("man", "woman"):
                     self.heal(name, who)
         self.heal("Valkyrie", "man", has_second=False)
