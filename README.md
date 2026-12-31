@@ -8,13 +8,13 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 |:---:|:---:|
 | *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
 
-> **Version 1 is out.** A whole run can be played from the first bout to freedom. It is being playtested now. The art is still stand-ins from the original game, and new art comes next.
+> **Version 1 is out.** A whole run can be played from the first bout to freedom. It is being playtested now.
 
 ## Installation
 
 You need your own legally obtained copy of Fire Emblem: The Sacred Stones (US).
 
-1. Download [the-colosseum-v1.0.ups](https://github.com/t3knapp/FE_RH/releases/tag/v1.0).
+1. Download [the-colosseum-v1.1.ups](https://github.com/t3knapp/FE_RH/releases/tag/v1.1).
 2. Apply it to an unmodified copy of the game with a UPS patcher, such as [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 3. Open the patched file in a GBA emulator.
 
