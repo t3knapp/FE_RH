@@ -230,7 +230,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B153:** The newest run comes first, and the last 220 stay. A won run has a blue W, a lost one a red L.
 - **B154:** The list holds after switching off. If one run in it is damaged, only that one can't be read. What else is saved never changes because of it.
 
-*B151 to B154: Tyler, 2026-12-31, "Alongside the hall of champions have a list of all runs. With W or L (blue or red) and some basic stats of the run like on the champions hall", and picked "Flip with Left and Right" for the plan with these rules.*
+*B151 to B154 are decided: a list of every run beside the hall, with a blue W or a red L and its basic numbers. The decision was made to turn to it with Left and Right.*
 
 **In a fight**
 
