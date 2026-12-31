@@ -5,4 +5,4 @@ MARK_TILE = 0x3C # below the rope of HELD_TILE, whose drawing is only one row hi
 
 # In hundredths of an ordinary gladiator's numbers, measured in the game: docs/devtools/CIRCUIT_1_REAL.md
 COLLECTOR_TEAM = 102 # those beside the Collector. 127 while everyone had a class by then
-BLOOD_TEAM = 102 # everyone in a blood bout, on top of what the bout has anyway
+BLOOD_TEAM = 114 # everyone in a blood bout, on top of what the bout has anyway

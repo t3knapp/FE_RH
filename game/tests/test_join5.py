@@ -237,7 +237,7 @@ class NoBloodNoHero(RunTest):
 
     def test_b54_blood_bouts_have_numbers_of_their_own_after_the_first_circuit(self) -> None:
         """All as they were measured. The first circuit's is met without any class since 1.1"""
-        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (102, 122))
+        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (114, 100))
         self.assertEqual((constant("BLOOD_TEAM_LATER"), constant("BLOOD_CAPTAIN_LATER")), (106, 122))
 
 

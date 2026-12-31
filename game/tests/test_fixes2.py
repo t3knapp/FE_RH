@@ -390,11 +390,11 @@ class Alone(Powers):
     (docs/arena/TRAINING_AND_BOSSES.md). Both hold steel of the same kind."""
 
     def test_b58_a_starter_alone_loses_to_the_first_boss(self) -> None:
-        with Rest() as game:
-            game.wait(TITLE)
-            game.start_run(1, step="READY", won=2, stop=6)
-            game.wait_for_turn()
-            boss = game.unit("collector")
+        with Rest() as run:
+            run.wait(TITLE)
+            run.start_run(1, step="READY", won=2, stop=6)
+            run.wait_for_turn()
+            boss = run.unit("collector")
         power, skill, speed, defense, _ = boss.stats
         health, attack = boss.max_health, power + 10  # with a steel lance
         found = {}

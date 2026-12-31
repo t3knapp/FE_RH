@@ -137,7 +137,7 @@ What was asked: with the first class at level 4, the new order of bosses and the
 - **Control:** the same seeds, 0 to 23 for each house, everything unlocked, no deals. Two of the earlier runs broke off and aren't counted.
 - **Varied:** all of the change together, so it doesn't tell which part does what.
 - **Margin:** 95% of the time. **What counts as balanced:** about 1 whole run in 3, and big fights at about 80%.
-- **Blind spots:** as for the runs above. The Old Champion never came, since nobody was in the hall. A very first run wasn't played.
+- **Blind spots:** as for the runs above. The first circuit's blood bout had other numbers (1.02 and 1.22) in these runs. This player goes around it. The Old Champion never came, since nobody was in the hall. A very first run wasn't played.
 
 ## Method
 

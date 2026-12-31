@@ -68,7 +68,7 @@
 | Everyone 28% weaker | 38 of 38 | 25 of 32 | 2 of 4 | 87% (±7) |
 
 - **It had to be a fifth and not a tenth.** The simulator's tenth was for an ordinary big fight. The Collector's own rule makes his harder.
-- **The first circuit's blood bout** got a wall too, since nobody has a class in bout 2: 5 of 22 won. With 1.02 for everyone and another 1.22 for the captain (1.14 and 1.30 before) it is **31 of 42** (73%, ±13), where 1.0 had 76%. With 1.07 and 1.26 it was 25 of 42.
+- **The first circuit's blood bout** got a wall too, since nobody has a class in bout 2: 5 of 22 won. Everyone has 1.14, and the captain had another 1.30 on top. Without that extra it is **28 of 42** (66%, ±14). In 1.0 it was 76% (±18), and the aim is about two of three. Weaker teams were tried too and gave 25 to 32 of 42, but then those beside the captain are hardly stronger than in any other bout, and a blood bout should be.
 - **B58 is about the Collector alone now.** With those beside him at 1.02, some starters beat one of them in a duel.
 - **Control:** the same 37 teams with the same two throws of the dice in each row, saved from 64 runs. For the blood bout the same 42 runs (56 were started).
 - **Margin:** 95% of the time. "Nobody trained" is only two teams, so it says little.
