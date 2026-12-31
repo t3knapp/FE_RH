@@ -24,6 +24,7 @@ enum
     STEP_NONE, /* no run. A fixed fight from the tables has this too */
 
     STEP_HOUSE, /* the start */
+    STEP_NOBLE, /* a man or a woman */
     STEP_WEAPON,
     STEP_PAST,
     STEP_FIGHTERS,

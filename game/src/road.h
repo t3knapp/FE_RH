@@ -68,6 +68,7 @@ int Road_BloodAt(int circuit);  /* the stop of its blood bout */
 
 void Road_Open(ProcPtr proc);    /* the map. Sets gRun.stop */
 void Start_House(ProcPtr proc);  /* the first screens of a run */
+void Start_Noble(ProcPtr proc);
 void Start_Weapon(ProcPtr proc);
 void Start_Past(ProcPtr proc);   /* builds_page.c */
 void Start_Fighters(ProcPtr proc);

@@ -78,6 +78,12 @@ def pick(game: Game, text: str) -> None:
     game.press("A", 6)
 
 
+def go_past(game: Game, title: str) -> None:
+    """Whichever row the hand is on"""
+    wait_page(game, title)
+    game.press("A", 6)
+
+
 def all_rows(game: Game) -> list[str]:
     """Every row of the page, by moving the hand through all of them once around."""
     seen = wait_page(game)

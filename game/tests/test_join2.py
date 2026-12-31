@@ -316,7 +316,7 @@ class Circuit(Joined2):
     def test_b2_a_whole_circuit(self) -> None:
         Circuit.pictures = 0
         game = self.begin(seed=14)  # one whose rewards all come on pages of their own
-        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS"):
+        for step in ("HOUSE", "NOBLE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS"):
             self.come_to(step)
             self.look(step.lower())
             self.switch_off()
