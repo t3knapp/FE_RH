@@ -158,6 +158,26 @@ class Regular(Looks):
         after = self.assert_painted("stripes and rubble")
         self.assertEqual({at for at in WHOLE if before[at] != after[at]}, {(6, 3), (3, 5), (2, 2)})
 
+    def test_b122_the_top_row_is_right_after_a_help_line_moved_the_map(self) -> None:
+        """With a line of help below, the map moves up a row for a cursor near the edge, and then back."""
+        self.arena = "colonnade"
+        self.game = cast(Fight, Fight.start("first"))
+        self.addCleanup(self.game.close)
+        self.game.stand("wick", (3, 7))
+        self.game.walk("wick", 3, 8)
+        self.game.choose("Trap")
+        self.game.wait(20)
+        self.game.choose("Snare")
+        self.game.wait(40)
+        self.assertEqual(self.camera(), (0, 16))
+        self.game.press("B", 60)
+        self.assertEqual(self.camera(), (0, 0))
+        self.assert_painted("back again")
+
+    def camera(self) -> tuple[int, int]:
+        x, y = struct.unpack("<2h", self.game.read(symbol("gBmSt") + 0x0C, 4))
+        return x, y
+
     def test_b123_the_fire_lanes(self) -> None:
         self.begin("fire_lanes")
         for turn in range(1, 4):
