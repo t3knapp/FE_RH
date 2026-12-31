@@ -127,7 +127,9 @@ class LastPages(Unlocks):
             elif found and not fight.map_is_up():
                 return found
             else:
-                fight.press("A", 10) if not found else fight.wait(5)
+                # not once a page begins to open, for that would close it before we see it
+                is_opening = fight.find_proc("sProc_Page")
+                fight.press("A", 10) if not found and not is_opening else fight.wait(5)
         raise AssertionError(f"never the title, after {found}")
 
     def test_b39_after_freedom_come_the_team_the_hall_and_the_bar(self) -> None:

@@ -180,6 +180,15 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B122 to B125 are decided: Tyler, 2026-12-30, "Menu and arenas are good", and yes to the plan for building them, the jumping crowd included. No rule, number, layout or starting place changes with them.*
 
+**The legend in gold**
+
+- **B143:** From the moment the player makes someone a legend, their figure is gold on the sand and on every page that shows the team. On the sand it gleams for a moment every two seconds or so. Once they have moved, they turn gray like anyone else.
+- **B144:** In battle their clothes and armor are gold, on whichever side they stand. Rivals never turn gold, and neither does a champion of the player's who comes back as a rival.
+- **B145:** The name box on the sand and the panels on their side of the battle screen are gold. The words stay easy to read.
+- **B146:** The gold is still there after switching off, and gone with a new run. It changes no rule and no number.
+
+*B143 to B146 are decided: on 2026-12-31 the decision was made to give legends a gold figure and gold panels, from [the page with this look](https://claude.ai/artifact/4YsiY1DDFEADGwifzx1zCB).*
+
 **The old gambler** ([his lessons](arena/TUTORIAL.md))
 
 - **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".
@@ -398,7 +407,7 @@ new run ->| roads  -> bout (arena + type + school) -> verdicts   |-> freedom or 
 - **M4: Builds** - B20 to B25, B49, B51, B57, B58, B60, B69, B93 to B99. Levels, classes, epithets, pasts, packs, Chants, charms, relics
 - **M5: A whole run** - B33, B46, B47, B55, B56, B59, B61 to B66, B75 to B77, B100. Nine bouts, team types and scratch teams, the five arenas and the boss stages, patrons, the houses finished by then, the way out
 - **M6: Progression** - B36 to B39, B42 to B45, B48, B71, B72, B78. Unlocks, the hall, returning champions, the Old Champion, quarters
-- **After version 1: Art** - B101 to B104 first, the crowd's moments. Then B128 to B134, faces and looks
+- **After version 1: Art** - B101 to B104 first, the crowd's moments. Then B128 to B134, faces and looks. Then B143 to B146, the legend in gold
 - **M7: The rest** - more arenas, bout types, vows and testimonies
 
 ## 7. Open questions and risks
