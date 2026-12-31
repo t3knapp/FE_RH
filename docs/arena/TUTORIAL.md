@@ -53,7 +53,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 |---|---|---|
 | **The goal** | Your first turn | The box says who has to fall.<br>Do that and you've won. |
 | **The roar** | Right after the goal | That's the roar up there. The<br>crowd's love, from 0 to 10.<br><br>Down a rival or land a<br>critical, and up it goes. |
-| **Brace** | First time you move someone who has nobody to hit | Nobody to hit? Pick Wait. That<br>makes them brace.<br><br>The next hit on them does only<br>half. Cheapest trick I know. |
+| **Brace** | First time you move someone who has nobody to hit | Nobody to hit? Pick Brace.<br>They hold their ground.<br><br>The next hit on them does only<br>half. Cheapest trick I know. |
 | **The roar sinks** | First new turn that costs you roar | The crowd's bored already. You<br>lose 1 roar each new turn.<br><br>And 1 more if none of yours<br>attacked. So go hit someone! |
 | **The thumb** (always) | One of yours is under half health, or turn 3 begins, whichever is first | See the thumb by the roar? It<br>says who lives if they fall.<br><br>At 5 roar or more, the crowd<br>saves them. Under 5, they die.<br><br>And if it's you who dies, it's<br>all over. Mind my investment. |
 | **Their criticals** | Your turn begins, and one critical from a rival in reach could down your noble | One critical from them does<br>double. It could end you.<br><br>Step back, brace or heal. I've<br>seen big bets die that way. |
@@ -61,7 +61,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | **Setting it up** | First forecast after that where your hit would do it | Hit with the weapon that beats<br>theirs, and they stagger.<br><br>Or catch them between two of<br>yours. Then a friend finishes. |
 | **Sure critical** | A rival is off balance and you have 3 roar | Got 3 roar? Pick Sure crit on<br>someone who's off balance.<br><br>Double damage, no luck needed.<br>I love a bet that's fixed. |
 | **Encore** | You have 4 roar and someone has gone | The crowd wants more! For 3<br>roar, someone goes again.<br><br>You need 4 to ask, and it's<br>once a turn. Spend it well. |
-| **A captain kneels** (always) | Before the choice opens | Oh, they're on their knees.<br>Finish them: 2 roar, a weapon.<br><br>Or spare them for 1 roar. They<br>may join you, or owe you one. |
+| **A captain kneels** (always) | Before the choice opens | Oh, they're on their knees.<br>Finish them: 2 roar, a weapon.<br><br>Spare them: it costs 1 roar.<br>They may join, or owe you one. |
 
 ### Later on the sand
 
@@ -119,7 +119,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 |---|---|---|
 | **Patrons** | First deal | Rich friends of mine. Do as<br>they ask, and they pay well.<br><br>Break your word, and you pay.<br>You can always say no. |
 | **His own deal** | First time he turns up as a patron | Oh, this one's mine. One more<br>rival, and double the purse.<br><br>What, you thought the advice<br>was free forever? |
-| **Unlocks** | First thing that opens | Something new for next time.<br>Even losers open doors here. |
+| **Unlocks** | First thing that opens | Something new for next time.<br>Win or lose, doors open here. |
 | **Quarters** | First choice of quarters | Pick where you sleep. It helps<br>for this whole run. |
 | **Standard Bearer** | First run with them | All eight tiles around this<br>one share their power.<br><br>So stay close and stay up<br>front. Yes, both. Sorry. |
 | **Beastmaster** | First run with them | Beasts don't hold weapons.<br>They eat them.<br><br>What they eat, they become. Go<br>on, spoil them. Not my hat. |

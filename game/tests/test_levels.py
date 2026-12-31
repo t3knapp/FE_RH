@@ -169,7 +169,7 @@ class SecondClass(Growing):
                         before, weapons = self.numbers(game, "kesh"), game.read(game.unit_address("kesh") + RANKS, 8)
                         seen = self.next_day(game)
                         self.assertIn("second", seen.title)
-                        self.assertEqual([row.strip() for row in seen.rows], [f"Also a {name}" for name in rest])
+                        self.assertEqual([row.strip() for row in seen.rows], [f"Also: {name}" for name in rest])
                         pick(game, second)
                         wait_page(game, "Before")
                         self.assertEqual(game.unit("kesh").job, job(first), "their figure stays")

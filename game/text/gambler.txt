@@ -41,8 +41,8 @@ Down a rival or land a
 critical, and up it goes.
 
 ## OLDMAN_BRACE
-Nobody to hit? Pick Wait. That
-makes them brace.[A]
+Nobody to hit? Pick Brace.
+They hold their ground.[A]
 The next hit on them does only
 half. Cheapest trick I know.
 
@@ -93,8 +93,8 @@ once a turn. Spend it well.
 ## OLDMAN_CAPTAIN
 Oh, they're on their knees.
 Finish them: 2 roar, a weapon.[A]
-Or spare them for 1 roar. They
-may join you, or owe you one.
+Spare them: it costs 1 roar.
+They may join, or owe you one.
 
 ## OLDMAN_TWO_HITS
 Four points faster, and you
@@ -302,7 +302,7 @@ was free forever?
 
 ## OLDMAN_UNLOCKS
 Something new for next time.
-Even losers open doors here.
+Win or lose, doors open here.
 
 ## OLDMAN_QUARTERS
 Pick where you sleep. It helps
