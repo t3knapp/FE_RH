@@ -15,7 +15,6 @@ from test_classes import Powers
 from test_crowdpleaser import Bar
 from test_favorite import Stage
 from test_feeding import Keeper
-from test_levels import Growing
 from test_loot import STEEL_AXE, STEEL_SWORD, Loot
 from test_old_champion import Lane
 from test_rivals import Rivals, between
@@ -392,22 +391,6 @@ class Team(BuildTest):
             self.assertEqual(too_long(game), [])
             game.press("D", 6)
         game.screenshot("fixes4_pasts")
-
-
-class Levels(Growing):
-    def test_b24_level_9_says_why_there_is_no_legend(self) -> None:
-        game = self.rest("LEVEL", won=7)
-        self.make(game, "kesh", 9, "Blade", "Hero", "Swordmaster")
-        self.mate(game, "kesh", 2, 0)
-        self.mate(game, "kesh", 3, 0)
-        found = []
-        for _ in range(3):
-            seen = wait_page(game)
-            found += [*seen.about, *seen.beside]
-            game.press("D", 6)
-        self.assertTrue([line for line in found if "Legend: 0 of 2 names" in line], found)
-        self.assertEqual(too_long(game), [])
-        game.screenshot("fixes4_no_legend")
 
 
 class Freed(test_join4.WayOut):

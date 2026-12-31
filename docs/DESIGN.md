@@ -66,7 +66,7 @@
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
 - **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
-- **Proposed:** promotions at levels 3, 6 and 9, nicknames earned by deeds, and a last legend step at level 9 with two nicknames.
+- **Proposed:** promotions at levels 3 and 6, and nicknames earned by deeds. **Decided by Tyler, 2026-12-30:** one legend a run, whom you pick after the second boss.
 - **Proposed, half answered:** weapon mastery, where a fighter gets better with a kind of weapon by using it ([TEAM.md](arena/TEAM.md)). Asked whether a new class's weapon should start with some practice, Tyler said "Kk sounds good".
 
 ### Past Lives ([the eight](arena/PAST_LIVES.md))
@@ -263,7 +263,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B54:** Each circuit has exactly one blood bout, and at least one route avoids it. *Proposal, 2026-12-30:* the Crowdpleaser's first circuit has none (B100).
 - **B55:** A team of a given type always holds at least two of its signature fighters, and two teams of one type in a run are never identical.
 - **B56:** A scratch team stays within its circuit's points budget and the limits in TEAMS.md.
-- **B57:** A champion with two epithets who has reached the legend level becomes a legend, if unlocked, and the player picks which of their two class powers becomes its legend version. Without two epithets they stay a champion. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.
+- **B57:** After the second boss (bout 6) is beaten, the player makes one fighter on the team a legend, the noble included, and picks which of their two class powers becomes its legend version (Tyler, 2026-12-30: "Can we have you choose a single unit to be legend after 2nd boss?"). It costs no level and no epithets. A run has one legend: if they die or leave, nobody takes their place, and recruits never are one. *Proposal, 2026-12-30:* a legendary Great Knight's charge does full damage to the first in the line and half to those behind, and never downs both Twins.
 - **B58:** An untrained fighter loses a plain one-on-one against an ordinary circuit 1 gladiator. (A proposal: that means one of those in the circuit's big bout. The two bouts before it are easier on purpose.) A legend downs the same gladiator in one hit. Fight 1 rivals are weaker than ordinary, see B67.
 - **B59:** Every circuit 3 road map has a fight that includes ordinary circuit 1 gladiators at their old strength.
 - **B60:** Becoming a first class, champion or legend shows the old and new numbers side by side.

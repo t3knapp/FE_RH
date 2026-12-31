@@ -184,7 +184,11 @@ Pick a class for
 ## PICK_SECOND_TITLE
 Add a second class
 ## PICK_LEGEND_TITLE
-Become a legend
+Which power?
+## LEGEND_TITLE
+Make one a legend
+## LEGEND_NEEDS
+Only with two powers.
 ## PICK_ALSO
 Also a 
 ## PICK_LEGEND
@@ -248,7 +252,7 @@ Picks a class in
 ## AHEAD_SECOND
 Adds a second class in 
 ## AHEAD_LEGEND
-Legend at level 9, two names. Has 
+After the second boss, one legend:
 ## AHEAD_IN
  exp:
 ## AHEAD_HELP
@@ -258,8 +262,8 @@ lies ahead.
 ## AHEAD_MORE
 Pasts, names and Chants
 
-## AHEAD_NO_LEGENDS
-Legends open once you win fight 6.
+## AHEAD_HAD_LEGEND
+The one legend is chosen.
 
 ## AHEAD_MORE_HELP
 Who everyone was, their names, and

@@ -475,7 +475,9 @@ class Days:
             game.press("A", 8)
         elif title.startswith("Without a weapon"):
             self.pick(seen, 1)
-        elif game.step in ("HOUSE", "WEAPON", "PAST", "CHANT", "QUARTERS", "REWARD", "NAME") or "class" in title:
+        elif game.step in ("HOUSE", "WEAPON", "PAST", "CHANT", "QUARTERS", "REWARD", "NAME") or any(
+            word in title for word in ("class", "legend", "Which power")
+        ):
             self.pick(seen, dice.randrange(seen.count))
         else:
             game.press("A", 8)

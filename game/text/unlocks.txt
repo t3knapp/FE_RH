@@ -90,7 +90,7 @@ A beast that can join you now.
 A fighter who can join you now.
 
 ## UNLOCKED_LEGENDS
-From level 9, with two names.
+One a run, after the second boss.
 
 ## UNLOCKED_BY_BAR
 Opened at 

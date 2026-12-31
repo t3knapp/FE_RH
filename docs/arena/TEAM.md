@@ -38,7 +38,7 @@ Everyone alive gains a level after each fight, so nobody falls behind for hittin
 | 1 | Fight 1 | Whom you recruit. Each starting class has a weapon and one trick |
 | 3 | Fight 3 | One of three classes, each with its own power |
 | 6 | Fight 6, **champion** | One of the two you turned down. Its power is added to the first |
-| 9, with two epithets | Fight 9, **legend** | Which of the two powers loses its limit |
+| Any | After the second boss, **legend** | Which one fighter, and which of their two powers loses its limit |
 
 **Decided by Tyler:** you pick from two or three classes with different themes, the second class is one you turned down, and a fighter visibly changes at every class pick. The levels 3, 6 and 9 and all the classes below are proposals.
 
@@ -63,7 +63,7 @@ The powers, legends, stats and exact rules are in [the class library](classes/cl
 
 ### Epithets: what they become by doing
 
-Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and neither class pick waits for one. Becoming a [legend](GROWTH.md) does: it takes two.
+Classes are what you plan. **Epithets are what the crowd names you for.** Do the deed once in a bout and you earn the name and its skill. A fighter can hold two. They are a bonus on top of the class, and nothing waits for one: neither a class pick nor a [legend](GROWTH.md#legends).
 
 **The crowd gives one name a bout at most, for the rarest deed done in it, and none in the bout right after.** In the playtest the first bout alone gave three or four names. Now a won run ends with about four. From the rarest down: the Undying, the Kind, the Wall, the Scavenger, the Closer, the Beloved, the Ghost, the Reaper, the Peerless, the Executioner, Giantslayer, the Ox. If two did the same deed, the one with fewer names gets it.
 
@@ -92,7 +92,7 @@ Classes are what you plan. **Epithets are what the crowd names you for.** Do the
 - **The Kind** needed a full team of four with all three teammates hurt.
 - **The Closer** gave roar at the moment the fight ended, too late to use.
 
-None of the numbers are tested. Watch how often each deed happens too, because two epithets make a [legend](GROWTH.md) and legends should be rare.
+None of the numbers are tested. Watch how often each deed happens too.
 
 So a plan reads: *"Sen is a Trapper who will go Assassin, then add Rogue. The Ghost would suit that, so I'll send Sen into the Shifting Walls, where they can hit and vanish."* The bout you pick, the arena and the class goal all pull on each other.
 

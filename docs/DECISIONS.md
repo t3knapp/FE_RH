@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-30 - One legend a run, picked after the second boss
+
+- **Decided by Tyler:** "Can we have you choose a single unit to be legend after 2nd boss?", and then "Only move the legend" out of two plans. Classes stay at levels 3 and 6
+- **Rejected by Tyler for now:** both classes coming from bosses too. The first two bosses would have to be a quarter weaker
+- **Proposed by Claude, Tyler decides by merging:** the noble can be the legend, nobody replaces one who dies, and recruits never are one. Epithets keep their skills
+- **It replaces** level 9 and two epithets, which was never Tyler's rule
+
 ## 2026-12-30 - How the crowd's moments look
 
 - **Decided by Tyler:** "Yes, build it", to drawings of a thumb, a roar meter with a bar, a kneeling captain, and earned roar on the battle screen (B101 to B104). Tyler on the last: "I want in the battle screen if you earn roar for it to display there very briefly after the fight"
