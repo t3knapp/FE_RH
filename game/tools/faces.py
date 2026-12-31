@@ -17,6 +17,7 @@ TABLE_USE = 0x08005524  # where the only code that reads the table has its place
 SHEET_HEAD = b"\0\x04\x10\0"  # not compressed, and 0x1000 bytes with these four
 BLINKS = 1
 HALF_AT, SHUT_AT = 0x18, 0x58  # the eyes, among the tiles of the large face
+REST_AT = 0x1C  # the mouth at rest and the face around it. The status screen takes them from here
 
 # Which tiles of the face, 12 wide, go where on the game's sheet, 32 wide: left, top, wide, high, and the first there
 PIECES = (
@@ -65,9 +66,11 @@ def large(portrait: portraits.Portrait) -> bytes:
         for y in range(high):
             for x in range(wide):
                 sheet[first + y * 32 + x] = tile(portrait.face, left + x, top + y)
-    for first, eyes in ((HALF_AT, portrait.half), (SHUT_AT, portrait.shut)):
-        for i in range(8 if eyes else 0):
-            sheet[first + i // 4 * 32 + i % 4] = tile(eyes, i % 4, i // 4)
+    mouth = portrait.mouth
+    rest = portraits.cut(portrait.face, (mouth.left * 8, mouth.top * 8), portraits.PART)
+    for first, part in ((HALF_AT, portrait.half), (SHUT_AT, portrait.shut), (REST_AT, rest)):
+        for i in range(8 if part else 0):
+            sheet[first + i // 4 * 32 + i % 4] = tile(part, i % 4, i // 4)
     return SHEET_HEAD + b"".join(sheet)
 
 

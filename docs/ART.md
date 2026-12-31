@@ -266,7 +266,6 @@ All of these are from the [community's free collection](https://github.com/Kloki
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The 14 new fighters | Faces of people from the original | Faces of their own |
 | The Giant | A Warrior like any other | Someone twice the size, and health bars you can count |
 | Losing a health bar | The health is full again, and a line says how many are left | A stagger, and a bar that breaks |
 | The Menagerie's handler and the Giant's keepers | A Trapper | A whip or a chain |

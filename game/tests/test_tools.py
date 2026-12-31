@@ -290,6 +290,18 @@ class Portraits(unittest.TestCase):
                 there = [face[(top + y) * 8 + i // 8][(left + x) * 8 + i % 8] for i in range(64)]
                 self.assertEqual(dots, there, (left + x, top + y))
 
+    def test_b128_the_status_screen_finds_the_mouth_where_it_looks(self) -> None:
+        """It draws the face with these eight tiles in place of the ones at the mouth"""
+        dice = random.Random(3)
+        portrait = portraits.read(self.written(full_png(self.full())))
+        face = [[dice.randrange(16) for _ in range(96)] for _ in range(80)]
+        sheet = faces.large(portrait._replace(face=face))
+        for x, y in product(range(4), range(2)):
+            tile = sheet[4 + (0x1C + x + 32 * y) * 32 :][:32]
+            dots = [dot for byte in tile for dot in (byte & 15, byte >> 4)]
+            left, top = portrait.mouth.left + x, portrait.mouth.top + y
+            self.assertEqual(dots, [face[top * 8 + i // 8][left * 8 + i % 8] for i in range(64)], (x, y))
+
     def test_b134_without_a_sheet_the_originals_face_is_used(self) -> None:
         text = """[person.someone]\nid = 9\nname = "A"\nclass = "Blade"\nface = 5
 [face.someone]\n[face.a_lord]\nlike = 7\n[face.a_patron]"""
