@@ -13,6 +13,12 @@ The report is in pull request 52, and these are its numbers.
 - **The status pages** still show luck, travel, affinity, condition and funds, which our rules don't have. The terrain box shows avoid.
 - **The title screen** is the original's, and both endings go there without a summary.
 
+## From the playtest of version 1.1
+
+The report is [playtests/version-1.1.md](playtests/version-1.1.md). Its faults 5 to 20 are not fixed yet.
+
+- **The guide still says Wait.** "Choose Wait in the menu, in place of an attack. That is Brace." (`RULE_BRACE_ABOUT`) and "Pick Take or Wait there." (`RULE_SAND_1_ABOUT`), in `game/text/guide.txt`. The command is called Brace on the screen. Found by the review of the four wording fixes.
+
 ## Shelved ideas
 
 - **The Long Siege** (shelved 2026-12-28 by Tyler, "for now and keep in our back pocket"). Defend one castle all game, with damage carried from battle to battle. Two chapters and the evening between them are playable, at version 7.1. Everything is on the branch [`claude/project-thread-3jmiwd`](https://github.com/t3knapp/FE_RH/tree/claude/project-thread-3jmiwd): design in `docs/`, prototype in `spikes/chapter-1`, next steps in `docs/NEXT.md`. Do not delete that branch.

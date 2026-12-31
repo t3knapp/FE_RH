@@ -190,7 +190,7 @@ Make one a legend
 ## LEGEND_NEEDS
 Only with two powers.
 ## PICK_ALSO
-Also a 
+Also: 
 ## PICK_LEGEND
 Legendary 
 ## WIELDS_SWORD

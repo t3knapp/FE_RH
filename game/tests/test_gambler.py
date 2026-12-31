@@ -946,7 +946,7 @@ class HisWords(unittest.TestCase):
             ("ENCORE", "For {} roar", "src/crowd.h", "ROAR_ENCORE_COSTS"),
             ("ENCORE", "You need {} to ask", "src/crowd.h", "ROAR_ENCORE_NEEDS"),
             ("CAPTAIN", "Finish them: {} roar", "tables/loot.toml", "FINISH_ROAR"),
-            ("CAPTAIN", "spare them for {} roar", "tables/loot.toml", "SPARE_COSTS"),
+            ("CAPTAIN", "it costs {} roar", "tables/loot.toml", "SPARE_COSTS"),
             ("TWO_HITS", "{} points faster", "src/rules.c", "TWICE"),
             ("LOOSE", "they hit for {} less", "src/rules.c", "DISARMED_ATTACK"),
             ("GIFT", "{}! They're throwing", "tables/loot.toml", "ROAR_GIFT"),
