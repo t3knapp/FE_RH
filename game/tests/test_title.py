@@ -1,4 +1,4 @@
-"""The title and the opening menu, in the real game: B122 to B126. B127 is in test_tools.py."""
+"""The title and the opening menu, in the real game: B126 to B130. B131 is in test_tools.py."""
 
 import sys
 import unittest
@@ -141,7 +141,7 @@ class TitleTest(unittest.TestCase):
         game.press("A")
         return game
 
-    def test_b122_ours_comes_first_and_stays(self) -> None:
+    def test_b126_ours_comes_first_and_stays(self) -> None:
         game = self.past_the_warning()
         seen = 0
         for _ in range(160):  # half a minute on the title. The original shows its classes after 14 seconds
@@ -151,7 +151,7 @@ class TitleTest(unittest.TestCase):
             self.assertFalse(seen and not game.title_is_up(), "it went away by itself")
         self.assertGreater(seen, 90)
 
-    def test_b122_the_film_never_plays(self) -> None:
+    def test_b126_the_film_never_plays(self) -> None:
         game = self.past_the_warning()
         last = 0
         for _ in range(400):
@@ -162,7 +162,7 @@ class TitleTest(unittest.TestCase):
                 return
         self.fail("the title never came")
 
-    def test_b122_it_shows_the_name_the_arena_and_what_to_press(self) -> None:
+    def test_b126_it_shows_the_name_the_arena_and_what_to_press(self) -> None:
         """Every dot of the name and of what is behind it, as the screen has them, against the drawings"""
         game = self.past_the_warning()
         for _ in range(200):
@@ -190,7 +190,7 @@ class TitleTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- the menu
 
-    def test_b123_a_new_save_has_nothing_to_go_on_with(self) -> None:
+    def test_b127_a_new_save_has_nothing_to_go_on_with(self) -> None:
         for key in "SA":
             with self.subTest(key):
                 game = self.on(NewSave)
@@ -198,11 +198,11 @@ class TitleTest(unittest.TestCase):
                 menu = game.open_menu(key)
                 self.assertEqual((menu.rows, menu.at, menu.asks), (ALL[1:], 0, False))
 
-    def test_b123_a_run_brings_continue(self) -> None:
+    def test_b127_a_run_brings_continue(self) -> None:
         menu = self.with_a_run().open_menu()
         self.assertEqual((menu.rows, menu.at), (ALL, 0))
 
-    def test_b123_the_coin_goes_round(self) -> None:
+    def test_b127_the_coin_goes_round(self) -> None:
         game = self.begin()
         game.open_menu()
         for key, row in (("D", "Champions"), ("D", "Unlocks"), ("U", "Champions"), ("U", "New run"), ("U", "Options")):
@@ -213,7 +213,7 @@ class TitleTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- runs
 
-    def test_b124_continue_between_two_bouts(self) -> None:
+    def test_b128_continue_between_two_bouts(self) -> None:
         for step in ("SHOP", "ROAD"):
             with self.subTest(step):
                 game = self.with_a_run(step)
@@ -223,7 +223,7 @@ class TitleTest(unittest.TestCase):
                 self.assertEqual((game.step(), game.seed()), (step, 77))
                 self.assertEqual(game.read(game.place("gRun") + 5, 1)[0], 1, "bouts won")
 
-    def test_b124_continue_in_a_fight(self) -> None:
+    def test_b128_continue_in_a_fight(self) -> None:
         game = self.begin()
         game.new_run("first")
         before = [(u.person, u.at, u.health) for u in game.units()]
@@ -240,14 +240,14 @@ class TitleTest(unittest.TestCase):
         game.wait_for_turn()
         self.assertEqual([(u.person, u.at, u.health) for u in game.units()], before)
 
-    def test_b124_a_new_run(self) -> None:
+    def test_b128_a_new_run(self) -> None:
         game = self.begin()
         game.open_menu()
         game.pick_row("New run")
         game.wait_for_day()
         self.assertEqual((game.step(), game.known().runs), ("HOUSE", 1))
 
-    def test_b124_it_asks_before_a_run_ends(self) -> None:
+    def test_b128_it_asks_before_a_run_ends(self) -> None:
         game = self.with_a_run()
         game.open_menu()
         game.pick_row("New run")
@@ -260,7 +260,7 @@ class TitleTest(unittest.TestCase):
         game.wait_for_day()
         self.assertEqual((game.step(), game.seed()), ("SHOP", 77), "the run is still there")
 
-    def test_b124_yes_ends_it(self) -> None:
+    def test_b128_yes_ends_it(self) -> None:
         game = self.with_a_run()
         game.open_menu()
         game.pick_row("New run")
@@ -274,7 +274,7 @@ class TitleTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- what else is there
 
-    def test_b125_pages_come_back_to_their_row(self) -> None:
+    def test_b129_pages_come_back_to_their_row(self) -> None:
         game = self.with_a_run()
         game.open_menu()
         for row, title in (("Champions", "hall"), ("Unlocks", "unlocks")):
@@ -297,7 +297,7 @@ class TitleTest(unittest.TestCase):
         game.wait_for_day()
         self.assertEqual((game.step(), game.seed()), ("SHOP", 77), "looking around changed nothing")
 
-    def test_b125_b_goes_back(self) -> None:
+    def test_b129_b_goes_back(self) -> None:
         game = self.with_a_run()
         game.open_menu()
         game.pick_row("New run")
@@ -309,7 +309,7 @@ class TitleTest(unittest.TestCase):
         self.assertTrue(game.title_is_up())
         self.assertEqual(game.open_menu().rows, ALL)
 
-    def test_b126_options_hold(self) -> None:
+    def test_b130_options_hold(self) -> None:
         """The first one, battle animations, and the last, the old gambler"""
         game = self.begin()
         game.record = Record(gambler=TEACHES)

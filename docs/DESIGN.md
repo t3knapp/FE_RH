@@ -189,14 +189,14 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 **The title and the opening menu**
 
-- **B122:** The game opens on a title of its own, after the original's warning and its makers' names: the name of this game, the Colosseum at dusk, and "Press Start". It stays until the player presses something. The original's opening film, title and parade of classes never show.
-- **B123:** Start or A on the title opens a menu: Continue, New run, Champions, Unlocks and Options. Continue is only there while there is a run to go on with. The coin starts on the first row.
-- **B124:** Continue brings the run back exactly where it was. New run starts one. If that would end a run, the menu asks first, with the coin on "No, wait", and nothing is lost until the player says yes. Holding Select while pressing Start on the title still goes past the menu, straight into a new run, without asking.
-- **B125:** Champions, Unlocks and Options open, and closing them comes back to the menu on the same row. B leaves the menu for the title, and leaves the question for the menu.
-- **B126:** What is changed in Options from the menu holds in the next run and after switching off.
-- **B127:** The name on the title is a drawing of its own, made from one line of text. Another name changes that one file and nothing else.
+- **B126:** The game opens on a title of its own, after the original's warning and its makers' names: the name of this game, the Colosseum at dusk, and "Press Start". It stays until the player presses something. The original's opening film, title and parade of classes never show.
+- **B127:** Start or A on the title opens a menu: Continue, New run, Champions, Unlocks and Options. Continue is only there while there is a run to go on with. The coin starts on the first row.
+- **B128:** Continue brings the run back exactly where it was. New run starts one. If that would end a run, the menu asks first, with the coin on "No, wait", and nothing is lost until the player says yes. Holding Select while pressing Start on the title still goes past the menu, straight into a new run, without asking.
+- **B129:** Champions, Unlocks and Options open, and closing them comes back to the menu on the same row. B leaves the menu for the title, and leaves the question for the menu.
+- **B130:** What is changed in Options from the menu holds in the next run and after switching off.
+- **B131:** The name on the title is a drawing of its own, made from one line of text. Another name changes that one file and nothing else.
 
-*B122 to B127: Tyler, 2026-12-31, said "Menu and arenas are good" to the playable drawing of both, and "Title screen no gambler, just the options". The question before a run ends was in that drawing. The rest is Claude's proposal.*
+*B126 to B131: Tyler, 2026-12-31, said "Menu and arenas are good" to the playable drawing of both, and "Title screen no gambler, just the options". The question before a run ends was in that drawing. The rest is Claude's proposal.*
 
 **In a fight**
 

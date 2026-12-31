@@ -148,7 +148,7 @@ class Pictures(unittest.TestCase):
         self.assertEqual(scene.frames[1][14], (base + 1) * 0x01010100 + base + 19)
         self.assertEqual(scene.still, [base * 0x01010101] * 16)
 
-    def test_b127_the_name_is_a_drawing_of_its_own(self) -> None:
+    def test_b131_the_name_is_a_drawing_of_its_own(self) -> None:
         found = pictures.read(HERE / "pictures" / "name.txt")
         self.assertEqual(list(found.pictures), ["NAME_OF_GAME"])
         rows = found.pictures["NAME_OF_GAME"]
