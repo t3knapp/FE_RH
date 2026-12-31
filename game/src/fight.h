@@ -166,6 +166,9 @@ struct Stays
 /* Whether a rival can end a move there. Only while listening to errand. */
 s8 Rival_CanStopAt(struct Unit * rival, int x, int y);
 
+/* Whether a critical from a rival who can reach them now could bring them down, by what the rivals' own forecast says. */
+bool Rivals_CouldEnd(struct Unit * target);
+
 /* moment trap_sprung: a unit stepped on a hidden trap. 1c tells it. */
 struct Sprung
 {

@@ -177,3 +177,30 @@ Dragonstone
 ## RULE_DRAGONSTONE
 A beast that eats it takes the
 form of each meal in a fight.
+
+# After a meal in a fight
+## NEWS_ATE
+ ate it. Food: 
+## NEWS_ATE_STONE
+ ate it. Each meal is a form now.
+## NEWS_BITES
+ bites harder now.
+# A form's name and what it does, 34 letters
+## FORM_BRUTE_SHORT
+Brute: 3 more damage.
+## FORM_SHELLCRACKER_SHORT
+Shellcracker: ignores half defense
+## FORM_PINNER_SHORT
+Pinner: who it hits moves half
+## FORM_FRENZIED_SHORT
+Frenzied: more, harder criticals
+## FORM_SPITTER_SHORT
+Spitter: reaches 1 tile further
+## FORM_TURNCOAT_SHORT
+Turncoat: always wins the triangle
+## FORM_NASTY_SHORT
+Nasty: leaves the trouble it ate
+## FORM_RUNED_SHORT
+Runed: hits resistance
+## FORM_LEECH_SHORT
+Leech: heals half of what it deals

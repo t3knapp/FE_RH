@@ -215,9 +215,6 @@ static CONST_DATA struct ProcCmd sTell[] = {
     PROC_END,
 };
 
-s8 Bout_IsWon(struct EventInfo * info);
-s8 Bout_IsLost(struct EventInfo * info);
-
 /* Once whoever made the crowd shout is done. What would land after the last blow never does, so nobody hears of it. */
 void Throw_Tells(ProcPtr proc)
 {

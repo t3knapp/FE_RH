@@ -184,3 +184,11 @@ Once a fight is enough.
 
 ## DEMAND_AGAIN
 The crowd wants more! 
+
+# Chants
+## CHANT_READ_HELP
+Read about all your Chants.
+## CHANT_PAID
+ pays 1 more.
+## CHANT_GAVE_BACK
+ gives some back.

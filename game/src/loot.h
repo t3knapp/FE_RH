@@ -92,7 +92,7 @@ s8 Throw_CanLand(int x, int y);
 /* TRUE if something is about to land there. */
 s8 Throw_LandsAt(int x, int y);
 
-/* Four corners around a tile where something lands next, so that it looks like nothing that lies there. fixes2.c */
+/* Four corners around a tile where something lands next, so that it looks like nothing that lies there. marks.c */
 void Mark_Put(int x, int y);
 
 /* The same four corners around a whole piece of the arena, the last tiles included */

@@ -1,0 +1,3 @@
+# src/faces.c
+
+wrap StartFace Face_Start

@@ -1,0 +1,13 @@
+# What the stat screen says of ours: src/stat_screen.c
+
+# The stat screen
+## GAME_4FE
+Pow
+## GAME_4FF
+Pow
+## STATS_ATE
+Ate
+## STATS_LENT
+Noble's:
+## STATS_ATE_NOTHING
+Ate nothing

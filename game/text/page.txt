@@ -1,0 +1,9 @@
+# Words that every page can use: src/page.c and src/page_ask.c
+
+# Are you sure
+## ASK_TITLE
+For the whole run. Sure?
+## ASK_YES
+Yes
+## ASK_NO
+No, look again

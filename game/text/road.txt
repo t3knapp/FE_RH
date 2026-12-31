@@ -90,3 +90,7 @@ Too far off to see who is there.
 
 ## ROAD_SHUT
 The road doesn't lead there.
+
+# The Giant, on the road and as their bout begins
+## ROAD_GIANT
+Giant, 3 bars

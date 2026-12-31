@@ -1,0 +1,3 @@
+# src/stat_screen.c
+
+wrap DisplayPage0 Stats_LeaveOut

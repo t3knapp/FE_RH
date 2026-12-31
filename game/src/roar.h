@@ -141,6 +141,14 @@ struct Unit * Bout_Spawn(const struct Spawn * spawn);
 bool Bout_RivalAt(int place, struct Spawn * spawn);
 bool Bout_Rival(int place, struct Spawn * spawn); /* by the place in the list of who waits, instead */
 
+/* The game asks these after everything anybody does. Nothing in info is read. */
+struct EventInfo;
+s8 Bout_IsWon(struct EventInfo * info);
+s8 Bout_IsLost(struct EventInfo * info);
+
+/* A finished bout is over: Start should begin a new one, not offer the last move again. */
+void Bout_Forget(void);
+
 /* The game's own functions that its headers leave out */
 void StartSaveMenu(ProcPtr proc);
 void InitRN(int seed);

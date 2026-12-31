@@ -139,7 +139,7 @@ void Hall_Read(ProcPtr proc)
     Page_Open(&gPageHall, proc);
 }
 
-/* After the page about what became of everyone (fixes2.c). Hall_Entered still knows an earlier run's after a loss. */
+/* After the page about what became of everyone (last_page.c). Hall_Entered still knows an earlier run's after a loss. */
 void Hall_TellEnd(ProcPtr proc)
 {
     if (gRun.won == BOUTS && Hall_Entered() != 0)

@@ -58,3 +58,9 @@ For training. Never breaks.
 ## HELP_VULNERARY
 Heals a third of
 your health.
+
+# Between fights
+## MEND_HAS_IT
+ carries it.
+## MEND_ON_RACK
+On the rack

@@ -7,3 +7,19 @@ Brace
 ## GAME_6BF
 The next hit does half, and
 can't throw you off balance.
+
+## BRACED_HALF
+Braced: half
+## BRACED_HALF_THEN
+Braced: half, then
+## OFF_BALANCE_FORECAST
+Off balance: no answer
+# Under the forecast
+## THEIR_TURN_2
+On their turn: 2 hits
+## THEIR_TURN_4
+On their turn: 4 hits
+## BARS_LEFT_1
+Then 1 more health bar
+## BARS_LEFT_2
+Then 2 more health bars

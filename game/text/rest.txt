@@ -129,3 +129,13 @@ A Vulnerary, and more with it.
 A charm
 ## NAME_PRIZE_CHARM_HELP
 One of three. It never breaks.
+
+## BOUT_PAYS
+The bout is yours.
+Purse #, roar #: # coins.[A]
+## RECRUIT_IS_IN
+joined you
+## LEVEL_SHRUGS
+Shrugs off 
+## LEVEL_EXP_OF
+ of 100

@@ -8,6 +8,15 @@ RIVAL_ATTACK = 75 # the same, with the weapon counted. But a weapon always does 
 KILLERS_LESS_HEALTH = 4
 KILLERS_MORE_SKILL = 6 # as many points of critical chance
 
+# In hundredths of an ordinary gladiator's numbers, measured in the game: docs/devtools/CIRCUIT_1_REAL.md
+COLLECTOR_TEAM = 102 # those beside the Collector. 127 while everyone had a class by then
+BLOOD_TEAM = 114 # everyone in a blood bout, on top of what the bout has anyway
+
+# Measured with all of version 1 in one game: docs/devtools/WHOLE_RUNS.md
+BLOOD_CAPTAIN = 100 # a blood bout's captain in the first circuit, on top of BLOOD_TEAM. 130 while people had classes by then
+BLOOD_TEAM_LATER = 106 # BLOOD_TEAM from the second circuit on, where a team has a trait and the bout is harder anyway
+BLOOD_CAPTAIN_LATER = 122 # and their captain on top of that
+
 # Who can join a team, besides Orsa, Kesh and Wick. Faces are borrowed, see docs/ART.md.
 [person.teval]
 id = 5

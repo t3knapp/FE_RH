@@ -1,9 +1,18 @@
-/* What became of everyone, for the last page of a run (B33). docs/arena/RUN.md, "The way out" */
+/* The last page of a run: the team, how it went, and what became of everyone (B33). docs/arena/RUN.md,
+   "The way out" */
 
 #include "houses.h"
 #include "page.h"
 #include "quirks.h"
 #include "run.h"
+#include "classes.h"
+#include "hall.h"
+#include "loot.h"
+#include "road.h"
+#include "unlocks.h"
+#include "bm.h"
+#include "bmio.h"
+#include "mu.h"
 
 static int FateOfNoble(void)
 {
@@ -89,4 +98,101 @@ void Fate_Say(struct Unit * unit)
         Say(FateInFreedom(person));
     else
         Say(person == PID_LORD ? MSG_FATE_CHAINS : MSG_FATE_SOLD);
+}
+
+/* The team as it stands, and behind them those who fell on the way */
+static int End_Count(void)
+{
+    return gRun.size + Dead_Count();
+}
+
+static void End_Title(void)
+{
+    Say(gRun.won == BOUTS ? MSG_END_FREE : MSG_END_LOST);
+}
+
+static void End_Row(int row)
+{
+    struct Unit * unit;
+
+    if (row >= gRun.size)
+    {
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+        Say(GetCharacterData(Dead_At(row - gRun.size))->nameTextId);
+        SayAt(168);
+        Say(MSG_END_FELL);
+        return;
+    }
+
+    unit = Team_Get(row);
+
+    SayColor(unit->state & US_DEAD ? TEXT_COLOR_SYSTEM_GRAY : TEXT_COLOR_SYSTEM_WHITE);
+    SayName(unit);
+    SayAt(48);
+    Say(unit->pClassData->nameTextId);
+    SayAt(120);
+    Say(MSG_LEVEL);
+    SayNumber(unit->level);
+
+    if (unit->state & US_DEAD)
+    {
+        SayAt(168);
+        Say(MSG_END_FELL);
+    }
+}
+
+static void End_About(int row)
+{
+    Say(MSG_END_WON);
+    SayNumber(gRun.won);
+    Say(MSG_END_OF_NINE);
+    SayLine(1);
+    Say(MSG_END_SPARED);
+    SayNumber(gSparedCount);
+    SayLine(2);
+    if (row < gRun.size)
+        Fate_Say(Team_Get(row));
+    else
+        Say(MSG_FATE_FELL);
+}
+
+static int End_Pick(ProcPtr proc, int row)
+{
+    return PAGE_CLOSES;
+}
+
+static CONST_DATA struct Page sPageEnd = {
+    .sayTitle = End_Title,
+    .tall = TRUE,
+    .count = End_Count,
+    .row = End_Row,
+    .about = End_About,
+    .pick = End_Pick,
+    .back = Page_CloseAlways,
+    .slow = TRUE,
+};
+
+static void End_Begins(ProcPtr proc)
+{
+    BMapDispSuspend(); /* the arena is only dark, and would draw everyone over the page */
+    EndAllMus();
+    Page_Open(&sPageEnd, proc);
+}
+
+static CONST_DATA struct ProcCmd sEnd[] = {
+    PROC_CALL(End_Begins),
+    PROC_YIELD,
+    PROC_CALL(Hall_TellEnd),
+    PROC_YIELD,
+    PROC_CALL(Unlocks_TellEnd),
+    PROC_YIELD,
+    PROC_CALL(BMapDispResume),
+    PROC_END,
+};
+
+/* The last scene calls this on a black screen, and waits. */
+void End_Open(ProcPtr scene)
+{
+    if (gBout.fight == FIGHT_OF_RUN)
+        Proc_StartBlocking(sEnd, scene);
 }
