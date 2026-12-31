@@ -30,6 +30,7 @@ class Face(NamedTuple):
     number: int  # as the game counts them, from 1
     sheet: Path | None
     trim: bool
+    close: tuple[int, int] | None = None  # where the close-up is in the large face, in dots
 
 
 def read(tables: dict[str, Any], art: Path | None) -> dict[str, Face]:
@@ -40,7 +41,8 @@ def read(tables: dict[str, Any], art: Path | None) -> dict[str, Face]:
         sheet = art / "portraits" / f"{name}.png" if art else None
         if sheet and sheet.exists():
             number += 1
-            found[name] = Face(number, sheet, entry.get("trim", False))
+            close = tuple(entry["close"]) if "close" in entry else None
+            found[name] = Face(number, sheet, entry.get("trim", False), close)
         else:
             found[name] = Face(person.get("face", entry.get("like", 0)), None, False)
     return found
@@ -74,6 +76,17 @@ def large(portrait: portraits.Portrait) -> bytes:
     return SHEET_HEAD + b"".join(sheet)
 
 
+def small(portrait: portraits.Portrait, close: tuple[int, int] | None) -> portraits.Rows:
+    """A close-up of the large face, or the artist's own small one"""
+    if close is None:
+        return portrait.small
+    left, top = close
+    wide, high = portraits.SMALL
+    if not (0 <= left <= portraits.FACE[0] - wide and 0 <= top <= portraits.FACE[1] - high):
+        raise SystemExit(f"tables/faces.toml: a close-up at {left}, {top} is not all on the face")
+    return portraits.cut(portrait.face, close, portraits.SMALL)
+
+
 def write(rom: Rom, symbols: dict[str, Symbol], tables: dict[str, Any], found: dict[str, Face]) -> None:
     """A longer copy of the game's table takes its place. Then everyone gets theirs"""
     old = symbols["portrait_data"].address
@@ -83,7 +96,7 @@ def write(rom: Rom, symbols: dict[str, Symbol], tables: dict[str, Any], found: d
             continue
         made = portraits.read(face.sheet, face.trim)
         colors = struct.pack("<16H", *(made.colors.get(i, 0) for i in range(16)))
-        parts = (large(made), lz77_store(tiles(made.small)), colors, b"".join(map(tiles, made.mouths)))
+        parts = (large(made), lz77_store(tiles(small(made, face.close))), colors, b"".join(map(tiles, made.mouths)))
         places = [rom.append(part) for part in parts]
         at = made.mouth.left, made.mouth.top, made.eyes.left, made.eyes.top
         entries += struct.pack("<5I8B", *places, 0, *at, BLINKS, 0, 0, 0)

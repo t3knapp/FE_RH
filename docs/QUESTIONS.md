@@ -645,7 +645,7 @@ You picked all of them. These are the choices underneath.
 |---|---|---|---|
 | Where do patrons show their face? | Small, in the corner of their offer, and again when the deal is over | Their lines are too long for a box at the side | Some work |
 | Who is first on the new screen? | A woman. The hand starts there | Pressing on gives what it gave before | Easy |
-| Tamsin's small picture had no eyes | We drew two | The artist left them out, and lets others edit it | Easy: put the artist's back |
+| Tamsin's small picture had no eyes | We drew two | The artist left them out, and lets others edit it | No longer shown: small faces are close-ups now (B155) |
 | Hild, Moth, Oda and Pol have a few colors too many | The closest ones became one | The game has room for 15. All four may be edited | Leave it |
 | **We changed older tests** | Those that walk from the house to the weapon now pass the new screen. What they check stayed the same | There is one more screen | Leave it |
 
