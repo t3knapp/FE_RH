@@ -1,6 +1,6 @@
 # 2026-12-31: the title and the opening menu
 
-For version 1.1, on Tyler's "Menu and arenas are good" (B126 to B131).
+For version 1.1, on Tyler's "Menu and arenas are good" (B135 to B140).
 
 ## What happened
 

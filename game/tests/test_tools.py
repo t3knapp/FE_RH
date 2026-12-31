@@ -149,7 +149,7 @@ class Pictures(unittest.TestCase):
         self.assertEqual(scene.frames[1][14], (base + 1) * 0x01010100 + base + 19)
         self.assertEqual(scene.still, [base * 0x01010101] * 16)
 
-    def test_b131_the_name_is_a_drawing_of_its_own(self) -> None:
+    def test_b140_the_name_is_a_drawing_of_its_own(self) -> None:
         found = pictures.read(HERE / "pictures" / "name.txt")
         self.assertEqual(list(found.pictures), ["NAME_OF_GAME"])
         rows = found.pictures["NAME_OF_GAME"]
@@ -161,23 +161,23 @@ class Credits(unittest.TestCase):
     def lines(self, text: str) -> list[tuple[str, str]]:
         return [(line.what, line.who) for line in credits.read(written(text))]
 
-    def test_b132_a_line_for_each_thing(self) -> None:
+    def test_b141_a_line_for_each_thing(self) -> None:
         text = "# a note\n## Faces\nThe gambler: Eden\n\n## Code\nCompiler: pret\n"
         ours = [("Faces", ""), ("The gambler", "Eden"), ("", ""), ("Code", ""), ("Compiler", "pret")]
         self.assertEqual(self.lines(text), ours)
 
-    def test_b132_many_makers_take_more_lines(self) -> None:
+    def test_b141_many_makers_take_more_lines(self) -> None:
         """A name is never cut in two"""
         found = self.lines("## Battle figures\nRogue, woman: Leo_Link, Epicer, Kanto Emblem, Seliost1\n")
         self.assertEqual(found[1:], [("Rogue, woman", "Leo_Link, Epicer,"), ("", "Kanto Emblem,"), ("", "Seliost1")])
 
-    def test_b132_mistakes_stop_the_build(self) -> None:
+    def test_b141_mistakes_stop_the_build(self) -> None:
         wrong = ("A: B", "## A\nNobody made this", "## A\nThing:", "## A\n" + "x" * 17 + ": B", "## A\nB: " + "x" * 21)
         for text in (*wrong, "## A\nB: Andr\u00e9", "## A\nB: C\nB: D", "## A\nB: C, , D"):
             with self.subTest(text), self.assertRaises(SystemExit):
                 self.lines(text)
 
-    def test_b133_the_readme_names_everyone(self) -> None:
+    def test_b142_the_readme_names_everyone(self) -> None:
         readme = (HERE.parent / "README.md").read_text().split("## Credits")[1]
         for name in credits.makers(HERE / "credits.txt"):
             self.assertIn(name, readme)
