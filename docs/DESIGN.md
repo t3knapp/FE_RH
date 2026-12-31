@@ -171,6 +171,15 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B101 to B104 are decided: Tyler, 2026-12-30, said yes to [building the drawings](DECISIONS.md) and asked "in the battle screen if you earn roar for it to display there very briefly after the fight".*
 
+**The look of the arenas**
+
+- **B122:** Each of the ten arenas has its own approved look: the floor, the pillars or what stands there, the stands and the crowd in them. None shows a tile of the original game.
+- **B123:** The picture always matches the rules, also after switching off. Lanes catch fire and go out, the pool fills and drains, the rings fall into the pit, the spotlight moves, cases show what kind of weapon they hold and break, gates that open next turn show it, meat drops, and Memory Lane turns into its three arenas.
+- **B124:** The stripes, a snare, spikes and rubble are easy to see on every floor.
+- **B125:** The crowd jumps up and down while the roar is 8 or more, and sits still below that.
+
+*B122 to B125 are decided: Tyler, 2026-12-30, "Menu and arenas are good", and yes to the plan for building them, the jumping crowd included. No rule, number, layout or starting place changes with them.*
+
 **The old gambler** ([his lessons](arena/TUTORIAL.md))
 
 - **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".

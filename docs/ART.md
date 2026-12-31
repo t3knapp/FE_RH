@@ -11,6 +11,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | What | Where |
 |---|---|
 | The crowd's thumb, small and large, the player's own, the roar meter, the heart, "+1" to "+9" | `game/pictures/crowd.txt` |
+| The ten arenas: floors, stands, crowd, and everything on the floor | `game/tools/scenes.py`, and `game/tools/sprites.py` for the small drawings |
 | A captain on one knee | `game/pictures/captain.txt` |
 | The old gambler's face, only used where the community portrait isn't at hand | `game/pictures/gambler.txt` |
 
@@ -30,9 +31,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The Colonnade's floor | One pale yellow palace tile everywhere | Sand with a little variety: footprints, stains, raked lines |
-| Its pillars | A carved palace column that reads a bit like a chair | A pillar that looks tall, and one that looks cracked |
-| Its walls | Palace walls | Stands with a crowd in them, at least along the top |
 | The noble | Eirika's face and figure | A face for each house, a man and a woman |
 | Orsa, Kesh, Wick | Syrene's, Joshua's and Rennac's faces | Faces of their own. Orsa is a woman, and the axe class has only a man's figure |
 | Rivals and captains | The plain class pictures | A few faces for captains and bosses |
@@ -80,11 +78,7 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| Rubble | A dark brown stone floor from the original palace. It stands out a lot on the pale sand | Broken pieces of the same pillar, on sand |
-| Stripes on tiles about to change | Red stripes, drawn by us | Fine as an idea. Could be softer, or blink |
 | A pushed pillar | The same pillar with stripes on it | One that leans, and one that falls |
-| A snare | A rope loop, drawn by us | A better loop, with a peg |
-| Spikes | Three blades, drawn by us | Better ones |
 | Being hit by a pillar or a trap | The original's flash for a critical on the map | Dust for a pillar, a snap for a snare |
 | Someone who is held | A small rope loop at their feet, drawn by us | A better rope, that moves a little |
 
@@ -96,7 +90,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 |---|---|---|
 | The road map | The original's stone wall, figures of the class a team is known for, item pictures for prizes and dotted ways | A map of its own, with pictures for the six kinds of prize and the seven kinds of team |
 | Prizes on the map | Crest: recruit. Book: training. Key: pack. Red gem: elite pack. Bottle: supplies. Gold gem: your choice | See above |
-| Fire Lanes, the Cistern, the Lion's Chain, the Sinking Floor, the Trophy Hall | The Colonnade's sand and walls, with plain blocks of wall | A look for each, with the moving floors of 4a |
 | A noble with a lance, axe or bow | The figure and moves of the Spear, Crusher or Archer | A noble who can hold each weapon |
 | Teval, Ystra, Cael, Moth, Sen, Vey, Dunmar | Faces of the original cast | Faces of their own |
 
@@ -119,7 +112,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 | A captain | The small shield the original draws over bosses | A mark of the arena's own, maybe a plume |
 | The captain kneels | One kneeling figure for every captain, and the player's thumb by a plain menu | Maybe a figure for each kind of captain |
 | The Collector | The original's General and its colors | Someone hung with other people's weapons, and a face |
-| The glass cases | Ours, drawn in a few colors: empty, and with a sword in it whatever the weapon is | The weapon that is really in there, and glass that breaks |
 
 ## 3a Levels and classes
 
@@ -178,11 +170,10 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| Fire lanes | A grate across the sand, and one still picture of flames | Vents in the floor, and flames that move |
-| Low ground and water | Flat brown and flat blue, with a few waves | Steps down into a pool, and water that moves |
-| The hole at the edge | Plain black | A broken rim, and depth below it |
-| The lion | A face on a tile. It never moves | A lion that prowls and leaps at whoever it bites, and a chain that shows how far it goes |
-| Winches | A small wheel on a tile | A wheel that turns |
+| Fire lanes | Vents that glow, and flames that stand still | Flames that move |
+| Low ground and water | A pool with a rim, and water that stands still | Water that moves, and steps down into the pool |
+| The hole at the edge | A broken rim, and dark below it | Someone who falls, seen falling |
+| The lion | A lion that lies on its tile and never moves | One that prowls and leaps at whoever it bites, and a chain that shows how far it goes |
 | What the floor sounds like | Sounds the game uses for traps and falling stone | A roar, a splash, a whoosh |
 
 ## 4b Bosses
@@ -190,11 +181,8 @@ The pictures stay out of this repository. The build reads them from a private fo
 | What | Stand-in now | What it needs |
 |---|---|---|
 | The Twins, the Favorite and the Old Champion | Plain class figures, and faces from the original | Faces and figures of their own. The Twins should look like twins |
-| Gates in the Butcher's Yard, and one that rattles | A grid in the floor, and the same grid with a red frame | A gate in the wall, with eyes behind it |
-| Hanging meat, and meat on the sand | A small red shape on a rail | A side of beef that swings, then lies there |
-| Mirrors | Pale squares, one pair with a gray frame and one with a golden one | Standing mirrors that show the sand in front of their pair |
-| Golden statues, and one that leans | A small gold figure | The Favorite's own likeness, and a fallen one |
-| The spotlight | A white dither over nine tiles | A round beam from above |
+| Gates in the Butcher's Yard, and one that rattles | A gate in the floor, and two eyes in it with a red frame | Bars that shake |
+| A golden statue that leans | The same statue with stripes under it | One that leans |
 | The Favorite's meter | A second plate beside ours, "FOE", red with "x2" at 4 | A plate in their colors with their face |
 | Beasts coming out, Twins getting up, going twice | A line of words and a sound | A moment of their own each |
 
@@ -268,6 +256,31 @@ The pictures stay out of this repository. The build reads them from a private fo
 | What | Stand-in now | What it needs |
 |---|---|---|
 | Beasts in the item window | No portrait | One for each kind of beast |
+
+## Colors of our own art
+
+A map can have 5 sets of 15 colors, and each block of 8 by 8 dots uses one set. Whoever draws something on the map notes its colors here.
+
+**The ten arenas.** The build stops when one has more than 5 sets or 1,024 pieces. They use 2 to 5 sets, and the fullest has very little room left: a new color on the Fire Lanes or Memory Lane probably doesn't fit.
+
+| What | Colors |
+|---|---|
+| Sand | `e8d8a0` `e0c890` `d0b878` `b89860` `987848` |
+| Stone, pillars and walls | `f0e8d0` `c8b8a0` `a08878` `685850` `382830` |
+| Crowd and cloth | `e0b088` `a87850` `b89048` `704830` `a85040` `703038` `788078`, and the stone colors |
+
+On top of those, where an arena has them. Memory Lane is the others in dusk colors.
+
+| What | Colors |
+|---|---|
+| Fire | `c84020` `f08828` `f8e080` and `802818` |
+| Water in the Cistern | `a8d8d0` `60a098` `387878` `285858` |
+| Gold: statues, cases, mirrors | `f8f0a8` `e8b838` `b07820` `684018` |
+| Marble in the Trophy Hall | `d8d0b8` `c8c0a8` `b8a890` `988878` |
+| Cool tiles in the Hall of Mirrors | `d0d8d8` `b8c0c8` `a8b0b8` `8890a0` |
+| Violet frames and cloth | `a080c8` `685098` |
+| The Big Stage's boards | `d8b080` `c89868` `b88850` `906038` |
+| Meat and blood | `a04838` `783030` `d87860` `f0e0c8` |
 
 ## The old gambler, version 1.1
 
