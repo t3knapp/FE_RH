@@ -1,0 +1,209 @@
+"""The figures on the map that were picked, in the real game: B130, B131, B132 and B134.
+
+With ROAR_ART set, the community's are in the build. Without it, the original's. These tests hold for both."""
+
+import os
+import struct
+import sys
+import unittest
+import zipfile
+
+from building import person_of
+from resting import go_to, pick, wait_page, wait_past
+from test_classes import CLASSES, Powers, job
+from test_run import RunTest
+
+from game import CHARACTER, HERE, constant, names, symbol
+
+sys.path.insert(0, str(HERE / "tools"))
+import faces  # noqa: E402
+import portraits  # noqa: E402
+from rom import Rom, lz77_unpack  # noqa: E402
+
+HAS_ART = "ROAR_ART" in os.environ
+NEW = ("Trapper", "Surgeon", "Hexer", "Enchanter")  # starting classes that never look like the original's
+FIRST = [name for name, made in CLASSES.items() if made["kind"] == "promoted"]
+STARTERS = [name for name, made in CLASSES.items() if made["kind"] == "starter"]
+START_OF = {to: start for start in STARTERS for to in CLASSES[start]["promotes_to"]}
+DRAWN_TWICE = (  # the original has a woman's figure for these, in the class behind the man's
+    *("Blade", "Archer", "Mage", "Swordmaster", "Assassin", "Hero", "Wyvern Lord", "Sniper", "Sage", "Mage Knight"),
+    "Bishop",
+)
+FOR_ALL = ("General", "Great Knight", "Wyvern Lord")  # one figure for a man and a woman
+STAYS = (("Warrior", "man"), ("Ranger", "man"))  # nothing better was found for the map
+SHAPES = {(16, 48): (2, 2), (16, 96): (2, 4), (32, 96): (4, 4)}  # a picture's size, and that of a figure in tiles
+FIGURES = 0x02034010  # where the game keeps every standing figure: three pictures of 32 by 32 tiles
+ROW = 32 * 32
+OUR_COLORS = 0x59EE20  # those of our side's figures, in the file
+
+
+def figure(name: str) -> int:
+    """The number of its standing picture"""
+    return constant(f"FIGURE_{name.upper().replace(' ', '_')}")
+
+
+def all_figures() -> list[str]:
+    return [name[7:].lower() for name in names()["constants"] if name.startswith("FIGURE_")]
+
+
+def drawing(name: str, kind: str) -> tuple[tuple[int, int], bytes]:
+    """The community's picture, and the same in the game's tiles"""
+    with zipfile.ZipFile(f"{os.environ['ROAR_ART']}/map/figures.zip") as art:
+        rows = portraits.read_png(zipfile.Path(art, f"{name}_{kind}.png"))
+    colors = struct.unpack("<16H", (HERE / "build/the-roar.gba").read_bytes()[OUR_COLORS : OUR_COLORS + 32])
+    dots = [[colors.index(portraits.screen_color(*dot)) if dot else 0 for dot in row] for row in rows]
+    return (len(rows[0]), len(rows)), faces.tiles(dots)
+
+
+class Figures(Powers):
+    def is_person(self, who: str, name: str) -> None:
+        there = symbol("gCharacterData") + (person_of(name) - 1) * CHARACTER
+        self.game.write(self.game.unit_address(who), there.to_bytes(4, "little"))
+
+    def icon(self, who: str) -> int:
+        return self.game.call("GetUnitSMSId", self.game.unit_address(who)) & 0xFF
+
+    def original(self, name: str, woman: bool) -> int:
+        slot = job(name) + (woman and name in DRAWN_TWICE)
+        return self.game.read(symbol("gClassData") + (slot - 1) * 84 + 6, 1)[0]
+
+    def picked(self, name: str, who: str) -> int:
+        if not HAS_ART or (name, who) in STAYS:
+            return self.original(name, who == "woman")
+        return figure(f"{name} {'all' if name in FOR_ALL else who}")
+
+    def two(self) -> None:
+        """One of ours who is a man, one who is a woman, and the same among the rivals"""
+        self.begin(vey=(3, 4), moth=(3, 6), rival=(8, 4), rival_blade=(8, 6))
+        self.is_person("rival_blade", "hild")
+
+    def test_b130_the_new_starting_classes_have_their_own_on_both_sides(self) -> None:
+        self.two()
+        for name in NEW:
+            for who, ours, theirs in (("man", "vey", "rival"), ("woman", "moth", "rival_blade")):
+                with self.subTest(name, who=who):
+                    self.make(ours, name)
+                    self.make(theirs, name)
+                    self.assertEqual(self.icon(ours), self.picked(name, who))
+                    self.assertEqual(self.icon(theirs), self.picked(name, who))
+        for name in STARTERS:  # the road shows classes, and a captain who is a woman with 0x80 on top
+            for who, more in (("man", 0), ("woman", 0x80)):
+                with self.subTest("on the road", name=name, who=who):
+                    seen = self.game.call("GetClassSMSId", job(name) | more) & 0xFF
+                    wanted = self.picked(name, who) if name in NEW else self.original(name, who == "woman")
+                    self.assertEqual(seen, wanted)
+
+    def test_b130_the_other_starting_classes_keep_the_originals(self) -> None:
+        self.two()
+        for name in STARTERS:
+            if name not in NEW:
+                with self.subTest(name):
+                    self.make("vey", name)
+                    self.make("moth", name)
+                    self.assertEqual(self.icon("vey"), self.original(name, False))
+                    self.assertEqual(self.icon("moth"), self.original(name, True))
+
+    def test_b131_a_second_class_brings_the_look_of_the_first(self) -> None:
+        self.two()
+        for name in FIRST:
+            start = START_OF[name]
+            second = next(to for to in CLASSES[start]["promotes_to"] if to != name)
+            for who, ours, theirs in (("man", "vey", "rival"), ("woman", "moth", "rival_blade")):
+                with self.subTest(name, who=who):
+                    self.make(ours, start, name)
+                    self.assertEqual(self.icon(ours), self.original(name, who == "woman"), "not before")
+                    self.make(ours, start, name, second)
+                    self.assertEqual(self.icon(ours), self.picked(name, who))
+                    self.game.write(self.game.unit_address(theirs) + 4, self.class_of(name))
+                    self.assertEqual(self.icon(theirs), self.original(name, who == "woman"), "never a rival")
+
+    def class_of(self, name: str) -> bytes:
+        return (symbol("gClassData") + (job(name) - 1) * 84).to_bytes(4, "little")
+
+    @unittest.skipUnless(HAS_ART, "without the community's pictures there are no new ones")
+    def test_b130_b131_every_figure_stands_whole(self) -> None:
+        self.two()
+        self.game.wait(5)
+        found = all_figures()
+        self.assertGreater(len(found), 30)
+        for name in found:
+            with self.subTest(name):
+                self.game.call("ResetUnitSprites")
+                at = self.game.call("UseUnitSprite", figure(name)) & 0x3FF
+                size, tiles = drawing(name, "stand")
+                wide, high = SHAPES[size]
+                for frame in range(3):
+                    here = tiles[frame * wide * high * 32 :][: wide * high * 32]
+                    for row in range(high):
+                        place = FIGURES + frame * 8 * ROW + row * ROW + at * 32
+                        self.assertEqual(self.game.read(place, wide * 32), here[row * wide * 32 :][: wide * 32])
+
+    def walks(self, who: str) -> bytes:
+        """What the game has at hand for someone walking"""
+        self.game.point(*self.game.unit(who).at)
+        self.game.press("A", 30)
+        return self.game.read(symbol("gMUGfxBuffer"), 0x1E00)
+
+    def test_b130_b131_they_walk_as_they_stand(self) -> None:
+        for name, start, second in (
+            *(("Trapper", "Trapper", ""), ("Hexer", "Hexer", ""), ("Swordmaster", "Blade", "Hero")),
+            *(("General", "Shield", "Paladin"), ("Wyvern Lord", "Spear", "Paladin"), ("Paladin", "Spear", "")),
+        ):
+            for who, ours in (("man", "vey"), ("woman", "moth")):
+                with self.subTest(name, who=who):
+                    self.two()
+                    self.make(ours, start, name if name != start else "", second)
+                    seen = self.walks(ours)
+                    is_new = HAS_ART and (second != "" or name in NEW)
+                    if is_new:
+                        whose = f"{name} {'all' if name in FOR_ALL else who}".lower().replace(" ", "_")
+                        self.assertEqual(seen, drawing(whose, "walk")[1][:0x1E00])
+                    else:
+                        slot = job(name) + (who == "woman" and name in DRAWN_TWICE)
+                        self.assertEqual(seen, self.original_walk(slot))
+                    self.game.screenshot(f"looks_walk_{name}_{who}".lower().replace(" ", "_"))
+                    self.game.close()
+
+    def original_walk(self, slot: int) -> bytes:
+        rom = Rom((HERE / "build/the-roar.gba").read_bytes())
+        return lz77_unpack(rom, rom.u32(symbol("unit_icon_move_table") + (slot - 1) * 8))[:0x1E00]
+
+    def test_b132_only_the_picture_changes(self) -> None:
+        """The game goes by the class and its number, which stay"""
+        self.two()
+        self.make("vey", "Shield", "General", "Paladin")
+        unit = self.game.unit_address("vey")
+        before = self.game.read(unit, 72)
+        self.icon("vey")
+        self.game.point(*self.game.unit("vey").at)
+        self.game.press("A", 30)
+        walking = self.game.find_proc("ProcScr_Mu")
+        self.assertEqual(self.game.read(walking + 0x41, 1)[0], job("General"), "for the sound of the steps")
+        self.game.press("B", 30)
+        self.assertEqual(self.game.read(unit, 12), before[:12])
+
+
+class NobleFigure(RunTest):
+    def test_b130_the_noble_is_what_was_chosen(self) -> None:
+        for who, weapon, name in (("woman", "Bow", "Archer"), ("man", "Bow", "Archer")):
+            with self.subTest(who):
+                game = self.begin()
+                game.wait(5)
+                wait_page(game, "house")
+                pick(game, "Warlord")
+                wait_page(game, "Who are")
+                go_to(game, f"A {who}")
+                game.press("A", 6)
+                wait_page(game, "weapon")
+                pick(game, weapon)
+                wait_past(game, "WEAPON")
+                slot = job(name) + (who == "woman")
+                self.assertEqual(
+                    game.call("GetUnitSMSId", game.unit_address("lord")) & 0xFF,
+                    game.read(symbol("gClassData") + (slot - 1) * 84 + 6, 1)[0],
+                )
+                game.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
