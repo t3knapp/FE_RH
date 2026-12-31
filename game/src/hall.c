@@ -215,17 +215,31 @@ bool Hall_Wears(struct Unit * unit)
     return PersonOf(unit) != 0;
 }
 
+/* Whose face it is: a captain's own, whichever team they lead today */
+static int FaceOf(struct Unit * unit)
+{
+    int person = unit->pCharacterData->number;
+
+    if (person == PID_LORD && Noble_Face() != 0)
+        return Noble_Face();
+
+    if (UNIT_FACTION(unit) == FACTION_RED && gBout.fight == FIGHT_OF_RUN)
+        person = Team_RealPerson(person);
+
+    return GetCharacterData(person)->portraitId;
+}
+
 /* In place of the game's own two. Only whose face it is has changed */
 int Hall_Face(struct Unit * unit)
 {
-    int face = GetCharacterData(PersonOf(unit) != 0 ? PersonOf(unit) : unit->pCharacterData->number)->portraitId;
+    int face = FaceOf(unit);
 
     return face != 0 ? face : unit->pClassData->defaultPortraitId;
 }
 
 int Hall_SmallFace(struct Unit * unit)
 {
-    if (unit->pCharacterData->miniPortrait != 0 && (PersonOf(unit) == 0 || GetCharacterData(PersonOf(unit))->portraitId == 0))
+    if (unit->pCharacterData->miniPortrait != 0 && FaceOf(unit) == 0)
         return SMALL_FACES + unit->pCharacterData->miniPortrait;
 
     return Hall_Face(unit);

@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 import arenas  # noqa: E402
 import compiler  # noqa: E402
+import faces  # noqa: E402
 import hooks  # noqa: E402
 import pictures  # noqa: E402
 import tables  # noqa: E402
@@ -134,6 +135,7 @@ def main() -> None:
     decomp = Path(args.decomp).resolve()
     symbols = compiler.read_symbols(HERE / "symbols.txt")
     table = tables.read(files("tables", "toml"), CLASSES)
+    portraits = faces.read(table, args.art)
     arena = arenas.read(files("arenas", "toml"), table)
     text = {**words.read(files("text", "txt")), **tables.names(table)}
     message = {name: words.FIRST + i for i, name in enumerate(text)}
@@ -146,6 +148,7 @@ def main() -> None:
         "MSG_FIRST": words.FIRST,
         **{f"MSG_{name}": number for name, number in message.items()},
         **tables.constants(table),
+        **faces.constants(portraits),
         **arenas.constants(arena, table),
     }
     write_header(constants, plugs, out)
@@ -176,6 +179,7 @@ def main() -> None:
     rom = Rom(game)
     assert rom.append(code) == compiler.BASE
     tables.write(rom, symbols, table, message)
+    faces.write(rom, symbols, table, portraits)
     arenas.write(rom, symbols, ours, arena, table, message, text, decomp)
     plug_in(rom, symbols, ours, plugs)
     for name in text:

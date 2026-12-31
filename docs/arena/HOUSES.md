@@ -33,6 +33,10 @@ I read Tyler's "only monsters" as still true for the Beastmaster, who picks from
 
 **Decided by Tyler, 2026-12-28:** the player chooses it at the start of each run. The house gives the power, the weapon gives the playstyle. So no power below depends on a weapon.
 
+## The noble's looks
+
+**Decided by Tyler, 2026-12-31:** after the house, the player says whether the noble is a man or a woman. Each house has a face for both. Nothing else changes.
+
 ## 1. The Warlord
 
 *The best fighter of a house that lost anyway.*

@@ -14,10 +14,9 @@ from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
 import faces  # noqa: E402
-import portraits  # noqa: E402
-
 import hooks  # noqa: E402
 import pictures  # noqa: E402
+import portraits  # noqa: E402
 import tables  # noqa: E402
 import words  # noqa: E402
 from rom import apply_ups, make_ups  # noqa: E402
@@ -277,7 +276,8 @@ class Portraits(unittest.TestCase):
     def test_b128_the_large_face_is_cut_the_way_the_game_puts_it_together(self) -> None:
         dice = random.Random(2)
         face = [[dice.randrange(16) for _ in range(96)] for _ in range(80)]
-        sheet = faces.large(portraits.Portrait({}, face, *[portraits.Part(0, 0, [[0] * 32] * 16)] * 2))
+        nothing = portraits.Part(0, 0, [[0] * 32] * 16)
+        sheet = faces.large(portraits.Portrait({}, face, nothing, nothing))
         self.assertEqual((sheet[:4], len(sheet)), (b"\0\x04\x10\0", 0x1004))
         # the game's list of sprites for a face: size in tiles, place on the screen, first tile
         for wide, high, left, top, first in (

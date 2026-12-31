@@ -7,8 +7,9 @@ import unittest
 from pathlib import Path
 
 from building import BuildFight, person_of
-from resting import go_past, go_to, page, pick, too_long, wait_page, wait_past
+from resting import go_past, go_to, pick, too_long, wait_page, wait_past
 from saving import Record
+from test_fixes5 import sprites
 from test_patrons import NAMES, PatronTest
 from test_run import RunTest
 
@@ -120,6 +121,14 @@ class Patrons(PatronTest):
     PLACE = (25, 3)  # where the face is on the page, in tiles
     FIRST_TILE = 0x270
 
+    def shows_one(self, game: BuildFight) -> bool:
+        """All of a small face, or nothing of one"""
+        tiles = self.tiles(game)
+        if tiles == [self.FIRST_TILE + i for i in range(16)]:
+            return True
+        self.assertFalse([tile for tile in tiles if self.FIRST_TILE <= tile < self.FIRST_TILE + 16])
+        return False
+
     def tiles(self, game: BuildFight) -> list[int]:
         x, y = self.PLACE
         at = symbol("gBG0TilemapBuffer") + (y * 32 + x) * 2
@@ -132,20 +141,19 @@ class Patrons(PatronTest):
             with self.subTest(patron):
                 game = self.offer(patron)
                 seen = wait_page(game, NAMES[patron])
-                shown = [self.FIRST_TILE + i for i in range(16)] if face(name) else [0] * 16
-                self.assertEqual(self.tiles(game), shown)
+                self.assertEqual(self.shows_one(game), face(name) != 0)
                 for _ in range(seen.count):
                     self.assertEqual(too_long(game), [])
                     game.press("D", 6)
                     wait_page(game)
-                self.assertEqual(self.tiles(game), shown, "it stays while the hand moves")
+                self.assertEqual(self.shows_one(game), face(name) != 0, "it stays while the hand moves")
                 game.screenshot(f"faces_{name}")
 
     def test_b128_and_when_the_deal_is_over(self) -> None:
         game = self.take("WIDOW")
         self.win(game)
         self.outcome(game)
-        self.assertEqual(any(self.tiles(game)), face("widow") != 0)
+        self.assertEqual(self.shows_one(game), face("widow") != 0)
         game.screenshot("faces_widow_after")
 
 
@@ -164,7 +172,9 @@ class Noble(RunTest):
         self.game.press("A", 6)
 
     def shown(self) -> int:
-        """Whose large face is on the screen"""
+        """Whose large face is on the screen, in front of everything"""
+        if (0x300, 0) not in [one[2:4] for one in sprites(self.game) if one[1] < 160]:
+            return 0
         proc = self.game.u32(symbol("gFaces"))
         return struct.unpack("<H", self.game.read(proc + 0x3E, 2))[0] if proc else 0
 
@@ -251,8 +261,7 @@ class Noble(RunTest):
         game.wait(TITLE)
         game.start_run(1)
         self.assertEqual((game.known().runs, game.known().points), (6, 33))
-        game.wait(60)
-        self.assertIsNotNone(page(game))
+        self.wait_for("HOUSE")
 
 
 if __name__ == "__main__":
