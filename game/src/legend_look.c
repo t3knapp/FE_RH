@@ -23,7 +23,7 @@ void Old_NewEkrGauge(void);
 #define GAUGE_COLORS(side) (5 + (side))
 #define FIGHTER_COLORS(side) (7 + 2 * (side))
 
-SCRATCH_DATA static u8 sSet = 0; /* where the legend's colors are now. Every screen with figures begins with Gold_Load */
+SCRATCH_DATA static u8 sSet = 0; /* where the legend's colors are on a page. Every page with figures begins with Gold_Load */
 
 /* The four blues of every figure on the map, and their gold. The next one up is what they gleam in */
 #define SHADES 4
@@ -108,12 +108,19 @@ static void PutShades(int set, int up)
     EnablePaletteSync();
 }
 
+/* A page may still be running when it brings the map back, and the figures come back before their colors. But the map's
+   own drawing is only held up while the page can be seen */
+static int LegendsSet(void)
+{
+    return gBmSt.gameGfxSemaphore != 0 ? sSet : COLORS_OF_LEGEND;
+}
+
 /* Two pages have something else in the legend's set, and leave that of a fourth army free. This one, about the fight,
    has it there already, and loads everyone's colors again for each side */
 void Gold_Load(void)
 {
     sSet = Proc_Find(gProcScr_ChapterStatusScreen) != NULL ? COLORS_ON_PAGES : COLORS_OF_LEGEND;
-    PutShades(sSet, 0);
+    PutShades(LegendsSet(), 0);
 }
 
 struct GleamProc
@@ -160,7 +167,7 @@ void Gold_OnList(struct UnitListScreenProc * proc)
 int Gold_OnSand(const struct Unit * unit)
 {
     if (Is_Legend((struct Unit *) unit))
-        return sSet;
+        return LegendsSet();
 
     return Old_GetUnitSpritePalette(unit);
 }
