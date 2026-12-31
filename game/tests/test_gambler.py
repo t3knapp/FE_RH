@@ -30,7 +30,7 @@ from saving import (
 from test_classes import job
 from test_crowd import BLUE
 from test_hall import VESPER, HallRoad
-from test_loot import GIFT, STEEL_AXE, STEEL_SWORD, Loot
+from test_loot import FALLEN, GIFT, STEEL_AXE, STEEL_SWORD, Loot
 
 from game import TITLE, Game, constant, names, symbol
 
@@ -53,6 +53,9 @@ def said(game: Game) -> str:
     return next(name for name, n in names()["messages"].items() if n == number).removeprefix("OLDMAN_")
 
 
+HIS_COLORS = 7
+
+
 def is_waiting(game: Game) -> bool:
     """The box is full, and it takes a press"""
     return bool(game.read(game.place("gGamblerSeen") + 5, 1)[0])
@@ -70,6 +73,30 @@ def hear(game: Game, name: str = "", frames: int = 240) -> str:
     return said(game)
 
 
+def figures(game: Game) -> list[tuple[int, set[int]]]:
+    """Everything on the screen that isn't background: its set of colors, and the tiles it is made of"""
+    wide = ((1, 2, 4, 8), (2, 4, 4, 8), (1, 1, 2, 4))
+    high = ((1, 2, 4, 8), (1, 1, 2, 4), (2, 4, 4, 8))
+    found = []
+    for y, x, look, _ in struct.iter_unpack("<4H", game.read(0x07000000, 128 * 8)):
+        shape, size = y >> 14, x >> 14
+        if y & 0x300 == 0x200 or y & 0xFF in range(160, 192) or shape == 3:
+            continue
+        tiles = {(look & 0x3FF) + a + 0x20 * b for a in range(wide[shape][size]) for b in range(high[shape][size])}
+        found.append((look >> 12, tiles))
+    return found
+
+
+def his_own(game: Game) -> None:
+    """Nobody else's picture lies where his is, or one of them would be drawn with the other's"""
+    his = set().union(*(tiles for colors, tiles in figures(game) if colors == HIS_COLORS))
+    shared = {tile for colors, tiles in figures(game) if colors != HIS_COLORS for tile in tiles & his}
+    assert len(his) > 100, "his face isn't there"
+    if shared:
+        game.screenshot("gambler_shares")
+        raise AssertionError(f"someone else is drawn from his tiles {[hex(tile) for tile in sorted(shared)]}")
+
+
 def listen(game: Game, name: str = "") -> int:
     """Reads all he has to say now, box by box. How many boxes there were"""
     name = hear(game, name)
@@ -80,6 +107,7 @@ def listen(game: Game, name: str = "") -> int:
                 break
             game.wait(4)
         assert is_waiting(game), "he never gets to the end of the box"
+        his_own(game)
         boxes += 1
         game.press("A", 6)
     return boxes
@@ -439,7 +467,8 @@ class OnTheSand(Sand):
     def test_b113_knocked_loose(self) -> None:
         self.nobody_near()
         self.silent("LOOSE")
-        self.game.set_state("kesh", "disarmed")
+        self.game.stand("rival", (9, 3))
+        self.assertTrue(self.game.call("Weapon_KnockLoose", self.game.unit_address("rival")) & 0xFF)
         self.comes("LOOSE")
 
     def test_b113_the_gift(self) -> None:
@@ -447,6 +476,17 @@ class OnTheSand(Sand):
         self.silent("GIFT")
         self.game.write(self.game.place("gThrown"), bytes([STEEL_SWORD, 15, 7, 8, GIFT, 9, 1, 0]))
         self.comes("GIFT")
+
+    def test_b121_things_on_the_sand_and_his_face_dont_mix(self) -> None:
+        """As much on the sand as there is room for"""
+        self.nobody_near()
+        for i in range(14):
+            self.game.write(
+                self.game.place("gSand") + i * 8, bytes([STEEL_AXE, 20, 3 + i % 7, 2 + 5 * (i // 7), FALLEN, 0])
+            )
+        self.silent("STRIPES")
+        self.game.write(self.game.place("gMarkedRows") + 4 * 6, (1 << 8).to_bytes(4, "little"))
+        self.comes("STRIPES")
 
     def test_b113_stripes(self) -> None:
         self.nobody_near()

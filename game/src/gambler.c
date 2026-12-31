@@ -251,7 +251,7 @@ static bool IsDisarmed(struct Unit * unit)
 
 static bool Weapon_IsLoose(void)
 {
-    return AnyOfOurs(IsDisarmed);
+    return AnyRival(IsDisarmed);
 }
 
 static bool Gift_IsComing(void)

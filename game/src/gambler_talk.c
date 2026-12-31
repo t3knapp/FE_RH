@@ -31,12 +31,19 @@ extern const char * const gOurText[];
 #define MORE_LEFT 220
 #define MORE_TOP 144
 
-/* Where the original has its speakers' faces: 12 tiles wide, 10 rows */
-#define FACE_TILE 0x210
+/* 12 tiles wide, 10 rows, in three pieces between what the map keeps there: things on the sand from 0x280, the numbers
+   of the health box from 0x2E0, and the arrow of a move from 0x2F0. A test looks for whoever shares them. */
 #define FACE_WIDE 12
 #define FACE_HIGH 10
-#define MOUTH_TILE (FACE_TILE + 6 * 0x20 + 3) /* 3 by 2 tiles of the face */
-#define EYES_TILE (FACE_TILE + 3 * 0x20 + 3)  /* 4 by 2 */
+#define FACE_TILE 0x210                        /* rows 0 to 3 */
+#define LOWER_TILE 0x300                       /* 4 to 7 */
+#define LOWEST_TILE (LOWER_TILE + FACE_WIDE)   /* 8 and 9 */
+#define ROW_TILE(y) ((y) < 4 ? FACE_TILE + (y) * 0x20 : (y) < 8 ? LOWER_TILE + ((y) - 4) * 0x20 \
+    : LOWEST_TILE + ((y) - 8) * 0x20)
+#define MOUTH_LEFT 3 /* 3 by 2 tiles of the face */
+#define MOUTH_TOP 6
+#define EYES_LEFT 3 /* 4 by 2 */
+#define EYES_TOP 3
 #define MORE_TILE (FACE_TILE + FACE_WIDE)
 #define FACE_COLORS 7
 
@@ -73,47 +80,52 @@ struct TalkProc
 /* ---------------------------------------------------------------- his face */
 
 static CONST_DATA u16 sFaceSprite[] = {
-    5,
-    OAM0_SHAPE_64x64, OAM1_SIZE_64x64, 0,
-    OAM0_SHAPE_32x64, OAM1_SIZE_32x64 + OAM1_X(64), OAM2_CHR(8),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16, OAM2_CHR(8 * 0x20),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(32), OAM2_CHR(8 * 0x20 + 4),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(64), OAM2_CHR(8 * 0x20 + 8),
+    7,
+    OAM0_SHAPE_64x32, OAM1_SIZE_64x32, OAM2_CHR(FACE_TILE),
+    OAM0_SHAPE_32x32, OAM1_SIZE_32x32 + OAM1_X(64), OAM2_CHR(FACE_TILE + 8),
+    OAM0_SHAPE_64x32 + OAM0_Y(32), OAM1_SIZE_64x32, OAM2_CHR(LOWER_TILE),
+    OAM0_SHAPE_32x32 + OAM0_Y(32), OAM1_SIZE_32x32 + OAM1_X(64), OAM2_CHR(LOWER_TILE + 8),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16, OAM2_CHR(LOWEST_TILE),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(32), OAM2_CHR(LOWEST_TILE + 4),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(64), OAM2_CHR(LOWEST_TILE + 8),
 };
 
 static CONST_DATA u16 sMirroredSprite[] = {
-    5,
-    OAM0_SHAPE_64x64, OAM1_SIZE_64x64 + OAM1_HFLIP + OAM1_X(32), 0,
-    OAM0_SHAPE_32x64, OAM1_SIZE_32x64 + OAM1_HFLIP, OAM2_CHR(8),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(64), OAM2_CHR(8 * 0x20),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(8 * 0x20 + 4),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP, OAM2_CHR(8 * 0x20 + 8),
+    7,
+    OAM0_SHAPE_64x32, OAM1_SIZE_64x32 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(FACE_TILE),
+    OAM0_SHAPE_32x32, OAM1_SIZE_32x32 + OAM1_HFLIP, OAM2_CHR(FACE_TILE + 8),
+    OAM0_SHAPE_64x32 + OAM0_Y(32), OAM1_SIZE_64x32 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(LOWER_TILE),
+    OAM0_SHAPE_32x32 + OAM0_Y(32), OAM1_SIZE_32x32 + OAM1_HFLIP, OAM2_CHR(LOWER_TILE + 8),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(64), OAM2_CHR(LOWEST_TILE),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(LOWEST_TILE + 4),
+    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP, OAM2_CHR(LOWEST_TILE + 8),
 };
 
-static void Upload(const u32 * picture, int tile, int wide, int high)
+/* A picture to its place in the face */
+static void Upload(const u32 * picture, int left, int top, int wide, int high)
 {
     int y;
 
     for (y = 0; y < high; y++)
-        RegisterDataMove(picture + y * wide * CHR_SIZE / 4, OBJ_CHR_ADDR(tile + y * 0x20), wide * CHR_SIZE);
+        RegisterDataMove(picture + y * wide * CHR_SIZE / 4, OBJ_CHR_ADDR(ROW_TILE(top + y) + left), wide * CHR_SIZE);
 }
 
 /* A part of the face as it is when he does nothing */
-static void UploadPart(int tile, int wide, int high)
+static void UploadPart(int left, int top, int wide, int high)
 {
-    int at = tile - FACE_TILE, y;
+    int y;
 
-    for (y = 0; y < high; y++)
-        RegisterDataMove(gPicture_GAMBLER + ((at / 0x20 + y) * FACE_WIDE + at % 0x20) * CHR_SIZE / 4,
-            OBJ_CHR_ADDR(tile + y * 0x20), wide * CHR_SIZE);
+    for (y = top; y < top + high; y++)
+        RegisterDataMove(gPicture_GAMBLER + (y * FACE_WIDE + left) * CHR_SIZE / 4, OBJ_CHR_ADDR(ROW_TILE(y) + left),
+            wide * CHR_SIZE);
 }
 
 static void Face_Begins(struct FaceProc_ * proc)
 {
     CpuCopy16(&PAL_OBJ_COLOR(FACE_COLORS, 0), sOldColors, sizeof(sOldColors));
     ApplyPalette(gColors_gambler, 0x10 + FACE_COLORS);
-    Upload(gPicture_GAMBLER, FACE_TILE, FACE_WIDE, FACE_HIGH);
-    Upload(gPicture_GAMBLER_MORE, MORE_TILE, 1, 1);
+    Upload(gPicture_GAMBLER, 0, 0, FACE_WIDE, FACE_HIGH);
+    RegisterDataMove(gPicture_GAMBLER_MORE, OBJ_CHR_ADDR(MORE_TILE), CHR_SIZE);
     gGamblerSeen.typing = FALSE; /* until he says something */
     gGamblerSeen.ready = FALSE;
     proc->clock = 0;
@@ -131,23 +143,23 @@ static void Face_Shows(struct FaceProc_ * proc)
     if (open != proc->mouthOpen)
     {
         if (open)
-            Upload(gPicture_GAMBLER_TALKS, MOUTH_TILE, 3, 2);
+            Upload(gPicture_GAMBLER_TALKS, MOUTH_LEFT, MOUTH_TOP, 3, 2);
         else
-            UploadPart(MOUTH_TILE, 3, 2);
+            UploadPart(MOUTH_LEFT, MOUTH_TOP, 3, 2);
         proc->mouthOpen = open;
     }
 
     if (shut != proc->eyesShut)
     {
         if (shut)
-            Upload(gPicture_GAMBLER_BLINKS, EYES_TILE, 4, 2);
+            Upload(gPicture_GAMBLER_BLINKS, EYES_LEFT, EYES_TOP, 4, 2);
         else
-            UploadPart(EYES_TILE, 4, 2);
+            UploadPart(EYES_LEFT, EYES_TOP, 4, 2);
         proc->eyesShut = shut;
     }
 
     CallARM_PushToSecondaryOAM(proc->atLeft ? FACE_RIGHT - FACE_WIDE * 8 : FACE_LEFT, FACE_TOP,
-        proc->atLeft ? sMirroredSprite : sFaceSprite, OAM2_CHR(FACE_TILE) | OAM2_PAL(FACE_COLORS));
+        proc->atLeft ? sMirroredSprite : sFaceSprite, OAM2_PAL(FACE_COLORS));
 
     if (gGamblerSeen.ready)
         CallARM_PushToSecondaryOAM(MORE_LEFT, MORE_TOP + (proc->clock / 16 & 1), gObject_8x8,

@@ -110,7 +110,7 @@ side has sticky fingers too.
 Butterfingers! With no weapon
 they hit for 4 less.[A]
 It's lying right beside them.
-Fetch it before a rival does.
+Fetch it before they do.
 
 ## OLDMAN_GIFT
 Eight! They're throwing gifts.

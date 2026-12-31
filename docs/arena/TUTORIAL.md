@@ -69,7 +69,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 |---|---|---|
 | **Forecast, two hits** | First time someone would strike twice | Four points faster, and you<br>strike twice. So do they. |
 | **Weapon on the sand** | First weapon lies there | Finders keepers. Pick Take, or<br>end your move on top of it.<br><br>Be quick, though. The other<br>side has sticky fingers too. |
-| **Knocked loose** | One of yours loses their weapon | Butterfingers! With no weapon<br>they hit for 4 less.<br><br>It's lying right beside them.<br>Fetch it before a rival does. |
+| **Knocked loose** | A weapon is first knocked out of a rival's hands | Butterfingers! With no weapon<br>they hit for 4 less.<br><br>It's lying right beside them.<br>Fetch it before they do. |
 | **The gift** | The roar reaches 8 | Eight! They're throwing gifts.<br>Look for the marked tile.<br><br>It lands next turn, once a<br>bout. Mine was a fish. |
 | **Striped tiles** | First striped tile on the map | Stripes mean trouble. It hits<br>after the rivals' turn.<br><br>So don't stand there. Better:<br>make sure that they do. |
 | **Pillars** | First time someone can push one | That pillar's loose. Push it<br>and it falls on the stripes.<br><br>Crowd pays if it hits a rival<br>and you attacked that turn. |
@@ -128,7 +128,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 ## Two catches
 
 - **The Crowdpleaser has other prices.** There the roar is the team's life. In that house he holds back every lesson that names a price in roar, and gives it in a later run with another house.
-- **Words that change.** If a rule's number changes, his line must change with it. A test compares the numbers he names with the numbers in the rules.
+- **Words that change.** If a rule's number changes, his line must change with it. Tests compare many of the numbers he names with the numbers in the rules.
 
 ## When exactly, where the table leaves it open
 
