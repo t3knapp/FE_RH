@@ -233,9 +233,10 @@ class Kneeling(Loot):
 class Watched:
     game: Fight
     backdrops: list[bytes]  # what lies behind the fighters: the last before the meter, and then with it
+    was_battle_screen = False
     dropped_in = 0  # frames with the meter on the battle screen
 
-    def watch(self, *dice: str) -> list[tuple[int, int]]:
+    def see_battle(self, *dice: str) -> list[tuple[int, int]]:
         """Fight it out on the battle screen, and say what it showed: how much was earned and the steps of the bar, for
         every fourth frame"""
         game = self.game
@@ -253,6 +254,7 @@ class Watched:
                 self.backdrops.append(backdrop)
             elif not self.dropped_in:
                 self.backdrops = [backdrop]
+            self.was_battle_screen |= game.find_proc("gProc_ekrBattle") != 0
             if game.find_proc("gProc_ekrBattle") and (meter := seen.meter()):
                 for n in range(1, 10):
                     if seen.find(f"PLUS_{n}"):
@@ -280,7 +282,7 @@ class Battle(Watched, Crowd):
         ):
             with self.subTest(name):
                 self.fight(roar, health)
-                shown = self.watch(*dice)
+                shown = self.see_battle(*dice)
                 self.assertEqual(set(shown), {(earned, roar + earned)})
                 self.assertEqual(self.roar, roar + earned)
                 self.assertTrue(8 <= len(shown) <= 24, f"about a second, not {len(shown) * 4} frames")
@@ -289,13 +291,13 @@ class Battle(Watched, Crowd):
         for name, roar, dice in (("a plain hit", 3, ("hit", "miss")), ("full", 10, ("crit", "miss"))):
             with self.subTest(name):
                 self.fight(roar)
-                self.assertEqual((self.watch(*dice), self.dropped_in), ([], 0))
+                self.assertEqual((self.see_battle(*dice), self.dropped_in), ([], 0))
                 self.assertEqual(self.roar, roar)
 
     def test_b104_a_demand_met_by_the_fall_is_in_it(self) -> None:
         self.fight(3, 1)
         self.game.write(self.game.place("gDemand"), bytes([FIRST_BLOOD, 0]))
-        shown = self.watch("hit")
+        shown = self.see_battle("hit")
         self.assertEqual(set(shown), {(3, 6)})
         self.assertEqual(self.roar, 6)
 
@@ -325,7 +327,7 @@ class LastTwin(Watched, twins.Hall):
         self.game.write(self.game.unit_address("lord") + 12, bytes(4))
         self.game.stand("lord", (x - 1, y))
         self.game.aim("lord", (x - 1, y), "pol")
-        shown = self.watch("hit")
+        shown = self.see_battle("hit")
         self.assertEqual(set(shown), {(self.roar - 3, self.roar)})
         self.assertGreaterEqual(self.roar, 6, "one for the down, two for the demand")
 
@@ -342,7 +344,7 @@ class Backdrop(Watched, collector.Hall):
         self.game.stand("lord", (4, 5))
         self.game.set("lord", health=40, max_health=40)
         self.game.aim("lord", (4, 5), "collector")
-        self.assertTrue(self.watch("crit", "miss"))
+        self.assertTrue(self.see_battle("crit", "miss"))
         self.game.screenshot("show_battle_backdrop")
         self.assertEqual(self.cases()[0], 0)
         self.assertEqual(len(set(self.backdrops)), 1)
@@ -350,13 +352,15 @@ class Backdrop(Watched, collector.Hall):
 
 class AllRoar(Watched, Weapons):
     def test_b104_nothing_shows_when_the_blow_took_all_the_roar(self) -> None:
-        self.game = game = self.duel(item("LIGHT_IVALDI"), animations=True, rival={"health": 1})
+        self.game = game = self.duel(item("LIGHT_IVALDI"), rival={"health": 1})
+        game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_ON]))
         there = symbol("gClassData") + (job("BISHOP") - 1) * CLASS
+        game.write(game.unit_address("rival") + 4, game.read(game.unit_address("kesh") + 4, 4))  # who can hold a sword
         game.write(game.unit_address("kesh") + 4, struct.pack("<I", there))
         game.write(game.place("gCrowd"), b"\6")
         game.walk("kesh", 3, 7)
         game.choose("All roar")
         game.press("A", 30)
-        self.assertEqual((self.watch("hit"), self.dropped_in), ([], 0))
+        self.assertEqual((self.see_battle("hit"), self.dropped_in), ([], 0))
         self.assertEqual(self.roar(game), 0)
-        self.assertTrue(self.backdrops[0], "it was on the battle screen")
+        self.assertTrue(self.was_battle_screen)
