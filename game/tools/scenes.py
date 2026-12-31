@@ -30,7 +30,7 @@ Inks = dict[str, Color]
 INSIDE = [(x, y) for y in range(1, HIGH - 1) for x in range(1, WIDE - 1)]
 STONE_INKS: Inks = {**{k: STONE[k] for k in "abd"}, "h": STONE["hi"], "D": STONE["dd"]}
 STRIPE_INKS: Inks = {"R": sprites.STRIPE}
-SNARE_INKS: Inks = {"o": sprites.color("303848"), "k": GOLD["b"]}
+SNARE_INKS: Inks = {"o": sprites.color("303848"), "k": GOLD["hi"]}
 SPIKE_INKS: Inks = {"d": sprites.color("303848"), "w": sprites.color("e8f0f8"), "s": sprites.color("8890a8")}
 CASE_INKS: Inks = {
     **{"o": STONE["dd"], "w": STONE["hi"], "g": sprites.GLASS, "y": GOLD["a"], "b": BROWN, "d": WOOD},
@@ -183,7 +183,7 @@ def person(to: Canvas, x: int, y: int, r: random.Random, box: Box, back: bool, u
     side = 0 if back else r.choice((1, 3))
     arms = ((0,), (4,), (0, 4))[r.randrange(3)] if r.random() < 0.14 else ()
     if up:
-        y, arms = y - 2, (0, 4)
+        y, arms = y - 2 if y else y, (0, 4)  # there is no room above the top row
         to_feet = 8
     else:
         to_feet = 6
@@ -674,15 +674,14 @@ class Scene:
         if kind == "rubble" and self.grid[y][x] == "case":
             things["rubble"] = [(sprites.SHARDS, CASE_INKS)]
         elif kind == "rubble" and self.name == "big_stage":
-            things["rubble"] = [(sprites.RUBBLE, {**self.golden, "s": BOARDS["b"]})]
+            things["rubble"] = [(sprites.GOLDEN_RUBBLE, {**self.golden, "s": BOARDS["b"]})]
 
         thing = Canvas(SIZE, SIZE)
         thing.rows = [[*row] for row in to.rows]
         for rows, inks in things.get(kind, []):
             thing.draw(rows, {k: dusk(ink) for k, ink in inks.items()} if self.is_dusk else inks)
         if kind == "case":
-            thing.rect(4, 8, 12, 11, RED[1])
-            thing.rect(4, 8, 12, 9, RED[0])
+            thing.rect(4, 9, 12, 11, STONE["d"])  # an empty stand
             thing.dots(((4, 3), (5, 3), (4, 4)), STONE["hi"])
         if kind == "pillar":
             thing.dots(sprites.CRACKS[(x + y) % 3], dusk(STONE["dd"]) if self.is_dusk else STONE["dd"])
