@@ -624,3 +624,13 @@ You picked all of them. These are the choices underneath.
 | Tamsin's small picture had no eyes | We drew two | The artist left them out, and lets others edit it | Easy: put the artist's back |
 | Hild, Moth, Oda and Pol have a few colors too many | The closest ones became one | The game has room for 15. All four may be edited | Leave it |
 | **We changed older tests** | Those that walk from the house to the weapon now pass the new screen. What they check stayed the same | There is one more screen | Leave it |
+
+## Figures on the map (version 1.1)
+
+You picked these too. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Do rivals who are women look like women? | Yes, with the original's own woman's figure, in classes where it draws one. Captains on the road map too | It would be odd if only our side did | Easy |
+| Hexer, Sniper and Valkyrie move a little oddly when picked | We turned the order of three pictures around | Their artists drew them the other way round than the class whose steps they take | Easy, in `tables/looks.toml` |
+| Which figure does someone show between levels 3 and 6? | The original's for their class | The new look is meant for level 6 | Easy |

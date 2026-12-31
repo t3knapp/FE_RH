@@ -14,6 +14,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `pictures/<set>.txt` | Small drawings of ours, in letters | `tools/pictures.py` |
 | `portraits/<set>.png`, in a folder outside this repository | A community portrait that takes the place of our face in that set. Say where the folder is with `--art` or `ROAR_ART`. Without it, our own face is used | `tools/portraits.py` |
 | `portraits/<name>.png`, in the same folder | A new face for someone in the game, under the name in `tables/faces.toml`. Without it they keep the original's | `tools/faces.py` |
+| `map/figures.zip`, in the same folder | New figures for the map, standing and walking, by class in `tables/looks.toml`. Without them everyone has the original's | `tools/figures.py`, and `src/figures.c` for who wears which |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
 | `arenas/<name>.toml` | A map drawn in letters, and where teams start | `arenas/colonnade.toml` |
 | `tests/test_<piece>.py` | Tests that play the real game | `tests/game.py` |
