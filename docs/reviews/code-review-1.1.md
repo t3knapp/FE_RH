@@ -97,6 +97,10 @@ The game's own compiler runs with two warnings switched on. A modern compiler fi
 - What must never move in a save says so where it is declared, and a compile-time check holds it to that.
 - 33,500 lines of tests for 38,000 lines of game, all in the real game, none skipped but those that need the art.
 
+## Done since
+
+Findings 1, 3 and 4 are done, in the same pull request as this page. [The log](../log/2026-12-31-review-fixes.md) says what moved where. Findings 2, 5, 6 and 7 wait.
+
 ## Suggested order
 
 1. Now, or right after the playtest: finding 1, with its test.

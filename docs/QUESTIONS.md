@@ -473,7 +473,7 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | Do pillars get stronger later? | Yes: 12, then 18, then 24, like the fire and the lion | Later on, 12 was hardly worth a turn | Easy, one number |
 | What does falling over the edge cost the Crowdpleaser? | A hit, and that person is out of this bout | There is no health to lose, and just putting them back would make the edge harmless | Easy |
 | And a team of Showmen? | They take 1 roar as the bout begins, never the last one | Roar is that house's life | Easy |
-| What became of everyone, on the page of freedom | One line for each of the 24 fighters and 14 beasts, one for each house's noble, and a shorter truth for the dead. All are Claude's words | B33 asks for one line each | Easy: `game/text/join4.txt`. Rewrite any you like |
+| What became of everyone, on the page of freedom | One line for each of the 24 fighters and 14 beasts, one for each house's noble, and a shorter truth for the dead. All are Claude's words | B33 asks for one line each | Easy: `game/text/last_page.txt`. Rewrite any you like |
 | The guide in the map's menu says other things in the Crowdpleaser's house | What roar is there, what things cost, and that nobody falls alone | The rules are different there | Easy: `game/text/crowdpleaser.txt` |
 | How does the computer player play a Warlord? | With three people. With two it won 1 run in 12 | The design says fewer people make the noble stronger. For this player that isn't enough to make up for them | Open. Worth a look when you play a Warlord alone |
 
@@ -554,7 +554,7 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
-| What does the page before the very first run say? | Five plain lines: win 9 bouts to go free, each bout says who you must beat, your fallen live at roar 5 and up, where the Guide is, and that Options can skip battle scenes | The tester's first ten minutes had no opening words. The story is yours to write | Easy: `game/text/fixes5.txt` |
+| What does the page before the very first run say? | Five plain lines: win 9 bouts to go free, each bout says who you must beat, your fallen live at roar 5 and up, where the Guide is, and that Options can skip battle scenes | The tester's first ten minutes had no opening words. The story is yours to write | Easy: `game/text/gambler.txt` |
 | When does the game ask "Sure?" | Before the first Chant and before the quarters. Not in the shop | Those two are for the whole run, and a stray press picked them | Easy |
 | Which answer does the hand start on? | Yes | Two presses for someone who knows what they want. "No, look again" would stop a quick double press too | Easy: one number |
 | The last pages can't be closed for a second | The opening page, what became of everyone, who enters the hall, and what is now open | A quick A closed them unread | Easy: one number |
