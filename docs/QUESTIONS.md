@@ -624,6 +624,22 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
 
+## The title and the opening menu (version 1.1)
+
+You said "Menu and arenas are good". These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What is left of the original's opening? | The warning and the makers' names. Its film, its title and its parade of classes are gone | They show the other game | Easy |
+| When is Continue there? | Only while there is a run to go on with | A row that does nothing is in the way | Easy |
+| New run, while you have one? | It asks, with the coin on "No, wait" | A slip would cost you an hour | Easy |
+| Select with Start on the title | Still goes straight into a new run, without asking | It was there before the menu | Easy to drop |
+| Unlocks, opened from the menu | Challenges you count within one run show 0 there, even with a run waiting | The menu looks at no run until you pick Continue | Some work |
+| What do the credits say? | What a thing is and who made it, from `game/credits.txt`. New art comes with its line | You said "Keep it brief, asset and who it was made by" | Easy |
+| Who is in the credits? | You as tilernap, first and only in the game, not in the readme. Then the original game's makers, the artists, the letters of the title, the code we build on, and Claude | You said "you can put tilernap as the creator" | Easy: one line each |
+| How do you change the game's name? | One line in `devtools/title/lettering.py`, and then its script writes `game/pictures/name.txt`. The script needs numpy, the game doesn't | You plan to rename it | Easy |
+| **We changed older tests** | The helpers that press through the title now know the menu, one test of whole runs waits for the house page instead of pressing on, and one of the shop waits until it is open. What they check stayed the same | A run no longer begins right after the title | Leave it |
+
 ## The arenas (art, version 1.1)
 
 | Question | What we chose | Why | To change it |

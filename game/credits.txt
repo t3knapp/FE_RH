@@ -1,0 +1,26 @@
+# Who made what is in the game. The Credits screen shows this list from top to bottom, and the readme's Credits must
+# name everyone in it but the Creator: a test looks. Add a line in the same pull request that brings the thing into the game.
+#
+#   ## Section                 up to 16 letters
+#   What it is: Maker, Maker   up to 16 letters, and 20 for each maker. More makers than fit take more lines
+#
+# Write a maker's name as they write it, and always the same way.
+
+## The Colosseum
+Creator: tilernap
+
+## Original game
+Sacred Stones: Nintendo, Intelligent Systems
+
+## Faces
+The gambler: Eden
+
+## Title and menu
+Lettering: The Cinzel Project
+
+## Code
+Decompilation: Fire Emblem Universe
+Compiler: pret
+
+## Assistance
+Code, new art: Claude Opus 5.6, Claude Fable 5.2

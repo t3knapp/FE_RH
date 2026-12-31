@@ -7,6 +7,9 @@
 
 A file whose colors are all given is a set of its own: gColors_ and the name of the file.
 
+A set with more than 15 colors is a scene, 240 by 160: a picture behind everything, up to 62 colors, and its frames if
+it moves. It is called gScene_ and the name of the file. A row that is only "=" is the one of the first frame.
+
 A face has a picture of its name, and two more that end in _TALKS and _BLINKS. Where those belong is in NAME_MOUTH_LEFT,
 _MOUTH_TOP, _EYES_LEFT and _EYES_TOP, in tiles, and each is 4 by 2 tiles. If there is a portrait called like the file
 among those that aren't ours (portraits.py), it takes the place of the face, and the rest of the file gets its colors.
@@ -17,12 +20,26 @@ from typing import NamedTuple
 
 import portraits
 
+SCENE_COLORS = 64  # where a scene's colors begin among the screen's 256. Words and boxes have those before
+SCENE_WIDE, SCENE_HIGH = 240, 160
+SCENE_TILES = 512  # as many as fit in their part of the memory for pictures
 FACE_PARTS = "TALKS", "BLINKS"
 
 
 class Set(NamedTuple):
     colors: dict[int, int]  # as the screen wants them
     pictures: dict[str, list[list[int]]]  # rows of color numbers
+
+    @property
+    def is_scene(self) -> bool:
+        return max(self.colors, default=0) > 15
+
+
+class Scene(NamedTuple):
+    places: list[int]  # which tile is where, row by row. The moving ones have the first numbers
+    moving: int
+    frames: list[list[int]]  # the moving tiles, for each frame
+    still: list[int]
 
 
 def read(path: Path) -> Set:
@@ -39,6 +56,8 @@ def read(path: Path) -> Set:
             if len(words) > 3:
                 red, green, blue = (part >> 3 for part in bytes.fromhex(words[3]))
                 found.colors[int(words[2])] = red | green << 5 | blue << 10
+        elif words == ["="]:
+            rows.append(next(iter(found.pictures.values()))[len(rows)])
         elif words:
             if set(words[0]) - letters.keys():
                 raise SystemExit(f"{path}, line {number}: a letter without a color")
@@ -77,9 +96,53 @@ def tiles(rows: list[list[int]]) -> list[int]:
     ]
 
 
+def scene(found: Set) -> Scene:
+    """Four dots to a number, the leftmost lowest. Tiles that look the same in every frame are kept once"""
+    frames = list(found.pictures.values())
+    seen: list[tuple[tuple[int, ...], ...]] = []  # each place as it is in every frame
+    for top in range(0, len(frames[0]), 8):
+        for left in range(0, len(frames[0][0]), 8):
+            seen.append(tuple(tuple(n for row in rows[top : top + 8] for n in row[left : left + 8]) for rows in frames))
+    kinds = sorted(dict.fromkeys(seen), key=lambda looks: len(set(looks)) == 1)
+    moving = sum(len(set(looks)) > 1 for looks in kinds)
+    number = {looks: i for i, looks in enumerate(kinds)}
+
+    def packed(dots: tuple[int, ...]) -> list[int]:
+        return [
+            sum(SCENE_COLORS - 1 + n << 8 * i for i, n in enumerate(dots[at : at + 4])) for at in range(0, len(dots), 4)
+        ]
+
+    return Scene(
+        places=[number[looks] for looks in seen],
+        moving=moving,
+        frames=[[n for looks in kinds[:moving] for n in packed(looks[i])] for i in range(len(frames))],
+        still=[n for looks in kinds[moving:] for n in packed(looks[0])],
+    )
+
+
+SCENE_STRUCT = """struct Scene
+{
+    const u16 * colors; /* from SCENE_COLORS on */
+    const u16 * places; /* the tile of each place, row by row */
+    const u32 * moving; /* these tiles come first, frame after frame */
+    const u32 * still;  /* and then these */
+    u16 colorCount, movingCount, stillCount, frames;
+};"""
+
+
+def check_scene(path: Path, found: Set, made: Scene) -> None:
+    if any((len(rows[0]), len(rows)) != (SCENE_WIDE, SCENE_HIGH) for rows in found.pictures.values()):
+        raise SystemExit(f"{path}: a scene is {SCENE_WIDE} by {SCENE_HIGH}")
+    if any(0 in row for rows in found.pictures.values() for row in rows):
+        raise SystemExit(f"{path}: nothing in a scene is see-through")
+    if max(made.places) >= SCENE_TILES:
+        raise SystemExit(f"{path}: {max(made.places) + 1} different tiles, and there is room for {SCENE_TILES}")
+
+
 def code(paths: list[Path], art: Path | None = None) -> tuple[str, str]:
     """The header, and the C file. art: a folder with pictures that aren't ours"""
-    header, lines = [], ['#include "global.h"', '#include "pictures.h"', ""]
+    header = [f"#define SCENE_COLORS {SCENE_COLORS}", SCENE_STRUCT]
+    lines = ['#include "global.h"', '#include "pictures.h"', ""]
 
     def table(kind: str, name: str, numbers: list[int]) -> None:
         header.append(f"extern {kind} {name}[{len(numbers)}];")
@@ -87,6 +150,19 @@ def code(paths: list[Path], art: Path | None = None) -> tuple[str, str]:
 
     for path in paths:
         found = read(path)
+        if found.is_scene:
+            made = scene(found)
+            check_scene(path, found, made)
+            name, count = path.stem, max(found.colors)
+            table("u16", f"gColors_{name}", [found.colors.get(i, 0) for i in range(1, count + 1)])
+            table("u16", f"gPlaces_{name}", made.places)
+            table("u32", f"gMoving_{name}", [n for frame in made.frames for n in frame] or [0])
+            table("u32", f"gStill_{name}", made.still or [0])
+            header.append(f"extern struct Scene gScene_{name};")
+            parts = f"gColors_{name}, gPlaces_{name}, gMoving_{name}, gStill_{name}"
+            counts = f"{count}, {made.moving}, {len(made.still) // 16}, {len(made.frames)}"
+            lines.append(f"CONST_DATA struct Scene gScene_{name} = {{ {parts}, {counts} }};")
+            continue
         sheet = art / "portraits" / f"{path.stem}.png" if art else None
         for name in [name for name in found.pictures if f"{name}_TALKS" in found.pictures]:
             face = portrait(found, name, sheet if sheet and sheet.exists() else None)

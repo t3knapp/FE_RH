@@ -34,7 +34,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 | The noble | Eirika's face and figure | A face for each house, a man and a woman |
 | Orsa, Kesh, Wick | Syrene's, Joshua's and Rennac's faces | Faces of their own. Orsa is a woman, and the axe class has only a man's figure |
 | Rivals and captains | The plain class pictures | A few faces for captains and bosses |
-| The title screen | The original one | Our own |
 
 ## 1a Fight rules
 
@@ -287,3 +286,12 @@ On top of those, where an arena has them. Memory Lane is the others in dusk colo
 | What | Stand-in now | What it needs |
 |---|---|---|
 | His row in Options | A yellow picture of the original's that it never shows | A gold coin |
+
+## The title and the opening menu, version 1.1
+
+Both are drawn: the title, its lettering, the menu's passage and its plates. `devtools/title/` has the scripts that draw them.
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| The title's music | The original's main theme | Nothing, unless you want another |
+| Options, Champions and Unlocks | The original's blue boxes, as everywhere else | The same bronze as the menu, if you like it |

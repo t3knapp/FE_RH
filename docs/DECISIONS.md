@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - The title and the opening menu
+
+- **Decided by Tyler:** "Can we do a custom menu for the game at the beginning?", "Title screen no gambler, just the options", and "Menu and arenas are good" to the playable drawing of both (B135 to B140)
+- **Decided by Claude:** the drawings are kept as letters in `game/pictures/`, written by the scripts in `devtools/title/`, so the build and its checks need no fonts and no numpy. Rejected: drawing them in the build
+- **Decided by Claude:** the name of the game is a file of its own, because it will change
+- **The font of the lettering** is Cinzel, under the Open Font License, which lies beside it
+
 ## 2026-12-31 - The arenas get their own look
 
 - **Decided by Tyler:** "Menu and arenas are good", to pictures of all ten, and then the plan to build them, with a crowd that jumps from 8 roar on (B122 to B125)
