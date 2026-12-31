@@ -154,7 +154,7 @@ Every class has to be worth picking on this Lord, and still be good in the other
 | **Valkyrie** | **Teammates beside them** hit 3 harder, always on | Was useless without a staff. Now packing together pays |
 | **Necromancer** | A downed rival gets up and fights for you, **once a fight each,** one at a time | Good, and not too strong in the simulator |
 
-**Until level 3** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
+**Until level 4** the Lord shares their starting trick. The class powers take its place after that, so it's never more than two things at once. Nine of the ten work for anyone. The Surgeon's didn't, so **shared, anyone can give up their attack to heal a teammate for 5, no staff needed.** That and the Bishop and Valkyrie changes fix the healer Lord.
 
 The class thread agreed to all of these on 2026-12-29.
 
@@ -173,7 +173,7 @@ Each fight was played by a computer and counts as won only if the Lord lives. Th
 
 - **A Mage Knight Lord wins most often,** 86%. The Necromancer and Assassin, our two worries, are not too strong when shared.
 - **The Valkyrie has a new power since,** teammates beside them always hit 3 harder. Shared, it gains 5 points, give or take 6, where the old one lost 2. Better, but not proven.
-- **Before level 3,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two fights, so I'd leave it.
+- **Before the first class,** sharing the Archer, Spear or Mage trick gains nothing measurable. It lasts two or three fights, so I'd leave it.
 - **Leaves out** pits, gear, Past Lives and more than one fight in a row. The Wyvern Lord can't shine without pits to fly over, and a person may place the team better than the computer does.
 
 ### Does the square make it too easy?
@@ -231,7 +231,7 @@ The class numbers behind the simulation are working numbers, and nobody has play
 
 1. **It heals them,** for a third of their health.
 2. **Their claws grow with the best thing they ever ate.** Feed one a rare axe and it hits that hard for the rest of the run.
-3. **They turn into it.** At levels 3 and 6 a beast takes a new form from what is in its belly.
+3. **They turn into it.** At levels 4 and 6 a beast takes a new form from what is in its belly.
 
 Whatever they eat is gone for good. So every weapon you win asks: **wear it or feed it?** Your Lord is the only one who can hold it.
 
@@ -355,7 +355,7 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 | Eating off the sand | End a move on a fallen rival's weapon. Heals a third of full health, and the weapon is gone. The beast can still attack that turn |
 | Feeding from the Lord's hand | The Lord gives up their attack, and must be on one of the four tiles beside the beast. Heals the same |
 | When claws grow | At once |
-| When forms change | Only between fights, at levels 3 and 6 |
+| When forms change | Only between fights, at levels 4 and 6 |
 | Half movement | Rounded down, for the rival's next turn |
 
 ### Where it could go wrong
@@ -363,7 +363,7 @@ The first one is the kind of loop we want: past, form and food all feed each oth
 - **Claws never wear out.** Everyone else's good weapon lasts about three fights. They were a step weaker for that reason, but the simulator showed beasts need strong claws just to keep up. Watch whether one lucky rare pack carries a beast all run.
 - **Eating off the sand could snowball.** Every rival who falls is a heal. In simulated fights it didn't, so a third stays.
 - **A Lord with nothing.** If feeding is always better than wearing, it isn't a choice. The Lord's death still ends the run, which should keep one good weapon in their hands.
-- **No belly, no form.** A beast that reaches level 3 having eaten nothing becomes a Brute.
+- **No belly, no form.** A beast that reaches level 4 having eaten nothing becomes a Brute.
 - **More menus.** Feeding has to be one tap on the reward screen.
 
 ### What the simulator says

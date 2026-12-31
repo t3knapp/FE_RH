@@ -372,7 +372,7 @@ class Words(Growing):
         self.assertTrue(" ".join(seen.about).endswith("."), seen.about)
         self.assertEqual(too_long(game), [])
 
-    def growing(self, name: str, level: int = 3, first: str = "") -> tuple[Page, Page]:
+    def growing(self, name: str, level: int = 4, first: str = "") -> tuple[Page, Page]:
         """Kesh picks a class: the page to pick from, and what it did"""
         game = self.rest()
         self.make(game, "kesh", level, "Blade", first)

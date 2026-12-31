@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "tools"))
 import arenas  # noqa: E402
 import compiler  # noqa: E402
+import credits  # noqa: E402
 import faces  # noqa: E402
 import figures  # noqa: E402
 import hooks  # noqa: E402
@@ -165,10 +166,12 @@ def main() -> None:
     header, drawn = pictures.code(files("pictures", "txt"), args.art)
     (out / "pictures.h").write_text(header)
     (out / "pictures.c").write_text(drawn)
+    (out / "credits_list.c").write_text(credits.code(HERE / "credits.txt"))
     made = [
         out / name
         for name in (
             "words.c",
+            "credits_list.c",
             "pictures.c",
             "fights.c",
             "classes_table.c",

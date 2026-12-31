@@ -1,6 +1,6 @@
 # Train for an early class, and easier bosses first
 
-**A plan for version 1.1. Nothing is built.** Once Tyler approves it, [DESIGN.md](../DESIGN.md) and the pages it changes are updated first, then tests, then code.
+**For version 1.1. Approved by Tyler, 2026-12-31** ("Training and boss order", out of three choices).
 
 **From Tyler, 2026-12-31:**
 
@@ -24,9 +24,11 @@ Everything below that isn't in those two quotes is Claude's proposal.
 - **The second class stays at level 6,** and the legend stays after the second boss.
 - **Recruits and beasts** follow the same levels. Someone who joins before the first boss has no class yet.
 
-## 2. The first boss gets about a tenth weaker
+## 2. The first boss gets weaker
 
-Without that, the first boss would be a wall. These are the simulator's wins in the first big fight:
+**In the game it is a fifth.** The plan said about a tenth, but the real game showed that this isn't enough. There, one trained fighter wins 72% of the time, two 95%, and nobody trained was 1 of 4 ([measured](../devtools/CIRCUIT_1_REAL.md#with-the-first-class-at-level-4-11)). The first circuit's blood bout is easier too, because nobody has a class that early.
+
+What the plan went by were the simulator's wins in the first big fight:
 
 | How many you trained | None | One | Two | Four |
 |---|---|---|---|---|
@@ -35,9 +37,9 @@ Without that, the first boss would be a wall. These are the simulator's wins in 
 | **15% weaker** | 50% | **78%** | **98%** | 98% |
 | 22% weaker | 78% | 96% | 97% | 100% |
 
-Today it is 87%, whoever you trained. **I would go between the two middle rows.** Then training one or two people is what wins the fight, and training nobody is a gamble. At 22% weaker, training would hardly matter.
+Today it is 87%, whoever you trained. **The aim is between the two middle rows.** Then training one or two people is what wins the fight, and training nobody is a gamble. At 22% weaker, training would hardly matter.
 
-**One older rule may give way.** B58 says that a beginner loses one on one to an ordinary gladiator of the first big fight. With those weaker, a Shield can win that duel. I would keep the rule for the boss alone.
+**One older rule gave way.** B58 said that a beginner loses one on one to an ordinary gladiator of the first big fight. With those weaker, some win that duel. The rule is now about the boss alone.
 
 ## 3. The bosses, from easy to hard
 
@@ -64,7 +66,7 @@ The Favorite and the Twins are clear in the second fight and close in the last. 
 - **Good:** every run climbs, and what a boss asks of you gets harder with it. The first boss is always the one that teaches.
 - **Bad:** less surprise. The first boss is the same every run until 1.2 brings more.
 - **A very first run** meets the Collector, the Favorite and the Twins, with any house.
-- **The Beast Pit needs a new strength** for the second fight. That is measured in the real game before you get it.
+- **The Beast Pit got a new strength** for the second fight ([measured](../devtools/BOSS_FIGHTS.md#in-their-new-places-11)).
 
 ## How the first boss was measured
 
@@ -76,10 +78,3 @@ The Favorite and the Twins are clear in the second fight and close in the last. 
 - **Blind spots:** it plays an ordinary big fight, not the Collector. It has no houses, nicknames or charms. A lesson here costs nothing, but in the game it is a recruit or a healing you gave up. It wins more than the real game's player does.
 - **The bosses' ranking** is from [BOSS_FIGHTS.md](../devtools/BOSS_FIGHTS.md), where each result is ±14 points. The strengths are from `game/tables/`.
 - **So the real numbers come from the real game,** with every house, before you play it. The aim stays about 1 run in 3.
-
-## How it would be built
-
-1. The design pages, with B22, B58, B60, B65, B69, B73 and the bosses' table.
-2. Tests first: a class with and without a lesson, recruits, beasts, and the order of bosses for every house.
-3. The code: the level in `classes.h`, the order in `road.c`, their words and strengths.
-4. The first boss and the Beast Pit measured in the real game, then whole runs, the full check, a fresh review and a pull request.

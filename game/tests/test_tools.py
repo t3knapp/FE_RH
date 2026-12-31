@@ -14,6 +14,7 @@ from pathlib import Path
 from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
+import credits  # noqa: E402
 import faces  # noqa: E402
 import figures  # noqa: E402
 import hooks  # noqa: E402
@@ -134,6 +135,55 @@ class Pictures(unittest.TestCase):
         for name, text in (("no such color", f"## DOT\n{self.ROW}"), ("half a tile", "K = 1\n## DOT\nK.......\n")):
             with self.subTest(name), self.assertRaises(SystemExit):
                 pictures.read(written(text))
+
+    def test_more_colors_than_a_set_has_make_a_scene(self) -> None:
+        """A whole screen: equal tiles are kept once, and those that move come first, for each frame"""
+        letters = "abcdefghijklmnopqrst"
+        colors = "\n".join(f"{letter} = {i + 1} 101010" for i, letter in enumerate(letters))
+        first = ("a" * 8 + "b" * 8 + "a" * 8 + "\n") * 8
+        second = "=\n" * 7 + "a" * 8 + "t" + "b" * 7 + "a" * 8 + "\n"
+        found = pictures.read(written(f"{colors}\n## ONE\n{first}## TWO\n{second}"))
+        scene = pictures.scene(found)
+        base = pictures.SCENE_COLORS
+        self.assertEqual(scene.places, [1, 0, 1])
+        self.assertEqual(scene.moving, 1)
+        self.assertEqual(scene.frames[0], [(base + 1) * 0x01010101] * 16)
+        self.assertEqual(scene.frames[1][:14], scene.frames[0][:14])
+        self.assertEqual(scene.frames[1][14], (base + 1) * 0x01010100 + base + 19)
+        self.assertEqual(scene.still, [base * 0x01010101] * 16)
+
+    def test_b140_the_name_is_a_drawing_of_its_own(self) -> None:
+        found = pictures.read(HERE / "pictures" / "name.txt")
+        self.assertEqual(list(found.pictures), ["NAME_OF_GAME"])
+        rows = found.pictures["NAME_OF_GAME"]
+        self.assertEqual((len(rows[0]), len(rows)), (240, 48))
+        self.assertLess(max(found.colors), 16)
+
+
+class Credits(unittest.TestCase):
+    def lines(self, text: str) -> list[tuple[str, str]]:
+        return [(line.what, line.who) for line in credits.read(written(text))]
+
+    def test_b141_a_line_for_each_thing(self) -> None:
+        text = "# a note\n## Faces\nThe gambler: Eden\n\n## Code\nCompiler: pret\n"
+        ours = [("Faces", ""), ("The gambler", "Eden"), ("", ""), ("Code", ""), ("Compiler", "pret")]
+        self.assertEqual(self.lines(text), ours)
+
+    def test_b141_many_makers_take_more_lines(self) -> None:
+        """A name is never cut in two"""
+        found = self.lines("## Battle figures\nRogue, woman: Leo_Link, Epicer, Kanto Emblem, Seliost1\n")
+        self.assertEqual(found[1:], [("Rogue, woman", "Leo_Link, Epicer,"), ("", "Kanto Emblem,"), ("", "Seliost1")])
+
+    def test_b141_mistakes_stop_the_build(self) -> None:
+        wrong = ("A: B", "## A\nNobody made this", "## A\nThing:", "## A\n" + "x" * 17 + ": B", "## A\nB: " + "x" * 21)
+        for text in (*wrong, "## A\nB: Andr\u00e9", "## A\nB: C\nB: D", "## A\nB: C, , D"):
+            with self.subTest(text), self.assertRaises(SystemExit):
+                self.lines(text)
+
+    def test_b142_the_readme_names_everyone(self) -> None:
+        readme = (HERE.parent / "README.md").read_text().split("## Credits")[1]
+        for name in credits.makers(HERE / "credits.txt"):
+            self.assertIn(name, readme)
 
 
 def png(rows: list[list[int]], colors: list[tuple[int, int, int]], kind: int = 0) -> bytes:

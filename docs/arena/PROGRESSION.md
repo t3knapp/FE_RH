@@ -30,7 +30,7 @@
 |---|---|---|
 | **Houses** | Warlord | Beastmaster, Standard Bearer, Crowdpleaser |
 | **Starting classes** | Blade, Crusher, Shield, Archer, Mage, Surgeon, Trapper | Spear, Hexer, Enchanter |
-| **Promotions** | Both class picks, at levels 3 and 6 | Legends |
+| **Promotions** | Both class picks, at levels 4 and 6, and the legend after the second boss | |
 | **Pasts** | Soldier, Sailor, Duelist, Performer | Thief, Brawler, Scholar, Priest |
 | **Fighters** | 12, whose two pasts are both from those four | 12 more |
 | **[Packs](PACKS.md)** | Fine Steel, Blood Show, Armor Buster, Long Arm, Field Medic, Show-Offs | Seven more |
@@ -38,14 +38,14 @@
 | **[Relics](RELICS.md)** | Garm, Siegmund, Audhulma, Nidhogg, Excalibur | Six more, each behind a challenge |
 | **[Chants](CHANTS.md)** | Boo, Showstopper, Headliner, Switch, Loyal Crowd, Underdogs | Six more |
 | **[Charms](CHARMS.md)** | Spare Hand, Big Belt, Rabbit's Foot, Thrown Rose, and the ones inside first run packs | The Yoke, Tall Plume, Unfinished Book, Broken Chain |
-| **[Bosses](BOSSES.md)** | The Collector, the Twins and the Favorite, in that order | The Beast Pit, the Old Champion |
+| **[Bosses](BOSSES.md)** | The Collector, the Favorite and the Twins, in that order | The Beast Pit, the Old Champion |
 | **Arenas** | The [five](BAD_FOOTING.md), by circuit, and a [stage](BOSS_STAGES.md) for each boss | None are locked |
 
 - **The crowd is all there from fight 1:** the roar, the verdict, encores and sure criticals.
 - **Buying things:** the free Chant comes after fight 1 in your very first run, so there is less to pick before anyone has swung a sword. Every rest sells basics, and the first big shop comes before fight 3.
 - **Patrons wait for the second run.** Vows, quarters, champions and twists wait for your first win.
 - **Three pasts are about weapons and one is about the crowd,** so you meet both kinds. With only four, sharing one comes easily: a player looking for it could always get three of a kind, against about 81% with all eight.
-- **All the promoted classes stay open,** as in [the class library](classes/classes.md), except the Wyvern Lord, which only a Spear can become. Locking more would leave too few to pick from at level 3.
+- **All the promoted classes stay open,** as in [the class library](classes/classes.md), except the Wyvern Lord, which only a Spear can become. Locking more would leave too few to pick from at level 4.
 
 ## The bar
 

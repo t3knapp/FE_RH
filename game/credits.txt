@@ -1,0 +1,121 @@
+# Who made what is in the game. The Credits screen shows this list from top to bottom, and the readme's Credits must
+# name everyone in it but the Creator: a test looks. Add a line in the same pull request that brings the thing into the game.
+#
+#   ## Section                 up to 16 letters
+#   What it is: Maker, Maker   up to 16 letters, and 20 for each maker. More makers than fit take more lines
+#
+# Write a maker's name as they write it, and always the same way.
+
+## The Colosseum
+Creator: tilernap
+
+## Original game
+Sacred Stones: Nintendo, Intelligent Systems
+
+## Faces
+Warlord (m): Alusq
+Warlord (f): AtelierLabs, Melia, Levin
+Bearer (m): Dave
+Bearer (f): AtelierLabs
+Beastmaster (m): Crusticus
+Beastmaster (f): Zeldacrafter
+Crowdpleaser (m): Smokeyguy77
+Crowdpleaser (f): VelvetKitsune
+Orsa: CapibaraInSpace
+Corin: Eden
+Berrin: Eden
+Idris: Citrus
+Tully: Cygnus
+Vesper: MeatofJustice
+Dunmar: claire45
+Ash: Fatman
+Kesh: Fatman
+Wick: Fatman
+Teval: LaurentLacroix
+Ystra: Lonkfromcalifornia
+Sen: CapibaraInSpace
+Vey: Kanna
+Moth: Cygnus
+Bram: LaurentLacroix
+Mirel: LaurentLacroix
+Nettle: SaintRubenio
+Sabra: Epicer
+Rook: Melia
+Quill: Fatman
+Cael: Fatman
+Marrek: Fatman
+Lark: MeatofJustice
+Collector: Lenh
+Castor: Mexicancactus2911
+Pol: Mexicancactus2911
+Favorite: Garytop
+Wine Merchant: BoneManSeth
+Old General: Fatman
+Widow: Lord-of-Admirals, Hatsuru
+Physician: Cygnus
+Animal Trader: Fatman
+Censor: RandomWizard
+The gambler: Eden
+Enzo: JiroPaiPai
+Hild: Cygnus
+Bruna: amema003, Zeldacrafter, JiroPaiPai, Nickt
+Osric: RandomWizard
+Tamsin: Its_Just_Jay
+Gorr: darkjaden
+Ilse: ZessDynamite
+Dace: MeatofJustice
+Ruk: Peerless
+Selka: Its_Just_Jay
+Harl: JiroPaiPai
+Nessa: Fatman
+Torv: JiroPaiPai
+Oda: LaurentLacroix, Wasspix2
+Crane: Lonkfromcalifornia
+Yorick: Fatman
+Petra: XVI
+Vance: Wasdye, Nickt
+Sigrid: monk-han
+Kolt: ZoramineFae
+Jarrah: Eden
+
+## Map figures
+Trapper: Intelligent Systems
+Surgeon (m): Intelligent Systems
+Surgeon (f): Teraspark
+Hexer: TAS20xx
+Enchanter (m): Leo_Link, L95, Pikmin, UltraFenix
+Enchanter (f): Leo_Link, L95
+Swordmaster (m): L95
+Swordmaster (f): L95, darkjaden
+Assassin (m): SkidMarc25
+Assassin (f): Pushwall
+Hero: Nuramon
+Berserker (m): NYZgamer3
+Berserker (f): Pikmin, DerTheVaporeon
+Warrior (f): Pushwall, FEGirls
+General: Nuramon, The_Big_Dededester
+Great Knight: Hypergammaspaces
+Paladin (m): Pikmin, UltraFenix
+Paladin (f): L95, Leo_Link, UltraFenix
+Wyvern Lord: Pikmin
+Sniper: ArcherBias
+Ranger (f): flasuban
+Rogue: StreetHero, blood
+Sage: Unknown
+Druid (m): Intelligent Systems, Stormblight
+Druid (f): VelvetKitsune
+Mage Knight: Pikmin, Nuramon, DerTheVaporeon
+Bishop: Unknown
+Valkyrie: UltraFenix
+Necromancer (m): Rasdel
+Necromancer (f): Bowgun
+
+## Title and menu
+Lettering: The Cinzel Project
+
+## Code
+Decompilation: Fire Emblem Universe
+Compiler: pret
+
+## Assistance
+Code, new art: Claude Opus 5.6, Claude Fable 5.2

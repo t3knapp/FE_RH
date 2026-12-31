@@ -15,10 +15,7 @@ Every file can hold any of these, and a name may be used only once over all file
                                            docs/arena/ITEMS.md says which slots are taken. Also look = "AXE_IRON",
                                            whose battle look it borrows, bonus = { def = 2 } while it is in hand, and
                                            against = ["Shield"], the classes it is strong against
-    [set.name]           tile set numbers  where tiles are cut from
-    [tile.name]          set, tile, terrain  a kind of floor, as TILE_NAME. Or on, draw: another with drawings on it,
-                                           and its terrain too if that differs
-    [drawing.name]       colors, rows      a drawing of ours, 16 by 16. "." lets the tile show through
+    [tile.name]          terrain           a kind of floor, as TILE_NAME. scenes.py paints it
     [terrain.NAME]       cost, defense, avoid  changes to a kind of ground, for whoever doesn't fly
     [fight.name]         arena, blue, red  a fixed fight, as FIGHT_NAME. With kind = "captain" it is won
                                            when their captain is down. Someone in it can have another class
@@ -35,7 +32,7 @@ from compiler import Symbol
 from rom import Rom
 
 Table = dict[str, Any]
-SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "terrain", "fight", "face", "look")
+SECTIONS = ("numbers", "class", "person", "item", "tile", "terrain", "fight", "face", "look")
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure
@@ -120,16 +117,9 @@ def check(tables: Table) -> None:
         unknown = set(entry) - ITEM_EXTRAS - ITEM_FIELDS.keys()
         if unknown:
             raise SystemExit(f"item {name}: {', '.join(unknown)} means nothing. Known: {', '.join(ITEM_FIELDS)}")
-    for name, drawing in tables["drawing"].items():
-        rows = drawing["rows"].split()
-        if len(rows) != 16 or {len(row) for row in rows} != {16} or {*"".join(rows)} - {".", *drawing["colors"]}:
-            raise SystemExit(f"drawing {name}: it needs 16 rows of 16, with a color for every letter")
     for name, tile in tables["tile"].items():
-        if "on" in tile:
-            if "on" in tables["tile"].get(tile["on"], {"on": ""}) or set(tile["draw"]) - tables["drawing"].keys():
-                raise SystemExit(f"tile {name}: it must be drawn on a tile of the game's, with drawings that exist")
-        elif tile["set"] not in tables["set"]:
-            raise SystemExit(f"tile {name}: there is no set called {tile['set']}")
+        if tile.keys() != {"terrain"}:
+            raise SystemExit(f"tile {name}: it needs a terrain, and nothing else")
 
 
 def names(tables: Table) -> dict[str, bytes]:
