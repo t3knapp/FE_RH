@@ -209,11 +209,11 @@ class SecondRun(RunTest):
             before = game.read(scratch, 16)
             for seed in range(1, 21):
                 game.write(game.place("gRun"), struct.pack("<I", seed))
-                game.call("Road_StopAt", scratch, 1, BIG)
+                game.call("Road_StopAt", scratch, 2, BIG)
                 found[run].add(game.read(scratch, 6)[4])
             game.write(scratch, before)
             game.power_cycle()
-        self.assertEqual(found, {1: {1}, 2: {1, 2}}, "the Collector, and then the Beast Pit too")
+        self.assertEqual(found, {1: {4}, 2: {2, 4}}, "the Favorite, and then the Beast Pit too")
 
 
 class NoBloodNoHero(RunTest):
