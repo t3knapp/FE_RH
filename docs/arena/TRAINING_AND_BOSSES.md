@@ -1,6 +1,6 @@
 # Train for an early class, and easier bosses first
 
-**A plan for version 1.1. Nothing is built.** Once Tyler approves it, [DESIGN.md](../DESIGN.md) and the pages it changes are updated first, then tests, then code.
+**For version 1.1. Approved by Tyler, 2026-12-31** ("Training and boss order", out of three choices).
 
 **From Tyler, 2026-12-31:**
 

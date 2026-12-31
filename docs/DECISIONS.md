@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - Training brings the first class sooner, and easier bosses come first
+
+- **Decided by Tyler:** "We should make it so you need to pick training to hit the evo before first boss though", "Yeah we may need to scale bosses. We could also rank them and the easy ones come earlier", and then the plan in [TRAINING_AND_BOSSES.md](arena/TRAINING_AND_BOSSES.md)
+- **So:** the first class is at level 4 in place of 3. The Collector comes first, the Favorite or the Beast Pit second, the Twins or the Old Champion last. The first boss's team gets weaker
+- **Rejected by Tyler:** training alone with the bosses left to chance, and neither
+- **Known price:** the first big fight always has the same boss until 1.2 brings more
+
 ## 2026-12-30 - One legend a run, picked after the second boss
 
 - **Decided by Tyler:** "Can we have you choose a single unit to be legend after 2nd boss?", and then "Only move the legend" out of two plans. Classes stay at levels 3 and 6

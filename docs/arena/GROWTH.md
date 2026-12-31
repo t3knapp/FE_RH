@@ -9,11 +9,11 @@ This is now the test for everything about growth. The earlier draft failed it: o
 | | When | What you feel |
 |---|---|---|
 | **Nobody** | Level 1, fight 1 | One on one, an ordinary gladiator is a coin flip. Two would finish you. You win by ganging up and using the arena |
-| **Somebody** | Level 3, fight 3 | You pick a class. You trade evenly, then better. A power, a new look |
+| **Somebody** | Level 4, fight 4, or fight 3 with a lesson | You pick a class. You trade evenly, then better. A power, a new look |
 | **Champion** | Level 6, fight 6 | You add a second class. Fighters who scared you in fight 1 go down in a single exchange |
 | **Legend** | After the second boss, fight 7 | One a run, and you pick who. One of your powers loses its limit. Other teams build their plan around you |
 
-Those are the fights without extra training. With one extra lesson each circuit, the same steps come at fights 2, 5 and 7, so the fighter you train is a monster for longest. See [REWARDS.md](REWARDS.md).
+Those are the fights without extra training. With one extra lesson each circuit, the first two come at fights 3 and 5, so the fighter you train is a monster for longest. See [REWARDS.md](REWARDS.md).
 
 ## The same fight, four times
 
@@ -55,7 +55,7 @@ So you tower over the crowd, and captains can still kill you. That gap is the po
 
 | | Health | Attack | Speed | Defense |
 |---|---|---|---|---|
-| First class, level 3 | +4 | +3 | +2 | +2 |
+| First class, level 4 | +4 | +3 | +2 | +2 |
 | Champion, level 6 | +6 | +4 | +4 | +3 |
 | Legend, after the second boss | +5 | +3 | +2 | +2 |
 | Each level | +1 | +1 to three of the other five stats | | |

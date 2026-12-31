@@ -54,7 +54,7 @@
 - **The plan, and everything since builds on it:** the Core ("Yeah I think the core sounds good"). Start with your Lord and two others, and fill the fourth place by fight 3 or 4.
 - **Decided:** the road shows what kind of reward a fight pays, and after a win you keep one of three of that kind.
 - **Decided:** every fight gives exp, and a training reward gives more. At a promotion you pick from two or three classes that vary in theme.
-- **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 3. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
+- **Decided for classes:** at level 6 a fighter adds one of the two classes they turned down at level 4. A fighter visibly changes whenever a class is chosen, even if that means new art ([list](arena/classes/looks.md)).
 - **Tyler's ideas, now the plan:** promoting automatically at set levels, so extra exp means promoting early. Item packs, relic packs and consumables as rewards ([how they roll](arena/REWARDS.md)).
 - **Decided:** steel is the floor. Everyone starts with it, it costs 5, and there is no iron.
 - **Decided:** loot has five tiers. Common is white, uncommon green, rare blue, legendary yellow and relic red. Chants use the same five.
@@ -66,7 +66,7 @@
 ### Growing a team ([growth](arena/GROWTH.md), [fighters and classes](arena/TEAM.md), [builds](arena/BUILDS.md))
 - **Decided:** three or four on a team. Weakish units grow into monsters. Legends are rare. You steer growth and classes, with scarce weapons and items.
 - **Replaced:** training marks and class recipes. Levels and a class pick at each promotion took their place.
-- **Proposed:** promotions at levels 3 and 6, and nicknames earned by deeds. **Decided by Tyler, 2026-12-30:** one legend a run, whom you pick after the second boss.
+- **Proposed:** promotions at levels 4 and 6, and nicknames earned by deeds. **Decided by Tyler, 2026-12-30:** one legend a run, whom you pick after the second boss.
 - **Proposed, half answered:** weapon mastery, where a fighter gets better with a kind of weapon by using it ([TEAM.md](arena/TEAM.md)). Asked whether a new class's weapon should start with some practice, Tyler said "Kk sounds good".
 
 ### Past Lives ([the eight](arena/PAST_LIVES.md))
@@ -89,7 +89,7 @@
 
 ### Rivals and arenas ([bosses](arena/BOSSES.md), [their stages](arena/BOSS_STAGES.md), [enemy teams](arena/TEAMS.md), [arenas](arena/BAD_FOOTING.md))
 - **Decided:** team types such as long range, big armor, mobility and all crit, mixed with random teams. Several small arenas with interesting features.
-- **Accepted for now:** five bosses for the three big fights, each bending one rule: the Collector, the Beast Pit, the Twins, the Favorite and the Old Champion. The map shows which one is coming. The crowd throws more weapons than usual for the Collector.
+- **Accepted for now:** five bosses for the three big fights, each bending one rule: the Collector, the Beast Pit, the Twins, the Favorite and the Old Champion. The map shows which one is coming. **Decided by Tyler, 2026-12-31:** the easier ones come earlier. The crowd throws more weapons than usual for the Collector.
 - **Played and liked:** five arenas (the Colonnade, Fire Lanes, the Cistern, the Lion's Chain, the Sinking Floor) and a stage for each boss. None needs shoving. An arena should help you do the killing, not do it for you ("meh" to that).
 - **Proposed:** ten team types and four rival schools. Fight 1 rivals are a third weaker, as a working number. The [ten older arena sketches](arena/ARENAS.md) lean on shoving and wait for that choice.
 
@@ -206,7 +206,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 - **B20:** After each won bout every living fighter, wounded or not, gains the same fixed exp, whatever they did in it.
 - **B21:** Each level-up raises health and three stats, skipping any at its cap.
-- **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes.
+- **B22:** A fighter who reaches the first class level promotes at once, and the player picks from two or three unlocked classes. That is level 4, so only a fighter with a lesson has one for the first boss. Everyone else picks right after it (Tyler, 2026-12-31: "We should make it so you need to pick training to hit the evo before first boss though").
 - **B23:** A fighter who reaches the champion level promotes at once, and the player adds one of the classes that fighter turned down at the first promotion. Four powers are smaller as a second class: a Paladin rides half as far, an Assassin acts again once a fight, a Swordmaster's criticals only double, and a Necromancer raises only someone beside them. Becoming a legend in that class brings the whole power back.
 - **B24:** Every fighter's exp to the next promotion, the classes it can offer, and all deeds with progress can be read at any time.
 - **B25:** Doing a deed can grant its epithet at the end of the bout, up to two per fighter. The crowd gives at most one name a bout, for the rarest deed done in it, and none in the bout right after.
@@ -241,7 +241,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 **Champions and patrons**
 
 - **B43:** At most once a run, a blood bout can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
-- **B73:** Each big fight's boss is picked from the ones BOSSES.md allows there, never repeats in a run, and is shown on the road map with its rule from the circuit's first day.
+- **B73:** Each big fight's boss is picked from the ones BOSSES.md allows there, never repeats in a run, comes no earlier than its place from easy to hard (Tyler, 2026-12-31: "rank them and the easy ones come earlier"), and is shown on the road map with its rule from the circuit's first day.
 - **B74:** Against the Collector, a weapon lands every turn from turn 2 to turn 6 on a tile marked the turn before, nearer the player's team at roar 5 or more. Each weapon the Collector takes raises their damage, up to five. A critical on them knocks out the newest.
 - **B75:** In the Beast Pit, two beasts start, two enter on turn 3 and two on turn 5, and the fight is won when all six are down.
 - **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar. *Proposal, 2026-12-30:* a Twin downed on the rivals' own turn stays down through the player's next turn, and gets up as the one after begins.
@@ -279,7 +279,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B69:** No fighter gains more than one extra lesson a circuit from any source.
 - **B63:** The Beastmaster is only ever offered beasts. Beasts cannot carry weapons, items or charms. A beast eats a weapon at a break, by ending its move on one, or from the noble beside it. The weapon is gone.
 - **B64:** Eating heals a beast for a third of its health, and its claws follow the best weapon it has eaten, by the table in HOUSES.md.
-- **B65:** At level 3 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
+- **B65:** At level 4 a beast takes a form from the last three different foods it ate, or Brute if it ate nothing. At level 6 it adds another food from its belly. The table in HOUSES.md says which weapon is which food.
 - **B100:** The Crowdpleaser's team has no health of its own. Hits and spending come out of one shared bar, which carries over between fights, and the run ends when it is empty. The amounts are in [CROWDPLEASER.md](arena/CROWDPLEASER.md). *Proposal, 2026-12-30:* no page or line shows anybody's health in numbers. Where a number helps, it says how hard a hit they shrug off. And the first circuit has no blood bout.
 
 **Build**
