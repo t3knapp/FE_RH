@@ -104,7 +104,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | Lesson | When | What he says |
 |---|---|---|
 | **The Collector** (always) | That bout begins | The Collector. A weapon lands<br>each turn. Get there first!<br><br>Each one makes them stronger.<br>A critical knocks one loose.<br><br>At 5 roar or more, they land<br>nearer you. So please them. |
-| **The Twins** (always) | That bout begins | Twins. Down one, and they get<br>back up next turn.<br><br>So wear both down, then drop<br>them in one turn. Save 4 roar. |
+| **The Twins** (always) | That bout begins | Twins. Down one, and they get<br>back up next turn.<br><br>So wear both down first, then<br>drop them in the same turn. |
 | **The Favorite** (always) | That bout begins | The crowd's Favorite. They<br>have a roar of their own.<br><br>At 4 they go twice. Down one<br>of their friends to spoil it. |
 | **The Beast Pit** (always) | That bout begins | No captain, just teeth. More<br>come on turns 3 and 5.<br><br>Kill fast, and you only ever<br>fight a few. Dawdle, and... |
 | **The Old Champion** (always) | That bout begins | Remember them? You made them.<br>I won a fortune that day.<br><br>Twice the health they left<br>with. You know their tricks. |
