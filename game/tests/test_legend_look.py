@@ -223,6 +223,29 @@ class OnTheSand(Gold):
                         self.assertEqual(golds > 25, legend, f"{golds} dots of gold, {side}")
                     game.press("R" if side == "ours" else "L", 40)
 
+    def test_b143_the_sand_is_right_again_after_each_page(self) -> None:
+        """The roar meter, the figure and its gleam. Pages borrow colors from both"""
+        meter: Box = (104, 0, 152, 16)
+        for page in ("Status", "Unit"):
+            with self.subTest(page):
+                game = self.begin(lord=(3, 6), captain=(9, 6))
+                self.crown("lord")
+                self.away()
+                self.redraw()
+                before = see(game, meter)
+                game.press("A", 40)
+                game.choose(page)
+                game.wait(90)
+                self.assertNotEqual(see(game, meter), before, "the page is up")
+                game.press("B", 90)
+                self.assertEqual(see(game, meter), before)
+                self.assertTrue(self.is_gold(tile((3, 6))))
+                gleams = 0
+                for _ in range(75):
+                    game.wait(2)
+                    gleams += see(game, tile((3, 6)))[GLEAM] > 0
+                self.assertGreater(gleams, 0, "it gleams")
+
     def test_b144_never_on_a_rival(self) -> None:
         """Someone whom the rivals took over keeps their notes, and a champion who comes back has the same person"""
         game = self.begin(lord=(3, 6), vey=(5, 6), captain=(9, 6))
