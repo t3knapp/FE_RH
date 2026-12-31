@@ -161,6 +161,7 @@ static CONST_DATA struct Page sPageWeapon = {
     .about = Weapon_About,
     .pick = Weapon_Pick,
     .back = Start_Back,
+    .lessons = AT_WEAPON,
 };
 
 void Start_Weapon(ProcPtr proc)
@@ -339,7 +340,7 @@ static int Fighters_Back(ProcPtr proc)
     return Start_Back(proc);
 }
 
-#define PAGE_OF_FIGHTERS(words, isTall) { \
+#define PAGE_OF_FIGHTERS(words, isTall, at) { \
     .title = words, \
     .side = TRUE, \
     .tall = isTall, \
@@ -349,11 +350,12 @@ static int Fighters_Back(ProcPtr proc)
     .beside = Fighters_Beside, \
     .pick = Fighters_Pick, \
     .back = Fighters_Back, \
+    .lessons = at, \
 }
 
-static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, TRUE);
-static CONST_DATA struct Page sPageBeasts = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, FALSE);
-static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO, TRUE);
+static CONST_DATA struct Page sPageFighters = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, TRUE, AT_NOTHING);
+static CONST_DATA struct Page sPageBeasts = PAGE_OF_FIGHTERS(MSG_FIGHTERS_TITLE, FALSE, AT_NOTHING);
+static CONST_DATA struct Page sPageUpToTwo = PAGE_OF_FIGHTERS(MSG_FIGHTERS_UP_TO_TWO, TRUE, AT_WARLORD);
 
 static void Fighters_Meet(ProcPtr proc)
 {

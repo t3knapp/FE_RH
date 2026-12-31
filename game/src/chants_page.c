@@ -130,6 +130,7 @@ static CONST_DATA struct Page sPageFirst = {
     .about = First_About,
     .pick = First_Pick,
     .isOver = First_IsOver,
+    .lessons = AT_CHANT,
 };
 
 /* Before anyone has swung a sword the first run has enough to pick, so there it comes after fight 1. */

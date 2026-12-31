@@ -10,6 +10,7 @@
 #include "crowd_look.h"
 #include "crowdpleaser.h"
 #include "gear.h"
+#include "gambler.h"
 #include "bb.h"
 #include "bm.h"
 #include "bmio.h"
@@ -247,8 +248,20 @@ static void Kneel_HandOver(ProcPtr proc)
     sKneeling.waits = 0;
 }
 
+/* The Twins kneel by another rule */
+static void Kneel_IsExplained(ProcPtr proc)
+{
+    if (Twin_Is(sKneeling.person))
+        return;
+
+    sKneeling.isSeen = TRUE; /* he talks about someone who can be seen */
+    Gambler_Speaks(AT_KNEELING, NULL, proc);
+}
+
 static CONST_DATA struct ProcCmd sKneel[] = {
     PROC_SLEEP(8),
+    PROC_CALL(Kneel_IsExplained),
+    PROC_SLEEP(0),
     PROC_CALL(Kneel_Ask),
     PROC_SLEEP(0),
     PROC_CALL(Kneel_Answered),

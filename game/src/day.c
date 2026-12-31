@@ -4,6 +4,7 @@
 #include "road.h"
 #include "classes.h"
 #include "crowd.h"
+#include "gambler.h"
 #include "patrons.h"
 #include "quarters.h"
 #include "unlocks.h"
@@ -15,7 +16,6 @@
 #include "mu.h"
 
 void Team_Settle(void);
-void Welcome_Open(ProcPtr proc);
 
 /* Open the screen of this step. One with nothing to choose opens nothing. */
 static void Day_Open(ProcPtr proc)
@@ -98,15 +98,18 @@ static void Day_Promotes(ProcPtr proc)
 }
 
 /* What a run opened is told on its last pages, in fixes2.c. One that was given up from the title has none, so the next
-   run starts with it. Nothing is before the very first one, and there it says what this is about. */
+   run starts with it. The very first one has none. Before all that, the old gambler asks whoever he doesn't know yet. */
 static void Day_TellsNews(ProcPtr proc)
 {
     if (gRun.step != STEP_HOUSE)
         return;
 
-    if (gRecord.runs <= 1 && Unlock_IsFirstRun())
-        Welcome_Open(proc);
-    else
+    if (Gambler_IsNew())
+    {
+        Hello_Open(proc);
+        Proc_Goto(proc, 1); /* the news come after him */
+    }
+    else if (gRecord.runs > 1 || !Unlock_IsFirstRun())
         Unlocks_TellNews(proc);
 }
 
@@ -151,6 +154,10 @@ PROC_LABEL(0),
     PROC_SLEEP(0),
     PROC_CALL(Day_Next),
     PROC_CALL(Day_Over),
+    PROC_END,
+PROC_LABEL(1),
+    PROC_YIELD, /* until his page is closed */
+    PROC_GOTO(0),
     PROC_END
 };
 

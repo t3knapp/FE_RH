@@ -336,6 +336,7 @@ static CONST_DATA struct Page sPageRecruit = {
     .beside = Recruit_Beside,
     .pick = Recruit_Pick,
     .back = Recruit_Back,
+    .lessons = AT_RECRUIT,
 };
 
 static bool IsRolled(int place, bool alike)

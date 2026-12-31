@@ -263,6 +263,7 @@ static CONST_DATA struct Page sPageGains = {
     .about = Level_About,
     .pick = Level_Pick,
     .back = Level_Back,
+    .lessons = AT_LEVELS,
 };
 
 static void ShowGains(ProcPtr parent)

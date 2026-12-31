@@ -2,6 +2,7 @@
    known about the one under the hand. Who waits there is only shown for the next round. */
 
 #include "road.h"
+#include "gambler.h"
 #include "bosses.h"
 #include "classes.h"
 #include "deeds.h"
@@ -71,6 +72,8 @@ struct RoadProc
     PROC_HEADER;
     u8 dark;
     u8 asksForTeam; /* Start: the page of the team, and then the map again */
+    u8 lessons; /* how many more the old gambler may give */
+    u8 listens; /* he is talking, or was until now */
 };
 
 /* A look for each type of team, and for each prize */
@@ -295,6 +298,8 @@ static void PutLaurel(int x, int y, int apart)
 }
 
 /* Around whoever is back from the hall, and by their name in the box */
+SCRATCH_DATA static u8 sBoxIsHis = 0; /* the old gambler talks where the box was */
+
 static void PutLaurels(void)
 {
     int at = gRoadMap.laurel;
@@ -304,7 +309,7 @@ static void PutLaurels(void)
 
     PutLaurel(NODE_X(at) - 2, NODE_Y(at) + 9, 12);
 
-    if (gRoadMap.at != at)
+    if (gRoadMap.at != at || sBoxIsHis)
         return;
 
     if (at == STOP_BIG)
@@ -336,7 +341,7 @@ static void Road_Show(void)
                 PutWay(i, j);
     }
 
-    for (i = 0; i < muster->count; i++)
+    for (i = 0; i < muster->count && !sBoxIsHis; i++)
         PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS | OAM2_LAYER(1), muster->rivals[i].job);
 
     PutLaurels();
@@ -418,9 +423,56 @@ static int Neighbor(int place, int keys)
     return place;
 }
 
+/* While he talks the map goes on above him */
+static CONST_DATA struct ProcCmd sProc_RoadBehind[] = {
+    PROC_REPEAT(Road_Show),
+    PROC_END
+};
+
+SCRATCH_DATA static struct Text sHisLines[2] = { 0 };
+
+static bool Road_Listens(struct RoadProc * proc)
+{
+    int i;
+
+    if (proc->listens)
+    {
+        proc->listens = FALSE;
+        sBoxIsHis = FALSE;
+        Proc_EndEach(sProc_RoadBehind);
+        DrawUiFrame2(0, BOX_TOP, 30, BOX_HIGH, 0);
+        LookAt(gRoadMap.at);
+        BG_EnableSyncByMask(BG1_SYNC_BIT);
+    }
+
+    if (proc->lessons == 0)
+        return FALSE;
+
+    if (!Gambler_Speaks(AT_ROAD, sHisLines, proc))
+    {
+        proc->lessons = 0;
+        return FALSE;
+    }
+
+    proc->lessons--;
+    proc->listens = TRUE;
+    sBoxIsHis = TRUE;
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 0, BOX_TOP), 29, BOX_HIGH - 1, 0);
+    TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, 0, BOX_TOP), 29, BOX_HIGH - 1, 0);
+    for (i = 0; i < 2; i++) /* behind the words at the top, which stay */
+        InitText(&sHisLines[i], 27);
+    Proc_Start(sProc_RoadBehind, proc); /* from this frame on */
+    return TRUE;
+}
+
 static void Road_Choose(struct RoadProc * proc)
 {
-    int to = Neighbor(gRoadMap.at, gKeyStatusPtr->repeatedKeys);
+    int to;
+
+    if (Road_Listens(proc))
+        return;
+
+    to = Neighbor(gRoadMap.at, gKeyStatusPtr->repeatedKeys);
 
     if (to != gRoadMap.at)
     {
@@ -466,6 +518,9 @@ static void Road_Leave(ProcPtr proc)
 static void Road_Begin(struct RoadProc * proc)
 {
     proc->asksForTeam = FALSE;
+    proc->lessons = LESSONS_A_PAGE;
+    proc->listens = FALSE;
+    sBoxIsHis = FALSE;
 }
 
 static void Road_OpensTeam(struct RoadProc * proc)

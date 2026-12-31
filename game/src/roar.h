@@ -68,7 +68,9 @@ struct Record
 
     struct Hero hall[HALL_MOST]; /* hall.c. The newest first, no gaps */
 
-    /* Next: patrons and quarters (5c). */
+    /* gambler.c */
+    u32 taught[2]; /* a bit for each lesson that the old gambler has given */
+    u32 gambler;   /* GAMBLER_: whether he teaches */
 };
 
 extern struct Record gRecord;

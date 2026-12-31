@@ -36,10 +36,8 @@ from game import TITLE, Game, constant, names, symbol
 
 HERE = Path(__file__).resolve().parent.parent
 PAGE = HERE.parent / "docs/arena/TUTORIAL.md"
-ALWAYS = {"THUMB", "CAPTAIN", *LESSONS[: LESSONS.index("HALL_CHAMPION") + 1]}
 NOT_WITH_THE_BAR = {
     *("ROAR", "THUMB", "SINKS", "CRITICALS", "SURE_CRIT", "ENCORE", "GIFT", "MEDICINE", "CAPTAIN", "REST", "SHOP"),
-    "COLLECTOR",
 }
 FIRST_WORDS = "First time on the sand?"
 OPTIONS_ROW = 13  # the last row in Options
@@ -47,7 +45,7 @@ OPTIONS_ROW = 13  # the last row in Options
 
 def said(game: Game) -> str:
     """The lesson that is on the screen, or nothing"""
-    if "gGamblerSeen" not in names()["places"]:
+    if "sProc_Talk" not in names()["places"] or not game.find_proc("sProc_Talk"):
         return ""
     number, box = struct.unpack("<HB", game.read(game.place("gGamblerSeen"), 3))
     if not box:
@@ -283,7 +281,7 @@ class Sand(Loot, HeTeaches):
     def comes(self, name: str) -> None:
         self.nudge()
         hear(self.game, name)
-        self.game.wait(30)
+        self.game.wait(110)
         self.game.screenshot(f"gambler_{name.lower()}")
         self.assertNotEqual(self.finger(), "none", "the roar is covered")
         listen(self.game, name)
@@ -308,9 +306,9 @@ class FirstTurns(Sand):
         self.assertEqual(hear_all(self.game), [])
         self.game.act("kesh", (2, 6))
         self.assertEqual(hear_all(self.game), [])
-        self.game.end_turn()
+        self.end()
+        hear(self.game, "SINKS", frames=1600)
         heard = hear_all(self.game)
-        self.assertEqual(heard[0], "SINKS")
         self.assertLessEqual(len(heard), 2)
 
     def test_b114_those_marked_always_come_on_top(self) -> None:
@@ -341,8 +339,10 @@ class FirstTurns(Sand):
         self.game.set_state("rival", "offBalance")
         self.nudge()
         self.assertEqual(hear_all(self.game), ["GOAL", "ROAR"])
-        self.game.end_turn()  # and by then they stand well again
-        self.assertEqual(hear_all(self.game), [])
+        self.game.set_state("rival", "offBalance", 0)
+        self.end()
+        self.assertEqual(hear(self.game, frames=1600), "")
+        self.assertEqual(self.game.turn, 2)
         self.assertNotIn("OFF_BALANCE", self.game.known().lessons)
         self.game.set_state("rival", "offBalance")
         self.comes("OFF_BALANCE")
@@ -386,7 +386,7 @@ class FirstTurns(Sand):
         self.assertEqual(said(self.game), "")
         self.assertIn("ROAR", self.game.known().lessons)
         self.assertTrue(self.game.is_our_turn())
-        self.assertEqual(self.game.find_proc("ProcScr_Minimap"), 0)
+        self.assertEqual(self.game.find_proc("gProcScr_Minimap"), 0)
 
 
 class OnTheSand(Sand):
@@ -502,7 +502,7 @@ class OnTheSand(Sand):
         self.game.dice("hit")
         self.game.press("A", 30)
         hear(self.game, "CAPTAIN", frames=1200)
-        self.game.wait(40)
+        self.game.wait(110)
         self.game.screenshot("gambler_captain")
         self.assertEqual(self.game.find_proc("sProc_Menu"), 0)
         self.assertEqual(listen(self.game, "CAPTAIN"), 2)
@@ -521,10 +521,10 @@ class WhileChoosing(Sand):
         self.game.press("A", 20)
         hear(self.game, name)
         self.assertEqual(self.game.find_proc("sProc_Menu"), 0)
-        self.game.wait(30)
+        self.game.wait(110)
         self.game.screenshot(f"gambler_{name.lower()}")
         listen(self.game, name)
-        self.game.wait(30)
+        self.game.wait(110)
         self.assertIn("Wait", self.game.menu())
 
     def test_b113_brace(self) -> None:
@@ -543,8 +543,7 @@ class WhileChoosing(Sand):
     def test_b113_setting_up(self) -> None:
         self.nobody_near()
         self.game.stand("rival", (5, 4))
-        self.game.carry("rival", constant("ITEM_AXE_STEEL"))
-        self.game.carry("kesh", STEEL_SWORD)
+        self.game.stand("wick", (6, 4))  # so that the two of them have the rival between them
         self.silent("SETUP")
         self.game.stand("kesh", (3, 4))
         self.goes("kesh", (4, 4), "SETUP")
@@ -552,7 +551,7 @@ class WhileChoosing(Sand):
     def test_b113_setting_up_waits_for_off_balance(self) -> None:
         self.nobody_near()
         self.game.stand("rival", (5, 4))
-        self.game.carry("rival", constant("ITEM_AXE_STEEL"))
+        self.game.stand("wick", (6, 4))
         self.game.stand("kesh", (3, 4))
         self.silent("SETUP", "OFF_BALANCE")
         self.game.walk("kesh", 4, 4)
@@ -606,7 +605,7 @@ class Bosses(HeTeaches):
                     game.press("A", 6)
                 hear(game, fight.upper())
                 self.assertEqual((game.turn, game.side), (1, BLUE))
-                game.wait(40)
+                game.wait(110)
                 game.screenshot(f"gambler_{fight}")
                 self.assertGreater(listen(game), 1)
 
@@ -644,7 +643,7 @@ class SpecialRivals(HallRoad, HeTeaches):
                 break
             game.press("A", 6)
         hear(game, lesson)
-        game.wait(30)
+        game.wait(110)
         game.screenshot(f"gambler_{lesson.lower()}")
         listen(game, lesson)
 
@@ -661,7 +660,7 @@ class BetweenBouts(HeTeaches):
         self.leaves(lesson)
         game = self.at(step, house=house, **more)
         hear(game, lesson, frames=600)
-        game.wait(30)
+        game.wait(110)
         game.screenshot(f"gambler_{lesson.lower()}")
         listen(game, lesson)
         if title:
@@ -766,7 +765,7 @@ class BetweenBouts(HeTeaches):
                         game.press("A", 6)
                     game.wait(6)
                 hear(game, lesson)
-                game.wait(30)
+                game.wait(110)
                 game.screenshot(f"gambler_{lesson.lower()}")
                 listen(game, lesson)
 

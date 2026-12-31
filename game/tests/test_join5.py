@@ -98,7 +98,7 @@ class SharedRecord(unittest.TestCase):
     def test_b42_and_writes_it_as_long_as_it_was(self) -> None:
         game = self.start()
         sizes = [game.u32(copy + 4) for copy in COPIES]
-        self.assertEqual(sizes, [self.SIZE] * 2)
+        self.assertEqual(sizes, [self.SIZE, self.OLD_SIZE], "one save so far, over the copy that was empty")
 
     @staticmethod
     def kind(name: str) -> int:

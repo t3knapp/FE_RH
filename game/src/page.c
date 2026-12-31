@@ -81,6 +81,7 @@ struct PageProc
     /* 2C */ const struct Page * page;
     /* 30 */ int at, top;
     /* 38 */ int wait; /* frames until it takes a button */
+    /* 3C */ int lessons; /* how many more the old gambler may give */
 };
 
 /* ---------------------------------------------------------------- saying things */
@@ -368,6 +369,7 @@ static void Page_Begins(struct PageProc * proc)
     proc->at = sStartAt;
     proc->top = 0;
     proc->wait = proc->page->slow ? SLOW_FRAMES : 0;
+    proc->lessons = proc->page->lessons != AT_NOTHING ? LESSONS_A_PAGE : 0;
     sStartAt = 0;
 
     if (IsOnPage(proc))
@@ -418,9 +420,50 @@ static void Move(struct PageProc * proc, int by)
     DrawAll(proc);
 }
 
+/* His box is as high as that of a page that isn't tall */
+static void MakeRoom(void)
+{
+    if (!sTaller)
+        return;
+
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 0, ABOUT_TOP - TALLER), LIST_WIDE - 1, TALLER - 1, 0);
+    TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, 0, ABOUT_TOP - TALLER), LIST_WIDE - 1, TALLER - 1, 0);
+}
+
+void Page_LetSpeak(ProcPtr proc, int message)
+{
+    Gambler_Says(message, &sTexts[LINE_ABOUT], proc);
+}
+
+/* Whether something comes before the player's turn on this page. It is drawn again afterwards */
+static bool Page_IsFirst(struct PageProc * proc)
+{
+    if (proc->page->first != NULL && proc->page->first(proc))
+        return TRUE;
+
+    if (proc->lessons == 0)
+        return FALSE;
+
+    if (Gambler_Speaks(proc->page->lessons, &sTexts[LINE_ABOUT], proc))
+    {
+        MakeRoom();
+        proc->lessons--;
+        return TRUE;
+    }
+
+    proc->lessons = 0;
+    return FALSE;
+}
+
 static void Page_Waits(struct PageProc * proc)
 {
     int answer;
+
+    if (Page_IsFirst(proc))
+    {
+        Proc_Goto(proc, AGAIN);
+        return;
+    }
 
     if (proc->wait != 0)
     {

@@ -377,7 +377,13 @@ static CONST_DATA struct Page sPageNews = {
     .pick = News_Pick,
     .back = News_Back,
     .slow = TRUE,
+    .lessons = AT_NEWS,
 };
+
+bool Unlocks_HasNews(void)
+{
+    return NewsCount() != 0;
+}
 
 void Unlocks_TellNews(ProcPtr proc)
 {
