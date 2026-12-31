@@ -628,8 +628,9 @@ void Collector_AsksWhichToKeep(ProcPtr proc)
 /* ------------------------------------------------------------------------------------------- on the road */
 
 /* health, attack, speed, defense, skill: CAPTAIN in devtools/fightsim/warlord.py at fights 3 and 6, times 1.55 and
-   1.73 (docs/devtools/MISS_SIMS.md) */
-static CONST_DATA u8 sStrength[2][5] = { { 40, 20, 9, 8, 9 }, { 62, 31, 17, 14, 14 } };
+   1.73 (docs/devtools/MISS_SIMS.md). At fight 3 a fifth less, since only who had a lesson has a class by then
+   (docs/devtools/CIRCUIT_1_REAL.md) */
+static CONST_DATA u8 sStrength[2][5] = { { 32, 16, 7, 6, 7 }, { 62, 31, 17, 14, 14 } };
 
 #define STEEL_MIGHT 10 /* of the lance, which lies between the others */
 

@@ -1,4 +1,4 @@
-/* Promotions: the picks at levels 3 and 6, the one legend after the second boss, and what they give.
+/* Promotions: the picks at levels 4 and 6, the one legend after the second boss, and what they give.
    docs/arena/GROWTH.md and REWARDS.md
 
    Nothing is kept of a pick that waits: it is due as long as someone has the level and lacks the class, or the run

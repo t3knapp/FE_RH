@@ -65,7 +65,7 @@ class Shares(Bearer):
             hurts.append(self.look("wick", AT, "rival")[1].damage)
         self.assertEqual(hurts[1] - hurts[0], 2, "what a General takes off for themselves")
 
-    def test_b62_the_starting_trick_until_level_3_and_both_classes_from_6(self) -> None:
+    def test_b62_the_starting_trick_until_the_first_class_and_both_classes_from_6(self) -> None:
         cases = (
             (("Blade",), 10, 0),
             (("Blade", "Great Knight"), 0, 0),

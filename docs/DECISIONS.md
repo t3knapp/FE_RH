@@ -10,6 +10,13 @@
 - **Rejected:** one kind of tile for each picture, which every rule about sand would have to know
 - **Rejected for now:** fire and water that move. They change once a turn
 
+## 2026-12-31 - Training brings the first class sooner, and easier bosses come first
+
+- **Decided by Tyler:** "We should make it so you need to pick training to hit the evo before first boss though", "Yeah we may need to scale bosses. We could also rank them and the easy ones come earlier", and then the plan in [TRAINING_AND_BOSSES.md](arena/TRAINING_AND_BOSSES.md)
+- **So:** the first class is at level 4 in place of 3. The Collector comes first, the Favorite or the Beast Pit second, the Twins or the Old Champion last. The first boss's team gets weaker
+- **Rejected by Tyler:** training alone with the bosses left to chance, and neither
+- **Known price:** the first big fight always has the same boss until 1.2 brings more
+
 ## 2026-12-31 - Community portraits, read from a folder outside the repository
 
 - **Decided by Tyler:** "we're gonna use community art for the gambler this is rough", and then the pick: H, a grey-haired mercenary by Eden

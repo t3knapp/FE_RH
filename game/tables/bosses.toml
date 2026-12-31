@@ -17,12 +17,10 @@ CHAMPION_HEALTH = 2 # times as much as they left with
 CHAMPION_ATTACK = 2 # more
 
 # How strong everyone is, in hundredths of an ordinary gladiator of that bout, before STURDY_HEALTH and STURDY_ATTACK.
-# LAST is for the big fight of the last circuit
-PIT_STRENGTH = 97
-TWINS_STRENGTH = 143
-TWINS_STRENGTH_LAST = 140
+# Each boss waits at the end of one circuit only: src/road.c
+PIT_STRENGTH = 176 # of a beast of the third bout, for their table has no other. Won about as often as the Favorite
+TWINS_STRENGTH = 140
 FAVORITE_STRENGTH = 157
-FAVORITE_STRENGTH_LAST = 145
 CHAMPION_TEAM = 135 # those beside the Old Champion
 
 [person.pit_hound]

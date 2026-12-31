@@ -34,7 +34,7 @@ Ten team types and random scratch teams on the road ([TEAMS.md](TEAMS.md)), and 
 
 After every win, in this order ([BREAK.md](BREAK.md) has the reasons):
 
-1. **Everyone alive gains a level** and gets back a third of their health. Someone who reaches level 3, 6 or 9 promotes on the spot ([REWARDS.md](REWARDS.md)).
+1. **Everyone alive gains a level** and gets back a third of their health. Someone who reaches level 4 or 6 promotes on the spot ([REWARDS.md](REWARDS.md)).
 2. **Take the reward the road promised:** one of three offers of that kind.
 3. **Take one rest action:** recruit, train or patch up.
 4. **Buy basics if you want them.** Before a big fight, the bigger shop is open too.
