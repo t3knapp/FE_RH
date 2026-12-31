@@ -8,7 +8,7 @@ You are a lesser noble enslaved by an empire, and the only way out is through th
 |:---:|:---:|
 | *The captain is beaten. Finish them, or spare them?* | *Pick your road by its arena, its rivals and its reward.* |
 
-> **Version 1 is out.** A whole run can be played from the first bout to freedom. It is being playtested now. The art is still stand-ins from the original game, and new art comes next.
+> **Version 1 is out.** A whole run can be played from the first bout to freedom. It is being playtested now.
 
 ## Installation
 
