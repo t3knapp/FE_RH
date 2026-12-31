@@ -2,6 +2,14 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - The arenas get their own look
+
+- **Decided by Tyler:** "Menu and arenas are good", to pictures of all ten, and then the plan to build them, with a crowd that jumps from 8 roar on (B122 to B125)
+- **How:** the rules keep their own map of plain sand, water and lanes. The picture of a tile is picked at the moment it is drawn. So rims, cliffs and footprints need no new rules, and old saves still work
+- **The painter is part of the build** (`game/tools/scenes.py`). No tile of the original game is cut out any more
+- **Rejected:** one kind of tile for each picture, which every rule about sand would have to know
+- **Rejected for now:** fire and water that move. They change once a turn
+
 ## 2026-12-31 - Community portraits, read from a folder outside the repository
 
 - **Decided by Tyler:** "we're gonna use community art for the gambler this is rough", and then the pick: H, a grey-haired mercenary by Eden

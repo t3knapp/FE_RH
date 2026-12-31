@@ -612,3 +612,14 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
+
+## The arenas (art, version 1.1)
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| When does the crowd jump? | From 8 roar on, half of them at a time | It shows a high roar without a look at the meter | Easy: one number |
+| What does a gate look like before beasts come out? | Two eyes behind it and a red frame | You have one turn to step away, so it must stand out | Easy: a drawing |
+| What is left of a golden statue? | Two legs on its base, in gold | Heaps of gold looked like something to pick up | Easy: a drawing |
+| What is left of a glass case? | The base with shards in it | Broken stone made no sense there | Easy: a drawing |
+| What does a case show? | A sword, lance, axe, bow, staff or book, by the weapon inside | It says what the Collector has. The very weapon would be too small to know | Some work |
+| Do fire and water move? | No. They change once a turn | Room and time went into every state first | Some work |
