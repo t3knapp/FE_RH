@@ -76,17 +76,31 @@ static bool IsLastRival(struct Unit * unit)
     return !more;
 }
 
+static bool IsFirstBlood(struct Fall * fall)
+{
+    return gDemand.kind == DEMAND_FIRST_BLOOD && UNIT_FACTION(fall->unit) == FACTION_RED
+        && gPlaySt.chapterTurnNumber <= FIRST_BLOOD_TURNS;
+}
+
+static bool IsLastBlow(struct Fall * fall)
+{
+    return gDemand.kind == DEMAND_LAST_BLOW && UNIT_FACTION(fall->unit) == FACTION_RED
+        && fall->by != NULL && fall->by->pCharacterData->number == PID_LORD && IsLastRival(fall->unit);
+}
+
 void Demand_SeesFall(struct Fall * fall)
 {
-    if (UNIT_FACTION(fall->unit) != FACTION_RED)
-        return;
-
-    if (gDemand.kind == DEMAND_FIRST_BLOOD && gPlaySt.chapterTurnNumber <= FIRST_BLOOD_TURNS)
+    if (IsFirstBlood(fall))
         Meet();
 
-    if (gDemand.kind == DEMAND_LAST_BLOW && fall->by != NULL && fall->by->pCharacterData->number == PID_LORD
-        && IsLastRival(fall->unit))
+    if (IsLastBlow(fall))
         Meet();
+}
+
+void Demand_WillPay(struct FallPays * pays)
+{
+    if (IsFirstBlood(&pays->fall) || IsLastBlow(&pays->fall))
+        pays->roar += DEMAND_PAYS;
 }
 
 void Demand_SeesStrike(struct Strike * strike)
