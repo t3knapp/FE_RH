@@ -1,7 +1,8 @@
-/* Promotions: the picks at levels 3, 6 and 9, and what they give. docs/arena/GROWTH.md and REWARDS.md
+/* Promotions: the picks at levels 3 and 6, the one legend after the second boss, and what they give.
+   docs/arena/GROWTH.md and REWARDS.md
 
-   Nothing is kept of a pick that waits: it is due as long as someone has the level and lacks the class. So switching
-   off on the page brings the same page back. */
+   Nothing is kept of a pick that waits: it is due as long as someone has the level and lacks the class, or the run
+   has had no legend. So switching off on the page brings the same page back. */
 
 #include "classes.h"
 #include "crowdpleaser.h"
@@ -14,6 +15,7 @@
 #include "unlocks.h"
 #include "fontgrp.h"
 
+#define LEGEND_AFTER 6 /* bouts won: the second boss */
 #define HEALTH_MOST 63
 #define STAT_MOST 31
 
@@ -71,10 +73,6 @@ static int DueFor(struct Unit * unit, const struct Mate * mate)
 
     case 1:
         return unit->level >= SECOND_LEVEL ? DUE_SECOND : DUE_NOTHING;
-
-    case 2:
-        return unit->level >= LEGEND_LEVEL && Epithet_Count(unit) >= EPITHETS_MOST && Unlock_IsOpen(LOCK_LEGENDS, 0)
-            ? DUE_LEGEND : DUE_NOTHING;
     }
 
     return DUE_NOTHING;
@@ -147,11 +145,33 @@ static bool FindNext(struct Promotion * found)
     return FALSE;
 }
 
+/* Only someone with two powers has one to make a legend's */
+static bool CanBeLegend(int place)
+{
+    struct Unit * unit = Team_Get(place);
+
+    return Class_Picks(unit, Team_Mate(unit)) == 2;
+}
+
+static bool Legend_IsDue(void)
+{
+    int i;
+
+    if (gRun.won < LEGEND_AFTER || gRun.hadLegend)
+        return FALSE;
+
+    for (i = 0; i < gRun.size; i++)
+        if (CanBeLegend(i))
+            return TRUE;
+
+    return FALSE;
+}
+
 bool Promote_IsDue(void)
 {
     struct Promotion found;
 
-    return FindNext(&found);
+    return FindNext(&found) || Legend_IsDue();
 }
 
 /* ---------------------------------------------------------------- what it gives */
@@ -342,13 +362,17 @@ static int Pick_Picks(ProcPtr proc, int row)
     if (unit->pClassData != before)
         Mastery_ClassChanged(unit, before);
 
+    if (sNow.due == DUE_LEGEND)
+        gRun.hadLegend = TRUE;
+
     Run_Save();
     return PAGE_CLOSES;
 }
 
+/* From the powers of a legend back to who it is */
 static int Pick_Back(ProcPtr proc)
 {
-    return PAGE_REFUSES;
+    return sNow.due == DUE_LEGEND ? PAGE_CLOSES : PAGE_REFUSES;
 }
 
 /* Beside the list are the weapons of a first class, with no room for whose it is */
@@ -377,6 +401,91 @@ static CONST_DATA struct Page sPageForm[] = {
     [DUE_FIRST] = PICK_PAGE(MSG_PICK_FORM_TITLE, AT_NOTHING),
     [DUE_SECOND] = PICK_PAGE(MSG_PICK_FORM_SECOND_TITLE, AT_NOTHING),
     [DUE_LEGEND] = PICK_PAGE(MSG_PICK_FORM_LEGEND_TITLE, AT_NOTHING),
+};
+
+/* ---------------------------------------------------------------- the page that asks who the legend is */
+
+static int Legend_Count(void)
+{
+    return gRun.size;
+}
+
+static void Legend_Row(int row)
+{
+    if (!CanBeLegend(row))
+        SayColor(TEXT_COLOR_SYSTEM_GRAY);
+
+    SayName(Team_Get(row));
+}
+
+/* Both powers, one a line */
+static void Legend_About(int row)
+{
+    struct Unit * unit = Team_Get(row);
+    u8 offers[3];
+    int i, count;
+
+    if (!CanBeLegend(row))
+    {
+        Say(MSG_LEGEND_NEEDS);
+        return;
+    }
+
+    count = Class_Offers(unit, Team_Mate(unit), offers);
+
+    for (i = 0; i < count; i++)
+    {
+        SayLine(i);
+        Say(MSG_PICK_LEGEND);
+        Class_SayOffer(unit, offers[i]);
+    }
+}
+
+static void Legend_Beside(int row)
+{
+    struct Unit * unit = Team_Get(row);
+
+    SayFace(unit);
+    Say(MSG_LEVEL);
+    SayNumber(unit->level);
+    SayLine(3);
+    Level_SayHealth(unit);
+}
+
+static int Legend_Picks(ProcPtr proc, int row)
+{
+    struct Unit * unit = Team_Get(row);
+
+    if (!CanBeLegend(row))
+        return PAGE_REFUSES;
+
+    sNow.place = row;
+    sNow.due = DUE_LEGEND;
+    sNow.count = Class_Offers(unit, Team_Mate(unit), sNow.offers);
+    Page_Open(Is_Beast(unit) ? &sPageForm[DUE_LEGEND] : &sPagePick[DUE_LEGEND], proc);
+    return PAGE_STAYS;
+}
+
+static int Legend_Back(ProcPtr proc)
+{
+    return PAGE_REFUSES;
+}
+
+static bool Legend_IsMade(void)
+{
+    return gRun.hadLegend;
+}
+
+static CONST_DATA struct Page sPageLegend = {
+    .title = MSG_LEGEND_TITLE,
+    .side = TRUE,
+    .count = Legend_Count,
+    .row = Legend_Row,
+    .about = Legend_About,
+    .beside = Legend_Beside,
+    .pick = Legend_Picks,
+    .back = Legend_Back,
+    .isOver = Legend_IsMade,
 };
 
 /* ---------------------------------------------------------------- old and new, side by side */
@@ -471,6 +580,8 @@ static void Promote_Next(ProcPtr proc)
 {
     if (FindNext(&sNow))
         Page_Open(Is_Beast(Who()) ? &sPageForm[sNow.due] : &sPagePick[sNow.due], proc);
+    else if (Legend_IsDue())
+        Page_Open(&sPageLegend, proc);
     else
         Proc_End(proc);
 }

@@ -324,18 +324,16 @@ class Locked(Unlocks, Packs):
         self.win(fight)
         self.assertTrue(fight.call("Pack_IsOpen", NAMES.index("Stand Fast")))
 
-    def test_b36_legends_wait_until_fight_six_was_won_once(self) -> None:
-        for done, titles in (((), "the road"), (("FIGHT_SIX",), "legend")):
-            with self.subTest(done):
-                self.earlier(BAR[-1], done)
-                game = self.at("LEVEL", 7)
-                wait_page(game)
-                unit, mate = game.unit_address("lord"), game.place("gRun") + 24
-                game.write(unit + 8, b"\x09")  # level
-                game.write(mate + 2, b"\1\2")  # two names
-                game.write(mate + 9, bytes([constant("JOB_HERO")]))
-                game.write(unit + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_ASSASSIN") - 1)))
-                self.assertEqual(bool(game.call("Promote_IsDue")), titles == "legend")
+    def test_b57_a_legend_needs_nothing_opened_first(self) -> None:
+        self.earlier(BAR[-1])
+        game = self.at("LEVEL", 6)
+        wait_page(game)
+        mate = game.place("gRun") + 24
+        game.write(mate + 9, bytes([constant("JOB_HERO")]))
+        game.write(
+            game.unit_address("lord") + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_ASSASSIN") - 1))
+        )
+        self.assertTrue(game.call("Promote_IsDue") & 0xFF)
 
 
 class Fighters(Unlocks):

@@ -563,6 +563,16 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | A gift earned with the last blow | Isn't thrown, and nobody announces it | It would land a turn after the bout is over | Some work, if you would rather have it |
 | Where do questions and the kneeling menu show? | Where they cover the fewest fighters. The captain stays in sight | They covered the people you decide about | Easy |
 
+## 1.1, one legend after the second boss
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Can the noble be the legend? | Yes | You asked for "a single unit", and the noble is one | Easy: one line |
+| What if the legend dies or you let them go? | Nobody takes their place | It makes the pick matter, and losing them hurt | Easy: one line |
+| Can you put the pick off, or skip it? | No. The page stays until you pick, but the second question leads back to the first | Waiting gains nothing | Easy |
+| Does a legend still have to be unlocked? | No. The line "Legends" in the unlocks still opens with your first win of fight 6, and now only tells you about them | That win is the moment you pick one anyway | Easy to drop the line |
+| **We changed older tests** | Four tests asked for level 9, two names or the unlock. They now ask for the pick after fight 6 | The rule changed first, on your word | Say so if you want to look at each |
+
 ## Version 1.1: unlocks at the end of a run
 
 You asked for this: "The unlocks we save to the end of a run to display." These are the choices we made on the way. The plan was started without your approval, so say so if you want any of it otherwise.

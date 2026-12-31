@@ -5,11 +5,6 @@ Ate
 ## STATS_LENT
 Noble's:
 
-## LEGEND_LACKS
-Legend: 
-## LEGEND_LACKS_OF
- of 2 names
-
 # Under the menu before a bout, one line each, like the stages' in bosses.txt
 ## RULE_COLONNADE
 Push a pillar onto a rival.

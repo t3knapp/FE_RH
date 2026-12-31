@@ -137,7 +137,7 @@ Four special fighters. Everyone's name is in [FIGHTERS.md](FIGHTERS.md).
 
 | What | Opens |
 |---|---|
-| Win fight 6 for the first time | **Legends,** for good. They need level 9 and two epithets, so nobody is likely to miss out before that |
+| Win fight 6 for the first time | **Legends.** That win is also when you pick one, in every run, so nobody ever waits for this |
 | Win your first run | The hall of champions, vows, quarters, twists and that noble's testimony |
 | Win with each other noble | Their testimony |
 
@@ -161,7 +161,7 @@ The hall holds twelve. When it is full, the oldest name fades.
 - "One run in three" counts only runs without the Old Champion, who is the run's one returning champion.
 - The better weapon is always an uncommon one: theirs, if they had one.
 - The charm takes the place of the better pack that blood bouts pay.
-- Second classes work from level 6 and legends from level 9, as for you.
+- Second classes work from level 6 and legends from level 9. Yours goes by the second boss instead (B57).
 - They don't turn up as recruits until you have beaten and spared them.
 - You can look at the hall on the team page.
 - The choices behind this are in [QUESTIONS.md](../QUESTIONS.md) under 5b.

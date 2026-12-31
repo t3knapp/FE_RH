@@ -30,11 +30,11 @@
 - **Duelist:** the usual ceiling of 75% on critical chance still holds.
 - **Priest:** only roar you choose to pay counts, not the roar lost each turn. Nobody heals past full health. Spending twice in a turn heals twice, but the 3 less damage doesn't add up.
 - **Performer:** each of the three pays once a fight for the whole team, and only on your own turn. A critical you paid for doesn't count as the critical.
-- **Scholar:** the pasts are counted at that break. The level comes on top of the one extra lesson a circuit. Recruits join without these levels, and the dead take theirs with them. Legends still need two epithets.
+- **Scholar:** the pasts are counted at that break. The level comes on top of the one extra lesson a circuit. Recruits join without these levels, and the dead take theirs with them.
 
 **What Scholar does to the pace.** The fight where someone first has the level for each step:
 
-| | First class | Champion | Legend level |
+| | First class | Champion | Level 9 |
 |---|---|---|---|
 | No extra lessons | 3 | 6 | 9 |
 | Scholar | 3 | 5 | 7 |
