@@ -211,6 +211,15 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 *B141 and B142: Tyler, 2026-12-31, "In the main menu of the game, we have a section at the bottom called credits, and clicking opens a screen with all assets used and credited correctly", and "Keep it brief, asset and who it was made by". On the creator: "Sure, you can put tilernap as the creator." One list for the screen and the readme is Claude's proposal.*
 
+**The list of all runs**
+
+- **B143:** A run that ends, and counts for the bar (B71), goes on a list: won or lost, its number, the house, how many of the nine bouts were won, the noble's level and weapon, the others with their levels, who fell, who the last bout was lost to, and how many captains were spared. A run given up after at least one win counts as lost, and says so.
+- **B144:** The hall of champions and the list are two sides of one screen. Left and Right turn it, from the opening menu and from the page of the team. Both names stand on top, and the one that is up is lit. The top of the list also has all wins and losses, with those from before there was a list.
+- **B145:** The newest run comes first, and the last 220 stay. A won run has a blue W, a lost one a red L.
+- **B146:** The list holds after switching off. If one run in it is damaged, only that one can't be read. What else is saved never changes because of it.
+
+*B143 to B146: Tyler, 2026-12-31, "Alongside the hall of champions have a list of all runs. With W or L (blue or red) and some basic stats of the run like on the champions hall", and picked "Flip with Left and Right" for the plan with these rules.*
+
 **In a fight**
 
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*
