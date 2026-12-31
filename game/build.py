@@ -119,7 +119,12 @@ def main() -> None:
     parser.add_argument("rom", type=Path, nargs="?")
     parser.add_argument("--check", action="store_true", help="only compile. Needs no game")
     parser.add_argument("--decomp", type=Path, default=os.environ.get("FE8_DECOMP", HERE / "build/fireemblem8u"))
+    art = os.environ.get("ROAR_ART")
+    help_art = "a folder with pictures that aren't ours, which stay out of this repository. Without it, ours are used"
+    parser.add_argument("--art", type=Path, default=Path(art) if art else None, help=help_art)
     args = parser.parse_args()
+    if args.art and not args.art.is_dir():
+        parser.error(f"there is no folder {args.art}")
     if not args.rom and not args.check:
         parser.error("say where your copy of the game is")
     game = b"" if args.check else read_game(args.rom)
@@ -150,7 +155,7 @@ def main() -> None:
     (out / "looks.c").write_text(tables.looks_code(table))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
-    header, drawn = pictures.code(files("pictures", "txt"))
+    header, drawn = pictures.code(files("pictures", "txt"), args.art)
     (out / "pictures.h").write_text(header)
     (out / "pictures.c").write_text(drawn)
     made = [
