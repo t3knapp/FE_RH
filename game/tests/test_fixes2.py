@@ -503,13 +503,15 @@ class Around(RunTest):
     def test_b1_back_from_the_fighters_to_the_weapon(self) -> None:
         game = self.begin()
         self.wait_for("HOUSE")
-        for step in ("WEAPON", "PAST", "FIGHTERS"):
+        for step in ("NOBLE", "WEAPON", "PAST", "FIGHTERS"):
             game.press("A", 5)
             self.wait_for(step)
-        for step in ("PAST", "WEAPON", "HOUSE"):
+        for step in ("PAST", "WEAPON", "NOBLE", "HOUSE"):
             game.press("B", 5)
             self.wait_for(step)
         self.assertEqual(self.team(), [])
+        game.press("A", 5)
+        self.wait_for("NOBLE")
         game.press("A", 5)
         self.wait_for("WEAPON")
         pick(game, "Steel Axe")

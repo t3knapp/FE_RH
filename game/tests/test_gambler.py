@@ -12,7 +12,7 @@ from unittest import mock
 
 from building import BuildFight
 from fighting import Fight
-from resting import Rest, all_rows, find_stop, page, pick, set_coins, too_long, wait_page
+from resting import Rest, all_rows, find_stop, go_past, page, pick, set_coins, too_long, wait_page
 from saving import (
     ALL,
     COPIES,
@@ -200,6 +200,7 @@ class Hello(HeTeaches):
         for _ in range(2):
             wait_page(game, "house")
             pick(game, "Warlord")
+            go_past(game, "Who are")
             wait_page(game, "weapon")
             self.assertEqual(hear(game), "")
             game.power_cycle()
@@ -725,6 +726,7 @@ class BetweenBouts(HeTeaches):
                 game = self.at()
                 wait_page(game, "house")
                 pick(game, "Warlord" if house == "WARLORD" else "Bearer")
+                go_past(game, "Who are")
                 wait_page(game, "weapon")
                 game.press("A", 6)
                 for _ in range(60):

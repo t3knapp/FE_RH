@@ -24,8 +24,8 @@ SHOTS = Path(os.environ.get("ROAR_SHOTS", BUILD / "shots"))
 
 UNIT, CHARACTER = 0x48, 52
 STEPS = (  # as in src/run.h
-    *("NONE", "HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "WON", "LEVEL", "DEAL", "REWARD", "REST"),
-    *("SHOP", "ROAD", "NAME", "PATRON", "READY", "FIGHT", "FREE"),
+    *("NONE", "HOUSE", "NOBLE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "WON", "LEVEL", "DEAL"),
+    *("REWARD", "REST", "SHOP", "ROAD", "NAME", "PATRON", "READY", "FIGHT", "FREE"),
 )
 MOVED, DEAD = 0x2, 0x4
 TITLE = 400  # frames until the title listens
@@ -305,7 +305,7 @@ class Game:
             if self.is_our_turn():
                 return
             step = STEPS[self.read(self.place("gRun") + 4, 1)[0] % len(STEPS)]
-            beginning = step in ("WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS")  # where B goes back
+            beginning = step in ("NOBLE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS")  # where B goes back
             self.press("B" if i % 6 == 5 and not beginning else "A", 20)
             if not beginning:
                 self.press("B", 5)

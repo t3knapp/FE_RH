@@ -5,7 +5,7 @@ import unittest
 
 from fighting import Fight
 from keeping import BIG, KINDS, claws, diet, feed, kind_of, mate, tier
-from resting import Page, Rest, all_rows, go_to, hold, item, pick, rack, set_coins, wait_page
+from resting import Page, Rest, all_rows, go_past, go_to, hold, item, pick, rack, set_coins, wait_page
 from test_run import RunTest
 
 from game import HOUSES, TITLE, Game, constant, symbol
@@ -62,6 +62,7 @@ class Start(RunTest):
         game = self.begin(seed)
         wait_page(game, "house")
         pick(game, "Beastmaster")
+        go_past(game, "Who are")
         wait_page(game, "weapon")
         game.press("A", 6)
         self.wait_for("PAST")
@@ -95,11 +96,12 @@ class Start(RunTest):
 
     def test_b1_back_to_the_house_and_into_another(self) -> None:
         game = self.to_fighters()
-        for step in ("PAST", "WEAPON", "HOUSE"):
+        for step in ("PAST", "WEAPON", "NOBLE", "HOUSE"):
             game.press("B", 5)
             self.wait_for(step)
         wait_page(game, "house")
         pick(game, "Warlord")
+        go_past(game, "Who are")
         wait_page(game, "weapon")
         for step in ("PAST", "FIGHTERS"):
             game.press("A", 5)

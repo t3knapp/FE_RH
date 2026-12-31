@@ -7,11 +7,13 @@ import sys
 import tempfile
 import unittest
 import zlib
+from itertools import product
 from pathlib import Path
 
 from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
+import faces  # noqa: E402
 import portraits  # noqa: E402
 
 import hooks  # noqa: E402
@@ -150,6 +152,17 @@ def png(rows: list[list[int]], colors: list[tuple[int, int, int]], kind: int = 0
     return b"\x89PNG\r\n\x1a\n" + body + part(b"IEND", b"")
 
 
+def full_png(rows: list[list[tuple[int, int, int]]], clear: bool = False) -> bytes:
+    """With red, green and blue for each dot, and how solid it is if it is wanted"""
+
+    def part(name: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+
+    lines = b"".join(b"\0" + b"".join(bytes(dot) + b"\xff" * clear for dot in row) for row in rows)
+    head = struct.pack(">IIBBBBB", len(rows[0]), len(rows), 8, 6 if clear else 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + part(b"IHDR", head) + part(b"IDAT", zlib.compress(lines)) + part(b"IEND", b"")
+
+
 class Portraits(unittest.TestCase):
     """Sheets as the community makes them: the face, and beside and below it eyes and mouths to lay over it"""
 
@@ -204,6 +217,92 @@ class Portraits(unittest.TestCase):
         self.assertIn("#define GAMBLER_MOUTH_LEFT 5\n", header)
         self.assertIn("#define GAMBLER_MOUTH_LEFT 3\n", without)
         self.assertNotEqual(lines, pictures.code([ours], None)[1])
+
+    def full(self) -> list[list[tuple[int, int, int]]]:
+        return [[self.COLORS[dot] for dot in row] for row in self.sheet()]
+
+    def test_b128_sheets_with_a_color_for_each_dot_are_read_too(self) -> None:
+        for clear in (False, True):
+            with self.subTest(clear=clear):
+                found = portraits.read(self.written(full_png(self.full(), clear)))
+                listed = portraits.read(self.written(png(self.sheet(), self.COLORS)))
+                for ours, theirs in ((found.face, listed.face), (found.mouth.rows, listed.mouth.rows)):
+                    self.assertEqual(
+                        [[found.colors.get(dot) for dot in row] for row in ours],
+                        [[listed.colors.get(dot) for dot in row] for row in theirs],
+                    )
+                self.assertEqual((found.mouth.left, found.mouth.top, found.eyes.left, found.eyes.top), (5, 7, 4, 3))
+
+    def test_b128_too_many_colors_stop_the_build_unless_it_may_join_some(self) -> None:
+        rows = self.full()
+        for i in range(14):  # with the three that are there, two too many
+            rows[70][20 + i] = (0, 248, 120 + i * 8) if i > 1 else (8, 240 - i * 240, 0)
+        path = self.written(full_png(rows))
+        with self.assertRaisesRegex(SystemExit, "17 colors"):
+            portraits.read(path)
+        found = portraits.read(path, trim=True)
+        self.assertEqual(len(found.colors), 15)
+        for kept in (0x1F, 0x1F << 5, 0x7FFF):
+            self.assertIn(kept, found.colors.values(), "what is far from all others or used most stays")
+
+    def test_b128_the_small_face_takes_the_nearest_colors_of_the_large_one(self) -> None:
+        rows = self.full()
+        for y in range(16, 48):
+            for x in range(96, 128):
+                rows[y][x] = (240, 8, 0)
+        rows[16][96] = self.COLORS[1]
+        for i in range(12):
+            rows[70][20 + i] = (0, 128 + i * 8, 248)
+        found = portraits.read(self.written(full_png(rows)))
+        self.assertEqual((len(found.small), len(found.small[0]), found.small[0][0]), (32, 32, 0))
+        self.assertEqual(found.colors[found.small[9][9]], 0x1F)
+
+    def test_b128_the_mouth_at_rest_is_the_one_that_fits_the_face(self) -> None:
+        for smiling, normal in ((0, 1), (1, 0)):
+            with self.subTest(normal=normal):
+                rows = self.full()
+                for which in range(6):
+                    for y in range(16):
+                        for x in range(32):
+                            rows[80 + which // 3 * 16 + y][which % 3 * 32 + x] = rows[56 + y][40 + x]
+                    if which != normal * 3 + 2:
+                        rows[80 + which // 3 * 16 + 4][which % 3 * 32 + 1 + which] = self.COLORS[3]
+                found = portraits.read(self.written(full_png(rows)))
+                white = next(i for i, color in found.colors.items() if color == 0x7FFF)
+                places = [[row[x] for x in range(1, 7)].index(white) for row in (m[4] for m in found.mouths[:5])]
+                order = [smiling * 3 + i for i in range(3)] + [normal * 3 + i for i in range(2)]
+                self.assertEqual(places, order)
+                self.assertNotIn(white, found.mouths[5][4], "the last is the face as it is")
+
+    def test_b128_the_large_face_is_cut_the_way_the_game_puts_it_together(self) -> None:
+        dice = random.Random(2)
+        face = [[dice.randrange(16) for _ in range(96)] for _ in range(80)]
+        sheet = faces.large(portraits.Portrait({}, face, *[portraits.Part(0, 0, [[0] * 32] * 16)] * 2))
+        self.assertEqual((sheet[:4], len(sheet)), (b"\0\x04\x10\0", 0x1004))
+        # the game's list of sprites for a face: size in tiles, place on the screen, first tile
+        for wide, high, left, top, first in (
+            *((8, 4, 2, 0, 0x00), (8, 4, 2, 4, 0x08), (4, 2, 2, 8, 0x10), (4, 2, 6, 8, 0x50)),
+            *((2, 4, 0, 6, 0x14), (2, 4, 10, 6, 0x16)),
+        ):
+            for x, y in product(range(wide), range(high)):
+                tile = sheet[4 + (first + x + 32 * y) * 32 :][:32]
+                dots = [dot for byte in tile for dot in (byte & 15, byte >> 4)]
+                there = [face[(top + y) * 8 + i // 8][(left + x) * 8 + i % 8] for i in range(64)]
+                self.assertEqual(dots, there, (left + x, top + y))
+
+    def test_b134_without_a_sheet_the_originals_face_is_used(self) -> None:
+        text = """[person.someone]\nid = 9\nname = "A"\nclass = "Blade"\nface = 5
+[face.someone]\n[face.a_lord]\nlike = 7\n[face.a_patron]"""
+        table = tables.read([written(text)], Tables.CLASSES)
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "portraits").mkdir()
+            for art in (None, Path(folder)):
+                numbers = {name: face.number for name, face in faces.read(table, art).items()}
+                self.assertEqual(numbers, {"someone": 5, "a_lord": 7, "a_patron": 0})
+            (Path(folder) / "portraits" / "a_lord.png").write_bytes(full_png(self.full()))
+            found = faces.read(table, Path(folder))
+        self.assertEqual((found["someone"].number, found["a_patron"].number), (5, 0))
+        self.assertGreater(found["a_lord"].number, 172, "behind the original's")
 
     def written(self, data: bytes) -> Path:
         folder = tempfile.TemporaryDirectory()
