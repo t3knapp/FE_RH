@@ -1,5 +1,5 @@
-"""The faces that were picked, in the real game: B128, B129, B134 and B155. With ROAR_ART set, the community's are in the
-build. Without it, the original's. These tests hold for both."""
+"""The faces that were picked, in the real game: B128, B129, B134 and B155. With ROAR_ART set, the community's are in
+the build. Without it, the original's. These tests hold for both."""
 
 import os
 import struct
