@@ -214,8 +214,11 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B132:** A look changes pictures only. Hits, damage, range and movement stay the same.
 - **B133:** Every look works with every weapon its class can hold, near and far, for a hit, a miss, a critical and being hit, and without a weapon.
 - **B134:** A build without the folder of community pictures works as before, with the original's pictures.
+- **B155:** Wherever the game shows someone's small face, it is a close-up of their picked face: the same dots as in the large one, neither drawn anew nor made smaller. Everyone with a community face has one, so all are of one kind.
 
 *B128 to B134 are decided: Tyler, 2026-12-31, picked "Build all three steps" for the plan with these rules, after picking each picture. The faces (B128, B129) come first, then the map, then battle.*
+
+*B155: 2026-12-31, the decision was made for close-ups for everyone, since about ten of the artists' small faces were hardly more than dots for eyes, and not all may be redrawn.*
 
 **The title and the opening menu**
 
