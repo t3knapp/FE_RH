@@ -598,6 +598,17 @@ You said yes to the drawings. These are the choices underneath.
 | The heart with 3 roar or less | Pale on red. In the drawing you saw it was red on red | It was hard to see on the real screen | Easy |
 | **We changed older tests** | The helpers that find the meter on the screen look for the new one. What they check stayed the same | They looked for the original's hand | Leave it |
 
+## 1.1, training and the order of the bosses
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| How much weaker is the first boss's fight? | A fifth. The plan you approved said about a tenth | In the real game a tenth left it at about half won. Now it is 72% with one trained and 95% with two | Easy: two numbers |
+| The first circuit's blood bout became a wall, as nobody has a class in bout 2 | Its captain has no extra strength any more: 28 of 42 won. It was 5 of 22 without this, and 16 of 21 in 1.0 | It pays the best pack, so it should be hard, but not lost | Easy: one number |
+| Can beginners beat a gladiator alone (B58)? | Some can now, in the first boss's fight. Nobody beats the boss alone | With a team that has few classes, those beside the boss had to get weaker | Leave it |
+| Are the Twins really the hardest of the four? | They come last, as you approved. But in whole runs the computer player beat them 32 times in 35, more often than any other boss | A simpler player found them the hardest, so it depends on who plays. All in all it is still 1 run in 3 | Easy: make them stronger, or swap them with the Favorite |
+| Does a recruit from before the first boss have a class? | No, they get it right after that boss, like the others | Else recruiting would beat training | Easy |
+| **We changed older tests** | Those that asked for a class at level 3 (one of the gambler's too), for the old places of the bosses, for the blood bout's old numbers, and the duel of B58 | The rules changed first, on your word | Say so if you want to look at each |
+
 ## The old gambler (version 1.1)
 
 You said yes to the whole page of lessons. These are the choices underneath.
@@ -623,3 +634,30 @@ You said yes to the page with the pictures. These are the choices underneath.
 | Does the gleam show everywhere? | Only on the sand. On pages and in battle the gold is still | In battle there is enough that flashes | Some work |
 | The small box of a fight on the map, with animations off | Stays blue | It wasn't in the plan | Easy |
 | Someone raised by a Necromancer, or a rival you turned | Never gold | Only your own team can have the legend | Leave it |
+
+## The title and the opening menu (version 1.1)
+
+You said "Menu and arenas are good". These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What is left of the original's opening? | The warning and the makers' names. Its film, its title and its parade of classes are gone | They show the other game | Easy |
+| When is Continue there? | Only while there is a run to go on with | A row that does nothing is in the way | Easy |
+| New run, while you have one? | It asks, with the coin on "No, wait" | A slip would cost you an hour | Easy |
+| Select with Start on the title | Still goes straight into a new run, without asking | It was there before the menu | Easy to drop |
+| Unlocks, opened from the menu | Challenges you count within one run show 0 there, even with a run waiting | The menu looks at no run until you pick Continue | Some work |
+| What do the credits say? | What a thing is and who made it, from `game/credits.txt`. New art comes with its line | You said "Keep it brief, asset and who it was made by" | Easy |
+| Who is in the credits? | You as tilernap, first and only in the game, not in the readme. Then the original game's makers, the artists, the letters of the title, the code we build on, and Claude | You said "you can put tilernap as the creator" | Easy: one line each |
+| How do you change the game's name? | One line in `devtools/title/lettering.py`, and then its script writes `game/pictures/name.txt`. The script needs numpy, the game doesn't | You plan to rename it | Easy |
+| **We changed older tests** | The helpers that press through the title now know the menu, one test of whole runs waits for the house page instead of pressing on, and one of the shop waits until it is open. What they check stayed the same | A run no longer begins right after the title | Leave it |
+
+## The arenas (art, version 1.1)
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| When does the crowd jump? | From 8 roar on, half of them at a time | It shows a high roar without a look at the meter | Easy: one number |
+| What does a gate look like before beasts come out? | Two eyes behind it and a red frame | You have one turn to step away, so it must stand out | Easy: a drawing |
+| What is left of a golden statue? | Two legs on its base, in gold | Heaps of gold looked like something to pick up | Easy: a drawing |
+| What is left of a glass case? | The base with shards in it | Broken stone made no sense there | Easy: a drawing |
+| What does a case show? | A sword, lance, axe, bow, staff or book, by the weapon inside | It says what the Collector has. The very weapon would be too small to know | Some work |
+| Do fire and water move? | No. They change once a turn | Room and time went into every state first | Some work |

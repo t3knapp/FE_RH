@@ -25,9 +25,9 @@ from test_classes import CLASSES, MATE, MATES, START, WEAPONS, job
 from game import DEAD, MOVED, TITLE, Unit, constant, symbol
 
 WHERE = {
-    1: ("COLLECTOR", "BEAST_PIT"),
-    2: ("COLLECTOR", "TWINS", "FAVORITE"),
-    3: ("TWINS", "FAVORITE", "OLD_CHAMPION"),
+    1: ("COLLECTOR",),
+    2: ("FAVORITE", "BEAST_PIT"),
+    3: ("TWINS", "OLD_CHAMPION"),
 }
 MAGIC = ("Anima", "Light", "Dark")
 BEATS = {0: 2, 2: 1, 1: 0}  # sword, lance, axe, as the game numbers them

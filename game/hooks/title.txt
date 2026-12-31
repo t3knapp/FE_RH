@@ -1,0 +1,5 @@
+# The title and the opening menu: src/title.c and src/menu.c. start.c opens the menu
+replace OpAnimInit Title_NoFilm
+replace StartTitleScreen_WithMusic Title_Open
+replace StartTitleScreen_FlagTrue Title_Open
+replace StartTitleScreen_FlagFalse Title_OpenAgain

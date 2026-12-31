@@ -1,49 +1,28 @@
 # See tools/tables.py for what can be in here.
 
-# Tile sets of the original game, by their places in its table of map parts.
-[set.palace]
-pieces = 60
-colors = 61
-tiles = 62
-
+# What the rules know of the floor. How it looks is in tools/scenes.py
 [tile.sand]
-set = "palace"
-tile = 0x151
 terrain = "ARENA_30"
 
 [tile.pillar]
-set = "palace"
-tile = 0x2EE
 terrain = "WALL_REGULAR"
 
 [tile.wall]
-set = "palace"
-tile = 0x1AA
 terrain = "WALL_REGULAR"
 
 [tile.wall_side]
-set = "palace"
-tile = 0x1CA
 terrain = "WALL_REGULAR"
 
 [tile.wall_nw]
-set = "palace"
-tile = 0x208
 terrain = "WALL_REGULAR"
 
 [tile.wall_ne]
-set = "palace"
-tile = 0x209
 terrain = "WALL_REGULAR"
 
 [tile.wall_sw]
-set = "palace"
-tile = 0x228
 terrain = "WALL_REGULAR"
 
 [tile.wall_se]
-set = "palace"
-tile = 0x229
 terrain = "WALL_REGULAR"
 
 # The noble before any house or class. As strong as LORD in devtools/fightsim/warlord.py, less their weapon.

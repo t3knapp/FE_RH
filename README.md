@@ -45,9 +45,11 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 
 ## Credits
 
+- Fire Emblem: The Sacred Stones by Nintendo and Intelligent Systems, the original game
 - [The Sacred Stones decompilation](https://github.com/FireEmblemUniverse/fireemblem8u) by the Fire Emblem Universe community, which the code is written against
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
 - The gambler's portrait is by Eden, from the [community's free collection](https://github.com/Klokinator/FE-Repo)
+- The title's letters are [Cinzel](https://github.com/NDISCOVER/Cinzel) by The Cinzel Project
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
 Developed with assistance from Claude Opus 5.6 and Claude Fable 5.2.

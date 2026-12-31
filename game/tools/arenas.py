@@ -1,27 +1,33 @@
 """Arenas: arenas/*.toml to the maps, tiles and colors the game loads.
 
-Tiles are cut out of the player's own copy of the game when the hack is built, so no game art is in here. Every
-arena gets a tile set with only what it uses. The number of a tile is the same in all of them, so code can lay
-one down by name.
+scenes.py paints them, so no game art is in here. The rules lay a tile down by name, and its number is the same in all
+arenas. Behind those numbers come the looks: each arena has its own, one for every different picture that scenes.py
+makes of a tile. src/arena_looks.c swaps a tile for its look when the game draws it, by the tables that write_looks
+makes.
 """
 
+import random
 import re
 import struct
 import tomllib
-from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
 
 from compiler import Symbol
-from rom import Rom, lz77_store, lz77_unpack
+from rom import Rom, lz77_store, plain_store
+from scenes import FRAMES, HIGH, WIDE, Look, Scene
+from sprites import Color
 from tables import Table, constant
 
 CHAPTER = 148  # bytes in one entry of the game's chapter table
+INKS = 15  # colors in a palette, beside the one that is never seen
 COLORS = 5  # palettes a map can have. Five darker ones for fog follow them
 PIECES = 1024  # 8x8 pieces a map can have
 TILES = 1024
+NAMED = 256  # of those, how many the rules can have names for
 EVENTS, CHANGES, FIRST_FREE = 1, 2, 3  # places in the game's table of map parts
-MOST = 16  # tiles across and down that a run remembers rubble for, ARENA_ROWS in src/fight.h
 TITLE_ROOM = 196  # the game centers its titles in this much of the picture
+LOOKS_ENTRY = 4 * (3 + FRAMES)  # bytes in one entry of gArenaLooks, src/arena_looks.c
 TITLE = 12  # bytes in one entry of its table of titles
 KEPT_CHAPTERS = (5, 6, 0x38)  # the game treats these in a special way
 
@@ -32,10 +38,8 @@ def read(paths: list[Path], tables: Table) -> dict[str, Table]:
     for path in paths:
         arena = tomllib.loads(path.read_text())
         rows = arena["map"].strip("\n").splitlines()
-        if len({len(row) for row in rows}) != 1 or len(rows) < 10 or len(rows[0]) < 15:
-            raise SystemExit(f"{path.name}: every row must be as wide, and the map at least 15 by 10")
-        if len(rows) > MOST or len(rows[0]) > MOST:
-            raise SystemExit(f"{path.name}: the map can't be more than {MOST} wide or high")
+        if len(rows) != HIGH or {len(row) for row in rows} != {WIDE}:
+            raise SystemExit(f"{path.name}: scenes.py paints maps of {WIDE} by {HIGH}")
         for key in {k for row in rows for k in row} - arena["key"].keys():
             raise SystemExit(f"{path.name}: the key doesn't say what {key!r} is")
         for tile in (*arena["key"].values(), *arena.get("also", [])):
@@ -53,6 +57,7 @@ def read(paths: list[Path], tables: Table) -> dict[str, Table]:
 
 def numbering(tables: Table) -> dict[str, int]:
     """Tile 0 stays empty."""
+    assert len(tables["tile"]) < NAMED
     return {name: i for i, name in enumerate(sorted(tables["tile"]), 1)}
 
 
@@ -61,6 +66,11 @@ def constants(arenas: dict[str, Table], tables: Table) -> dict[str, int]:
         **{f"ARENA_{constant(n)}": a["id"] for n, a in arenas.items()},
         # As the map stores them: a tile's number times four
         **{f"TILE_{constant(n)}": i * 4 for n, i in numbering(tables).items()},
+        **{
+            f"VIEW_{constant(name)}_{constant(view)}": i
+            for name, arena in arenas.items()
+            for i, view in enumerate(Scene(name, arena).views)
+        },
     }
 
 
@@ -69,100 +79,123 @@ def terrain_numbers(decomp: Path) -> dict[str, int]:
     return {name: int(n, 16) for name, n in re.findall(r"TERRAIN_(\w+)\s*=\s*(0x[0-9A-Fa-f]+)", text)}
 
 
-class Source:
-    """One of the game's tile sets."""
-
-    def __init__(self, rom: Rom, parts: int, entry: Table) -> None:
-        def part(number: int) -> int:
-            return rom.u32(parts + number * 4)
-
-        self.pieces = lz77_unpack(rom, part(entry["pieces"]))
-        if entry.get("more_pieces"):
-            self.pieces = self.pieces.ljust(0x4000, b"\0")[:0x4000] + lz77_unpack(rom, part(entry["more_pieces"]))
-        self.colors = rom.read(part(entry["colors"]), COLORS * 2 * 32)
-        self.tiles = lz77_unpack(rom, part(entry["tiles"]))
-
-    def corners(self, tile: int) -> Iterator[tuple[bytes, bytes, int]]:
-        """For each quarter of a tile: its picture, its colors and those in fog, and how it is flipped."""
-        for corner in struct.unpack_from("<4H", self.tiles, tile * 8):
-            number, colors = corner & 1023, corner >> 12
-            assert colors < COLORS
-            both = self.colors[colors * 32 :][:32] + self.colors[(colors + COLORS) * 32 :][:32]
-            yield self.pieces[number * 32 :][:32].ljust(32, b"\0"), both, corner & 0xC00
+def quarters(look: Look) -> list[Look]:
+    """The four pieces of a tile, in the order of the game."""
+    return [
+        tuple(dot for y in range(8) for dot in look[(top + y) * 16 + left :][:8]) for top in (0, 8) for left in (0, 8)
+    ]
 
 
-Dot = tuple[int, int]  # a color, and what fog makes of it
-
-
-def quarters(corners: Iterator[tuple[bytes, bytes, int]], drawings: list[Table]) -> Iterator[tuple[list[Dot], int]]:
-    """For each quarter of a tile, with our drawings on it: the 64 dots of its picture, and how it is flipped."""
-    for i, (picture, both, flip) in enumerate(corners):
-        dots = []
-        for at in range(64):
-            ink = picture[at // 2] >> 4 * (at % 2) & 15
-            dot: Dot = (struct.unpack_from("<H", both, ink * 2)[0], struct.unpack_from("<H", both, 32 + ink * 2)[0])
-            x, y = at % 8, at // 8
-            x, y = (7 - x if flip & 0x400 else x) + i % 2 * 8, (7 - y if flip & 0x800 else y) + i // 2 * 8
-            for drawing in drawings:
-                letter = drawing["rows"].split()[y][x]
-                if letter != ".":
-                    parts = [n >> 3 for n in bytes.fromhex(drawing["colors"][letter])]
-                    bright, dark = (sum(n * share // 4 << 5 * j for j, n in enumerate(parts)) for share in (4, 3))
-                    dot = bright, dark
-            dots.append(dot)
-        yield dots, flip
-
-
-def pack(groups: list[set[Dot]]) -> list[list[Dot]]:
+def pack(groups: list[frozenset[Color]]) -> list[list[Color]]:
     """Few palettes that have every group of colors together in one. Their first color is never seen."""
-    palettes: list[list[Dot]] = []
-    for group in sorted(groups, key=lambda group: (-len(group), sorted(group))):
-        fits = [p for p in palettes if len({*p, *group}) <= 15]
-        if fits:
-            best = max(fits, key=lambda p: len(group & {*p}))
-            best += sorted(group - {*best})
-        else:
-            palettes.append(sorted(group))
-    return palettes
+    r = random.Random(1)
+    best: list[set[Color]] = []
+    for attempt in range(200):
+        order = sorted(groups, key=lambda group: (-len(group), sorted(group) if attempt == 0 else r.random()))
+        palettes: list[set[Color]] = []
+        for group in order:
+            fits = [p for p in palettes if len(p | group) <= INKS]
+            if fits:
+                max(fits, key=lambda p: len(group & p)).update(group)
+            else:
+                palettes.append({*group})
+        if not best or len(palettes) < len(best):
+            best = palettes
+        if len(best) <= COLORS:
+            break
+    return [sorted(palette) for palette in best]
 
 
 def tile_set(
-    name: str,
-    used: set[str],
-    numbers: dict[str, int],
-    tables: Table,
-    sources: dict[str, Source],
-    terrains: dict[str, int],
-) -> tuple[bytes, bytes, bytes]:
-    """The pieces, the tiles and the colors of an arena."""
-    found: dict[str, list[tuple[list[Dot], int]]] = {}
-    grounds = bytearray(TILES)
-    for tile in sorted(used):
-        entry = tables["tile"][tile]
-        base = tables["tile"][entry["on"]] if "on" in entry else entry
-        drawings = [tables["drawing"][n] for n in entry.get("draw", [])]
-        found[tile] = [*quarters(sources[base["set"]].corners(base["tile"]), drawings)]
-        grounds[numbers[tile]] = terrains[entry.get("terrain", base["terrain"])]
+    name: str, looks: dict[int, tuple[Look, ...]], grounds: dict[int, int]
+) -> tuple[list[bytes], bytes, bytes]:
+    """The pieces, the tiles and the colors of an arena. looks: by the number of the tile, one look for each frame of
+    the crowd, or only one if it never moves. Pieces that move come first, right after the empty one. For the second
+    frame and those after it the pieces are only the ones that move."""
+    moving = {number: [*zip(*(quarters(frame) for frame in frames), strict=True)] for number, frames in looks.items()}
+    groups = {frozenset(dot for picture in piece for dot in picture) for tile in moving.values() for piece in tile}
+    if any(len(group) > INKS for group in groups):
+        raise SystemExit(f"{name}: there are more than {INKS} colors in 8 by 8 dots")
+    palettes = pack([*groups])
+    home = {group: next(n for n, p in enumerate(palettes) if group <= {*p}) for group in groups}
+    places = [{ink: i for i, ink in enumerate(palette, 1)} for palette in palettes]
 
-    palettes = pack([{*dots} for tile in found.values() for dots, _ in tile])
-    pieces: dict[bytes, int] = {bytes(32): 0}
+    def store(piece: tuple[Look, ...]) -> tuple[tuple[bytes, ...], int]:
+        number = home[frozenset(dot for picture in piece for dot in picture)]
+        inks = [[places[number][dot] for dot in picture] for picture in piece]
+        pictures = tuple(bytes(a | b << 4 for a, b in zip(i[::2], i[1::2], strict=True)) for i in inks)
+        return (pictures if len({*pictures}) > 1 else pictures[:1]), number
+
+    stored = {number: [store(piece) for piece in tile] for number, tile in moving.items()}
+    different = {pictures: None for tile in stored.values() for pictures, _ in tile}
+    order = sorted(different, key=lambda pictures: len(pictures) == 1)
+    pieces = {pictures: i for i, pictures in enumerate(order, 1)}
+    if len(pieces) >= PIECES or len(palettes) > COLORS or max(looks) >= TILES:
+        raise SystemExit(
+            f"{name}: too many different tiles. {len(pieces)} pieces, {len(palettes)} palettes and {max(looks)} tiles"
+        )
     corners = bytearray(TILES * 8)
-    for tile, parts in found.items():
-        for i, (dots, flip) in enumerate(parts):
-            number = next(n for n, palette in enumerate(palettes) if {*dots} <= {*palette})
-            inks = [palettes[number].index(dot) + 1 for dot in dots]
-            picture = bytes(a | b << 4 for a, b in zip(inks[::2], inks[1::2], strict=True))
-            value = pieces.setdefault(picture, len(pieces)) | flip | number << 12
-            struct.pack_into("<H", corners, numbers[tile] * 8 + i * 2, value)
-    if len(pieces) > PIECES or len(palettes) > COLORS or max(map(len, palettes)) > 15:
-        raise SystemExit(f"{name}: too many different tiles. {len(pieces)} pieces and {len(palettes)} palettes")
-    palettes += [[]] * (COLORS - len(palettes))
-    colors = b"".join(
-        struct.pack("<16H", *([0, *(dot[fog] for dot in palette)] + [0] * 16)[:16])
-        for fog in (0, 1)
-        for palette in palettes
-    )
-    return b"".join(pieces), bytes(corners + grounds), colors
+    for number, tile in stored.items():
+        struct.pack_into("<4H", corners, number * 8, *(pieces[pictures] | palette << 12 for pictures, palette in tile))
+    ground = bytes(grounds.get(number, 0) for number in range(TILES))
+    frames = [bytes(32) + b"".join(pictures[0] for pictures in order)]
+    jumpers = [pictures for pictures in order if len(pictures) > 1]
+    frames += [b"".join(pictures[frame] for pictures in jumpers) for frame in range(1, FRAMES)]
+    return frames, bytes(corners) + ground, color_table(palettes)
+
+
+def color_table(palettes: list[list[Color]]) -> bytes:
+    """And the same again, darker, for fog."""
+    table = b""
+    for share in (4, 3):
+        for palette in [*palettes, *[[]] * (COLORS - len(palettes))]:
+            inks = [sum((part >> 3) * share // 4 << 5 * i for i, part in enumerate(ink)) for ink in palette]
+            table += struct.pack("<16H", *([0, *inks] + [0] * 16)[:16])
+    return table
+
+
+@dataclass
+class Painted:
+    looks: dict[int, tuple[Look, ...]]  # by the number of the tile
+    columns: bytes  # by the number that the rules use: which column of planes, from 1, or 0
+    planes: list[tuple[int, ...] | None]  # for each view, for each column: what to draw at each spot, or 0
+
+
+def paint(name: str, arena: Table, numbers: dict[str, int]) -> Painted:
+    """All looks of an arena, and where each belongs."""
+    scene = Scene(name, arena)
+    found: dict[tuple[Look, ...], int] = {}
+    planes: dict[tuple[str, str], list[int]] = {}
+    looks: dict[int, tuple[Look, ...]] = {}
+    for (view, tile, x, y), look in scene.all_tiles():
+        frames = tuple(scene.tile(view, tile, x, y, frame) for frame in range(FRAMES))
+        frames = frames if len({*frames}) > 1 else (look,)
+        number = found.setdefault(frames, len(numbers) + 1 + len(found))
+        planes.setdefault((view, tile), [0] * WIDE * HIGH)[y * WIDE + x] = number * 4
+        looks[number] = frames
+        looks.setdefault(numbers[tile], frames)  # for where nobody expects it
+    missing = {*scene.names} - {tile for _, tile in planes}
+    if missing:
+        raise SystemExit(f"{name}: scenes.py has no picture of {', '.join(sorted(missing))}")
+    columns = bytearray(NAMED)
+    for i, tile in enumerate(scene.names, 1):
+        columns[numbers[tile]] = i
+    every = [(view, tile) for view in scene.views for tile in scene.names]
+    return Painted(looks, bytes(columns), [tuple(planes[key]) if key in planes else None for key in every])
+
+
+def write_looks(rom: Rom, at: int, painted: Painted, frames: list[bytes]) -> None:
+    """One entry of gArenaLooks, in src/arena_looks.c."""
+    stored: dict[tuple[int, ...], int] = {}
+    pointers = []
+    for plane in painted.planes:
+        if plane and plane not in stored:
+            stored[plane] = rom.append(struct.pack(f"<{len(plane)}H", *plane))
+        pointers.append(stored[plane] if plane else 0)
+    still = frames[0][32:][: len(frames[1])]
+    crowd = [rom.append(frame) for frame in (still, *frames[1:])]
+    columns, planes = rom.append(painted.columns), rom.append(struct.pack(f"<{len(pointers)}I", *pointers))
+    rom.write(at, struct.pack(f"<2I{FRAMES}I2H", columns, planes, *crowd, len(still), max(painted.columns)))
 
 
 def write_grounds(rom: Rom, symbols: dict[str, Symbol], tables: Table, terrains: dict[str, int]) -> None:
@@ -210,7 +243,6 @@ def write(
 ) -> None:
     """Each arena takes the place of an original chapter, and brings its own map parts."""
     parts, chapters = symbols["gChapterDataAssetTable"].address, symbols["gChapterDataTable"].address
-    sources = {name: Source(rom, parts, entry) for name, entry in tables["set"].items()}
     terrains, numbers = terrain_numbers(decomp), numbering(tables)
     pattern = rom.read(chapters, CHAPTER)
     write_grounds(rom, symbols, tables, terrains)
@@ -219,15 +251,17 @@ def write(
     rom.write_u32(parts + CHANGES * 4, ours["gArenaChanges"])
     free = FIRST_FREE
     for name, arena in arenas.items():
-        used = {tile for row in arena["grid"] for tile in row} | set(arena.get("also", []))
-        pieces, tiles, colors = tile_set(name, used, numbers, tables, sources, terrains)
+        painted = paint(name, arena, numbers)
+        grounds = {number: terrains[tables["tile"][tile]["terrain"]] for tile, number in numbers.items()}
+        frames, tiles, colors = tile_set(name, painted.looks, grounds)
+        write_looks(rom, ours["gArenaLooks"] + arena["id"] * LOOKS_ENTRY, painted, frames)
         grid = arena["grid"]
         layout = bytes([len(grid[0]), len(grid)])
         layout += b"".join(struct.pack("<H", numbers[tile] * 4) for row in grid for tile in row)
         places = range(free, free := free + 4)
         assert free < 256
         for place, data in zip(
-            places, (lz77_store(pieces), colors, lz77_store(tiles), lz77_store(layout)), strict=True
+            places, (plain_store(frames[0]), colors, plain_store(tiles), lz77_store(layout)), strict=True
         ):
             rom.write_u32(parts + place * 4, rom.append(data))
 

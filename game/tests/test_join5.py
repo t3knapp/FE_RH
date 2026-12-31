@@ -211,11 +211,11 @@ class SecondRun(RunTest):
             before = game.read(scratch, 16)
             for seed in range(1, 21):
                 game.write(game.place("gRun"), struct.pack("<I", seed))
-                game.call("Road_StopAt", scratch, 1, BIG)
+                game.call("Road_StopAt", scratch, 2, BIG)
                 found[run].add(game.read(scratch, 6)[4])
             game.write(scratch, before)
             game.power_cycle()
-        self.assertEqual(found, {1: {1}, 2: {1, 2}}, "the Collector, and then the Beast Pit too")
+        self.assertEqual(found, {1: {4}, 2: {2, 4}}, "the Favorite, and then the Beast Pit too")
 
 
 class NoBloodNoHero(RunTest):
@@ -238,10 +238,9 @@ class NoBloodNoHero(RunTest):
             game.power_cycle()
 
     def test_b54_blood_bouts_have_numbers_of_their_own_after_the_first_circuit(self) -> None:
-        """The first circuit's are as they were measured, and the later ones gentler"""
-        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (114, 130))
-        self.assertLess(constant("BLOOD_TEAM_LATER"), constant("BLOOD_TEAM"))
-        self.assertLess(constant("BLOOD_CAPTAIN_LATER"), constant("BLOOD_CAPTAIN"))
+        """All as they were measured. The first circuit's is met without any class since 1.1"""
+        self.assertEqual((constant("BLOOD_TEAM"), constant("BLOOD_CAPTAIN")), (114, 100))
+        self.assertEqual((constant("BLOOD_TEAM_LATER"), constant("BLOOD_CAPTAIN_LATER")), (106, 122))
 
 
 if __name__ == "__main__":

@@ -28,13 +28,13 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 | Big fight | Possible bosses | Your very first run |
 |---|---|---|
-| 1. The Governor's Games | The Beast Pit, the Collector | The Collector |
-| 2. The Festival | The Collector, the Twins, the Favorite | The Twins |
-| 3. The Emperor's Games | The Twins, the Favorite, rarely the Old Champion | The Favorite |
+| 1. The Governor's Games | The Collector | The Collector |
+| 2. The Festival | The Favorite, the Beast Pit | The Favorite |
+| 3. The Emperor's Games | The Twins, rarely the Old Champion | The Twins |
 
-- **Why this order:** the first two punish being slow, which is the first thing to learn. The Twins and the Favorite need a team that can plan a big turn, so they wait.
-- **The first run is fixed** so that it teaches the crowd: first it throws things, then it pays for the big double turn, then it turns on you.
-- **A Warlord who goes in alone never meets the Twins in the second big fight,** only the Collector or the Favorite. In a very first run, the Favorite and the Twins trade places. Alone, the Twins are won 45% of the time there, against 59% for an ordinary big fight, and 1 fight in 5 never ends. In the last big fight they may still turn up: 63% against 72%. Our pick, not Tyler's.
+- **Decided by Tyler, 2026-12-31:** "We could also rank them and the easy ones come earlier", and then this order. [How they were ranked](TRAINING_AND_BOSSES.md#3-the-bosses-from-easy-to-hard).
+- **The first run is fixed:** the Collector, the Favorite, the Twins, with every house.
+- **The Twins are only in the last big fight now.** So a Warlord alone doesn't meet them earlier either: alone they were won 45% of the time in the second, against 59% for an ordinary big fight.
 - **The Old Champion** needs a run you've won with at least one other fighter. After that, about one last fight in four.
 
 ## 1. The Collector
