@@ -13,6 +13,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `text/<piece>.txt` | Words. `## NAME` becomes `MSG_NAME`. `## GAME_695` takes the place of the game's own message 0x695 | `text/foundation.txt` |
 | `pictures/<set>.txt` | Drawings of ours, in letters. One with more than 15 colors fills the screen | `tools/pictures.py` |
 | `portraits/<set>.png`, in a folder outside this repository | A community portrait that takes the place of our face in that set. Say where the folder is with `--art` or `ROAR_ART`. Without it, our own face is used | `tools/portraits.py` |
+| `credits.txt` | Who made what is in the game, one line for each thing. The Credits screen shows it, and the readme must name everyone in it | The file itself |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
 | `arenas/<name>.toml` | A map drawn in letters, and where teams start | `arenas/colonnade.toml` |
 | `tests/test_<piece>.py` | Tests that play the real game | `tests/game.py` |
@@ -21,7 +22,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 
 - **One function, one hook.** The build stops if two pieces hook the same game function. When a second piece needs it, the first makes a `moment` there and the second listens.
 - **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
-- **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.
+- **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. What is forgotten is nearly full: a screen can borrow the original's `gPrepItemTexts` for its texts, as `src/credits.c` does. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.
 - **What outlives a run goes at the end of `struct Record`.** Nothing in it ever moves, so new versions can read old saves.
 - **Something locked is one row in `gLocks`,** in `src/unlocks.c`: what it is, and the step of the bar or the challenge that opens it. Ask `Unlock_IsOpen`. New rows go at the end, because the save knows them by their place. Tests begin with everything open. `Game.record` says otherwise.
 - **A class can have its own battle poses,** with `moves` in its table: one number for each kind of weapon, from the original's list. Without it, it moves like the class it looks like.

@@ -1,6 +1,7 @@
 /* The opening menu: bronze plates in the passage under the stands, and a coin beside the one that A picks. */
 
 #include "menu.h"
+#include "credits.h"
 #include "hall.h"
 #include "options.h"
 #include "scene.h"
@@ -22,7 +23,7 @@
 
 #define SCENE_PACE 12
 #define FADE 16
-#define ROWS 5
+#define ROWS 6
 
 /* In dots */
 #define ROW_LEFT 14
@@ -184,6 +185,7 @@ static void ListRows(int row)
     AddRow(MSG_MENU_CHAMPIONS);
     AddRow(MSG_MENU_UNLOCKS);
     AddRow(MSG_MENU_OPTIONS);
+    AddRow(MSG_MENU_CREDITS);
 
     gMenuSeen.at = 0;
     for (i = 0; i < gMenuSeen.count; i++)
@@ -359,6 +361,9 @@ static void Menu_Leads(struct MenuProc * proc)
         return;
     case MSG_MENU_OPTIONS:
         Proc_StartBlocking(sProc_MenuOptions, proc);
+        return;
+    case MSG_MENU_CREDITS:
+        Credits_Read(proc);
         return;
     case MSG_MENU_CONTINUE:
         Start_Continue(gameControl);

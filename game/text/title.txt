@@ -18,6 +18,9 @@ Unlocks
 ## MENU_OPTIONS
 Options
 
+## MENU_CREDITS
+Credits
+
 ## MENU_ENDS_RUN
 This ends the run you have.
 

@@ -11,6 +11,7 @@ from game import HERE, STEPS, TITLE, Game, names, symbol
 
 sys.path.insert(0, str(HERE / "tools"))
 import credits  # noqa: E402
+
 import pictures  # noqa: E402
 
 ALL = ["Continue", "New run", "Champions", "Unlocks", "Options", "Credits"]
@@ -72,7 +73,8 @@ class Opening(Game):
         """What the credits show, line by line: struct CreditsSeen in src/credits.c"""
         for _ in range(60):
             if self.find_proc("sProc_Credits") and self.read(self.place("gCreditsSeen"), 1)[0]:
-                rows = self.read(self.place("gCreditsSeen") + 4, 8 * SHOWN)
+                at_lines = [self.u32(self.place("gCreditsSeen") + 4 + 4 * i) for i in range(SHOWN)]
+                rows = b"".join(self.read(at, 8) for at in at_lines)
                 places = [int.from_bytes(rows[i : i + 4], "little") for i in range(0, len(rows), 4)]
                 texts = [self.read(at, 48).split(b"\0")[0].decode("ascii") if at else "" for at in places]
                 return list(zip(texts[::2], texts[1::2], strict=True))
@@ -82,7 +84,7 @@ class Opening(Game):
 
     def credits_too_long(self) -> list[int]:
         """The texts whose letters run out of their room. struct Text: byte 2 is where it ends, 4 its tiles"""
-        texts = self.read(self.place("sCreditTexts"), 2 * SHOWN * 8)
+        texts = self.read(symbol("gPrepItemTexts") + 8, 2 * SHOWN * 8)
         return [i // 8 for i in range(0, len(texts), 8) if texts[i + 2] > texts[i + 4] * 8]
 
     def step(self) -> str:
