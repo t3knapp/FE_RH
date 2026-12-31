@@ -53,6 +53,8 @@ void Gambler_HasSpoken(int message);
 int Gambler_Mode(void);
 void Gambler_SetMode(int mode);
 
+bool Gambler_HasTaught(void); /* any lesson, since the last reset */
+
 /* His hello, before the first choice of a run. page.h */
 bool Gambler_IsNew(void); /* the player was never asked */
 void Hello_Open(ProcPtr proc);

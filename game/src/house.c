@@ -113,6 +113,11 @@ int Noble_Face(void)
     return Noble_FaceIn(gRun.house, sNoble);
 }
 
+bool Noble_IsWoman(void)
+{
+    return gRun.house != HOUSE_NONE && sNoble == NOBLE_WOMAN;
+}
+
 static int Noble_Count(void)
 {
     return NOBLES;

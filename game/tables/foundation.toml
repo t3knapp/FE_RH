@@ -51,6 +51,7 @@ face = 0x02
 id = 2
 name = "Orsa"
 class = "Crusher"
+woman = true
 face = 0x2B
 help = "HELP_ORSA"
 

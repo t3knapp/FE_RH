@@ -88,6 +88,43 @@ All of these are from the [community's free collection](https://github.com/Kloki
 | Kolt | ZoramineFae | Free to use and to edit |
 | Jarrah | Eden | Free to use and to edit |
 
+### Figures on the map
+
+From the same collection and commit. Its artists ask for credit. A class that isn't here has the original's figure, and so have the Warrior and the Ranger who are men.
+
+| Figure | Artist |
+|---|---|
+| Trapper, a man and a woman | Intelligent Systems (another thief of theirs) |
+| Surgeon, a man | Intelligent Systems (their monk) |
+| Surgeon, a woman | Teraspark |
+| Hexer, both | TAS20xx |
+| Enchanter, a man | Leo_Link, L95, Pikmin, UltraFenix |
+| Enchanter, a woman | Leo_Link, L95 |
+| Swordmaster, a man | L95 |
+| Swordmaster, a woman | L95, darkjaden |
+| Assassin, a man | SkidMarc25 |
+| Assassin, a woman | Pushwall |
+| Hero, both | Nuramon |
+| Berserker, a man | NYZgamer3 |
+| Berserker, a woman | Pikmin, DerTheVaporeon |
+| Warrior, a woman | Pushwall, FEGirls |
+| Rogue, both | StreetHero, blood |
+| Sniper, both | ArcherBias |
+| Ranger, a woman | flasuban |
+| General | Nuramon, The_Big_Dededester |
+| Great Knight | Hypergammaspaces |
+| Paladin, a man | Pikmin, UltraFenix |
+| Paladin, a woman | L95, Leo_Link, UltraFenix |
+| Wyvern Lord | Pikmin |
+| Sage, both | Not known to the collection. The same figure in battle is by MrNight48 |
+| Druid, a man | Intelligent Systems, Stormblight |
+| Druid, a woman | VelvetKitsune |
+| Mage Knight, both | Pikmin, Nuramon, DerTheVaporeon |
+| Bishop, both | Not known to the collection. The same figure in battle is by MrNight48 |
+| Valkyrie, both | UltraFenix |
+| Necromancer, a man | Rasdel |
+| Necromancer, a woman | Bowgun |
+
 ## Colors and room
 
 **Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. The legend has set 9 on the map and on pages, and set 11 on the list of the team and the page about the fight, which have something else in 9. **Nothing else may use set 9 on the map.** In battle the fighter's own set changes, by the table in `game/src/legend_colors.c`. A new figure for a class needs a row there. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.

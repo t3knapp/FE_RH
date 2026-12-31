@@ -78,6 +78,38 @@ Sigrid: monk-han
 Kolt: ZoramineFae
 Jarrah: Eden
 
+## Map figures
+Trapper: Intelligent Systems
+Surgeon (m): Intelligent Systems
+Surgeon (f): Teraspark
+Hexer: TAS20xx
+Enchanter (m): Leo_Link, L95, Pikmin, UltraFenix
+Enchanter (f): Leo_Link, L95
+Swordmaster (m): L95
+Swordmaster (f): L95, darkjaden
+Assassin (m): SkidMarc25
+Assassin (f): Pushwall
+Hero: Nuramon
+Berserker (m): NYZgamer3
+Berserker (f): Pikmin, DerTheVaporeon
+Warrior (f): Pushwall, FEGirls
+General: Nuramon, The_Big_Dededester
+Great Knight: Hypergammaspaces
+Paladin (m): Pikmin, UltraFenix
+Paladin (f): L95, Leo_Link, UltraFenix
+Wyvern Lord: Pikmin
+Sniper: ArcherBias
+Ranger (f): flasuban
+Rogue: StreetHero, blood
+Sage: Unknown
+Druid (m): Intelligent Systems, Stormblight
+Druid (f): VelvetKitsune
+Mage Knight: Pikmin, Nuramon, DerTheVaporeon
+Bishop: Unknown
+Valkyrie: UltraFenix
+Necromancer (m): Rasdel
+Necromancer (f): Bowgun
+
 ## Title and menu
 Lettering: The Cinzel Project
 

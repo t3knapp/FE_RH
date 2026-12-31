@@ -1,0 +1,6 @@
+# Who looks like what on the map: src/figures.c
+wrap GetUnitSMSId Look_UnitIcon
+replace GetClassSMSId Look_ClassIcon
+wrap StartMu Look_StartWalking
+replace GetMuImg Look_WalkImage
+replace GetMuAnimForJid Look_WalkMotion

@@ -14,7 +14,7 @@ void Old_PutGameOptionRow(ProcPtr proc, int row, int help);
 void Old_DrawOptionValueTexts(int row, int text, int y);
 
 /* The old gambler has the row of an option that the original doesn't show. build.py puts it at the end of the list, and
-   says what is in it: on, off, and starting over. */
+   says what is in it: on, off, and reset. */
 #define OPTION_GAMBLER GAME_OPTION_CONTROLLER
 #define ROWS_SHOWN 14
 

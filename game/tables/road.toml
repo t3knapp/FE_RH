@@ -20,6 +20,7 @@ help = "HELP_TEVAL"
 id = 6
 name = "Ystra"
 class = "Archer"
+woman = true
 face = 0x0A
 help = "HELP_YSTRA"
 
@@ -34,6 +35,7 @@ help = "HELP_CAEL"
 id = 8
 name = "Moth"
 class = "Mage"
+woman = true
 face = 0x21
 help = "HELP_MOTH"
 
@@ -41,6 +43,7 @@ help = "HELP_MOTH"
 id = 9
 name = "Sen"
 class = "Trapper"
+woman = true
 face = 0x0C
 help = "HELP_SEN"
 
