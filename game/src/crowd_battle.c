@@ -81,7 +81,7 @@ static void Put(void)
 /* The next step of the battle screen once the last blow is done, and called again until it goes on */
 void Battle_ShowsEarned(struct ProcEkrBattle * proc)
 {
-    int before = Crowd_EarnedSoFar();
+    Crowd_CountEarned();
 
     if (Rules_ExchangeEnds())
     {
@@ -90,7 +90,7 @@ void Battle_ShowsEarned(struct ProcEkrBattle * proc)
         int more = Crowd_WouldPay(StillToCome(actor, target) + StillToCome(target, actor));
 
         sTotal = gCrowd.roar + more;
-        sEarned = Crowd_EarnedSoFar() - before + more;
+        sEarned = Crowd_Earned() + more;
         sFrame = 0;
 
         if (sEarned > ARRAY_COUNT(sPlus))

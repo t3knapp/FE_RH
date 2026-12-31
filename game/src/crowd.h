@@ -29,8 +29,9 @@ int Crowd_Cheer(int change); /* by how much it did change */
 /* The same, on top of what the attack may pay: a finished captain */
 int Crowd_CheerOnTop(int change);
 
-/* All that was ever earned, starting over at 256: compare it with what it was */
-int Crowd_EarnedSoFar(void);
+/* How much was earned since counting began, without what was spent again: with all the roar in one blow, nothing */
+void Crowd_CountEarned(void);
+int Crowd_Earned(void);
 
 /* How much of this Crowd_Cheer would let in now */
 int Crowd_WouldPay(int change);

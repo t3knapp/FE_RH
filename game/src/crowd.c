@@ -44,7 +44,7 @@ SCRATCH_DATA static u8 sVerdict = 0;
 
 SCRATCH_DATA static bool8 sAttackIsOn = FALSE;
 SCRATCH_DATA static u8 sMayPay = 0;
-SCRATCH_DATA static u8 sEarnedSoFar = 0; /* all that ever came in. Only how much it grows by means anything */
+SCRATCH_DATA static u8 sEarned = 0; /* since the last Crowd_CountEarned, and not spent again */
 
 void Crowd_ActionBegins(void)
 {
@@ -84,16 +84,20 @@ int Crowd_CheerOnTop(int change)
         roar = ROAR_MAX;
 
     gCrowd.roar = roar;
-    if (roar > before)
-        sEarnedSoFar += roar - before;
+    sEarned = sEarned + roar > before ? sEarned + roar - before : 0;
     Tell_cheered(&gCrowd.roar);
 
     return roar - before;
 }
 
-int Crowd_EarnedSoFar(void)
+void Crowd_CountEarned(void)
 {
-    return sEarnedSoFar;
+    sEarned = 0;
+}
+
+int Crowd_Earned(void)
+{
+    return sEarned;
 }
 
 int Crowd_WouldPay(int change)

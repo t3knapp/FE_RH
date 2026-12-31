@@ -16,6 +16,7 @@
 #include "bmmap.h"
 #include "bmmind.h"
 #include "bmudisp.h"
+#include "ekrbattle.h"
 #include "fontgrp.h"
 #include "functions.h"
 #include "hardware.h"
@@ -390,7 +391,9 @@ void Collector_SeesStrike(struct Strike * strike)
     Sand_DropBeside(strike->to->xPos, strike->to->yPos, newest->item, newest->from, 0);
     newest->item = 0;
     DrawCase(newest);
-    RenderBmMap();
+
+    if (Proc_Find(gProc_ekrBattle) == NULL) /* there it would go over the battle's backdrop. The map is drawn anew after */
+        RenderBmMap();
 }
 
 /* --------------------------------------------------------------------------------------------- smashing */
