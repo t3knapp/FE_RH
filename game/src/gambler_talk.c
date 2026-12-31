@@ -40,10 +40,8 @@ extern const char * const gOurText[];
 #define LOWEST_TILE (LOWER_TILE + FACE_WIDE)   /* 8 and 9 */
 #define ROW_TILE(y) ((y) < 4 ? FACE_TILE + (y) * 0x20 : (y) < 8 ? LOWER_TILE + ((y) - 4) * 0x20 \
     : LOWEST_TILE + ((y) - 8) * 0x20)
-#define MOUTH_LEFT 3 /* 3 by 2 tiles of the face */
-#define MOUTH_TOP 6
-#define EYES_LEFT 3 /* 4 by 2 */
-#define EYES_TOP 3
+#define PART_WIDE 4 /* the mouth and the eyes. Where they are is in pictures.h */
+#define PART_HIGH 2
 #define MORE_TILE (FACE_TILE + FACE_WIDE)
 #define FACE_COLORS 7
 
@@ -143,18 +141,18 @@ static void Face_Shows(struct FaceProc_ * proc)
     if (open != proc->mouthOpen)
     {
         if (open)
-            Upload(gPicture_GAMBLER_TALKS, MOUTH_LEFT, MOUTH_TOP, 3, 2);
+            Upload(gPicture_GAMBLER_TALKS, GAMBLER_MOUTH_LEFT, GAMBLER_MOUTH_TOP, PART_WIDE, PART_HIGH);
         else
-            UploadPart(MOUTH_LEFT, MOUTH_TOP, 3, 2);
+            UploadPart(GAMBLER_MOUTH_LEFT, GAMBLER_MOUTH_TOP, PART_WIDE, PART_HIGH);
         proc->mouthOpen = open;
     }
 
     if (shut != proc->eyesShut)
     {
         if (shut)
-            Upload(gPicture_GAMBLER_BLINKS, EYES_LEFT, EYES_TOP, 4, 2);
+            Upload(gPicture_GAMBLER_BLINKS, GAMBLER_EYES_LEFT, GAMBLER_EYES_TOP, PART_WIDE, PART_HIGH);
         else
-            UploadPart(EYES_LEFT, EYES_TOP, 4, 2);
+            UploadPart(GAMBLER_EYES_LEFT, GAMBLER_EYES_TOP, PART_WIDE, PART_HIGH);
         proc->eyesShut = shut;
     }
 

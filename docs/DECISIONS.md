@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - Community portraits, read from a folder outside the repository
+
+- **Decided by Tyler:** "we're gonna use community art for the gambler this is rough", and then the pick: H, a grey-haired mercenary by Eden
+- **How:** the build takes the untouched sheet from a private folder (`--art`). The repository only has the artist's name. Without the folder it uses our own drawing, so GitHub's checks still build
+- **Why:** the repository is public, and much community art is edited from the original game's
+- **Rejected:** the sheet, or letters made from it, in the repository
+
 ## 2026-12-30 - One legend a run, picked after the second boss
 
 - **Decided by Tyler:** "Can we have you choose a single unit to be legend after 2nd boss?", and then "Only move the legend" out of two plans. Classes stay at levels 3 and 6
