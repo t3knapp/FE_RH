@@ -102,6 +102,15 @@ extern struct Run gRun;
    must not be done twice, in the middle of a screen. */
 void Run_Save(void);
 
+/* In and out of a bout, for bout.c. Everyone on the sand, ours at the starts of this arena in the order of the team */
+void Run_FillArena(void);
+void Run_Won(void);
+bool Run_IsLast(void);
+
+/* day.c. From the title, a new run or one that was switched off between bouts. The arena follows. */
+void Day_Start(ProcPtr proc);
+void Day_ClearSand(void);
+
 /* ---------------------------------------------------------------- its dice */
 
 /* The same seed always rolls the same for one purpose and number, whatever else was rolled before. So a shop is
@@ -152,6 +161,9 @@ struct Unit * Team_Add(int person, int job);
 
 /* They leave with what they carry. Everyone behind them moves up a place. Never the noble. */
 void Team_Remove(struct Unit * unit);
+
+/* After a won bout. The dead leave, and their gear stays. Whoever the crowd let live is hurt. */
+void Team_Settle(void);
 
 /* Who died in the bouts before this one, by their PID_. The first of them, if there are ever more */
 #define DEAD_MOST 8
@@ -240,6 +252,12 @@ void Reward_Open(ProcPtr proc); /* 2b: one of three of the kind that Road_Here s
 void Rest_Open(ProcPtr proc);   /* 2b: recruit, train or patch up */
 void Shop_Open(ProcPtr proc);   /* 2b: the basics, and the bigger shop if IS_BIG(gRun.won + 1) */
 void Reward_Name(ProcPtr proc); /* 2b: sets gRun.named before a big bout */
+
+/* What a bout's scenes call, and wait for. place.c: the arena's name, once everyone is on the sand. Place_Draw first,
+   because a scene hasn't drawn the arena or the frames of menus yet. last_page.c: the last page of a run. */
+void Place_Draw(void);
+void Place_Open(ProcPtr scene);
+void End_Open(ProcPtr scene);
 
 /* moment bout_won: every rival of a run's bout is down. The team, the sand and the roar are as they were at that
    instant, and gRun.won counts this win already. Take the purse and what lies on the sand here: the run is saved

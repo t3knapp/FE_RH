@@ -29,3 +29,5 @@ wrap ApplyUnitSpritePalettes Colors_Apply
 
 # crowd_battle.c
 wrap ekrNewEkrPopup Battle_ShowsEarned
+
+listen fallen Crowd_ShowVerdict # whoever a pillar or a trap fells is judged like anyone else

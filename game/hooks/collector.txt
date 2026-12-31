@@ -11,3 +11,5 @@ listen bout_end Collector_BoutEnds
 listen muster Collector_Musters
 wrap SetBattleUnitWeapon Collector_Arms
 unit_command gSmashCommand 6
+
+wrap BattleGenerateUiStats Collector_ShowsStrength

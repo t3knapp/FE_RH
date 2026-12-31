@@ -6,9 +6,9 @@ Every bout here is one of a run. The noble, Orsa and Kesh have 20 health each, s
 import unittest
 
 from building import SWORD_STEEL, BuildFight
-from resting import all_rows, coins, go_to, hold, item, pick, wait_page
+from resting import all_rows, coins, find_stop, go_to, hold, item, pick, too_long, wait_page
+from seeing import words
 from test_classes import job
-from test_fixes2 import words
 from test_run import MATE, RunTest
 
 from game import DEAD, TITLE, UNIT, constant, symbol
@@ -745,3 +745,37 @@ class BetweenBouts(Bar):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoHealth(Bar):
+    def test_b100_no_page_shows_health(self) -> None:
+        for step, prize in (("LEVEL", ""), ("REWARD", "RECRUIT")):
+            with self.subTest(step):
+                stop = find_stop(1, 1, prize) if prize else 0
+                self.game = game = BuildFight()
+                game.wait(TITLE)
+                game.start_run(1, step, 1, stop, house=self.house)
+                seen = wait_page(game)
+                for _ in range(seen.count):
+                    seen = wait_page(game)
+                    self.assertNotIn("Health", " ".join([*seen.rows, *seen.about, *seen.beside]))
+                    self.assertEqual(too_long(game), [])
+                    game.press("D", 6)
+                game.screenshot(f"fixes4_no_health_{step.lower()}")
+                game.close()
+
+    def test_b1_whoever_is_on_offer_has_their_health(self) -> None:
+        for house, says in (("STANDARD_BEARER", "Health"), ("BEASTMASTER", "Health"), ("CROWDPLEASER", "Shrugs off")):
+            with self.subTest(house):
+                game = self.run_from("FIGHTERS", house=house)
+                seen = wait_page(game)
+                words = next(line for line in seen.beside if says in line)
+                self.assertGreater(int(words.split()[-1]), 0, words)
+                self.assertEqual(too_long(game), [])
+                game.screenshot(f"fixes4_on_offer_{house.lower()}")
+                game.close()
+
+    def test_b100_a_staff_talks_of_guarding(self) -> None:
+        game = self.bout()
+        game.call("GetStringFromIndex", 0x4AF)
+        self.assertEqual(game.message, "BAR_STAFF_HEAL")

@@ -55,6 +55,9 @@ void Runs_Keep(int how);
 void Save_KeepRun(struct EndedRun * run);
 bool Save_ReadRun(struct EndedRun * run, int number); /* FALSE if it isn't there, or is damaged */
 
+/* Only at the title: brings back what is ours of the suspended fight, and nothing of the game's. */
+bool Save_LookAtRun(void);
+
 /* The tops of both sides: which of them is up */
 void Runs_SayTabs(bool isList);
 

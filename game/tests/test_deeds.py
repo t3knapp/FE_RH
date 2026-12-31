@@ -6,6 +6,8 @@ from typing import Any
 from building import AXE_STEEL, HEAL, SWORD_STEEL, BuildFight, BuildTest
 from resting import all_rows, pick, wait_page
 
+SOON = 0x80
+
 LEVEL = 8  # in the game's own unit
 HARD_TO_DROP = {"health": 60, "max_health": 60}
 
@@ -368,3 +370,69 @@ class Pages(BuildTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Names(BuildTest):
+    def names(self, fight) -> dict[str, list[str]]:
+        return {who: fight.epithets(who) for who in ("lord", "orsa", "kesh") if fight.epithets(who)}
+
+    def deed(self, fight, who: str, *numbers: int) -> None:
+        fight.write(fight.mate(who) + 2, bytes(n | SOON for n in numbers).ljust(2, b"\0"))
+
+    def test_b25_one_name_a_bout_for_the_rarest_deed(self) -> None:
+        fight = self.run_bout()
+        self.deed(fight, "orsa", 6, 2)  # the Wall and the Ox
+        self.deed(fight, "lord", 7)
+        self.win(fight)
+        self.assertEqual(self.names(fight), {"orsa": ["WALL"]})
+        self.assertEqual([fight.earned(who) for who in ("lord", "orsa", "kesh")], [[], [], []])
+
+    def test_b25_the_same_deed_goes_to_whoever_has_fewer_names(self) -> None:
+        fight = self.run_bout()
+        fight.write(fight.mate("lord") + 2, bytes([2, 1 | SOON]))
+        self.deed(fight, "orsa", 1)
+        self.win(fight)
+        self.assertEqual(self.names(fight), {"lord": ["OX"], "orsa": ["UNDYING"]})
+
+    def test_b25_a_rarer_deed_takes_the_place_of_a_common_one(self) -> None:
+        fight = self.duel(more=("rival_blade",))
+        fight.stand("rival_blade", (12, 8))
+        self.deed(fight, "kesh", 2, 3)
+        fight.set("kesh", health=10)
+        fight.set("rival", health=1)
+        self.attack(fight, "hit")
+        self.assertIn("UNDYING", fight.earned("kesh"))
+        self.assertEqual(len(fight.earned("kesh")), 2)
+
+    def test_b25_no_name_in_the_bout_right_after(self) -> None:
+        for named_last, names in ((1, {}), (0, {"orsa": ["WALL"]})):
+            with self.subTest(named_last):
+                fight = self.run_bout()
+                fight.write(fight.place("gNamedLast"), bytes([named_last]))
+                self.deed(fight, "orsa", 6)
+                self.win(fight)
+                self.assertEqual(self.names(fight), names)
+                self.assertEqual(fight.read(fight.place("gNamedLast"), 1)[0], 1 - named_last)
+
+    def test_b25_a_missed_closer_comes_with_the_next_last_blow(self) -> None:
+        """Three running, but the third fell in a bout without names"""
+        fight = self.run_bout()
+        x, y = fight.unit("kesh").at
+        taken = {u.at for u in fight.units()}
+        spots = ((x, y + 1), (x, y - 1), (x - 1, y), (x + 1, y))
+        fight.stand("orsa", next(s for s in spots if s not in taken and fight.terrain(*s) == fight.terrain(x, y)))
+        fight.write(fight.mate("kesh") + 7, b"\3")
+        self.win(fight)
+        self.assertEqual(self.names(fight), {"kesh": ["CLOSER"]})
+
+    def test_b25_a_spoiled_ghost_gives_back_the_deed_it_pushed_out(self) -> None:
+        fight = self.duel(kesh={"health": 60, "max_health": 60}, rival={"health": 60, "max_health": 60, "power": 1})
+        fight.write(fight.mate("kesh") + 2, bytes([10, 2 | SOON]))  # the Kind for good, and the Ox in this bout
+        for _ in range(3):
+            fight.stand("kesh", (2, 7))
+            self.attack(fight, "hit", "miss")
+            if "GHOST" not in fight.earned("kesh"):
+                fight.pass_turn("miss", "miss")
+        self.assertEqual(fight.earned("kesh"), ["GHOST"])
+        fight.pass_turn("hit", "miss")
+        self.assertEqual(fight.earned("kesh"), ["OX"])

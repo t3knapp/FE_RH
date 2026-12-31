@@ -9,7 +9,7 @@ from pathlib import Path
 from building import BuildFight, person_of
 from resting import go_past, go_to, pick, too_long, wait_page, wait_past
 from saving import Record
-from test_fixes5 import sprites
+from seeing import sprites
 from test_patrons import NAMES, PatronTest
 from test_run import RunTest
 

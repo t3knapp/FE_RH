@@ -366,3 +366,14 @@ class AllRoar(Watched, Weapons):
         self.assertEqual((self.see_battle("hit"), self.dropped_in), ([], 0))
         self.assertEqual(self.roar(game), 0)
         self.assertTrue(self.was_battle_screen)
+
+
+class MeterOnTop(Loot):
+    def test_b7_the_roar_is_drawn_over_whoever_stands_there(self) -> None:
+        self.only("lord", "captain")
+        self.game.stand("lord", (1, 1))
+        self.game.wait(20)
+        sprites = [struct.unpack_from("<3H", self.game.read(0x07000000, 1024), i * 8) for i in range(128)]
+        shown = [(x & 0x1FF, y & 0xFF, look >> 10 & 3) for y, x, look in sprites if y & 0x300 != 0x200]
+        self.assertTrue([layer for x, y, layer in shown if 100 <= x < 120 and y < 16 and layer == 1])
+        self.game.screenshot("fixes4_roar_on_top")

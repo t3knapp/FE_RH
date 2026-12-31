@@ -23,8 +23,6 @@ extern u8 run_start[], run_end[];
 SCRATCH_DATA u8 gWantedFight = 0;
 SCRATCH_DATA struct WantedRun gWantedRun = { 0 };
 
-void Day_Start(ProcPtr proc);
-
 /* A run that tests can start in the middle */
 static void SkipAhead(void)
 {

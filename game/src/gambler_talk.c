@@ -2,7 +2,7 @@
    box stays low, for the roar at the top hides behind anything that covers it. What he says and when is in gambler.c. */
 
 #include "gambler.h"
-#include "fixes5.h"
+#include "room.h"
 #include "bm.h"
 #include "bmio.h"
 #include "bmlib.h"

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from fighting import Fight, Side
+from seeing import movement, small_sprites
 
 from game import SHOTS, constant, symbol
 
@@ -998,3 +999,131 @@ class Nobody(Powers):
         game.choose("Heal")
         game.screenshot("power_heal")
         self.assertTrue((SHOTS / "power_heal.png").exists())
+
+
+class Raised(Powers):
+    def test_b22_nobody_gets_up_on_the_tile_whoever_raises_them_stands_on(self) -> None:
+        """Found by random_circuits.py: whoever is acting isn't on the game's map of who stands where."""
+        game = self.begin(wick=(2, 4), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2), rival_brute=(12, 8))
+        self.make("wick", "Hexer", "Necromancer")
+        game.set("rival", health=1)
+        game.attack("lord", (3, 4), "rival", "hit")
+        game.stand("lord", (1, 8))
+        game.walk("wick", 4, 4)
+        game.choose("Raise")
+        game.press("A", 60)
+        game.wait(60)
+        places = [unit.at for unit in game.units() if unit.alive]
+        self.assertEqual(sum(unit.alive for unit in game.units("blue")), 3)
+        self.assertEqual(len(set(places)), len(places), places)
+
+
+class SecondClasses(Powers):
+    def test_b23_a_second_paladin_rides_half_as_far(self) -> None:
+        for classes, far in ((("Paladin",), 7), (("Paladin", "Hero", "Paladin"), 7), (("Hero", "Paladin"), None)):
+            with self.subTest(classes):
+                game = self.begin(wick=(3, 4), rival=(4, 4), rival_brute=(13, 8))
+                self.make("wick", "Blade", *classes)
+                moves = game.read(symbol("gClassData") + (constant(f"JOB_{classes[0].upper()}") - 1) * 84 + 0x12, 1)[0]
+                game.aim("wick", (3, 4), "rival")
+                game.dice("hit", "miss")
+                game.press("A", 30)
+                for _ in range(60):
+                    if game.find_proc("gProcScr_PlayerPhase") and game.is_our_turn():
+                        break
+                    game.wait(10)
+                game.wait(30)
+                self.assertEqual(max(movement(game).values()), far or moves // 2)
+
+    def test_b23_a_second_assassin_acts_again_once_a_fight(self) -> None:
+        for classes, second_time in ((("Assassin",), True), (("Hero", "Assassin"), False)):
+            with self.subTest(classes):
+                game = self.begin(wick=(3, 4), rival=(4, 4), rival_brute=(8, 8), rival_blade=(13, 1))
+                self.make("wick", "Blade", *classes)
+                for who in ("rival", "rival_brute"):
+                    game.set(who, health=1)
+                game.attack("wick", (3, 4), "rival", "hit")
+                self.assertFalse(self.has_gone("wick"))
+                self.pass_quietly()
+                x, y = game.unit("wick").at
+                game.stand("rival_brute", (x + 1, y))
+                game.attack("wick", (x, y), "rival_brute", "hit")
+                self.assertEqual(self.has_gone("wick"), not second_time)
+
+    def test_b23_a_second_swordmasters_criticals_double(self) -> None:
+        for classes, times in ((("Hero", "Swordmaster"), 2), (("Hero", "Swordmaster", "Swordmaster"), 3)):
+            with self.subTest(classes):
+                game = self.begin(wick=(3, 4), rival=(4, 4))
+                self.make("wick", "Archer", *classes)
+                self.assertEqual(self.more_crit("wick", (3, 4), "rival"), 15)
+                plain = self.look("wick", (3, 4), "rival")[0].damage
+                game.attack("wick", (3, 4), "rival", "hit crit", "miss")
+                self.assertEqual(self.lost("rival"), [times * plain])
+
+    def test_b23_a_second_necromancer_raises_only_someone_beside_them(self) -> None:
+        for classes, far in ((("Necromancer",), True), (("Druid", "Necromancer"), False)):
+            with self.subTest(classes):
+                game = self.begin(wick=(2, 5), lord=(3, 4), rival=(4, 4), rival_blade=(12, 2))
+                self.make("wick", "Hexer", *classes)
+                game.set("rival", health=1)
+                game.attack("lord", (3, 4), "rival", "hit")
+                self.assertEqual("Raise" in self.commands("wick"), far)
+                game.stand("wick", (4, 5))
+                self.assertIn("Raise", self.commands("wick"))
+
+    def test_b57_a_legendary_sniper_shoots_five_tiles(self) -> None:
+        for x, reached in ((6, True), (7, False)):
+            with self.subTest(x):
+                self.begin(wick=(1, 1), rival=(x, 1))
+                self.make("wick", "Blade", "Sniper", "Ranger", "Sniper")
+                self.assertEqual("Attack" in self.commands("wick"), reached)
+
+    def test_b57_the_tiles_a_legendary_sniper_can_hit(self) -> None:
+        game = self.begin(wick=(1, 1), rival=(13, 8))
+        self.make("wick", "Blade", "Sniper", "Ranger", "Sniper")
+        game.point(1, 1)
+        game.press("A", 40)
+        rows = game.u32(symbol("gBmMapRange"))
+        shown = {(x, y) for y in range(10) for x, n in enumerate(game.read(game.u32(rows + 4 * y), 15)) if n}
+        # The arena is bare here, so every tile they can walk to counts
+        moves = game.read(symbol("gClassData") + (constant("JOB_SNIPER") - 1) * 84 + 0x12, 1)[0]
+        meant = {(x, y) for x in range(15) for y in range(10) if abs(x - 1) + abs(y - 1) <= moves + 5}
+        meant -= {(x, y) for x, y in meant if not (0 < x < 14 and 0 < y < 9)}
+        self.assertEqual({(x, y) for x, y in shown if 0 < x < 14 and 0 < y < 9}, meant)
+        game.screenshot("fixes3_sniper_tiles")
+
+    def test_b22_what_a_mages_burn_looks_like(self) -> None:
+        """It had no mark, so nobody saw that it was there."""
+        game = self.begin(wick=(2, 4), rival=(4, 4))
+        self.make("wick", "Mage")
+        game.attack("wick", (2, 4), "rival", "hit")
+        self.assertTrue(game.call("Trouble_PutMarks", game.unit_address("rival")))
+        game.screenshot("fixes3_singed")
+
+
+class Told(Powers):
+    def test_b22_a_weapon_knocked_loose_is_told(self) -> None:
+        game = self.begin(wick=(3, 4), rival=(4, 4))
+        self.make("wick", "Blade", "Rogue")
+        game.aim("wick", (3, 4), "rival")
+        game.dice("hit", "miss")
+        game.press("A", 4)
+        said = set()
+        for _ in range(60):
+            game.wait(5)
+            said.add(game.message)
+        self.assertIn("KNOCKED_LOOSE", said)
+
+
+class Charge(Powers):
+    def test_b57_who_else_a_charge_hits_is_marked(self) -> None:
+        for legend, marked in (("Great Knight", {(4, 4), (5, 4)}), ("", set())):
+            with self.subTest(legend):
+                game = self.begin(wick=(1, 4), rival=(3, 4), rival_brute=(4, 4), rival_blade=(5, 4))
+                self.make("wick", "Blade", "Great Knight", "Paladin", legend)
+                game.aim("wick", (2, 4), "rival")
+                game.wait(20)
+                corners = set(small_sprites(game))
+                found = {(x, 4) for x in (4, 5, 6) if {(16 * x, 64), (16 * x + 8, 72)} <= corners}
+                self.assertEqual(found, marked)
+                game.screenshot(f"fixes4_charge_{len(legend)}")

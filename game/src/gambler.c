@@ -73,9 +73,6 @@ SCRATCH_DATA static u32 sLastIdle = 0;
 extern CONST_DATA struct MenuItemDef gPushCommand;
 extern CONST_DATA struct MenuItemDef gSwapCommand;
 
-bool Rivals_CouldEnd(struct Unit * target);
-int Demand_Now(void);
-
 static bool WasGiven(int lesson)
 {
     return gRecord.taught[lesson / 32] >> lesson % 32 & 1;

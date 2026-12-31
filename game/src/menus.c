@@ -1,15 +1,14 @@
 /* The menus of a fight, less what our rules don't have, and with a way to drop a fight. */
 
 #include "roar.h"
-#include "fixes5.h"
+#include "room.h"
+#include "run.h"
 #include "event.h"
 #include "eventcall.h"
 #include "EAstdlib.h"
 #include "uimenu.h"
 #include "bmmenu.h"
 
-void Bout_Forget(void);
-void End_Open(ProcPtr scene);
 void WriteSuspendPlayerIdle(void);
 
 /* Carrying, trading, and the original's store of gear, which knows nothing of the rack. */

@@ -21,8 +21,6 @@
 
 #define A_LEVEL 100
 
-int Class_Offers(struct Unit * unit, const struct Mate * mate, u8 * offers);
-
 SCRATCH_DATA static u8 sIsOpen = 0;
 
 bool Ahead_IsOpen(void)

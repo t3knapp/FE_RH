@@ -108,17 +108,35 @@ void Save_ReadSuspend(int slot)
     ReadRun(gSuspendSaveIdOffset);
 }
 
-/* Only the title asks this before a run is on, so reading over the run in memory is fine there. In a fight
-   the game asks too, when it throws a suspended fight away, so the run is kept as it was. */
-u8 Save_IsValidSuspend(int slot)
+/* Whether a copy is whole and of this version, without bringing it back: it is added up in pieces. */
+static bool RunIsWhole(int copy)
 {
     struct SavedHead head;
+    u8 piece[32];
+    u8 * place = RUN_PLACE + copy * RUN_ROOM;
+    u32 sum = RunSize();
+    int at, size;
 
-    if (!Old_IsValidSuspendSave(slot))
+    ReadSramFast(place, &head, sizeof(head));
+
+    if (head.mark != RUN_MARK || head.shape != gRunShape)
         return FALSE;
 
-    ReadSramFast(RUN_PLACE + gSuspendSaveIdOffset * RUN_ROOM, &head, sizeof(head));
-    return head.mark == RUN_MARK && head.shape == gRunShape;
+    for (at = 0; at < RunSize(); at += size)
+    {
+        size = RunSize() - at < (int) sizeof(piece) ? RunSize() - at : (int) sizeof(piece);
+        ReadSramFast(place + sizeof(head) + at, piece, size);
+        sum = AddMore(sum, piece, size);
+    }
+
+    return head.sum == sum;
+}
+
+/* The title asks this before a run is on. In a fight the game asks too, when it throws a suspended fight away, so
+   the run in memory is left as it is. A damaged run is no run: nobody goes on with it (B40). */
+u8 Save_IsValidSuspend(int slot)
+{
+    return Old_IsValidSuspendSave(slot) && RunIsWhole(gSuspendSaveIdOffset);
 }
 
 /* Only at the title: brings back what is ours of the suspended fight, and nothing of the game's. */

@@ -3,10 +3,13 @@
 import struct
 import unittest
 
+from building import BuildFight, BuildTest
 from fighting import Fight
-from keeping import BIG, KINDS, claws, diet, feed, kind_of, mate, tier
-from resting import Page, Rest, all_rows, go_past, go_to, hold, item, pick, rack, set_coins, wait_page
+from keeping import BIG, FORMS, KINDS, BeastFight, claws, diet, feed, kind_of, mate, tier
+from resting import Page, Rest, all_rows, go_past, go_to, hold, item, pick, rack, set_coins, too_long, wait_page
+from test_loot import STEEL_SWORD
 from test_run import RunTest
+from test_twins import MATE, MATES
 
 from game import HOUSES, TITLE, Game, constant, symbol
 
@@ -441,3 +444,78 @@ class Packs(Keeper):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Eating(BeastFight):
+    def said(self, *wanted: str) -> set[str]:
+        found = set()
+        for _ in range(200):
+            found.add(self.game.message)
+            if set(wanted) <= found:
+                break
+            self.game.wait(3)
+        return found
+
+    def test_b63_a_meal_says_what_it_did(self) -> None:
+        game = self.begin(wick=(3, 4), lord=(1, 4), rival=(12, 2))
+        self.beast("wick", "Hound")
+        self.lay("LANCE_SILVER", (4, 4))
+        game.walk("wick", 4, 4)
+        game.choose("Wait")
+        self.assertLessEqual({"FORM_BRUTE", "NEWS_BITES"}, self.said("FORM_BRUTE", "NEWS_BITES"))
+        game.wait(20)
+        game.screenshot("fixes4_ate")
+
+    def test_b63_the_last_weapon_is_not_on_the_menu(self) -> None:
+        self.begin(wick=(3, 4), lord=(2, 4), rival=(12, 2))
+        self.beast("wick", "Hound")
+        self.assertNotIn("Feed", self.commands("lord"))
+        self.game.write(self.game.unit_address("lord") + 30, bytes([STEEL_SWORD, 20, STEEL_SWORD, 20]).ljust(10, b"\0"))
+        self.assertIn("Feed", self.commands("lord"))
+
+
+class Pages(Keeper):
+    def test_b63_giving_says_what_the_food_does(self) -> None:
+        self.hand_out(item("LANCE_SILVER"))
+        seen = go_to(self.game, self.who(self.hound).title())
+        self.assertIn("is gone for good", " ".join(seen.about))
+        self.assertIn("Brute: 3 more damage", " ".join(seen.about))
+        self.assertIn("Claws", " ".join(seen.beside))
+        self.assertIn(" to ", " ".join(seen.beside))
+        self.assertEqual(too_long(self.game), [])
+        self.game.screenshot("fixes4_give")
+
+
+class Team(BuildTest):
+    def test_b63_the_team_page_says_what_they_ate(self) -> None:
+        game = BuildFight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(1, "READY", 1, house="BEASTMASTER")
+        game.wait_for_turn()
+        beast = list(game.units("blue"))[1]
+        game.write(game.place("gRun") + MATES + MATE + 4, bytes([FORMS.index("RUNED"), 0, 0]))
+        game.order("Guide", "Team")
+        wait_page(game, "team")
+        for wanted in ("Runed", "Ate nothing"):
+            seen = wait_page(game)
+            while wanted not in " ".join(seen.beside):
+                before = seen.at
+                game.press("D", 6)
+                seen = wait_page(game)
+                self.assertGreater(seen.at, before, f"nobody has {wanted}, not even {beast}")
+            self.assertEqual(too_long(game), [])
+            game.screenshot(f"fixes4_team_{wanted.split()[-1].lower()}")
+
+    def test_b95_the_page_about_pasts_explains_its_numbers(self) -> None:
+        game = BuildFight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(1, "PAST", 0)
+        seen = wait_page(game)
+        for _ in range(seen.count):
+            seen = wait_page(game)
+            self.assertIn("2 or 3", seen.about[2])
+            self.assertEqual(too_long(game), [])
+            game.press("D", 6)
+        game.screenshot("fixes4_pasts")

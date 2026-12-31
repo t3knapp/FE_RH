@@ -25,6 +25,7 @@
 #include "uimenu.h"
 #include "uiutils.h"
 #include "constants/songs.h"
+#include "popup.h"
 
 #define OURS 16 /* the most there can be, as in fight.h */
 
@@ -655,4 +656,44 @@ void Collector_Musters(struct Muster * muster)
     boss->stats[3] = n[2];
     boss->stats[4] = n[3];
     boss->stats[5] = RESISTANCE(n[3]);
+}
+
+/* ---------------------------------------------------------------- what they show */
+
+static CONST_DATA struct PopupInstruction sPopupGrows[] = {
+    POPUP_SOUND(SONG_5C),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_UNIT_NAME,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_WHITE),
+    POPUP_MSG(MSG_RIVAL_TAKES),
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_BLUE),
+    POPUP_ITEM_NAME,
+    POPUP_SPACE(1),
+    POPUP_ITEM_ICON,
+    POPUP_COLOR(TEXT_COLOR_SYSTEM_GOLD),
+    POPUP_STR("  +"),
+    POPUP_NUM,
+    POPUP_MSG(MSG_COLLECTOR_GROWS),
+    POPUP_END
+};
+
+#define GROWS_FRAMES 120
+
+void Collector_SaysTaken(ProcPtr proc, struct Unit * unit, int item)
+{
+    SetPopupUnit(unit);
+    SetPopupItem(item);
+    SetPopupNumber(Collector_Adds());
+    NewPopup_Simple(sPopupGrows, GROWS_FRAMES, 0, proc);
+}
+
+void Old_BattleGenerateUiStats(struct Unit * unit, s8 slot);
+
+/* The stat screen's numbers. In a fight the same comes with every blow. */
+void Collector_ShowsStrength(struct Unit * unit, s8 slot)
+{
+    Old_BattleGenerateUiStats(unit, slot);
+
+    if (gCollector.unit != 0 && (u8) unit->index == gCollector.unit)
+        gBattleActor.battleAttack += Collector_Adds();
 }

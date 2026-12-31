@@ -1,0 +1,3 @@
+# src/teams_box.c
+
+wrap DrawUnitMapUi Bars_ShowInBox

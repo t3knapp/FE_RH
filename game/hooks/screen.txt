@@ -1,0 +1,4 @@
+# src/screen.c
+
+replace PutSubtitleHelpText Screen_PutHelpLine
+replace DisplayMovementViewTile Screen_PutRange

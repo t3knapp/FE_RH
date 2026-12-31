@@ -2,17 +2,24 @@
 
 import struct
 import unittest
+from collections import defaultdict
 
 from fighting import Fight
 from resting import all_rows, page, pick, say_yes
+from seeing import words
+from test_loot import STEEL_AXE
 
-from game import STEPS, UNIT, constant, symbol
+from game import STEPS, TITLE, UNIT, constant, symbol
+
+JOB = 2  # in struct Spawn
 
 STOPS, BIG = 7, 6
 RECRUIT = 1  # PRIZE_RECRUIT in run.h
 STEEL = {"SWORD": 0x03, "LANCE": 0x16, "AXE": 0x20, "BOW": 0x2E}
 STOP = struct.Struct("<6B2x")  # struct Stop: arena, type, danger, prize, boss, demand
 MATE = 24, 12  # where struct Mate begins in struct Run, and how long it is
+RUN_MEMORY = 0x0203C624  # where everything that is saved with a run begins, as tools/compiler.py has it
+SAVED_RUNS, SAVED_HEAD = (0x0E007400, 0x0E007A00), 12  # its two copies in the save, as src/save.c has them
 ROSTER = {
     *("orsa", "kesh", "wick", "teval", "ystra", "cael", "moth", "sen", "vey", "dunmar", "bram", "corin"),
     *("berrin", "mirel", "idris", "nettle", "sabra", "rook", "tully", "quill", "vesper", "marrek", "ash", "lark"),
@@ -565,10 +572,22 @@ class SwitchingOff(RunTest):
         self.wait_for("ROAD")
         self.assertEqual(self.won, 1)
 
+    def test_b40_a_damaged_run_is_not_offered(self) -> None:
+        """One byte of the saved run is wrong, in both copies. Nobody goes on with that: Start begins a new run."""
+        game = self.begin(seed=9, step="SHOP", won=2)
+        self.wait_for("SHOP")
+        coins = game.place("gRun") - RUN_MEMORY + 12
+        for copy in SAVED_RUNS:
+            at = copy + SAVED_HEAD + coins
+            game.write(at, bytes([game.read(at, 1)[0] ^ 0xFF]))
+        self.switch_off()
+        self.wait_for("HOUSE")
+        self.assertEqual(self.won, 0)
+
 
 class Placing(RunTest):
     def test_the_arena_fades_in_whole(self) -> None:
-        """As test_join1 asks of the first fight: nobody and no roar over black."""
+        """As test_whole_fight asks of the first fight: nobody and no roar over black."""
         from PIL import Image
 
         self.begin(step="READY")
@@ -698,3 +717,192 @@ class Demand(RunTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Roads(RunTest):
+    def deals(self, won: int = 0) -> list[tuple[list[int], list[int]]]:
+        """Arenas and dangers of many runs' circuits"""
+        found = []
+        game = self.begin(1, "ROAD", won)
+        self.wait_for("ROAD")
+        room = 0x0203FE00
+        for seed in range(1, 41):
+            game.write(game.place("gRun"), struct.pack("<I", seed))
+            stops = []
+            for place in range(7):
+                game.call("Road_StopAt", room, won // 3 + 1, place)
+                stops.append(game.read(room, 6))
+            found.append(([s[0] for s in stops], [s[2] for s in stops]))
+        game.close()
+        return found
+
+    def test_b4_no_two_fights_to_choose_from_are_in_one_arena(self) -> None:
+        for won in (0, 3):
+            for arenas, _ in self.deals(won):
+                self.assertEqual(len(set(arenas[:3])), 3)
+                self.assertEqual(len(set(arenas[3:6])), 3)
+                for a in range(3):
+                    for b in range(3, 6):
+                        if a + b != 5:
+                            self.assertNotEqual(arenas[a], arenas[b])
+
+    def test_b54_the_first_round_can_be_dangerous_but_never_bloody(self) -> None:
+        first = [dangers[:3] for _, dangers in self.deals()]
+        self.assertTrue(any(2 in dangers for dangers in first))
+        self.assertFalse(any(3 in dangers for dangers in first))
+        self.assertTrue(all(1 in dangers for dangers in first), "there is always an easier one")
+
+    def musters(self, bout: int, places: range) -> list[tuple[int, list[tuple[int, int, int]]]]:
+        """The danger and every rival but the captain, many runs over: health, and the team's type and their class"""
+        found = []
+        game = self.begin(1, "ROAD", bout - 1)
+        self.wait_for("ROAD")
+        room = 0x0203FE00
+        for seed in range(1, 41):
+            game.write(game.place("gRun"), struct.pack("<I", seed))
+            for place in places:
+                game.call("Road_Muster", room, bout, place)
+                data = game.read(room, 12 + 7 * 16)  # struct Muster
+                rivals = [data[12 + i * 16 :] for i in range(1, data[2])]
+                found.append((data[6], [(rival[6], data[5], rival[JOB]) for rival in rivals]))
+        game.close()
+        return found
+
+    def test_b54_everyone_in_a_blood_bout_is_stronger(self) -> None:
+        dealt = self.musters(2, range(3, 6))
+        health = defaultdict(list)
+        for danger, rivals in dealt:
+            for much, *kind in rivals:
+                if 1 <= kind[0] <= 6:  # the types that are only made by the tables, whatever the danger
+                    health[danger, *kind].append(much)
+        mean = {who: sum(found) / len(found) for who, found in health.items()}
+        for danger, least, most in ((3, 1.08, 1.25), (2, 0.95, 1.05)):  # danger 2 is one more of the same
+            times = [mean[who] / mean[1, *who[1:]] for who in mean if who[0] == danger and (1, *who[1:]) in mean]
+            self.assertGreater(len(times), 4)
+            self.assertTrue(least < sum(times) / len(times) < most, (danger, times))
+
+    def test_b74_the_collectors_team_is_a_little_softer(self) -> None:
+        """They had 45 health on average when the circuit was played. docs/devtools/CIRCUIT_1_REAL.md has the rest."""
+        team = [rival[0] for _, rivals in self.musters(3, range(6, 7)) for rival in rivals]
+        self.assertLess(sum(team) / len(team), 43)
+
+    def test_nobody_is_called_rival(self) -> None:
+        self.begin()
+        number = int.from_bytes(
+            self.game.read(symbol("gCharacterData") + (constant("PID_RIVAL") - 1) * 52, 2), "little"
+        )
+        self.assertNotEqual(self.name(number), "Rival")
+
+    def name(self, message: int) -> str:
+        self.game.call("Words_Get", message)
+        return words(self.game)
+
+
+class Around(RunTest):
+    def test_b3_the_last_words_say_what_a_win_paid(self) -> None:
+        game = self.begin(step="ROAD")
+        self.to_fight()
+        before = self.coins()
+        game.write(game.place("gCrowd"), b"\n")
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+        game.act("lord", game.unit("lord").at)
+        game.wait(60)
+        self.assertEqual(game.message, "BOUT_WON")
+        game.wait(120)  # until all of it is written
+        game.screenshot("fixes2_pay")
+        paid = self.coins() - before
+        roar = game.read(game.place("gCrowd"), 1)[0]
+        self.assertGreater(paid, 3)
+        self.assertEqual(words(game), f"The bout is yours. Purse 3, roar {roar}: {paid} coins.")
+
+    def coins(self) -> int:
+        return struct.unpack_from("<H", self.run_bytes(), 12)[0]
+
+    def summary(self) -> tuple[str, list[str], list[str]]:
+        for _ in range(60):
+            seen = page(self.game)
+            if seen:
+                return seen.title, seen.rows, seen.about
+            self.game.press("A", 10)
+        raise AssertionError("the run ended without a word")
+
+    def test_b11_a_lost_run_ends_with_a_summary(self) -> None:
+        game = self.begin(step="ROAD", won=1)
+        self.to_fight()
+        for who in ("lord", "orsa"):
+            game.write(game.unit_address(who) + 12, b"\5\0\0\0")
+        game.act("kesh", game.unit("kesh").at)
+        title, rows, about = self.summary()
+        game.wait(90)
+        game.screenshot("fixes2_run_lost")
+        self.assertIn("ends", title)
+        self.assertEqual([("Fell" in row) for row in rows], [True, True, False])
+        self.assertIn("Kesh", rows[2])
+        self.assertIn("Bouts won: 1 of 9", about[0])
+        self.leave_for_the_title()
+
+    def leave_for_the_title(self) -> None:
+        for _ in range(3):  # who enters the hall comes on a page of its own
+            if page(self.game):
+                self.game.press("A", 120)
+        self.game.wait(400)
+        self.game.leave_title()
+        self.wait_for("HOUSE")
+        self.assertEqual(self.won, 0)
+
+    def test_b2_and_so_does_a_won_one(self) -> None:
+        game = self.begin(step="ROAD", won=8)
+        self.to_fight()
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * UNIT + 12, b"\5\0\0\0")
+        game.act("lord", game.unit("lord").at)
+        title, rows, about = self.summary()
+        game.wait(20)
+        game.screenshot("fixes2_run_won")
+        self.assertIn("free", title)
+        self.assertFalse(any("Fell" in row for row in rows))
+        self.assertIn("Bouts won: 9 of 9", about[0])
+        self.leave_for_the_title()
+
+    def test_b1_back_from_the_fighters_to_the_weapon(self) -> None:
+        game = self.begin()
+        self.wait_for("HOUSE")
+        for step in ("NOBLE", "WEAPON", "PAST", "FIGHTERS"):
+            game.press("A", 5)
+            self.wait_for(step)
+        for step in ("PAST", "WEAPON", "NOBLE", "HOUSE"):
+            game.press("B", 5)
+            self.wait_for(step)
+        self.assertEqual(self.team(), [])
+        game.press("A", 5)
+        self.wait_for("NOBLE")
+        game.press("A", 5)
+        self.wait_for("WEAPON")
+        pick(game, "Steel Axe")
+        self.wait_for("PAST")
+        self.assertEqual(self.team(), ["lord"])
+        self.assertEqual([item for item, _ in game.unit("lord").items], [STEEL_AXE])
+
+
+class FirstRoads(RunTest):
+    def road_of(self, seed: int, won: int, house: str = "") -> Road:
+        self.game = game = Fight()
+        game.wait(TITLE)
+        game.start_run(seed, "ROAD", won, house=house)
+        self.wait_for("ROAD")
+        road = self.road()
+        game.close()
+        return road
+
+    def test_b4_a_run_begins_in_an_arena_that_is_easy_to_read(self) -> None:
+        hard = {constant("ARENA_LIONS_CHAIN"), constant("ARENA_SINKING_FLOOR")}
+        for seed in range(1, 9):
+            self.assertFalse(hard & set(self.road_of(seed, 0).arenas[:3]), seed)
+        self.assertTrue(any(hard & set(self.road_of(seed, 3).arenas[:3]) for seed in range(1, 6)))
+
+    def test_b100_no_blood_for_the_crowdpleaser_in_the_first_circuit(self) -> None:
+        for won, blood in ((0, 0), (3, 1)):
+            for seed in (1, 2, 3):
+                road = self.road_of(seed, won, "CROWDPLEASER")
+                self.assertEqual(road.dangers[:6].count(3), blood)

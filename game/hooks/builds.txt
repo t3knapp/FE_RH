@@ -1,2 +1,3 @@
-# What only shows once the pieces of wave 4 are in one game
+# src/builds.c
+
 listen fallen News_Show 80 # who is out of the bout, before the next turn begins

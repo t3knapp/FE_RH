@@ -4,7 +4,9 @@ import struct
 import unittest
 from typing import cast
 
+from building import PASTS
 from fighting import Fight
+from test_classes import Powers
 
 from game import DEAD, MOVED, names, symbol
 
@@ -522,3 +524,59 @@ class Encore(Crowd):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Roar(Powers):
+    def crowded(self, health: int = 1) -> Fight:
+        """Wick's next critical that downs someone pays for being both, for a Hero, a Show-Off and two firsts."""
+        game = self.begin(wick=(3, 4), moth=(12, 1), rival=(4, 4), rival_blade=(12, 6))
+        self.make("wick", "Blade", "Hero", weapon="PEACOCK_SWORD")
+        game.write(game.place("gPasts") + 1, bytes([1 << (PASTS.index("PERFORMER") - 1)] * 2))
+        game.set("rival", health=health)
+        self.roar = 1
+        return game
+
+    def test_b7_one_attack_gives_4_at_most(self) -> None:
+        game = self.crowded()
+        game.attack("wick", (3, 4), "rival", "hit crit")
+        self.assertEqual(self.roar, 5)
+
+    def test_b7_the_next_attack_starts_from_nothing(self) -> None:
+        game = self.crowded()
+        game.set("rival_blade", health=1)
+        game.attack("wick", (3, 4), "rival", "hit crit")
+        self.make("moth", "Blade")
+        game.stand("moth", (12, 5))
+        game.attack("moth", (12, 5), "rival_blade", "hit crit")
+        self.assertGreaterEqual(self.roar, 7)
+
+    def test_b7_a_trap_after_an_attack_still_pays_when_switched_off_between(self) -> None:
+        """What one attack may pay ends with it, and nothing of it is left after power comes back."""
+        for off in (False, True):
+            with self.subTest(off):
+                game = self.crowded()
+                game.attack("wick", (3, 4), "rival", "hit crit")
+                if off:
+                    game.power_cycle()
+                    game.leave_title()
+                    game.wait_for_turn()
+                before = self.roar
+                game.call("Crowd_Cheer", 1)
+                self.assertEqual(self.roar, before + 1)
+
+    def test_b7_your_thumb_comes_on_top(self) -> None:
+        game = self.crowded()
+        game.stand("rival", (12, 3))
+        game.is_captain("rival", True)
+        game.stand("rival", (4, 4))
+        game.aim("wick", (3, 4), "rival")
+        game.dice("hit crit")
+        game.press("A", 30)
+        for _ in range(60):
+            if game.find_proc("sProc_Menu"):
+                break
+            game.wait(10)
+        self.assertEqual(self.roar, 5)
+        game.choose("Finish them")
+        game.settle()
+        self.assertEqual(self.roar, 7)

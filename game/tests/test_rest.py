@@ -7,7 +7,7 @@ import unittest
 from fighting import Fight
 from resting import Rest, all_rows, coins, go_to, hold, pick, rack, wait_page, wait_past
 
-from game import STEPS, TITLE, UNIT, Unit, constant, symbol
+from game import CHARACTER, STEPS, TITLE, UNIT, Game, Unit, constant, symbol
 
 STEEL_SWORD, STEEL_AXE = 0x03, 0x20
 VULNERARY = 0x6C
@@ -402,3 +402,34 @@ class Vulnerary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Recruits(Resting):
+    def test_b70_three_who_differ(self) -> None:
+        """While the roster has enough classes left."""
+        for seed in range(1, 13):
+            game = self.rest("REST", seed=seed)
+            pick(game, "Recruit")
+            seen = wait_page(game, "Who joins")
+            jobs = [row.split(maxsplit=1)[1] for row in seen.rows[:3]]  # "Orsa Blade": who, and what they are
+            with self.subTest(seed=seed, rows=seen.rows):
+                self.assertEqual(len(set(jobs)), 3)
+            game.close()
+
+    def job_of(self, game: Game, person: int) -> int:
+        """The class they start as"""
+        return game.read(symbol("gCharacterData") + (person - 1) * CHARACTER + 5, 1)[0]
+
+    def test_b70_whoever_joined_still_has_a_name(self) -> None:
+        game = self.rest("REST")
+        pick(game, "Recruit")
+        name = wait_page(game, "Who joins").rows[0].split()[0]
+        game.press("A", 6)
+        seen = wait_page(game, "Who joins")
+        self.assertIn(name, seen.rows[0])
+        self.assertIn("joined", seen.rows[0])
+        game.screenshot("fixes2_joined")
+        go_to(game, name)
+        game.press("A", 6)
+        wait_page(game, "Who joins")
+        self.assertEqual(game.read(game.place("gRun") + 8, 1)[0], 4, "only once")

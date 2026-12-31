@@ -123,3 +123,9 @@ Spark on their weapon.
 # Put together from the lines above
 ## ABOUT_TROUBLES
 Nothing.
+
+# Tricks
+## ENCHANTED
+ strikes twice with 
+## TRAP_ENCHANTED
+The trap now holds 

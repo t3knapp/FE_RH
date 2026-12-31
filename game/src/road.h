@@ -43,6 +43,9 @@ enum
     DEMAND_ALL_BLOOD,   /* everyone still standing has hurt someone */
 };
 
+/* The one of the bout that is on. demand.c */
+int Demand_Now(void);
+
 /* What the road calls things */
 struct RoadWords
 {

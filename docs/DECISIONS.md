@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - Files are named for what they hold
+
+- **Decided:** to do the save fix and the tidy-up of [the code review](reviews/code-review-1.1.md) before the playtest of 1.1
+- **How:** a fix goes into the file of the thing it fixes, and its test into that thing's test file. What another file calls is declared once, in a header. Both rules are in `game/README.md`
+- **Why:** `fixes2.c` to `fixes5.c` and `join1.c`, `join4.c` said when their code was written, not what it does. 23 copied prototypes could go stale, and two already differed from their function
+- **Rejected:** leaving the old files and only adding no new ones. The old names would stay the place to look, and to add to
+
 ## 2026-12-31 - The picked figures in battle
 
 - **Decided:** each picture. Also for the classes that the original draws only as a man or only as a woman: a Crusher, Spear, Rogue, Berserker and Warrior who is a woman, a Valkyrie who is a man, and the noble with a sword as a man. Those are worn from the start and by rivals too, in red. A woman who is a Necromancer keeps the original's figure (B130, B131, B133)

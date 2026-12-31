@@ -1,71 +1,14 @@
-/* What the playtest of a whole run found: what a charge, the light and Memory
-   Lane do next, who lends whom a power, and what a beast has eaten. The other parts are where they belong: twins.c,
-   power_strikes.c, rivals.c, road.c, beast_meals.c, gear_hands.c, guide.c and crowdpleaser_words.c. */
+/* The stat screen: what no rule of ours asks for is left out, and in its place stands what a beast has eaten, or
+   what the Standard Bearer lends. */
 
-#include "beasts.h"
-#include "bosses.h"
-#include "classes.h"
-#include "floor.h"
 #include "houses.h"
-#include "loot.h"
-#include "moving.h"
+#include "beasts.h"
+#include "classes.h"
 #include "powers.h"
-#include "bm.h"
-#include "bmmap.h"
 #include "fontgrp.h"
 #include "hardware.h"
-#include "menu_def.h"
 #include "statscreen.h"
-#include "uiselecttarget.h"
-
-/* ---------------------------------------------------------------- what comes next, on the sand */
-
-extern struct ProcCmd CONST_DATA gProcScr_TargetSelection[];
-
-/* The rivals behind the one that a legendary Great Knight points at */
-static void MarkCharge(void)
-{
-    struct SelectTargetProc * proc = Proc_Find(gProcScr_TargetSelection);
-    struct Unit * to;
-    int i, dx, dy;
-
-    if (proc == NULL || proc->currentTarget == NULL || proc->selectRoutines != &gSelectInfo_Attack
-        || !Power_IsLegend(gActiveUnit, JOB_GREAT_KNIGHT))
-        return;
-
-    to = GetUnit(proc->currentTarget->uid);
-
-    if (to == NULL)
-        return;
-
-    dx = to->xPos - gActiveUnit->xPos;
-    dy = to->yPos - gActiveUnit->yPos;
-
-    if (ABS(dx) + ABS(dy) != 1)
-        return;
-
-    for (i = 1; i <= CHARGE_TILES; i++)
-    {
-        int x = to->xPos + i * dx;
-        int y = to->yPos + i * dy;
-
-        if (x >= 0 && y >= 0 && x < gBmMapSize.x && y < gBmMapSize.y && gBmMapUnit[y][x] != 0
-            && UNIT_FACTION(GetUnit(gBmMapUnit[y][x])) == FACTION_RED)
-            Mark_Put(x, y);
-    }
-}
-
-void Fixes4_PutMarks(void)
-{
-    int left, top, right, bottom;
-
-    MarkCharge();
-
-    if (gPlaySt.faction == FACTION_BLUE && (Light_Next(&left, &top, &right, &bottom) || Memory_Next(&left, &top, &right, &bottom)))
-        Frame_Put(left, top, right, bottom);
-}
-
-/* ---------------------------------------------------------------- the stat screen */
+#include "uiutils.h"
 
 /* Where luck, build and aid were in the original. sPlaces has room for the widest names in the first two. */
 #define COLUMN 9
@@ -128,4 +71,22 @@ void Stats_PutOurs(struct Unit * unit)
         Stats_PutBelly(Team_Mate(unit));
     else
         Stats_PutLent(unit);
+}
+
+void Old_DisplayPage0(void);
+
+/* What no rule of ours asks for is not shown: luck, build, aid, who is carried, affinity. */
+void Stats_LeaveOut(void)
+{
+    static CONST_DATA u8 rows[][2] = { { 1, 7 }, { 9, 3 }, { 9, 5 }, { 9, 7 }, { 9, 9 } }; /* left and top, in tiles */
+    int i, x, y;
+
+    Old_DisplayPage0();
+
+    for (i = 0; i < ARRAY_COUNT(rows); i++)
+        for (y = rows[i][1]; y < rows[i][1] + 2; y++)
+            for (x = rows[i][0]; x < rows[i][0] + 8; x++)
+                gUiTmScratchA[TILEMAP_INDEX(x, y)] = gUiTmScratchC[TILEMAP_INDEX(x, y)] = 0;
+
+    Stats_PutOurs(gStatScreen.unit);
 }

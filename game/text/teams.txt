@@ -53,3 +53,6 @@ The beasts turn on everyone!
 
 ## ROAD_COMMA
 , 
+
+## GIANT_BEGINS
+ has three health bars!

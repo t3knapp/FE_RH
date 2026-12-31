@@ -110,3 +110,20 @@ It's the Fire Lanes now!
 
 ## FLOOR_SINKS
 It's the Sinking Floor now!
+
+# Under the menu before a bout, one line each, like the stages' in bosses.txt
+## RULE_COLONNADE
+Push a pillar onto a rival.
+## RULE_TROPHY_HALL
+Smash a full case beside you.
+# In the small box about a tile, seven letters
+## GROUND_LIGHT_NEXT
+Next
+## LIGHT_PAYS_US
+You held the light: 1 roar!
+## LIGHT_PAYS_THEM
+They held the light: 1 roar!
+## LIGHT_PAYS_NOT
+The light pays who attacked.
+## TWIN_DOWN_LATE
+ is down for your whole next turn.

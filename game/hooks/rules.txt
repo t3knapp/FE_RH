@@ -18,3 +18,7 @@ moment marks # the marks over everyone are drawn, once a frame
 wrap PutUnitSpriteIconsOam Rules_PutMarks
 wrap BattleForecast_Init Rules_ForecastStarts
 wrap BattleForecast_LoopDisplay Rules_ForecastShows
+
+# Levels come from winning a bout, never from a staff or a deed (B20)
+replace BattleApplyItemExpGains Rules_NoLessons
+replace BattleApplyMiscActionExpGains Rules_NoLessons

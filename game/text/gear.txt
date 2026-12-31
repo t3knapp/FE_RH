@@ -67,3 +67,10 @@ Rack is full. It is lost!
 Hands and rack
 ## SORT_RACK
 On the rack
+
+## GIVE_GONE
+ is gone for good.
+## GIVE_CLAWS
+Claws 
+## GIVE_CLAWS_TO
+ to 

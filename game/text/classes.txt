@@ -311,3 +311,18 @@ they can't walk.
 ## HELP_CARRY_SPARK
 The first hit this turn sends a
 spark on to another nearby.
+
+# Powers that are smaller as a second class
+## POWER_SWORDMASTER_SMALL
+15 more chance of a critical.
+## POWER_ASSASSIN_SMALL_B
+once a fight.
+## POWER_PALADIN_SMALL_B
+half their distance.
+## POWER_NECROMANCER_SMALL_A
+Once a fight, a downed rival right
+## POWER_NECROMANCER_SMALL_B
+beside them gets up to help you.
+# With a Grave Candle
+## GETS_UP_WHOLE
+ gets up, whole again!

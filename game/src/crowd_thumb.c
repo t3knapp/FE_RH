@@ -1,7 +1,7 @@
 /* The large thumb: the crowd's over its words, and the player's own beside a kneeling captain (loot_captain.c). */
 
 #include "crowd_look.h"
-#include "fixes5.h"
+#include "room.h"
 #include "ctc.h"
 #include "hardware.h"
 #include "pictures.h"

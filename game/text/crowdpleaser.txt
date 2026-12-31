@@ -312,3 +312,21 @@ last roar costs nothing.
 ## BAR_QUARTERS_COT_ABOUT
 No use to you. Nobody in this
 house has wounds of their own.
+
+# What the Crowdpleaser's house says in place of health. The list is in src/crowdpleaser_words.c
+## BAR_STAFF_HEAL
+Guards against
+the next hit.
+## BAR_STAFF_MEND
+Guards against
+the next hit.
+## BAR_STAFF_FAR
+Guards against the
+next hit, from afar.
+## BAR_QUIRK_DUNMAR
+Fought here before. No gain here.
+## BAR_HELP_DUNMAR
+Won their freedom once.
+Came back.
+## BAR_RULE_AXE_GARM
+Tougher. 1 speed, 1 def, 1 res.

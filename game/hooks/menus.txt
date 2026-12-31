@@ -1,16 +1,9 @@
-# What the first playtest found.
+# src/menus.c
 
-# options.c
-wrap SetGameOption Options_Set
-
-# menus.c
+# The original's commands that have no place here, and ours on empty ground
 replace RescueUsability Menus_NotOurs
 replace SupplyUsability Menus_NotOurs
 replace ItemSubMenu_IsTradeAvailable Menus_NotOurs
 replace ItemSubMenu_IsDiscardAvailable Menus_Discard
 replace MapMenu_SuspendCommand Menus_Suspend
 map_command gGiveUpCommand 5
-
-# screen.c
-replace PutSubtitleHelpText Screen_PutHelpLine
-replace DisplayMovementViewTile Screen_PutRange

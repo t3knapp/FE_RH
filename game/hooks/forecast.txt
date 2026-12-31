@@ -1,0 +1,4 @@
+# src/forecast.c
+
+replace PutBattleForecastMultipliers Forecast_PutTimes
+replace PutBattleForecastUnitName Forecast_PutName

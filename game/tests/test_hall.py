@@ -602,3 +602,19 @@ class ThePage(Unlocks):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LastPage(Winners):
+    def test_b33_a_hasty_press_does_not_close_what_became_of_everyone(self) -> None:
+        fight = self.last_bout()
+        self.finish(fight)
+        for _ in range(60):
+            if fight.find_proc("sProc_Page"):
+                break
+            fight.press("A", 4)
+        for _ in range(6):  # on black, while it fades in, and just after
+            fight.press("A", 4)
+        self.assertIn("free", wait_page(fight).title)
+        fight.press("A", 20)
+        seen = page(fight)
+        self.assertFalse(seen and "free" in seen.title)
