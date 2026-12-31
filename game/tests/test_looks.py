@@ -11,7 +11,8 @@ import zipfile
 from building import person_of
 from resting import go_to, pick, wait_page, wait_past
 from test_classes import CLASSES, Powers, job
-from test_run import RunTest
+from test_run import BIG, RunTest
+from test_teams import MUSTER, RIVALS, SAID, RoadTest
 
 from game import CHARACTER, HERE, constant, names, symbol
 
@@ -221,3 +222,40 @@ class NobleFigure(RunTest):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoadFigures(RoadTest):
+    """Whoever waits on the road is a man or a woman there too"""
+
+    def icon_of(self, slot: int) -> int:
+        return self.game.read(symbol("gClassData") + (slot - 1) * 84 + 6, 1)[0]
+
+    def drawn(self, job_: str) -> tuple[bool, bool]:
+        """Whether the road shows this class as a man, and as a woman"""
+        self.game.call("ResetUnitSprites")
+        self.game.wait(3)
+        slots = self.game.read(symbol("gUnitSpriteSlots"), 128)
+        return slots[self.icon_of(job(job_))] != 0xFF, slots[self.icon_of(job(job_) + 1)] != 0xFF
+
+    def test_b130_the_old_champion(self) -> None:
+        game, road = self.game, self.game.place("gRoadMap")
+        game.write(road + 4 + BIG * 8 + 4, b"\5")  # BOSS_OLD_CHAMPION
+        for who, seen in (("hild", (False, True)), ("enzo", (True, False))):
+            for here in (0, BIG):  # on the way, and in the row below as well
+                with self.subTest(who, here=here):
+                    game.write(game.place("gChampion"), bytes([person_of(who), job("Swordmaster")]))
+                    game.write(road, bytes([here]))
+                    count = 1 if here else 0
+                    game.write(road + MUSTER + 2, bytes([count]))
+                    rival = road + MUSTER + RIVALS
+                    game.write(rival + 1, bytes([constant("PID_OLD_CHAMPION"), job("Swordmaster")]))
+                    self.assertEqual(self.drawn("Swordmaster"), seen)
+
+    def test_b130_a_captain(self) -> None:
+        game, muster = self.game, self.game.place("gRoadMap") + MUSTER
+        for who, seen in (("hild", (False, True)), ("enzo", (True, False))):
+            with self.subTest(who):
+                game.write(muster + 2, b"\1")
+                game.write(muster + RIVALS + 1, bytes([constant("PID_CAPTAIN"), job("Swordmaster")]))
+                game.write(muster + SAID, bytes([person_of(who) - person_of("enzo")]))
+                self.assertEqual(self.drawn("Swordmaster"), seen)

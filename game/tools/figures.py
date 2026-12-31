@@ -20,11 +20,8 @@ import tables
 from compiler import Symbol
 from rom import Rom, lz77_store
 
-ICONS, MOST_ICONS, ICON = (
-    107,
-    128,
-    8,
-)  # standing pictures in the game's table, as many as it can count, and bytes for each
+ICONS, MOST_ICONS = 107, 128  # standing pictures in the game's table, and as many as it can count
+ICON = 8  # bytes for each
 ICON_CODE = (0x08026600, 0x08028200)  # the only code that reads that table
 CODE_ICONS = {0, 0x58, 0x59, 0x5A, 0x5B, 0x66}  # the ones that code asks for by number
 CLASS_ICON = 6  # where a class says which is its own

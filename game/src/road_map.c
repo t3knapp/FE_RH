@@ -324,10 +324,18 @@ static int WhoIs(const struct Muster * muster, int i)
 {
     int person = muster->rivals[i].person;
 
+    if (person == PID_OLD_CHAMPION)
+        return gChampion.person;
+
     if (muster->hero != 0 && person == PID_CAPTAIN)
         return gRecord.hall[muster->hero - 1].as.person;
 
     return person == PID_CAPTAIN ? PID_ENZO + muster->name : person == PID_CAPTAIN_TWO ? PID_ENZO + muster->second : person;
+}
+
+static int WithTheirFigure(int job, int person)
+{
+    return job | (Look_IsWoman(person) ? A_WOMAN : 0);
 }
 
 /* About 90 sprites. The game has room for 128 and hangs past that, so only once a frame. */
@@ -344,7 +352,7 @@ static void Road_Show(void)
 
         if (i != STOP_BIG || !sBoxIsHis) /* behind his head, and would stick out of it */
             PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
-                stop->boss == BOSS_OLD_CHAMPION ? gChampion.job : stop->boss ? sBossLooks[stop->boss]
+                stop->boss == BOSS_OLD_CHAMPION ? WithTheirFigure(gChampion.job, gChampion.person) : stop->boss ? sBossLooks[stop->boss]
                 : sLooks[stop->type]);
 
         for (j = 0; j < stop->danger && stop->type != TEAM_BOSS; j++)
@@ -357,7 +365,7 @@ static void Road_Show(void)
 
     for (i = 0; i < muster->count && !sBoxIsHis; i++)
         PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS | OAM2_LAYER(1),
-            muster->rivals[i].job | (Look_IsWoman(WhoIs(muster, i)) ? A_WOMAN : 0));
+            WithTheirFigure(muster->rivals[i].job, WhoIs(muster, i)));
 
     PutLaurels();
     SyncUnitSpriteSheet();
