@@ -1,10 +1,11 @@
-"""Classes picked at levels 3, 6 and 9, in the real game: B22, B23, B24, B57 and B60, and recruits who have picked."""
+"""Classes picked at levels 3 and 6, and the legend after the second boss, in the real game: B22, B23, B24, B57 and
+B60, and recruits who have picked."""
 
 import json
 import unittest
 from pathlib import Path
 
-from resting import Page, Rest, all_rows, page, pick, wait_page
+from resting import Page, Rest, all_rows, page, pick, too_long, wait_page
 
 from game import STEPS, constant, symbol
 
@@ -16,6 +17,7 @@ NUMBERS = ("hp", "pow", "skl", "spd", "def", "res")
 LEVEL, EXP, RANKS = 8, 9, 0x28
 MATES, MATE = 24, 12  # in struct Run
 EPITHETS, START, SECOND, LEGEND = 2, 8, 9, 10  # in struct Mate
+LEGEND_MADE = 22  # in struct Run
 PLACES = {"lord": 0, "orsa": 1, "kesh": 2}
 
 
@@ -143,29 +145,107 @@ class SecondClass(Growing):
 
 
 class Legends(Growing):
-    def ready(self, epithets: int) -> Rest:
-        game = self.rest()
-        self.make(game, "kesh", 9, "Blade", "Hero", "Assassin")
-        for i in range(epithets):
-            self.mate(game, "kesh", EPITHETS + i, i + 1)
+    """One a run, whom the player picks after the second boss"""
+
+    def after(self, won: int = 6, step: str = "LEVEL", picks: tuple[str, str] = ("Hero", "Assassin")) -> Rest:
+        """A team with both classes, on the page about levels"""
+        game = self.rest(step, won=won)
+        for who, start in (("lord", "Blade"), ("orsa", "Blade"), ("kesh", "Blade")):
+            self.make(game, who, 7, start, *picks)
         return game
 
-    def test_b57_a_champion_with_two_epithets_picks_which_power_is_a_legends(self) -> None:
-        for wanted in ("Hero", "Assassin"):
-            with self.subTest(wanted):
-                game = self.ready(epithets=2)
-                before = self.numbers(game, "kesh")
-                seen = self.next_day(game)
-                self.assertIn("legend", seen.title)
+    def test_b57_the_player_picks_who_and_then_which_power(self) -> None:
+        for who, wanted in (("kesh", "Hero"), ("lord", "Assassin")):
+            with self.subTest(who=who, power=wanted):
+                game = self.after()
+                before = self.numbers(game, who)
+                game.press("A", 40)
+                seen = wait_page(game, "legend")
+                self.assertEqual(seen.title, "Make one a legend")
+                self.assertEqual(seen.count, 3)
+                self.assertEqual(too_long(game), [])
+                pick(game, "Noble" if who == "lord" else who.capitalize())
+                seen = wait_page(game, "Which power")
                 self.assertEqual([row.strip() for row in seen.rows], ["Legendary Hero", "Legendary Assassin"])
+                self.assertEqual(too_long(game), [])
                 pick(game, wanted)
                 wait_page(game, "Before")
-                self.assertEqual(self.mate(game, "kesh", LEGEND), job(wanted))
+                self.assertEqual(self.mate(game, who, LEGEND), job(wanted))
                 gain = [LIBRARY["gain9"][n] for n in NUMBERS]
-                self.assertEqual(self.numbers(game, "kesh"), [b + g for b, g in zip(before, gain, strict=True)])
+                self.assertEqual(self.numbers(game, who), [b + g for b, g in zip(before, gain, strict=True)])
+                game.press("A", 40)
+                self.assertNotIn("legend", wait_page(game).title, "only one")
 
-    def test_b57_without_two_epithets_they_stay_a_champion(self) -> None:
-        self.assertNotIn("legend", self.next_day(self.ready(epithets=1)).title)
+    def test_b57_the_second_question_leads_back_to_the_first(self) -> None:
+        game = self.after()
+        game.press("A", 40)
+        wait_page(game, "Make one")
+        pick(game, "Orsa")
+        wait_page(game, "Which power")
+        game.press("B", 20)
+        wait_page(game, "Make one")
+        game.press("B", 20)
+        wait_page(game, "Make one")
+        self.assertEqual([self.mate(game, who, LEGEND) for who in PLACES], [0, 0, 0])
+        pick(game, "Kesh")
+        wait_page(game, "Which power")
+        pick(game, "Hero")
+        wait_page(game, "Before")
+        self.assertEqual([self.mate(game, who, LEGEND) for who in PLACES], [0, 0, job("Hero")])
+
+    def test_b57_switching_off_on_either_question_brings_it_back(self) -> None:
+        game = self.after()
+        game.press("A", 40)
+        for title in ("Make one", "Which power"):
+            wait_page(game, "Make one")
+            if title == "Which power":
+                pick(game, "Kesh")
+                wait_page(game, title)
+            game.power_cycle()
+            game.leave_title()
+        wait_page(game, "Make one")
+
+    def test_b57_no_one_takes_a_legends_place(self) -> None:
+        game = self.after(step="REST")
+        self.next_day_is_legend(game)
+        pick(game, "Kesh")
+        wait_page(game, "Which power")
+        pick(game, "Hero")
+        wait_page(game, "Before")
+        self.mate(game, "kesh", LEGEND, 0)  # as if somebody else were in their place
+        game.power_cycle()
+        game.leave_title()
+        self.assertNotIn("legend", wait_page(game).title)
+
+    def next_day_is_legend(self, game: Rest) -> None:
+        self.assertEqual(self.next_day(game).title, "Make one a legend")
+
+    def test_b57_neither_level_9_nor_two_epithets_bring_one_sooner(self) -> None:
+        game = self.after(won=5, step="REST")
+        self.make(game, "kesh", 9, "Blade", "Hero", "Assassin")
+        self.mate(game, "kesh", EPITHETS, 1)
+        self.mate(game, "kesh", EPITHETS + 1, 2)
+        self.assertNotIn("legend", self.next_day(game).title)
+
+    def test_b57_whoever_still_has_a_class_to_pick_does_that_first(self) -> None:
+        game = self.after()
+        self.make(game, "orsa", 7, "Blade", "Hero")
+        game.press("A", 40)
+        self.assertIn("second", wait_page(game).title)
+        pick(game, "Assassin")
+        wait_page(game, "Before")
+        game.press("A", 40)
+        self.assertEqual(wait_page(game).title, "Make one a legend")
+
+    def test_b24_the_team_page_says_when_the_legend_comes(self) -> None:
+        for won, says in ((4, "After the second boss, one legend:"), (7, "The one legend is chosen.")):
+            with self.subTest(won):
+                game = self.after(won=won, step="REST")
+                game.write(game.place("gRun") + LEGEND_MADE, bytes([won > 6]))
+                game.press("S", 20)
+                seen = wait_page(game, "Your team")
+                self.assertEqual(seen.about[0], says)
+                self.assertEqual(too_long(game), [])
 
 
 class BeforeAndAfter(Growing):

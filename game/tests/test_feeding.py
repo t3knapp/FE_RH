@@ -1,5 +1,6 @@
 """The Beastmaster between fights: the pack, meals, forms, recruits and rewards. B1, B63, B64, B65, B96."""
 
+import struct
 import unittest
 
 from fighting import Fight
@@ -7,7 +8,7 @@ from keeping import BIG, KINDS, claws, diet, feed, kind_of, mate, tier
 from resting import Page, Rest, all_rows, go_to, hold, item, pick, rack, set_coins, wait_page
 from test_run import RunTest
 
-from game import HOUSES, TITLE, Game, constant
+from game import HOUSES, TITLE, Game, constant, symbol
 
 SWORD, LANCE, AXE = 0x03, 0x16, 0x20
 LEVEL = 8  # in struct Unit
@@ -299,17 +300,24 @@ class Growing(Keeper):
         seen = self.grown(6, belly=("LEECH",), forms=("LEECH",))
         self.assertEqual([row.replace("and ", "").strip() for row in seen.rows], ["Brute"])
 
-    def test_b57_two_names_and_level_9_make_a_legend(self) -> None:
-        game = self.rest()
+    def test_b57_a_beast_can_be_the_legend(self) -> None:
+        game = self.rest("LEVEL", 6)
         hound = self.who(self.hound)
-        game.write(game.unit_address(hound) + LEVEL, bytes([9]))
-        feed(game, hound, forms=("LEECH", "BRUTE"))
-        game.write(mate(game, hound) + EPITHETS, bytes([2, 3]))
+        noble = game.unit_address("lord")
+        game.write(noble + LEVEL, bytes([7]))
+        game.write(noble + 4, struct.pack("<I", symbol("gClassData") + 84 * (constant("JOB_HERO") - 1)))
+        game.write(mate(game, "lord") + 8, bytes([constant("JOB_BLADE"), constant("JOB_ASSASSIN")]))
+        for beast in [unit.slot for unit in game.units("blue")][1:]:
+            game.write(game.unit_address(beast) + LEVEL, bytes([7]))
+            feed(game, beast, forms=("LEECH", "BRUTE"))
         self.before = game.unit(hound)
-        seen = self.next_day()
+        game.press("A", 40)
+        wait_page(game, "Make one a legend")
+        pick(game, wait_page(game).rows[1].split()[0])  # the noble, then the Hound
+        seen = wait_page(game, "One form")
         self.assertEqual(seen.count, 2)
         pick(game, "Brute")
-        wait_page(game)
+        wait_page(game, "Before")
         self.assertEqual(diet(game, hound)["legend"], 2)
         self.assertEqual(self.gained(), (5, 3, 1, 2, 2, 1))
 
