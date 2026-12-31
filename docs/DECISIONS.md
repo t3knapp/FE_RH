@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - The legend is gold, and only the legend
+
+- **Decided by Tyler:** "I think legends having a gold theme seems cool and easy", and then "Gold figure and panels" on the card with pictures. The figure on the sand and in battle, the name box and the battle panels
+- **How:** only colors change, never a drawing, so it works with the original figures and the community's alike
+- **Rejected:** gold for the figure alone, without the panels
+- **It replaces** the older idea in [looks.md](arena/classes/looks.md) that a second class of Hero, General or Sage lends gold. That was never built, and would need another color
+
 ## 2026-12-31 - Community portraits, read from a folder outside the repository
 
 - **Decided by Tyler:** "we're gonna use community art for the gambler this is rough", and then the pick: H, a grey-haired mercenary by Eden
