@@ -1,4 +1,4 @@
-"""The list of all runs beside the hall of champions, in the real game: B143 to B146 in docs/DESIGN.md."""
+"""The list of all runs beside the hall of champions, in the real game: B151 to B154 in docs/DESIGN.md."""
 
 import unittest
 from typing import Any
@@ -23,7 +23,7 @@ def mates(*who: tuple[str, int]) -> tuple[tuple[int, int], ...]:
 
 
 class Kept(Unlocks):
-    """B143: what is written down, and when"""
+    """B151: what is written down, and when"""
 
     def mate_is(self, fight: BuildFight, who: str, level: int) -> None:
         fight.write(fight.unit_address(who) + 8, bytes([level]))
@@ -38,7 +38,7 @@ class Kept(Unlocks):
                 return
         raise AssertionError("never free")
 
-    def test_b143_a_lost_run(self) -> None:
+    def test_b151_a_lost_run(self) -> None:
         self.earlier(points=10, ended=3, won=1)
         fight = self.run_bout(4)
         self.mate_is(fight, "orsa", 6)
@@ -61,7 +61,7 @@ class Kept(Unlocks):
         stop = fight.read(0x0203FE00, 7)
         self.assertEqual((run.type, run.boss), (stop[1], stop[4]))
 
-    def test_b143_a_won_run(self) -> None:
+    def test_b151_a_won_run(self) -> None:
         self.earlier(points=10, runs=5)
         fight = self.run_bout(8)
         self.mate_is(fight, "orsa", 7)
@@ -74,7 +74,7 @@ class Kept(Unlocks):
         self.assertEqual((run.dead, run.gone), (2, (person_of("wick"), person_of("moth"))))
         self.assertEqual(fight.known().ended, 2)
 
-    def test_b143_a_run_given_up_at_the_title(self) -> None:
+    def test_b151_a_run_given_up_at_the_title(self) -> None:
         self.earlier(points=10, ended=3)
         for won, there in ((2, True), (0, False)):
             with self.subTest(won=won):
@@ -93,7 +93,7 @@ class Kept(Unlocks):
                     self.assertEqual(run.mates, mates(("orsa", 4), ("kesh", 1)))
                     self.assertEqual(run.item, SWORD_STEEL)
 
-    def test_b143_once_and_after_switching_off(self) -> None:
+    def test_b151_once_and_after_switching_off(self) -> None:
         self.earlier(points=10, ended=3)
         fight = self.run_bout(1)
         self.lose(fight)
@@ -106,7 +106,7 @@ class Kept(Unlocks):
         fight.wait(60)
         self.assertEqual((kept(fight, 4), kept(fight, 5)), (before, None))
 
-    def test_b146_the_next_one_takes_the_place_of_the_oldest_and_leaves_the_rest(self) -> None:
+    def test_b154_the_next_one_takes_the_place_of_the_oldest_and_leaves_the_rest(self) -> None:
         self.earlier(points=10, ended=MOST + 2)
         fight = self.run_bout(1)
         put(fight, *(Ended(n) for n in range(3, MOST + 3)))
@@ -121,7 +121,7 @@ class Kept(Unlocks):
         fight.leave_title("s")
         self.assertEqual(fight.known().ended, MOST + 3, "what earlier runs left is right behind it")
 
-    def test_b146_a_new_run_doesnt_touch_it(self) -> None:
+    def test_b154_a_new_run_doesnt_touch_it(self) -> None:
         """The original writes a save of its own as a run begins"""
         self.earlier(points=10, ended=MOST)
         game = Game()
@@ -157,7 +157,7 @@ class ThePage(unittest.TestCase):
         wait_page(game)
         return game
 
-    def test_b144_left_and_right_turn_it_and_b_goes_back(self) -> None:
+    def test_b152_left_and_right_turn_it_and_b_goes_back(self) -> None:
         game = self.menu(Ended(1), hall=hall_of(VESPER))
         self.assertEqual(page(game).rows[0].split()[0], "Vesper")  # type: ignore[union-attr]
         for key in "RRLL":
@@ -170,7 +170,7 @@ class ThePage(unittest.TestCase):
         game.press("B", 20)
         self.assertEqual(game.wait_menu().row, "Champions")
 
-    def test_b144_in_the_middle_of_a_run(self) -> None:
+    def test_b152_in_the_middle_of_a_run(self) -> None:
         test = Unlocks()
         test.earlier(points=80, ended=1, told=TOLD)
         self.addCleanup(test.doCleanups)
@@ -189,7 +189,7 @@ class ThePage(unittest.TestCase):
         game.press("R", 10)
         self.assertEqual(wait_page(game).row, "Hall of champions", "no other page turns")
 
-    def test_b144_the_top_has_all_wins_and_losses(self) -> None:
+    def test_b152_the_top_has_all_wins_and_losses(self) -> None:
         game = self.listed(Ended(12), won=4)
         title = wait_page(game).title
         self.assertIn("All runs", title)
@@ -197,7 +197,7 @@ class ThePage(unittest.TestCase):
         self.assertEqual([word for word in title.split() if word.isdigit()], ["4", "8"])
         self.assertEqual(len(all_rows(game)), 1, "those from before there was a list")
 
-    def test_b145_the_newest_first(self) -> None:
+    def test_b153_the_newest_first(self) -> None:
         game = self.listed(
             Ended(1, WARLORD, 2),
             Ended(2, BEASTMASTER, 9, FREE),
@@ -215,7 +215,7 @@ class ThePage(unittest.TestCase):
         )
         self.assertEqual(len(HOUSES), 5)
 
-    def test_b145_blue_and_red(self) -> None:
+    def test_b153_blue_and_red(self) -> None:
         game = self.listed(Ended(1), Ended(2, how=FREE, won=9), won=1)
         game.wait(10)
         dots = shown(game, 0, 4)
@@ -225,7 +225,7 @@ class ThePage(unittest.TestCase):
             red, blue = bright & 31, bright >> 10
             self.assertGreater((blue - red) if strong == "blue" else (red - blue), 8, strong)
 
-    def test_b143_what_is_said_about_a_run(self) -> None:
+    def test_b151_what_is_said_about_a_run(self) -> None:
         team = mates(("orsa", 7), ("kesh", 6))
         dead = (person_of("wick"), person_of("moth"))
         fields: dict[str, Any] = {"level": 8, "item": SWORD_STEEL, "spared": 3, "mates": team}
@@ -251,7 +251,7 @@ class ThePage(unittest.TestCase):
         self.assertIn("alone", seen["4"].about[0])
         self.assertIn("Lost to: Long Reach", seen["4"].about[2])
 
-    def test_b143_everything_fits(self) -> None:
+    def test_b151_everything_fits(self) -> None:
         """The longest names, a full team, and more dead than there is room for"""
         people = ["sabra", "bramble", "berrin", "marrek", "dunmar", "needle", "vesper", "nettle"]
         ids = [person_of(name) for name in people]
@@ -271,20 +271,20 @@ class ThePage(unittest.TestCase):
         self.assertIn("+4", wait_page(game).about[1])
         game.screenshot("runs_full")
 
-    def test_b144_an_empty_list_says_so(self) -> None:
+    def test_b152_an_empty_list_says_so(self) -> None:
         game = self.listed()
         self.assertEqual(len(all_rows(game)), 1)
         self.assertEqual(too_long(game), [])
         game.screenshot("runs_empty")
 
-    def test_b145_two_hundred_and_twenty(self) -> None:
+    def test_b153_two_hundred_and_twenty(self) -> None:
         game = self.listed(*(Ended(n, won=n % 9) for n in range(1, MOST + 30)))
         seen = wait_page(game)
         self.assertEqual((seen.count, seen.row.split()[1]), (MOST, str(MOST + 29)))
         game.press("U", 10)
         self.assertEqual(wait_page(game).row.split()[1], "30")
 
-    def test_b146_a_damaged_one_hides_nobody_else(self) -> None:
+    def test_b154_a_damaged_one_hides_nobody_else(self) -> None:
         game = self.menu(Ended(1), Ended(2), Ended(3))
         game.write(PLACE + SIZE + 5, b"\7")
         game.press("R", 10)
@@ -293,7 +293,7 @@ class ThePage(unittest.TestCase):
         game.press("D", 10)
         self.assertEqual(too_long(game), [])
 
-    def test_b146_what_the_original_left_there_is_no_run(self) -> None:
+    def test_b154_what_the_original_left_there_is_no_run(self) -> None:
         for fill in (b"\xff", b"\0", b"\1"):
             game = self.menu(ended=5)
             for at in range(0, MOST * SIZE, SIZE):
@@ -302,7 +302,7 @@ class ThePage(unittest.TestCase):
             self.assertEqual(len(all_rows(game)), 1)
             self.assertNotIn(all_rows(game)[0].split()[0], ("W", "L"))
 
-    def test_b144_the_hall_keeps_its_rows_beside_it(self) -> None:
+    def test_b152_the_hall_keeps_its_rows_beside_it(self) -> None:
         game = self.menu(hall=hall_of(VESPER, hero("orsa", "GENERAL", retired=1)))
         self.assertEqual(len(all_rows(game)), 2)
         self.assertEqual(too_long(game), [])

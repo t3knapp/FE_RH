@@ -1,6 +1,6 @@
 # 2026-12-31: the list of all runs
 
-For version 1.1, on Tyler's "Alongside the hall of champions have a list of all runs. With W or L (blue or red) and some basic stats of the run like on the champions hall" (B143 to B146).
+For version 1.1, on Tyler's "Alongside the hall of champions have a list of all runs. With W or L (blue or red) and some basic stats of the run like on the champions hall" (B151 to B154).
 
 ## What happened
 
