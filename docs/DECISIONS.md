@@ -9,6 +9,14 @@
 - **Proposed by Claude, Tyler decides by merging:** the noble can be the legend, nobody replaces one who dies, and recruits never are one. Epithets keep their skills
 - **It replaces** level 9 and two epithets, which was never Tyler's rule
 
+## 2026-12-30 - How the crowd's moments look
+
+- **Decided by Tyler:** "Yes, build it", to drawings of a thumb, a roar meter with a bar, a kneeling captain, and earned roar on the battle screen (B101 to B104). Tyler on the last: "I want in the battle screen if you earn roar for it to display there very briefly after the fight"
+- **Decided by Tyler:** Claude may draw. "I don't wanna publish to FE universe so don't worry about that." And: "Fable reviews the art first too for obvious mistakes"
+- **Decided by Claude:** the crowd's thumb has a gold cuff and the player's a blue one, because the two can disagree when a captain kneels
+- **Decided by Claude:** the roar of an attack is counted as soon as its blows are over, still on the battle screen, so what it shows is what was counted. Rejected: working it out twice, which would go wrong with the next rule that pays
+- **Drawings are written in letters** in `game/pictures/`, and the build turns them into tiles. Rejected: picture files, which can't be read in a pull request
+
 ## 2026-12-30 - The version 1 patch can be downloaded
 
 - **Decided by Tyler:** "Make a brief installation section near the top, and provide the build file, but no instructions"

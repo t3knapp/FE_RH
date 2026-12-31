@@ -176,8 +176,12 @@ void Twins_SideBegins(u8 * side)
 
 void Twins_HaveMore(u8 * more)
 {
-    if (sTwins[0].isDown || sTwins[1].isDown)
-        *more = TRUE;
+    int i;
+
+    /* whoever is down gets up as long as the other stands */
+    for (i = 0; i < TWINS; i++)
+        if (sTwins[i].isDown && GetUnit(sTwins[!i].unit)->curHP != 0)
+            *more = TRUE;
 }
 
 void Twins_Muster(struct Muster * muster)

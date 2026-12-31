@@ -30,6 +30,7 @@
 
 SCRATCH_DATA static struct Strike sStrikes[BATTLE_HIT_MAX] = { 0 };
 SCRATCH_DATA static u8 sStrikeCount = 0;
+SCRATCH_DATA static bool8 sHasEnded = FALSE; /* the battle screen has been through Exchange_Ends, and is still up */
 SCRATCH_DATA static struct Base { s16 hit, damage, crit; } sBase[2] = { 0 }; /* actor, target: before anyone has a say */
 SCRATCH_DATA struct SecondStrike gSecondStrike = { 0 };
 SCRATCH_DATA static u8 sLanded[2] = { 0 };  /* actor, target: how many of their strikes landed in this exchange */
@@ -455,6 +456,7 @@ void Rules_Exchange(struct Unit * actor, struct Unit * target)
     if (!IS_PRACTICE)
     {
         sStrikeCount = 0;
+        sHasEnded = FALSE;
         sUnbalanced[0] = sUnbalanced[1] = FALSE;
 
         if (gActionData.scriptedBattleHits)
@@ -544,8 +546,8 @@ void Rules_RivalActs(ProcPtr proc)
     Old_CpPerform_PerformAction(proc);
 }
 
-/* The screen has shown the exchange, and the units have their new health. */
-void Rules_AfterExchange(void)
+/* The screen has shown the blows. The units get their new health, and everyone hears of the strikes. */
+static void Exchange_Ends(void)
 {
     int i, count = sStrikeCount;
 
@@ -564,6 +566,25 @@ void Rules_AfterExchange(void)
 
     for (i = 0; i < count; i++)
         Tell_strike(&sStrikes[i]);
+}
+
+bool Rules_ExchangeEnds(void)
+{
+    if (sStrikeCount == 0)
+        return FALSE;
+
+    Exchange_Ends();
+    sHasEnded = TRUE;
+    return TRUE;
+}
+
+/* The game asks once the map is on its way back. */
+void Rules_AfterExchange(void)
+{
+    if (!sHasEnded)
+        Exchange_Ends();
+
+    sHasEnded = FALSE;
 }
 
 void Fighter_Falls(struct Unit * unit, struct Unit * by, int how)

@@ -31,9 +31,12 @@ def sprites(game: Game) -> list[tuple[int, int, int, int, int]]:
     ]
 
 
+PLATES = ((0x148, 11), (0x5E, 0))  # the first tile, and the set of colors
+
+
 def plates(game: Game) -> list[tuple[int, int, int, int, int]]:
     """The roar, and the Favorite's"""
-    return [one for one in sprites(game) if one[0] in (104, 136) and one[1] < 4 and one[4] == 0 and one[2] >= 0x18]
+    return [one for one in sprites(game) if one[0] in (104, 136) and one[1] < 4 and (one[2], one[4]) in PLATES]
 
 
 def covered(game: Game, at: tuple[int, int]) -> bool:
