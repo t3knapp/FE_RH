@@ -12,6 +12,17 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 |---|---|
 | The crowd's thumb, small and large, the player's own, the roar meter, the heart, "+1" to "+9" | `game/pictures/crowd.txt` |
 | A captain on one knee | `game/pictures/captain.txt` |
+| The old gambler's face, only used where the community portrait isn't at hand | `game/pictures/gambler.txt` |
+
+## From the community, so far
+
+The pictures stay out of this repository. The build reads them from a private folder, see `game/README.md`.
+
+| What | Artist | Terms |
+|---|---|---|
+| The old gambler's portrait | Eden | Free to use and to edit, with credit |
+
+## Colors and room
 
 **Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
 
@@ -256,5 +267,10 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The page before the first run | Five lines of text | An opening of its own, with a picture of the arena |
 | Beasts in the item window | No portrait | One for each kind of beast |
+
+## The old gambler, version 1.1
+
+| What | Stand-in now | What it needs |
+|---|---|---|
+| His row in Options | A yellow picture of the original's that it never shows | A gold coin |

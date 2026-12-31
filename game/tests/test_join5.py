@@ -43,12 +43,14 @@ class SharedRecord(unittest.TestCase):
         *(("open", 16), ("told", 32), ("done", 48), ("points", 52), ("ended", 54), ("won", 56), ("won_with", 58)),
         *(("spared", 59), ("run", 60), ("counted", 62), ("spare", 63)),
         *(("hall", 64),),
+        # 1.1: the old gambler
+        *(("taught", 304), ("gambler", 312)),
     )
-    SIZE = 304
+    OLD_SIZE, SIZE = 304, 316
 
     def old_save(self) -> bytes:
         """Written down by hand, byte for byte, so that a changed layout in saving.py shows too"""
-        record = bytearray(self.SIZE)
+        record = bytearray(self.OLD_SIZE)
         struct.pack_into("<I", record, 0, 41)
         struct.pack_into("<I", record, 48, bits(("FREEDOM", "FIGHT_SIX")))
         struct.pack_into("<3H", record, 52, 30, 7, 2)
@@ -69,7 +71,7 @@ class SharedRecord(unittest.TestCase):
 
     def test_b42_the_order_of_the_record_never_changes(self) -> None:
         fields = {name: i + 1 for i, (name, _) in enumerate(self.ORDER)}
-        empty = Record(options=(0, 0, 0))
+        empty = Record(options=(0, 0, 0), gambler=0)
         for name, at in self.ORDER:
             with self.subTest(name):
                 old = getattr(empty, name)
@@ -96,7 +98,7 @@ class SharedRecord(unittest.TestCase):
     def test_b42_and_writes_it_as_long_as_it_was(self) -> None:
         game = self.start()
         sizes = [game.u32(copy + 4) for copy in COPIES]
-        self.assertEqual(sizes, [self.SIZE] * 2)
+        self.assertEqual(sizes, [self.SIZE, self.OLD_SIZE], "one save so far, over the copy that was empty")
 
     @staticmethod
     def kind(name: str) -> int:

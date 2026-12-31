@@ -92,6 +92,7 @@ static CONST_DATA struct Page sPageQuarters = {
     .about = Quarters_About,
     .pick = Quarters_Pick,
     .isOver = Quarters_IsOver,
+    .lessons = AT_QUARTERS,
 };
 
 void Quarters_Open(ProcPtr proc)

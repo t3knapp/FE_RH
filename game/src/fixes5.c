@@ -1,6 +1,5 @@
-/* What the last playtest of version 1 found (docs/playtests/version-1.md) and that belongs to no other file: the page
-   before the very first run, "are you sure", faces for those who have none, names in the forecast, the Giant's bars in
-   the health box, and where a box covers the fewest fighters. */
+/* What the last playtest of version 1 found (docs/playtests/version-1.md) and that belongs to no other file: "are you
+   sure", faces for those who have none, names in the forecast, the Giant's bars in the health box, and where a box covers the fewest fighters. */
 
 #include "fixes5.h"
 #include "page.h"
@@ -14,42 +13,6 @@
 #include "hardware.h"
 #include "player_interface.h"
 #include "constants/faces.h"
-
-/* ---------------------------------------------------------------- before the very first run */
-
-static int Welcome_Count(void)
-{
-    return 5;
-}
-
-static void Welcome_Row(int row)
-{
-    Say(MSG_WELCOME_1 + row);
-}
-
-static void Welcome_About(int row)
-{
-}
-
-static int Welcome_Pick(ProcPtr proc, int row)
-{
-    return PAGE_CLOSES;
-}
-
-static CONST_DATA struct Page sPageWelcome = {
-    .title = MSG_WELCOME_TITLE,
-    .count = Welcome_Count,
-    .row = Welcome_Row,
-    .about = Welcome_About,
-    .pick = Welcome_Pick,
-    .back = Page_CloseAlways,
-    .slow = TRUE,
-};
-
-void Welcome_Open(ProcPtr proc)
-{
-    Page_Open(&sPageWelcome, proc);
-}
 
 /* ---------------------------------------------------------------- are you sure */
 

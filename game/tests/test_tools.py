@@ -1,14 +1,19 @@
 """The build tools, without the original game: hooking its functions, words, and mistakes in tables."""
 
+import random
+import re
 import struct
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
+import portraits  # noqa: E402
+
 import hooks  # noqa: E402
 import pictures  # noqa: E402
 import tables  # noqa: E402
@@ -126,6 +131,86 @@ class Pictures(unittest.TestCase):
         for name, text in (("no such color", f"## DOT\n{self.ROW}"), ("half a tile", "K = 1\n## DOT\nK.......\n")):
             with self.subTest(name), self.assertRaises(SystemExit):
                 pictures.read(written(text))
+
+
+def png(rows: list[list[int]], colors: list[tuple[int, int, int]], kind: int = 0) -> bytes:
+    """With four bits to a dot, and each line packed in this way"""
+
+    def part(name: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + name + data + struct.pack(">I", zlib.crc32(name + data))
+
+    lines, above = b"", bytes(len(rows[0]) // 2)
+    for row in rows:
+        line = bytes(a << 4 | b for a, b in zip(row[::2], row[1::2], strict=True))
+        guess = (bytes(len(line)), b"\0" + line[:-1], above)[kind]
+        lines += bytes([kind, *((a - b) & 0xFF for a, b in zip(line, guess, strict=True))])
+        above = line
+    head = struct.pack(">IIBBBBB", len(rows[0]), len(rows), 4, 3, 0, 0, 0)
+    body = part(b"IHDR", head) + part(b"PLTE", bytes(sum(colors, ()))) + part(b"IDAT", zlib.compress(lines))
+    return b"\x89PNG\r\n\x1a\n" + body + part(b"IEND", b"")
+
+
+class Portraits(unittest.TestCase):
+    """Sheets as the community makes them: the face, and beside and below it eyes and mouths to lay over it"""
+
+    COLORS = [(248, 0, 0), (0, 0, 0), (0, 248, 0), (248, 248, 248)]  # the second is behind him
+    MOUTH, EYES = (40, 56), (32, 24)  # where they belong
+
+    def sheet(self) -> list[list[int]]:
+        rows = [[1] * 128 for _ in range(112)]
+        dice = random.Random(1)  # nothing looks like anything else
+        for y in range(16, 80):
+            for x in range(8, 88):
+                rows[y][x] = dice.choice((0, 0, 2))
+        rows[79][87] = 0
+        for (left, top), (x0, y0) in ((self.MOUTH, (0, 80)), (self.EYES, (96, 64))):
+            for y in range(16):
+                for x in range(32):
+                    rows[y0 + y][x0 + x] = rows[top + y][left + x]
+            rows[y0 + 8][x0 + 9] = 3  # what is different
+            rows[y0][x0] = 1  # nothing to lay over
+        return rows
+
+    def test_each_part_goes_where_it_belongs(self) -> None:
+        for kind in range(3):
+            with self.subTest(kind):
+                found = portraits.read(self.written(png(self.sheet(), self.COLORS, kind)))
+                self.assertEqual((found.mouth.left, found.mouth.top), (5, 7))
+                self.assertEqual((found.eyes.left, found.eyes.top), (4, 3))
+                self.assertEqual(found.face[0][0], 0, "see-through")
+                self.assertEqual((len(found.face), len(found.face[0])), (80, 96))
+                for part, (left, top) in ((found.mouth, self.MOUTH), (found.eyes, self.EYES)):
+                    changed = [
+                        (x, y) for y in range(16) for x in range(32) if part.rows[y][x] != found.face[top + y][left + x]
+                    ]
+                    self.assertEqual(changed, [(9, 8)])
+                self.assertEqual(found.colors[found.mouth.rows[8][9]], 0x7FFF)
+                self.assertEqual(found.colors[found.face[79][87]], 0x1F, "the first color of the sheet, moved")
+
+    def test_a_sheet_that_does_not_fit_stops_the_build(self) -> None:
+        for name, data in (("size", png([[0] * 96] * 80, self.COLORS)), ("no picture", b"GIF89a")):
+            with self.subTest(name), self.assertRaises(SystemExit):
+                portraits.read(self.written(data))
+
+    def test_the_code_has_the_same_names_with_and_without_a_sheet(self) -> None:
+        ours = HERE / "pictures" / "gambler.txt"
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "portraits").mkdir()
+            without = pictures.code([ours], Path(folder))[0]
+            (Path(folder) / "portraits" / "gambler.png").write_bytes(png(self.sheet(), self.COLORS))
+            header, lines = pictures.code([ours], Path(folder))
+        names = [re.findall(r"(?:gPicture|gColors|GAMBLER)_\w+(?:\[\d+\])?", text) for text in (without, header)]
+        self.assertEqual(*names)
+        self.assertIn("#define GAMBLER_MOUTH_LEFT 5\n", header)
+        self.assertIn("#define GAMBLER_MOUTH_LEFT 3\n", without)
+        self.assertNotEqual(lines, pictures.code([ours], None)[1])
+
+    def written(self, data: bytes) -> Path:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / "someone.png"
+        path.write_bytes(data)
+        return path
 
 
 if __name__ == "__main__":

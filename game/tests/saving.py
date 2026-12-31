@@ -10,8 +10,17 @@ from dataclasses import astuple, dataclass
 COPIES = (0x0E00691C, 0x0E00691C + 0x438)
 HEAD = 16  # mark, size, turn, sum
 ALL = 0xFFFFFFFF
-LAYOUT = struct.Struct("<4I 4I 4I I 3H 2B H 2B 240s")
+LAYOUT = struct.Struct("<4I 4I 4I I 3H 2B H 2B 240s 3I")
 HERO = struct.Struct("<6B 6B 4B 2B 2B")  # struct Hero in src/hall.h
+NOT_ASKED, TEACHES, QUIET, STARTS_OVER = range(4)  # as in src/gambler.h
+LESSONS = (  # the same
+    *("COLLECTOR", "TWINS", "FAVORITE", "BEAST_PIT", "OLD_CHAMPION", "GIANT", "HALL_CHAMPION", "BEARER", "BEASTMASTER"),
+    *("CROWDPLEASER", "GOAL", "ROAR", "THUMB", "SINKS", "CRITICALS", "OFF_BALANCE", "SURE_CRIT", "ENCORE", "LOOSE"),
+    *("GIFT", "STRIPES", "ON_SAND", "TROUBLES", "MEDICINE", "TRAPS", "ENCHANT", "CURSE", "DEMAND", "SETUP"),
+    *("TWO_HITS", "PILLAR", "BRACE", "SWAP", "CAPTAIN", "WEAPON", "WARLORD", "LEVEL", "NAME", "CHANT", "REWARD"),
+    *("REST", "SHOP", "BIG_SHOP", "ROAD", "PASTS", "DANGER", "BLOOD", "CLASS", "SECOND_CLASS", "LEGEND"),
+    *("FULL_TEAM", "PATRONS", "OWN_DEAL", "UNLOCKS", "QUARTERS"),
+)
 CHALLENGES = (  # as in src/unlocks.h
     *("THREE_PASTS", "TWO_AT_ONCE", "FULL_ROAR", "SAVED_THREE", "AROUND_NOBLE", "FOUR_FOODS", "NOBODY_FELL"),
     *("OFF_THE_SAND", "NO_ROAR_SPENT", "ALL_SPARED", "FREEDOM", "FIVE_SPARED", "LAST_STANDING", "THREE_DEMANDS"),
@@ -66,6 +75,8 @@ class Record:
     counted: int = 0
     spare: int = 0
     hall: bytes = bytes(240)
+    taught: tuple[int, int] = (0, 0)
+    gambler: int = QUIET  # or he would talk into every test
 
     def pack(self) -> bytes:
         numbers: list[int | bytes] = []
@@ -76,12 +87,18 @@ class Record:
     @classmethod
     def unpack(cls, data: bytes) -> "Record":
         n = LAYOUT.unpack(data[: LAYOUT.size])
-        return cls(n[0], n[1:4], n[4:8], n[8:12], *n[12:])
+        fields = (n[0], n[1:4], n[4:8], n[8:12], *n[12:-3], n[-3:-1], n[-1])
+        return cls(*fields)
 
     @property
     def heroes(self) -> list[Hero]:
         everyone = [Hero.unpack(self.hall[i : i + HERO.size]) for i in range(0, len(self.hall), HERO.size)]
         return [hero for hero in everyone if hero.person]
+
+    @property
+    def lessons(self) -> set[str]:
+        """Those the old gambler has given"""
+        return {name for i, name in enumerate(LESSONS) if self.taught[i // 32] >> i % 32 & 1}
 
     @property
     def challenges(self) -> set[str]:
@@ -112,3 +129,9 @@ def in_save(record: bytes, turn: int = 1) -> bytes:
 
 def bits(challenges: tuple[str, ...]) -> int:
     return sum(1 << CHALLENGES.index(name) for name in challenges)
+
+
+def all_but(lessons: tuple[str, ...]) -> tuple[int, int]:
+    """For Record.taught: every lesson was given, except for these"""
+    left = sum(1 << LESSONS.index(name) for name in lessons)
+    return ALL & ~left, ALL & ~(left >> 32)

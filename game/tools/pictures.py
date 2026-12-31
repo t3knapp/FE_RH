@@ -6,10 +6,18 @@
     # anything       a note, also behind a line
 
 A file whose colors are all given is a set of its own: gColors_ and the name of the file.
+
+A face has a picture of its name, and two more that end in _TALKS and _BLINKS. Where those belong is in NAME_MOUTH_LEFT,
+_MOUTH_TOP, _EYES_LEFT and _EYES_TOP, in tiles, and each is 4 by 2 tiles. If there is a portrait called like the file
+among those that aren't ours (portraits.py), it takes the place of the face, and the rest of the file gets its colors.
 """
 
 from pathlib import Path
 from typing import NamedTuple
+
+import portraits
+
+FACE_PARTS = "TALKS", "BLINKS"
 
 
 class Set(NamedTuple):
@@ -41,6 +49,24 @@ def read(path: Path) -> Set:
     return found
 
 
+def portrait(found: Set, name: str, sheet: Path | None) -> portraits.Portrait:
+    """The face of this name: ours, or the one on the sheet. What else the set has gets the sheet's colors"""
+    if sheet is None:
+        face = found.pictures[name]
+        parts = [portraits.lay_over(face, found.pictures[f"{name}_{part}"], found.colors) for part in FACE_PARTS]
+        return portraits.Portrait(found.colors, face, parts[0], parts[1])
+    theirs = portraits.read(sheet)
+    alike = {0: 0} | {
+        dot: min(theirs.colors, key=lambda i: portraits.distance(theirs.colors[i], color))
+        for dot, color in found.colors.items()
+    }
+    for rows in found.pictures.values():
+        rows[:] = [[alike[dot] for dot in row] for row in rows]
+    found.colors.clear()
+    found.colors.update(theirs.colors)
+    return theirs
+
+
 def tiles(rows: list[list[int]]) -> list[int]:
     """Eight dots to a number, the leftmost lowest, tile by tile"""
     return [
@@ -51,8 +77,8 @@ def tiles(rows: list[list[int]]) -> list[int]:
     ]
 
 
-def code(paths: list[Path]) -> tuple[str, str]:
-    """The header, and the C file"""
+def code(paths: list[Path], art: Path | None = None) -> tuple[str, str]:
+    """The header, and the C file. art: a folder with pictures that aren't ours"""
     header, lines = [], ['#include "global.h"', '#include "pictures.h"', ""]
 
     def table(kind: str, name: str, numbers: list[int]) -> None:
@@ -61,6 +87,12 @@ def code(paths: list[Path]) -> tuple[str, str]:
 
     for path in paths:
         found = read(path)
+        sheet = art / "portraits" / f"{path.stem}.png" if art else None
+        for name in [name for name in found.pictures if f"{name}_TALKS" in found.pictures]:
+            face = portrait(found, name, sheet if sheet and sheet.exists() else None)
+            found.pictures.update({name: face.face, f"{name}_TALKS": face.mouth.rows, f"{name}_BLINKS": face.eyes.rows})
+            for part, at in (("MOUTH", face.mouth), ("EYES", face.eyes)):
+                header += [f"#define {name}_{part}_LEFT {at.left}", f"#define {name}_{part}_TOP {at.top}"]
         if found.colors:
             table("u16", f"gColors_{path.stem}", [found.colors.get(i, 0) for i in range(16)])
         for name, rows in found.pictures.items():
