@@ -1,6 +1,6 @@
 # 2026-12-31: figures on the map
 
-Step 2 of three from the plan that Tyler approved: faces, then figures on the map, then in battle.
+Step 2 of three from the approved plan: faces, then figures on the map, then in battle.
 
 ## What happened
 
@@ -11,5 +11,5 @@ Step 2 of three from the plan that Tyler approved: faces, then figures on the ma
 
 ## What is next
 
-- Before step 3, Tyler picks battle figures for the seven classes that the original draws only as a man or only as a woman.
+- Battle figures for the seven classes that the original draws only as a man or only as a woman are picked. They come in step 3, and stand on the map too.
 - Step 3: figures in battle, the Trapper first (B130 to B133).

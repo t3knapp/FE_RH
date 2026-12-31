@@ -4,9 +4,9 @@
 
 ## 2026-12-31 - The picked figures on the map
 
-- **Decided by Tyler:** each picture, and that rivals keep the original figures. Trappers, Surgeons, Hexers and Enchanters look new on both sides, since the original has no such class (B130, B131)
+- **Decided:** each picture, and that rivals keep the original figures. Trappers, Surgeons, Hexers and Enchanters look new on both sides, since the original has no such class (B130, B131)
 - **How:** the look is chosen each time a figure is drawn, from the class, the first class and whether it's a man or a woman. No class number is spent on it, and a save doesn't know about it
-- **Proposed by Claude, Tyler decides by merging:** women have the original's own woman's figure where it draws one. That goes for rivals too, and for captains on the road map
+- **Proposed, decided by merging:** women have the original's own woman's figure where it draws one. That goes for rivals too, and for captains on the road map
 - **Rejected:** a class number for each look, since all 127 are taken
 
 ## 2026-12-31 - A face for everyone, and the noble is a man or a woman
