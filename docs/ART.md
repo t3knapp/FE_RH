@@ -6,6 +6,15 @@ So version 1 uses only what the original game already has. This is the list for 
 
 The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks.md).
 
+## Drawn by us, so far
+
+| What | Where |
+|---|---|
+| The crowd's thumb, small and large, the player's own, the roar meter, the heart, "+1" to "+9" | `game/pictures/crowd.txt` |
+| A captain on one knee | `game/pictures/captain.txt` |
+
+**Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
+
 ## Foundation
 
 | What | Stand-in now | What it needs |
@@ -31,9 +40,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The crowd's thumb | The original's pointing hand: finger up for live, finger down for die | A thumb, up and down |
-| The roar meter | The game's small digits on a plain dark plate, with "ROAR" in dots | A frame that fits the arena, maybe a bar that fills to 10 |
-| The verdict | A plain box of text and two ordinary sounds | The stands, a thumb, and a crowd that cheers or boos |
+| The verdict | The crowd's large thumb over a plain box of text, and two ordinary sounds | The stands, and a crowd that cheers or boos |
 | An encore | An ordinary sound | A cheer, and a glow on whoever goes again |
 
 ## Fixes 1
@@ -41,7 +48,6 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | What | Stand-in now | What it needs |
 |---|---|---|
 | Where one of yours fell | A gravestone, or a heart if the crowd let them live | Something that lies on the sand, such as a helmet or a flower |
-| The crowd's thumb | The pointing hand again, now on blue for live and on red for die | Still a thumb |
 | The noble with a lance, an axe or a bow | In battle they turn into other people: a cloaked lord, a bare-chested brute, a green-haired archer | The noble's own moves with each weapon |
 
 ## Fixes 2, after the circuit playtest
@@ -100,7 +106,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | Weapons on the sand | The game's small item pictures | Fine as they are. Maybe a shadow under them |
 | Something in the air | The same picture, blinking and bobbing where it will land | A shadow that grows, or a mark on the sand |
 | A captain | The small shield the original draws over bosses | A mark of the arena's own, maybe a plume |
-| The captain kneels | A plain menu over the map. The captain is already gone from the sand | The captain on their knees, and the crowd's thumb |
+| The captain kneels | One kneeling figure for every captain, and the player's thumb by a plain menu | Maybe a figure for each kind of captain |
 | The Collector | The original's General and its colors | Someone hung with other people's weapons, and a face |
 | The glass cases | Ours, drawn in a few colors: empty, and with a sword in it whatever the weapon is | The weapon that is really in there, and glass that breaks |
 
@@ -151,7 +157,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| A rival who is booed | The crowd's own thumb, pointing down, over their head | A mark that isn't the meter's |
+| A rival who is booed | The original's pointing hand, over their head | A small thumb down of ours |
 | Getting a name | A line in a box and a short sound | A moment of its own: the name on a banner, the crowd calling it |
 | The pages of deeds, pasts and Chants | Words only | A small picture for each of the 12 names, 8 pasts and 12 Chants |
 | A teammate's lance that joins in | The rival flashes and loses health, and the teammate stands still | The teammate steps in and strikes |
@@ -215,7 +221,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The bar on the map | A heart in place of the thumb, on blue, and on red with 3 or less | A bar that you see drain, with the crowd behind it |
+| The bar on the map | A heart in place of the thumb, red on blue, and pale on red with 3 or less | A crowd behind it |
 | A guard | A small blue shield on the figure's corner | A mark of our own, and something you see when it stops a hit |
 | The end of the run | The words "The roar is gone." | The arena going quiet |
 | The health number in windows | The roar, and still called HP | The word Roar there |
@@ -251,5 +257,4 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 | What | Stand-in now | What it needs |
 |---|---|---|
 | The page before the first run | Five lines of text | An opening of its own, with a picture of the arena |
-| A captain who kneels | Their usual figure on the map | A kneeling one |
 | Beasts in the item window | No portrait | One for each kind of beast |
