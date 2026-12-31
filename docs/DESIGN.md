@@ -187,7 +187,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B145:** The name box on the sand and the panels on their side of the battle screen are gold. The words stay easy to read.
 - **B146:** The gold is still there after switching off, and gone with a new run. It changes no rule and no number.
 
-*B143 to B146 are decided: Tyler, 2026-12-31, picked "Gold figure and panels" for [the page with this look](https://claude.ai/artifact/4YsiY1DDFEADGwifzx1zCB), after saying "I think legends having a gold theme seems cool and easy".*
+*B143 to B146 are decided: on 2026-12-31 the decision was made to give legends a gold figure and gold panels, from [the page with this look](https://claude.ai/artifact/4YsiY1DDFEADGwifzx1zCB).*
 
 **The old gambler** ([his lessons](arena/TUTORIAL.md))
 

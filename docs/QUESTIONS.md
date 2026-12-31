@@ -626,14 +626,14 @@ You said yes to the whole page of lessons. These are the choices underneath.
 
 ## The legend in gold (version 1.1)
 
-You said yes to the page with the pictures. These are the choices underneath.
+The page with the pictures was approved. These are the choices underneath.
 
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
-| What turns gold on the seven beasts? | Spider: the legs. Eye: the ball. All others: the body, and the Hound's mane in a paler gold | They weren't on the page. Each keeps some of its own colors, so you still see what it is | Easy: one row of colors each |
+| What turns gold on the seven beasts? | Spider: the legs. Eye: the ball. All others: the body, and the Hound's mane in a paler gold | They weren't on the page. Each keeps some of its own colors, so it is still clear what it is | Easy: one row of colors each |
 | Does the gleam show everywhere? | Only on the sand. On pages and in battle the gold is still | In battle there is enough that flashes | Some work |
 | The small box of a fight on the map, with animations off | Stays blue | It wasn't in the plan | Easy |
-| Someone raised by a Necromancer, or a rival you turned | Never gold | Only your own team can have the legend | Leave it |
+| Someone raised by a Necromancer, or a rival who was turned | Never gold | Only the player's own team can have the legend | Leave it |
 
 ## The title and the opening menu (version 1.1)
 

@@ -1,6 +1,6 @@
 # How fighters change
 
-**Gold belongs to the one legend of a run** (Tyler, 2026-12-31, B143 to B146 in [DESIGN.md](../../DESIGN.md)). If second classes ever lend colors, Hero, General and Sage need another one than the gold below.
+**Gold belongs to the one legend of a run** (decided 2026-12-31, B143 to B146 in [DESIGN.md](../../DESIGN.md)). If second classes ever lend colors, Hero, General and Sage need another one than the gold below.
 
 **Nothing here is drawn yet.** This is the list for the artwork step, which comes later.
 

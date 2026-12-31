@@ -1,14 +1,15 @@
 # 2026-12-31: the legend turns gold
 
-Tyler picked "Gold figure and panels" from a page with pictures. Built as B143 to B146.
+The decision was made for a gold figure and gold panels, from a page with pictures. Built as B143 to B146.
 
 ## What happened
 
 - `game/src/legend_look.c` changes colors as the game loads them: figures on the sand and on pages, the name box, the battle panels, and the fighter in battle. No drawing changes, and no rule asks for it.
-- `game/src/legend_colors.c` says which colors turn gold in battle, one row for each look: the original's 18 classes, the seven beasts, and the community's figures that Tyler picked.
+- `game/src/legend_colors.c` says which colors turn gold in battle, one row for each look: the original's 18 classes, the seven beasts, and the community's figures that were picked.
 - Every row for a community figure was checked against all its weapons' pictures. They fit.
 - The review found the page about the fight with a yellow time plate, because it shares a set of colors with the legend. Fixed, with a test. Fable's look led to a gold body for the Hound.
-- The second look found the legend and the roar meter in wrong colors after leaving a page, because the page still runs while the map comes back. Tyler allowed one more round. Fixed, with a test.
+- The second look found the legend and the roar meter in wrong colors after leaving a page, because the page still runs while the map comes back. Fixed, with a test.
+- That fix left the page's set of colors behind for the next battle, so the legend came back from it in dark red for a moment. Fixed too, with a test.
 
 ## What is next
 
