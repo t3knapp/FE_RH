@@ -102,7 +102,8 @@ C0D
 
     def steps(self, made: animations.Made, mode: int) -> list[tuple[int, ...]]:
         """(command,) or (how long, sheet, where its pieces begin)"""
-        at, found = made.modes[mode], []
+        at = made.modes[mode]
+        found: list[tuple[int, ...]] = []
         while (word := made.script[at]) != 0x80000000:
             if word >> 24 == 0x86:
                 found.append((word & 0xFFFF, made.script[at + 1], made.script[at + 2]))
@@ -122,9 +123,16 @@ C0D
         for mode in range(2, 12):
             self.assertEqual([step[0] for step in self.steps(made, mode)], [1, 0x85000001])
 
+    def test_b133_nothing_comes_after_the_stop(self) -> None:
+        """An artist wrote "stop" before "their turn now", and the fight waited for that for ever"""
+        self.assertIn("C06\nC0D", self.TEXT)
+        for layer in (0, 1):
+            made = self.made(self.TEXT.replace("C06\nC0D", "C0D\nC06"))
+            self.assertEqual([step[0] for step in self.steps(made, layer)][-2:], [0x85000006, 0x8500000D])
+
     def test_b130_every_picture_comes_back_whole_on_both_sides(self) -> None:
         pictures = {"One": self.blot(), "Two": self.blot(seed=2)}
-        made = self.made(**pictures)
+        made = self.made(self.TEXT, **pictures)
         seen = [step for step in self.steps(made, 0) if len(step) == 3]
         for (_, sheet, at), rows in zip(seen, pictures.values(), strict=True):
             wanted = [row[:240] + bytes(8) if y > 1 else bytes(WIDE) for y, row in enumerate(rows)]

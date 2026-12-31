@@ -10,6 +10,7 @@ import unittest
 import zipfile
 import zlib
 from pathlib import Path
+from typing import Any
 
 from building import person_of
 from fighting import STATES
@@ -34,8 +35,23 @@ STAFF, HAND_AXE = "STAFF_HEAL", "AXE_HANDAXE"
 FOLDERS = {"Anima": "Magic", "Light": "Magic", "Dark": "Magic"}
 SHOW = 0x86
 ANIMATIONS_WITH_PICTURE = 0x26  # an option of the game's, for each player
+FROM_BOTH = ("Anima", "Light", "Dark", "Handaxe")
 STATE = 0x0C  # in a unit: 2 for someone who has had their turn
-FAR = ("Bow", "Anima", "Light", "Dark", "Handaxe")
+THROWN = {
+    "Sword": "SWORD_LIGHTBRAND",
+    "Lance": "LANCE_JAVELIN",
+}  # from two tiles they take other steps
+
+
+def ways(name: str) -> list[tuple[str, str, int]]:
+    """Every way for a class to strike: the kind, what is in their hand, and from how far"""
+    found = []
+    for kind, item in arms(name):
+        if kind == "Staff":
+            continue
+        found += [(kind, item, far) for far in ((2,) if kind == "Bow" else (2, 1) if kind in FROM_BOTH else (1,))]
+        found += [(kind, THROWN[kind], 2)] if kind in THROWN else []
+    return found
 
 
 def whose(name: str, who: str) -> str:
@@ -167,19 +183,19 @@ class Fights(Powers):
         """They strike and miss, are missed and struck, from as far as each weapon reaches, and stand there without
         any. A starting class meets its like, so the rival's side is new as well"""
         start, ours = START_OF.get(name, name), "vey" if who == "man" else "moth"
-        self.begin(**{ours: (3, 4), "rival": (4, 4)})
+        places: dict[str, Any] = {ours: (3, 4), "rival": (4, 4)}
+        self.begin(**places)
         game = self.game
         game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_WITH_PICTURE]))
         others = [to for to in CLASSES[start]["promotes_to"] if to not in (name, "Paladin")]  # who would ride on
         second = others[0] if name != start and has_second else ""
         self.grow(ours, start, second)
-        for i, (kind, item) in enumerate(arm for arm in arms(name) if arm[0] != "Staff"):
-            far = kind in FAR
-            game.stand("rival", (5 if far else 4, 4))
-            for dice in (("hit", "miss"), ("miss", "hit"), ("crit", "hit")):
-                with self.subTest(name, who=who, kind=kind, dice=dice):
+        for i, (kind, item, far) in enumerate(ways(name)):
+            game.stand("rival", (3 + far, 4))
+            for dice in (("hit", "miss"), ("crit", "hit"), ("miss", "hit"))[: 2 if i else 3]:
+                with self.subTest(name, who=who, item=item, far=far, dice=dice):
                     self.equip(ours, name, item)
-                    self.equip("rival", *(("Archer", "BOW_STEEL") if far else ("Blade", "SWORD_STEEL")))
+                    self.equip("rival", *(("Archer", "BOW_STEEL") if far == 2 else ("Blade", "SWORD_STEEL")))
                     if name == start:
                         self.equip("rival", name, item)
                     self.fresh(ours, "rival")
@@ -194,8 +210,6 @@ class Fights(Powers):
                         game.settle()
                     lost = [60 - self.health(one) > 0 for one in ("rival", ours)]
                     self.assertEqual(lost, [die != "miss" for die in dice])
-                if i and dice[0] == "miss":
-                    break
         with self.subTest(name, who=who, kind="nothing"):
             game.stand("rival", (4, 4))
             self.equip(ours, name, "")
@@ -212,9 +226,30 @@ class Fights(Powers):
             self.look_on(name, "Unarmed")
             self.assertLess(self.health(ours), 60)
 
+    def heal(self, name: str, who: str, has_second: bool = True) -> None:
+        """With a staff, for a friend beside them"""
+        start, ours, friend = START_OF.get(name, name), *(("vey", "moth") if who == "man" else ("moth", "vey"))
+        places: dict[str, Any] = {ours: (3, 4), friend: (3, 5), "rival": (8, 4)}
+        self.begin(**places)
+        game = self.game
+        game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_WITH_PICTURE]))
+        others = [to for to in CLASSES[start]["promotes_to"] if to != name]
+        self.grow(ours, start, others[0] if name != start and has_second else "")
+        with self.subTest(name, who=who, kind="Staff"):
+            self.equip(ours, name, STAFF)
+            self.fresh(ours)
+            game.set(friend, max_health=60, health=20)
+            game.walk(ours, 3, 4)
+            game.choose("Staff")
+            game.press("A", 25)
+            game.press("A", 0)
+            self.look_on(name, "Staff")
+            self.assertGreater(self.health(friend), 20)
+
     def look_on(self, name: str, kind: str) -> None:
         """Until the fight is over"""
-        game, seen = self.game, set()
+        game = self.game
+        seen: set[int] = set()
         for _ in range(300):
             if game.find_proc("gProc_ekrBattle"):
                 seen.update(struct.unpack("<2h", game.read(symbol("gBanimIdx"), 4)))
@@ -239,13 +274,24 @@ class Fights(Powers):
             if name != "Lord":
                 self.fight(name, who, has_second=False)
 
+    def test_b130_b133_staves(self) -> None:
+        for name in (*NEW, *FIRST):
+            if "Staff" in CLASSES[name]["weapons"]:
+                for who in ("man", "woman"):
+                    self.heal(name, who)
+        self.heal("Valkyrie", "man", has_second=False)
+
     def test_b130_b133_the_noble_with_a_sword(self) -> None:
         game = self.begin(lord=(3, 4), rival=(4, 4))
         game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_WITH_PICTURE]))
-        for dice in (("hit", "miss"), ("miss", "hit"), ("crit", "hit")):
-            with self.subTest(dice):
-                self.equip("lord", "Lord", "SWORD_STEEL")
-                self.equip("rival", "Blade", "SWORD_STEEL")
+        for item, far, dice in (
+            *(("SWORD_STEEL", 1, dice) for dice in (("hit", "miss"), ("miss", "hit"), ("crit", "hit"))),
+            *((THROWN["Sword"], 2, dice) for dice in (("hit", "miss"), ("crit", "hit"))),
+        ):
+            with self.subTest(item, dice=dice):
+                game.stand("rival", (3 + far, 4))
+                self.equip("lord", "Lord", item)
+                self.equip("rival", *(("Archer", "BOW_STEEL") if far == 2 else ("Blade", "SWORD_STEEL")))
                 self.fresh("lord", "rival")
                 game.aim("lord", (3, 4), "rival")
                 game.dice(*dice)
@@ -260,8 +306,11 @@ class Fights(Powers):
     def test_b131_b133_axes_and_bows(self) -> None:
         self.fights("Berserker", "Warrior", "Sniper", "Ranger")
 
-    def test_b131_b133_heavy_and_mounted(self) -> None:
-        self.fights("General", "Great Knight", "Paladin", "Wyvern Lord")
+    def test_b131_b133_in_heavy_armor(self) -> None:
+        self.fights("General", "Great Knight")
+
+    def test_b131_b133_mounted(self) -> None:
+        self.fights("Paladin", "Wyvern Lord")
 
     def test_b131_b133_magic(self) -> None:
         self.fights("Sage", "Druid", "Mage Knight")
@@ -307,7 +356,8 @@ class EveryPicture(unittest.TestCase):
             )
         ):
             at = begin
-            for line in part.splitlines():
+            steps = sorted(part.splitlines(), key=lambda line: line.startswith("C0D"))  # one artist put more behind it
+            for line in steps:
                 words = line.split("#")[0].split(maxsplit=2)
                 if not words or line.startswith("/") or words[0] == "L":
                     continue
@@ -356,10 +406,12 @@ def drawn(art: zipfile.ZipFile, name: str, behind: bool) -> list[list[str]]:
     there = next(n for n in art.namelist() if n.lower() == name.lower())
     found = lines(art.read(there))
     if found:
-        rows, named = [list(row) for row in found[0]], dict(enumerate(found[1]))
+        rows: list = [list(row) for row in found[0]]
+        named: dict = dict(enumerate(found[1]))
     else:
         dots = portraits.read_png(zipfile.Path(art, there), None)
-        rows, named = dots, {dot: ",".join(str(value >> 3) for value in dot) for row in dots for dot in row if dot}
+        rows = dots
+        named = {dot: ",".join(str(value >> 3) for value in dot) for row in dots for dot in row if dot}
     left = 248 if behind else 0
     if left >= len(rows[0]):
         return [[""] * 240 for _ in rows[2:]]
