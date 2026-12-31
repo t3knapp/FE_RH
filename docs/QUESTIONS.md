@@ -620,7 +620,7 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | Trading places: when does he tell you? | When one of the two is under half health | Two neighbors are there on turn 1, when it is no use yet | Easy |
 | Where is his switch? | Last row in Options, now called Tutorial: on, off, reset | "just the options" | Easy |
 | Where is "Reset tutorial"? | Under New run, and in Options as "Reset". Both do the same: he forgets what he said, and is turned on | You asked for a button that "only resets all flags" | Easy |
-| When is it there? | Once he has said something, or was turned off. New run then takes one more press | On a first run there is nothing to reset | Easy |
+| When is it there? | Once he has given a lesson. New run then takes one more press | On a first run there is nothing to reset | Easy |
 | What does a reset do to the hello? | Nothing. He says every lesson once more, but doesn't ask again if you are new | You just told him | Easy |
 | His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |

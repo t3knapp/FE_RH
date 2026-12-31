@@ -21,6 +21,21 @@ Options
 ## MENU_CREDITS
 Credits
 
+## MENU_BEGIN
+Begin
+
+## MENU_RESET
+Reset tutorial
+
+## MENU_BACK
+Go back
+
+## MENU_RESET_HELP
+The gambler teaches it all again.
+
+## MENU_RESET_DONE
+Done. He begins from the start.
+
 ## MENU_ENDS_RUN
 This ends the run you have.
 

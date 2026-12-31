@@ -7,6 +7,7 @@ from dataclasses import dataclass, replace
 
 from resting import page, wait_page
 from saving import EVERYTHING, QUIET, STARTS_OVER, TEACHES, Record
+from test_gambler import hear
 
 from game import HERE, STEPS, TITLE, Game, names, symbol
 
@@ -338,8 +339,8 @@ class TitleTest(unittest.TestCase):
     # ---------------------------------------------------------------- the tutorial
 
     def test_b143_reset_tutorial(self) -> None:
-        """He has said some of it, or all of it, or was turned off"""
-        for mode, taught in ((TEACHES, (5, 0)), (TEACHES, (0, 1)), (QUIET, (0, 0))):
+        """He has given some of them, and may have been turned off since"""
+        for mode, taught in ((TEACHES, (5, 0)), (TEACHES, (0, 1)), (QUIET, (5, 6))):
             with self.subTest(mode=mode, taught=taught):
                 game = self.begin()
                 game.record = replace(EVERYTHING, gambler=mode, taught=taught)
@@ -384,7 +385,7 @@ class TitleTest(unittest.TestCase):
         self.assertEqual(game.message, "MENU_ENDS_RUN")
         game.pick_row("No, wait")
         game.pick_row("Continue")
-        game.wait_for_day()
+        hear(game, "SHOP")  # he is at it again
         self.assertEqual((game.step(), game.seed()), ("SHOP", 77))
 
     # ---------------------------------------------------------------- credits

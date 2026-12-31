@@ -206,7 +206,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B140:** The name on the title is a drawing of its own, made from one line of text. Another name changes that one file and nothing else.
 - **B141:** Credits opens a screen that says for each thing we use what it is and who made it, and no more. It is as long as it has to be, and Up and Down move through all of it. Everything on it fits its place.
 - **B142:** The screen shows what is in `game/credits.txt`, and everyone in that list is named in the readme's Credits too, except the creator of this game, who is only named in the game.
-- **B143:** Once the old gambler has said something, or was turned off, New run shows its own rows first, with "Reset tutorial" among them. It makes him forget all he has said and turns him on, so every lesson comes once more. Nothing else changes, and a line below says so. While there is nothing to reset, the row isn't there.
+- **B143:** Once the old gambler has given a lesson, New run shows its own rows first, with "Reset tutorial" among them. It makes him forget all he has said and turns him on, so every lesson comes once more. Nothing else changes, and a line below says so. While there is nothing to reset, the row isn't there.
 
 *B135 to B140: Tyler, 2026-12-31, said "Menu and arenas are good" to the playable drawing of both, and "Title screen no gambler, just the options". The question before a run ends was in that drawing. The rest is Claude's proposal.*
 
