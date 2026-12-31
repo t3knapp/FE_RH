@@ -238,6 +238,7 @@ class OnTheSand(Gold):
                 game.wait(90)
                 self.assertNotEqual(see(game, meter), before, "the page is up")
                 game.press("B", 90)
+                game.screenshot(f"gold_after_{page}")
                 self.assertEqual(see(game, meter), before)
                 self.assertTrue(self.is_gold(tile((3, 6))))
                 gleams = 0
