@@ -265,3 +265,16 @@ A map can have 5 sets of 15 colors, and each block of 8 by 8 dots uses one set. 
 | Sand | `e8d8a0` `e0c890` `d0b878` `b89860` `987848` |
 | Stone, pillars and walls | `f0e8d0` `c8b8a0` `a08878` `685850` `382830` |
 | Crowd and cloth | `e0b088` `a87850` `b89048` `704830` `a85040` `703038` `788078`, and the stone colors |
+
+**The other nine arenas, a first look (2026-12-30, not in the game yet).** The same sand, stone and crowd, with these on top. Each arena fits the 5 sets on a test build, but without room taken yet for traps, stripes everywhere and rubble. Memory Lane is the others in dusk colors.
+
+| What | Colors |
+|---|---|
+| Fire | `c84020` `f08828` `f8e080` and `802818` |
+| Water in the Cistern | `a8d8d0` `60a098` `387878` `285858` |
+| Gold: statues, cases, mirrors | `f8f0a8` `e8b838` `b07820` `684018` |
+| Marble in the Trophy Hall | `d8d0b8` `c8c0a8` `b8a890` `988878` |
+| Cool tiles in the Hall of Mirrors | `d0d8d8` `b8c0c8` `a8b0b8` `8890a0` |
+| Violet frames and cloth | `a080c8` `685098` |
+| The Big Stage's boards | `d8b080` `c89868` `b88850` `906038` |
+| Meat and blood | `a04838` `783030` `d87860` `f0e0c8` |
