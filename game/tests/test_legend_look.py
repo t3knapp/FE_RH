@@ -6,6 +6,7 @@ import os
 import unittest
 from collections import Counter
 from collections.abc import Callable
+from functools import partial
 
 from building import BuildTest
 from keeping import COMMON, KINDS, BeastFight
@@ -377,7 +378,7 @@ class InBattle(Battle):
                     game.press("B", 90)
                 game.aim("vey", (4, 6), "captain")
                 game.dice("hit", "hit")
-                self.watch(lambda game=game: game.press("A", 0), f"gold_back_{page}")
+                self.watch(partial(game.press, "A", 0), f"gold_back_{page}")
                 while game.find_proc("gProc_ekrBattle"):
                     game.wait(2)
                 golds = []
