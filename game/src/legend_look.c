@@ -7,6 +7,7 @@
 #include "classes.h"
 #include "ekrbattle.h"
 #include "hardware.h"
+#include "uichapterstatus.h"
 #include "unitlistscreen.h"
 #include "variables.h"
 
@@ -17,7 +18,7 @@ void Old_EfxPrepareScreenFx(void);
 void Old_NewEkrGauge(void);
 
 #define BLUE_FIGURES 0xC /* the set of colors that the player's others have on the map */
-#define COLORS_ON_LIST 0xB
+#define COLORS_ON_PAGES 0xB
 #define PANEL_COLORS(side) (2 + (side))
 #define GAUGE_COLORS(side) (5 + (side))
 #define FIGHTER_COLORS(side) (7 + 2 * (side))
@@ -107,9 +108,11 @@ static void PutShades(int set, int up)
     EnablePaletteSync();
 }
 
+/* Two pages have something else in the legend's set, and leave that of a fourth army free. This one, about the fight,
+   has it there already, and loads everyone's colors again for each side */
 void Gold_Load(void)
 {
-    sSet = COLORS_OF_LEGEND;
+    sSet = Proc_Find(gProcScr_ChapterStatusScreen) != NULL ? COLORS_ON_PAGES : COLORS_OF_LEGEND;
     PutShades(sSet, 0);
 }
 
@@ -146,11 +149,11 @@ void Gold_StartsToGleam(void)
     Proc_Start(sProc_Gleam, PROC_TREE_3);
 }
 
-/* The list of the team has its headings in the legend's colors, and leaves those of a fourth army free */
+/* The list of the team only loads its headings' colors now, into the legend's set and the next */
 void Gold_OnList(struct UnitListScreenProc * proc)
 {
     Old_UnitList_Setup(proc);
-    sSet = COLORS_ON_LIST;
+    sSet = COLORS_ON_PAGES;
     PutShades(sSet, 0);
 }
 
@@ -187,22 +190,22 @@ static bool IsLegendOn(int side)
     return gBanimValid[side] == TRUE && Is_Legend(&fighter->unit);
 }
 
-static int CountThere(const u16 * colors, const struct Swap * swaps)
+/* How many colors a look changes, or 0 if one of them isn't there */
+static int CountIfAll(const u16 * colors, const struct Swap * swaps)
 {
-    int i, count = 0;
+    int i, count;
 
-    for (; swaps->from != 0; swaps++)
-        for (i = 1; i < 16; i++)
-            if (colors[i] == swaps->from)
-            {
-                count++;
-                break;
-            }
+    for (count = 0; swaps[count].from != 0; count++)
+    {
+        for (i = 1; i < 16 && colors[i] != swaps[count].from; i++)
+            ;
+        if (i == 16)
+            return 0;
+    }
 
     return count;
 }
 
-/* Of the looks of this class, the one with the most colors there, and the community's if two have as many */
 static const struct GoldLook * FindLook(int job, const u16 * colors)
 {
     const struct GoldLook * look;
@@ -211,10 +214,8 @@ static const struct GoldLook * FindLook(int job, const u16 * colors)
 
     for (look = gGoldLooks; look->job != 0; look++)
     {
-        if (look->job != job)
-            continue;
-        count = CountThere(colors, look->swaps);
-        if (count > 0 && count >= most)
+        count = look->job == job ? CountIfAll(colors, look->swaps) : 0;
+        if (count > most)
         {
             most = count;
             best = look;

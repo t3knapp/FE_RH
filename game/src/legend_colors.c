@@ -10,6 +10,7 @@
 #define BRIGHT RGB(31, 26, 8)
 #define PALE RGB(31, 30, 19)
 #define WHITE RGB(31, 31, 27)
+#define WOUND RGB(17, 6, 3)
 
 CONST_DATA struct GoldLook gGoldLooks[] = {
     /* The original figures, and the beasts */
@@ -132,13 +133,17 @@ CONST_DATA struct GoldLook gGoldLooks[] = {
     {
         JOB_NECROMANCER,
         {
-            { RGB(23, 20, 23), BRIGHT }, { RGB(16, 12, 15), GOLD }, { RGB(11, 8, 10), BRONZE },
+            /* the first stays, and tells the original from the community's woman, who has the others too */
+            { RGB(31, 31, 26), RGB(31, 31, 26) }, { RGB(23, 20, 23), BRIGHT }, { RGB(16, 12, 15), GOLD },
+            { RGB(11, 8, 10), BRONZE }, { RGB(21, 6, 22), GOLD }, { RGB(13, 3, 14), BRONZE },
+            { RGB(9, 4, 7), DARK },
         },
     },
     {
         JOB_GREAT_HOUND,
         {
-            { RGB(11, 28, 18), BRIGHT }, { RGB(8, 19, 12), GOLD }, { RGB(7, 11, 9), BRONZE },
+            { RGB(11, 28, 18), PALE }, { RGB(8, 19, 12), BRIGHT }, { RGB(7, 11, 9), BRONZE },
+            { RGB(23, 19, 23), GOLD }, { RGB(17, 11, 18), BRONZE }, { RGB(13, 6, 12), DARK },
         },
     },
     {
@@ -153,6 +158,7 @@ CONST_DATA struct GoldLook gGoldLooks[] = {
         {
             { RGB(25, 30, 18), PALE }, { RGB(23, 29, 17), BRIGHT }, { RGB(21, 27, 14), BRIGHT },
             { RGB(17, 23, 11), GOLD }, { RGB(11, 14, 8), BRONZE }, { RGB(6, 8, 5), DARK },
+            { RGB(28, 17, 19), WOUND }, { RGB(23, 11, 10), DARK },
         },
     },
     {
@@ -179,7 +185,8 @@ CONST_DATA struct GoldLook gGoldLooks[] = {
         JOB_GREAT_HORNED,
         {
             { RGB(24, 14, 23), BRIGHT }, { RGB(17, 9, 16), GOLD }, { RGB(14, 6, 14), BRONZE },
-            { RGB(9, 3, 8), DARK },
+            { RGB(9, 3, 8), DARK }, { RGB(24, 21, 23), GOLD }, { RGB(18, 17, 17), BRONZE },
+            { RGB(12, 11, 12), DARK },
         },
     },
 

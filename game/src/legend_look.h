@@ -15,7 +15,7 @@ struct Swap
     u16 from, to;
 };
 
-#define LOOK_COLORS 7 /* the most that turn gold in one look */
+#define LOOK_COLORS 8 /* the most that turn gold in one look */
 
 /* What turns gold in battle on someone who looks like a class. The community's figures and the original's have their
    own rows, for men and women too: a row counts if all of its colors are there. Ends with job 0 */
