@@ -1,12 +1,16 @@
 """The title and the opening menu, in the real game: B122 to B126. B127 is in test_tools.py."""
 
+import sys
 import unittest
 from dataclasses import dataclass
 
 from resting import page, wait_page
 from saving import TEACHES, Record
 
-from game import STEPS, TITLE, Game, names, symbol
+from game import HERE, STEPS, TITLE, Game, names, symbol
+
+sys.path.insert(0, str(HERE / "tools"))
+import pictures  # noqa: E402
 
 ALL = ["Continue", "New run", "Champions", "Unlocks", "Options"]
 HAND = 0x06010000  # its picture on every page
@@ -88,6 +92,23 @@ ROW = {
 }
 
 
+def shown(game: Game, layer: int, bits: int) -> list[list[int]]:
+    """One background as the screen has it: the color of each dot, or -1 where it is see-through"""
+    places = game.read(0x06006000 + 0x800 * layer, 0x800)
+    colors = [int.from_bytes(raw, "little") for raw in zip(*[iter(game.read(0x05000000, 0x200))] * 2, strict=True)]
+    size = bits * 8
+    tiles = game.read(0x06008000 if layer == 3 else 0x06000000, 0x8000)
+    rows = [[-1] * 240 for _ in range(160)]
+    for y in range(160):
+        for x in range(240):
+            place = int.from_bytes(places[(y // 8 * 32 + x // 8) * 2 :][:2], "little")
+            row = tiles[(place & 0x3FF) * size + y % 8 * bits :][:bits]
+            dot = row[x % 8] if bits == 8 else row[x % 8 // 2] >> 4 * (x % 2) & 15
+            if dot:
+                rows[y][x] = colors[dot if bits == 8 else (place >> 12) * 16 + dot]
+    return rows
+
+
 class NewSave(Opening):
     record = None
 
@@ -140,6 +161,32 @@ class TitleTest(unittest.TestCase):
             if game.title_is_up():
                 return
         self.fail("the title never came")
+
+    def test_b122_it_shows_the_name_the_arena_and_what_to_press(self) -> None:
+        """Every dot of the name and of what is behind it, as the screen has them, against the drawings"""
+        game = self.past_the_warning()
+        for _ in range(200):
+            if game.title_is_up():
+                break
+            game.wait(10)
+        game.wait(60)
+        name = pictures.read(HERE / "pictures" / "name.txt")
+        behind = pictures.read(HERE / "pictures" / "title.txt")
+        rows = shown(game, 1, 4)
+        for y, drawn in enumerate(name.pictures["NAME_OF_GAME"]):
+            self.assertEqual(rows[y], [name.colors.get(n, -1) for n in drawn], f"row {y} of the name")
+        rows = shown(game, 3, 8)
+        frames = list(behind.pictures.values())
+        for y in range(0, 160, 8):  # tile by tile, for a few may have moved on to the next frame already
+            for x in range(0, 240, 8):
+                tile = [rows[y + i][x : x + 8] for i in range(8)]
+                looks = [[[behind.colors[n] for n in frame[y + i][x : x + 8]] for i in range(8)] for frame in frames]
+                self.assertIn(tile, looks, f"behind it, at {x}, {y}")
+        press = [
+            any(dot >= 0 for row in shown(game, 0, 4)[144:160] for dot in row[x : x + 8]) for x in range(0, 240, 8)
+        ]
+        self.assertTrue(all(press[12:18]), "Press Start is written")
+        self.assertFalse(any(press[:10] + press[20:]), "in the middle")
 
     # ---------------------------------------------------------------- the menu
 

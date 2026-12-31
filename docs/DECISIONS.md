@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - The title and the opening menu
+
+- **Decided by Tyler:** "Can we do a custom menu for the game at the beginning?", "Title screen no gambler, just the options", and "Menu and arenas are good" to the playable drawing of both (B122 to B127)
+- **Decided by Claude:** the drawings are kept as letters in `game/pictures/`, written by the scripts in `devtools/title/`, so the build and its checks need no fonts and no numpy. Rejected: drawing them in the build
+- **Decided by Claude:** the name of the game is a file of its own, because it will change
+- **The font of the lettering** is Cinzel, under the Open Font License, which lies beside it
+
 ## 2026-12-30 - One legend a run, picked after the second boss
 
 - **Decided by Tyler:** "Can we have you choose a single unit to be legend after 2nd boss?", and then "Only move the legend" out of two plans. Classes stay at levels 3 and 6

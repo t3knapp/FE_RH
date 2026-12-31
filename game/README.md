@@ -11,7 +11,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `src/<piece>.c` | Code | `src/roar.h` |
 | `hooks/<piece>.txt` | Which game functions it replaces or wraps, which moments it listens to, its menu commands | `tools/hooks.py` |
 | `text/<piece>.txt` | Words. `## NAME` becomes `MSG_NAME`. `## GAME_695` takes the place of the game's own message 0x695 | `text/foundation.txt` |
-| `pictures/<set>.txt` | Small drawings of ours, in letters | `tools/pictures.py` |
+| `pictures/<set>.txt` | Drawings of ours, in letters. One with more than 15 colors fills the screen | `tools/pictures.py` |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
 | `arenas/<name>.toml` | A map drawn in letters, and where teams start | `arenas/colonnade.toml` |
 | `tests/test_<piece>.py` | Tests that play the real game | `tests/game.py` |

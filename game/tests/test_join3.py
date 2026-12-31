@@ -287,6 +287,7 @@ class Newcomers(BuildTest):
 
     def test_b50_the_longest_name_fits_beside_the_list(self) -> None:
         with Rest.at("SHOP") as game:
+            wait_page(game)  # before that, full hands would open a page of their own
             hold(game, "lord", (SWORD_STEEL, 20), (item("UNFINISHED_BOOK"), 1), (item("CRACKED_MIRROR"), 1))
             set_coins(game, 50)
             pick(game, "Buy")
