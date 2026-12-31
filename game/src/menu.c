@@ -2,6 +2,7 @@
 
 #include "menu.h"
 #include "credits.h"
+#include "gambler.h"
 #include "hall.h"
 #include "options.h"
 #include "scene.h"
@@ -62,7 +63,7 @@
 struct MenuSeen
 {
     u8 at, count;
-    u8 asks;  /* the question is on, not the menu */
+    u8 asks;  /* the rows of a new run are on, not the menu */
     u8 ready; /* waits for a button */
     u16 rows[ROWS]; /* MSG_ */
 };
@@ -147,16 +148,25 @@ static void PutRows(void)
     SetTextFont(NULL);
 }
 
-static void PutBox(void)
+/* A line in the box at the bottom. 0: no box */
+static void PutBox(int message)
 {
     int i, x, y;
+
+    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
+    if (message == 0)
+    {
+        BG_Fill(gBG0TilemapBuffer, 0);
+        BG_Fill(gBG1TilemapBuffer, 0);
+        return;
+    }
 
     for (y = 0; y < BOX_HIGH; y++)
         for (x = 0; x < BOX_WIDE; x++)
             gBG1TilemapBuffer[(BOX_TOP + y) * 0x20 + x] = TILEREF(BOX_TILE + y * BOX_WIDE + x, BOX_COLORS);
 
     ClearText(&sQuestion);
-    Text_DrawString(&sQuestion, GetStringFromIndex(MSG_MENU_ENDS_RUN));
+    Text_DrawString(&sQuestion, GetStringFromIndex(message));
     PutText(&sQuestion, TILEMAP_LOCATED(gBG0TilemapBuffer, ASK_LEFT, BOX_TOP + 1));
 
     for (i = 1; i <= 3; i++)
@@ -193,26 +203,35 @@ static void ListRows(int row)
             gMenuSeen.at = i;
 }
 
+/* What the box says about the row that the coin is on */
+static void Explain(void)
+{
+    if (gMenuSeen.rows[gMenuSeen.at] == MSG_MENU_RESET)
+        PutBox(MSG_MENU_RESET_HELP);
+    else
+        PutBox(Start_HasRun() ? MSG_MENU_ENDS_RUN : 0);
+}
+
+/* The rows of a new run */
 static void Ask(void)
 {
     gMenuSeen.count = 0;
     gMenuSeen.asks = TRUE;
-    AddRow(MSG_MENU_YES);
-    AddRow(MSG_MENU_NO);
-    gMenuSeen.at = 1;
+    AddRow(Start_HasRun() ? MSG_MENU_YES : MSG_MENU_BEGIN);
+    if (Gambler_HasTaught())
+        AddRow(MSG_MENU_RESET);
+    AddRow(Start_HasRun() ? MSG_MENU_NO : MSG_MENU_BACK);
+    gMenuSeen.at = Start_HasRun() ? gMenuSeen.count - 1 : 0;
 
     PutRows();
-    PutBox();
-    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
+    Explain();
 }
 
 static void DontAsk(void)
 {
     ListRows(MSG_MENU_NEW_RUN);
     PutRows();
-    BG_Fill(gBG0TilemapBuffer, 0);
-    BG_Fill(gBG1TilemapBuffer, 0);
-    BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
+    PutBox(0);
 }
 
 /* ---------------------------------------------------------------- the menu */
@@ -268,6 +287,8 @@ static void Move(int by)
 {
     gMenuSeen.at = (gMenuSeen.at + by + gMenuSeen.count) % gMenuSeen.count;
     PlaySoundEffect(SONG_SE_SYS_CURSOR_UD1);
+    if (gMenuSeen.asks)
+        Explain();
 }
 
 static void Menu_Waits(struct MenuProc * proc)
@@ -292,10 +313,15 @@ static void Menu_Waits(struct MenuProc * proc)
     else
         return;
 
-    if (proc->row == MSG_MENU_NO)
+    if (proc->row == MSG_MENU_NO || proc->row == MSG_MENU_BACK)
         DontAsk();
-    else if (proc->row == MSG_MENU_NEW_RUN && Start_HasRun())
+    else if (proc->row == MSG_MENU_NEW_RUN && (Start_HasRun() || Gambler_HasTaught()))
         Ask();
+    else if (proc->row == MSG_MENU_RESET)
+    {
+        Gambler_SetMode(GAMBLER_STARTS_OVER);
+        PutBox(MSG_MENU_RESET_DONE);
+    }
     else
     {
         gMenuSeen.ready = FALSE;
@@ -369,6 +395,7 @@ static void Menu_Leads(struct MenuProc * proc)
         Start_Continue(gameControl);
         break;
     case MSG_MENU_NEW_RUN:
+    case MSG_MENU_BEGIN:
     case MSG_MENU_YES:
         Start_NewRun(gameControl);
         break;

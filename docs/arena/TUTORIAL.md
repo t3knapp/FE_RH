@@ -22,7 +22,7 @@ He teaches the game, one thing at a time, when you first run into it.
 3. **Short.** At most three boxes of two lines. One tap each, and Start skips the whole talk. The very first hello has one box more.
 4. **Two lessons a turn at most.** The rest wait for a later turn, and come only if they still fit. Lessons marked *always* don't wait, because a choice or a danger is right there. When a screen between bouts opens, two at most as well.
 5. **Never during the rivals' turn.** What happens there is explained as your turn begins. Only a kneeling captain can't wait.
-6. **You can send him away.** His first question is whether you are new here. "I know it all" turns him off. Options turns him back on, or has him start over.
+6. **You can send him away.** His first question is whether you are new here. "I know it all" turns him off. Options turns him back on. "Reset tutorial", in Options and in New run, has him say everything once more.
 7. **The Guide stays as it is.** It is the place to read a rule again. He is only for the first time.
 
 He takes the place of the "Before you begin" page.
