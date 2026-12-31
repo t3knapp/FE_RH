@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from compiler import Symbol
-from rom import Rom, lz77_store
+from rom import Rom, lz77_store, plain_store
 from scenes import FRAMES, HIGH, WIDE, Look, Scene
 from sprites import Color
 from tables import Table, constant
@@ -261,7 +261,7 @@ def write(
         places = range(free, free := free + 4)
         assert free < 256
         for place, data in zip(
-            places, (lz77_store(frames[0]), colors, lz77_store(tiles), lz77_store(layout)), strict=True
+            places, (plain_store(frames[0]), colors, plain_store(tiles), lz77_store(layout)), strict=True
         ):
             rom.write_u32(parts + place * 4, rom.append(data))
 

@@ -1,3 +1,4 @@
 # What the arenas look like: src/arena_looks.c. tools/scenes.py paints them
-replace DisplayBmTile Looks_DrawTile
+replace RenderBmMap Looks_DrawMap
+replace RenderBmMapOnBg2 Looks_DrawMapInFront
 replace BMapVSync_UpdateMapImgAnimations Looks_Crowd

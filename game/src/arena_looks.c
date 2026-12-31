@@ -10,6 +10,8 @@
 #include "bmmap.h"
 #include "hardware.h"
 
+#define SCREEN_WIDE 15 /* tiles */
+#define SCREEN_HIGH 10
 #define ROAR_JUMPS 8 /* B125 */
 #define JUMP_FRAMES 10
 #define RINGS 3
@@ -82,66 +84,107 @@ static int ViewOfCase(int x, int y)
     }
 }
 
-/* The state of the arena, as far as this tile shows it. It follows from the map where it can, so that both change
-   together. */
-static int ViewOf(int x, int y)
+/* The state of the whole arena. It follows from the map where it can, so that both change together. */
+static int ViewOfArena(int arena)
 {
-    switch (gPlaySt.chapterIndex)
-    {
-    case ARENA_CISTERN:
+    if (arena == ARENA_CISTERN)
         return Floor_GroundAt(SPOUT_X, SPOUT_Y) == GROUND_WATER ? VIEW_CISTERN_WET : VIEW_CISTERN_DRY;
-    case ARENA_SINKING_FLOOR:
+
+    if (arena == ARENA_SINKING_FLOOR)
         return VIEW_SINKING_FLOOR_EDGE_0 + RingsGone();
-    case ARENA_MEMORY_LANE:
-        switch (Moving_Kind())
-        {
-        case MOVES_NOT:
-            return VIEW_MEMORY_LANE_PILLARS;
-        case MOVES_FIRE:
-            return VIEW_MEMORY_LANE_FIRE;
-        default:
-            return VIEW_MEMORY_LANE_EDGE_0 + RingsGone();
-        }
-    case ARENA_BIG_STAGE:
-        return ViewOfLight(x, y);
-    case ARENA_TROPHY_HALL:
-        return gBmMapBaseTiles[y][x] == TILE_CASE_FULL ? ViewOfCase(x, y) : VIEW_TROPHY_HALL_PLAIN;
-    default:
+
+    if (arena != ARENA_MEMORY_LANE)
         return 0;
+
+    switch (Moving_Kind())
+    {
+    case MOVES_NOT:
+        return VIEW_MEMORY_LANE_PILLARS;
+    case MOVES_FIRE:
+        return VIEW_MEMORY_LANE_FIRE;
+    default:
+        return VIEW_MEMORY_LANE_EDGE_0 + RingsGone();
     }
 }
 
-static int LookAt(int x, int y)
+/* Of one tile. Most arenas look the same all over, and each tile of these two has its own. */
+static int ViewOfTile(int x, int y)
 {
-    const struct ArenaLooks * looks = &gArenaLooks[gPlaySt.chapterIndex];
-    int tile = gBmMapBaseTiles[y][x];
-    const u16 * plane;
-    int column;
+    if (gPlaySt.chapterIndex == ARENA_BIG_STAGE)
+        return ViewOfLight(x, y);
 
-    if (gPlaySt.chapterIndex >= ARENAS_END || looks->columns == NULL)
-        return tile;
-
-    column = looks->columns[tile >> 2];
-
-    if (column == 0)
-        return tile;
-
-    plane = looks->planes[ViewOf(x, y) * looks->columnCount + column - 1];
-
-    return plane != NULL && plane[y * LOOKS_ACROSS + x] != 0 ? plane[y * LOOKS_ACROSS + x] : tile;
+    return gBmMapBaseTiles[y][x] == TILE_CASE_FULL ? ViewOfCase(x, y) : VIEW_TROPHY_HALL_PLAIN;
 }
 
-/* In place of the game's own, which draws every tile of the map */
-void Looks_DrawTile(u16 * screen, int screenX, int screenY, int x, int y)
+/* The whole map is drawn each time a menu closes. That must not cost a frame, so the state of the arena is worked out
+   once, and each row is found once. */
+static void DrawMap(u16 * screen)
 {
-    u16 * out = screen + screenY * 0x40 + screenX * 2;
-    const u16 * corners = sTilesetConfig + LookAt(x, y);
-    int colors = (gBmMapFog[y][x] != 0 ? COLORS : FOG_COLORS) << 12;
+    int arena = gPlaySt.chapterIndex;
+    const struct ArenaLooks * looks = arena < ARENAS_END ? &gArenaLooks[arena] : NULL;
+    const u16 * const * planes = NULL;
+    bool each = arena == ARENA_BIG_STAGE || arena == ARENA_TROPHY_HALL;
+    int x, y;
 
-    out[0x00] = corners[0] + colors;
-    out[0x01] = corners[1] + colors;
-    out[0x20] = corners[2] + colors;
-    out[0x21] = corners[3] + colors;
+    if (looks != NULL && looks->columns != NULL)
+        planes = looks->planes + (each ? 0 : ViewOfArena(arena) * looks->columnCount) - 1; /* columns begin at 1 */
+
+    gBmSt.mapRenderOrigin.x = gBmSt.camera.x >> 4;
+    gBmSt.mapRenderOrigin.y = gBmSt.camera.y >> 4;
+
+    for (y = 0; y < SCREEN_HIGH; y++)
+    {
+        int row = gBmSt.mapRenderOrigin.y + y;
+        const u16 * tiles = gBmMapBaseTiles[row] + gBmSt.mapRenderOrigin.x;
+        const u8 * fog = gBmMapFog[row] + gBmSt.mapRenderOrigin.x;
+        u16 * out = screen + y * 0x40;
+
+        for (x = 0; x < SCREEN_WIDE; x++, out += 2)
+        {
+            int tile = tiles[x];
+            const u16 * corners;
+            int colors;
+
+            if (planes != NULL)
+            {
+                int column = looks->columns[tile >> 2];
+
+                if (column != 0)
+                {
+                    const u16 * plane = planes[each ? column + ViewOfTile(x, row) * looks->columnCount : column];
+
+                    if (plane != NULL && plane[row * LOOKS_ACROSS + x] != 0)
+                        tile = plane[row * LOOKS_ACROSS + x];
+                }
+            }
+
+            corners = sTilesetConfig + tile;
+            colors = (fog[x] != 0 ? COLORS : FOG_COLORS) << 12;
+
+            out[0x00] = corners[0] + colors;
+            out[0x01] = corners[1] + colors;
+            out[0x20] = corners[2] + colors;
+            out[0x21] = corners[3] + colors;
+        }
+    }
+}
+
+/* These two are in place of the game's own, and the only ways a map is drawn: no arena is larger than the screen, so
+   none ever scrolls. */
+void Looks_DrawMap(void)
+{
+    DrawMap(gBG3TilemapBuffer);
+    BG_EnableSyncByMask(BG3_SYNC_BIT);
+    BG_SetPosition(BG_3, 0, 0);
+    SetDispEnable(TRUE, TRUE, TRUE, TRUE, TRUE);
+}
+
+void Looks_DrawMapInFront(void)
+{
+    SetBackgroundTileDataOffset(BG_2, 0x8000);
+    DrawMap(gBG2TilemapBuffer);
+    BG_EnableSyncByMask(BG2_SYNC_BIT);
+    BG_SetPosition(BG_2, 0, 0);
 }
 
 /* ------------------------------------------------------------------------------------------------- the crowd */

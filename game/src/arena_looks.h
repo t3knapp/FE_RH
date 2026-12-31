@@ -2,7 +2,7 @@
 #define ARENA_LOOKS_H
 
 /* What the arenas look like: B122 to B125. The rules keep a plain map in gBmMapBaseTiles, "sand" or "water". Which picture
-   of it a tile gets is decided here, as the game draws it, by where it lies and by the state of the arena.
+   of it a tile gets is decided here, as the map is drawn, by where it lies and by the state of the arena.
    tools/scenes.py paints the pictures, and tools/arenas.py makes the tables. */
 
 #include "fight.h"
