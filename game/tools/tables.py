@@ -6,10 +6,11 @@ Every file can hold any of these, and a name may be used only once over all file
     [class.Name]         slot, stats, growth  on top of docs/arena/classes/data/classes.json. Also moves, how they
                                            fight on the battle screen with each weapon, by the game's own animations
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, help for a message name, and
-                                           captain = true
+                                           captain = true, and woman = true for the figure they wear
     [face.name]          a portrait that isn't ours, see faces.py. of = "name" says whose it is if they are called
                                            otherwise, like = 0x02 which of the original's is used without it,
                                            trim = true that colors may be joined if there are too many
+    [look.Class]         the figures that a class wears on the map, see looks.toml and figures.py
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours.
                                            docs/arena/ITEMS.md says which slots are taken. Also look = "AXE_IRON",
                                            whose battle look it borrows, bonus = { def = 2 } while it is in hand, and
@@ -34,7 +35,7 @@ from compiler import Symbol
 from rom import Rom
 
 Table = dict[str, Any]
-SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "terrain", "fight", "face")
+SECTIONS = ("numbers", "class", "person", "item", "set", "tile", "drawing", "terrain", "fight", "face", "look")
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure
@@ -109,6 +110,8 @@ def check(tables: Table) -> None:
             raise SystemExit(f"{name} is a {person['class']}, which is not one of our classes")
         if not 0 < person["id"] < 0x100:
             raise SystemExit(f"{name}: ids go from 1 to 255")
+    if tables["look"].keys() - tables["class"].keys():
+        raise SystemExit(f"a look is for a class that doesn't exist: {tables['look'].keys() - tables['class'].keys()}")
     for name, entry in tables["item"].items():
         if not 0 < entry["slot"] < ITEMS:
             raise SystemExit(f"item {name}: slots go from 1 to {ITEMS - 1}")

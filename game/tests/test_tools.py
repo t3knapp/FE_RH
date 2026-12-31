@@ -14,9 +14,8 @@ from pathlib import Path
 from game import HERE
 
 sys.path.insert(0, str(HERE / "tools"))
-import figures  # noqa: E402
-
 import faces  # noqa: E402
+import figures  # noqa: E402
 import hooks  # noqa: E402
 import pictures  # noqa: E402
 import portraits  # noqa: E402
@@ -364,6 +363,23 @@ class Figures(unittest.TestCase):
             tiles = figures.walking(figures.read(self.TABLES, folder)[0], self.own())
             self.assertEqual(len(tiles), 32 * 256, "the original has 240 pieces of 32 bytes, and at most 5 more")
             self.assertEqual(tiles[32:64], bytes([0x55] * 32))
+
+    def test_b131_a_picture_drawn_the_other_way_round_is_turned(self) -> None:
+        """Three pictures of someone who was picked close the sheet. Some artists begin with the last of them"""
+        folder, _ = self.art(16, 48)
+        steps = [[1 + row // 32 % 15] * 32 for row in range(480)]
+        with zipfile.ZipFile(folder / "map/figures.zip", "a") as art:
+            for kind, rows in (("stand", steps[:48]), ("walk", steps)):
+                art.writestr(f"trapper_woman_{kind}.png", full_png([[self.COLORS[dot] for dot in row] for row in rows]))
+        turned = {**self.TABLES, "look": {"Trapper": {"always": True, "last_first": True}}}
+        plain, other = (figures.walking(figures.read(t, folder)[1], self.own()) for t in (self.TABLES, turned))
+        block = 16 * 32
+        first = 12 * block
+        self.assertEqual(plain[:first], other[:first], "walking stays as it is")
+        picked = [plain[first + i * block : first + (i + 1) * block] for i in range(3)]
+        self.assertEqual(len(set(picked)), 3)
+        self.assertEqual(other[first : first + 3 * block], b"".join(reversed(picked)))
+        self.assertEqual(plain[first + 3 * block :], other[first + 3 * block :])
 
     def test_b130_a_picture_that_does_not_fit_is_refused(self) -> None:
         folder, _ = self.art(24, 48)

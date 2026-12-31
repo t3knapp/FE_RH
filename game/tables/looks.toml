@@ -1,0 +1,88 @@
+# Who looks like what on the map, by class. tools/figures.py says how a picture gets into the game, src/figures.c who
+# wears it. The pictures are the community's, in map/figures.zip of the folder for --art. Tyler picked each, 2026-12-31.
+#
+# her = the original's class with the woman's figure, if it draws one
+# always = true: the original never looks like this class of ours, so everyone wears the new figure, rivals too.
+#          Otherwise it is for someone of ours with a second class (B131)
+# last_first = true: the three pictures of someone who was picked are drawn the other way round than the original's
+# man, woman = the name of the picture. Usually it is the class's own name, as in "trapper_man"
+
+# The starting classes
+[look.Blade]
+her = 20
+
+[look.Archer]
+her = 26
+
+[look.Mage]
+her = 38
+
+[look.Trapper]
+always = true
+
+[look.Surgeon]
+always = true
+
+[look.Hexer]
+always = true
+last_first = true
+
+[look.Enchanter]
+always = true
+
+# The first classes
+[look.Swordmaster]
+her = 22
+
+[look.Assassin]
+her = 24
+
+[look.Hero]
+her = 18
+woman = "hero_woman_B"
+
+[look.Berserker]
+
+[look.Warrior] # the man keeps the original's
+man = ""
+
+[look.General]
+man = "general_all"
+woman = "general_all"
+
+[look."Great Knight"]
+man = "great_knight_all"
+woman = "great_knight_all"
+
+[look.Paladin]
+
+[look."Wyvern Lord"]
+her = 34
+man = "wyvern_lord_all"
+woman = "wyvern_lord_all"
+
+[look.Sniper]
+her = 28
+last_first = true
+
+[look.Ranger] # the man keeps the original's
+man = ""
+
+[look.Rogue]
+woman = "rogue_woman_A"
+
+[look.Sage]
+her = 40
+
+[look.Druid]
+
+[look."Mage Knight"]
+her = 42
+
+[look.Bishop]
+her = 44
+
+[look.Valkyrie]
+last_first = true
+
+[look.Necromancer]

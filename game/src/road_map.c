@@ -6,6 +6,7 @@
 #include "bosses.h"
 #include "classes.h"
 #include "deeds.h"
+#include "figures.h"
 #include "hall.h"
 #include "quarters.h"
 #include "bm.h"
@@ -318,6 +319,17 @@ static void PutLaurels(void)
         PutLaurel(15, (BOX_TOP + 3) * 8 + 4, 8);
 }
 
+/* The real person behind someone who waits there */
+static int WhoIs(const struct Muster * muster, int i)
+{
+    int person = muster->rivals[i].person;
+
+    if (muster->hero != 0 && person == PID_CAPTAIN)
+        return gRecord.hall[muster->hero - 1].as.person;
+
+    return person == PID_CAPTAIN ? PID_ENZO + muster->name : person == PID_CAPTAIN_TWO ? PID_ENZO + muster->second : person;
+}
+
 /* About 90 sprites. The game has room for 128 and hangs past that, so only once a frame. */
 static void Road_Show(void)
 {
@@ -344,7 +356,8 @@ static void Road_Show(void)
     }
 
     for (i = 0; i < muster->count && !sBoxIsHis; i++)
-        PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS | OAM2_LAYER(1), muster->rivals[i].job);
+        PutUnitSpriteForClassId(4, 8 + i * 8 * FIGHTERS_APART(muster->count), FIGHTERS_Y, THEIRS | OAM2_LAYER(1),
+            muster->rivals[i].job | (Look_IsWoman(WhoIs(muster, i)) ? A_WOMAN : 0));
 
     PutLaurels();
     SyncUnitSpriteSheet();

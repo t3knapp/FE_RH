@@ -43,6 +43,7 @@ help = "HELP_IDRIS"
 id = 0x20
 name = "Nettle"
 class = "Spear"
+woman = true
 face = 0x08
 help = "HELP_NETTLE"
 
@@ -99,6 +100,7 @@ help = "HELP_ASH"
 id = 0x28
 name = "Lark"
 class = "Enchanter"
+woman = true
 face = 0x22
 help = "HELP_LARK"
 
@@ -115,6 +117,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x31
 name = "Hild"
 class = "Blade"
+woman = true
 face = 0x31
 help = "HELP_ONCE_CAPTAIN"
 
@@ -122,6 +125,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x32
 name = "Bruna"
 class = "Blade"
+woman = true
 face = 0x32
 help = "HELP_ONCE_CAPTAIN"
 
@@ -136,6 +140,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x34
 name = "Tamsin"
 class = "Blade"
+woman = true
 face = 0x34
 help = "HELP_ONCE_CAPTAIN"
 
@@ -150,6 +155,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x36
 name = "Ilse"
 class = "Blade"
+woman = true
 face = 0x36
 help = "HELP_ONCE_CAPTAIN"
 
@@ -171,6 +177,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x39
 name = "Selka"
 class = "Blade"
+woman = true
 face = 0x39
 help = "HELP_ONCE_CAPTAIN"
 
@@ -185,6 +192,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x3b
 name = "Nessa"
 class = "Blade"
+woman = true
 face = 0x3b
 help = "HELP_ONCE_CAPTAIN"
 
@@ -199,6 +207,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x3d
 name = "Oda"
 class = "Blade"
+woman = true
 face = 0x3d
 help = "HELP_ONCE_CAPTAIN"
 
@@ -220,6 +229,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x40
 name = "Petra"
 class = "Blade"
+woman = true
 face = 0x40
 help = "HELP_ONCE_CAPTAIN"
 
@@ -234,6 +244,7 @@ help = "HELP_ONCE_CAPTAIN"
 id = 0x42
 name = "Sigrid"
 class = "Blade"
+woman = true
 face = 0x43
 help = "HELP_ONCE_CAPTAIN"
 

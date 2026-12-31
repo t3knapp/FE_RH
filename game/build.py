@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE / "tools"))
 import arenas  # noqa: E402
 import compiler  # noqa: E402
 import faces  # noqa: E402
+import figures  # noqa: E402
 import hooks  # noqa: E402
 import pictures  # noqa: E402
 import tables  # noqa: E402
@@ -136,6 +137,7 @@ def main() -> None:
     symbols = compiler.read_symbols(HERE / "symbols.txt")
     table = tables.read(files("tables", "toml"), CLASSES)
     portraits = faces.read(table, args.art)
+    look = figures.read(table, args.art)
     arena = arenas.read(files("arenas", "toml"), table)
     text = {**words.read(files("text", "txt")), **tables.names(table)}
     message = {name: words.FIRST + i for i, name in enumerate(text)}
@@ -149,6 +151,7 @@ def main() -> None:
         **{f"MSG_{name}": number for name, number in message.items()},
         **tables.constants(table),
         **faces.constants(portraits),
+        **figures.constants(look),
         **arenas.constants(arena, table),
     }
     write_header(constants, plugs, out)
@@ -156,6 +159,7 @@ def main() -> None:
     (out / "fights.c").write_text(tables.fights_code(table, arena))
     (out / "classes_table.c").write_text(tables.classes_code(table))
     (out / "looks.c").write_text(tables.looks_code(table))
+    (out / "figures_table.c").write_text(figures.code(table, look))
     (out / "moments.c").write_text(hooks.moments_code(plugs, run_shape()))
     (out / "way_back.s").write_text(hooks.way_back_code(plugs))
     header, drawn = pictures.code(files("pictures", "txt"), args.art)
@@ -163,7 +167,16 @@ def main() -> None:
     (out / "pictures.c").write_text(drawn)
     made = [
         out / name
-        for name in ("words.c", "pictures.c", "fights.c", "classes_table.c", "looks.c", "moments.c", "way_back.s")
+        for name in (
+            "words.c",
+            "pictures.c",
+            "fights.c",
+            "classes_table.c",
+            "looks.c",
+            "figures_table.c",
+            "moments.c",
+            "way_back.s",
+        )
     ]
     code, ours = compiler.compile_all([*files("src", "c"), *made], decomp, HERE / "src", out, symbols)
     wanted = [*plugs.replace.values(), *plugs.wrap.values(), *(n for _, n in plugs.unit_commands + plugs.map_commands)]
@@ -180,6 +193,7 @@ def main() -> None:
     assert rom.append(code) == compiler.BASE
     tables.write(rom, symbols, table, message)
     faces.write(rom, symbols, table, portraits)
+    figures.write(rom, symbols, ours, table, look)
     arenas.write(rom, symbols, ours, arena, table, message, text, decomp)
     plug_in(rom, symbols, ours, plugs)
     for name in text:
