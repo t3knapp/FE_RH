@@ -17,6 +17,7 @@ from fighting import STATES
 from test_animations import shown
 from test_classes import CLASSES, WEAPONS, Powers, job
 from test_figures import DRAWN_TWICE, FIRST, FOR_ALL, NEW, PICKED_FIRST, START_OF, STARTERS
+from test_legend_look import LOOKS, OUR_SIDE, Battle, clothes, most
 
 from game import CHARACTER, HERE, constant, names, symbol
 
@@ -322,6 +323,30 @@ class Fights(Powers):
 
 
 @unittest.skipUnless(HAS_ART, "without the community's animations there are no new ones")
+class Legends(Battle):
+    """The one legend is gold in every figure they can have: the original's man and woman, and the picked ones"""
+
+    def gold(self, name: str, who: str, second: str) -> int:
+        """How many more dots of gold than on the same fighter who is no legend"""
+        ours, far = "vey" if who == "man" else "moth", name == "Sniper"
+        shots = []
+        for legend in ("", name):
+            places: dict[str, Any] = {ours: (3, 6), "captain": (5, 6)}
+            game = self.begin(animations=True, **places)
+            self.make(ours, "Blade", name, second, legend=legend)
+            game.aim(ours, (3, 6) if far else (4, 6), "captain")
+            game.dice("hit", "hit")
+            shots.append(self.watch(lambda game=game: game.press("A", 0), f"legend_{name}_{who}".replace(" ", "_")))
+        return most(*shots, OUR_SIDE, clothes)
+
+    def test_b144_before_and_after_their_second_class(self) -> None:
+        for name in LOOKS:
+            for who in ("man", "woman"):
+                for second in ("", "Assassin"):
+                    with self.subTest(name, who=who, second=second):
+                        self.assertGreater(self.gold(name, who, second), 60)
+
+
 class EveryPicture(unittest.TestCase):
     """What is in the game against what the artists drew, for each animation from its first to its last step"""
 
