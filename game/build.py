@@ -108,7 +108,7 @@ def show_gambler_option(rom: Rom, message: dict[str, int]) -> None:
     assert rom.read(at, 2) == b"\x9f\0" and rom.read(OPTION_ORDER + ROWS_SHOWN, 1) == b"\0"
     choices = b"".join(
         struct.pack("<2H2BH", message[f"OLDMAN_{name}_HELP"], message[f"OLDMAN_{name}"], x, wide, 0)
-        for name, x, wide in (("ON", 0x70, 2), ("OFF", 0x87, 3), ("AGAIN", 0xA2, 7))
+        for name, x, wide in (("ON", 0x70, 2), ("OFF", 0x87, 3), ("AGAIN", 0xAC, 7))
     )
     rom.write(at, struct.pack("<2H", message["OLDMAN_OPTION"], 0) + choices + bytes(8) + rest)
     rom.write(OPTION_ORDER + ROWS_SHOWN, bytes([UNSHOWN]))

@@ -420,14 +420,20 @@ static void Move(struct PageProc * proc, int by)
     DrawAll(proc);
 }
 
-/* His box is as high as that of a page that isn't tall */
+static void Wipe(int x, int y, int wide, int high)
+{
+    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, x, y), wide - 1, high - 1, 0);
+    TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, x, y), wide - 1, high - 1, 0);
+}
+
+/* His box is as high as that of a page that isn't tall, and his face stands where the side is */
 static void MakeRoom(void)
 {
-    if (!sTaller)
-        return;
+    if (sTaller)
+        Wipe(0, ABOUT_TOP - TALLER, LIST_WIDE, TALLER);
 
-    TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, 0, ABOUT_TOP - TALLER), LIST_WIDE - 1, TALLER - 1, 0);
-    TileMap_FillRect(TILEMAP_LOCATED(gBG1TilemapBuffer, 0, ABOUT_TOP - TALLER), LIST_WIDE - 1, TALLER - 1, 0);
+    if (sListWide != LIST_WIDE)
+        Wipe(sListWide, LIST_TOP, LIST_WIDE - sListWide, LIST_HIGH - sTaller);
 }
 
 void Page_LetSpeak(ProcPtr proc, int message)

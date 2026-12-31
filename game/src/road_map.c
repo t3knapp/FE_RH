@@ -330,8 +330,10 @@ static void Road_Show(void)
     {
         const struct Stop * stop = &gRoadMap.stops[i];
 
-        PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
-            stop->boss == BOSS_OLD_CHAMPION ? gChampion.job : stop->boss ? sBossLooks[stop->boss] : sLooks[stop->type]);
+        if (i != STOP_BIG || !sBoxIsHis) /* behind his head, and would stick out of it */
+            PutUnitSpriteForClassId(4, NODE_X(i), NODE_Y(i), (IsAhead(i) ? THEIRS : GRAY) | OAM2_LAYER(2),
+                stop->boss == BOSS_OLD_CHAMPION ? gChampion.job : stop->boss ? sBossLooks[stop->boss]
+                : sLooks[stop->type]);
 
         for (j = 0; j < stop->danger && stop->type != TEAM_BOSS; j++)
             PutSprite(5, NODE_X(i) + 34, NODE_Y(i) + 9 - j * 6, gObject_8x8, OAM2_CHR(PIP_TILE) | OAM2_LAYER(2) | THEIRS);
