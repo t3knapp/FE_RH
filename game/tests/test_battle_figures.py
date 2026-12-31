@@ -9,6 +9,7 @@ import sys
 import unittest
 import zipfile
 import zlib
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -336,8 +337,8 @@ class Legends(Battle):
             self.make(ours, "Blade", name, second, legend=legend)
             game.aim(ours, (3, 6) if far else (4, 6), "captain")
             game.dice("hit", "hit")
-            shots.append(self.watch(lambda game=game: game.press("A", 0), f"legend_{name}_{who}".replace(" ", "_")))
-        return most(*shots, OUR_SIDE, clothes)
+            shots.append(self.watch(partial(game.press, "A", 0), f"legend_{name}_{who}".replace(" ", "_")))
+        return most(shots[0], shots[1], OUR_SIDE, clothes)
 
     def test_b144_before_and_after_their_second_class(self) -> None:
         for name in LOOKS:

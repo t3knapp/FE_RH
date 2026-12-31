@@ -292,6 +292,8 @@ class BeastOnTheSand(Gold, BeastFight):
 
 
 class Battle(Gold):
+    second = "Assassin"  # the class that brings the look of the first
+
     def watch(self, start: Callable[[], None], name: str) -> Shots:
         """The four parts of the battle screen, a few times while both fighters are on it"""
         game = self.game
@@ -308,9 +310,9 @@ class Battle(Gold):
         self.assertEqual(len(seen), 9, "no battle screen")
         return seen
 
-    def attack(self, first: str, legend: bool, second: str = "Assassin") -> Shots:
+    def attack(self, first: str, legend: bool) -> Shots:
         game = self.begin(animations=True, vey=(3, 6), captain=(5, 6))
-        self.make("vey", "Blade", first, second, legend=first if legend else "")
+        self.make("vey", "Blade", first, self.second, legend=first if legend else "")
         game.aim("vey", (3, 6) if first == "Sniper" else (4, 6), "captain")
         game.dice("hit", "hit")
         return self.watch(lambda: game.press("A", 0), f"gold_battle_{first.replace(' ', '_')}_{legend}")
@@ -326,8 +328,9 @@ class InBattle(Battle):
     def test_b144_the_necromancers_cloak_too(self) -> None:
         """It is the largest thing they wear, and often hides the robe. With the community's pictures in the build, the
         original's figure is only worn until the second class"""
+        self.second = ""
         mauve = {(23, 20, 23), (16, 12, 15), (11, 8, 10)}
-        plain, gold = (self.attack("Necromancer", legend, second="") for legend in (False, True))
+        plain, gold = (self.attack("Necromancer", legend) for legend in (False, True))
         self.assertGreater(max(count(shot[OUR_SIDE], mauve) for shot in plain), 100)
         self.assertEqual(max(count(shot[OUR_SIDE], mauve) for shot in gold), 0)
 
