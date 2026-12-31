@@ -24,7 +24,7 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 ## Colors and room
 
-**Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. The legend has set 9 on the map and on pages, and set 11 on the list of the team, whose headings take 9 and 10. **Nothing else may use set 9 on the map.** In battle the fighter's own set changes, by the table in `game/src/legend_colors.c`. A new figure for a class needs a row there. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
+**Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. The legend has set 9 on the map and on pages, and set 11 on the list of the team and the page about the fight, which have something else in 9. **Nothing else may use set 9 on the map.** In battle the fighter's own set changes, by the table in `game/src/legend_colors.c`. A new figure for a class needs a row there. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
 
 ## Foundation
 

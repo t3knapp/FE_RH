@@ -8,6 +8,8 @@ Tyler picked "Gold figure and panels" from a page with pictures. Built as B143 t
 - `game/src/legend_colors.c` says which colors turn gold in battle, one row for each look: the original's 18 classes, the seven beasts, and the community's figures that Tyler picked.
 - Every row for a community figure was checked against all its weapons' pictures. They fit.
 
+- The review found the page about the fight with a yellow time plate, because it shares a set of colors with the legend. Fixed, with a test. Fable's look led to a gold body for the Hound.
+
 ## What is next
 
 - **The community's battle figures aren't in the game yet.** When they are, look at a legend of each once in the real game. They have to keep the player's colors they came with, or their row no longer fits.
