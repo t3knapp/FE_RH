@@ -47,6 +47,7 @@ This is an unofficial, free, personal fan project. It is not affiliated with or 
 
 - [The Sacred Stones decompilation](https://github.com/FireEmblemUniverse/fireemblem8u) by the Fire Emblem Universe community, which the code is written against
 - [agbcc](https://github.com/pret/agbcc) by pret, the compiler
+- The gambler's portrait is by Eden, from the [community's free collection](https://github.com/Klokinator/FE-Repo)
 - [mGBA](https://mgba.io), which plays the game in our automatic tests
 
 Developed with assistance from Claude Opus 5.6 and Claude Fable 5.2.
