@@ -121,9 +121,9 @@ class Game:
         self.leave_title("s")
 
     def leave_title(self, held: str = "") -> None:
-        """Press Start until the title is gone. held: buttons to keep down meanwhile."""
-        if self.record and not any(self.read(copy, 3) == b"REC" for copy in COPIES):
-            self.write(COPIES[0], in_save(self.record.pack()))
+        """Press Start until the title is gone. held: buttons to keep down meanwhile. Without Select there is the opening
+        menu on the way, where Start picks the first row: Continue, or New run if there is nothing to go on with."""
+        self.bring_record()
         for _ in range(60):
             if self.map_is_up() or self.day_is_on():
                 return
@@ -133,6 +133,11 @@ class Game:
             else:
                 self.wait(12)
         raise AssertionError("the title never went away")
+
+    def bring_record(self) -> None:
+        """Before the title is left: the save knows what earlier runs left, unless it knows something already."""
+        if self.record and not any(self.read(copy, 3) == b"REC" for copy in COPIES):
+            self.write(COPIES[0], in_save(self.record.pack()))
 
     def close(self) -> None:
         assert self.process.stdin and self.process.stdout

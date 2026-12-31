@@ -1,0 +1,285 @@
+"""The title and the opening menu, in the real game: B122 to B126. B127 is in test_tools.py."""
+
+import unittest
+from dataclasses import dataclass
+
+from resting import page, wait_page
+from saving import TEACHES, Record
+
+from game import STEPS, TITLE, Game, names, symbol
+
+ALL = ["Continue", "New run", "Champions", "Unlocks", "Options"]
+OPTIONS = 0x40  # struct PlaySt: where its options are
+
+
+@dataclass
+class Menu:
+    rows: list[str]
+    at: int
+    asks: bool
+
+    @property
+    def row(self) -> str:
+        return self.rows[self.at]
+
+
+class Opening(Game):
+    def title_is_up(self) -> bool:
+        return self.find_proc("sProc_Title") != 0
+
+    def menu_now(self) -> Menu | None:
+        """The opening menu, if it waits for a button. struct MenuSeen in src/menu.c"""
+        if not self.find_proc("sProc_Opening"):
+            return None
+        at, count, asks, ready = self.read(self.place("gMenuSeen"), 4)
+        words = {number: name for name, number in names()["messages"].items()}
+        raw = self.read(self.place("gMenuSeen") + 4, 2 * count)
+        rows = [words[int.from_bytes(raw[i : i + 2], "little")] for i in range(0, len(raw), 2)]
+        return Menu([ROW[row] for row in rows], at, bool(asks)) if ready else None
+
+    def wait_menu(self) -> Menu:
+        for _ in range(60):
+            if seen := self.menu_now():
+                return seen
+            self.wait(5)
+        self.screenshot("no_menu")
+        raise AssertionError("the menu never opened")
+
+    def open_menu(self, key: str = "S") -> Menu:
+        self.bring_record()
+        for _ in range(40):
+            if self.title_is_up():
+                self.press(key, 12)
+            if self.find_proc("sProc_Opening"):
+                return self.wait_menu()
+            self.wait(10)
+        raise AssertionError("the title never led to the menu")
+
+    def pick_row(self, text: str) -> None:
+        for _ in range(6):
+            if self.wait_menu().row == text:
+                self.press("A", 8)
+                return
+            self.press("D", 6)
+        raise AssertionError(f"{text} is not in {self.wait_menu().rows}")
+
+    def step(self) -> str:
+        return STEPS[self.read(self.place("gRun") + 4, 1)[0]]
+
+    def seed(self) -> int:
+        return self.u32(self.place("gRun"))
+
+    def wait_for_day(self) -> None:
+        for _ in range(60):
+            if self.day_is_on() and (page(self) or self.step() == "ROAD"):  # the road is a map, not a page
+                return
+            self.wait(5)
+        self.screenshot("no_day")
+        raise AssertionError("no run began")
+
+
+ROW = {
+    "MENU_CONTINUE": "Continue",
+    "MENU_NEW_RUN": "New run",
+    "MENU_CHAMPIONS": "Champions",
+    "MENU_UNLOCKS": "Unlocks",
+    "MENU_OPTIONS": "Options",
+    "MENU_YES": "Yes, end it",
+    "MENU_NO": "No, wait",
+}
+
+
+class NewSave(Opening):
+    record = None
+
+
+class TitleTest(unittest.TestCase):
+    def on(self, kind: type[Opening] = Opening) -> Opening:
+        game = kind()
+        self.addCleanup(game.close)
+        return game
+
+    def begin(self) -> Opening:
+        game = self.on()
+        game.wait(TITLE)
+        return game
+
+    def with_a_run(self, step: str = "SHOP", won: int = 1) -> Opening:
+        """At the title, with a run that was switched off between two bouts"""
+        game = self.begin()
+        game.start_run(77, step, won)
+        game.wait_for_day()
+        game.power_cycle()
+        return game
+
+    # ---------------------------------------------------------------- the title
+
+    def test_b122_ours_comes_first_and_stays(self) -> None:
+        game = self.on(NewSave)
+        seen = 0
+        for i in range(160):  # half a minute on the title. The original shows its classes after 14 seconds
+            game.wait(20)
+            self.assertFalse(game.find_proc("gProcScr_TitleScreen"), "the original's title")
+            seen += game.title_is_up()
+            self.assertFalse(seen and not game.title_is_up(), "it went away by itself")
+        self.assertGreater(seen, 90)
+
+    def test_b122_the_film_never_plays(self) -> None:
+        game = self.on(NewSave)
+        last = 0
+        for _ in range(300):
+            game.wait(5)
+            last = last + 1 if game.find_proc("ProcScr_OpAnim") else 0
+            self.assertLess(last, 3, "the opening film goes on")
+            if game.title_is_up():
+                return
+        self.fail("the title never came")
+
+    # ---------------------------------------------------------------- the menu
+
+    def test_b123_a_new_save_has_nothing_to_go_on_with(self) -> None:
+        for key in "SA":
+            with self.subTest(key):
+                game = self.on(NewSave)
+                game.wait(TITLE)
+                menu = game.open_menu(key)
+                self.assertEqual((menu.rows, menu.at, menu.asks), (ALL[1:], 0, False))
+
+    def test_b123_a_run_brings_continue(self) -> None:
+        menu = self.with_a_run().open_menu()
+        self.assertEqual((menu.rows, menu.at), (ALL, 0))
+
+    def test_b123_the_coin_goes_round(self) -> None:
+        game = self.begin()
+        game.open_menu()
+        for key, row in (("D", "Champions"), ("D", "Unlocks"), ("U", "Champions"), ("U", "New run"), ("U", "Options")):
+            game.press(key, 6)
+            self.assertEqual(game.wait_menu().row, row)
+        game.press("D", 6)
+        self.assertEqual(game.wait_menu().row, "New run")
+
+    # ---------------------------------------------------------------- runs
+
+    def test_b124_continue_between_two_bouts(self) -> None:
+        for step in ("SHOP", "ROAD"):
+            with self.subTest(step):
+                game = self.with_a_run(step)
+                game.open_menu()
+                game.pick_row("Continue")
+                game.wait_for_day()
+                self.assertEqual((game.step(), game.seed()), (step, 77))
+                self.assertEqual(game.read(game.place("gRun") + 5, 1)[0], 1, "bouts won")
+
+    def test_b124_continue_in_a_fight(self) -> None:
+        game = self.begin()
+        game.new_run("first")
+        before = [(u.person, u.at, u.health) for u in game.units()]
+        game.point(*game._empty_spot())
+        game.press("A", 40)
+        game.choose("Suspend")
+        for _ in range(60):
+            if game.title_is_up():
+                break
+            game.press("A", 20)
+        game.power_cycle()
+        game.open_menu()
+        game.pick_row("Continue")
+        game.wait_for_turn()
+        self.assertEqual([(u.person, u.at, u.health) for u in game.units()], before)
+
+    def test_b124_a_new_run(self) -> None:
+        game = self.begin()
+        game.open_menu()
+        game.pick_row("New run")
+        game.wait_for_day()
+        self.assertEqual((game.step(), game.known().runs), ("HOUSE", 1))
+
+    def test_b124_it_asks_before_a_run_ends(self) -> None:
+        game = self.with_a_run()
+        game.open_menu()
+        game.pick_row("New run")
+        menu = game.wait_menu()
+        self.assertEqual((menu.rows, menu.row, menu.asks), (["Yes, end it", "No, wait"], "No, wait", True))
+        game.press("A", 10)
+        menu = game.wait_menu()
+        self.assertEqual((menu.rows, menu.row, menu.asks), (ALL, "New run", False))
+        game.pick_row("Continue")
+        game.wait_for_day()
+        self.assertEqual((game.step(), game.seed()), ("SHOP", 77), "the run is still there")
+
+    def test_b124_yes_ends_it(self) -> None:
+        game = self.with_a_run()
+        game.open_menu()
+        game.pick_row("New run")
+        game.wait_menu()
+        game.press("U", 6)
+        game.press("A", 8)
+        game.wait_for_day()
+        self.assertEqual(game.step(), "HOUSE")
+        self.assertNotEqual(game.seed(), 77)
+        self.assertEqual(game.known().runs, 2)
+
+    # ---------------------------------------------------------------- what else is there
+
+    def test_b125_pages_come_back_to_their_row(self) -> None:
+        game = self.with_a_run()
+        game.open_menu()
+        for row, title in (("Champions", "hall"), ("Unlocks", "unlocks")):
+            game.pick_row(row)
+            seen = wait_page(game)
+            self.assertIn(title, seen.title.lower())
+            game.press("S", 10)  # between bouts it looks ahead, but here there is no run to look at
+            self.assertEqual(wait_page(game).title, seen.title)
+            game.press("B", 20)
+            self.assertEqual(game.wait_menu().row, row)
+        game.pick_row("Options")
+        game.wait(60)
+        self.assertTrue(game.find_proc("sProc_MenuOptions"))
+        self.assertIsNone(game.menu_now())
+        game.press("B", 60)
+        self.assertEqual(game.wait_menu().row, "Options")
+        game.pick_row("Continue")
+        game.wait_for_day()
+        self.assertEqual((game.step(), game.seed()), ("SHOP", 77), "looking around changed nothing")
+
+    def test_b125_b_goes_back(self) -> None:
+        game = self.with_a_run()
+        game.open_menu()
+        game.pick_row("New run")
+        game.wait_menu()
+        game.press("B", 10)
+        menu = game.wait_menu()
+        self.assertEqual((menu.row, menu.asks), ("New run", False))
+        game.press("B", 60)
+        self.assertTrue(game.title_is_up())
+        self.assertEqual(game.open_menu().rows, ALL)
+
+    def test_b126_options_hold(self) -> None:
+        """The first one, battle animations, and the last, the old gambler"""
+        game = self.begin()
+        game.record = Record(gambler=TEACHES)
+        game.open_menu()
+        game.pick_row("Options")
+        game.wait(60)
+        config = symbol("gPlaySt") + OPTIONS
+        before = game.read(config, 8)
+        game.press("R", 10)
+        changed = game.read(config, 8)
+        self.assertNotEqual(changed, before)
+        for _ in range(16):
+            game.press("D", 10)
+        game.press("R", 10)
+        game.press("B", 60)
+        quiet = game.known().gambler
+        self.assertNotEqual(quiet, TEACHES)
+        game.wait_menu()
+        game.pick_row("New run")
+        game.wait_for_day()
+        self.assertEqual(game.read(config, 8), changed)
+        game.power_cycle()
+        game.open_menu()
+        self.assertEqual((game.read(config, 8), game.known().gambler), (changed, quiet))
+
+
+if __name__ == "__main__":
+    unittest.main()

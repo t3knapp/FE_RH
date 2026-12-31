@@ -127,6 +127,29 @@ class Pictures(unittest.TestCase):
             with self.subTest(name), self.assertRaises(SystemExit):
                 pictures.read(written(text))
 
+    def test_more_colors_than_a_set_has_make_a_scene(self) -> None:
+        """A whole screen: equal tiles are kept once, and those that move come first, for each frame"""
+        letters = "abcdefghijklmnopqrst"
+        colors = "\n".join(f"{letter} = {i + 1} 101010" for i, letter in enumerate(letters))
+        first = ("a" * 8 + "b" * 8 + "a" * 8 + "\n") * 8
+        second = "=\n" * 7 + "a" * 8 + "t" + "b" * 7 + "a" * 8 + "\n"
+        found = pictures.read(written(f"{colors}\n## ONE\n{first}## TWO\n{second}"))
+        scene = pictures.scene(found)
+        base = pictures.SCENE_COLORS
+        self.assertEqual(scene.places, [1, 0, 1])
+        self.assertEqual(scene.moving, 1)
+        self.assertEqual(scene.frames[0], [(base + 1) * 0x01010101] * 16)
+        self.assertEqual(scene.frames[1][:14], scene.frames[0][:14])
+        self.assertEqual(scene.frames[1][14], (base + 1) * 0x01010100 + base + 19)
+        self.assertEqual(scene.still, [base * 0x01010101] * 16)
+
+    def test_b127_the_name_is_a_drawing_of_its_own(self) -> None:
+        found = pictures.read(HERE / "pictures" / "name.txt")
+        self.assertEqual(list(found.pictures), ["NAME_OF_GAME"])
+        rows = found.pictures["NAME_OF_GAME"]
+        self.assertEqual((len(rows[0]), len(rows)), (240, 48))
+        self.assertLess(max(found.colors), 16)
+
 
 if __name__ == "__main__":
     unittest.main()
