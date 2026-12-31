@@ -13,6 +13,8 @@ RECRUIT = 1  # PRIZE_RECRUIT in run.h
 STEEL = {"SWORD": 0x03, "LANCE": 0x16, "AXE": 0x20, "BOW": 0x2E}
 STOP = struct.Struct("<6B2x")  # struct Stop: arena, type, danger, prize, boss, demand
 MATE = 24, 12  # where struct Mate begins in struct Run, and how long it is
+RUN_MEMORY = 0x0203C624  # where everything that is saved with a run begins, as tools/compiler.py has it
+SAVED_RUNS, SAVED_HEAD = (0x0E007400, 0x0E007A00), 12  # its two copies in the save, as src/save.c has them
 ROSTER = {
     *("orsa", "kesh", "wick", "teval", "ystra", "cael", "moth", "sen", "vey", "dunmar", "bram", "corin"),
     *("berrin", "mirel", "idris", "nettle", "sabra", "rook", "tully", "quill", "vesper", "marrek", "ash", "lark"),
@@ -564,6 +566,18 @@ class SwitchingOff(RunTest):
         self.switch_off()
         self.wait_for("ROAD")
         self.assertEqual(self.won, 1)
+
+    def test_b40_a_damaged_run_is_not_offered(self) -> None:
+        """One byte of the saved run is wrong, in both copies. Nobody goes on with that: Start begins a new run."""
+        game = self.begin(seed=9, step="SHOP", won=2)
+        self.wait_for("SHOP")
+        coins = game.place("gRun") - RUN_MEMORY + 12
+        for copy in SAVED_RUNS:
+            at = copy + SAVED_HEAD + coins
+            game.write(at, bytes([game.read(at, 1)[0] ^ 0xFF]))
+        self.switch_off()
+        self.wait_for("HOUSE")
+        self.assertEqual(self.won, 0)
 
 
 class Placing(RunTest):
