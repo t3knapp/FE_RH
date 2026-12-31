@@ -669,6 +669,11 @@ void Gambler_SetMode(int mode)
     Record_Save();
 }
 
+bool Gambler_HasTaught(void)
+{
+    return (gRecord.taught[0] | gRecord.taught[1]) != 0;
+}
+
 /* ---------------------------------------------------------------- where the game waits for us */
 
 void Old_PlayerPhase_MainIdle(ProcPtr proc);

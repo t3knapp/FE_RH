@@ -26,6 +26,7 @@ struct Page
     bool (*isOver)(void);      /* asked after each pick: TRUE closes it. May be NULL */
     u8 slow;   /* TRUE to be read first: for a while it takes no button */
     u8 lessons; /* AT_ of what the old gambler has to say here, gambler.h */
+    const struct Page * turn; /* its other side: Left and Right go there, and it has a longer title. May be NULL */
     bool (*first)(ProcPtr proc); /* called again until it says FALSE, before any button. May be NULL */
 };
 
@@ -72,5 +73,6 @@ void SayItem(int item);  /* its picture, if at the start of a row, and its name 
 void SayPrice(int coins); /* at the end of a row */
 void SayName(struct Unit * unit);
 void SayFace(struct Unit * unit); /* at the top of the box at the side. Takes the room of its first two lines */
+void SayFaceOf(int face); /* the same by its FACE_ */
 
 #endif

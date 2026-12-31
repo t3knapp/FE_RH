@@ -98,9 +98,19 @@ static CONST_DATA u16 sNobleFaces[][NOBLES] = {
     [HOUSE_CROWDPLEASER - 1] = { FACE_CROWDPLEASER_WOMAN, FACE_CROWDPLEASER_MAN },
 };
 
+int Noble_FaceIn(int house, int looks)
+{
+    return house != HOUSE_NONE ? sNobleFaces[house - 1][looks] : 0;
+}
+
+int Noble_Looks(void)
+{
+    return sNoble;
+}
+
 int Noble_Face(void)
 {
-    return gRun.house != HOUSE_NONE ? sNobleFaces[gRun.house - 1][sNoble] : 0;
+    return Noble_FaceIn(gRun.house, sNoble);
 }
 
 bool Noble_IsWoman(void)

@@ -1,11 +1,13 @@
 """The title and the opening menu, in the real game: B135 to B139 and B141. B140 and B142 are in test_tools.py."""
 
+import struct
 import sys
 import unittest
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from resting import page, wait_page
-from saving import TEACHES, Record
+from saving import EVERYTHING, QUIET, STARTS_OVER, TEACHES, Record
+from test_gambler import hear
 
 from game import HERE, STEPS, TITLE, Game, names, symbol
 
@@ -23,7 +25,7 @@ OPTIONS = 0x40  # struct PlaySt: where its options are
 class Menu:
     rows: list[str]
     at: int
-    asks: bool
+    asks: bool  # the rows of New run are up
 
     @property
     def row(self) -> str:
@@ -108,6 +110,9 @@ ROW = {
     "MENU_UNLOCKS": "Unlocks",
     "MENU_OPTIONS": "Options",
     "MENU_CREDITS": "Credits",
+    "MENU_BEGIN": "Begin",
+    "MENU_RESET": "Reset tutorial",
+    "MENU_BACK": "Go back",
     "MENU_YES": "Yes, end it",
     "MENU_NO": "No, wait",
 }
@@ -329,6 +334,58 @@ class TitleTest(unittest.TestCase):
         game.press("B", 60)
         self.assertTrue(game.title_is_up())
         self.assertEqual(game.open_menu().rows, ALL)
+
+    # ---------------------------------------------------------------- the tutorial
+
+    def test_b147_reset_tutorial(self) -> None:
+        """He has given some of them, and may have been turned off since"""
+        for mode, taught in ((TEACHES, (5, 0)), (TEACHES, (0, 1)), (QUIET, (5, 6))):
+            with self.subTest(mode=mode, taught=taught):
+                game = self.begin()
+                game.record = replace(EVERYTHING, gambler=mode, taught=taught)
+                game.open_menu()
+                game.pick_row("New run")
+                menu = game.wait_menu()
+                self.assertEqual((menu.rows, menu.row), (["Begin", "Reset tutorial", "Go back"], "Begin"))
+                game.press("D", 6)
+                self.assertEqual(game.message, "MENU_RESET_HELP")
+                self.assertEqual((game.known().gambler, game.known().taught), (mode, taught), "not before A")
+                game.press("A", 8)
+                self.assertEqual(game.message, "MENU_RESET_DONE")
+                self.assertEqual((game.known().gambler, game.known().taught), (STARTS_OVER, (0, 0)))
+                self.assertEqual(game.wait_menu().row, "Reset tutorial")
+                game.pick_row("Go back")
+                self.assertEqual(game.wait_menu().row, "New run")
+                game.pick_row("New run")  # nothing is left to reset
+                game.wait_for_day()
+                self.assertEqual((game.step(), game.known().gambler), ("HOUSE", STARTS_OVER))
+
+    def test_b147_begin_resets_nothing(self) -> None:
+        game = self.begin()
+        game.record = replace(EVERYTHING, gambler=TEACHES, taught=(5, 6))
+        game.open_menu()
+        game.pick_row("New run")
+        game.pick_row("Begin")
+        game.wait_for_day()
+        self.assertEqual((game.step(), game.known().taught), ("HOUSE", (5, 6)))
+
+    def test_b147_beside_the_question(self) -> None:
+        """The run that waits is still there after a reset"""
+        game = self.with_a_run()
+        game.open_menu()
+        game.write(game.place("gRecord") + len(EVERYTHING.pack()) - 12, struct.pack("<3I", 5, 6, TEACHES))
+        game.pick_row("New run")
+        menu = game.wait_menu()
+        self.assertEqual((menu.rows, menu.row), (["Yes, end it", "Reset tutorial", "No, wait"], "No, wait"))
+        self.assertEqual(game.message, "MENU_ENDS_RUN")
+        game.pick_row("Reset tutorial")
+        self.assertEqual(game.known().taught, (0, 0))
+        game.press("U", 6)
+        self.assertEqual(game.message, "MENU_ENDS_RUN")
+        game.pick_row("No, wait")
+        game.pick_row("Continue")
+        hear(game, "SHOP")  # he is at it again
+        self.assertEqual((game.step(), game.seed()), ("SHOP", 77))
 
     # ---------------------------------------------------------------- credits
 

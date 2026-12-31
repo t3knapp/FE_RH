@@ -26,6 +26,10 @@ void House_SayName(int house); /* on a page */
 int Noble_Face(void);
 bool Noble_IsWoman(void);
 
+/* The same for any run, by how they looked in it: Noble_Looks as that run ended */
+int Noble_FaceIn(int house, int looks);
+int Noble_Looks(void);
+
 /* recruit.c. Someone goes and nobody comes, which only a Warlord wants. */
 void Recruit_LetGo(ProcPtr parent);
 

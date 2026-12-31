@@ -618,8 +618,10 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | Does your save from 1.0 get the lessons? | He asks once, as the next run starts. "I know it all" keeps him quiet | You know the rules already, but may want to hear him | Leave it |
 | Does he interrupt with two lessons in a row? | Yes, up to two a turn and two when a screen opens. Warnings about bosses and kneeling captains come on top | More would be a lecture, fewer would leave things unsaid in the first bout | Easy: one number each |
 | Trading places: when does he tell you? | When one of the two is under half health | Two neighbors are there on turn 1, when it is no use yet | Easy |
-| Where is his switch? | Last row in Options: on, off, start over | "just the options" | Easy |
-| What does "Start over" do to the hello? | Nothing. He says every lesson once more, but doesn't ask again if you are new | You just told him | Easy |
+| Where is his switch? | Last row in Options, now called Tutorial: on, off, reset | "just the options" | Easy |
+| Where is "Reset tutorial"? | Under New run, and in Options as "Reset". Both do the same: he forgets what he said, and is turned on | The decision was that the button only resets | Easy |
+| When is it there? | Once he has given a lesson. New run then takes one more press | On a first run there is nothing to reset | Easy |
+| What does a reset do to the hello? | Nothing. He says every lesson once more, but doesn't ask again who is new | He has the answer already | Easy |
 | His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
@@ -674,6 +676,14 @@ You said "Menu and arenas are good". These are the choices underneath.
 | Who is in the credits? | You as tilernap, first and only in the game, not in the readme. Then the original game's makers, the artists, the letters of the title, the code we build on, and Claude | You said "you can put tilernap as the creator" | Easy: one line each |
 | How do you change the game's name? | One line in `devtools/title/lettering.py`, and then its script writes `game/pictures/name.txt`. The script needs numpy, the game doesn't | You plan to rename it | Easy |
 | **We changed older tests** | The helpers that press through the title now know the menu, one test of whole runs waits for the house page instead of pressing on, and one of the shop waits until it is open. What they check stayed the same | A run no longer begins right after the title | Leave it |
+
+## The list of all runs (version 1.1)
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Which number does a run have? | How many had ended with it, so W and L together are the newest number | Runs given up before the first win don't count anywhere, and would leave gaps | Easy |
+| What stands beside "Lost to"? | The kind of team or the boss, not the captain's name | It says more about what went wrong | Some work |
+| How many of the dead are named? | The first four, then "+2" | The line is full | Leave it |
 
 ## The arenas (art, version 1.1)
 
