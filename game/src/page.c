@@ -38,6 +38,7 @@
 #define ICON_WIDE 2
 #define ROW_LEFT (2 + ICON_WIDE)
 #define TITLE_WIDE 16
+#define TITLE_WIDER 28 /* on a page with another side, over the place of the coins */
 #define ABOUT_WIDE 27
 #define SIDE_WIDE 9 /* the last one lies on the frame, for the end of the longest names */
 
@@ -45,6 +46,9 @@
 #define FACE_COLORS 2
 #define ARROW_TILE 0x240
 #define ARROW_COLORS 3
+#define TURN_TILE 0x24C /* behind the arrows up and down */
+#define TURN_LEFT 85 /* in dots */
+#define TURN_TOP 4
 
 /* Each line is kept as letters too, for tests to read */
 #define LINES (1 + ROWS + ABOUT_LINES + SIDE_LINES + 1)
@@ -209,8 +213,34 @@ void SayName(struct Unit * unit)
 
 void SayFace(struct Unit * unit)
 {
-    PutFaceChibi(GetUnitMiniPortraitId(unit), LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
+    SayFaceOf(GetUnitMiniPortraitId(unit));
+}
+
+void SayFaceOf(int face)
+{
+    PutFaceChibi(face, LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
     SayLine(2);
+}
+
+/* The upper right corner of the list, beside rows that are short enough */
+#define CORNER_LEFT 25
+#define CORNER_TOP (LIST_TOP + 1)
+#define SMALL_SIZE 4
+
+#define LARGE_X 176 /* its middle */
+#define LARGE_Y (LIST_TOP * 8 + 8)
+
+static void PutFaces(const struct Page * page, int row)
+{
+    int face = page->large != NULL ? page->large(row) : 0;
+
+    if (page->face != NULL && page->face() != 0)
+        PutFaceChibi(page->face(), TILEMAP_LOCATED(gBG0TilemapBuffer, CORNER_LEFT, CORNER_TOP), FACE_TILE, FACE_COLORS, FALSE);
+
+    if (gFaces[0] != NULL && gFaces[0]->faceId != face)
+        EndFaceById(0);
+    if (gFaces[0] == NULL && face != 0)
+        StartFace(0, face, LARGE_X, LARGE_Y, FACE_DISP_KIND(FACE_96x80) | FACE_DISP_HLAYER(FACE_HLAYER_0));
 }
 
 /* ---------------------------------------------------------------- the screen */
@@ -265,14 +295,14 @@ static void SetUpScreen(void)
     UnpackUiVArrowGfx(ARROW_TILE, ARROW_COLORS);
 }
 
-static void MakeTexts(void)
+static void MakeTexts(const struct Page * page)
 {
     int i;
 
     ResetText();
     ResetIconGraphics_();
 
-    InitText(&sTexts[LINE_TITLE], TITLE_WIDE);
+    InitText(&sTexts[LINE_TITLE], page->turn != NULL ? TITLE_WIDER : TITLE_WIDE);
     for (i = 0; i < ROWS; i++)
         InitText(&sTexts[LINE_ROWS + i], sListWide - ROW_LEFT - 1);
     for (i = 0; i < ABOUT_LINES; i++)
@@ -307,7 +337,7 @@ static void DrawAll(struct PageProc * proc)
 
     BG_Fill(gBG0TilemapBuffer, 0);
     BG_Fill(gBG1TilemapBuffer, 0);
-    MakeTexts();
+    MakeTexts(page);
 
     DrawUiFrame2(0, LIST_TOP, sListWide, LIST_HIGH - sTaller, 0);
     if (page->side)
@@ -321,7 +351,7 @@ static void DrawAll(struct PageProc * proc)
         Say(page->title);
     PutText(&sTexts[LINE_TITLE], LinePlace(LINE_TITLE));
 
-    if (!Menu_IsOpen())
+    if (!Menu_IsOpen() && page->turn == NULL)
     {
         coins = gRun.coins;
         PutNumber(TILEMAP_LOCATED(gBG0TilemapBuffer, 27, 0), TEXT_COLOR_SYSTEM_BLUE, coins);
@@ -352,6 +382,7 @@ static void DrawAll(struct PageProc * proc)
         page->beside(proc->at);
     }
 
+    PutFaces(page, proc->at);
     PaintRed();
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
@@ -424,6 +455,33 @@ static void Move(struct PageProc * proc, int by)
     DrawAll(proc);
 }
 
+/* It points right. Eight rows of eight dots with the leftmost lowest */
+static CONST_DATA u32 sTurnArrow[8] = {
+    0x00000FF0, 0x000FF5F0, 0x0FF555F0, 0xF55555F0, 0xF66666F0, 0x0FF666F0, 0x000FF6F0, 0x00000FF0,
+};
+
+/* Between the names of both sides, one to the left and one to the right */
+static void PutTurnArrows(void)
+{
+    int i;
+
+    for (i = 0; i < 2; i++)
+        CallARM_PushToSecondaryOAM(OAM1_X(TURN_LEFT + i * 9) | (i == 0 ? OAM1_HFLIP : 0), TURN_TOP, gObject_8x8,
+            OAM2_CHR(TURN_TILE) | OAM2_PAL(ARROW_COLORS));
+
+    RegisterDataMove(sTurnArrow, OBJ_CHR_ADDR(TURN_TILE), CHR_SIZE);
+}
+
+/* To the other side, from its top */
+static void Turn(struct PageProc * proc)
+{
+    proc->page = proc->page->turn;
+    proc->at = 0;
+    proc->top = 0;
+    PlaySoundEffect(SONG_SE_SYS_CURSOR_LR1);
+    DrawAll(proc);
+}
+
 static void Wipe(int x, int y, int wide, int high)
 {
     TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, x, y), wide - 1, high - 1, 0);
@@ -431,8 +489,11 @@ static void Wipe(int x, int y, int wide, int high)
 }
 
 /* His box is as high as that of a page that isn't tall, and his face stands where the side is */
-static void MakeRoom(void)
+static void MakeRoom(const struct Page * page)
 {
+    if (page->face != NULL)
+        TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, CORNER_LEFT, CORNER_TOP), SMALL_SIZE - 1, SMALL_SIZE - 1, 0);
+
     if (sTaller)
         Wipe(0, ABOUT_TOP - TALLER, LIST_WIDE, TALLER);
 
@@ -456,7 +517,7 @@ static bool Page_IsFirst(struct PageProc * proc)
 
     if (Gambler_Speaks(proc->page->lessons, &sTexts[LINE_ABOUT], proc))
     {
-        MakeRoom();
+        MakeRoom(proc->page);
         proc->lessons--;
         return TRUE;
     }
@@ -489,10 +550,15 @@ static void Page_Waits(struct PageProc * proc)
     if (proc->top + ROWS_NOW < gPageSeen.count)
         DisplayUiVArrow(sListWide * 4 - 8, (ABOUT_TOP - sTaller) * 8 - 6, OAM2_PAL(ARROW_COLORS) + ARROW_TILE, FALSE);
 
+    if (proc->page->turn != NULL)
+        PutTurnArrows();
+
     if (gKeyStatusPtr->repeatedKeys & DPAD_UP)
         Move(proc, -1);
     else if (gKeyStatusPtr->repeatedKeys & DPAD_DOWN)
         Move(proc, 1);
+    else if (proc->page->turn != NULL && (gKeyStatusPtr->newKeys & (DPAD_LEFT | DPAD_RIGHT)))
+        Turn(proc);
 
     if (gKeyStatusPtr->newKeys & A_BUTTON)
     {
@@ -532,6 +598,7 @@ static void Page_Ends(struct PageProc * proc)
     if (IsOnPage(proc))
         return;
 
+    EndFaceById(0);
     EndMuralBackground();
     BG_Fill(gBG0TilemapBuffer, 0);
     BG_Fill(gBG1TilemapBuffer, 0);

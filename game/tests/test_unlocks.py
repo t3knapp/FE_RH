@@ -8,7 +8,7 @@ from unittest import mock
 
 from building import CHANTS, BuildFight, BuildTest, person_of
 from fighting import Fight
-from resting import Page, Rest, all_rows, go_to, item, page, pick, say_yes, too_long, wait_page
+from resting import Page, Rest, all_rows, go_past, go_to, item, page, pick, say_yes, too_long, wait_page
 from saving import CHALLENGES, COPIES, Record, bits, in_save
 from test_packs import NAMES, Offers, Packs
 
@@ -394,6 +394,7 @@ class FirstPages(Unlocks):
         self.assertEqual(self.step(game), "HOUSE", "it can't be picked")
         self.assertEqual(too_long(game), [])
         pick(game, "Warlord")
+        go_past(game, "Who are")
         wait_page(game, "weapon")
 
     def test_b37_a_house_that_the_bar_opened_can_be_picked_in_the_next_run(self) -> None:
@@ -402,6 +403,7 @@ class FirstPages(Unlocks):
                 self.earlier(points=after_step(step), told=(0xFFFFFFFF,) * 4)
                 game = self.new_run()
                 pick(game, house)
+                go_past(game, "Who are")
                 wait_page(game, "weapon")
 
     def test_b38_a_closed_past_says_what_opens_it_and_cannot_be_picked(self) -> None:

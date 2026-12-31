@@ -1,9 +1,10 @@
-/* The pages of the hall (hall.h): all twelve, from the page of the team, and once more when a team has just entered. */
+/* The pages of the hall (hall.h): all twelve, from the page of the team or the opening menu, and once more when a team has just entered. */
 
 #include "hall.h"
 #include "deeds.h"
 #include "page.h"
 #include "road.h"
+#include "runs.h"
 #include "fontgrp.h"
 
 SCRATCH_DATA static struct Unit sShown = { 0 }; /* one of them, for their face */
@@ -104,8 +105,13 @@ static int Hall_Pick(ProcPtr proc, int row)
     return PAGE_CLOSES;
 }
 
-static CONST_DATA struct Page sPageHall = {
-    .title = MSG_HALL_TITLE,
+static void Hall_Title(void)
+{
+    Runs_SayTabs(FALSE);
+}
+
+CONST_DATA struct Page gPageHall = {
+    .sayTitle = Hall_Title,
     .side = TRUE,
     .count = Hall_Count,
     .row = Hall_Row,
@@ -113,6 +119,7 @@ static CONST_DATA struct Page sPageHall = {
     .beside = Hall_Beside,
     .pick = Hall_Pick,
     .back = Page_CloseAlways,
+    .turn = &gPageRuns,
 };
 
 static CONST_DATA struct Page sPageEntered = {
@@ -129,7 +136,7 @@ static CONST_DATA struct Page sPageEntered = {
 
 void Hall_Read(ProcPtr proc)
 {
-    Page_Open(&sPageHall, proc);
+    Page_Open(&gPageHall, proc);
 }
 
 /* After the page about what became of everyone (fixes2.c). Hall_Entered still knows an earlier run's after a loss. */

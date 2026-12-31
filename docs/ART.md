@@ -19,9 +19,74 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 The pictures stay out of this repository. The build reads them from a private folder, see `game/README.md`.
 
-| What | Artist | Terms |
+All of these are from the [community's free collection](https://github.com/Klokinator/FE-Repo), at commit `230ebf98`, and all ask for credit. `game/tables/faces.toml` says who has which. **A face that isn't marked free to edit stays as it is.** The one exception, which Tyler knows of: the small picture of the Standard Bearer, a man, has four shades more than its large one, and shows the nearest instead.
+
+| Face | Artist | Terms |
 |---|---|---|
-| The old gambler's portrait | Eden | Free to use and to edit, with credit |
+| The Warlord, a man | Alusq | Free to use as it is |
+| The Warlord, a woman | AtelierLabs, Melia, Levin | Free to use as it is |
+| The Standard Bearer, a man | Dave | Free to use as it is |
+| The Standard Bearer, a woman | AtelierLabs | Free to use as it is |
+| The Beastmaster, a man | Crusticus | Free to use and to edit |
+| The Beastmaster, a woman | Zeldacrafter | Free to use as it is |
+| The Crowdpleaser, a man | Smokeyguy77 | Free to use and to edit |
+| The Crowdpleaser, a woman | VelvetKitsune | Free to use and to edit |
+| Orsa | CapibaraInSpace | Free to use and to edit |
+| Corin | Eden | Free to use and to edit |
+| Berrin | Eden | Free to use and to edit |
+| Idris | Citrus | Free to use and to edit |
+| Tully | Cygnus | Free to use and to edit |
+| Vesper | MeatofJustice | Free to use and to edit |
+| Dunmar | claire45 | Free to use and to edit |
+| Ash | Fatman | Free to use and to edit |
+| Kesh | Fatman | Free to use and to edit |
+| Wick | Fatman | Free to use and to edit |
+| Teval | LaurentLacroix | Free to use and to edit |
+| Ystra | Lonkfromcalifornia | Free to use and to edit |
+| Sen | CapibaraInSpace | Free to use and to edit |
+| Vey | Kanna | Free to use and to edit |
+| Moth | Cygnus | Free to use and to edit, and we joined its closest colors |
+| Bram | LaurentLacroix | Free to use and to edit |
+| Mirel | LaurentLacroix | Free to use and to edit |
+| Nettle | SaintRubenio | Free to use and to edit |
+| Sabra | Epicer | Free to use and to edit |
+| Rook | Melia | Free to use and to edit |
+| Quill | Fatman | Free to use and to edit |
+| Cael | Fatman | Free to use and to edit |
+| Marrek | Fatman | Free to use and to edit |
+| Lark | MeatofJustice | Free to use and to edit |
+| The Collector | Lenh | Free to use and to edit |
+| Castor | Mexicancactus2911 | Free to use and to edit |
+| Pol | Mexicancactus2911 | Free to use and to edit, and we joined its closest colors |
+| The Favorite | Garytop | Free to use and to edit |
+| The Wine Merchant | BoneManSeth | Free to use and to edit |
+| The Old General | Fatman | Free to use and to edit |
+| The Widow | Lord-of-Admirals, Hatsuru | Free to use and to edit |
+| The Physician | Cygnus | Free to use and to edit |
+| The Animal Trader | Fatman | Free to use and to edit |
+| The Censor | RandomWizard | Free to use and to edit |
+| The old gambler | Eden | Free to use and to edit |
+| Enzo | JiroPaiPai | Free to use and to edit |
+| Hild | Cygnus | Free to use and to edit, and we joined its closest colors |
+| Bruna | amema003, Zeldacrafter, JiroPaiPai, Nickt | Free to use and to edit |
+| Osric | RandomWizard | Free to use and to edit |
+| Tamsin | Its_Just_Jay | Free to use and to edit, and we drew eyes on the small face |
+| Gorr | darkjaden | Free to use and to edit |
+| Ilse | ZessDynamite | Free to use and to edit |
+| Dace | MeatofJustice | Free to use and to edit |
+| Ruk | Peerless | Free to use and to edit |
+| Selka | Its_Just_Jay | Free to use and to edit |
+| Harl | JiroPaiPai | Free to use and to edit |
+| Nessa | Fatman | Free to use and to edit |
+| Torv | JiroPaiPai | Free to use and to edit |
+| Oda | LaurentLacroix, Wasspix2 | Free to use and to edit, and we joined its closest colors |
+| Crane | Lonkfromcalifornia | Free to use and to edit |
+| Yorick | Fatman | Free to use and to edit |
+| Petra | XVI | Free to use and to edit |
+| Vance | Wasdye, Nickt | Free to use and to edit |
+| Sigrid | monk-han | Free to use and to edit |
+| Kolt | ZoramineFae | Free to use and to edit |
+| Jarrah | Eden | Free to use and to edit |
 
 ## Colors and room
 
@@ -31,9 +96,8 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The noble | Eirika's face and figure | A face for each house, a man and a woman |
-| Orsa, Kesh, Wick | Syrene's, Joshua's and Rennac's faces | Faces of their own. Orsa is a woman, and the axe class has only a man's figure |
-| Rivals and captains | The plain class pictures | A few faces for captains and bosses |
+| The noble's figure | Eirika's, also for a man | A man and a woman |
+| Orsa | The figure of the axe class, a man | She is a woman |
 
 ## 1a Fight rules
 
@@ -99,7 +163,7 @@ The pictures stay out of this repository. The build reads them from a private fo
 | Behind every page between two fights | The original's stone mural, moving slowly | A room under the stands, maybe one for the rest and one for the shop |
 | The shop | A plain list | A shopkeeper's face, and a line from them |
 | Rare names, in blue | The menu's own blue, which is dark on a blue window | A lighter blue. Red for relics is missing too |
-| Recruits | A small borrowed face and a list | Faces of their own, and a larger picture |
+| Recruits | A small face and a list | A larger picture |
 | Training weapons | The pictures of iron weapons and plain tomes | Wooden ones |
 
 ## 2c Loot, captains, the Collector
@@ -110,7 +174,7 @@ The pictures stay out of this repository. The build reads them from a private fo
 | Something in the air | The same picture, blinking and bobbing where it will land | A shadow that grows, or a mark on the sand |
 | A captain | The small shield the original draws over bosses | A mark of the arena's own, maybe a plume |
 | The captain kneels | One kneeling figure for every captain, and the player's thumb by a plain menu | Maybe a figure for each kind of captain |
-| The Collector | The original's General and its colors | Someone hung with other people's weapons, and a face |
+| The Collector | The original's General and its colors | Someone hung with other people's weapons |
 
 ## 3a Levels and classes
 
@@ -179,7 +243,7 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The Twins, the Favorite and the Old Champion | Plain class figures, and faces from the original | Faces and figures of their own. The Twins should look like twins |
+| The Twins, the Favorite and the Old Champion | Plain class figures | Figures of their own. The Twins should look like twins |
 | Gates in the Butcher's Yard, and one that rattles | A gate in the floor, and two eyes in it with a red frame | Bars that shake |
 | A golden statue that leans | The same statue with stripes under it | One that leans |
 | The Favorite's meter | A second plate beside ours, "FOE", red with "x2" at 4 | A plate in their colors with their face |
@@ -189,8 +253,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| The 14 new fighters | Faces of people from the original | Faces of their own |
-| The 21 captains who can join | The same. As rivals they have no face at all | Faces of their own, on both sides |
 | The Giant | A Warrior like any other | Someone twice the size, and health bars you can count |
 | Losing a health bar | The health is full again, and a line says how many are left | A stagger, and a bar that breaks |
 | The Menagerie's handler and the Giant's keepers | A Trapper | A whip or a chain |
@@ -244,7 +306,6 @@ The pictures stay out of this repository. The build reads them from a private fo
 
 | What | Stand-in now | What it needs |
 |---|---|---|
-| Seven patrons | A name and a line of speech | A portrait for each |
 | A deal is kept or broken | Green or gray words | A sound for each, perhaps a seal that breaks |
 | The five quarters | A list of words | A small picture of each |
 | The loose beast | It is simply there, with a line of words | A gate that opens, and a roar |

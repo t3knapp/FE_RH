@@ -11,7 +11,6 @@ from game import HERE, STEPS, TITLE, Game, names, symbol
 
 sys.path.insert(0, str(HERE / "tools"))
 import credits  # noqa: E402
-
 import pictures  # noqa: E402
 
 ALL = ["Continue", "New run", "Champions", "Unlocks", "Options", "Credits"]

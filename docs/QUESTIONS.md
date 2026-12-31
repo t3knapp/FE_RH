@@ -635,6 +635,18 @@ The page with the pictures was approved. These are the choices underneath.
 | The small box of a fight on the map, with animations off | Stays blue | It wasn't in the plan | Easy |
 | Someone raised by a Necromancer, or a rival who was turned | Never gold | Only the player's own team can have the legend | Leave it |
 
+## Faces (version 1.1)
+
+You picked all of them. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Where do patrons show their face? | Small, in the corner of their offer, and again when the deal is over | Their lines are too long for a box at the side | Some work |
+| Who is first on the new screen? | A woman. The hand starts there | Pressing on gives what it gave before | Easy |
+| Tamsin's small picture had no eyes | We drew two | The artist left them out, and lets others edit it | Easy: put the artist's back |
+| Hild, Moth, Oda and Pol have a few colors too many | The closest ones became one | The game has room for 15. All four may be edited | Leave it |
+| **We changed older tests** | Those that walk from the house to the weapon now pass the new screen. What they check stayed the same | There is one more screen | Leave it |
+
 ## The title and the opening menu (version 1.1)
 
 You said "Menu and arenas are good". These are the choices underneath.
@@ -650,6 +662,14 @@ You said "Menu and arenas are good". These are the choices underneath.
 | Who is in the credits? | You as tilernap, first and only in the game, not in the readme. Then the original game's makers, the artists, the letters of the title, the code we build on, and Claude | You said "you can put tilernap as the creator" | Easy: one line each |
 | How do you change the game's name? | One line in `devtools/title/lettering.py`, and then its script writes `game/pictures/name.txt`. The script needs numpy, the game doesn't | You plan to rename it | Easy |
 | **We changed older tests** | The helpers that press through the title now know the menu, one test of whole runs waits for the house page instead of pressing on, and one of the shop waits until it is open. What they check stayed the same | A run no longer begins right after the title | Leave it |
+
+## The list of all runs (version 1.1)
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Which number does a run have? | How many had ended with it, so W and L together are the newest number | Runs given up before the first win don't count anywhere, and would leave gaps | Easy |
+| What stands beside "Lost to"? | The kind of team or the boss, not the captain's name | It says more about what went wrong | Some work |
+| How many of the dead are named? | The first four, then "+2" | The line is full | Leave it |
 
 ## The arenas (art, version 1.1)
 

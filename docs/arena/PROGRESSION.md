@@ -163,7 +163,7 @@ The hall holds twelve. When it is full, the oldest name fades.
 - The charm takes the place of the better pack that blood bouts pay.
 - Second classes work from level 6 and legends from level 9. Yours goes by the second boss instead (B57).
 - They don't turn up as recruits until you have beaten and spared them.
-- You can look at the hall on the team page.
+- You can look at the hall on the team page and from the opening menu. Left and Right turn it to **the list of all runs**: a blue W or a red L, how far the run came, and who was in it. It keeps the last 220.
 - The choices behind this are in [QUESTIONS.md](../QUESTIONS.md) under 5b.
 
 ## Vows

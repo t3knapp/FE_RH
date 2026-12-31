@@ -42,7 +42,7 @@ enum
 
 struct Patron
 {
-    u16 name;
+    u16 name, face;
     u16 says;
     u16 goal, goalAbout;
     u16 prize, prizeAbout; /* 0 for an item, and for coins */
@@ -50,19 +50,19 @@ struct Patron
 };
 
 static CONST_DATA struct Patron sPatrons[PATRONS] = {
-    [PATRON_MERCHANT] = { MSG_PATRON_MERCHANT, MSG_MERCHANT_SAYS, MSG_MERCHANT_GOAL, MSG_MERCHANT_GOAL_ABOUT, 0,
+    [PATRON_MERCHANT] = { MSG_PATRON_MERCHANT, FACE_WINE_MERCHANT, MSG_MERCHANT_SAYS, MSG_MERCHANT_GOAL, MSG_MERCHANT_GOAL_ABOUT, 0,
         MSG_MERCHANT_PRIZE_ABOUT, MSG_MERCHANT_COST, MSG_MERCHANT_COST_ABOUT },
-    [PATRON_GENERAL] = { MSG_PATRON_GENERAL, MSG_GENERAL_SAYS, MSG_GENERAL_GOAL, MSG_GENERAL_GOAL_ABOUT, 0, 0,
+    [PATRON_GENERAL] = { MSG_PATRON_GENERAL, FACE_OLD_GENERAL, MSG_GENERAL_SAYS, MSG_GENERAL_GOAL, MSG_GENERAL_GOAL_ABOUT, 0, 0,
         MSG_GENERAL_COST, MSG_GENERAL_COST_ABOUT },
-    [PATRON_WIDOW] = { MSG_PATRON_WIDOW, MSG_WIDOW_SAYS, MSG_WIDOW_GOAL, MSG_WIDOW_GOAL_ABOUT, 0, 0,
+    [PATRON_WIDOW] = { MSG_PATRON_WIDOW, FACE_WIDOW, MSG_WIDOW_SAYS, MSG_WIDOW_GOAL, MSG_WIDOW_GOAL_ABOUT, 0, 0,
         MSG_WIDOW_COST, MSG_WIDOW_COST_ABOUT },
-    [PATRON_PHYSICIAN] = { MSG_PATRON_PHYSICIAN, MSG_PHYSICIAN_SAYS, MSG_PHYSICIAN_GOAL, MSG_PHYSICIAN_GOAL_ABOUT,
+    [PATRON_PHYSICIAN] = { MSG_PATRON_PHYSICIAN, FACE_PHYSICIAN, MSG_PHYSICIAN_SAYS, MSG_PHYSICIAN_GOAL, MSG_PHYSICIAN_GOAL_ABOUT,
         MSG_PHYSICIAN_PRIZE, MSG_PHYSICIAN_PRIZE_ABOUT, MSG_PHYSICIAN_COST, MSG_PHYSICIAN_COST_ABOUT },
-    [PATRON_GAMBLER] = { MSG_PATRON_GAMBLER, MSG_GAMBLER_SAYS, MSG_GAMBLER_GOAL, MSG_GAMBLER_GOAL_ABOUT,
+    [PATRON_GAMBLER] = { MSG_PATRON_GAMBLER, FACE_GAMBLER, MSG_GAMBLER_SAYS, MSG_GAMBLER_GOAL, MSG_GAMBLER_GOAL_ABOUT,
         MSG_GAMBLER_PRIZE, MSG_GAMBLER_PRIZE_ABOUT, MSG_GAMBLER_COST, MSG_GAMBLER_COST_ABOUT },
-    [PATRON_TRADER] = { MSG_PATRON_TRADER, MSG_TRADER_SAYS, MSG_TRADER_GOAL, MSG_TRADER_GOAL_ABOUT,
+    [PATRON_TRADER] = { MSG_PATRON_TRADER, FACE_ANIMAL_TRADER, MSG_TRADER_SAYS, MSG_TRADER_GOAL, MSG_TRADER_GOAL_ABOUT,
         MSG_TRADER_PRIZE, MSG_TRADER_PRIZE_ABOUT, MSG_TRADER_COST, MSG_TRADER_COST_ABOUT },
-    [PATRON_CENSOR] = { MSG_PATRON_CENSOR, MSG_CENSOR_SAYS, MSG_CENSOR_GOAL, MSG_CENSOR_GOAL_ABOUT, 0, 0,
+    [PATRON_CENSOR] = { MSG_PATRON_CENSOR, FACE_CENSOR, MSG_CENSOR_SAYS, MSG_CENSOR_GOAL, MSG_CENSOR_GOAL_ABOUT, 0, 0,
         MSG_CENSOR_COST, MSG_CENSOR_COST_ABOUT },
 };
 
@@ -299,6 +299,11 @@ static void Offer_About(int row)
     }
 }
 
+static int Offer_Face(void)
+{
+    return sPatrons[gDeal.patron].face;
+}
+
 static int Offer_Back(ProcPtr proc)
 {
     gDeal.state = DEAL_DECLINED;
@@ -321,6 +326,7 @@ static int Offer_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageOffer = {
     .sayTitle = Offer_Title,
+    .face = Offer_Face,
     .count = Offer_Count,
     .row = Offer_Row,
     .about = Offer_About,
@@ -778,6 +784,7 @@ static int Outcome_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageOutcome = {
     .sayTitle = Offer_Title,
+    .face = Offer_Face,
     .count = Outcome_Count,
     .row = Outcome_Row,
     .about = Outcome_About,
@@ -839,6 +846,7 @@ static int Terms_Pick(ProcPtr proc, int row)
 
 static CONST_DATA struct Page sPageTerms = {
     .sayTitle = Offer_Title,
+    .face = Offer_Face,
     .count = Terms_Count,
     .row = Offer_Row,
     .about = Terms_About,

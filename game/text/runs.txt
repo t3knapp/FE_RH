@@ -1,0 +1,70 @@
+# The list of all runs, beside the hall of champions: src/runs.c
+
+## RUNS_TITLE
+All runs
+
+## RUNS_W
+W
+
+## RUNS_L
+L
+
+## RUNS_GAP
+ 
+
+## RUNS_COMMA
+, 
+
+## RUNS_OF_NINE
+/9
+
+# The houses, as short as a row needs them
+## RUNS_WARLORD
+Warlord
+
+## RUNS_BEASTS
+Beastmaster
+
+## RUNS_BEARER
+Bearer
+
+## RUNS_CROWD
+Crowdpleaser
+
+## RUNS_ALONE
+The noble was alone.
+
+## RUNS_NONE_GONE
+Nobody fell before.
+
+## RUNS_GONE
+Fell before: 
+
+## RUNS_AND_MORE
+ +
+
+## RUNS_LOST_TO
+Lost to: 
+
+## RUNS_FREE
+Walked free.
+
+## RUNS_GIVEN_UP
+Given up.
+
+## RUNS_SPARED
+Spared: 
+
+## RUNS_EMPTY
+No run yet
+
+## RUNS_EMPTY_HELP
+Every run that ends from here on
+is written down on this list.
+
+## RUNS_UNREADABLE
+? A lost page
+
+## RUNS_UNREADABLE_HELP
+This page of the list is damaged,
+and can't be read any more.
