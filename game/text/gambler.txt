@@ -348,4 +348,4 @@ The old gambler teaches you
 ## OLDMAN_OFF_HELP
 The old gambler keeps quiet
 ## OLDMAN_AGAIN_HELP
-He says everything once more
+The old gambler says it all again
