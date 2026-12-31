@@ -336,16 +336,16 @@ I know it all
 
 # In Options
 ## OLDMAN_OPTION
-Gambler
+Tutorial
 ## OLDMAN_ON
 ON
 ## OLDMAN_OFF
 OFF
 ## OLDMAN_AGAIN
-Start over
+Reset
 ## OLDMAN_ON_HELP
 The old gambler teaches you
 ## OLDMAN_OFF_HELP
 The old gambler keeps quiet
 ## OLDMAN_AGAIN_HELP
-He says everything once more
+The old gambler says it all again

@@ -24,6 +24,7 @@ void House_SayName(int house); /* on a page */
 
 /* The noble's own face, as the player chose it for this run. 0 in the fixed fights */
 int Noble_Face(void);
+bool Noble_IsWoman(void);
 
 /* The same for any run, by how they looked in it: Noble_Looks as that run ended */
 int Noble_FaceIn(int house, int looks);
