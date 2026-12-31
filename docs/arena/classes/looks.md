@@ -1,5 +1,7 @@
 # How fighters change
 
+**Gold belongs to the one legend of a run** (Tyler, 2026-12-31, B143 to B146 in [DESIGN.md](../../DESIGN.md)). If second classes ever lend colors, Hero, General and Sage need another one than the gold below.
+
 **Nothing here is drawn yet.** This is the list for the artwork step, which comes later.
 
 - **Decided by Tyler:** at level 6 a fighter adds one of the two classes they turned down at level 3.
@@ -11,7 +13,7 @@
 |---|---|---|
 | 3 | The fighter becomes the figure of the class you picked | Already in the game, with the gaps below |
 | 6 | The class puts on its champion outfit, colored by the second class | New |
-| 9 | The outfit turns gold at the edges and glows when the unlimited power goes off | A recolor and one shared glow |
+| Legend | The whole figure turns gold, on the sand and in battle | Done, only colors change |
 
 A Swordmaster who adds Assassin wears the long coat in black. One who adds Hero wears the same coat in gold.
 

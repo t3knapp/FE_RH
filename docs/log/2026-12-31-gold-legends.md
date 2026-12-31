@@ -1,0 +1,14 @@
+# 2026-12-31: the legend turns gold
+
+Tyler picked "Gold figure and panels" from a page with pictures. Built as B143 to B146.
+
+## What happened
+
+- `game/src/legend_look.c` changes colors as the game loads them: figures on the sand and on pages, the name box, the battle panels, and the fighter in battle. No drawing changes, and no rule asks for it.
+- `game/src/legend_colors.c` says which colors turn gold in battle, one row for each look: the original's 18 classes, the seven beasts, and the community's figures that Tyler picked.
+- Every row for a community figure was checked against all its weapons' pictures. They fit.
+
+## What is next
+
+- **The community's battle figures aren't in the game yet.** When they are, look at a legend of each once in the real game. They have to keep the player's colors they came with, or their row no longer fits.
+- `test_legend_look.py` plays every class and beast, so a figure without a row shows up there.

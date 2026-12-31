@@ -612,3 +612,14 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
+
+## The legend in gold (version 1.1)
+
+You said yes to the page with the pictures. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| What turns gold on the seven beasts? | Hound: the mane. Spider: the legs. Eye: the ball. Dead one, Bones, Winged and Horned: the body | They weren't on the page. Each keeps some of its own colors, so you still see what it is | Easy: one row of colors each |
+| Does the gleam show everywhere? | Only on the sand. On pages and in battle the gold is still | In battle there is enough that flashes | Some work |
+| The small box of a fight on the map, with animations off | Stays blue | It wasn't in the plan | Easy |
+| Someone raised by a Necromancer, or a rival you turned | Never gold | Only your own team can have the legend | Leave it |
