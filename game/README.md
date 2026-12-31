@@ -15,6 +15,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `portraits/<set>.png`, in a folder outside this repository | A community portrait that takes the place of our face in that set. Say where the folder is with `--art` or `ROAR_ART`. Without it, our own face is used | `tools/portraits.py` |
 | `portraits/<name>.png`, in the same folder | A new face for someone in the game, under the name in `tables/faces.toml`. Without it they keep the original's | `tools/faces.py` |
 | `map/figures.zip`, in the same folder | New figures for the map, standing and walking, by class in `tables/looks.toml`. Without them everyone has the original's | `tools/figures.py`, and `src/figures.c` for who wears which |
+| `battle/<name>.zip`, in the same folder | How one of them fights, a folder for each weapon with the pictures and the artist's own script. The first build with them takes about a minute, later ones reuse the result. Without them everyone has the original's | `tools/animations.py` |
 | `credits.txt` | Who made what is in the game, one line for each thing. The Credits screen shows it, and the readme must name everyone in it | The file itself |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
 | `tools/scenes.py`, `tools/sprites.py` | How the arenas look: `scenes.py` paints a floor and what stands on it, `sprites.py` has the small drawings in letters | Their first lines |

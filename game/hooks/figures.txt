@@ -1,6 +1,9 @@
-# Who looks like what on the map: src/figures.c
+# Who looks like what, on the map and in battle: src/figures.c
 wrap GetUnitSMSId Look_UnitIcon
 replace GetClassSMSId Look_ClassIcon
 wrap StartMu Look_StartWalking
 replace GetMuImg Look_WalkImage
 replace GetMuAnimForJid Look_WalkMotion
+wrap GetBattleAnimationId Look_Pose
+wrap EfxPlaySEwithCmdCtrl Look_Sound
+replace GetBanimPalette Look_PoseColors

@@ -2,6 +2,15 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - The picked figures in battle
+
+- **Decided:** each picture. Also for the classes that the original draws only as a man or only as a woman: a Crusher, Spear, Rogue, Berserker and Warrior who is a woman, a Valkyrie who is a man, and the noble with a sword as a man. Those are worn from the start and by rivals too, in red. A woman who is a Necromancer keeps the original's figure (B130, B131, B133)
+- **How:** the animations stand behind the original's 201 in a longer copy of its table. The build turns the artists' own files into the game's format. The look is chosen when a fight begins, so no class number is spent
+- **How:** the artists' files hold one set of colors. The other side's is made by trading the cloth's colors, pair by pair, in `tables/looks.toml`
+- **Proposed, decided by merging:** a Wyvern Lord with a sword shows the original's figure, since the picked one only has a lance. Someone without a weapon whose artist drew no such pose stands as if they had one. Capes hold still while someone waits
+- **Proposed, decided by merging:** women have the original's own woman's figure in battle too, as on the map
+- **Rejected:** taking over the original's animations, which would lose them for rivals and for builds without the pictures
+
 ## 2026-12-31 - The legend is gold, and only the legend
 
 - **Decided:** legends get a gold theme, on the figure and the panels. That is the figure on the sand and in battle, the name box and the battle panels

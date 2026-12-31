@@ -261,6 +261,8 @@ class Watched:
                         shown.append((n, steps(meter)))
                         if len(shown) == 5:
                             game.screenshot(f"show_battle_{n}")
+            elif game.find_proc("gProc_ekrBattle"):
+                continue  # asking whose turn it is presses buttons, which takes frames
             elif i > 20 and i % 10 == 0 and (game.is_our_turn() or game.find_proc("sProc_Menu")):
                 break
         return shown

@@ -85,6 +85,8 @@ Surgeon (f): Teraspark
 Hexer: TAS20xx
 Enchanter (m): Leo_Link, L95, Pikmin, UltraFenix
 Enchanter (f): Leo_Link, L95
+Crusher (f): Alusq
+Spear (f): Yellowtoad
 Swordmaster (m): L95
 Swordmaster (f): L95, darkjaden
 Assassin (m): SkidMarc25
@@ -100,15 +102,53 @@ Paladin (f): L95, Leo_Link, UltraFenix
 Wyvern Lord: Pikmin
 Sniper: ArcherBias
 Ranger (f): flasuban
-Rogue: StreetHero, blood
+Rogue: StreetHero, blood, Unknown
 Sage: Unknown
 Druid (m): Intelligent Systems, Stormblight
 Druid (f): VelvetKitsune
 Mage Knight: Pikmin, Nuramon, DerTheVaporeon
 Bishop: Unknown
-Valkyrie: UltraFenix
+Valkyrie: UltraFenix, DerTheVaporeon
 Necromancer (m): Rasdel
 Necromancer (f): Bowgun
+Noble, sword (m): Teraspark
+
+## Battle figures
+Trapper (m): Solum, Seliost1
+Trapper (f): Dutch Introvert
+Surgeon: Teraspark
+Hexer: BatimatheBat, Leo_Link
+Enchanter: Leo_Link, L95, flasuban
+Crusher (f): Black Mage
+Spear (f): Dr0zz
+Swordmaster (m): Cybaster, Seliost1
+Swordmaster (f): SteamingTofu, Seliost1
+Assassin (m): SkidMarc25
+Assassin (f): Mycahel, Seliost1
+Hero: Nuramon, CasualElf
+Berserker (m): tatata
+Berserker (f): eCut, Skitty
+Warrior (m): Pushwall
+Warrior (f): Temp, helmfried, Pushwall
+Rogue: Leo_Link, Epicer, Kanto Emblem, Seliost1, UltraFenix, CrimsonFox, Sable Mage
+Rogue (f): Temp, Black Mage, Wan
+General: TheBlindArcher, DerTheVaporeon, Nuramon, The_Big_Dededester, UltraFenix, SaintRubenio, tatata
+Great Knight: Nuramon
+Paladin (m): SALVAGED, Obsidian Daddy, ZoramineFae, UltraxBlade
+Paladin (f): SALVAGED, HGS, Levin64, RJ_Exists, Obsidian Daddy, WhatIsAnAubin, UltraFenix
+Wyvern Lord: Leo_Link, jj09
+Sniper: Nuramon, SaintRubenio, VelvetKitsune
+Ranger: Leo_Link, Jey the Count, knabepicer, Ririki, SALVAGED
+Sage: MrNight48, DerTheVaporeon
+Druid (m): Dejais
+Druid (f): VelvetKitsune, Author_Pendragon
+Mage Knight: Leo_Link, UltraFenix, BatimatheBat, Itranc
+Bishop: MrNight48, DerTheVaporeon, 7743
+Valkyrie: UltraFenix, Leo_Link, GabrielKnight, Aruka, Feier
+Valkyrie (m): DerTheVaporeon, Isaac, Pikmin1211
+Necromancer (m): Eldritch Abomination, Shin19
+Necromancer (f): TytheBub
+Noble, sword (m): Teraspark
 
 ## Title and menu
 Lettering: The Cinzel Project

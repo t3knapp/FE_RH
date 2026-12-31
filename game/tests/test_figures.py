@@ -32,7 +32,24 @@ DRAWN_TWICE = (  # the original has a woman's figure for these, in the class beh
 )
 FOR_ALL = ("general", "great_knight", "wyvern_lord")  # one figure for a man and a woman
 STAYS = (("Warrior", "man"), ("Ranger", "man"))  # nothing better was found for the map
-LAST_FIRST = ("Hexer", "Sniper", "Valkyrie")  # drawn with the three of someone who was picked the other way round
+PICKED_FIRST = {  # the original draws only a man or only a woman, so someone was picked to be the other from the start
+    ("Crusher", "woman"): "crusher_woman",
+    ("Spear", "woman"): "spear_woman",
+    ("Berserker", "woman"): "berserker_woman",
+    ("Rogue", "woman"): "rogue_woman_first",
+    ("Warrior", "woman"): "warrior_woman_first",
+    ("Valkyrie", "man"): "valkyrie_man_first",
+    ("Lord", "man"): "lord_man",
+}
+LAST_FIRST = (
+    "crusher_woman",
+    "hexer_man",
+    "hexer_woman",
+    "sniper_man",
+    "sniper_woman",
+    "valkyrie_man",
+    "valkyrie_woman",
+)
 SHAPES = {(16, 48): (2, 2), (16, 96): (2, 4), (32, 96): (4, 4)}  # a picture's size, and that of a figure in tiles
 FIGURES = 0x02034010  # where the game keeps every standing figure: three pictures of 32 by 32 tiles
 ROW = 32 * 32
@@ -83,6 +100,14 @@ class Figures(Powers):
             return self.original(name, who == "woman")
         return self.figure(whose(name, who))
 
+    def from_the_start(self, name: str, who: str) -> int:
+        """What everyone of a class wears, rivals too"""
+        if name in NEW:
+            return self.picked(name, who)
+        if HAS_ART and (name, who) in PICKED_FIRST:
+            return self.figure(PICKED_FIRST[name, who])
+        return self.original(name, who == "woman")
+
     def two(self) -> None:
         """One of ours who is a man, one who is a woman, and the same among the rivals"""
         self.begin(vey=(3, 4), moth=(3, 6), rival=(8, 4), rival_blade=(8, 6))
@@ -103,10 +128,9 @@ class Figures(Powers):
             for who, more in (("man", 0), ("woman", 0x80)):
                 with self.subTest("on the road", name=name, who=who):
                     seen = self.game.call("GetClassSMSId", job(name) | more) & 0xFF
-                    wanted = self.picked(name, who) if name in NEW else self.original(name, who == "woman")
-                    self.assertEqual(seen, wanted)
+                    self.assertEqual(seen, self.from_the_start(name, who))
 
-    def test_b130_the_other_starting_classes_keep_the_originals(self) -> None:
+    def test_b130_the_other_starting_classes_keep_the_originals_where_it_has_one(self) -> None:
         self.two()
         for name in STARTERS:
             if name not in NEW:
@@ -114,7 +138,7 @@ class Figures(Powers):
                     self.make("vey", name)
                     self.make("moth", name)
                     self.assertEqual(self.icon("vey"), self.original(name, False))
-                    self.assertEqual(self.icon("moth"), self.original(name, True))
+                    self.assertEqual(self.icon("moth"), self.from_the_start(name, "woman"))
 
     def test_b131_a_second_class_brings_the_look_of_the_first(self) -> None:
         self.two()
@@ -124,11 +148,11 @@ class Figures(Powers):
             for who, ours, theirs in (("man", "vey", "rival"), ("woman", "moth", "rival_blade")):
                 with self.subTest(name, who=who):
                     self.make(ours, start, name)
-                    self.assertEqual(self.icon(ours), self.original(name, who == "woman"), "not before")
+                    self.assertEqual(self.icon(ours), self.from_the_start(name, who), "not before")
                     self.make(ours, start, name, second)
                     self.assertEqual(self.icon(ours), self.picked(name, who))
                     self.game.write(self.places[theirs] + 4, self.class_of(name))
-                    self.assertEqual(self.icon(theirs), self.original(name, who == "woman"), "never a rival")
+                    self.assertEqual(self.icon(theirs), self.from_the_start(name, who), "never a rival")
 
     def class_of(self, name: str) -> bytes:
         return (symbol("gClassData") + (job(name) - 1) * 84).to_bytes(4, "little")
@@ -160,6 +184,7 @@ class Figures(Powers):
     def test_b130_b131_they_walk_as_they_stand(self) -> None:
         for name, start, second in (
             *(("Trapper", "Trapper", ""), ("Hexer", "Hexer", ""), ("Swordmaster", "Blade", "Hero")),
+            *(("Crusher", "Crusher", ""), ("Valkyrie", "Surgeon", ""), ("Valkyrie", "Surgeon", "Bishop")),
             *(("General", "Shield", "Paladin"), ("Wyvern Lord", "Spear", "Paladin"), ("Paladin", "Spear", "")),
         ):
             for who, ours in (("man", "vey"), ("woman", "moth")):
@@ -167,16 +192,17 @@ class Figures(Powers):
                     self.two()
                     self.make(ours, start, name if name != start else "", second)
                     seen = self.walks(ours)
-                    is_new = HAS_ART and (second != "" or name in NEW)
-                    if is_new:
-                        steps = drawing(whose(name, who), "walk")[1][:0x1E00]
-                        if name in LAST_FIRST:
+                    changed = second or name in NEW
+                    drawn = whose(name, who) if changed else PICKED_FIRST.get((name, who))
+                    if HAS_ART and drawn:
+                        steps = drawing(drawn, "walk")[1][:0x1E00]
+                        if drawn in LAST_FIRST:
                             steps = steps[:0x1800] + steps[0x1C00:] + steps[0x1A00:0x1C00] + steps[0x1800:0x1A00]
                         self.assertEqual(seen, steps)
                     else:
                         slot = job(name) + (who == "woman" and name in DRAWN_TWICE)
                         self.assertEqual(seen, self.original_walk(slot))
-                    self.game.screenshot(f"looks_walk_{name}_{who}".lower().replace(" ", "_"))
+                    self.game.screenshot(f"looks_walk_{name}_{who}_{second}".lower().replace(" ", "_"))
                     self.game.close()
 
     def original_walk(self, slot: int) -> bytes:
@@ -200,7 +226,7 @@ class Figures(Powers):
 
 class NobleFigure(RunTest):
     def test_b130_the_noble_is_what_was_chosen(self) -> None:
-        for who, weapon, name in (("woman", "Bow", "Archer"), ("man", "Bow", "Archer")):
+        for who, weapon, name in (("woman", "Bow", "Archer"), ("man", "Bow", "Archer"), ("man", "Sword", "Lord")):
             with self.subTest(who):
                 game = self.begin()
                 game.wait(5)
@@ -213,10 +239,19 @@ class NobleFigure(RunTest):
                 pick(game, weapon)
                 wait_past(game, "WEAPON")
                 slot = job(name) + (who == "woman")
-                self.assertEqual(
-                    game.call("GetUnitSMSId", game.unit_address("lord")) & 0xFF,
-                    game.read(symbol("gClassData") + (slot - 1) * 84 + 6, 1)[0],
-                )
+                table = symbol("gClassData") + (slot - 1) * 84
+                wanted, unit = game.read(table + 6, 1)[0], game.unit_address("lord")
+                moves, hand = game.u32(table + 0x34), game.read(unit + 30, 2)
+                drawn = HAS_ART and PICKED_FIRST.get((name, who))
+                if drawn:
+                    wanted = game.read(game.place("gFigureIcons") + constant(f"FIGURE_{drawn.upper()}") - 1, 1)[0]
+                self.assertEqual(game.call("GetUnitSMSId", unit) & 0xFF, wanted)
+                scratch = symbol("gBattleHitArray")
+                pose = game.call("GetBattleAnimationId", unit, moves, int.from_bytes(hand, "little"), scratch)
+                if drawn:
+                    self.assertEqual(pose, constant(f"POSE_{drawn.upper()}_{weapon.upper()}"), "in battle too")
+                else:
+                    self.assertLess(pose, 201, "the original's")
                 game.close()
 
 
