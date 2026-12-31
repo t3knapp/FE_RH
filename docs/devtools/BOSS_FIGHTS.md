@@ -46,7 +46,7 @@ The health and attack rule for all rivals ([STURDY_SIMS.md](STURDY_SIMS.md)) com
 | | 140, 155 | 24 of 24, 24 of 24 |
 | | 170 | 21 of 24 (88%) |
 | | 180 | 26 of 48 (54%) |
-| **The Beast Pit now** | **176** | Not played, between the two rows above |
+| **The Beast Pit now** | **176** | Between the two rows above. In whole runs a better player won 26 of 37, and 16 of 21 against the Favorite |
 
 - **The two strengths don't compare.** The Favorite's is counted from a gladiator of the sixth bout. The beasts have only one table, for the third.
 - **Control:** the same 24 teams from the simulator, both bosses. **Margin:** ±14 points on 48 fights, ±20 on 24.

@@ -114,6 +114,31 @@ The player now makes one fighter a legend after bout 6 (B57). It was level 9 and
 - **What counts as balanced:** about 1 whole run in 3, and no gap to before that is bigger than luck.
 - **Blind spots:** a person picks the best legend and builds the last three fights around it, and this player doesn't. It doesn't use the commands of a class. So for a person the legend is worth more. The simulator, which plays a class's powers, gave about 14 runs in 100 for it. Only 40 of the 93 runs got as far as a legend.
 
+## The first class by training, and bosses from easy to hard (1.1)
+
+What was asked: with the first class at level 4, the new order of bosses and their new strengths, is it still about 1 run in 3?
+
+| | Before (one legend, old order) | Now |
+|---|---|---|
+| **Whole runs won** | 25 of 94 (27%, ±9) | **32 of 96 (33%, ±9)** |
+| First, second, last boss won | 59 of 81, 41 of 50, 25 of 35 | 65 of 79, 42 of 58, 32 of 35 |
+| Bout 2 won | 81 of 88 | 79 of 90 |
+
+| Boss, now | Won |
+|---|---|
+| The Collector, first | 65 of 79 (82%, ±8) |
+| The Favorite, second | 16 of 21 (76%, ±18) |
+| The Beast Pit, second | 26 of 37 (70%, ±15) |
+| The Twins, last | 32 of 35 (91%, ±9) |
+
+- **Yes, 1 run in 3.** The gap to before is within luck.
+- **For this player the Twins are the easiest of them, not among the hardest.** In 1.0 it beat them in all 15 last fights, and the Favorite in 11 of 18. The simple player of [BOSS_FIGHTS.md](BOSS_FIGHTS.md), whose fights the ranking came from, found them the hardest. So where the Twins belong depends on who plays. A stronger pair at the end would cost whole runs, so that is left for Tyler.
+- **By house:** Warlord 10 of 24, Standard Bearer 11, Beastmaster 7, Crowdpleaser 4.
+- **Control:** the same seeds, 0 to 23 for each house, everything unlocked, no deals. Two of the earlier runs broke off and aren't counted.
+- **Varied:** all of the change together, so it doesn't tell which part does what.
+- **Margin:** 95% of the time. **What counts as balanced:** about 1 whole run in 3, and big fights at about 80%.
+- **Blind spots:** as for the runs above. The Old Champion never came, since nobody was in the hall. A very first run wasn't played.
+
 ## Method
 
 - **The player** is the one from [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md): it weighs every attack by the game's own sums, keeps out of reach when hurt, drinks, heals and buys encores. New for whole runs: it goes where there is the least danger, sees to it that nobody runs out of weapons, brings both Twins down together, and minds the roar when it is the Crowdpleaser's life.
