@@ -34,7 +34,7 @@ struct EndedRun
     /* the noble */
     u8 level;
     u8 item; /* ITEM_ of what they fought with, or 0 */
-    u8 looks; /* not used yet */
+    u8 looks; /* Noble_Looks */
     u8 job;
 
     u8 mates[MATES_KEPT]; /* PID_, 0 for nobody */

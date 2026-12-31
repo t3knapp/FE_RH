@@ -624,6 +624,18 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
 
+## Faces (version 1.1)
+
+You picked all of them. These are the choices underneath.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Where do patrons show their face? | Small, in the corner of their offer, and again when the deal is over | Their lines are too long for a box at the side | Some work |
+| Who is first on the new screen? | A woman. The hand starts there | Pressing on gives what it gave before | Easy |
+| Tamsin's small picture had no eyes | We drew two | The artist left them out, and lets others edit it | Easy: put the artist's back |
+| Hild, Moth, Oda and Pol have a few colors too many | The closest ones became one | The game has room for 15. All four may be edited | Leave it |
+| **We changed older tests** | Those that walk from the house to the weapon now pass the new screen. What they check stayed the same | There is one more screen | Leave it |
+
 ## The title and the opening menu (version 1.1)
 
 You said "Menu and arenas are good". These are the choices underneath.

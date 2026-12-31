@@ -46,6 +46,18 @@ You: +
 ## WARLORD_SPEED
  speed & def
 
+## NOBLE_TITLE
+Who are you?
+
+## NOBLE_WOMAN
+A woman
+
+## NOBLE_MAN
+A man
+
+## NOBLE_LOOKS
+Only your looks change.
+
 ## WEAPON_TITLE
 Your weapon
 

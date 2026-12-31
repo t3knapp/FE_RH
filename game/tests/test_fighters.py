@@ -326,7 +326,7 @@ class Pages(unittest.TestCase):
             game = Fight()
             game.wait(TITLE)
             game.start_run(seed)
-            for step in ("HOUSE", "WEAPON", "PAST"):
+            for step in ("HOUSE", "NOBLE", "WEAPON", "PAST"):
                 wait_step(game, step)
                 game.press("A", 5)
             wait_step(game, "FIGHTERS")

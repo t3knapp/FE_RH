@@ -722,7 +722,7 @@ class BetweenBouts(Bar):
         seen = wait_page(game, "house")
         self.assertIn("The Crowdpleaser", seen.rows)
         pick(game, "Crowdpleaser")
-        for title in ("weapon", ""):
+        for title in ("Who are", "weapon", ""):
             wait_page(game, title)
             game.press("A", 6)
         self.wait_for("FIGHTERS")

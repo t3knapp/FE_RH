@@ -28,6 +28,10 @@ static void Day_Open(ProcPtr proc)
         Start_House(proc);
         break;
 
+    case STEP_NOBLE:
+        Start_Noble(proc);
+        break;
+
     case STEP_WEAPON:
         Start_Weapon(proc);
         break;

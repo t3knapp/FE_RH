@@ -13,6 +13,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `text/<piece>.txt` | Words. `## NAME` becomes `MSG_NAME`. `## GAME_695` takes the place of the game's own message 0x695 | `text/foundation.txt` |
 | `pictures/<set>.txt` | Drawings of ours, in letters. One with more than 15 colors fills the screen | `tools/pictures.py` |
 | `portraits/<set>.png`, in a folder outside this repository | A community portrait that takes the place of our face in that set. Say where the folder is with `--art` or `ROAR_ART`. Without it, our own face is used | `tools/portraits.py` |
+| `portraits/<name>.png`, in the same folder | A new face for someone in the game, under the name in `tables/faces.toml`. Without it they keep the original's | `tools/faces.py` |
 | `credits.txt` | Who made what is in the game, one line for each thing. The Credits screen shows it, and the readme must name everyone in it | The file itself |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
 | `tools/scenes.py`, `tools/sprites.py` | How the arenas look: `scenes.py` paints a floor and what stands on it, `sprites.py` has the small drawings in letters | Their first lines |

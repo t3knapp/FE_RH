@@ -7,6 +7,9 @@ Every file can hold any of these, and a name may be used only once over all file
                                            fight on the battle screen with each weapon, by the game's own animations
     [person.name]        id, name, class   someone who can fight, as PID_NAME. Also face, help for a message name, and
                                            captain = true
+    [face.name]          a portrait that isn't ours, see faces.py. of = "name" says whose it is if they are called
+                                           otherwise, like = 0x02 which of the original's is used without it,
+                                           trim = true that colors may be joined if there are too many
     [item.NAME]          slot, fields      changes to one of the game's items, as ITEM_NAME in the decomp or ours.
                                            docs/arena/ITEMS.md says which slots are taken. Also look = "AXE_IRON",
                                            whose battle look it borrows, bonus = { def = 2 } while it is in hand, and
@@ -28,7 +31,7 @@ from compiler import Symbol
 from rom import Rom
 
 Table = dict[str, Any]
-SECTIONS = ("numbers", "class", "person", "item", "tile", "terrain", "fight")
+SECTIONS = ("numbers", "class", "person", "item", "tile", "terrain", "fight", "face")
 STATS = ("hp", "pow", "skl", "spd", "def", "res", "con", "mov")
 KINDS = ("Sword", "Lance", "Axe", "Bow", "Staff", "Anima", "Light", "Dark")
 BOSS = 0x8000  # the trait that the game gives to bosses, with a shield over their figure

@@ -41,6 +41,7 @@ void Runs_Keep(int how)
     run.boss = stop.boss;
     run.spared = gSparedCount;
 
+    run.looks = Noble_Looks();
     run.level = noble->level;
     run.item = WeaponOf(noble);
     run.job = noble->pClassData->number;
@@ -251,15 +252,13 @@ static void Runs_About(int row)
 static void Runs_Beside(int row)
 {
     struct EndedRun run;
-    struct Unit noble;
+    int face;
 
     if (!ReadRow(row, &run))
         return;
 
-    CpuFill16(0, &noble, sizeof(noble));
-    noble.pCharacterData = GetCharacterData(PID_LORD);
-    noble.pClassData = GetClassData(run.job);
-    SayFace(&noble);
+    face = Noble_FaceIn(run.house, run.looks);
+    SayFaceOf(face != 0 ? face : GetCharacterData(PID_LORD)->portraitId);
     Say(MSG_LEVEL);
     SayNumber(run.level);
 

@@ -19,6 +19,8 @@ struct Page
     void (*row)(int row);   /* says one row */
     void (*about)(int row); /* says two lines about it, with SayLine(1) between them */
     void (*beside)(int row); /* says up to five lines of the box at the side */
+    int (*face)(void);      /* the FACE_ that is small in the corner of the list, or 0. May be NULL */
+    int (*large)(int row);  /* the FACE_ that is at the right of the list, only on a page without a side. May be NULL */
     int (*pick)(ProcPtr proc, int row); /* A. May open another page on proc, and this one waits for it */
     int (*back)(ProcPtr proc); /* B. NULL if there is no way back */
     bool (*isOver)(void);      /* asked after each pick: TRUE closes it. May be NULL */
@@ -71,5 +73,6 @@ void SayItem(int item);  /* its picture, if at the start of a row, and its name 
 void SayPrice(int coins); /* at the end of a row */
 void SayName(struct Unit * unit);
 void SayFace(struct Unit * unit); /* at the top of the box at the side. Takes the room of its first two lines */
+void SayFaceOf(int face); /* the same by its FACE_ */
 
 #endif

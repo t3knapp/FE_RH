@@ -5,6 +5,7 @@ from typing import Any
 
 from building import SWORD_STEEL, BuildFight, person_of
 from ended import FREE, GIVEN_UP, LOST, MOST, PLACE, SIZE, Ended, kept, put
+from fighting import Fight
 from resting import all_rows, page, pick, too_long, wait_page
 from saving import Record, hall_of
 from test_hall import VESPER, hero
@@ -45,6 +46,7 @@ class Kept(Unlocks):
         lord = fight.unit("lord")
         fight.write(fight.unit_address("lord") + 8, b"\5")
         fight.write(fight.place("gRun") + 7, bytes([BEARER]))
+        fight.write(fight.place("sNoble"), b"\1")
         fight.write(fight.unit_address("kesh") + 12, b"\5\0\0\0")
         kind = fight.read(fight.place("gRun") + 6, 1)[0]
         self.assertIsNone(kept(fight, 4))
@@ -52,6 +54,7 @@ class Kept(Unlocks):
         run = kept(fight, 4)
         assert run
         self.assertEqual((run.how, run.house, run.won, run.level), (LOST, BEARER, 4, 5))
+        self.assertEqual(run.looks, 1, "a man")
         self.assertEqual((run.item, run.job), (lord.items[0][0], lord.job))
         self.assertEqual({person for person, _ in run.mates}, {person_of("orsa"), person_of("kesh")})
         self.assertEqual(dict(run.mates)[person_of("orsa")], 6)
@@ -250,6 +253,20 @@ class ThePage(unittest.TestCase):
         self.assertIn("Given up", seen["3"].about[2])
         self.assertIn("alone", seen["4"].about[0])
         self.assertIn("Lost to: Long Reach", seen["4"].about[2])
+
+    def test_b151_the_face_the_noble_had(self) -> None:
+        """By its colors, as the screen has them"""
+        lords = [(house, looks) for house in range(1, 5) for looks in (0, 1)]
+        game = self.listed(*(Ended(n, house, looks=looks) for n, (house, looks) in enumerate(lords, 1)))
+        for house, looks in reversed(lords):
+            wait_page(game)
+            game.wait(5)
+            name = ("WARLORD", "BEASTMASTER", "BEARER", "CROWDPLEASER")[house - 1]
+            face = constant(f"FACE_{name}_{('WOMAN', 'MAN')[looks]}")
+            colors = game.u32(Fight.call(game, "GetPortraitData", face) + 8)  # type: ignore[arg-type]
+            self.assertEqual(game.read(0x05000000 + 2 * 32 + 2, 30), game.read(colors + 2, 30), f"{name} {looks}")
+            game.screenshot(f"runs_{name.lower()}_{looks}")
+            game.press("D", 10)
 
     def test_b151_everything_fits(self) -> None:
         """The longest names, a full team, and more dead than there is room for"""

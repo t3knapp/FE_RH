@@ -1,0 +1,156 @@
+# Whose portraits come from the community: tools/faces.py. The pictures aren't in this repository, docs/ART.md has the
+# artists. Without them everyone keeps the original's.
+#
+# trim: this one has a few colors too many, and its artist lets others edit it. Never add it to one who doesn't.
+
+# The noble: a man and a woman for each house
+
+[face.warlord_man]
+like = 0x14
+
+[face.warlord_woman]
+like = 0x02
+
+[face.beastmaster_man]
+like = 0x14
+
+[face.beastmaster_woman]
+like = 0x02
+
+[face.bearer_man]
+like = 0x14
+
+[face.bearer_woman]
+like = 0x02
+
+[face.crowdpleaser_man]
+like = 0x14
+
+[face.crowdpleaser_woman]
+like = 0x02
+
+# Fighters
+
+[face.orsa]
+
+[face.kesh]
+
+[face.wick]
+
+[face.teval]
+
+[face.ystra]
+
+[face.cael]
+
+[face.moth]
+trim = true
+
+[face.sen]
+
+[face.vey]
+
+[face.dunmar]
+
+[face.corin]
+
+[face.berrin]
+
+[face.idris]
+
+[face.tully]
+
+[face.vesper]
+
+[face.ash]
+
+[face.bram]
+
+[face.mirel]
+
+[face.nettle]
+
+[face.sabra]
+
+[face.rook]
+
+[face.quill]
+
+[face.marrek]
+
+[face.lark]
+
+# Captains
+
+[face.enzo]
+
+[face.hild]
+trim = true
+
+[face.bruna]
+
+[face.osric]
+
+[face.tamsin]
+
+[face.gorr]
+
+[face.ilse]
+
+[face.dace]
+
+[face.ruk]
+
+[face.selka]
+
+[face.harl]
+
+[face.nessa]
+
+[face.torv]
+
+[face.oda]
+trim = true
+
+[face.crane]
+
+[face.yorick]
+
+[face.petra]
+
+[face.vance]
+
+[face.sigrid]
+
+[face.kolt]
+
+[face.jarrah]
+
+# Bosses
+
+[face.collector]
+
+[face.twin_1]
+of = "castor"
+
+[face.twin_2]
+of = "pol"
+trim = true
+
+[face.favorite]
+
+# Patrons. Without the pictures they have none
+
+[face.wine_merchant]
+
+[face.old_general]
+
+[face.widow]
+
+[face.physician]
+
+[face.gambler]
+
+[face.animal_trader]
+
+[face.censor]

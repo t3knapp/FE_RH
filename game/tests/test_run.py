@@ -158,6 +158,8 @@ class Start(RunTest):
         game = self.begin()
         self.wait_for("HOUSE")
         game.press("A", 5)
+        self.wait_for("NOBLE")
+        game.press("A", 5)
         self.wait_for("WEAPON")
         game.press("D")
         game.press("A", 5)
@@ -182,6 +184,8 @@ class Start(RunTest):
                 game = self.begin()
                 self.wait_for("HOUSE")
                 game.press("A", 5)
+                self.wait_for("NOBLE")
+                game.press("A", 5)
                 self.wait_for("WEAPON")
                 for _ in range(number):
                     game.press("D")
@@ -195,6 +199,8 @@ class Start(RunTest):
     def test_b1_the_warlord_can_go_alone(self) -> None:
         game = self.begin()
         self.wait_for("HOUSE")
+        game.press("A", 5)
+        self.wait_for("NOBLE")
         game.press("A", 5)
         self.wait_for("WEAPON")
         game.press("A", 5)
@@ -213,6 +219,8 @@ class Start(RunTest):
     def test_b1_someone_taken_can_be_put_back(self) -> None:
         game = self.begin()
         self.wait_for("HOUSE")
+        game.press("A", 5)
+        self.wait_for("NOBLE")
         game.press("A", 5)
         self.wait_for("WEAPON")
         game.press("A", 5)
@@ -334,6 +342,8 @@ class Map(RunTest):
         def offers(seed: int) -> list[int]:
             self.begin(seed)
             self.wait_for("HOUSE")
+            self.game.press("A", 5)
+            self.wait_for("NOBLE")
             self.game.press("A", 5)
             self.wait_for("WEAPON")
             self.game.press("A", 5)
@@ -509,7 +519,7 @@ class SwitchingOff(RunTest):
 
     def test_b40_on_every_screen_of_the_start(self) -> None:
         game = self.begin(seed=9)
-        for step in ("HOUSE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "ROAD"):
+        for step in ("HOUSE", "NOBLE", "WEAPON", "PAST", "FIGHTERS", "CHANT", "QUARTERS", "ROAD"):
             with self.subTest(step):
                 self.wait_for(step)
                 before, team = self.run_bytes(), list(game.units("blue"))

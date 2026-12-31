@@ -213,8 +213,34 @@ void SayName(struct Unit * unit)
 
 void SayFace(struct Unit * unit)
 {
-    PutFaceChibi(GetUnitMiniPortraitId(unit), LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
+    SayFaceOf(GetUnitMiniPortraitId(unit));
+}
+
+void SayFaceOf(int face)
+{
+    PutFaceChibi(face, LinePlace(LINE_SIDE) + 2, FACE_TILE, FACE_COLORS, FALSE);
     SayLine(2);
+}
+
+/* The upper right corner of the list, beside rows that are short enough */
+#define CORNER_LEFT 25
+#define CORNER_TOP (LIST_TOP + 1)
+#define SMALL_SIZE 4
+
+#define LARGE_X 176 /* its middle */
+#define LARGE_Y (LIST_TOP * 8 + 8)
+
+static void PutFaces(const struct Page * page, int row)
+{
+    int face = page->large != NULL ? page->large(row) : 0;
+
+    if (page->face != NULL && page->face() != 0)
+        PutFaceChibi(page->face(), TILEMAP_LOCATED(gBG0TilemapBuffer, CORNER_LEFT, CORNER_TOP), FACE_TILE, FACE_COLORS, FALSE);
+
+    if (gFaces[0] != NULL && gFaces[0]->faceId != face)
+        EndFaceById(0);
+    if (gFaces[0] == NULL && face != 0)
+        StartFace(0, face, LARGE_X, LARGE_Y, FACE_DISP_KIND(FACE_96x80) | FACE_DISP_HLAYER(FACE_HLAYER_0));
 }
 
 /* ---------------------------------------------------------------- the screen */
@@ -356,6 +382,7 @@ static void DrawAll(struct PageProc * proc)
         page->beside(proc->at);
     }
 
+    PutFaces(page, proc->at);
     PaintRed();
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
 }
@@ -462,8 +489,11 @@ static void Wipe(int x, int y, int wide, int high)
 }
 
 /* His box is as high as that of a page that isn't tall, and his face stands where the side is */
-static void MakeRoom(void)
+static void MakeRoom(const struct Page * page)
 {
+    if (page->face != NULL)
+        TileMap_FillRect(TILEMAP_LOCATED(gBG0TilemapBuffer, CORNER_LEFT, CORNER_TOP), SMALL_SIZE - 1, SMALL_SIZE - 1, 0);
+
     if (sTaller)
         Wipe(0, ABOUT_TOP - TALLER, LIST_WIDE, TALLER);
 
@@ -487,7 +517,7 @@ static bool Page_IsFirst(struct PageProc * proc)
 
     if (Gambler_Speaks(proc->page->lessons, &sTexts[LINE_ABOUT], proc))
     {
-        MakeRoom();
+        MakeRoom(proc->page);
         proc->lessons--;
         return TRUE;
     }
@@ -568,6 +598,7 @@ static void Page_Ends(struct PageProc * proc)
     if (IsOnPage(proc))
         return;
 
+    EndFaceById(0);
     EndMuralBackground();
     BG_Fill(gBG0TilemapBuffer, 0);
     BG_Fill(gBG1TilemapBuffer, 0);

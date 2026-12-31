@@ -8,6 +8,15 @@
 - **How:** each run has its own 32 bytes and check sum in the place of the original's second and third game, which we never use. So a damaged one costs only itself, and the record of unlocks is never at risk. Rejected: adding it to that record, where only about 23 runs would have fit
 - **Decided by Claude:** a run given up after a win is an L, as the bar already counts it
 
+## 2026-12-31 - A face for everyone, and the noble is a man or a woman
+
+- **Decided by Tyler:** every one of the 64 faces, picked one by one. And on a card, "Build all three steps": faces first, then figures on the map, then in battle (B128 to B134)
+- **How:** new faces stand behind the original's 172 in a longer copy of its table. A captain's face belongs to the person, so it is the same on both sides
+- **Decided by Tyler:** "We credit them for sure in the readme near the bottom." The names are there, and [ART.md](ART.md) says who made which
+- **Decided by Tyler:** "That's fine" to four shades of the Standard Bearer's small picture, a man, being shown in the nearest one. His artist doesn't list it as free to edit. No other such face is changed at all
+- **Proposed by Claude, Tyler decides by merging:** the choice is a screen of its own after the house, a woman first, and says that only the looks change
+- **Rejected:** taking over the original's faces, which would lose them for builds without the pictures
+
 ## 2026-12-31 - The title and the opening menu
 
 - **Decided by Tyler:** "Can we do a custom menu for the game at the beginning?", "Title screen no gambler, just the options", and "Menu and arenas are good" to the playable drawing of both (B135 to B140)
