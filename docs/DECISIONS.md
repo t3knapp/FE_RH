@@ -11,6 +11,13 @@
 - **Proposed, decided by merging:** women have the original's own woman's figure in battle too, as on the map
 - **Rejected:** taking over the original's animations, which would lose them for rivals and for builds without the pictures
 
+## 2026-12-31 - The legend is gold, and only the legend
+
+- **Decided:** legends get a gold theme, on the figure and the panels. That is the figure on the sand and in battle, the name box and the battle panels
+- **How:** only colors change, never a drawing, so it works with the original figures and the community's alike
+- **Rejected:** gold for the figure alone, without the panels
+- **It replaces** the older idea in [looks.md](arena/classes/looks.md) that a second class of Hero, General or Sage lends gold. That was never built, and would need another color
+
 ## 2026-12-31 - A list of all runs beside the hall
 
 - **Decision made:** a list of every run with a blue W or a red L and its basic numbers, turned to from the hall with Left and Right (B151 to B154). Rejected: a row of its own on the opening menu, which would have made all rows lower

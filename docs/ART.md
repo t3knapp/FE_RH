@@ -174,7 +174,7 @@ From the same collection and commit, whose readme says that every battle animati
 
 ## Colors and room
 
-**Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
+**Colors for figures of ours:** set 11 on the map (a fourth army's, which no fight has) and set 3 on the battle screen hold the 15 colors of `crowd.txt`. The captain uses the rivals' own, set 13. The legend has set 9 on the map and on pages, and set 11 on the list of the team and the page about the fight, which have something else in 9. **Nothing else may use set 9 on the map.** In battle the fighter's own set changes, by the table in `game/src/legend_colors.c`. A new figure for a class needs a row there. **Room for them:** tiles 0x148 to 0x159 and 0x168 to 0x179. All 36 are taken, see `game/src/crowd_look.h`.
 
 ## Foundation
 
@@ -264,7 +264,7 @@ From the same collection and commit, whose readme says that every battle animati
 | What | Stand-in now | What it needs |
 |---|---|---|
 | The second class at level 6 | Nothing changes in the picture. Only the name on the pages | The champion outfits in docs/arena/classes/looks.md, one color for each second class |
-| Legends | The same figure as before | Something you see across the arena |
+| Legends | Gold clothes and armor, only a change of colors (B143 to B146) | Nothing, unless they should get a drawing of their own |
 | Someone raised by a Necromancer | The rival's own figure in your blue | A ghostly color |
 | Splash, sweeps and trampling | The rival flashes and loses health | A wave, a swing, hooves |
 | Picking a class | A page of words with the figure's name | The figures side by side, and the new one stepping out |
@@ -351,7 +351,7 @@ From the same collection and commit, whose readme says that every battle animati
 |---|---|---|
 | The seven beasts | The original's monsters: map figure, battle picture and portrait. From level 6 on, their bigger cousins | Figures of our own |
 | What a beast ate | Nothing in the picture. Words on the pages | A color for each food at level 3, and both foods showing at level 6 |
-| Legendary beasts | The same figure as at level 6 | Something you see across the arena |
+| Legendary beasts | The level 6 figure in gold | Nothing, as for people |
 | A Spitter's attack from further away | Always on the map, since the monsters have no picture for it | An attack picture for each kind |
 | What Bones, Winged and Horned strike with | The look of an iron sword, lance and axe | A bone blade, talons and horns |
 | The small face of a beast | The original's emblem for monsters | A face for each kind |
