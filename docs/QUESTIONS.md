@@ -563,6 +563,16 @@ The measurements are in [WHOLE_RUNS.md](devtools/WHOLE_RUNS.md), with their marg
 | A gift earned with the last blow | Isn't thrown, and nobody announces it | It would land a turn after the bout is over | Some work, if you would rather have it |
 | Where do questions and the kneeling menu show? | Where they cover the fewest fighters. The captain stays in sight | They covered the people you decide about | Easy |
 
+## Version 1.1: unlocks at the end of a run
+
+You asked for this: "The unlocks we save to the end of a run to display." These are the choices we made on the way. The plan was started without your approval, so say so if you want any of it otherwise.
+
+| Question | What we chose | Why | To change it |
+|---|---|---|---|
+| Can something that opened in the middle of a run be used in that run? | Yes, as before. It is only told at the end, so it can turn up before the list has named it | You asked for when it is shown, not for when it opens | Easy: open it when the run ends. But then no run gets anything from what it opened |
+| When are they shown if a run is given up from the title screen? | As the next run starts, as before | That way of giving up has no last pages | Easy |
+| Does the list say which challenge opened something? | Yes, in place of "A challenge you met opened it" | At the end, the fight in which you met it is long past | Easy |
+
 ## The crowd's moments (art, version 1.1)
 
 You said yes to the drawings. These are the choices underneath.

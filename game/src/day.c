@@ -97,13 +97,16 @@ static void Day_Promotes(ProcPtr proc)
         Promote_Open(proc);
 }
 
-/* Before anything else, once a win is seen to: what it opened. And at the start of a run what is still untold.
-   Nothing is before the very first one, and there it says what this is about. */
+/* What a run opened is told on its last pages, in fixes2.c. One that was given up from the title has none, so the next
+   run starts with it. Nothing is before the very first one, and there it says what this is about. */
 static void Day_TellsNews(ProcPtr proc)
 {
-    if (gRun.step == STEP_HOUSE && gRecord.runs <= 1 && Unlock_IsFirstRun())
+    if (gRun.step != STEP_HOUSE)
+        return;
+
+    if (gRecord.runs <= 1 && Unlock_IsFirstRun())
         Welcome_Open(proc);
-    else if (gRun.step == STEP_HOUSE || (gRun.step > STEP_WON && gRun.step <= STEP_READY))
+    else
         Unlocks_TellNews(proc);
 }
 

@@ -19,9 +19,10 @@
 
 1. **You can aim for it.** Every lock shows what opens it.
 2. **It opens on the spot.** Something opened after fight 3 can turn up in fight 4. A house or a noble's past waits for the next run, because you pick those at the start.
-3. **Every run moves the bar.**
-4. **No flat bonuses.** Nothing says "+2 strength forever". Some options will be better than others, and that is fine.
-5. **A challenge asks for something bold or odd.** Never for waiting, and never for losing people on purpose.
+3. **It is told at the end.** Tyler, 2026-12-30: "The unlocks we save to the end of a run to display." So no page between fights says what has opened. The last pages list all of it, and name the challenge behind each thing a challenge opened. A run given up from the title screen has no last pages, so its news comes as the next run starts.
+4. **Every run moves the bar.**
+5. **No flat bonuses.** Nothing says "+2 strength forever". Some options will be better than others, and that is fine.
+6. **A challenge asks for something bold or odd.** Never for waiting, and never for losing people on purpose.
 
 ## The first run
 

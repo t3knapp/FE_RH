@@ -231,7 +231,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 **Between runs**
 
 - **B36:** Unlocks survive losing, starting a new run and turning the game off.
-- **B37:** An unlock can be used in the run where it was earned, except a house or a noble's past, which are picked at the start.
+- **B37:** An unlock can be used in the run where it was earned, except a house or a noble's past, which are picked at the start. What a run opened is shown on its last pages, never between fights.
 - **B38:** Everything locked is listed with what opens it, and the progress so far.
 - **B71:** Each fight won adds one point to the unlock bar, and a run that ends after at least one finished fight adds two more, won or lost. The bar opens the steps in PROGRESSION.md in order.
 - **B72:** Doing a challenge in PROGRESSION.md opens its reward for good, even if the run is lost.
