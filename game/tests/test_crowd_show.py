@@ -2,9 +2,15 @@
 
 import struct
 
+import test_collector as collector
+import test_twins as twins
+from fighting import Fight
+from resting import item
+from test_classes import job
 from test_crowd import Crowd
 from test_crowdpleaser import Bar
-from test_loot import Loot
+from test_loot import IRON_LANCE, Loot
+from test_weapons import Weapons
 
 from game import names, symbol
 
@@ -12,8 +18,10 @@ BLUE_BEHIND, RED_BEHIND = {11, 12}, {9, 10}  # colors in pictures/crowd.txt
 SKIN = {2, 3, 4, 5}
 WHITE, EMPTY, FULL = 13, 15, {7, 8}
 OURS = 11  # the set of colors on the map
+ANIMATIONS_ON, ANIMATIONS_WITH_PICTURE = 0x20, 0x26  # an option of the game's, for each player
+CLASS = 0x54  # bytes of a class
 IN_BATTLE = 0x3148  # the meter's first tile in the battle screen's set
-FIRST_BLOOD = 1  # DEMAND_FIRST_BLOOD in road.h
+FIRST_BLOOD, LAST_BLOW = 1, 2  # DEMAND_ in road.h
 SHAPES = {(0, 1): (2, 2), (0, 2): (4, 4), (1, 0): (2, 1), (1, 1): (4, 1), (1, 2): (4, 2), (2, 2): (2, 4)}
 Dots = list[list[int]]
 
@@ -222,7 +230,9 @@ class Kneeling(Loot):
         self.assertIsNone(Seen(self.game).find("MY_THUMB_DOWN"))
 
 
-class Battle(Crowd):
+class Watched:
+    game: Fight
+    backdrops: list[bytes]  # what lies behind the fighters: the last before the meter, and then with it
     dropped_in = 0  # frames with the meter on the battle screen
 
     def watch(self, *dice: str) -> list[tuple[int, int]]:
@@ -231,12 +241,18 @@ class Battle(Crowd):
         game = self.game
         shown = []
         self.dropped_in = 0
+        self.backdrops = [b""]
         game.dice(*dice)
         game.press("A", 0)
         for i in range(400):
             game.wait(4)
             seen = Seen(game)
-            self.dropped_in += any(look == IN_BATTLE for _, _, look in seen.sprites)
+            backdrop = game.read(symbol("gBG3TilemapBuffer"), 0x800)
+            if any(look == IN_BATTLE for _, _, look in seen.sprites):
+                self.dropped_in += 1
+                self.backdrops.append(backdrop)
+            elif not self.dropped_in:
+                self.backdrops = [backdrop]
             if game.find_proc("gProc_ekrBattle") and (meter := seen.meter()):
                 for n in range(1, 10):
                     if seen.find(f"PLUS_{n}"):
@@ -247,6 +263,8 @@ class Battle(Crowd):
                 break
         return shown
 
+
+class Battle(Watched, Crowd):
     def fight(self, roar: int = 3, health: int = 40, **more: int) -> None:
         self.duel(animations=True)
         self.game.set("captain", health=health, **more)
@@ -291,3 +309,54 @@ class Battle(Crowd):
             game.strike("hit", "hit")
             left.append([(u.health, u.max_health, u.stats, u.items) for u in game.units() if u.alive])
         self.assertEqual(*left)
+
+
+class LastTwin(Watched, twins.Hall):
+    def test_b104_the_nobles_last_blow_on_the_second_twin(self) -> None:
+        self.fell("castor")
+        self.game.settle()
+        self.game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_ON]))
+        for who, boss in (("pol", False), ("castor", False)):
+            self.game.is_captain(who, boss)
+        self.game.write(self.game.place("gDemand"), bytes([LAST_BLOW, 0]))
+        self.game.write(self.game.place("gCrowd"), b"\3")
+        x, y = self.game.unit("pol").at
+        self.game.set("pol", health=1)
+        self.game.write(self.game.unit_address("lord") + 12, bytes(4))
+        self.game.stand("lord", (x - 1, y))
+        self.game.aim("lord", (x - 1, y), "pol")
+        shown = self.watch("hit")
+        self.assertEqual(set(shown), {(self.roar - 3, self.roar)})
+        self.assertGreaterEqual(self.roar, 6, "one for the down, two for the demand")
+
+
+class Backdrop(Watched, collector.Hall):
+    def test_b104_what_a_blow_knocks_loose_waits_for_the_map(self) -> None:
+        """The strike changes the map, and the fight has a picture of its own behind it"""
+        self.game.close()
+        self.game = self.begin("collector", animations=True)
+        self.game.write(symbol("gPlaySt") + 0x42, bytes([ANIMATIONS_WITH_PICTURE]))
+        self.alone()
+        self.show(IRON_LANCE)
+        self.game.stand("collector", (5, 5))
+        self.game.stand("lord", (4, 5))
+        self.game.set("lord", health=40, max_health=40)
+        self.game.aim("lord", (4, 5), "collector")
+        self.assertTrue(self.watch("crit", "miss"))
+        self.game.screenshot("show_battle_backdrop")
+        self.assertEqual(self.cases()[0], 0)
+        self.assertEqual(len(set(self.backdrops)), 1)
+
+
+class AllRoar(Watched, Weapons):
+    def test_b104_nothing_shows_when_the_blow_took_all_the_roar(self) -> None:
+        self.game = game = self.duel(item("LIGHT_IVALDI"), animations=True, rival={"health": 1})
+        there = symbol("gClassData") + (job("BISHOP") - 1) * CLASS
+        game.write(game.unit_address("kesh") + 4, struct.pack("<I", there))
+        game.write(game.place("gCrowd"), b"\6")
+        game.walk("kesh", 3, 7)
+        game.choose("All roar")
+        game.press("A", 30)
+        self.assertEqual((self.watch("hit"), self.dropped_in), ([], 0))
+        self.assertEqual(self.roar(game), 0)
+        self.assertTrue(self.backdrops[0], "it was on the battle screen")

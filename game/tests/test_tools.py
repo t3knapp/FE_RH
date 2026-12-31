@@ -110,10 +110,6 @@ class Patches(unittest.TestCase):
         self.assertEqual(apply_ups(clean, make_ups(clean, target)), target)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Pictures(unittest.TestCase):
     ROW = "K......." + "\n" + "........\n" * 7
 
@@ -130,3 +126,7 @@ class Pictures(unittest.TestCase):
         for name, text in (("no such color", f"## DOT\n{self.ROW}"), ("half a tile", "K = 1\n## DOT\nK.......\n")):
             with self.subTest(name), self.assertRaises(SystemExit):
                 pictures.read(written(text))
+
+
+if __name__ == "__main__":
+    unittest.main()
