@@ -1,0 +1,165 @@
+/* Which picture a tile gets, and the crowd that jumps. arena_looks.h says how it works. */
+
+#include "arena_looks.h"
+#include "bosses.h"
+#include "collector.h"
+#include "crowd.h"
+#include "floor.h"
+#include "moving.h"
+#include "bmitem.h"
+#include "bmmap.h"
+#include "hardware.h"
+
+#define ROAR_JUMPS 8 /* B125 */
+#define JUMP_FRAMES 10
+#define RINGS 3
+#define SPOUT_X 7 /* the low ground of the Cistern reaches up to there */
+#define SPOUT_Y 1
+#define COLORS 6 /* the map's first palette */
+#define FOG_COLORS 11
+#define MAP_PIECES ((u8 *)VRAM + 0x8000)
+
+extern u16 sTilesetConfig[]; /* four corners for each tile */
+
+/* tools/arenas.py fills it in, by the id of the arena */
+CONST_DATA struct ArenaLooks gArenaLooks[ARENAS_END] = { { 0 } };
+
+SCRATCH_DATA static u8 sFrame = 0; /* the picture of the crowd that is on the screen */
+SCRATCH_DATA static u8 sClock = 0;
+
+/* ------------------------------------------------------------------------------------------------- the floor */
+
+/* How many rings have fallen into the pit */
+static int RingsGone(void)
+{
+    int gone = 0;
+
+    while (gone < RINGS && gBmMapBaseTiles[gone + 1][gone + 1] == TILE_HOLE)
+        gone++;
+
+    return gone;
+}
+
+/* The light has round corners. */
+static int ViewOfLight(int x, int y)
+{
+    int west, north;
+
+    if (!Light_IsOn(x, y))
+        return VIEW_BIG_STAGE_DARK;
+
+    west = !Light_IsOn(x - 1, y);
+    north = !Light_IsOn(x, y - 1);
+
+    if (!west && Light_IsOn(x + 1, y))
+        return VIEW_BIG_STAGE_LIT;
+
+    if (!north && Light_IsOn(x, y + 1))
+        return VIEW_BIG_STAGE_LIT;
+
+    if (north)
+        return west ? VIEW_BIG_STAGE_LIT_NW : VIEW_BIG_STAGE_LIT_NE;
+
+    return west ? VIEW_BIG_STAGE_LIT_SW : VIEW_BIG_STAGE_LIT_SE;
+}
+
+static int ViewOfCase(int x, int y)
+{
+    switch (GetItemType(Collector_ShownAt(x, y)))
+    {
+    case ITYPE_SWORD:
+        return VIEW_TROPHY_HALL_SWORD;
+    case ITYPE_LANCE:
+        return VIEW_TROPHY_HALL_LANCE;
+    case ITYPE_AXE:
+        return VIEW_TROPHY_HALL_AXE;
+    case ITYPE_BOW:
+        return VIEW_TROPHY_HALL_BOW;
+    case ITYPE_STAFF:
+        return VIEW_TROPHY_HALL_STAFF;
+    default:
+        return VIEW_TROPHY_HALL_TOME;
+    }
+}
+
+/* The state of the arena, as far as this tile shows it. It follows from the map where it can, so that both change
+   together. */
+static int ViewOf(int x, int y)
+{
+    switch (gPlaySt.chapterIndex)
+    {
+    case ARENA_CISTERN:
+        return Floor_GroundAt(SPOUT_X, SPOUT_Y) == GROUND_WATER ? VIEW_CISTERN_WET : VIEW_CISTERN_DRY;
+    case ARENA_SINKING_FLOOR:
+        return VIEW_SINKING_FLOOR_EDGE_0 + RingsGone();
+    case ARENA_MEMORY_LANE:
+        switch (Moving_Kind())
+        {
+        case MOVES_NOT:
+            return VIEW_MEMORY_LANE_PILLARS;
+        case MOVES_FIRE:
+            return VIEW_MEMORY_LANE_FIRE;
+        default:
+            return VIEW_MEMORY_LANE_EDGE_0 + RingsGone();
+        }
+    case ARENA_BIG_STAGE:
+        return ViewOfLight(x, y);
+    case ARENA_TROPHY_HALL:
+        return gBmMapBaseTiles[y][x] == TILE_CASE_FULL ? ViewOfCase(x, y) : VIEW_TROPHY_HALL_PLAIN;
+    default:
+        return 0;
+    }
+}
+
+static int LookAt(int x, int y)
+{
+    const struct ArenaLooks * looks = &gArenaLooks[gPlaySt.chapterIndex];
+    int tile = gBmMapBaseTiles[y][x];
+    const u16 * plane;
+    int column;
+
+    if (gPlaySt.chapterIndex >= ARENAS_END || looks->columns == NULL)
+        return tile;
+
+    column = looks->columns[tile >> 2];
+
+    if (column == 0)
+        return tile;
+
+    plane = looks->planes[ViewOf(x, y) * looks->columnCount + column - 1];
+
+    return plane != NULL && plane[y * LOOKS_ACROSS + x] != 0 ? plane[y * LOOKS_ACROSS + x] : tile;
+}
+
+/* In place of the game's own, which draws every tile of the map */
+void Looks_DrawTile(u16 * screen, int screenX, int screenY, int x, int y)
+{
+    u16 * out = screen + screenY * 0x40 + screenX * 2;
+    const u16 * corners = sTilesetConfig + LookAt(x, y);
+    int colors = (gBmMapFog[y][x] != 0 ? COLORS : FOG_COLORS) << 12;
+
+    out[0x00] = corners[0] + colors;
+    out[0x01] = corners[1] + colors;
+    out[0x20] = corners[2] + colors;
+    out[0x21] = corners[3] + colors;
+}
+
+/* ------------------------------------------------------------------------------------------------- the crowd */
+
+/* In place of the game's own moving tiles, which no arena has. It runs between two pictures of the screen, and only
+   while the map's pieces are in their place. */
+void Looks_Crowd(ProcPtr proc)
+{
+    const struct ArenaLooks * looks = &gArenaLooks[gPlaySt.chapterIndex];
+    int jumps = gCrowd.roar >= ROAR_JUMPS;
+
+    if (gPlaySt.chapterIndex >= ARENAS_END || looks->crowdSize == 0 || (!jumps && sFrame == 0))
+        return;
+
+    if (++sClock < JUMP_FRAMES)
+        return;
+
+    sClock = 0;
+    sFrame = !jumps ? 0 : sFrame == 1 ? 2 : 1;
+    CpuFastCopy(looks->crowd[sFrame], MAP_PIECES + TILE_SIZE_4BPP, looks->crowdSize);
+}

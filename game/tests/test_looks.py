@@ -64,7 +64,7 @@ class Looks(unittest.TestCase):
         rival, *others = [people[unit.person] for unit in self.game.units("red") if unit.alive]
         self.game.remove(*[people[unit.person] for unit in self.game.units("blue") if unit.alive][1:], *others)
         self.game.set_state(rival, "held", STUCK)
-        for who, at in (("lord", (3, 4)), (rival, (10, 5))):
+        for who, at in (("lord", (4, 4)), (rival, (10, 5))):
             self.game.set(who, max_health=60, health=60)
             self.game.stand(who, at)
         self.roar(0)
@@ -173,7 +173,7 @@ class Regular(Looks):
         for _ in range(400):
             tiles = self.tiles()
             if tiles[5, 1] == "lane_1_fire":
-                self.game.wait(4)
+                self.game.wait(20)  # one picture fades into the other
                 self.game.screenshot("look_fire_lanes_aflame")
                 self.assert_painted("aflame")
                 return

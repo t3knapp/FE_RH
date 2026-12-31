@@ -51,6 +51,9 @@ enum
 
 int Collector_CaseAt(int x, int y);
 
+/* ITEM_ of what a case shows, or 0 */
+int Collector_ShownAt(int x, int y);
+
 /* How many weapons are on show, and how much more every blow of theirs does for it */
 int Collector_Shows(void);
 int Collector_Adds(void);

@@ -85,256 +85,64 @@ class = "Swordmaster"
 captain = true
 
 [tile.gate]
-on = "sand"
-draw = ["gate"]
+terrain = "ARENA_30"
 
 [tile.gate_rattles]
-on = "sand"
-draw = ["gate", "gate_glow"]
+terrain = "ARENA_30"
 
 [tile.meat]
-on = "sand"
-draw = ["meat"]
 terrain = "WALL_REGULAR"
 
 [tile.bait]
-on = "sand"
-draw = ["bait"]
 terrain = "WALL_REGULAR"
 
 [tile.mirror_1]
-on = "sand"
-draw = ["mirror"]
+terrain = "ARENA_30"
 
 [tile.mirror_2]
-on = "sand"
-draw = ["mirror", "mirror_gold"]
+terrain = "ARENA_30"
 
 [tile.statue]
-on = "sand"
-draw = ["statue"]
 terrain = "WALL_REGULAR"
 
 [tile.statue_marked]
-on = "sand"
-draw = ["statue", "stripes"]
 terrain = "WALL_REGULAR"
 
 [tile.sand_lit]
-on = "sand"
-draw = ["light"]
+terrain = "ARENA_30"
 
 [tile.sand_lit_snare]
-on = "sand"
-draw = ["light", "snare"]
+terrain = "ARENA_30"
 
 [tile.sand_lit_spikes]
-on = "sand"
-draw = ["light", "spikes"]
+terrain = "ARENA_30"
 
 [tile.sand_lit_marked]
-on = "sand"
-draw = ["light", "stripes"]
+terrain = "ARENA_30"
 
 [tile.sand_lit_marked_snare]
-on = "sand"
-draw = ["light", "stripes", "snare"]
+terrain = "ARENA_30"
 
 [tile.sand_lit_marked_spikes]
-on = "sand"
-draw = ["light", "stripes", "spikes"]
+terrain = "ARENA_30"
 
 [tile.rubble_lit]
-on = "rubble"
-draw = ["light"]
+terrain = "RUBBLE"
 
 [tile.rubble_lit_snare]
-on = "rubble"
-draw = ["light", "snare"]
+terrain = "RUBBLE"
 
 [tile.rubble_lit_spikes]
-on = "rubble"
-draw = ["light", "spikes"]
+terrain = "RUBBLE"
 
 [tile.rubble_lit_marked]
-on = "rubble"
-draw = ["light", "stripes"]
+terrain = "RUBBLE"
 
 [tile.rubble_lit_marked_snare]
-on = "rubble"
-draw = ["light", "stripes", "snare"]
+terrain = "RUBBLE"
 
 [tile.rubble_lit_marked_spikes]
-on = "rubble"
-draw = ["light", "stripes", "spikes"]
-
-[drawing.gate]
-colors = { o = "303848", g = "8890a8", k = "181420" }
-rows = """
-................
-.oooooooooooooo.
-.oggggggggggggo.
-.ogkkgkkgkkgkgo.
-.ogkkgkkgkkgkgo.
-.oggggggggggggo.
-.ogkkgkkgkkgkgo.
-.ogkkgkkgkkgkgo.
-.oggggggggggggo.
-.ogkkgkkgkkgkgo.
-.ogkkgkkgkkgkgo.
-.oggggggggggggo.
-.ogkkgkkgkkgkgo.
-.oggggggggggggo.
-.oooooooooooooo.
-................
-"""
-
-[drawing.gate_glow]
-colors = { r = "d83020", y = "f8d038" }
-rows = """
-rrrrrrrrrrrrrrrr
-r..............r
-r..............r
-r..yr.yr.yr.r..r
-r..ry.ry.ry.y..r
-r..............r
-r..yr.yr.yr.r..r
-r..ry.ry.ry.y..r
-r..............r
-r..yr.yr.yr.r..r
-r..ry.ry.ry.y..r
-r..............r
-r..yr.yr.yr.r..r
-r..............r
-r..............r
-rrrrrrrrrrrrrrrr
-"""
-
-[drawing.meat]
-colors = { o = "303848", g = "8890a8", m = "a02828", l = "d86058", w = "f0e0c8" }
-rows = """
-oggggggggggggggo
-og.....gg.....go
-og.....oo.....go
-og....ommo....go
-og...ommmmo...go
-og...omlmmo...go
-og..ommlmmmo..go
-og..omllwmmo..go
-og..omlwwwmo..go
-og..ommlwmmo..go
-og..ommmmmmo..go
-og...ommmmo...go
-og....ommo....go
-og.....oo.....go
-og............go
-oo............oo
-"""
-
-[drawing.bait]
-colors = { o = "303848", m = "a02828", l = "d86058", w = "f0e0c8" }
-rows = """
-................
-................
-..oo............
-.owwo..ooooo....
-.owwwoommmmmoo..
-..owwwmmllmmmmo.
-...oommllllmmmmo
-...ommmllwwlmmmo
-...ommmlwwwlmmmo
-...ommmllwwlmmmo
-....ommmllllmmo.
-..m..oommmmmoo..
-.mmm...ooooo.m..
-..m.........mm..
-................
-................
-"""
-
-[drawing.mirror]
-colors = { o = "303848", f = "8890a8", b = "88b8d0", w = "e8f0f8" }
-rows = """
-...oooooooooo...
-..offffffffffo..
-.offbbbbbbbbffo.
-.ofbbbbbbbbwbfo.
-.ofbbbbbbbwwbfo.
-.ofbbbbbbwwbbfo.
-.ofbbbbbwwbbbfo.
-.ofbbbbwwbbbbfo.
-.ofbbbwwbbbwbfo.
-.ofbbwwbbbwwbfo.
-.ofbwwbbbwwbbfo.
-.ofbwbbbwwbbbfo.
-.offbbbbbbbbffo.
-..offffffffffo..
-...oooooooooo...
-................
-"""
-
-[drawing.mirror_gold]
-colors = { y = "f8d038" }
-rows = """
-................
-...yyyyyyyyyy...
-..yy........yy..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..y..........y..
-..yy........yy..
-...yyyyyyyyyy...
-................
-................
-"""
-
-[drawing.statue]
-colors = { o = "503018", y = "f8d038", l = "f8f0a8", b = "b88020", s = "8890a8" }
-rows = """
-......oooo......
-.....olyyyo.....
-.....olyybo.....
-......oyyo......
-....oolyyboo....
-...olyyyyyybo...
-...oyolyybobo...
-...oyolyybobo...
-...oboyyybobo...
-....oolyybo.o...
-.....oyybyo.....
-.....oyoobo.....
-.....oyoobo.....
-...oooooooooo...
-...ossssssssso..
-...oooooooooooo.
-"""
-
-[drawing.light]
-colors = { l = "f8f8f8" }
-rows = """
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-l.l.l.l.l.l.l.l.
-.l.l.l.l.l.l.l.l
-"""
+terrain = "RUBBLE"
 
 # For tests, and to try each boss alone. The numbers are those of the first circuit each can turn up in
 [fight.beast_pit]

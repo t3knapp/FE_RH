@@ -88,6 +88,13 @@ int Collector_CaseAt(int x, int y)
     return show == NULL ? CASE_NONE : show->item != 0 ? CASE_FULL : CASE_EMPTY;
 }
 
+int Collector_ShownAt(int x, int y)
+{
+    struct Case * show = CaseThere(x, y);
+
+    return show == NULL ? 0 : show->item;
+}
+
 static struct Case * FreeCase(void)
 {
     int i;
