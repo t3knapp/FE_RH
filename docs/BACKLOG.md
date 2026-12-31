@@ -20,6 +20,7 @@ The report is in pull request 52, and these are its numbers.
 
 ## Seen while building
 
+- **`random_fights.py` gets stuck on seed 903** and calls it frozen. The game is fine: the Crowdpleaser has too little roar for "Spare them", and the random player never moves up to "Finish them".
 - **The noble's menu offers Supply,** the original's store of spare items. In our game that is the rack, which should open between bouts only (piece 2b).
 - **A pillar of the Colonnade may fall without a word.** The circuit playtest found rubble it hadn't made on turn 3 and saw no notice. A rival can push pillars too. Not reproduced: worth a look when 4a makes the floors move.
 - **A weapon can be lost with a Big Belt.** Its wearer dies and drops one, a legendary Bishop gets them up, and they fill all five places again. After the bout there is no room for the one they dropped, and it is gone (`Sand_BoutEnds` in `loot.c`). It takes all of that in one bout.

@@ -189,7 +189,7 @@ to them, or at a rest.
 ## RULE_BEASTS_3
 Food makes the form
 ## RULE_BEASTS_3_ABOUT
-At level 3, one of the last three
+At level 4, one of the last three
 foods. At level 6, one more.
 ## RULE_BEASTS_4
 Which food is which

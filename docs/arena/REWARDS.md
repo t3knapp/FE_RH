@@ -15,16 +15,16 @@ Everything below is Claude's proposal for making that work, unless it says Tyler
 ## Levels
 
 - **Every fight gives everyone alive one level,** win style and kills don't matter. In the game's own terms that is 100 exp.
-- **You promote at levels 3 and 6:** first class and champion. You start at level 1, so with no extra exp each lands on a circuit's big fight. A legend goes by the second boss and not by a level ([GROWTH.md](GROWTH.md#legends)).
+- **You promote at levels 4 and 6:** first class and champion. You start at level 1, so with no extra exp the first class comes right after the first boss. **One lesson before that boss brings it in time.** Decided by Tyler, 2026-12-31: "We should make it so you need to pick training to hit the evo before first boss though." There are two rests before it, so two people at most, and one more with a training reward of 100 exp. A legend goes by the second boss and not by a level ([GROWTH.md](GROWTH.md#legends)).
 - **Each promotion offers two or three classes with different themes** (Tyler).
 - **A training reward** is also a pick of three: 100 exp for one fighter, 60 each for two, or 40 for everyone.
 - **One extra lesson per fighter per circuit,** wherever it comes from.
 
 | Extra lessons | First class | Champion | Level 9 |
 |---|---|---|---|
-| None | Fight 3 | Fight 6 | Fight 9 |
-| One each circuit, as early as possible | Fight 2 | Fight 5 | Fight 7 |
-| One after every fight, no limit | Fight 2 | Fight 4 | Fight 5 |
+| None | Fight 4 | Fight 6 | Fight 9 |
+| One each circuit, as early as possible | Fight 3 | Fight 5 | Fight 7 |
+| One after every fight, no limit | Fight 3 | Fight 4 | Fight 5 |
 
 The limit is what stops the snowball. With it, the Warlord's doubled bonus arrives at fight 5 at the earliest, one fight sooner than we tested. **That case has not been simulated.**
 

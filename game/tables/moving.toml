@@ -15,278 +15,91 @@ defense = 0
 avoid = 0
 
 [tile.lane_1]
-on = "sand"
-draw = ["lane"]
+terrain = "ARENA_30"
 
 [tile.lane_1_snare]
-on = "sand"
-draw = ["lane", "snare"]
+terrain = "ARENA_30"
 
 [tile.lane_1_spikes]
-on = "sand"
-draw = ["lane", "spikes"]
+terrain = "ARENA_30"
 
 [tile.lane_1_marked]
-on = "sand"
-draw = ["lane", "stripes"]
+terrain = "ARENA_30"
 
 [tile.lane_1_marked_snare]
-on = "sand"
-draw = ["lane", "stripes", "snare"]
+terrain = "ARENA_30"
 
 [tile.lane_1_marked_spikes]
-on = "sand"
-draw = ["lane", "stripes", "spikes"]
+terrain = "ARENA_30"
 
 [tile.lane_2]
-on = "sand"
-draw = ["lane"]
+terrain = "ARENA_30"
 
 [tile.lane_2_snare]
-on = "sand"
-draw = ["lane", "snare"]
+terrain = "ARENA_30"
 
 [tile.lane_2_spikes]
-on = "sand"
-draw = ["lane", "spikes"]
+terrain = "ARENA_30"
 
 [tile.lane_2_marked]
-on = "sand"
-draw = ["lane", "stripes"]
+terrain = "ARENA_30"
 
 [tile.lane_2_marked_snare]
-on = "sand"
-draw = ["lane", "stripes", "snare"]
+terrain = "ARENA_30"
 
 [tile.lane_2_marked_spikes]
-on = "sand"
-draw = ["lane", "stripes", "spikes"]
+terrain = "ARENA_30"
 
 [tile.low]
-on = "sand"
-draw = ["low"]
+terrain = "ARENA_30"
 
 [tile.low_snare]
-on = "sand"
-draw = ["low", "snare"]
+terrain = "ARENA_30"
 
 [tile.low_spikes]
-on = "sand"
-draw = ["low", "spikes"]
+terrain = "ARENA_30"
 
 [tile.low_marked]
-on = "sand"
-draw = ["low", "stripes"]
+terrain = "ARENA_30"
 
 [tile.low_marked_snare]
-on = "sand"
-draw = ["low", "stripes", "snare"]
+terrain = "ARENA_30"
 
 [tile.low_marked_spikes]
-on = "sand"
-draw = ["low", "stripes", "spikes"]
+terrain = "ARENA_30"
 
 [tile.water]
-on = "sand"
-draw = ["water"]
 terrain = "WATER"
 
 [tile.water_snare]
-on = "sand"
-draw = ["water", "snare"]
 terrain = "WATER"
 
 [tile.water_spikes]
-on = "sand"
-draw = ["water", "spikes"]
 terrain = "WATER"
 
 [tile.water_marked]
-on = "sand"
-draw = ["water", "stripes"]
 terrain = "WATER"
 
 [tile.water_marked_snare]
-on = "sand"
-draw = ["water", "stripes", "snare"]
 terrain = "WATER"
 
 [tile.water_marked_spikes]
-on = "sand"
-draw = ["water", "stripes", "spikes"]
 terrain = "WATER"
 
 [tile.lane_1_fire]
-on = "sand"
-draw = ["fire"]
+terrain = "ARENA_30"
 
 [tile.lane_2_fire]
-on = "sand"
-draw = ["fire"]
+terrain = "ARENA_30"
 
 [tile.hole]
-on = "sand"
-draw = ["hole"]
 terrain = "WALL_REGULAR"
 
 [tile.winch]
-on = "sand"
-draw = ["winch"]
 terrain = "WALL_REGULAR"
 
 [tile.lion]
-on = "sand"
-draw = ["lion"]
 terrain = "WALL_REGULAR"
-
-# Our own drawings
-
-[drawing.lane]
-colors = { d = "8a6a48", b = "583c28" }
-rows = """
-................
-dddddddddddddddd
-dbbbbbbbbbbbbbbd
-d..............d
-d..............d
-dddddddddddddddd
-dbbbbbbbbbbbbbbd
-d..............d
-d..............d
-dddddddddddddddd
-dbbbbbbbbbbbbbbd
-d..............d
-d..............d
-dddddddddddddddd
-dbbbbbbbbbbbbbbd
-................
-"""
-
-[drawing.fire]
-colors = { r = "d84020", o = "f88820", y = "f8e070", d = "8a6a48", b = "583c28" }
-rows = """
-................
-dddddddddddddddd
-dbbbbbbbbbbrbbbd
-d.....r....r...d
-dr...rr...rr...d
-drdddrrdddrorddd
-rrbbbrorbbrorbbd
-ro..roor.roor..r
-ror.roor.rooor.r
-oordrooorroyorrr
-oorrooyorooyorro
-oyoroyyoroyyooro
-oyoroyyoooyyyooo
-yyoooyyyooyyyooo
-yyooyyyyoyyyyooy
-yyyoyyyyoyyyyyoy
-"""
-
-[drawing.low]
-colors = { b = "c0a070", d = "987850", l = "d0b888" }
-rows = """
-dbbbbbbbbblbbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbd
-bbbbbbbbbbbdbbbb
-bbbbblbdbbbbbbbb
-bbbdbbbbbbblbbbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-lbbbbbbbbbbbbbdb
-bbbbbblbbbdbbbbb
-bbbbbbdbbbbblbbb
-bbdbbbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-blbbbbbbbbbbbbbb
-bbbbbbblbbbbbdbb
-bbbbbbbbbdbbblbb
-"""
-
-[drawing.water]
-colors = { b = "4888c8", w = "a8d8f0", d = "3068a8" }
-rows = """
-bbbbbbbbbbbbbbbb
-bbwwbbwwbbbbbbbb
-bbbbwwbbbbbbbbbb
-bbbbbbbbbdddddbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbwwbbwwb
-bbbbbbbbbbbwwbbb
-dddddbbbbbbbbbbb
-bbbbbbbbbbbbbbbb
-bbwwbbwwbbbbbbbb
-bbbbwwbbbbbbbbbb
-bbbbbbbbbdddddbb
-bbbbbbbbbbbbbbbb
-bbbbbbbbbwwbbwwb
-bbbbbbbbbbbwwbbb
-dddddbbbbbbbbbbb
-"""
-
-[drawing.hole]
-colors = { k = "181420", s = "383048" }
-rows = """
-skkkkkkkkkkkkkkk
-kkkkkkkkkkkkkskk
-kkkkkkkkkkkkkkkk
-kkskkkkkkkkkkkkk
-kkkkkkkkkkkkkkks
-kkkkkkkkkkkkkkkk
-kkkkskkkkkkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkskkkkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkkkskkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkkkkkkkkkkk
-kkkkkkkkkkskkkkk
-"""
-
-[drawing.winch]
-colors = { o = "303848", w = "c8c8d0", d = "503018", b = "906038" }
-rows = """
-................
-.......oo.......
-......owwo......
-..o....oo....o..
-.owo.oowwoo.owo.
-..owooddddoowo..
-...oodbbbbdoo...
-...odbbwwbbdo...
-...odbwoowbdo...
-...odbwoowbdo...
-...odbbwwbbdo...
-...oodbbbbdoo...
-..owooddddoowo..
-.owoooooooooowo.
-..oobbbbbbbboo..
-...oooooooooo...
-"""
-
-[drawing.lion]
-colors = { o = "402018", m = "a85020", y = "e8b050", e = "f8f8f8", w = "f8f8f8", r = "a02028" }
-rows = """
-.....oooooo.....
-...oommmmmmoo...
-..ommmmmmmmmmo..
-.ommmyyyyyymmmo.
-.ommyyyyyyyymmo.
-ommyyyyyyyyyymmo
-ommyoeyyyyeoymmo
-ommyooyyyyooymmo
-ommyyyyooyyyymmo
-ommmyyyooyyymmmo
-ommmyoowwooymmmo
-.ommywrrrrwymmo.
-.ommmyrrrrymmmo.
-..ommmwyywmmmo..
-...oommmmmmoo...
-.....oooooo.....
-"""
 
 # For tests, and to try an arena alone
 

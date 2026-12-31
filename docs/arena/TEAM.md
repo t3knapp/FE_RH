@@ -40,7 +40,7 @@ Everyone alive gains a level after each fight, so nobody falls behind for hittin
 | 6 | Fight 6, **champion** | One of the two you turned down. Its power is added to the first |
 | Any | After the second boss, **legend** | Which one fighter, and which of their two powers loses its limit |
 
-**Decided by Tyler:** you pick from two or three classes with different themes, the second class is one you turned down, and a fighter visibly changes at every class pick. The levels 3, 6 and 9 and all the classes below are proposals.
+**Decided by Tyler:** you pick from two or three classes with different themes, the second class is one you turned down, and a fighter visibly changes at every class pick. The levels 4 and 6 and all the classes below are proposals.
 
 You can see every path from day one, so you always know what you're building:
 

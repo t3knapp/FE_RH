@@ -785,7 +785,7 @@ class BetweenBouts(HeTeaches):
                 self.assertLessEqual(len(heard), 2)
 
     def test_b113_the_classes(self) -> None:
-        for lesson, level, second in (("CLASS", 3, False), ("SECOND_CLASS", 6, True)):
+        for lesson, level, second in (("CLASS", 4, False), ("SECOND_CLASS", 6, True)):
             with self.subTest(lesson):
                 self.leaves(lesson)
                 game = self.at("REST", won=2)

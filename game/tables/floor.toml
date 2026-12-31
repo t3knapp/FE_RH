@@ -15,115 +15,38 @@ defense = 3
 avoid = 0 # our rules have none, and the box in the corner would show one
 
 [tile.rubble]
-set = "palace"
-tile = 0x337
 terrain = "RUBBLE"
 
 [tile.sand_marked]
-on = "sand"
-draw = ["stripes"]
+terrain = "ARENA_30"
 
 [tile.sand_snare]
-on = "sand"
-draw = ["snare"]
+terrain = "ARENA_30"
 
 [tile.sand_spikes]
-on = "sand"
-draw = ["spikes"]
+terrain = "ARENA_30"
 
 [tile.sand_marked_snare]
-on = "sand"
-draw = ["stripes", "snare"]
+terrain = "ARENA_30"
 
 [tile.sand_marked_spikes]
-on = "sand"
-draw = ["stripes", "spikes"]
+terrain = "ARENA_30"
 
 [tile.rubble_marked]
-on = "rubble"
-draw = ["stripes"]
+terrain = "RUBBLE"
 
 [tile.rubble_snare]
-on = "rubble"
-draw = ["snare"]
+terrain = "RUBBLE"
 
 [tile.rubble_spikes]
-on = "rubble"
-draw = ["spikes"]
+terrain = "RUBBLE"
 
 [tile.rubble_marked_snare]
-on = "rubble"
-draw = ["stripes", "snare"]
+terrain = "RUBBLE"
 
 [tile.rubble_marked_spikes]
-on = "rubble"
-draw = ["stripes", "spikes"]
+terrain = "RUBBLE"
 
 [tile.pillar_marked]
-on = "pillar"
-draw = ["stripes"]
+terrain = "WALL_REGULAR"
 
-# Our own drawings
-
-[drawing.stripes]
-colors = { R = "d83020" }
-rows = """
-RRR.....RRR.....
-RR.....RRR.....R
-R.....RRR.....RR
-.....RRR.....RRR
-....RRR.....RRR.
-...RRR.....RRR..
-..RRR.....RRR...
-.RRR.....RRR....
-RRR.....RRR.....
-RR.....RRR.....R
-R.....RRR.....RR
-.....RRR.....RRR
-....RRR.....RRR.
-...RRR.....RRR..
-..RRR.....RRR...
-.RRR.....RRR....
-"""
-
-[drawing.snare]
-colors = { o = "303848", k = "b07838" }
-rows = """
-................
-................
-.....oooooo.....
-...ookkkkkkoo...
-..okk......kko..
-.okk........kko.
-.ok..........ko.
-.ok..........ko.
-.ok..........ko.
-.okk........kko.
-..okk......kko..
-...ookkkkkkoo...
-.....oookko.....
-........okko....
-.........okko...
-..........oo....
-"""
-
-[drawing.spikes]
-colors = { d = "303848", w = "e8f0f8", s = "8890a8" }
-rows = """
-................
-.......d........
-......dwd.......
-......dwd.......
-.....dwwsd......
-.....dwwsd......
-...d.dwwsd.d....
-..dwddwwsddwd...
-..dwd.ddd.dwd...
-.dwwsd...dwwsd..
-.dwwsd...dwwsd..
-.dwwsd.d.dwwsd..
-.dwwsddwddwwsd..
-..ddddwwsdddd...
-.....ddddd......
-................
-"""

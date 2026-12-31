@@ -15,6 +15,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 | `portraits/<set>.png`, in a folder outside this repository | A community portrait that takes the place of our face in that set. Say where the folder is with `--art` or `ROAR_ART`. Without it, our own face is used | `tools/portraits.py` |
 | `credits.txt` | Who made what is in the game, one line for each thing. The Credits screen shows it, and the readme must name everyone in it | The file itself |
 | `tables/<piece>.toml` | Numbers, classes, people, items, tiles, fixed fights | `tools/tables.py` |
+| `tools/scenes.py`, `tools/sprites.py` | How the arenas look: `scenes.py` paints a floor and what stands on it, `sprites.py` has the small drawings in letters | Their first lines |
 | `arenas/<name>.toml` | A map drawn in letters, and where teams start | `arenas/colonnade.toml` |
 | `tests/test_<piece>.py` | Tests that play the real game | `tests/game.py` |
 
@@ -28,6 +29,7 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 - **A class can have its own battle poses,** with `moves` in its table: one number for each kind of weapon, from the original's list. Without it, it moves like the class it looks like.
 - **A fight is named `ARENA_`, a person `PID_`, a class `JOB_`, an item `ITEM_`, a tile `TILE_`,** all from the tables. The original game's own names come from the decomp's headers.
 - **A tile is only in an arena that uses it.** List tiles that code lays down later under `also`.
+- **A tile has no picture in the tables.** The rules know plain `sand` or `water`. `src/arena_looks.c` picks the picture when a tile is drawn, by what it is, where it lies and what the arena is doing. A new kind of tile needs a drawing in `tools/scenes.py`, or the build stops.
 
 **Limits:** 5 sets of 15 colors and 1,024 small pieces per arena. 255 people. Health to 63 and stats to 31.
 

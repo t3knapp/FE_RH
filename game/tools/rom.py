@@ -66,6 +66,11 @@ def lz77_store(data: bytes) -> bytes:
     return bytes(out)
 
 
+def plain_store(data: bytes) -> bytes:
+    """What the game takes in place of compressed data, and copies much faster."""
+    return struct.pack("<I", len(data) + 4 << 8) + data
+
+
 def _number(n: int) -> bytes:
     out = bytearray()
     while True:
