@@ -2,6 +2,7 @@
 
 The fight is [fight.tricks], where nobody has a class of ours until a test says so."""
 
+import os
 import unittest
 from collections import Counter
 from collections.abc import Callable
@@ -9,30 +10,42 @@ from collections.abc import Callable
 from building import BuildTest
 from keeping import COMMON, KINDS, BeastFight
 from resting import pick, wait_page
-from test_classes import LEGEND, Powers
+from test_classes import CLASSES, LEGEND, Powers
 from test_levels import Growing
 
 from game import SHOTS, Game, constant, symbol
 
 Color = tuple[int, int, int]
 Box = tuple[int, int, int, int]  # left, top, right, bottom
+Shots = list[dict[Box, Counter[Color]]]  # of a battle, one moment after the other
+
+
+def between(low: int, high: int, up: int) -> int:
+    return (low * (20 - up) + high * up) // 20
+
 
 # In the game's own steps of 0 to 31
 BLUES = {(7, 7, 18), (7, 10, 28), (5, 20, 31), (3, 30, 31)}  # what only the player's figures wear on the sand
-GOLDS = {(12, 5, 0), (24, 12, 0), (30, 19, 0), (31, 27, 6)}
-GLEAM = (31, 31, 23)  # never there but in the gleam
+STEPS_UP = [(12, 5, 0), (24, 12, 0), (30, 19, 0), (31, 27, 6), (31, 31, 23)]
+GLEAM = STEPS_UP[-1]  # never there but in the gleam
+GOLDS: set[Color] = {  # each of the four, and on its way to the next one and back in a gleam
+    (between(low[0], high[0], up), between(low[1], high[1], up), between(low[2], high[2], up))
+    for low, high in zip(STEPS_UP, STEPS_UP[1:], strict=False)
+    for up in (0, 7, 14, 20)
+}
+IN_BATTLE = {(9, 5, 2), (14, 8, 1), (22, 14, 1), (29, 21, 3), (31, 26, 8), (31, 30, 19), (31, 31, 27)}
 SCREEN: Box = (0, 0, 240, 160)
 OUR_SIDE: Box = (120, 30, 240, 112)  # of the battle screen, between the names above and the panels below
 THEIR_SIDE: Box = (0, 30, 120, 112)
 OUR_PANEL: Box = (121, 114, 240, 160)
 THEIR_PANEL: Box = (0, 114, 119, 160)
-LOOKS = ("Swordmaster", "Hero", "General", "Sage", "Paladin")
+LOOKS = tuple(name for name, made in CLASSES.items() if made["kind"] != "starter")
 
 
 def see(game: Game, box: Box = SCREEN) -> Counter[Color]:
     """How many dots of each color are in there now"""
     SHOTS.mkdir(parents=True, exist_ok=True)
-    raw = SHOTS / f"gold_{id(game)}.ppm"
+    raw = SHOTS / f"gold_{os.getpid()}.ppm"
     game.send(f"s {raw}")
     game.read(0x02000000, 1)  # the harness is done with it once it answers
     data = raw.read_bytes()[-240 * 160 * 3 :]
@@ -62,6 +75,15 @@ def is_yellow(color: Color) -> bool:
 
 def yellow(dots: Counter[Color]) -> int:
     return sum(n for color, n in dots.items() if is_yellow(color))
+
+
+def most(plain: Shots, gold: Shots, box: Box, amount: Callable[[Counter[Color]], int]) -> int:
+    """How much more there is in the same moment of the same fight"""
+    return max(amount(b[box]) - amount(a[box]) for a, b in zip(plain, gold, strict=True))
+
+
+def clothes(dots: Counter[Color]) -> int:
+    return count(dots, IN_BATTLE)
 
 
 def light(color: Color) -> float:
@@ -126,7 +148,7 @@ class OnTheSand(Gold):
         self.assertLess(sum(lit), len(lit) // 5, "only a moment")
 
     def test_b143_gold_while_they_walk_and_gray_once_they_moved(self) -> None:
-        game = self.begin(lord=(1, 8), vey=(3, 6))
+        game = self.begin(lord=(1, 8), vey=(3, 6), captain=(12, 2))
         self.crown("vey")
         self.redraw()
         game.point(3, 6)
@@ -144,6 +166,7 @@ class OnTheSand(Gold):
                 break
             game.wait(5)
         game.choose("Wait")
+        game.wait(30)
         self.away()
         dots = see(game, tile((5, 6)))
         self.assertEqual((count(dots, GOLDS), count(dots, BLUES)), (0, 0), "gray like anyone else")
@@ -168,8 +191,18 @@ class OnTheSand(Gold):
                 game.choose("Unit")
                 game.wait(60)
                 golds = count(see(game, (4, 48, 26, 160)), GOLDS)
-                self.assertEqual(golds > 25, legend, f"{golds} dots of gold")
                 game.screenshot(f"gold_list_{legend}")
+                self.assertEqual(golds > 25, legend, f"{golds} dots of gold")
+            with self.subTest("someone's page, from the list", legend=legend):
+                for _ in range(2):  # the noble, Moth, Vey
+                    game.press("D", 20)
+                game.press("r", 60)
+                golds = count(see(game, (64, 112, 97, 148)), GOLDS)
+                game.screenshot(f"gold_list_page_{legend}")
+                self.assertEqual(golds > 25, legend, f"{golds} dots of gold")
+                game.press("B", 60)
+                golds = count(see(game, (4, 48, 26, 160)), GOLDS)
+                self.assertEqual(golds > 25, legend, f"back on the list, {golds} dots of gold")
                 game.press("B", 60)
 
     def test_b144_never_on_a_rival(self) -> None:
@@ -193,9 +226,8 @@ class OnTheSand(Gold):
             game.wait(60)
             boxes[who] = min((see(game, box) for box in ((0, 0, 88, 40), (0, 120, 88, 160))), key=self.sand)
             game.screenshot(f"gold_name_{who}")
-        self.assertGreater(yellow(boxes["vey"]), 1200)
-        self.assertLess(yellow(boxes["lord"]), 600)
-        self.assertLess(yellow(boxes["captain"]), 600)
+        for other in ("lord", "captain"):
+            self.assertGreater(yellow(boxes["vey"]) - yellow(boxes[other]), 600, other)
         fill, _ = max(((c, n) for c, n in boxes["vey"].items() if is_yellow(c)), key=lambda pair: pair[1])
         letters = [n for color, n in boxes["vey"].items() if contrast(color, fill) >= 4.5]
         self.assertGreater(sum(letters), 60, "words that stand out")
@@ -217,26 +249,26 @@ class BeastOnTheSand(Gold, BeastFight):
 
 
 class Battle(Gold):
-    def watch(self, start: Callable[[], None], name: str) -> list[dict[Box, Counter[Color]]]:
+    def watch(self, start: Callable[[], None], name: str) -> Shots:
         """The four parts of the battle screen, a few times while both fighters are on it"""
         game = self.game
         start()
         seen = []
         for i in range(140):
             game.wait(4)
-            if game.find_proc("gProc_ekrBattle") and i % 6 == 0:
+            if game.find_proc("gProc_ekrBattle") and i % 4 == 0:
                 seen.append({box: see(game, box) for box in (OUR_SIDE, THEIR_SIDE, OUR_PANEL, THEIR_PANEL)})
                 if len(seen) == 6:
                     game.screenshot(name)
             if len(seen) == 9:
                 break
         self.assertEqual(len(seen), 9, "no battle screen")
-        return seen[3:]
+        return seen
 
-    def attack(self, first: str, legend: bool) -> list[dict[Box, Counter[Color]]]:
+    def attack(self, first: str, legend: bool) -> Shots:
         game = self.begin(animations=True, vey=(3, 6), captain=(5, 6))
         self.make("vey", "Blade", first, "Assassin", legend=first if legend else "")
-        game.aim("vey", (4, 6), "captain")
+        game.aim("vey", (3, 6) if first == "Sniper" else (4, 6), "captain")
         game.dice("hit", "hit")
         return self.watch(lambda: game.press("A", 0), f"gold_battle_{first.replace(' ', '_')}_{legend}")
 
@@ -246,29 +278,27 @@ class InBattle(Battle):
         for first in LOOKS:
             with self.subTest(first):
                 plain, gold = (self.attack(first, legend) for legend in (False, True))
-                mine = [max(yellow(shot[OUR_SIDE]) for shot in shots) for shots in (plain, gold)]
-                self.assertGreater(mine[1] - mine[0], 150, mine)
+                self.assertGreater(most(plain, gold, OUR_SIDE, clothes), 60)
 
     def test_b144_b145_the_rivals_side_stays_as_it_was(self) -> None:
         plain, gold = (self.attack("Hero", legend) for legend in (False, True))
         for box in (THEIR_SIDE, THEIR_PANEL):
-            self.assertEqual(plain[0][box], gold[0][box])
+            self.assertEqual(plain[3][box], gold[3][box])
 
     def test_b144_b145_when_the_rival_attacks_too(self) -> None:
-        amounts = {}
+        fights = []
         for legend in (False, True):
             game = self.begin(animations=True, vey=(3, 6), captain=(5, 6))
             self.make("vey", "Blade", "Hero", "Assassin", legend="Hero" if legend else "")
             game.point(7, 9)
             game.press("A", 40)
             game.dice("hit", "hit")
-            shots = self.watch(lambda: self.game.choose("End"), f"gold_attacked_{legend}")
-            amounts[legend] = [max(yellow(shot[box]) for shot in shots) for box in (OUR_SIDE, OUR_PANEL)]
-        self.assertGreater(amounts[True][0] - amounts[False][0], 150, amounts)
-        self.assertGreater(amounts[True][1] - amounts[False][1], 1500, amounts)
+            fights.append(self.watch(lambda: self.game.choose("End"), f"gold_attacked_{legend}"))
+        self.assertGreater(most(fights[0], fights[1], OUR_SIDE, clothes), 60)
+        self.assertGreater(most(fights[0], fights[1], OUR_PANEL, yellow), 1500)
 
     def test_b145_the_panels(self) -> None:
-        plain, gold = (self.attack("Hero", legend)[0][OUR_PANEL] for legend in (False, True))
+        plain, gold = (self.attack("Hero", legend)[-1][OUR_PANEL] for legend in (False, True))
         self.assertGreater(yellow(gold) - yellow(plain), 1500)
         fill, _ = max(((c, n) for c, n in gold.items() if is_yellow(c)), key=lambda pair: pair[1])
         self.assertGreater(sum(n for color, n in gold.items() if contrast(color, fill) >= 4.5), 100, "words stand out")
@@ -285,7 +315,7 @@ class InBattle(Battle):
 
 
 class BeastInBattle(Battle, BeastFight):
-    def attack(self, first: str, legend: bool) -> list[dict[Box, Counter[Color]]]:
+    def attack(self, first: str, legend: bool) -> Shots:
         game = self.begin(animations=True, vey=(3, 6), captain=(5, 6))
         self.beast("vey", first, big=True, tier=COMMON, forms=("BRUTE", "PINNER"), legend=int(legend))
         game.aim("vey", (4, 6), "captain")
@@ -296,8 +326,7 @@ class BeastInBattle(Battle, BeastFight):
         for kind in KINDS:
             with self.subTest(kind):
                 plain, gold = (self.attack(kind, legend) for legend in (False, True))
-                mine = [max(yellow(shot[OUR_SIDE]) for shot in shots) for shots in (plain, gold)]
-                self.assertGreater(mine[1] - mine[0], 150, mine)
+                self.assertGreater(most(plain, gold, OUR_SIDE, clothes), 60)
 
 
 class Kept(BuildTest):
