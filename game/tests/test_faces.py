@@ -1,4 +1,4 @@
-"""The faces that were picked, in the real game: B128, B129 and B134. With ROAR_ART set, the community's are in the
+"""The faces that were picked, in the real game: B128, B129, B134 and B155. With ROAR_ART set, the community's are in the
 build. Without it, the original's. These tests hold for both."""
 
 import os
@@ -18,7 +18,7 @@ from game import CHARACTER, HERE, TITLE, constant, names, symbol
 
 sys.path.insert(0, str(HERE / "tools"))
 import portraits  # noqa: E402
-from rom import lz77_unpack  # noqa: E402
+from rom import Rom, lz77_unpack  # noqa: E402
 
 FACE_ENTRY = 28  # bytes in one entry of the game's table of portraits
 OLD_FACES = 172
@@ -87,11 +87,12 @@ class Picked(unittest.TestCase):
 
     @unittest.skipUnless(HAS_ART, "without the community's pictures there are no new ones")
     def test_b155_every_small_face_is_cut_from_the_large_one(self) -> None:
+        rom = Rom((HERE / "build/the-roar.gba").read_bytes())
         for sheet in sorted(COLLECTED.glob("*.png")):
             with self.subTest(sheet.stem):
                 entry = self.game.read(self.game.call("GetPortraitData", face(sheet.stem)), FACE_ENTRY)
                 _, small, colors = struct.unpack_from("<3I", entry)
-                tiles = lz77_unpack(self.game.read(small, 0x300))
+                tiles = lz77_unpack(rom, small)
                 self.assertEqual(len(tiles), 16 * 32)
                 dots = [dot for byte in tiles for dot in (byte & 15, byte >> 4)]  # eight by eight for each tile
                 rows = [[dots[(y // 8 * 4 + x // 8) * 64 + y % 8 * 8 + x % 8] for x in range(32)] for y in range(32)]

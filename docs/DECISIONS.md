@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - Small faces are close-ups of the large ones
+
+- **Decided:** close-ups for everyone in the health box and wherever else the game shows a small face (B155)
+- **Why:** about ten of the 64 small faces were hardly more than dots for eyes. The Warlord woman's was the worst, and her artist doesn't let others edit it
+- **How:** 32 by 32 dots are cut from the large face, and nothing is drawn anew. `close` in `tables/faces.toml` says where. This reads the artists' terms so that showing a part of a face is not editing it
+- **Rejected:** touching up nine by hand and picking a new Warlord woman; replacing her alone, which leaves nine plain ones; close-ups for a few, which would look like two different games
+
 ## 2026-12-31 - Files are named for what they hold
 
 - **Decided:** to do the save fix and the tidy-up of [the code review](reviews/code-review-1.1.md) before the playtest of 1.1

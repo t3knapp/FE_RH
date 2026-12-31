@@ -19,7 +19,7 @@ The class changes at levels 3, 6 and 9 have [their own page](arena/classes/looks
 
 The pictures stay out of this repository. The build reads them from a private folder, see `game/README.md`.
 
-All of these are from the [community's free collection](https://github.com/Klokinator/FE-Repo), at commit `230ebf98`, and all ask for credit. `game/tables/faces.toml` says who has which. **A face that isn't marked free to edit stays as it is.** The one exception, which Tyler knows of: the small picture of the Standard Bearer, a man, has four shades more than its large one, and shows the nearest instead.
+All of these are from the [community's free collection](https://github.com/Klokinator/FE-Repo), at commit `230ebf98`, and all ask for credit. `game/tables/faces.toml` says who has which. **A face that isn't marked free to edit stays as it is.** The game's small faces are close-ups: a part of the large face, dot for dot (B155). The artists' own small ones aren't shown.
 
 | Face | Artist | Terms |
 |---|---|---|
@@ -70,7 +70,7 @@ All of these are from the [community's free collection](https://github.com/Kloki
 | Hild | Cygnus | Free to use and to edit, and we joined its closest colors |
 | Bruna | amema003, Zeldacrafter, JiroPaiPai, Nickt | Free to use and to edit |
 | Osric | RandomWizard | Free to use and to edit |
-| Tamsin | Its_Just_Jay | Free to use and to edit, and we drew eyes on the small face |
+| Tamsin | Its_Just_Jay | Free to use and to edit |
 | Gorr | darkjaden | Free to use and to edit |
 | Ilse | ZessDynamite | Free to use and to edit |
 | Dace | MeatofJustice | Free to use and to edit |
