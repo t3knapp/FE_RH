@@ -1,12 +1,15 @@
 """The shop and who carries what, in the real game: B5, B26, B28, B40, B53 and B98."""
 
+import struct
 import unittest
 
+from building import BuildFight
 from fighting import Fight
 from resting import Rest, all_rows, coins, hold, item, pick, rack, set_coins, wait_page, wait_past
 from test_consumables import PRICES
+from test_packs import MIXED, NAMES, Offers
 
-from game import Game, symbol
+from game import TITLE, Game, symbol
 
 BASICS = [
     *("Vulnerary 3", "Steel Sword 5", "Steel Lance 5", "Steel Axe 5", "Steel Bow 5"),
@@ -271,3 +274,52 @@ class Training(Shopping):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NothingTwice(unittest.TestCase):
+    def test_b94_the_first_chants_are_never_the_same_one_twice(self) -> None:
+        for house in ("WARLORD", "CROWDPLEASER"):
+            for seed in range(1, 9):
+                with self.subTest(house=house, seed=seed), Rest() as game:
+                    game.wait(TITLE)
+                    game.start_run(seed, "CHANT", 0, house=house)
+                    rows = wait_page(game).rows
+                    self.assertEqual((len(rows), len(set(rows))), (3, 3))
+
+    def test_b97_odds_and_ends_are_two_weapons(self) -> None:
+        """And never the same one twice, also for people who can only use light magic"""
+        game = Offers()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(1, "REWARD", 3)
+        wait_page(game)
+        for who in ("lord", "orsa", "kesh"):
+            game.write(game.unit_address(who) + 0x28, bytes([0, 0, 0, 0, 0, 0, 1, 0]))
+        found = [pack.things for seed in range(1, 30) for pack in game.roll(seed, 3) if pack.name == NAMES[MIXED]]
+        self.assertGreater(len(found), 5)
+        for things in found:
+            self.assertEqual(len({thing for thing, _ in things}), 2, things)
+
+    def test_b53_the_shop_never_has_the_same_weapon_twice(self) -> None:
+        """Even for people who can only use swords, and those only badly"""
+        game = BuildFight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.start_run(1, "REST", 8)
+        wait_page(game)
+        for who in ("lord", "orsa", "kesh"):
+            game.write(game.unit_address(who) + 0x28, bytes([1, 0, 0, 0, 0, 0, 0, 0]))
+        scratch = 0x0203FE00
+        for seed in range(1, 9):
+            game.write(game.place("gRun"), struct.pack("<I", seed))
+            game.call("Rest_Dice", 6, 0)
+            game.write(scratch, bytes(32))
+            found = []
+            for i in range(12):
+                one = game.call("Gear_RollStock", 1, scratch, i) & 0xFFFF
+                game.write(scratch + 2 * i, struct.pack("<H", one))
+                found.append(one & 0xFF)
+            weapons = [one for one in found if one]
+            self.assertTrue(weapons)
+            self.assertEqual(len(set(weapons)), len(weapons), weapons)
+        game.write(scratch, bytes(32))

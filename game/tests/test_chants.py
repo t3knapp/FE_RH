@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
 from building import CHANTS, BuildFight, BuildTest
-from resting import Rest, all_rows, coins, pick, say_yes, set_coins, wait_page, wait_past
+from resting import Rest, all_rows, coins, pick, say_yes, set_coins, too_long, wait_page, wait_past
+from saving import Record, bits
+
+from game import TITLE, Game
 
 SILVER = {0x04, 0x17, 0x22, 0x30}
 
@@ -297,3 +301,98 @@ class Getting(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Chants(BuildTest):
+    def test_b94_quiet_chants_have_a_command_too(self) -> None:
+        fight = self.run_bout()
+        fight.chants("SCARS", "UNDERDOGS")
+        self.assertIn("Chant", fight.map_menu())
+        fight.choose("Chant")
+        self.assertEqual(fight.menu(), ["What they do"])
+        fight.choose("What they do")
+        self.assertEqual(wait_page(fight, "Chants").rows, ["Scars", "Underdogs"])
+        fight.press("B", 60)
+        fight.wait(60)
+        self.assertTrue(fight.is_our_turn())
+
+    def test_b94_the_menu_says_what_each_costs(self) -> None:
+        fight = self.run_bout()
+        fight.chants("BOO", "SWITCH", "ARM_ME")
+        fight.roar = 5
+        fight.map_menu()
+        fight.choose("Chant")
+        self.assertEqual(fight.menu(), ["Boo", "Switch", "Arm Me", "What they do"])
+        fight.screenshot("fixes3_chant_costs")
+
+    def test_b94_a_quiet_chant_says_when_it_pays(self) -> None:
+        fight = self.duel()
+        fight.chants("SCARS")
+        fight.set("kesh", health=10)
+        fight.roar = 3
+        fight.aim("kesh", (3, 7), "rival")
+        fight.dice("hit", "miss")
+        fight.press("A", 30)
+        said = set()
+        for _ in range(60):
+            said.add(fight.message)
+            fight.wait(5)
+        self.assertIn("CHANT_PAID", said)
+        self.assertEqual(fight.roar, 4)
+
+
+class AskedAgain(unittest.TestCase):
+    def begin(self, **more: int) -> Rest:
+        record = Record(done=bits(("FREEDOM",)), ended=1, won=1, runs=1, told=(0xFFFFFFFF,) * 4)
+        with mock.patch.object(Game, "record", record):
+            game = Rest()
+            self.addCleanup(game.close)
+            game.wait(TITLE)
+            game.start_run(1, "CHANT", 0)
+        return game
+
+    def chants(self, game: Game) -> int:
+        return game.read(game.place("gChants"), 1)[0]
+
+    def test_b94_one_press_picks_no_chant(self) -> None:
+        game = self.begin()
+        first = wait_page(game, "Your first Chant")
+        game.press("D", 6)
+        second = wait_page(game).row
+        about = wait_page(game).about
+        game.press("A", 6)
+        seen = wait_page(game, "Sure?")
+        self.assertEqual(seen.about, about)
+        self.assertEqual(too_long(game), [])
+        game.screenshot("fixes5_sure")
+        self.assertEqual(self.chants(game), 0)
+        pick(game, "No")
+        seen = wait_page(game, "Your first Chant")
+        self.assertEqual((seen.rows, seen.row), (first.rows, second))
+        game.press("A", 6)
+        wait_page(game, "Sure?")
+        game.press("B", 6)
+        wait_page(game, "Your first Chant")
+        self.assertEqual(self.chants(game), 0)
+        game.press("A", 6)
+        wait_page(game, "Sure?")
+        pick(game, "Yes")
+        wait_past(game, "CHANT")
+        self.assertNotEqual(self.chants(game), 0)
+
+    def test_b48_one_press_picks_no_quarters(self) -> None:
+        game = self.begin()
+        for title in ("Your first Chant", "Sure?"):
+            wait_page(game, title)
+            game.press("A", 6)
+        wait_page(game, "quarters")
+        pick(game, "Infirmary")
+        wait_page(game, "Sure?")
+        self.assertEqual(game.read(game.place("gQuarters"), 1), b"\0")
+        game.screenshot("fixes5_sure_quarters")
+        pick(game, "No")
+        self.assertIn("Infirmary", wait_page(game, "quarters").row)
+        game.press("A", 6)
+        pick(game, "Yes")
+        wait_past(game, "QUARTERS")
+        self.assertEqual(game.read(game.place("gQuarters"), 1), b"\3")

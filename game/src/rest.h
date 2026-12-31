@@ -40,7 +40,7 @@ int Team_Size(void);
 int Rest_WinPays(void);  /* the purse and what the roar is worth, for the bout just won */
 void Rest_PatchUp(void); /* full health, and nobody is hurt */
 
-/* fixes2.c: what a win paid, for the closing words, and those words */
+/* pay.c: what a win paid, for the closing words, and those words */
 void Pay_Is(int purse, int roar);
 bool Pay_Say(char * to);
 

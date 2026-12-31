@@ -4,8 +4,9 @@
 #include "beasts.h"
 #include "bosses.h"
 #include "gear.h"
+#include "houses.h"
 #include "crowdpleaser.h"
-#include "fixes5.h"
+#include "room.h"
 #include "teams.h"
 #include "bm.h"
 #include "bmsave.h"
@@ -21,19 +22,10 @@
 
 RUN_DATA struct Bout gBout = { 0 };
 
-void Run_FillArena(void);
-void Run_Won(void);
-bool Run_IsLast(void);
-void Place_Draw(void);
-void Place_Open(ProcPtr scene);
-void End_Open(ProcPtr scene);
-
 static CONST_DATA EventListScr Scene_Won[];
 static CONST_DATA EventListScr Scene_WonInRun[];
 static CONST_DATA EventListScr Scene_Free[];
 static CONST_DATA EventListScr Scene_Lost[];
-
-void Noble_PicksWeapon(ProcPtr proc);
 
 /* AI: the first number is how a rival fights, the second where it goes. 0 and 0 chase whoever is near. */
 static CONST_DATA u8 sRivalPlan[4] = { 0, 0, 0, 0 };
@@ -166,8 +158,6 @@ void Bout_Won(void)
 }
 
 /* The game asks these after everything anybody does. */
-
-s8 Bout_IsLost(struct EventInfo * info);
 
 s8 Bout_IsWon(struct EventInfo * info)
 {

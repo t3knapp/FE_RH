@@ -1,0 +1,4 @@
+# src/options.c
+
+# The original option that we keep in step with ours
+wrap SetGameOption Options_Set

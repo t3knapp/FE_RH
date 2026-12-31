@@ -45,3 +45,8 @@ Tome
 
 ## KIND_OTHER
 Potion
+
+## LANDS_NEXT
+Landing
+## CAPTAIN_WEAPON
+ is yours after the bout.

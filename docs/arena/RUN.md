@@ -126,7 +126,7 @@ A common weapon costs 5, uncommon 10, rare 20 and legendary 35. Relics are never
 
 **Win the tournament and you go free.** Tyler, 2026-12-29: "Yeah let's keep it simple. The winner of the tournament goes free." Everyone on your team who survives the last fight goes free with you. The crowd still decides who lives if someone falls in it.
 
-**As built (B33):** the last page of a run lists the team. The box under it says how the run went, and one line on what became of whoever the hand is on. The noble's line goes by the house. All 24 fighters and all 14 beasts have their own, a captain who joined has one that all captains share, and whoever died or lost the run gets a shorter truth. The lines are in `game/text/join4.txt`. They are Claude's, for Tyler to rewrite.
+**As built (B33):** the last page of a run lists the team. The box under it says how the run went, and one line on what became of whoever the hand is on. The noble's line goes by the house. All 24 fighters and all 14 beasts have their own, a captain who joined has one that all captains share, and whoever died or lost the run gets a shorter truth. The lines are in `game/text/last_page.txt`. They are Claude's, for Tyler to rewrite.
 
 **Dropped:** buying your freedom or anyone else's, freeing one person of your choice, and roar 8 at the end freeing everyone.
 

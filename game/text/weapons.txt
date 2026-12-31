@@ -180,3 +180,17 @@ Once a fight: all roar for damage.
 Chains them to a rival nearby.
 ## RULE_STAFF_LATONA
 Once a circuit, saves someone.
+
+# A Rogue's hit, for one
+## KNOCKED_LOOSE
+ drops their weapon!
+# Staves. Two short lines, for the box in a fight. On a page they stand behind each other
+## GAME_4AF
+Heals 10 and
+their power.
+## GAME_4B0
+Heals 20 and
+their power.
+## GAME_4B2
+Heals 10 and power,
+from far away.

@@ -64,3 +64,6 @@ The lion bites. Winches move it.
 
 ## RULE_SINKING_FLOOR
 The edge falls away, ring by ring.
+
+## GROUND_CHANGES
+Changes

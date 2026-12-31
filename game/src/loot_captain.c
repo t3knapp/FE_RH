@@ -1,7 +1,7 @@
 /* A beaten captain kneels, and the crowd looks to the player: finish them, or spare them? */
 
 #include "loot.h"
-#include "fixes5.h"
+#include "room.h"
 #include "bosses.h"
 #include "beasts.h"
 #include "teams.h"

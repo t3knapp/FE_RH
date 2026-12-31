@@ -1,5 +1,5 @@
-#ifndef FIXES5_H
-#define FIXES5_H
+#ifndef ROOM_H
+#define ROOM_H
 
 #include "roar.h"
 #include "bm.h"

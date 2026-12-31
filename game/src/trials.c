@@ -68,9 +68,6 @@ struct Trials
 
 RUN_DATA struct Trials gTrials = { 0 };
 
-s8 Bout_IsLost(void * info);
-s8 Bout_IsWon(void * info);
-bool Save_LookAtRun(void);
 
 static bool IsOn(void)
 {

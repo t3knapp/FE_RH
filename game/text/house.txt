@@ -123,3 +123,6 @@ Resistance
 
 ## STATS_MOVE
 Moves 
+
+## NOBLE_ASK
+Pick the noble's weapon.

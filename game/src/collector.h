@@ -58,7 +58,7 @@ int Collector_ShownAt(int x, int y);
 int Collector_Shows(void);
 int Collector_Adds(void);
 
-/* The line about a weapon they put on show, with what it does. fixes2.c */
+/* The line about a weapon they put on show, with what it does. */
 void Collector_SaysTaken(ProcPtr proc, struct Unit * unit, int item);
 
 /* One of ours took something that the crowd threw for the Collector. */

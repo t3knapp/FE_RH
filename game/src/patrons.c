@@ -516,9 +516,6 @@ static void Beast_Comes(ProcPtr proc)
     News_Say(NULL, MSG_NEWS_BEAST, 0);
 }
 
-s8 Bout_IsWon(void * info);
-s8 Bout_IsLost(void * info);
-
 /* What comes down at the end of a round still counts for it, and may win the bout. */
 static void RoundIsOver(ProcPtr proc)
 {

@@ -27,3 +27,9 @@ listen bout_begin Captain_BoutBegins 10
 listen fall Captain_PaysBack 10 # before the crowd has its say
 listen fall Captain_SeesFall 70
 listen fallen Captain_Asks
+
+# Every page and screen comes back to the map by way of this, and some have used our colors.
+wrap RefreshBMapGraphics Sand_MapIsBack
+
+listen marks Captain_PutKneeling
+listen bout_end Throw_BoutBegins 90 # nothing that is still in the air is drawn over the dark

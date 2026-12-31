@@ -1,0 +1,3 @@
+# src/guide.c
+
+map_command gGuideCommand 1 # the rules, the classes ahead and the team

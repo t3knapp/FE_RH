@@ -3,9 +3,10 @@
 import random
 import unittest
 
+import test_whole_run
 from fighting import Fight
 from keeping import BeastFight
-from resting import Page, page, too_long, wait_page
+from resting import Page, all_rows, go_to, page, too_long, wait_page
 from test_crowdpleaser import Bar
 from test_floor import Floor
 from test_moving import Moving, ring
@@ -385,3 +386,33 @@ class CrowdGuide(Bar):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Freed(test_whole_run.WayOut):
+    def test_b33_those_who_died_on_the_way_are_named_too(self) -> None:
+        game = self.begin(1, "ROAD", 7)
+        self.to_fight()
+        self.win("kesh")
+        self.wait_for("ROAD")
+        self.to_fight()
+        for unit in list(game.units("red")):
+            game.write(symbol("gUnitArrayRed") + (unit.slot - 0x81) * 72 + 12, b"\5\0\0\0")
+        game.act("lord", game.unit("lord").at)
+        seen = None
+        for _ in range(60):
+            seen = page(game)
+            if seen and "free" in seen.title:
+                break
+            game.press("A", 10)
+        assert seen
+        self.assertIn("free", seen.title)
+        rows = all_rows(game)
+        self.assertTrue([row for row in rows if row.startswith("Kesh")], rows)
+        self.assertIn("under the sand", self.fates(wait_page(game))["Kesh"])
+        go_to(game, "Kesh")
+        game.screenshot("fixes4_dead_named")
+
+    test_b33_everyone_who_lives_goes_free_and_each_has_an_end = None  # type: ignore
+    test_b33_whoever_falls_in_the_last_bout_does_not_go = None  # type: ignore
+    test_b33_nobody_goes_free_from_a_lost_run = None  # type: ignore
+    test_b33_every_fighter_has_words_that_fit = None  # type: ignore

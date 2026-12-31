@@ -332,3 +332,35 @@ class Mirrors(Hall):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TwinTiming(Hall):
+    def test_b76_down_on_their_own_turn_is_down_for_all_of_ours(self) -> None:
+        game = self.game
+        for who in ("castor", "pol"):
+            game.is_captain(who, False)
+        game.remove(*(who for who in ("orsa", "kesh", "wick")))
+        game.stand("castor", (4, 5))
+        game.set("castor", health=1)
+        game.stand("lord", (3, 5))
+        game.set("lord", max_health=60, health=60)
+        game.pass_turn("miss", "hit")
+        self.hold()
+        self.assertTrue(self.is_down("castor"), "a counter felled them on their turn")
+        game.screenshot("fixes4_twin_still_down")
+        self.end()
+        self.assertFalse(self.is_down("castor"))
+        self.assertEqual(game.unit("castor").health, game.unit("castor").max_health)
+
+    def test_b57_b76_one_charge_never_fells_both(self) -> None:
+        mate = self.game.place("gRun") + MATES + (self.game.unit("orsa").slot - 1) * MATE
+        self.game.write(mate + START, bytes([job("Blade"), job("Paladin"), job("Great Knight")]))
+        table = symbol("gClassData") + (job("Great Knight") - 1) * 84
+        self.game.write(self.game.unit_address("orsa") + 4, table.to_bytes(4, "little"))
+        x, y = self.game.unit("castor").at
+        self.game.stand("pol", (x + 1, y))
+        self.game.set("pol", health=1)
+        self.fell("castor")
+        self.game.settle()
+        self.assertTrue(self.is_down("castor"))
+        self.assertEqual(self.game.unit("pol").health, 1)

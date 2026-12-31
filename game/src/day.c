@@ -15,8 +15,6 @@
 #include "gamecontrol.h"
 #include "mu.h"
 
-void Team_Settle(void);
-
 /* Open the screen of this step. One with nothing to choose opens nothing. */
 static void Day_Open(ProcPtr proc)
 {
@@ -101,7 +99,7 @@ static void Day_Promotes(ProcPtr proc)
         Promote_Open(proc);
 }
 
-/* What a run opened is told on its last pages, in fixes2.c. One that was given up from the title has none, so the next
+/* What a run opened is told on its last pages, in last_page.c. One that was given up from the title has none, so the next
    run starts with it. The very first one has none. Before all that, the old gambler asks whoever he doesn't know yet. */
 static void Day_TellsNews(ProcPtr proc)
 {

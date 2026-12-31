@@ -1,8 +1,0 @@
-# What the playtest of the builds found: src/fixes3.c and src/guide.c
-
-map_command gGuideCommand 1 # the rules, the classes ahead and the team
-
-# fixes3.c
-replace PutBattleForecastMultipliers Forecast_PutTimes
-wrap DisplayPage0 Stats_LeaveOut
-listen marks Picking_PutHand

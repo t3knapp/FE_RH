@@ -96,6 +96,10 @@ int Class_First(struct Unit * unit); /* 0 before level 4 */
 /* How many of their three picks they have made: the forms of a beast, the classes of anyone else */
 int Class_Picks(struct Unit * unit, const struct Mate * mate);
 
+/* What they can become next, or have become once all picks are made: classes, or a beast's forms. Fills offers, which
+   needs room for three, and says how many. */
+int Class_Offers(struct Unit * unit, const struct Mate * mate, u8 * offers);
+
 /* Says what one of Class_Offers is: a class, or a beast's form */
 void Class_SayOffer(struct Unit * unit, int offer);
 

@@ -681,3 +681,11 @@ int Rules_SideDone(ProcPtr proc)
     Proc_StartBlocking(sBetweenRounds, proc);
     return FALSE;
 }
+
+#define MOST_CRIT 75       /* nobody gets a better chance than this for free */
+#define MOST_CRIT_EARLY 40 /* and ours not before their second class */
+
+int Crit_Most(struct Unit * unit)
+{
+    return gRun.step != STEP_NONE && Is_OurPerson(unit) && unit->level < SECOND_LEVEL ? MOST_CRIT_EARLY : MOST_CRIT;
+}

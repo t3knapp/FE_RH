@@ -24,6 +24,8 @@ A piece is a set of files with its own name. `build.py` picks them up, so there 
 
 **Rules that keep pieces from breaking each other**
 
+- **A file is named for what it holds,** never for the round of work that made it. A fix goes into the file of the thing it fixes, and its test into that thing's test file.
+- **What another file calls is declared once, in a header.** No prototypes of our own functions in a `.c` file: a copy can go stale without anyone noticing.
 - **One function, one hook.** The build stops if two pieces hook the same game function. When a second piece needs it, the first makes a `moment` there and the second listens.
 - **A moment passes one pointer.** For a number that several pieces change, such as damage, pass a struct and let each listener change it.
 - **Say where a variable lives:** `RUN_DATA` is saved with a suspended fight, `SCRATCH_DATA` is not. Together they have about 5,000 bytes, of which a run gets 1,524. What is forgotten is nearly full: a screen can borrow the original's `gPrepItemTexts` for its texts, as `src/credits.c` does. Never keep a pointer in `RUN_DATA`: a new version moves what it points at.

@@ -1,0 +1,3 @@
+# src/turn_end.c
+
+replace PlayerPhase_HandleAutoEnd Turn_EndsByItself

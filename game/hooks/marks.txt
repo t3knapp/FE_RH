@@ -1,0 +1,4 @@
+# src/marks.c
+
+listen marks Picking_PutHand
+listen marks Coming_PutMarks

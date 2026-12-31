@@ -1,6 +1,7 @@
-# What the first real fight needed once its pieces came together.
+# Small marks over the map: src/marks.c, src/rules_show.c and src/crowdpleaser.c
 
 [numbers]
 HELD_TILE = 0x1C # beside the roar's plate, where the original keeps drawings of weather
 GRAVE_TILE = 0x1E # the same, with the tile below it
 HEART_TILE = 0x1F
+MARK_TILE = 0x3C # below the rope of HELD_TILE, whose drawing is only one row high
