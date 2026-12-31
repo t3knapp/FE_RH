@@ -259,6 +259,8 @@ class Runs(Traveller):
                     game.wait(5)
                     self.seen["switched off on a last page"] += 1
                     game.press("B", 20)
+                elif game.find_proc("sProc_Talk"):  # the old gambler has a word on this page
+                    game.press("A", 10)
                 elif found and not game.map_is_up():
                     break
                 else:

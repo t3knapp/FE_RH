@@ -23,7 +23,7 @@ from fighting import Fight
 from keeping import CLAWS, claws, kind_of
 from random_fights import CHARMS, CONSUMABLES, Oddity, Player
 from resting import item, page, too_long
-from saving import Hero, Record, hall_of
+from saving import TEACHES, Hero, Record, hall_of
 from test_classes import WEAPONS
 from test_patrons import PATRONS, STATES
 
@@ -150,6 +150,8 @@ class Traveller(Player):
             self.game.record = Record(points=points, done=self.dice.getrandbits(17), ended=seed % 4)
         if seed % 8 > 3:
             self.game.record = replace(self.game.record or Record(), runs=9, hall=a_hall(self.dice))
+        if seed % 2:  # the old gambler teaches
+            self.game.record = replace(self.game.record or Record(), gambler=TEACHES)
         self.game.wait(TITLE)
         self.game.start_run(seed + 1, "ROAD" if late else "", self.start)
 
@@ -273,7 +275,8 @@ class Traveller(Player):
                     raise Oddity(f"too long: {long}")
             elif game.step == "LEVEL" and seen:
                 break
-            game.wait(10) if game.day_is_on() and not seen else game.press("A", 10)
+            on_the_way = game.day_is_on() and not seen and not game.find_proc("sProc_Talk")  # the old gambler's
+            game.wait(10) if on_the_way else game.press("A", 10)
         else:
             raise Oddity("no page came after the win")
         if game.things() != things:
@@ -310,7 +313,7 @@ class Traveller(Player):
             seen = page(game)
             if seen:
                 break
-            if game.message == "FREE":
+            if game.message == "FREE" or game.find_proc("sProc_Talk"):
                 game.press("A", 10)
             else:  # the page is on its way, and would be pressed away
                 game.wait(5)
