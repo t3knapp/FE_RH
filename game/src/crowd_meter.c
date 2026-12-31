@@ -181,6 +181,7 @@ void Colors_Apply(void)
 {
     Old_ApplyUnitSpritePalettes();
     ApplyPalette(gColors_crowd, 0x10 + COLORS_ON_MAP);
+    Tell_map_colors(0);
 }
 
 /* Red with x2 once it is enough for a second turn, so there is a whole turn to do something about it */
