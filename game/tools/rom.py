@@ -68,7 +68,8 @@ def lz77_store(data: bytes) -> bytes:
 
 def lz77_pack(data: bytes) -> bytes:
     """The same, made smaller: what came before in the last 4096 bytes is named instead of said again."""
-    out, seen, at = bytearray(struct.pack("<I", 0x10 | len(data) << 8)), {}, 0
+    out, at = bytearray(struct.pack("<I", 0x10 | len(data) << 8)), 0
+    seen: dict[bytes, int] = {}
     while at < len(data):
         flags, block = 0, bytearray()
         for bit in range(7, -1, -1):

@@ -39,6 +39,7 @@ POSE_CODE = (0x08059B00, 0x08070B00)  # the only code that reads that table
 MODES = [1, 3, 5, 6, 7, 8, 9, 10, 11, 12]  # as the artists number them: a layer behind counts, but isn't written
 LAYERED = {1, 3}
 SHOW, ORDER, END = 0x86000000, 0x85000000, 0x80000000
+STOP = 0x0D  # the order at the end of an attack
 SOUND = 0x48  # an order of the game's that makes a sound. Ours have the number of the sound on top
 SCREEN, WIDE, BOTH, HIGH = 240, 248, 488, 160  # the last 8 dots of a picture have only the list of colors
 MIDDLE, GROUND = 148, 88  # where a fighter on the right stands, in the picture
@@ -123,7 +124,8 @@ def _parts(text: str, name: str) -> list[list[tuple[int, str]]]:
             raise SystemExit(f"{name}: this is no order: {line}")
     if len(parts) != len(MODES) + 1 or parts[-1]:
         raise SystemExit(f"{name}: it needs {len(MODES)} modes, and has {len(parts) - 1}")
-    return parts[:-1]
+    # Whatever stands behind the stop is never reached. If that is the other one's turn, the fight waits for ever
+    return [sorted(part, key=lambda step: step == (ORDER | STOP, "")) for part in parts[:-1]]
 
 
 # ---------------------------------------------------------------- the pictures
@@ -245,8 +247,9 @@ class Sheet:
             if (wide, tiles) not in known:
                 spots = product(range(SHEET_HIGH - high + 1), range(SHEET_WIDE - wide + 1))
                 across = (1 << wide) - 1
-                free = next((at for at in spots if not any(row >> at[1] & across for row in taken[at[0] :][:high])), 0)
-                if not free:
+                fits = (at for at in spots if not any(row >> at[1] & across for row in taken[at[0] :][:high]))
+                free = next(fits, None)
+                if free is None:
                     return None
                 y, x = free
                 taken[y : y + high] = [row | across << x for row in taken[y : y + high]]
@@ -323,14 +326,16 @@ def make(pose: Pose) -> Made:
                 right += _pieces(found, False)
                 left += _pieces(found, True)
         shown[picture] = number, begins
-    modes, script, frames = [], [], {picture: i for i, picture in enumerate(shown)}
+    modes: list[int] = []
+    script: list[int] = []
+    frames = {picture: i for i, picture in enumerate(shown)}
     for mode, part in zip(MODES, parts, strict=True):
-        for layer in (0, 1) if mode in LAYERED else (0,):
+        for behind in (0, 1) if mode in LAYERED else (0,):
             modes.append(len(script))
             for number, picture in part:
                 if picture:
-                    sheet, begins = shown[picture]
-                    script += [SHOW | (frames[picture] & 0xFF) << 16 | number, sheet, begins[layer]]
+                    on, begins = shown[picture]
+                    script += [SHOW | (frames[picture] & 0xFF) << 16 | number, on, begins[behind]]
                 else:
                     script.append(number)
             script.append(END)

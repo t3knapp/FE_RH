@@ -656,6 +656,7 @@ The pictures are all picked. These are the choices underneath.
 | Someone without a weapon, whose artist drew no such pose? | They stand as if they held one | Better than an empty place | Easy |
 | Capes that wave while waiting | They hold still | The game has one order for it, made for its own capes | Some work |
 | The Warrior and the Ranger who are men | New in battle, the original's on the map | Nothing better was found for the map | Easy, once there is a picture |
+| **We changed older tests** | Three watched the screen at the wrong moment. What they check stayed the same | Fights take a few frames more or less with the new figures | Leave it |
 | What do rivals wear? | Red, in the classes that look new on both sides. We chose the reds | The artists drew one set of colors | Easy, in `tables/looks.toml` |
 
 ## The title and the opening menu (version 1.1)
