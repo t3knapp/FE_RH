@@ -48,7 +48,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 - Normally it throws one gift a fight, and only at roar 8. Here **one weapon lands every turn from turn 2 to turn 6,** whatever the roar. The usual gift at 8 still comes on top.
 - The tile is marked the turn before.
 - **At roar 5 or more it lands nearer you. Below 5, nearer the Collector.** It's the same line as the verdict, so there is nothing new to learn. You start at 3, so the first one favors them.
-- **It never lands behind the Collector.** Every tile is at least as near to one of yours as the Collector is, so their greed always brings them to you. If no such tile is nearer to the side that the roar favors, it lands as near to that side as it can.
+- **It never lands behind the Collector.** Every tile is at least as near to one of yours as the Collector is, unless none of those is free. So their greed brings them to you. If no such tile is nearer to the side that the roar favors, it lands as near to that side as it can.
 
 **What the Collector does**
 

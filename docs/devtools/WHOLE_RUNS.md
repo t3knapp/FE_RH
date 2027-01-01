@@ -139,6 +139,29 @@ What was asked: with the first class at level 4, the new order of bosses and the
 - **Margin:** 95% of the time. **What counts as balanced:** about 1 whole run in 3, and big fights at about 80%.
 - **Blind spots:** as for the runs above. The first circuit's blood bout had other numbers (1.02 and 1.22) in these runs. This player goes around it. The Old Champion never came, since nobody was in the hall. A very first run wasn't played.
 
+## The repaired enemy AI (after 1.1)
+
+What was asked: rivals now pick up what they stand on, weigh floors and criticals, and the Collector's weapons never land behind them (B16, B74, B165, B166). Does the game stay as hard as it was?
+
+| | Before | With the repairs |
+|---|---|---|
+| **Collector fights won** | 83 of 96 (86%, ±7) | **79 of 96 (82%, ±8)** |
+| The Collector stood still on a weapon | 3 fights | 0 |
+| From turn 2: turned back, without an attack | 36 of 218 turns | 18 of 201 |
+| From turn 2: attacked | 81 of 218 turns (37%) | 82 of 201 (41%) |
+| Fights without a single attack by the Collector | 21 | 24 |
+| **Whole runs won, seeds 0 to 23** | 32 of 96 (33%, ±9) | **30 of 95 (32%, ±9)** |
+| **Whole runs won, seeds 900 to 911** | 13 of 48 (27%, ±13) | **9 of 48 (19%, ±11)** |
+| Health that rivals lost to fire and the lion (seeds 900 to 911) | 119 | 0 |
+
+- **Yes, so no strength was changed.** Of the 48 runs, 7 were won only before and 3 only now, which luck does. That is why the other 96 were played.
+- **The Collector still strikes late.** They take a weapon before they strike, and many fights are over on turn 3 or 4. That part is their greed, and it stays.
+- **Control:** the same seeds and the same player, whose own sums were kept as they were before, for they come from the rivals' code. The Collector fights are seeds 1000 to 1029 for each house, stopped after bout 3. The 32 of 96 are from the section above, a little before 1.1 was done.
+- **Varied:** all four repairs together, so it doesn't tell which does what.
+- **Margin:** 95% of the time. One of the 96 runs broke off and isn't counted.
+- **What counts as balanced:** about 1 whole run in 3, and the Collector beaten about 80% of the time.
+- **Blind spots:** as for the runs above. This player doesn't lure the Collector, and doesn't build for criticals. A person does, and rivals now keep further from those.
+
 ## Method
 
 - **The player** is the one from [CIRCUIT_1_REAL.md](CIRCUIT_1_REAL.md): it weighs every attack by the game's own sums, keeps out of reach when hurt, drinks, heals and buys encores. New for whole runs: it goes where there is the least danger, sees to it that nobody runs out of weapons, brings both Twins down together, and minds the roar when it is the Crowdpleaser's life.
