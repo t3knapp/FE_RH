@@ -15,6 +15,7 @@ enum
     FROM_FALLEN,
     FROM_GIFT,
     FROM_COLLECTORS_CROWD, /* the crowd wants all but one of them back */
+    FROM_SWAP,             /* one of ours put it down for something else */
 };
 
 #define TEAMS_OWN 0xFF /* a finished captain's. It comes along after a win, whoever picks it up or doesn't */
@@ -73,7 +74,8 @@ struct SandEnd
     u8 handled;
 };
 
-/* moment taken: someone took this off the sand, in a bout. */
+/* moment taken: someone found this on the sand, in a bout. Not told of what one of ours had put down or left there as
+   they fell with something of the crowd's. */
 struct Taken
 {
     struct Unit * unit;

@@ -67,6 +67,9 @@ void Collector_SeesTaken(struct Unit * unit, int item);
 /* They fall and drop this. TRUE if it was one of those, which it is again. */
 s8 Collector_TakesBack(struct Unit * unit, int item);
 
+/* The same for what is in this slot, as they put it down, also if someone else had picked it up first */
+s8 Collector_IsPutDown(struct Unit * unit, int slot);
+
 /* TRUE once a bout: the player should read what is going on. */
 s8 Collector_IsFirstThrow(void);
 

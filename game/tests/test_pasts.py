@@ -209,6 +209,29 @@ class Thieves(BuildTest):
         fight.choose("Take")
         self.assertIn("Attack", fight.menu())
 
+    def test_b167_a_weapon_that_we_put_down_is_not_found(self) -> None:
+        fight = self.duel()
+        fight.past("THIEF")
+        fight.becomes("wick", "lark")
+        fight.stand("lark", (4, 4))
+        fight.write(fight.unit_address("lark") + 30, bytes([SWORD_STEEL, 20, SWORD_STEEL, 20]) + bytes(6))
+        plain = fight.aim("lark", (4, 6), "rival")[0]
+        for _ in range(4):
+            fight.press("B", 30)
+        self.drop(fight, AXE_STEEL, (4, 6))
+        fight.walk("lark", 4, 6)
+        fight.choose("Take")
+        fight.press("A", 30)  # leaves a sword
+        self.assertEqual([item for item, _ in fight.unit("lark").items], [SWORD_STEEL, AXE_STEEL])
+        fight.choose("Take")
+        fight.press("D", 8)
+        fight.press("A", 30)  # leaves the axe, and has the sword back
+        self.assertEqual([item for item, _ in fight.unit("lark").items], [SWORD_STEEL, SWORD_STEEL])
+        fight.choose("Attack")
+        fight.press("A", 30)
+        seen = fight.forecast()[0]
+        self.assertEqual((seen.damage, seen.crit), (plain.damage, plain.crit))
+
     def first_hits(self, big: bool, who: str) -> list[tuple[int, int]]:
         """Damage and critical with a sword off the sand, against one from home"""
         fight = self.duel()

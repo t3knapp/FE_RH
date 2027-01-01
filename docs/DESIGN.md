@@ -284,6 +284,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
 - **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit). *Proposal, 2026-12-30:* attacking from that tile leaves it there, because Take is in the menu as well.
 - **B19:** Each bout type ends when its own win condition is met.
+- **B167:** With full hands, Take shows a list of what the fighter carries of the same kind: weapons, or items. The one picked trades places with the one on the sand. It is free, like Take, and B goes back with nothing changed. What was put down lies there as the player's own: rivals leave it, and it is back after a win. The Collector may still put it on show, and then it is gone. A weapon that the player's own put down doesn't count as found on the sand for the Thief, the Scavenger or the unlocks. Ending a move there with full hands changes nothing: it stays, or leaves the arena in the Collector's fight.
 
 **The day between**
 

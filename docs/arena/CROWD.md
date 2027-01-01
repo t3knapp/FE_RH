@@ -106,6 +106,8 @@ Small arenas plus shoving turn position into a weapon. A weak fighter in the rig
 
 When anyone falls, their weapon stays on that tile with the uses it had left. Walk onto it to take it. A fight can turn because the axe you needed is lying behind their line.
 
+**With full hands, Take lets you swap.** Pick what you leave, and it trades places with what lies there. It's free, so you can still attack. What you leave stays yours: rivals walk past it, and it's back after a win.
+
 ## Bout types
 
 | Bout | You win by | Feels like |
