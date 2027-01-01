@@ -8,7 +8,7 @@ He teaches the game, one thing at a time, when you first run into it.
 
 **It is built,** as B111 to B121 in [DESIGN.md](../DESIGN.md). The lines on this page are the ones in the game.
 
-**Changed after version 1.1 was played,** 2027-01-01: lessons came late and in piles, and the Collector's cases were never explained. The decision was made to give one lesson at a time, at the moment it is about (B155 to B160). [The log](../log/2027-01-01-lessons-in-time.md) has the numbers from before and after.
+**Changed after version 1.1 was played,** 2027-01-01: lessons came late and in piles, and the Collector's cases were never explained. The decision was made to give one lesson at a time, at the moment it is about (B156 to B161). [The log](../log/2027-01-01-lessons-in-time.md) has the numbers from before and after.
 
 ## Who he is
 
@@ -22,7 +22,7 @@ He teaches the game, one thing at a time, when you first run into it.
 1. **Once each.** A lesson comes the first time it matters, and never again. The save remembers it, over all runs.
 2. **Just before you need it.** He speaks when you can use the thing, or when it is about to hurt you. Not after.
 3. **Short.** At most three boxes of two lines. One tap each, and Start skips the whole talk. The very first hello has one box more.
-4. **One as your turn begins, and one more later in it.** Never two in a row, with one exception: on the turn that has the goal, what the arena holds (pillars or stripes) may follow. The rest wait for a later turn, and come only if they still fit. If several are due, a boss or a house goes first, then danger, then what is new on the sand, then tips. When a screen between bouts opens, two at most.
+4. **One as your turn begins, and one more later in it.** Never two in a row, with one exception: on the turn that has the goal, what the arena holds (pillars or stripes) may follow. The rest wait for a later turn, and come only if they still fit. If several are due, a boss or a house goes first, then danger, then what is new on the sand, then tips. The later place on a bout's first turn is kept for bracing until he has told it, and only danger may take it: everyone can brace, and what else is new then can still be told a turn later. When a screen between bouts opens, two at most.
 5. **Never during the rivals' turn.** What happens there is explained as your turn begins. Only a kneeling captain can't wait.
 6. **You can send him away.** His first question is whether you are new here. "I know it all" turns him off. Options turns him back on. "Reset tutorial", in Options and in New run, has him say everything once more.
 7. **The Guide stays as it is.** It is the place to read a rule again. He is only for the first time.

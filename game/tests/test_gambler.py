@@ -344,9 +344,12 @@ class FirstTurns(Sand):
         self.assertEqual(hear_all(self.game), ["GOAL"])
         self.nudge()
         self.assertEqual(hear_all(self.game), [], "nobody has gone anywhere")
-        self.game.walk("kesh", 2, 6)
+        self.game.point(*self.game.unit("kesh").at)
+        self.game.press("A", 40)
+        self.game.point(2, 6)
+        self.game.press("A", 20)
         listen(self.game, "BRACE")
-        self.game.wait(40)
+        self.game.wait(110)
         self.game.choose("Wait")
         self.game.settle()
         self.assertEqual(hear_all(self.game), [], "that was the second")
@@ -363,7 +366,7 @@ class FirstTurns(Sand):
         self.nudge()
         self.assertEqual(hear_all(self.game), ["GOAL", "PILLAR"])
 
-    def test_b155_danger_comes_before_what_is_new_and_tips(self) -> None:
+    def test_b156_danger_comes_before_what_is_new_and_tips(self) -> None:
         self.nobody_near()
         teach(self.game, "THUMB", "ON_SAND", "MEDICINE")
         self.put(STEEL_AXE, (8, 8))
@@ -450,7 +453,7 @@ class FirstTurns(Sand):
 
 
 class OnTheSand(Sand):
-    def test_b156_the_roar_on_turn_2_when_it_first_drops(self) -> None:
+    def test_b157_the_roar_on_turn_2_when_it_first_drops(self) -> None:
         self.nobody_near()
         self.silent("ROAR")
         self.end()
@@ -458,7 +461,7 @@ class OnTheSand(Sand):
         self.assertEqual(self.game.turn, 2)
         self.assertEqual(listen(self.game, "ROAR"), 3)
 
-    def test_b156_pillars_before_anyone_walks_and_only_where_they_are(self) -> None:
+    def test_b157_pillars_before_anyone_walks_and_only_where_they_are(self) -> None:
         self.nobody_near()
         teach(self.game, "PILLAR")
         self.comes("PILLAR")
@@ -594,7 +597,7 @@ class WhileChoosing(Sand):
         table = symbol("gClassData") + (job(kind) - 1) * 84
         self.game.write(self.game.unit_address(who) + 4, table.to_bytes(4, "little"))
 
-    def test_b156_the_three_who_do_tricks_when_they_move(self) -> None:
+    def test_b157_the_three_who_do_tricks_when_they_move(self) -> None:
         for kind, lesson in (("Trapper", "TRAPS"), ("Enchanter", "ENCHANT"), ("Hexer", "CURSE")):
             with self.subTest(kind):
                 self.begin()
@@ -622,6 +625,19 @@ class WhileChoosing(Sand):
         self.game.choose("Wait")
         self.game.settle()
         self.assertEqual(self.game.state("orsa", "braced"), 1)
+
+    def test_b156_the_first_turn_is_kept_for_bracing(self) -> None:
+        self.nobody_near()
+        self.game.stand("rival", (2, 5))
+        self.game.write(self.game.place("gRun") + 24 + 8, bytes(4 * 12))
+        self.become("kesh", "Trapper")
+        self.silent("TRAPS", "BRACE")
+        self.game.walk("kesh", 2, 6)  # a trick to tell of, and someone to hit
+        self.assertEqual(said(self.game), "")
+        self.game.press("B", 30)
+        self.game.press("B", 30)
+        self.goes("orsa", (2, 3), "BRACE")
+        self.assertNotIn("TRAPS", self.game.known().lessons)
 
     def test_b113_setting_up(self) -> None:
         self.nobody_near()
@@ -723,7 +739,7 @@ class Bosses(HeTeaches):
 
 
 class FullCase(Hall, HeTeaches):
-    def test_b158_the_first_full_case(self) -> None:
+    def test_b159_the_first_full_case(self) -> None:
         self.alone()
         teach(self.game, "CASE")
         for _ in range(2):  # the map's menu, opened and closed
@@ -828,13 +844,13 @@ class BetweenBouts(HeTeaches):
         game.wait(20)
         game.screenshot("gambler_after_the_road")
 
-    def test_b157_the_wish_on_the_road_where_it_is_shown(self) -> None:
+    def test_b158_the_wish_on_the_road_where_it_is_shown(self) -> None:
         game = self.screen("DEMAND", "ROAD", won=1)
         self.assertLessEqual(his_tiles(game), SMALL)
         game.wait(20)
         game.screenshot("gambler_after_the_wish")
 
-    def test_b159_small_on_the_road_and_large_on_a_page(self) -> None:
+    def test_b160_small_on_the_road_and_large_on_a_page(self) -> None:
         for lesson, step, small in (("ROAD", "ROAD", True), ("SHOP", "SHOP", False)):
             with self.subTest(step):
                 self.leaves(lesson)
@@ -935,7 +951,7 @@ class BetweenBouts(HeTeaches):
 
 
 class TheLegend(Growing, HeTeaches):
-    def test_b157_the_lesson_comes_before_the_choice_of_who(self) -> None:
+    def test_b158_the_lesson_comes_before_the_choice_of_who(self) -> None:
         self.leaves("LEGEND")
         game = self.rest("LEVEL", won=6)
         for who in ("lord", "orsa", "kesh"):

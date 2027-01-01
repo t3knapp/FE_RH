@@ -1,5 +1,5 @@
-/* How the old gambler talks: his face at the right, and a speech box at the bottom of whatever is on the screen. The
-   box stays low, for the roar at the top hides behind anything that covers it. What he says and when is in gambler.c. */
+/* How the old gambler talks: a speech box at the bottom of whatever is on the screen, and his face, small on the box's
+   corner over the map and the road, large at the right of a page. The box stays low, for the roar at the top hides behind anything that covers it. What he says and when is in gambler.c. */
 
 #include "gambler.h"
 #include "room.h"
@@ -25,9 +25,11 @@ extern const char * const gOurText[];
 #define LINE_WIDE 27
 
 /* In dots */
-#define FACE_LEFT 142 /* or as far from the other side, mirrored */
-#define FACE_RIGHT (DISPLAY_WIDTH - FACE_LEFT)
+#define FACE_LEFT 142
 #define FACE_TOP 32
+#define SMALL_SIZE 32
+#define SMALL_LEFT (DISPLAY_WIDTH - SMALL_SIZE) /* or at the other side, mirrored: his shoulder ends at the edge */
+#define SMALL_TOP (BOX_TOP * 8 - SMALL_SIZE + 2)
 #define MORE_LEFT 220
 #define MORE_TOP 144
 
@@ -42,6 +44,7 @@ extern const char * const gOurText[];
     : LOWEST_TILE + ((y) - 8) * 0x20)
 #define PART_WIDE 4 /* the mouth and the eyes. Where they are is in pictures.h */
 #define PART_HIGH 2
+#define SMALL_TILE FACE_TILE /* 4 by 4, when he is small */
 #define MORE_TILE (FACE_TILE + FACE_WIDE)
 #define FACE_COLORS 7
 
@@ -63,7 +66,8 @@ struct FaceProc_
 {
     PROC_HEADER;
     /* 2C */ int clock;
-    /* 30 */ s8 mouthOpen, eyesShut, atLeft;
+    /* 30 */ s8 mouthOpen, eyesShut;
+    /* 32 */ s8 isSmall, atLeft;
 };
 
 struct TalkProc
@@ -73,6 +77,7 @@ struct TalkProc
     /* 30 */ struct Text * lines;
     /* 34 */ int line, wait, deaf;
     /* 40 */ bool overMap;
+    /* 44 */ bool isSmall;
 };
 
 /* ---------------------------------------------------------------- his face */
@@ -86,17 +91,6 @@ static CONST_DATA u16 sFaceSprite[] = {
     OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16, OAM2_CHR(LOWEST_TILE),
     OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(32), OAM2_CHR(LOWEST_TILE + 4),
     OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_X(64), OAM2_CHR(LOWEST_TILE + 8),
-};
-
-static CONST_DATA u16 sMirroredSprite[] = {
-    7,
-    OAM0_SHAPE_64x32, OAM1_SIZE_64x32 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(FACE_TILE),
-    OAM0_SHAPE_32x32, OAM1_SIZE_32x32 + OAM1_HFLIP, OAM2_CHR(FACE_TILE + 8),
-    OAM0_SHAPE_64x32 + OAM0_Y(32), OAM1_SIZE_64x32 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(LOWER_TILE),
-    OAM0_SHAPE_32x32 + OAM0_Y(32), OAM1_SIZE_32x32 + OAM1_HFLIP, OAM2_CHR(LOWER_TILE + 8),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(64), OAM2_CHR(LOWEST_TILE),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP + OAM1_X(32), OAM2_CHR(LOWEST_TILE + 4),
-    OAM0_SHAPE_32x16 + OAM0_Y(64), OAM1_SIZE_32x16 + OAM1_HFLIP, OAM2_CHR(LOWEST_TILE + 8),
 };
 
 /* A picture to its place in the face */
@@ -122,7 +116,12 @@ static void Face_Begins(struct FaceProc_ * proc)
 {
     CpuCopy16(&PAL_OBJ_COLOR(FACE_COLORS, 0), sOldColors, sizeof(sOldColors));
     ApplyPalette(gColors_gambler, 0x10 + FACE_COLORS);
-    Upload(gPicture_GAMBLER, 0, 0, FACE_WIDE, FACE_HIGH);
+
+    if (proc->isSmall)
+        Upload(gPicture_GAMBLER_SMALL, 0, 0, SMALL_SIZE / 8, SMALL_SIZE / 8);
+    else
+        Upload(gPicture_GAMBLER, 0, 0, FACE_WIDE, FACE_HIGH);
+
     RegisterDataMove(gPicture_GAMBLER_MORE, OBJ_CHR_ADDR(MORE_TILE), CHR_SIZE);
     gGamblerSeen.typing = FALSE; /* until he says something */
     gGamblerSeen.ready = FALSE;
@@ -131,7 +130,25 @@ static void Face_Begins(struct FaceProc_ * proc)
     proc->eyesShut = FALSE;
 }
 
-static void Face_Shows(struct FaceProc_ * proc)
+static void ShowMore(struct FaceProc_ * proc)
+{
+    if (gGamblerSeen.ready)
+        CallARM_PushToSecondaryOAM(MORE_LEFT, MORE_TOP + (proc->clock / 16 & 1), gObject_8x8,
+            OAM2_CHR(MORE_TILE) | OAM2_PAL(FACE_COLORS));
+}
+
+/* Too small to move his mouth. He nods as he talks */
+static void Small_Shows(struct FaceProc_ * proc)
+{
+    bool nods = gGamblerSeen.typing && proc->clock / MOUTH_FRAMES % 2 == 0;
+
+    proc->clock++;
+    CallARM_PushToSecondaryOAM(proc->atLeft ? OAM1_HFLIP : SMALL_LEFT, SMALL_TOP - nods, gObject_32x32,
+        OAM2_CHR(SMALL_TILE) | OAM2_PAL(FACE_COLORS));
+    ShowMore(proc);
+}
+
+static void Large_Shows(struct FaceProc_ * proc)
 {
     bool open = gGamblerSeen.typing && proc->clock / MOUTH_FRAMES % 2 == 0;
     bool shut = proc->clock % BLINK_EVERY >= BLINK_EVERY - BLINK_FRAMES;
@@ -156,12 +173,16 @@ static void Face_Shows(struct FaceProc_ * proc)
         proc->eyesShut = shut;
     }
 
-    CallARM_PushToSecondaryOAM(proc->atLeft ? FACE_RIGHT - FACE_WIDE * 8 : FACE_LEFT, FACE_TOP,
-        proc->atLeft ? sMirroredSprite : sFaceSprite, OAM2_PAL(FACE_COLORS));
+    CallARM_PushToSecondaryOAM(FACE_LEFT, FACE_TOP, sFaceSprite, OAM2_PAL(FACE_COLORS));
+    ShowMore(proc);
+}
 
-    if (gGamblerSeen.ready)
-        CallARM_PushToSecondaryOAM(MORE_LEFT, MORE_TOP + (proc->clock / 16 & 1), gObject_8x8,
-            OAM2_CHR(MORE_TILE) | OAM2_PAL(FACE_COLORS));
+static void Face_Shows(struct FaceProc_ * proc)
+{
+    if (proc->isSmall)
+        Small_Shows(proc);
+    else
+        Large_Shows(proc);
 }
 
 static void Face_Ends(struct FaceProc_ * proc)
@@ -170,6 +191,7 @@ static void Face_Ends(struct FaceProc_ * proc)
 }
 
 static CONST_DATA struct ProcCmd sProc_Face[] = {
+    PROC_YIELD, /* until it is known how large he is */
     PROC_SET_END_CB(Face_Ends),
     PROC_CALL(Face_Begins),
     PROC_YIELD,
@@ -179,9 +201,15 @@ static CONST_DATA struct ProcCmd sProc_Face[] = {
 
 ProcPtr Gambler_ShowFace(ProcPtr parent)
 {
-    ProcPtr face = Proc_Find(sProc_Face);
+    struct FaceProc_ * face = Proc_Find(sProc_Face);
 
-    return face != NULL ? face : Proc_Start(sProc_Face, parent);
+    if (face == NULL)
+    {
+        face = Proc_Start(sProc_Face, parent);
+        face->isSmall = FALSE;
+    }
+
+    return face;
 }
 
 /* ---------------------------------------------------------------- his words */
@@ -203,10 +231,12 @@ static void NextBox(struct TalkProc * proc)
 /* How bad it would be to have his face there */
 static int Under(int left)
 {
-    int right = left + FACE_WIDE * 8;
+    int right = left + SMALL_SIZE;
     int x = gActiveUnit != NULL ? gActiveUnit->xPos * 16 - gBmSt.camera.x : -16;
+    int y = gActiveUnit != NULL ? gActiveUnit->yPos * 16 - gBmSt.camera.y : -16;
 
-    return Fighters_Under(left, FACE_TOP, right, BOX_TOP * 8) + (x + 16 > left && x < right ? NEVER : 0);
+    return Fighters_Under(left, SMALL_TOP, right, BOX_TOP * 8)
+        + (x + 16 > left && x < right && y + 16 > SMALL_TOP && y < BOX_TOP * 8 ? NEVER : 0);
 }
 
 static void Talk_Begins(struct TalkProc * proc)
@@ -237,7 +267,8 @@ static void Talk_Begins(struct TalkProc * proc)
 
     BG_EnableSyncByMask(BG0_SYNC_BIT | BG1_SYNC_BIT);
     face = Gambler_ShowFace(proc);
-    face->atLeft = proc->overMap && Under(FACE_LEFT) > Under(FACE_RIGHT - FACE_WIDE * 8);
+    face->isSmall = proc->isSmall;
+    face->atLeft = proc->overMap && Under(SMALL_LEFT) > Under(0);
     gGamblerSeen.box = 0;
     proc->deaf = DEAF_FRAMES;
     NextBox(proc);
@@ -338,7 +369,7 @@ static CONST_DATA struct ProcCmd sProc_Talk[] = {
     PROC_END
 };
 
-void Gambler_Says(int message, struct Text * lines, ProcPtr parent)
+void Gambler_Says(int message, struct Text * lines, bool isSmall, ProcPtr parent)
 {
     struct TalkProc * proc = Proc_StartBlocking(sProc_Talk, parent);
 
@@ -346,4 +377,5 @@ void Gambler_Says(int message, struct Text * lines, ProcPtr parent)
     proc->at = gOurText[message - MSG_FIRST];
     proc->lines = lines;
     proc->overMap = lines == NULL;
+    proc->isSmall = isSmall;
 }

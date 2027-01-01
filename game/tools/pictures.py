@@ -11,8 +11,9 @@ A set with more than 15 colors is a scene, 240 by 160: a picture behind everythi
 it moves. It is called gScene_ and the name of the file. A row that is only "=" is the one of the first frame.
 
 A face has a picture of its name, and two more that end in _TALKS and _BLINKS. Where those belong is in NAME_MOUTH_LEFT,
-_MOUTH_TOP, _EYES_LEFT and _EYES_TOP, in tiles, and each is 4 by 2 tiles. If there is a portrait called like the file
-among those that aren't ours (portraits.py), it takes the place of the face, and the rest of the file gets its colors.
+_MOUTH_TOP, _EYES_LEFT and _EYES_TOP, in tiles, and each is 4 by 2 tiles. _SMALL is made of it, 32 by 32 dots.
+If there is a portrait called like the file among those that aren't ours (portraits.py), it takes the place of the face,
+and the rest of the file gets its colors.
 """
 
 from pathlib import Path
@@ -84,6 +85,21 @@ def portrait(found: Set, name: str, sheet: Path | None) -> portraits.Portrait:
     found.colors.clear()
     found.colors.update(theirs.colors)
     return theirs
+
+
+def small(face: portraits.Portrait) -> portraits.Rows:
+    """The artist's own small face, or else a close-up between eyes and mouth, in a frame of the darkest color"""
+    if face.small:
+        return face.small
+    wide, high = portraits.SMALL
+    left = min(face.eyes.left * 8, portraits.FACE[0] - wide)
+    top = max((face.eyes.top + face.mouth.top) * 4 + portraits.PART[1] // 2 - high // 2, 0)
+    rows = portraits.cut(face.face, (left, top), portraits.SMALL)
+    dark = min(face.colors, key=lambda i: portraits.distance(face.colors[i], 0))
+    return [
+        [dark if x in (0, wide - 1) or y in (0, high - 1) else dot for x, dot in enumerate(row)]
+        for y, row in enumerate(rows)
+    ]
 
 
 def tiles(rows: list[list[int]]) -> list[int]:
@@ -167,6 +183,7 @@ def code(paths: list[Path], art: Path | None = None) -> tuple[str, str]:
         for name in [name for name in found.pictures if f"{name}_TALKS" in found.pictures]:
             face = portrait(found, name, sheet if sheet and sheet.exists() else None)
             found.pictures.update({name: face.face, f"{name}_TALKS": face.mouth.rows, f"{name}_BLINKS": face.eyes.rows})
+            found.pictures[f"{name}_SMALL"] = small(face)
             for part, at in (("MOUTH", face.mouth), ("EYES", face.eyes)):
                 header += [f"#define {name}_{part}_LEFT {at.left}", f"#define {name}_{part}_TOP {at.top}"]
         if found.colors:

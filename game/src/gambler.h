@@ -40,7 +40,6 @@ enum
     AT_QUARTERS,
 };
 
-#define LESSONS_A_TURN 2
 #define LESSONS_A_PAGE 2
 
 /* Says the first lesson that is due here, if there is one, and proc waits. TRUE if he does. lines as in Gambler_Says */
@@ -73,11 +72,11 @@ struct GamblerSeen
 
 extern struct GamblerSeen gGamblerSeen;
 
-/* He says this, box by box, and parent waits. lines: two texts of 27 tiles to write in, or NULL over the map. There his
-   face is on the side with fewer fighters. */
-void Gambler_Says(int message, struct Text * lines, ProcPtr parent);
+/* He says this, box by box, and parent waits. lines: two texts of 27 tiles to write in, or NULL over the map. isSmall: a
+   small face on the corner of his box, on the side with fewer fighters */
+void Gambler_Says(int message, struct Text * lines, bool isSmall, ProcPtr parent);
 
-/* His face alone, as long as parent is there */
+/* His large face alone, as long as parent is there */
 ProcPtr Gambler_ShowFace(ProcPtr parent);
 
 #endif

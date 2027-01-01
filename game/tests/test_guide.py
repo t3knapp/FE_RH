@@ -72,12 +72,12 @@ class GuideWords(unittest.TestCase):
         assert found, f"the guide has no {rule}"
         return " ".join(found[1].split())
 
-    def test_b160_bracing_has_the_name_of_its_command(self) -> None:
+    def test_b161_bracing_has_the_name_of_its_command(self) -> None:
         for rule in ("RULE_BRACE_ABOUT", "RULE_SAND_1_ABOUT"):
             self.assertIn("Brace", self.about(rule))
             self.assertNotIn("Wait", self.about(rule))
 
-    def test_b160_what_a_full_case_adds(self) -> None:
+    def test_b161_what_a_full_case_adds(self) -> None:
         about = self.about("RULE_BOSSES_1_ABOUT")
         self.assertIn(f"{constant('GRIP_FIRST')} more damage", about)
         self.assertIn(f"{constant('GRIP_LATER')} from circuit 2 on", about)
