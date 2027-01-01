@@ -125,9 +125,8 @@ class OnTheSand(Loot):
         self.put(IRON_LANCE, (4, 6))
         self.game.walk("kesh", 4, 6)
         self.game.choose("Take")
-        self.assertIn("Take", self.game.menu())
-        self.game.screenshot("loot_full_hands")
-        self.game.press("B", 10)
+        self.assertEqual(len(self.game.menu()), 5, "what they could leave for it")
+        self.game.press("B", 30)
         self.game.choose("Wait")
         self.assertEqual(len(self.sand()), 1)
 
@@ -470,6 +469,113 @@ class Saved(Loot):
         return {look & 0x3FF for y, _, look in found if y & 0x300 != 0x200 and y & 0xFF < 160}
 
 
+class Swapping(Loot):
+    """Take with full hands: B156."""
+
+    def carrying(self, who: str, *items: tuple[int, int]) -> None:
+        held = b"".join(bytes(thing) for thing in items)
+        self.game.write(self.game.unit_address(who) + 30, held.ljust(10, b"\0"))
+
+    def leave(self, row: int) -> None:
+        """Choose Take, and then that row of the list."""
+        self.game.choose("Take")
+        self.assertNotIn("Take", self.game.menu(), "the list is open")
+        for _ in range(row):
+            self.game.press("D", 8)
+        self.game.press("A", 30)
+
+    def ready(self, *items: tuple[int, int]) -> None:
+        self.only("lord", "kesh", "captain", "rival")
+        self.hold("rival")
+        self.carrying("kesh", *items)
+
+    def test_b156_the_one_picked_trades_places_with_the_one_on_the_sand(self) -> None:
+        for row, stays in ((0, (STEEL_AXE, 7)), (1, (STEEL_SWORD, 20))):
+            with self.subTest(row=row):
+                self.setUp()
+                self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7))
+                self.put(IRON_LANCE, (4, 6), uses=9)
+                self.game.walk("kesh", 4, 6)
+                self.leave(row)
+                left = ((STEEL_SWORD, 20), (STEEL_AXE, 7))[row]
+                self.assertEqual(self.game.unit("kesh").items, [stays, (IRON_LANCE, 9)])
+                self.assertEqual([thing[:3] for thing in self.sand()], [(*left, (4, 6))])
+
+    def test_b156_they_can_still_attack_with_it(self) -> None:
+        self.ready((STEEL_AXE, 20), (STEEL_AXE, 19))
+        self.game.stand("rival", (5, 5))
+        self.put(STEEL_SWORD, (4, 5))
+        self.game.walk("kesh", 4, 5)
+        self.leave(0)
+        self.assertIn("Attack", self.game.menu())
+
+    def test_b156_b_changes_nothing(self) -> None:
+        self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7))
+        self.put(IRON_LANCE, (4, 6))
+        before = self.sand()
+        self.game.walk("kesh", 4, 6)
+        self.game.choose("Take")
+        self.game.screenshot("swap_list")
+        self.game.press("B", 30)
+        self.assertIn("Take", self.game.menu())
+        self.assertEqual(self.game.unit("kesh").items, [(STEEL_SWORD, 20), (STEEL_AXE, 7)])
+        self.assertEqual(self.sand(), before)
+        self.game.press("B", 60)
+        self.game.walk("kesh", 4, 5)  # the step back is still free
+
+    def test_b156_a_free_hand_is_never_asked(self) -> None:
+        self.ready((STEEL_SWORD, 20), (VULNERARY, 3))
+        self.put(IRON_LANCE, (4, 6))
+        self.game.walk("kesh", 4, 6)
+        self.game.choose("Take")
+        self.assertEqual(len(self.game.unit("kesh").items), 3)
+        self.assertEqual(self.sand(), [])
+
+    def test_b156_an_item_trades_places_with_an_item_only(self) -> None:
+        self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7), (VULNERARY, 2))
+        self.put(item("FIREBOMB"), (4, 6), uses=1, kind=GIFT)
+        self.game.walk("kesh", 4, 6)
+        self.game.choose("Take")
+        self.assertEqual(len(self.game.menu()), 1, "no weapon is in the list")
+        self.game.screenshot("swap_potion")
+        self.game.press("A", 30)
+        self.assertEqual(self.game.unit("kesh").items, [(STEEL_SWORD, 20), (STEEL_AXE, 7), (item("FIREBOMB"), 1)])
+        self.assertEqual([thing[:3] for thing in self.sand()], [(VULNERARY, 2, (4, 6))])
+
+    def test_b156_waiting_there_leaves_it_and_it_is_back_after_the_bout(self) -> None:
+        self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7))
+        self.put(IRON_LANCE, (4, 6), uses=9)
+        self.game.walk("kesh", 4, 6)
+        self.leave(0)
+        self.game.choose("Wait")
+        self.game.settle()
+        self.assertEqual([thing[0] for thing in self.sand()], [STEEL_SWORD])
+        self.tell("bout_end")
+        self.assertEqual(self.sand(), [])
+        self.assertEqual(self.game.unit("kesh").items, [(STEEL_AXE, 7), (IRON_LANCE, 9), (STEEL_SWORD, 20)])
+
+    def test_b156_nothing_is_lost_if_more_comes_back_than_they_can_hold(self) -> None:
+        full = (STEEL_SWORD, 20), (STEEL_AXE, 7), (VULNERARY, 2), (item("BIG_BELT"), 1), (STEEL_AXE, 6)
+        self.ready(*full)
+        self.put(IRON_LANCE, (4, 6), uses=9)
+        self.game.walk("kesh", 4, 6)
+        self.leave(0)
+        self.tell("bout_end")
+        self.assertEqual(len(self.game.unit("kesh").items), 5)
+        self.assertEqual([thing[:2] for thing in self.sand()], [(STEEL_SWORD, 20)], "it waits for the rack")
+        self.tell("bout_won")
+        rack = self.game.read(self.game.place("gRun"), 256)
+        self.assertIn(bytes([STEEL_SWORD, 20]), rack)
+
+    def test_b156_a_rival_without_a_weapon_leaves_ours(self) -> None:
+        self.ready((STEEL_SWORD, 20), (STEEL_SWORD, 7))
+        self.put(IRON_LANCE, (4, 6))
+        self.game.walk("kesh", 4, 6)
+        self.leave(0)
+        owner = self.game.read(self.game.place("gSand") + 13 * 8 + 5, 1)[0]
+        self.assertEqual(owner, self.game.unit("kesh").slot, "ours, which rivals leave alone")
+
+
 class Hands(Loot):
     def carrying(self, who: str, items: bytes) -> None:
         self.game.write(self.game.unit_address(who) + 30, items.ljust(10, b"\0"))
@@ -480,9 +586,8 @@ class Hands(Loot):
         self.put(IRON_LANCE, (4, 6))
         self.game.walk("kesh", 4, 6)
         self.game.choose("Take")
-        self.assertIn("Take", self.game.menu(), "it can't be chosen")
-        self.game.screenshot("fixes2_two_weapons")
-        self.game.press("B", 10)
+        self.assertEqual(len(self.game.menu()), 2, "it asks for one of the two")
+        self.game.press("B", 30)
         self.game.choose("Wait")
         self.game.settle()
         self.assertEqual((len(self.sand()), len(self.game.unit("kesh").items)), (1, 2))

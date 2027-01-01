@@ -2,6 +2,13 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2026-12-31 - Full hands can swap with the sand
+
+- **Decided:** with full hands, Take opens a list of what you carry, and the one you pick trades places with the one on the sand. For weapons and for potions (B156)
+- **Why:** Take only said "Your hands are full", so a better weapon on the sand was out of reach
+- **How:** what you put down is marked as put down. So it comes back after a win, and a Thief can't put their own weapon down and pick it up for the bonus every turn
+- **Rejected:** weapons only, since full hands would then mean two things
+
 ## 2026-12-31 - Small faces are close-ups of the large ones
 
 - **Decided:** close-ups for everyone in the health box and wherever else the game shows a small face (B155)
