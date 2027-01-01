@@ -1,4 +1,5 @@
 # rivals.c
 moment errand  # struct Errand: is there somewhere they want to go? src/fight.h
+moment rival_begins  # struct Begins: they are about to choose, src/fight.h
 moment rival_stays  # struct Stays: they are where they want to be, src/fight.h
 wrap AiDecideMain Rivals_Decide

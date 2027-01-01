@@ -164,10 +164,17 @@ struct Stays
 {
     struct Unit * unit;
     u8 moved; /* set it if they are somewhere else now. Then they look around once more */
-    u8 takes; /* set it if they will pick up what lies there. Then acted is told, and they go on after it */
 };
 
-/* What such a rival's turn is for the game: an action that is nothing in itself. */
+/* moment rival_begins: a rival is about to choose. Set takes if they want what lies under them: they pick it up as acted is
+   told, and then choose. */
+struct Begins
+{
+    struct Unit * unit;
+    u8 takes;
+};
+
+/* What the pickup is for the game: an action that is nothing in itself. It skips whoever goes nowhere and does nothing. */
 #define AI_TAKES AI_ACTION_REFRESH
 
 /* Whether a rival can end a move there. Only while listening to errand. */

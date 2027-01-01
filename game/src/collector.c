@@ -317,12 +317,12 @@ void Collector_Wants(struct Errand * errand)
 }
 
 /* One lay under them as their go began */
-void Collector_SeesStay(struct Stays * stays)
+void Collector_SeesBegin(struct Begins * begins)
 {
-    struct OnSand * thing = Sand_At(stays->unit->xPos, stays->unit->yPos);
+    struct OnSand * thing = Sand_At(begins->unit->xPos, begins->unit->yPos);
 
-    if (stays->unit == Collector_Here() && FreeCase() != NULL && thing != NULL && IsForShow(thing->item))
-        stays->takes = TRUE;
+    if (begins->unit == Collector_Here() && FreeCase() != NULL && thing != NULL && IsForShow(thing->item))
+        begins->takes = TRUE;
 }
 
 /* Theirs goes into a case. While they stand, one of ours with full hands throws it out of the arena, so that getting

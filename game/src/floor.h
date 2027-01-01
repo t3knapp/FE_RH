@@ -82,6 +82,7 @@ void Trap_Remove(int x, int y);
    used up so many steps, or none at all if steps is GOES_ANEW. */
 #define GOES_ANEW (-1)
 void Rival_GoesAgain(int steps);
+bool Rival_IsToGoOn(void); /* somebody has said so already, of the rival who has just acted */
 void Rival_Spends(int steps); /* the rival who acts now has used up so many, and goes on by themselves */
 int Rival_StepsLeft(struct Unit * unit);
 

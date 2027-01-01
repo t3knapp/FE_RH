@@ -334,12 +334,12 @@ static bool Tempts(struct Unit * rival, struct OnSand * thing)
 }
 
 /* It lay under them as their go began */
-void Sand_SeesStay(struct Stays * stays)
+void Sand_SeesBegin(struct Begins * begins)
 {
-    struct OnSand * thing = Sand_At(stays->unit->xPos, stays->unit->yPos);
+    struct OnSand * thing = Sand_At(begins->unit->xPos, begins->unit->yPos);
 
-    if (thing != NULL && !Is_Risen(stays->unit) && Tempts(stays->unit, thing))
-        stays->takes = TRUE;
+    if (thing != NULL && !Is_Risen(begins->unit) && Tempts(begins->unit, thing))
+        begins->takes = TRUE;
 }
 
 static void PickUp(ProcPtr proc)

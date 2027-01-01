@@ -200,8 +200,8 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
 
     if (harm != 0)
     {
-        if (harm >= rival->curHP && !(isNoble && fell >= FAIR_CHANCE))
-            return 0;
+        if (harm >= rival->curHP)
+            return isNoble && fell >= FAIR_CHANCE ? worth : 0;
 
         worth -= harm * HURT_PERCENT;
 
@@ -722,6 +722,16 @@ static bool MindsTheFloor(void)
     return danger <= (acts && gAiDecision.actionId != AI_ACTION_NONE ? WorstDanger(gActiveUnit) : SafestDanger(gActiveUnit));
 }
 
+static bool TakesWhatIsThere(void)
+{
+    struct Begins begins;
+
+    begins.unit = gActiveUnit;
+    begins.takes = FALSE;
+    Tell_rival_begins(&begins);
+    return begins.takes && !Fighter_Of(gActiveUnit)->solid;
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
@@ -746,6 +756,12 @@ void Rivals_Decide(void)
         LookAround(&plan);
     else
         PickNext(&plan);
+
+    if (TakesWhatIsThere())
+    {
+        AiSetDecision(gActiveUnit->xPos, gActiveUnit->yPos, AI_TAKES, gActiveUnitId, 0, 0, 0);
+        return;
+    }
 
     if (plan.target != 0)
     {
@@ -776,14 +792,7 @@ void Rivals_Decide(void)
 
         stays.unit = gActiveUnit;
         stays.moved = FALSE;
-        stays.takes = FALSE;
         Tell_rival_stays(&stays);
-
-        if (stays.takes && !Fighter_Of(gActiveUnit)->solid)
-        {
-            AiSetDecision(plan.x, plan.y, AI_TAKES, gActiveUnitId, 0, 0, 0);
-            return;
-        }
 
         if (!stays.moved)
             break;

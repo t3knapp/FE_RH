@@ -8,7 +8,7 @@ listen bout_end Sand_BoutEnds 20 # before anyone writes down what our people car
 listen bout_won Sand_BoutWon
 listen fall Sand_SeesFall 60
 listen acted Sand_SeesMoveEnd
-listen rival_stays Sand_SeesStay
+listen rival_begins Sand_SeesBegin
 listen errand Sand_TemptsRival 60
 listen map_starts Sand_MapStarts
 wrap PutUnitSpritesOam Sand_Show
