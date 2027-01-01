@@ -138,6 +138,19 @@ class Twice(Stage):
         x, y = self.game.unit("favorite").at
         self.assertGreater(13 - x + y - 1, 6, "further than one walk goes")
 
+    def test_b165_picking_something_up_first_costs_neither_walk(self) -> None:
+        self.begin("lord", "favorite")
+        self.game.stand("lord", (1, 8))
+        self.game.stand("favorite", (13, 1))
+        self.free("favorite")
+        self.theirs = 4
+        lance, gift = constant("ITEM_LANCE_IRON"), 1
+        self.game.write(self.game.place("gSand"), bytes([lance, 10, 13, 1, gift, 0]))
+        self.game.end_turn()
+        self.assertIn((lance, 10), self.game.unit("favorite").items)
+        x, y = self.game.unit("favorite").at
+        self.assertGreater(13 - x + y - 1, 6, "further than one walk goes")
+
     def test_b77_a_down_while_the_name_is_lit_cancels_it(self) -> None:
         self.begin("lord", "orsa", "favorite", "rival")
         self.game.stand("lord", (1, 8))

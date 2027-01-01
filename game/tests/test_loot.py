@@ -313,6 +313,17 @@ class Gifts(Loot):
         self.assertEqual(self.sand(), [])
         self.assertNotEqual(self.game.unit("rival").at, (13, 1))
 
+    def test_b165_and_strikes_with_it_if_someone_is_in_reach(self) -> None:
+        self.only("lord", "rival")
+        self.game.stand("lord", (5, 4))
+        self.game.set("lord", speed=0, max_health=60, health=60)
+        self.game.stand("rival", (9, 4))
+        self.game.set_state("rival", "disarmed")
+        self.put(IRON_LANCE, (9, 4), 10)
+        self.game.pass_turn("hit", "miss")
+        self.assertEqual((self.game.state("rival", "disarmed"), self.sand()), (0, []))
+        self.assertLess(self.game.unit("lord").health, 60)
+
     def test_b8_and_drops_it_again_when_they_fall(self) -> None:
         self.only("lord", "rival", "captain")
         self.game.write(self.game.unit_address("rival") + 30, bytes([IRON_LANCE, 9, 0x17, 10]))
