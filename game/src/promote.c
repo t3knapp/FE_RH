@@ -394,7 +394,7 @@ static CONST_DATA struct Page sPagePick[] = {
         .beside = Pick_Beside, .pick = Pick_Picks, .back = Pick_Back, .lessons = AT_CLASS,
     },
     [DUE_SECOND] = PICK_PAGE(MSG_PICK_SECOND_TITLE, AT_SECOND_CLASS),
-    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE, AT_LEGEND),
+    [DUE_LEGEND] = PICK_PAGE(MSG_PICK_LEGEND_TITLE, AT_NOTHING),
 };
 
 static CONST_DATA struct Page sPageForm[] = {
@@ -486,6 +486,7 @@ static CONST_DATA struct Page sPageLegend = {
     .pick = Legend_Picks,
     .back = Legend_Back,
     .isOver = Legend_IsMade,
+    .lessons = AT_LEGEND,
 };
 
 /* ---------------------------------------------------------------- old and new, side by side */

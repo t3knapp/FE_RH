@@ -209,7 +209,7 @@ class Thieves(BuildTest):
         fight.choose("Take")
         self.assertIn("Attack", fight.menu())
 
-    def test_b156_a_weapon_that_we_put_down_is_not_found(self) -> None:
+    def test_b167_a_weapon_that_we_put_down_is_not_found(self) -> None:
         fight = self.duel()
         fight.past("THIEF")
         fight.becomes("wick", "lark")

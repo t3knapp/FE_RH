@@ -470,7 +470,7 @@ class Saved(Loot):
 
 
 class Swapping(Loot):
-    """Take with full hands: B156."""
+    """Take with full hands: B167."""
 
     def carrying(self, who: str, *items: tuple[int, int]) -> None:
         held = b"".join(bytes(thing) for thing in items)
@@ -489,7 +489,7 @@ class Swapping(Loot):
         self.hold("rival")
         self.carrying("kesh", *items)
 
-    def test_b156_the_one_picked_trades_places_with_the_one_on_the_sand(self) -> None:
+    def test_b167_the_one_picked_trades_places_with_the_one_on_the_sand(self) -> None:
         for row, stays in ((0, (STEEL_AXE, 7)), (1, (STEEL_SWORD, 20))):
             with self.subTest(row=row):
                 self.setUp()
@@ -501,7 +501,7 @@ class Swapping(Loot):
                 self.assertEqual(self.game.unit("kesh").items, [stays, (IRON_LANCE, 9)])
                 self.assertEqual([thing[:3] for thing in self.sand()], [(*left, (4, 6))])
 
-    def test_b156_they_can_still_attack_with_it(self) -> None:
+    def test_b167_they_can_still_attack_with_it(self) -> None:
         self.ready((STEEL_AXE, 20), (STEEL_AXE, 19))
         self.game.stand("rival", (5, 5))
         self.put(STEEL_SWORD, (4, 5))
@@ -509,7 +509,7 @@ class Swapping(Loot):
         self.leave(0)
         self.assertIn("Attack", self.game.menu())
 
-    def test_b156_b_changes_nothing(self) -> None:
+    def test_b167_b_changes_nothing(self) -> None:
         self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7))
         self.put(IRON_LANCE, (4, 6))
         before = self.sand()
@@ -527,7 +527,7 @@ class Swapping(Loot):
             self.game.press("B", 60)
         self.game.walk("kesh", 4, 5)  # the step back is still free
 
-    def test_b156_a_free_hand_is_never_asked(self) -> None:
+    def test_b167_a_free_hand_is_never_asked(self) -> None:
         self.ready((STEEL_SWORD, 20), (VULNERARY, 3))
         self.put(IRON_LANCE, (4, 6))
         self.game.walk("kesh", 4, 6)
@@ -535,7 +535,7 @@ class Swapping(Loot):
         self.assertEqual(len(self.game.unit("kesh").items), 3)
         self.assertEqual(self.sand(), [])
 
-    def test_b156_an_item_trades_places_with_an_item_only(self) -> None:
+    def test_b167_an_item_trades_places_with_an_item_only(self) -> None:
         self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7), (VULNERARY, 2))
         self.put(item("FIREBOMB"), (4, 6), uses=1, kind=GIFT)
         self.game.walk("kesh", 4, 6)
@@ -546,7 +546,7 @@ class Swapping(Loot):
         self.assertEqual(self.game.unit("kesh").items, [(STEEL_SWORD, 20), (STEEL_AXE, 7), (item("FIREBOMB"), 1)])
         self.assertEqual([thing[:3] for thing in self.sand()], [(VULNERARY, 2, (4, 6))])
 
-    def test_b156_waiting_there_leaves_it_and_it_is_back_after_the_bout(self) -> None:
+    def test_b167_waiting_there_leaves_it_and_it_is_back_after_the_bout(self) -> None:
         self.ready((STEEL_SWORD, 20), (STEEL_AXE, 7))
         self.put(IRON_LANCE, (4, 6), uses=9)
         self.game.walk("kesh", 4, 6)
@@ -558,7 +558,7 @@ class Swapping(Loot):
         self.assertEqual(self.sand(), [])
         self.assertEqual(self.game.unit("kesh").items, [(STEEL_AXE, 7), (IRON_LANCE, 9), (STEEL_SWORD, 20)])
 
-    def test_b156_nothing_is_lost_if_more_comes_back_than_they_can_hold(self) -> None:
+    def test_b167_nothing_is_lost_if_more_comes_back_than_they_can_hold(self) -> None:
         full = (STEEL_SWORD, 20), (STEEL_AXE, 7), (VULNERARY, 2), (item("BIG_BELT"), 1), (STEEL_AXE, 6)
         self.ready(*full)
         self.put(IRON_LANCE, (4, 6), uses=9)
@@ -571,7 +571,7 @@ class Swapping(Loot):
         rack = self.game.read(self.game.place("gRun"), 256)
         self.assertIn(bytes([STEEL_SWORD, 20]), rack)
 
-    def test_b156_a_rival_without_a_weapon_leaves_ours(self) -> None:
+    def test_b167_a_rival_without_a_weapon_leaves_ours(self) -> None:
         """They would take the same lance if it were a rival's."""
         for ours in (True, False):
             with self.subTest(ours=ours):

@@ -1,6 +1,6 @@
 # 2026-12-31: Swap with the sand
 
-From the notes on playing version 1.1: an option to drop a weapon for one on the ground (B156).
+From the notes on playing version 1.1: an option to drop a weapon for one on the ground (B167).
 
 ## What happened
 

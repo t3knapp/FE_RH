@@ -154,7 +154,7 @@ class Greed(Hall):
         self.assertEqual(len(self.game.unit("collector").items), 3, "not in their own hands")
         self.game.screenshot("collector_on_show")
 
-    def test_b156_what_we_put_down_can_end_up_on_show(self) -> None:
+    def test_b167_what_we_put_down_can_end_up_on_show(self) -> None:
         self.alone()
         self.no_more_rain()
         self.game.write(self.game.unit_address("lord") + 30, TWO)
@@ -476,7 +476,7 @@ class Keep(Hall):
         self.game.choose("Wait")
         self.game.settle()
 
-    def test_b156_their_own_is_back_and_the_crowds_is_not(self) -> None:
+    def test_b167_their_own_is_back_and_the_crowds_is_not(self) -> None:
         self.ready()
         self.game.write(self.game.unit_address("kesh") + 30, TWO)
         self.swap("kesh", STEEL_AXE, (4, 6), 0)
@@ -485,7 +485,7 @@ class Keep(Hall):
         self.game.settle()
         self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE, STEEL_SWORD])
 
-    def test_b156_their_own_is_back_whichever_they_used_last(self) -> None:
+    def test_b167_their_own_is_back_whichever_they_used_last(self) -> None:
         """What someone attacks with moves to the front."""
         for swords in ((19, 15), (15, 19)):
             with self.subTest(swords=swords):
@@ -507,7 +507,7 @@ class Keep(Hall):
                 self.game.settle()
                 self.assertEqual(self.items("kesh"), [STEEL_SWORD, IRON_LANCE, STEEL_SWORD])
 
-    def test_b156_the_crowds_stays_the_crowds_when_it_is_put_down(self) -> None:
+    def test_b167_the_crowds_stays_the_crowds_when_it_is_put_down(self) -> None:
         """Whoever took it, or a friend they gave it to."""
         for friend in (False, True):
             with self.subTest(friend=friend):

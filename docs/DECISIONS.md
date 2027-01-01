@@ -2,9 +2,17 @@
 
 <!-- Significant decisions only. Newest on top. -->
 
+## 2027-01-01 - One lesson at a time, at its moment
+
+- **Decided:** in a bout the gambler gives one lesson as the turn begins and one later in it, never two in a row. Only what the arena holds may follow the goal (B114, B156 to B161)
+- **Why:** version 1.1 was played, and lessons came at odd times. The goal and the roar used up turn 1, so the rest waited and came at some unrelated moment
+- **How:** each lesson has its own moment, and danger goes first. The first turn's later place is kept for bracing. His face is small over the map. A new lesson explains the Collector's full cases
+- **Price:** moments that pass quickly, such as a gift in the air, are missed more often and come in a later bout
+- **Rejected:** more lessons a turn, which is the pile again; saying a lesson late rather than waiting for its next moment
+
 ## 2026-12-31 - Full hands can swap with the sand
 
-- **Decided:** with full hands, Take opens a list of what you carry, and the one you pick trades places with the one on the sand. For weapons and for potions (B156)
+- **Decided:** with full hands, Take opens a list of what you carry, and the one you pick trades places with the one on the sand. For weapons and for potions (B167)
 - **Why:** Take only said "Your hands are full", so a better weapon on the sand was out of reach
 - **How:** what you put down is marked as put down. So it comes back after a win, and a Thief can't put their own weapon down and pick it up for the bonus every turn
 - **Rejected:** weapons only, since full hands would then mean two things
