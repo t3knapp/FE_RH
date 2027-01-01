@@ -315,11 +315,11 @@ class Gifts(Loot):
 
     def test_b165_and_strikes_with_it_if_someone_is_in_reach(self) -> None:
         self.only("lord", "rival")
-        self.game.stand("lord", (5, 4))
+        self.game.stand("lord", (1, 8))
         self.game.set("lord", speed=0, max_health=60, health=60)
-        self.game.stand("rival", (9, 4))
+        self.game.stand("rival", (4, 8))
         self.game.set_state("rival", "disarmed")
-        self.put(IRON_LANCE, (9, 4), 10)
+        self.put(IRON_LANCE, (4, 8), 10)
         self.game.pass_turn("hit", "miss")
         self.assertEqual((self.game.state("rival", "disarmed"), self.sand()), (0, []))
         self.assertLess(self.game.unit("lord").health, 60)

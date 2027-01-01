@@ -144,7 +144,7 @@ class Twice(Stage):
         self.game.stand("favorite", (13, 1))
         self.free("favorite")
         self.theirs = 4
-        lance, gift = constant("ITEM_LANCE_IRON"), 1
+        lance, gift = 0x14, 1
         self.game.write(self.game.place("gSand"), bytes([lance, 10, 13, 1, gift, 0]))
         self.game.end_turn()
         self.assertIn((lance, 10), self.game.unit("favorite").items)
