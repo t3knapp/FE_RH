@@ -28,8 +28,10 @@ from saving import (
     in_save,
 )
 from test_classes import job
+from test_collector import Hall
 from test_crowd import BLUE
 from test_hall import VESPER, HallRoad
+from test_levels import Growing
 from test_loot import FALLEN, GIFT, STEEL_AXE, STEEL_SWORD, Loot
 
 from game import TITLE, Game, constant, names, symbol
@@ -39,6 +41,7 @@ PAGE = HERE.parent / "docs/arena/TUTORIAL.md"
 NOT_WITH_THE_BAR = {
     *("ROAR", "THUMB", "SINKS", "CRITICALS", "SURE_CRIT", "ENCORE", "GIFT", "MEDICINE", "CAPTAIN", "REST", "SHOP"),
 }
+SPOKEN = tuple(name for name in LESSONS if name != "SINKS")  # which is a part of ROAR now
 FIRST_WORDS = "First time on the sand?"
 OPTIONS_ROW = 13  # the last row in Options
 
@@ -54,6 +57,7 @@ def said(game: Game) -> str:
 
 
 HIS_COLORS = 7
+SMALL = 4 * 4 + 1  # tiles of his face over the map, with the sign that there is more
 
 
 def is_waiting(game: Game) -> bool:
@@ -91,10 +95,15 @@ def his_own(game: Game) -> None:
     """Nobody else's picture lies where his is, or one of them would be drawn with the other's"""
     his = set().union(*(tiles for colors, tiles in figures(game) if colors == HIS_COLORS))
     shared = {tile for colors, tiles in figures(game) if colors != HIS_COLORS for tile in tiles & his}
-    assert len(his) > 100, "his face isn't there"
+    assert his, "his face isn't there"
     if shared:
         game.screenshot("gambler_shares")
         raise AssertionError(f"someone else is drawn from his tiles {[hex(tile) for tile in sorted(shared)]}")
+
+
+def his_tiles(game: Game) -> int:
+    """How much of the screen he takes"""
+    return len(set().union(*(tiles for colors, tiles in figures(game) if colors == HIS_COLORS)))
 
 
 def listen(game: Game, name: str = "") -> int:
@@ -313,6 +322,7 @@ class Sand(Loot, HeTeaches):
         self.game.wait(110)
         self.game.screenshot(f"gambler_{name.lower()}")
         self.assertNotEqual(self.finger(), "none", "the roar is covered")
+        self.assertLessEqual(his_tiles(self.game), SMALL, "he covers the arena")
         listen(self.game, name)
         self.assertIn(name, self.game.known().lessons)
         self.assertTrue(self.game.is_our_turn())
@@ -326,33 +336,54 @@ class Sand(Loot, HeTeaches):
 
 
 class FirstTurns(Sand):
-    def test_b114_two_a_turn_and_the_rest_later(self) -> None:
+    def test_b114_one_as_the_turn_begins_and_one_later(self) -> None:
         self.nobody_near()
-        teach(self.game, *LESSONS)
+        teach(self.game, "GOAL", "ROAR", "THUMB", "ON_SAND", "BRACE")
+        self.put(STEEL_AXE, (8, 8))
         self.nudge()
-        self.assertEqual(hear_all(self.game), ["GOAL", "ROAR"])
+        self.assertEqual(hear_all(self.game), ["GOAL"])
         self.nudge()
-        self.assertEqual(hear_all(self.game), [])
-        self.game.act("kesh", (2, 6))
-        self.assertEqual(hear_all(self.game), [])
+        self.assertEqual(hear_all(self.game), [], "nobody has gone anywhere")
+        self.game.walk("kesh", 2, 6)
+        listen(self.game, "BRACE")
+        self.game.wait(40)
+        self.game.choose("Wait")
+        self.game.settle()
+        self.assertEqual(hear_all(self.game), [], "that was the second")
         self.end()
-        hear(self.game, "SINKS", frames=1600)
-        heard = hear_all(self.game)
-        self.assertLessEqual(len(heard), 2)
+        hear(self.game, "ROAR", frames=1600)
+        self.assertEqual(hear_all(self.game), ["ROAR"])
+        self.game.act("kesh", (2, 7))
+        self.assertEqual(hear_all(self.game), ["ON_SAND"])
 
-    def test_b114_those_marked_always_come_on_top(self) -> None:
+    def test_b114_what_the_arena_holds_may_follow_the_goal(self) -> None:
         self.nobody_near()
-        teach(self.game, "GOAL", "ROAR", "THUMB")
+        teach(self.game, "GOAL", "PILLAR", "ON_SAND")
+        self.put(STEEL_AXE, (8, 8))
+        self.nudge()
+        self.assertEqual(hear_all(self.game), ["GOAL", "PILLAR"])
+
+    def test_b155_danger_comes_before_what_is_new_and_tips(self) -> None:
+        self.nobody_near()
+        teach(self.game, "THUMB", "ON_SAND", "MEDICINE")
+        self.put(STEEL_AXE, (8, 8))
+        self.game.write(self.game.unit_address("orsa") + 32, bytes([constant("ITEM_VULNERARY"), 3]))
         self.game.set("orsa", health=1)
         self.nudge()
-        self.assertEqual(hear_all(self.game), ["GOAL", "ROAR", "THUMB"])
+        self.assertEqual(hear_all(self.game), ["THUMB"])
+        self.game.act("kesh", (2, 6))
+        self.assertEqual(hear_all(self.game), ["ON_SAND"])
 
-    def test_b114_two_a_turn_also_after_switching_off(self) -> None:
+    def test_b114_no_more_either_after_switching_off(self) -> None:
         self.nobody_near()
-        teach(self.game, *LESSONS)
+        teach(self.game, "GOAL", "THUMB", "ON_SAND")
+        self.put(STEEL_AXE, (8, 8))
+        self.game.set("orsa", health=1)
         self.nudge()
-        self.assertEqual(hear_all(self.game), ["GOAL", "ROAR"])
+        self.assertEqual(hear_all(self.game), ["GOAL"])
         self.game.act("kesh", (2, 6))  # which saves
+        self.assertEqual(hear_all(self.game), ["THUMB"])
+        self.game.act("wick", (2, 8))
         self.game.settle()
         self.game.power_cycle()
         self.game.leave_title()
@@ -364,10 +395,10 @@ class FirstTurns(Sand):
 
     def test_b115_what_has_passed_is_dropped_and_not_given(self) -> None:
         self.nobody_near()
-        teach(self.game, "GOAL", "ROAR", "OFF_BALANCE")
+        teach(self.game, "GOAL", "OFF_BALANCE")
         self.game.set_state("rival", "offBalance")
         self.nudge()
-        self.assertEqual(hear_all(self.game), ["GOAL", "ROAR"])
+        self.assertEqual(hear_all(self.game), ["GOAL"])
         self.game.set_state("rival", "offBalance", 0)
         self.end()
         self.assertEqual(hear(self.game, frames=1600), "")
@@ -407,24 +438,37 @@ class FirstTurns(Sand):
 
     def test_b118_start_ends_him_on_the_sand_too(self) -> None:
         self.nobody_near()
-        teach(self.game, "ROAR")
+        teach(self.game, "GOAL")
         self.nudge()
-        hear(self.game, "ROAR")
+        hear(self.game, "GOAL")
         self.game.wait(12)
         self.game.press("S", 10)
         self.assertEqual(said(self.game), "")
-        self.assertIn("ROAR", self.game.known().lessons)
+        self.assertIn("GOAL", self.game.known().lessons)
         self.assertTrue(self.game.is_our_turn())
         self.assertEqual(self.game.find_proc("gProcScr_Minimap"), 0)
 
 
 class OnTheSand(Sand):
-    def test_b113_the_roar_sinks(self) -> None:
+    def test_b156_the_roar_on_turn_2_when_it_first_drops(self) -> None:
         self.nobody_near()
-        self.silent("SINKS")
+        self.silent("ROAR")
         self.end()
-        hear(self.game, "SINKS", frames=1600)
+        hear(self.game, "ROAR", frames=1600)
         self.assertEqual(self.game.turn, 2)
+        self.assertEqual(listen(self.game, "ROAR"), 3)
+
+    def test_b156_pillars_before_anyone_walks_and_only_where_they_are(self) -> None:
+        self.nobody_near()
+        teach(self.game, "PILLAR")
+        self.comes("PILLAR")
+        for x, y in ((6, 3), (8, 3), (7, 4), (7, 5), (6, 7), (8, 7)):
+            self.game.call("Floor_Breaks", x, y)
+        self.end()
+        while self.game.turn < 2 or self.game.side != BLUE:
+            self.game.wait(4)
+        self.game.wait(100)
+        self.silent("PILLAR")
 
     def test_b113_their_criticals(self) -> None:
         self.nobody_near()
@@ -440,7 +484,7 @@ class OnTheSand(Sand):
         self.roar = 2
         self.game.set_state("rival", "offBalance")
         self.comes("OFF_BALANCE")
-        self.nudge()
+        self.game.act("kesh", (2, 6))
         self.assertEqual(hear(self.game, frames=40), "", "with 2 roar there is none to buy")
         self.roar = 3
         self.comes("SURE_CRIT")
@@ -495,12 +539,6 @@ class OnTheSand(Sand):
         self.game.write(self.game.place("gMarkedRows") + 4 * 8, (1 << 8).to_bytes(4, "little"))
         self.comes("STRIPES")
 
-    def test_b113_the_demand(self) -> None:
-        self.nobody_near()
-        self.silent("DEMAND")
-        self.game.write(self.game.place("gDemand"), b"\1")
-        self.comes("DEMAND")
-
     def test_b113_medicine(self) -> None:
         self.nobody_near()
         self.game.write(self.game.unit_address("orsa") + 32, bytes([constant("ITEM_VULNERARY"), 3]))
@@ -516,22 +554,6 @@ class OnTheSand(Sand):
         self.silent("TROUBLES")
         self.game.trouble("rival", "blinded")
         self.comes("TROUBLES")
-
-    def test_b113_the_three_who_do_tricks(self) -> None:
-        for kind, lesson in (("Trapper", "TRAPS"), ("Enchanter", "ENCHANT"), ("Hexer", "CURSE")):
-            with self.subTest(kind):
-                self.begin()
-                self.nobody_near()
-                self.game.write(self.game.place("gRun") + 24 + 8, bytes(4 * 12))
-                for who in ("orsa", "kesh", "wick"):
-                    self.become(who, "Blade")
-                self.silent(lesson)
-                self.become("kesh", kind)
-                self.comes(lesson)
-
-    def become(self, who: str, kind: str) -> None:
-        table = symbol("gClassData") + (job(kind) - 1) * 84
-        self.game.write(self.game.unit_address(who) + 4, table.to_bytes(4, "little"))
 
     def test_b116_a_captain_kneels(self) -> None:
         self.only("lord", "captain", "rival")
@@ -567,6 +589,26 @@ class WhileChoosing(Sand):
         listen(self.game, name)
         self.game.wait(110)
         self.assertIn("Wait", self.game.menu())
+
+    def become(self, who: str, kind: str) -> None:
+        table = symbol("gClassData") + (job(kind) - 1) * 84
+        self.game.write(self.game.unit_address(who) + 4, table.to_bytes(4, "little"))
+
+    def test_b156_the_three_who_do_tricks_when_they_move(self) -> None:
+        for kind, lesson in (("Trapper", "TRAPS"), ("Enchanter", "ENCHANT"), ("Hexer", "CURSE")):
+            with self.subTest(kind):
+                self.begin()
+                self.nobody_near()
+                self.game.write(self.game.place("gRun") + 24 + 8, bytes(4 * 12))
+                for who in ("orsa", "kesh", "wick"):
+                    self.become(who, "Blade")
+                self.become("kesh", kind)
+                self.silent(lesson)
+                self.game.walk("orsa", 2, 4)
+                self.assertEqual(said(self.game), "", "it isn't about them")
+                self.game.press("B", 30)
+                self.game.press("B", 30)
+                self.goes("kesh", (2, 6), lesson)
 
     def test_b113_brace(self) -> None:
         self.nobody_near()
@@ -612,13 +654,8 @@ class WhileChoosing(Sand):
         self.game.set("kesh", speed=20)
         self.goes("kesh", (4, 4), "TWO_HITS")
 
-    def test_b113_a_pillar_and_trading_places(self) -> None:
+    def test_b113_trading_places(self) -> None:
         self.nobody_near()
-        self.silent("PILLAR")
-        self.game.stand("orsa", (4, 3))
-        self.goes("orsa", (5, 3), "PILLAR")
-        self.game.choose("Wait")
-        self.game.settle()
         teach(self.game, "SWAP")
         self.game.stand("kesh", (1, 5))
         self.game.stand("wick", (1, 7))
@@ -650,6 +687,19 @@ class Bosses(HeTeaches):
                 game.screenshot(f"gambler_{fight}")
                 self.assertGreater(listen(game), 1)
 
+    def test_b114_a_boss_comes_alone(self) -> None:
+        self.leaves("COLLECTOR", "GOAL", "PILLAR")
+        game = Fight()
+        self.addCleanup(game.close)
+        game.wait(TITLE)
+        game.want("collector")
+        game.leave_title("s")
+        for _ in range(200):
+            if said(game):
+                break
+            game.press("A", 6)
+        self.assertEqual(hear_all(game, 120), ["COLLECTOR"])
+
     def test_b113_the_houses(self) -> None:
         for house, lesson in (
             ("STANDARD_BEARER", "BEARER"),
@@ -670,6 +720,26 @@ class Bosses(HeTeaches):
                 game = self.at("READY", house=house)
                 game.wait_for_turn()
                 self.assertEqual(game.known().lessons, set(LESSONS) - {"BEARER", "CROWDPLEASER"})
+
+
+class FullCase(Hall, HeTeaches):
+    def test_b158_the_first_full_case(self) -> None:
+        self.alone()
+        teach(self.game, "CASE")
+        for _ in range(2):  # the map's menu, opened and closed
+            self.game.point(*self.game._empty_spot())
+            self.game.press("A", 30)
+            self.game.press("B", 20)
+        self.assertEqual(hear(self.game, frames=40), "", "every case is empty")
+        self.show(STEEL_AXE)
+        self.game.point(*self.game._empty_spot())
+        self.game.press("A", 30)
+        self.game.press("B", 20)
+        hear(self.game, "CASE")
+        self.game.wait(110)
+        self.game.screenshot("gambler_case")
+        self.assertEqual(listen(self.game, "CASE"), 3)
+        self.assertIn("CASE", self.game.known().lessons)
 
 
 class SpecialRivals(HallRoad, HeTeaches):
@@ -758,6 +828,21 @@ class BetweenBouts(HeTeaches):
         game.wait(20)
         game.screenshot("gambler_after_the_road")
 
+    def test_b157_the_wish_on_the_road_where_it_is_shown(self) -> None:
+        game = self.screen("DEMAND", "ROAD", won=1)
+        self.assertLessEqual(his_tiles(game), SMALL)
+        game.wait(20)
+        game.screenshot("gambler_after_the_wish")
+
+    def test_b159_small_on_the_road_and_large_on_a_page(self) -> None:
+        for lesson, step, small in (("ROAD", "ROAD", True), ("SHOP", "SHOP", False)):
+            with self.subTest(step):
+                self.leaves(lesson)
+                game = self.at(step, won=1)
+                hear(game, lesson, frames=600)
+                game.wait(20)
+                (self.assertLessEqual if small else self.assertGreater)(his_tiles(game), SMALL)
+
     def dangers(self, seed: int) -> set[int]:
         """Of the first round's three stops, which can all be reached at the start"""
         self.leaves()
@@ -778,13 +863,12 @@ class BetweenBouts(HeTeaches):
                     (self.screen if there else self.nothing)(lesson, "ROAD", seed=seed)
 
     def test_b114_two_when_a_screen_opens(self) -> None:
-        self.leaves("ROAD", "PASTS", "DANGER", "BLOOD")
+        self.leaves("ROAD", "PASTS", "DANGER", "BLOOD", "DEMAND")
         for seed in range(1, 6):
             with self.subTest(seed):
                 game = self.at("ROAD", seed=seed)
                 heard = hear_all(game, 120)
-                self.assertEqual(heard[0], "ROAD")
-                self.assertLessEqual(len(heard), 2)
+                self.assertEqual(heard, ["ROAD", "DEMAND"])
 
     def test_b113_the_classes(self) -> None:
         for lesson, level, second in (("CLASS", 4, False), ("SECOND_CLASS", 6, True)):
@@ -850,6 +934,23 @@ class BetweenBouts(HeTeaches):
         self.assertGreater(seen.count, 1)
 
 
+class TheLegend(Growing, HeTeaches):
+    def test_b157_the_lesson_comes_before_the_choice_of_who(self) -> None:
+        self.leaves("LEGEND")
+        game = self.rest("LEVEL", won=6)
+        for who in ("lord", "orsa", "kesh"):
+            self.make(game, who, 7, "Blade", "Hero", "Assassin")
+        game.press("A", 40)
+        hear(game, "LEGEND", frames=600)
+        game.wait(110)
+        game.screenshot("gambler_legend")
+        listen(game, "LEGEND")
+        self.assertEqual(wait_page(game, "legend").title, "Make one a legend")
+        pick(game, "Kesh")
+        wait_page(game, "Which power")
+        self.assertEqual(hear(game, frames=100), "")
+
+
 class TheCrowdpleaser(HeTeaches):
     def test_b120_nothing_that_is_untrue_there(self) -> None:
         self.leaves(*LESSONS)
@@ -894,17 +995,17 @@ class HisWords(unittest.TestCase):
     def test_b121_the_page_and_the_game_have_the_same_words(self) -> None:
         rows = re.findall(r"^\| \*\*.+?\*\*(?: \(always\))? \| .*? \| (.*) \|$", PAGE.read_text(), re.M)
         written = [[box.split("<br>") for box in row.split("<br><br>")] for row in rows if "<br>" in row]
-        wanted = [lines()[name] for name in ("HELLO", "TEACH", "KNOWS", *LESSONS)]
+        wanted = [lines()[name] for name in ("HELLO", "TEACH", "KNOWS", *SPOKEN)]
         self.assertCountEqual(map(str, written), map(str, wanted))
 
     def test_b121_every_line_fits_its_box(self) -> None:
-        for name in ("HELLO", "TEACH", "KNOWS", *LESSONS):
+        for name in ("HELLO", "TEACH", "KNOWS", *SPOKEN):
             for box in lines()[name]:
                 self.assertLessEqual(len(box), 2, name)
                 for line in box:
                     self.assertLessEqual(len(line), 30, name)
         with Fight.start("empty") as game:
-            for name in ("HELLO", "TEACH", "KNOWS", *LESSONS):
+            for name in ("HELLO", "TEACH", "KNOWS", *SPOKEN):
                 for box in lines()[name]:
                     for line in box:
                         game.write(0x0203FE00, line.encode() + b"\0")
@@ -950,7 +1051,7 @@ class HisWords(unittest.TestCase):
             ("TWO_HITS", "{} points faster", "src/rules.c", "TWICE"),
             ("LOOSE", "they hit for {} less", "src/rules.c", "DISARMED_ATTACK"),
             ("GIFT", "{}! They're throwing", "tables/loot.toml", "ROAR_GIFT"),
-            ("DEMAND", "It pays {} roar", "src/demand.c", "DEMAND_PAYS"),
+            ("DEMAND", "get {} roar", "src/demand.c", "DEMAND_PAYS"),
             ("TRAPS", "{} tiles off", "tables/floor.toml", "TRAP_REACH"),
             ("ENCHANT", "The next {} hits", "tables/trouble.toml", "ENCHANTED_HITS"),
             ("ENCHANT", "do {} more", "tables/trouble.toml", "ENCHANTED_DAMAGE"),
