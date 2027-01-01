@@ -169,6 +169,7 @@ class FireLanes(Moving):
         for spot in ((6, 2), (8, 1)):  # so that only the two lanes beside the noble are left
             self.block(spot)
         self.game.stand("rival", (9, 2))
+        self.game.set("rival", power=20)  # strong enough for it to be worth the burns
         self.free("rival")
         self.game.end_turn()
         self.assertIn(self.game.unit("rival").at, {(5, 1), (7, 1)})

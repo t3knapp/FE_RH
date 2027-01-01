@@ -120,6 +120,7 @@ class MarkedTiles(Rivals):
     def test_b16_a_rival_stays_when_it_is_their_only_way_to_attack(self) -> None:
         game = self.fight(lord=(1, 1), rival=(2, 1))
         self.mark(game, {(2, 1), (1, 2)})
+        game.write(game.unit_address("rival") + 0x14, b"\x14")  # strong enough for it to be worth the floor's harm
         game.end_turn()
         self.assertIn(game.unit("rival").at, {(2, 1), (1, 2)})
         self.assertGreater(self.hurt(game, "lord"), 0)
