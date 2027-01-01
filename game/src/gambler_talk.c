@@ -1,5 +1,6 @@
 /* How the old gambler talks: a speech box at the bottom of whatever is on the screen, and his face, small on the box's
-   corner over the map and the road, large at the right of a page. The box stays low, for the roar at the top hides behind anything that covers it. What he says and when is in gambler.c. */
+   corner over the map and the road, large at the right of a page. The box stays low, for the roar at the top hides behind anything that covers it. What he
+   says and when is in gambler.c. */
 
 #include "gambler.h"
 #include "room.h"
@@ -29,7 +30,7 @@ extern const char * const gOurText[];
 #define FACE_TOP 32
 #define SMALL_SIZE 32
 #define SMALL_LEFT (DISPLAY_WIDTH - SMALL_SIZE) /* or at the other side, mirrored: his shoulder ends at the edge */
-#define SMALL_TOP (BOX_TOP * 8 - SMALL_SIZE + 2)
+#define SMALL_TOP (BOX_TOP * 8 - SMALL_SIZE + 5) /* the box's edge begins 4 dots down, and he nods */
 #define MORE_LEFT 220
 #define MORE_TOP 144
 
@@ -123,8 +124,6 @@ static void Face_Begins(struct FaceProc_ * proc)
         Upload(gPicture_GAMBLER, 0, 0, FACE_WIDE, FACE_HIGH);
 
     RegisterDataMove(gPicture_GAMBLER_MORE, OBJ_CHR_ADDR(MORE_TILE), CHR_SIZE);
-    gGamblerSeen.typing = FALSE; /* until he says something */
-    gGamblerSeen.ready = FALSE;
     proc->clock = 0;
     proc->mouthOpen = FALSE;
     proc->eyesShut = FALSE;
@@ -207,6 +206,8 @@ ProcPtr Gambler_ShowFace(ProcPtr parent)
     {
         face = Proc_Start(sProc_Face, parent);
         face->isSmall = FALSE;
+        gGamblerSeen.typing = FALSE; /* until he says something */
+        gGamblerSeen.ready = FALSE;
     }
 
     return face;

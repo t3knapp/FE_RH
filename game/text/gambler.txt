@@ -127,10 +127,10 @@ from you after their turn. So
 aim it where a rival stands.
 
 ## OLDMAN_DEMAND
-The green line is the crowd's
-wish. Do it, get 2 roar.[A]
-You won't see it out there,
-so remember it. I never do.
+When I'm done, read the green
+line. That's the crowd's wish.[A]
+Do it, get 2 roar. You won't
+see it out there. Remember it.
 
 ## OLDMAN_TRAPS
 Your Trapper can hide a trap

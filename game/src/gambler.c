@@ -43,7 +43,7 @@
 /* When several are due, the lowest goes first, and of two alike the one that comes first below */
 enum
 {
-    FIRST, /* who is there, the goal, and bracing. Between bouts nearly all are the same */
+    FIRST, /* who is there, and the goal. Between bouts nearly all are the same */
     DANGER,
     NEWS,
     TIP,
@@ -572,7 +572,7 @@ static CONST_DATA struct Lesson sLessons[LESSONS] = {
     [LESSON_SETUP] = { MSG_OLDMAN_SETUP, AT_CHOOSING, NEWS, 0, SetUp_IsPossible },
     [LESSON_TWO_HITS] = { MSG_OLDMAN_TWO_HITS, AT_CHOOSING, NEWS, 0, Someone_StrikesTwice },
     [LESSON_PILLAR] = { MSG_OLDMAN_PILLAR, AT_SAND, NEWS, OF_ARENA, Pillar_Stands },
-    [LESSON_BRACE] = { MSG_OLDMAN_BRACE, AT_CHOOSING, FIRST, 0, Nobody_IsInReach },
+    [LESSON_BRACE] = { MSG_OLDMAN_BRACE, AT_CHOOSING, NEWS, 0, Nobody_IsInReach },
     [LESSON_SWAP] = { MSG_OLDMAN_SWAP, AT_CHOOSING, TIP, 0, Swap_Helps },
     [LESSON_CAPTAIN] = { MSG_OLDMAN_CAPTAIN, AT_KNEELING, FIRST, NOT_WITH_BAR },
     [LESSON_WEAPON] = { MSG_OLDMAN_WEAPON, AT_WEAPON },
@@ -616,7 +616,8 @@ static bool IsInBout(int place)
 /* Which room of the turn this lesson would take */
 static int RoomFor(const struct Lesson * lesson, int place)
 {
-    if (place == AT_CHOOSING || AnyOfOurs(HasGone))
+    /* An encore lets the only one who has gone go again, so the later room also stays the later one */
+    if (place == AT_CHOOSING || (sTurn.taken & LATER) || AnyOfOurs(HasGone))
         return LATER;
 
     return (lesson->flags & OF_ARENA) && (sTurn.taken & AFTER_GOAL) ? AFTER_GOAL : AS_IT_BEGINS;

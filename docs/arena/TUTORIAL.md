@@ -92,7 +92,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | **The shop** | First shop | A coin for each roar left when<br>you win. Plus the purse.<br><br>Weapons wear out. Never go out<br>there with your last one. |
 | **The big shop** | Before bout 3 | The good stuff's out today. So<br>is somebody nasty. Spend it! |
 | **The road** | First time the road map opens | Your road. Each stop shows who<br>waits and what they pay.<br><br>Pick the poison that suits<br>your team. I'll take bets. |
-| **The crowd's wish** | First road map that has one | The green line is the crowd's<br>wish. Do it, get 2 roar.<br><br>You won't see it out there,<br>so remember it. I never do. |
+| **The crowd's wish** | First road map that has one | When I'm done, read the green<br>line. That's the crowd's wish.<br><br>Do it, get 2 roar. You won't<br>see it out there. Remember it. |
 | **Danger 2** | First one you can reach | Danger 2 is one more rival and<br>a better prize. Greedy? Good. |
 | **Blood bout** | First one you can reach | Blood bout. One more, all of<br>them stronger. Best prizes.<br><br>There's a way around it. Real<br>gamblers know when to fold. |
 | **Pasts** | Second fighter with the same past | Two with the same past? They<br>share a trick. Three: better. |
@@ -140,7 +140,7 @@ Each box here is one box on screen. Two lines, at most 30 letters each.
 | Trading places | When one of the two is under half health, for that is what the lesson is good for |
 | Reward | On a page of packs only |
 | A kneeling Twin | No lesson, for a Twin who falls first gets back up |
-| The road | The map goes on behind him, so you see what he means. The crowd's wish is in the box he talks in, so it is there again as he ends |
+| The road | The map goes on behind him, so you see what he means. The crowd's wish is in the box he talks in, so he says to read it when he is done |
 | The roar sinks | Was a lesson of its own in 1.1. Now it is the third box of the roar. Its place in the save stays empty |
 
 **Left out, easy to add later:** a line after a lost run, and his own comments on how you play.

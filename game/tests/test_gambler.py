@@ -506,6 +506,25 @@ class OnTheSand(Sand):
         self.game.act("kesh", (2, 6))
         self.assertEqual(hear(self.game, frames=40), "")
 
+    def test_b114_going_again_makes_no_room_for_a_third(self) -> None:
+        self.nobody_near()
+        teach(self.game, "OFF_BALANCE", "ON_SAND")
+        self.game.act("kesh", (2, 6))
+        self.game.set_state("rival", "offBalance")
+        self.comes("OFF_BALANCE")
+        self.game.call("GoAgain", self.game.unit_address("kesh"))
+        self.put(STEEL_AXE, (8, 8))
+        self.nudge()
+        self.assertEqual(hear_all(self.game), [], "that was the later one")
+
+    def test_b121_he_moves_from_the_first_word(self) -> None:
+        self.nobody_near()
+        teach(self.game, "GOAL")
+        self.nudge()
+        hear(self.game, "GOAL")
+        self.game.wait(6)
+        self.assertEqual(self.game.read(self.game.place("gGamblerSeen") + 3, 1)[0], 1)
+
     def test_b113_weapons_that_lie_about(self) -> None:
         self.nobody_near()
         self.silent("ON_SAND")
@@ -1009,7 +1028,7 @@ NUMBERS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight",
 
 class HisWords(unittest.TestCase):
     def test_b121_the_page_and_the_game_have_the_same_words(self) -> None:
-        rows = re.findall(r"^\| \*\*.+?\*\*(?: \(always\))? \| .*? \| (.*) \|$", PAGE.read_text(), re.M)
+        rows = re.findall(r"^\| \*\*.+?\*\* \| .*? \| (.*) \|$", PAGE.read_text(), re.M)
         written = [[box.split("<br>") for box in row.split("<br><br>")] for row in rows if "<br>" in row]
         wanted = [lines()[name] for name in ("HELLO", "TEACH", "KNOWS", *SPOKEN)]
         self.assertCountEqual(map(str, written), map(str, wanted))
