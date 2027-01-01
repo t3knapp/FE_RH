@@ -9,6 +9,7 @@
 #include "crowd.h"
 #include "crowdpleaser.h"
 #include "deeds.h"
+#include "floor.h"
 #include "gear.h"
 #include "houses.h"
 #include "pasts.h"
@@ -20,6 +21,7 @@
 #include "trouble.h"
 #include "unlocks.h"
 #include "bm.h"
+#include "bmmap.h"
 #include "bmitem.h"
 #include "bmlib.h"
 #include "bmmind.h"
@@ -34,43 +36,58 @@
 #define PLAYER_PHASE_ANEW 9 /* a label of the player's phase: the windows in the corners come back, and it waits */
 #define SAME_IDLE 4 /* frames. After a longer gap something else was on the screen */
 
-#define ALWAYS 1        /* doesn't count toward LESSONS_A_TURN, and doesn't wait */
-#define NOT_WITH_BAR 2  /* it isn't true in the Crowdpleaser's house */
+/* struct Lesson, flags */
+#define NOT_WITH_BAR 1 /* it isn't true in the Crowdpleaser's house */
+#define OF_ARENA 2     /* what the arena holds. It may follow the goal at once */
 
-/* Where each has its bit in gRecord.taught, so only ever add at the end. When several are due, the first goes first. */
+/* When several are due, the lowest goes first, and of two alike the one that comes first below */
+enum
+{
+    FIRST, /* who is there, and the goal. Between bouts nearly all are the same */
+    DANGER,
+    NEWS,
+    TIP,
+    RANKS,
+};
+
+/* Where each has its bit in gRecord.taught, so only ever add at the end */
 enum
 {
     LESSON_COLLECTOR, LESSON_TWINS, LESSON_FAVORITE, LESSON_BEAST_PIT, LESSON_OLD_CHAMPION, LESSON_GIANT,
     LESSON_HALL_CHAMPION, LESSON_BEARER, LESSON_BEASTMASTER, LESSON_CROWDPLEASER,
-    LESSON_GOAL, LESSON_ROAR, LESSON_THUMB, LESSON_SINKS, LESSON_CRITICALS, LESSON_OFF_BALANCE, LESSON_SURE_CRIT,
+    LESSON_GOAL, LESSON_ROAR, LESSON_THUMB, LESSON_SINKS /* none, ROAR says it */, LESSON_CRITICALS, LESSON_OFF_BALANCE, LESSON_SURE_CRIT,
     LESSON_ENCORE, LESSON_LOOSE, LESSON_GIFT, LESSON_STRIPES, LESSON_ON_SAND, LESSON_TROUBLES, LESSON_MEDICINE,
     LESSON_TRAPS, LESSON_ENCHANT, LESSON_CURSE, LESSON_DEMAND,
     LESSON_SETUP, LESSON_TWO_HITS, LESSON_PILLAR, LESSON_BRACE, LESSON_SWAP, LESSON_CAPTAIN,
     LESSON_WEAPON, LESSON_WARLORD, LESSON_LEVEL, LESSON_NAME, LESSON_CHANT, LESSON_REWARD, LESSON_REST, LESSON_SHOP,
     LESSON_BIG_SHOP, LESSON_ROAD, LESSON_PASTS, LESSON_DANGER, LESSON_BLOOD, LESSON_CLASS, LESSON_SECOND_CLASS,
-    LESSON_LEGEND, LESSON_FULL_TEAM, LESSON_PATRONS, LESSON_OWN_DEAL, LESSON_UNLOCKS, LESSON_QUARTERS,
+    LESSON_LEGEND, LESSON_FULL_TEAM, LESSON_PATRONS, LESSON_OWN_DEAL, LESSON_UNLOCKS, LESSON_QUARTERS, LESSON_CASE,
     LESSONS,
 };
 
 struct Lesson
 {
-    u16 words; /* MSG_ */
+    u16 words; /* MSG_. 0: there is none any more */
     u8 place;  /* AT_ */
+    u8 rank;
     u8 flags;
     bool (*isDue)(void); /* NULL: whenever the place is there */
 };
 
-/* How many he gave in the turn that is on */
+/* A turn has room for one of each */
+#define AS_IT_BEGINS 1 /* nobody has gone yet */
+#define LATER 2
+#define AFTER_GOAL 4   /* only what the arena holds, and only on the turn with the goal */
+
 struct GamblerTurn
 {
     u8 turn;
-    u8 given;
+    u8 taken; /* of these three */
 };
 
 RUN_DATA static struct GamblerTurn sTurn = { 0 };
 SCRATCH_DATA static u32 sLastIdle = 0;
 
-extern CONST_DATA struct MenuItemDef gPushCommand;
 extern CONST_DATA struct MenuItemDef gSwapCommand;
 
 static bool WasGiven(int lesson)
@@ -194,11 +211,6 @@ static bool Bar_Begins(void)
     return IsHouse(HOUSE_CROWDPLEASER);
 }
 
-static bool Roar_IsNext(void)
-{
-    return WasGiven(LESSON_GOAL);
-}
-
 static bool IsUnderHalf(struct Unit * unit)
 {
     return unit->curHP * 2 < unit->maxHP;
@@ -209,7 +221,7 @@ static bool Thumb_Matters(void)
     return Crowd_LivesAt() == ROAR_LIVES && (gPlaySt.chapterTurnNumber >= 3 || AnyOfOurs(IsUnderHalf));
 }
 
-static bool Roar_Sank(void)
+static bool Roar_HasSunk(void)
 {
     return gPlaySt.chapterTurnNumber >= 2;
 }
@@ -313,39 +325,21 @@ static bool Medicine_Helps(void)
     return AnyOfOurs(NeedsMedicine);
 }
 
-static bool SetsTraps(struct Unit * unit)
+static bool Pillar_Stands(void)
 {
-    return Trick_Knows(unit, JOB_TRAPPER);
+    int x, y;
+
+    for (y = 0; y < gBmMapSize.y; y++)
+        for (x = 0; x < gBmMapSize.x; x++)
+            if (Floor_GroundAt(x, y) == GROUND_PILLAR)
+                return TRUE;
+
+    return FALSE;
 }
 
-static bool Enchants(struct Unit * unit)
+static bool Case_IsFull(void)
 {
-    return Trick_Knows(unit, JOB_ENCHANTER);
-}
-
-static bool Curses(struct Unit * unit)
-{
-    return Trick_Knows(unit, JOB_HEXER);
-}
-
-static bool Trapper_IsHere(void)
-{
-    return AnyOfOurs(SetsTraps);
-}
-
-static bool Enchanter_IsHere(void)
-{
-    return AnyOfOurs(Enchants);
-}
-
-static bool Hexer_IsHere(void)
-{
-    return AnyOfOurs(Curses);
-}
-
-static bool Crowd_Demands(void)
-{
-    return Demand_Now() != DEMAND_NONE;
+    return Collector_Here() != NULL && Collector_Shows() != 0;
 }
 
 /* ---------------------------------------------------------------- where someone has gone */
@@ -418,9 +412,19 @@ static bool Someone_StrikesTwice(void)
     return AnyAttack(StrikesTwice);
 }
 
-static bool Pillar_IsHere(void)
+static bool Trapper_Goes(void)
 {
-    return gPushCommand.isAvailable(&gPushCommand, 0) == MENU_ENABLED;
+    return Trick_Knows(gActiveUnit, JOB_TRAPPER);
+}
+
+static bool Enchanter_Goes(void)
+{
+    return Trick_Knows(gActiveUnit, JOB_ENCHANTER);
+}
+
+static bool Hexer_Goes(void)
+{
+    return Trick_Knows(gActiveUnit, JOB_HEXER);
 }
 
 static bool Nobody_IsInReach(void)
@@ -499,6 +503,22 @@ static bool Danger_IsOpen(int danger)
     return FALSE;
 }
 
+/* The first stop that is open is under the hand as the map opens, with its wish */
+static bool Wish_IsShown(void)
+{
+    struct Stop stop;
+    int i;
+
+    for (i = 0; i < STOP_BIG; i++)
+        if (Road_IsOpen(i) && !Road_NeedsFriend(i))
+        {
+            Road_StopAt(&stop, CIRCUIT_OF(gRun.won + 1), i);
+            return stop.demand != DEMAND_NONE;
+        }
+
+    return FALSE;
+}
+
 static bool Danger_TwoIsOpen(void)
 {
     return Danger_IsOpen(2);
@@ -522,61 +542,61 @@ static bool Deal_IsHis(void)
 /* ---------------------------------------------------------------- all of them */
 
 static CONST_DATA struct Lesson sLessons[LESSONS] = {
-    [LESSON_COLLECTOR] = { MSG_OLDMAN_COLLECTOR, AT_SAND, ALWAYS, Collector_IsHere },
-    [LESSON_TWINS] = { MSG_OLDMAN_TWINS, AT_SAND, ALWAYS, Twins_AreHere },
-    [LESSON_FAVORITE] = { MSG_OLDMAN_FAVORITE, AT_SAND, ALWAYS, Favorite_IsHere },
-    [LESSON_BEAST_PIT] = { MSG_OLDMAN_BEAST_PIT, AT_SAND, ALWAYS, Pit_IsHere },
-    [LESSON_OLD_CHAMPION] = { MSG_OLDMAN_OLD_CHAMPION, AT_SAND, ALWAYS, OldChampion_IsHere },
-    [LESSON_GIANT] = { MSG_OLDMAN_GIANT, AT_SAND, ALWAYS, Giant_IsHere },
-    [LESSON_HALL_CHAMPION] = { MSG_OLDMAN_HALL_CHAMPION, AT_SAND, ALWAYS, Hall_IsHere },
-    [LESSON_BEARER] = { MSG_OLDMAN_BEARER, AT_SAND, 0, Bearer_Begins },
-    [LESSON_BEASTMASTER] = { MSG_OLDMAN_BEASTMASTER, AT_SAND, 0, Beasts_Begin },
-    [LESSON_CROWDPLEASER] = { MSG_OLDMAN_CROWDPLEASER, AT_SAND, 0, Bar_Begins },
-    [LESSON_GOAL] = { MSG_OLDMAN_GOAL, AT_SAND, 0, IsFirstTurn },
-    [LESSON_ROAR] = { MSG_OLDMAN_ROAR, AT_SAND, NOT_WITH_BAR, Roar_IsNext },
-    [LESSON_THUMB] = { MSG_OLDMAN_THUMB, AT_SAND, ALWAYS | NOT_WITH_BAR, Thumb_Matters },
-    [LESSON_SINKS] = { MSG_OLDMAN_SINKS, AT_SAND, NOT_WITH_BAR, Roar_Sank },
-    [LESSON_CRITICALS] = { MSG_OLDMAN_CRITICALS, AT_SAND, NOT_WITH_BAR, Noble_IsInDanger },
-    [LESSON_OFF_BALANCE] = { MSG_OLDMAN_OFF_BALANCE, AT_SAND, 0, OffBalance_IsSeen },
-    [LESSON_SURE_CRIT] = { MSG_OLDMAN_SURE_CRIT, AT_SAND, NOT_WITH_BAR, SureCrit_IsSold },
-    [LESSON_ENCORE] = { MSG_OLDMAN_ENCORE, AT_SAND, NOT_WITH_BAR, Crowd_SellsEncore },
-    [LESSON_LOOSE] = { MSG_OLDMAN_LOOSE, AT_SAND, 0, Weapon_IsLoose },
-    [LESSON_GIFT] = { MSG_OLDMAN_GIFT, AT_SAND, NOT_WITH_BAR, Gift_IsComing },
-    [LESSON_STRIPES] = { MSG_OLDMAN_STRIPES, AT_SAND, 0, Stripes_AreSeen },
-    [LESSON_ON_SAND] = { MSG_OLDMAN_ON_SAND, AT_SAND, 0, Weapon_Lies },
-    [LESSON_TROUBLES] = { MSG_OLDMAN_TROUBLES, AT_SAND, 0, Trouble_IsSeen },
-    [LESSON_MEDICINE] = { MSG_OLDMAN_MEDICINE, AT_SAND, NOT_WITH_BAR, Medicine_Helps },
-    [LESSON_TRAPS] = { MSG_OLDMAN_TRAPS, AT_SAND, 0, Trapper_IsHere },
-    [LESSON_ENCHANT] = { MSG_OLDMAN_ENCHANT, AT_SAND, 0, Enchanter_IsHere },
-    [LESSON_CURSE] = { MSG_OLDMAN_CURSE, AT_SAND, 0, Hexer_IsHere },
-    [LESSON_DEMAND] = { MSG_OLDMAN_DEMAND, AT_SAND, 0, Crowd_Demands },
-    [LESSON_SETUP] = { MSG_OLDMAN_SETUP, AT_CHOOSING, 0, SetUp_IsPossible },
-    [LESSON_TWO_HITS] = { MSG_OLDMAN_TWO_HITS, AT_CHOOSING, 0, Someone_StrikesTwice },
-    [LESSON_PILLAR] = { MSG_OLDMAN_PILLAR, AT_CHOOSING, 0, Pillar_IsHere },
-    [LESSON_BRACE] = { MSG_OLDMAN_BRACE, AT_CHOOSING, 0, Nobody_IsInReach },
-    [LESSON_SWAP] = { MSG_OLDMAN_SWAP, AT_CHOOSING, 0, Swap_Helps },
-    [LESSON_CAPTAIN] = { MSG_OLDMAN_CAPTAIN, AT_KNEELING, ALWAYS | NOT_WITH_BAR },
+    [LESSON_COLLECTOR] = { MSG_OLDMAN_COLLECTOR, AT_SAND, FIRST, 0, Collector_IsHere },
+    [LESSON_TWINS] = { MSG_OLDMAN_TWINS, AT_SAND, FIRST, 0, Twins_AreHere },
+    [LESSON_FAVORITE] = { MSG_OLDMAN_FAVORITE, AT_SAND, FIRST, 0, Favorite_IsHere },
+    [LESSON_BEAST_PIT] = { MSG_OLDMAN_BEAST_PIT, AT_SAND, FIRST, 0, Pit_IsHere },
+    [LESSON_OLD_CHAMPION] = { MSG_OLDMAN_OLD_CHAMPION, AT_SAND, FIRST, 0, OldChampion_IsHere },
+    [LESSON_GIANT] = { MSG_OLDMAN_GIANT, AT_SAND, FIRST, 0, Giant_IsHere },
+    [LESSON_HALL_CHAMPION] = { MSG_OLDMAN_HALL_CHAMPION, AT_SAND, FIRST, 0, Hall_IsHere },
+    [LESSON_BEARER] = { MSG_OLDMAN_BEARER, AT_SAND, FIRST, 0, Bearer_Begins },
+    [LESSON_BEASTMASTER] = { MSG_OLDMAN_BEASTMASTER, AT_SAND, FIRST, 0, Beasts_Begin },
+    [LESSON_CROWDPLEASER] = { MSG_OLDMAN_CROWDPLEASER, AT_SAND, FIRST, 0, Bar_Begins },
+    [LESSON_GOAL] = { MSG_OLDMAN_GOAL, AT_SAND, FIRST, 0, IsFirstTurn },
+    [LESSON_ROAR] = { MSG_OLDMAN_ROAR, AT_SAND, NEWS, NOT_WITH_BAR, Roar_HasSunk },
+    [LESSON_THUMB] = { MSG_OLDMAN_THUMB, AT_SAND, DANGER, NOT_WITH_BAR, Thumb_Matters },
+    [LESSON_CRITICALS] = { MSG_OLDMAN_CRITICALS, AT_SAND, DANGER, NOT_WITH_BAR, Noble_IsInDanger },
+    [LESSON_OFF_BALANCE] = { MSG_OLDMAN_OFF_BALANCE, AT_SAND, NEWS, 0, OffBalance_IsSeen },
+    [LESSON_SURE_CRIT] = { MSG_OLDMAN_SURE_CRIT, AT_SAND, TIP, NOT_WITH_BAR, SureCrit_IsSold },
+    [LESSON_ENCORE] = { MSG_OLDMAN_ENCORE, AT_SAND, TIP, NOT_WITH_BAR, Crowd_SellsEncore },
+    [LESSON_LOOSE] = { MSG_OLDMAN_LOOSE, AT_SAND, NEWS, 0, Weapon_IsLoose },
+    [LESSON_GIFT] = { MSG_OLDMAN_GIFT, AT_SAND, NEWS, NOT_WITH_BAR, Gift_IsComing },
+    [LESSON_STRIPES] = { MSG_OLDMAN_STRIPES, AT_SAND, DANGER, OF_ARENA, Stripes_AreSeen },
+    [LESSON_ON_SAND] = { MSG_OLDMAN_ON_SAND, AT_SAND, NEWS, 0, Weapon_Lies },
+    [LESSON_TROUBLES] = { MSG_OLDMAN_TROUBLES, AT_SAND, NEWS, 0, Trouble_IsSeen },
+    [LESSON_MEDICINE] = { MSG_OLDMAN_MEDICINE, AT_SAND, TIP, NOT_WITH_BAR, Medicine_Helps },
+    [LESSON_TRAPS] = { MSG_OLDMAN_TRAPS, AT_CHOOSING, NEWS, 0, Trapper_Goes },
+    [LESSON_ENCHANT] = { MSG_OLDMAN_ENCHANT, AT_CHOOSING, NEWS, 0, Enchanter_Goes },
+    [LESSON_CURSE] = { MSG_OLDMAN_CURSE, AT_CHOOSING, NEWS, 0, Hexer_Goes },
+    [LESSON_DEMAND] = { MSG_OLDMAN_DEMAND, AT_ROAD, NEWS, 0, Wish_IsShown },
+    [LESSON_SETUP] = { MSG_OLDMAN_SETUP, AT_CHOOSING, NEWS, 0, SetUp_IsPossible },
+    [LESSON_TWO_HITS] = { MSG_OLDMAN_TWO_HITS, AT_CHOOSING, NEWS, 0, Someone_StrikesTwice },
+    [LESSON_PILLAR] = { MSG_OLDMAN_PILLAR, AT_SAND, NEWS, OF_ARENA, Pillar_Stands },
+    [LESSON_BRACE] = { MSG_OLDMAN_BRACE, AT_CHOOSING, NEWS, 0, Nobody_IsInReach },
+    [LESSON_SWAP] = { MSG_OLDMAN_SWAP, AT_CHOOSING, TIP, 0, Swap_Helps },
+    [LESSON_CAPTAIN] = { MSG_OLDMAN_CAPTAIN, AT_KNEELING, FIRST, NOT_WITH_BAR },
     [LESSON_WEAPON] = { MSG_OLDMAN_WEAPON, AT_WEAPON },
     [LESSON_WARLORD] = { MSG_OLDMAN_WARLORD, AT_WARLORD },
-    [LESSON_LEVEL] = { MSG_OLDMAN_LEVEL, AT_LEVELS, 0, Win_IsShared },
-    [LESSON_NAME] = { MSG_OLDMAN_NAME, AT_LEVELS, 0, Someone_HasAName },
+    [LESSON_LEVEL] = { MSG_OLDMAN_LEVEL, AT_LEVELS, FIRST, 0, Win_IsShared },
+    [LESSON_NAME] = { MSG_OLDMAN_NAME, AT_LEVELS, FIRST, 0, Someone_HasAName },
     [LESSON_CHANT] = { MSG_OLDMAN_CHANT, AT_CHANT },
     [LESSON_REWARD] = { MSG_OLDMAN_REWARD, AT_REWARD },
-    [LESSON_REST] = { MSG_OLDMAN_REST, AT_REST, NOT_WITH_BAR },
-    [LESSON_SHOP] = { MSG_OLDMAN_SHOP, AT_SHOP, NOT_WITH_BAR },
-    [LESSON_BIG_SHOP] = { MSG_OLDMAN_BIG_SHOP, AT_SHOP, 0, Shop_IsBig },
+    [LESSON_REST] = { MSG_OLDMAN_REST, AT_REST, FIRST, NOT_WITH_BAR },
+    [LESSON_SHOP] = { MSG_OLDMAN_SHOP, AT_SHOP, FIRST, NOT_WITH_BAR },
+    [LESSON_BIG_SHOP] = { MSG_OLDMAN_BIG_SHOP, AT_SHOP, FIRST, 0, Shop_IsBig },
     [LESSON_ROAD] = { MSG_OLDMAN_ROAD, AT_ROAD },
-    [LESSON_PASTS] = { MSG_OLDMAN_PASTS, AT_ROAD, 0, Past_IsHadTwice },
-    [LESSON_DANGER] = { MSG_OLDMAN_DANGER, AT_ROAD, 0, Danger_TwoIsOpen },
-    [LESSON_BLOOD] = { MSG_OLDMAN_BLOOD, AT_ROAD, 0, Blood_IsOpen },
+    [LESSON_PASTS] = { MSG_OLDMAN_PASTS, AT_ROAD, TIP, 0, Past_IsHadTwice },
+    [LESSON_DANGER] = { MSG_OLDMAN_DANGER, AT_ROAD, TIP, 0, Danger_TwoIsOpen },
+    [LESSON_BLOOD] = { MSG_OLDMAN_BLOOD, AT_ROAD, TIP, 0, Blood_IsOpen },
     [LESSON_CLASS] = { MSG_OLDMAN_CLASS, AT_CLASS },
     [LESSON_SECOND_CLASS] = { MSG_OLDMAN_SECOND_CLASS, AT_SECOND_CLASS },
     [LESSON_LEGEND] = { MSG_OLDMAN_LEGEND, AT_LEGEND },
-    [LESSON_FULL_TEAM] = { MSG_OLDMAN_FULL_TEAM, AT_RECRUIT, 0, Team_IsFull },
+    [LESSON_FULL_TEAM] = { MSG_OLDMAN_FULL_TEAM, AT_RECRUIT, FIRST, 0, Team_IsFull },
     [LESSON_PATRONS] = { MSG_OLDMAN_PATRONS, AT_PATRON },
-    [LESSON_OWN_DEAL] = { MSG_OLDMAN_OWN_DEAL, AT_PATRON, 0, Deal_IsHis },
-    [LESSON_UNLOCKS] = { MSG_OLDMAN_UNLOCKS, AT_NEWS, 0, Unlocks_HasNews },
+    [LESSON_OWN_DEAL] = { MSG_OLDMAN_OWN_DEAL, AT_PATRON, FIRST, 0, Deal_IsHis },
+    [LESSON_UNLOCKS] = { MSG_OLDMAN_UNLOCKS, AT_NEWS, FIRST, 0, Unlocks_HasNews },
     [LESSON_QUARTERS] = { MSG_OLDMAN_QUARTERS, AT_QUARTERS },
+    [LESSON_CASE] = { MSG_OLDMAN_CASE, AT_SAND, DANGER, 0, Case_IsFull },
 };
 
 typedef char LessonsFit[LESSONS <= sizeof(gRecord.taught) * 8 ? 1 : -1];
@@ -593,46 +613,78 @@ static bool IsInBout(int place)
     return place == AT_SAND || place == AT_CHOOSING;
 }
 
-/* Another turn, or another bout, starts with none */
-static bool HasTime(void)
+/* Which room of the turn this lesson would take */
+static int RoomFor(const struct Lesson * lesson, int place)
 {
-    if (sTurn.turn != gPlaySt.chapterTurnNumber)
-    {
-        sTurn.turn = gPlaySt.chapterTurnNumber;
-        sTurn.given = 0;
-    }
+    /* An encore lets the only one who has gone go again, so the later room also stays the later one */
+    if (place == AT_CHOOSING || (sTurn.taken & LATER) || AnyOfOurs(HasGone))
+        return LATER;
 
-    return sTurn.given < LESSONS_A_TURN;
+    return (lesson->flags & OF_ARENA) && (sTurn.taken & AFTER_GOAL) ? AFTER_GOAL : AS_IT_BEGINS;
+}
+
+/* AFTER_GOAL is there while its bit is set, the others while theirs isn't */
+static bool HasRoom(const struct Lesson * lesson, int place)
+{
+    int room = RoomFor(lesson, place);
+
+    return ((sTurn.taken & room) != 0) == (room == AFTER_GOAL);
+}
+
+/* Everyone can brace, and has nobody to hit as a run begins. What else is new then can still be told a turn later */
+static bool IsKeptForBrace(const struct Lesson * lesson, int place)
+{
+    return IsFirstTurn() && !WasGiven(LESSON_BRACE) && lesson != &sLessons[LESSON_BRACE] && lesson->rank != DANGER
+        && RoomFor(lesson, place) == LATER;
+}
+
+static void TakeRoom(const struct Lesson * lesson, int place)
+{
+    sTurn.taken ^= RoomFor(lesson, place);
+
+    if (lesson == &sLessons[LESSON_GOAL])
+        sTurn.taken |= AFTER_GOAL;
 }
 
 void Gambler_BoutBegins(void * nothing)
 {
     sTurn.turn = 0;
-    sTurn.given = 0;
+    sTurn.taken = 0;
+}
+
+static bool IsDue(int i, int place)
+{
+    const struct Lesson * lesson = &sLessons[i];
+
+    return lesson->words != 0 && lesson->place == place && !WasGiven(i) && !((lesson->flags & NOT_WITH_BAR) && Bar_IsHouse())
+        && (!IsInBout(place) || (HasRoom(lesson, place) && !IsKeptForBrace(lesson, place))) && (lesson->isDue == NULL || lesson->isDue());
 }
 
 bool Gambler_Speaks(int place, struct Text * lines, ProcPtr proc)
 {
-    int i;
+    int i, rank;
 
     if (!IsOn())
         return FALSE;
 
-    for (i = 0; i < LESSONS; i++)
+    if (sTurn.turn != gPlaySt.chapterTurnNumber)
     {
-        const struct Lesson * lesson = &sLessons[i];
-        bool counts = IsInBout(place) && !(lesson->flags & ALWAYS);
-
-        if (lesson->place != place || WasGiven(i) || (counts && !HasTime())
-            || ((lesson->flags & NOT_WITH_BAR) && Bar_IsHouse()) || (lesson->isDue != NULL && !lesson->isDue()))
-            continue;
-
-        if (counts)
-            sTurn.given++;
-
-        Gambler_Says(lesson->words, lines, proc);
-        return TRUE;
+        sTurn.turn = gPlaySt.chapterTurnNumber;
+        sTurn.taken = 0;
     }
+
+    for (rank = FIRST; rank < RANKS; rank++)
+        for (i = 0; i < LESSONS; i++)
+        {
+            if (sLessons[i].rank != rank || !IsDue(i, place))
+                continue;
+
+            if (IsInBout(place))
+                TakeRoom(&sLessons[i], place);
+
+            Gambler_Says(sLessons[i].words, lines, IsInBout(place) || place == AT_KNEELING || place == AT_ROAD, proc);
+            return TRUE;
+        }
 
     return FALSE;
 }

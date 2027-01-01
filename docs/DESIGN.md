@@ -194,7 +194,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B111:** On an empty save, the old gambler greets the player before the house choice and asks if they are new. "Teach me" turns his lessons on, "I know it all" turns them off. This takes the place of the page "Before you begin".
 - **B112:** While he is turned off he gives no lesson in any run. Options has a row for him: on, off, or reset, which is the same as "Reset tutorial" (B147).
 - **B113:** Each lesson comes the first time its moment arrives, and never a second time, also after the game was switched off or a new run began. Once all were given he is silent. Only a reset brings them back.
-- **B114:** No more than two lessons come in one turn, and no more than two when a screen between bouts opens. Those marked *always* don't count.
+- **B114:** One lesson comes as the player's turn begins, and at most one more later in that turn, after someone has gone somewhere. Two never follow each other at once, except that on the turn that has the goal, the lesson on what the arena holds may come right after it. No more than two come when a screen between bouts opens.
 - **B115:** A lesson that has to wait is dropped for now if its moment has passed. It counts as not given.
 - **B116:** No lesson comes up while the rivals act, except a kneeling captain's.
 - **B117:** The lesson on the thumb comes before turn 3's first move at the latest.
@@ -203,7 +203,16 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 - **B120:** Every number he names is the rule's. In the Crowdpleaser's house he holds back each lesson that isn't true there.
 - **B121:** Every line of his fits its box, and his face and box leave the roar in sight.
 
+- **B156:** If several lessons are due at once, a boss or a house goes first, then danger, then what is new on the sand, then tips. On a bout's first turn the later place is kept for bracing until he has told it, and only danger may take it.
+- **B157:** The lesson on pillars comes as the first turn begins in an arena that has them, before anyone walks. The one on the roar comes on turn 2 and also says that it sinks. Those on a Trapper, an Enchanter and a Hexer come when the player moves one.
+- **B158:** The lesson on the crowd's wish comes on the road map, which shows the wish. The one on legends comes before the player chooses who.
+- **B159:** When the Collector's first case is full, a lesson says that it is why they hit harder, and that Smash or a critical ends it. It is new for saves from 1.1 too.
+- **B160:** In a bout and on the road map his face is no larger than two tiles by two, on the corner of his box. On the other screens it is large.
+- **B161:** The guide calls bracing by the command's name, and says what a full case adds: 1 damage in the first circuit, 2 from the second on.
+
 *B111 to B121 are decided: Tyler, 2026-12-31, picked "Build all of it" for the page with all his lessons and these rules.*
+
+*B114 was changed and B156 to B161 were decided on 2027-01-01, after version 1.1 was played. Until then two lessons could come in a row, and some came on top.*
 
 **Faces and looks** ([where each picture comes from](ART.md))
 

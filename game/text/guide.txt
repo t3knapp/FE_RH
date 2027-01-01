@@ -178,8 +178,8 @@ move.
 Brace
 
 ## RULE_BRACE_ABOUT
-Choose Wait in the menu, in place
-of an attack. That is Brace.
+Choose Brace in the menu, in place
+of an attack.
 
 ## RULE_BRACE_1
 What it does
@@ -310,7 +310,7 @@ or theirs.
 Taking one
 
 ## RULE_SAND_1_ABOUT
-Pick Take or Wait there. If you
+Pick Take or Brace there. If you
 attack from there, it stays.
 
 ## RULE_SAND_2
@@ -633,8 +633,8 @@ bends a rule.
 ## RULE_BOSSES_1
 The Collector
 ## RULE_BOSSES_1_ABOUT
-1 more attack for each weapon that
-stands in a case. Smash them.
+1 more damage for each full case,
+2 from circuit 2 on. Smash them.
 ## RULE_BOSSES_2
 The Beast Pit
 ## RULE_BOSSES_2_ABOUT
