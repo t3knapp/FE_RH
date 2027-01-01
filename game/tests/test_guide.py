@@ -1,7 +1,15 @@
 """The guide, the rules to read in a fight: B24."""
 
+import re
+import unittest
+from pathlib import Path
+
 from building import BuildTest
 from resting import all_rows, pick, too_long, wait_page
+
+from game import constant
+
+HERE = Path(__file__).resolve().parent.parent
 
 ENTRIES = 12
 
@@ -54,6 +62,25 @@ class Guide(BuildTest):
         fight.wait(60)
         self.assertTrue(fight.is_our_turn())
         fight.screenshot("fixes3_back_on_the_map")
+
+
+class GuideWords(unittest.TestCase):
+    """What the guide says, as text/guide.txt has it"""
+
+    def about(self, rule: str) -> str:
+        found = re.search(rf"^## {rule}\n((?:(?!##).+\n?)+)", (HERE / "text/guide.txt").read_text(), re.M)
+        assert found, f"the guide has no {rule}"
+        return " ".join(found[1].split())
+
+    def test_b161_bracing_has_the_name_of_its_command(self) -> None:
+        for rule in ("RULE_BRACE_ABOUT", "RULE_SAND_1_ABOUT"):
+            self.assertIn("Brace", self.about(rule))
+            self.assertNotIn("Wait", self.about(rule))
+
+    def test_b161_what_a_full_case_adds(self) -> None:
+        about = self.about("RULE_BOSSES_1_ABOUT")
+        self.assertIn(f"{constant('GRIP_FIRST')} more damage", about)
+        self.assertIn(f"{constant('GRIP_LATER')} from circuit 2 on", about)
 
 
 class GuideCoversAll(BuildTest):

@@ -31,26 +31,22 @@ But two hands guard one back.
 First time? Bring somebody.
 
 ## OLDMAN_GOAL
-The box says who has to fall.
-Do that and you've won.
+When I'm done, a box says who
+has to fall. Do that, you win.
 
 ## OLDMAN_ROAR
 That's the roar up there. The
 crowd's love, from 0 to 10.[A]
 Down a rival or land a
-critical, and up it goes.
+critical, and up it goes.[A]
+Each new turn costs you 1, and
+1 more if nobody attacked.
 
 ## OLDMAN_BRACE
 Nobody to hit? Pick Brace.
 They hold their ground.[A]
 The next hit on them does only
 half. Cheapest trick I know.
-
-## OLDMAN_SINKS
-The crowd's bored already. You
-lose 1 roar each new turn.[A]
-And 1 more if none of yours
-attacked. So go hit someone!
 
 ## OLDMAN_THUMB
 See the thumb by the roar? It
@@ -125,16 +121,16 @@ So don't stand there. Better:
 make sure that they do.
 
 ## OLDMAN_PILLAR
-That pillar's loose. Push it
-and it falls on the stripes.[A]
-Crowd pays if it hits a rival
-and you attacked that turn.
+See a pillar? Stand beside it
+and pick Push. It falls away[A]
+from you after their turn. So
+aim it where a rival stands.
 
 ## OLDMAN_DEMAND
-The crowd has a wish. Read it
-up there and make it true.[A]
-It pays 2 roar. They're cheap
-dates, but they do pay.
+When I'm done, read the green
+line. That's the crowd's wish.[A]
+Do it, get 2 roar. You won't
+see it out there. Remember it.
 
 ## OLDMAN_TRAPS
 Your Trapper can hide a trap
@@ -237,8 +233,8 @@ Now the other half. Pick what
 makes the first one filthy.
 
 ## OLDMAN_LEGEND
-A legend! I knew you when you
-were cheap. Go on, show off.
+One of them becomes a legend.
+Only one, so pick your star.
 
 ## OLDMAN_FULL_TEAM
 No room left. Take one in and
@@ -247,10 +243,18 @@ one goes, with all their gear.
 ## OLDMAN_COLLECTOR
 The Collector. A weapon lands
 each turn. Get there first![A]
-Each one makes them stronger.
-A critical knocks one loose.[A]
+What they grab goes in a glass
+case, and they hit harder.[A]
 At 5 roar or more, they land
 nearer you. So please them.
+
+## OLDMAN_CASE
+A full case! That's why they
+hit harder.[A]
+Stand beside it, pick Smash.
+That bonus is gone for good.[A]
+A critical also knocks their
+newest one loose. Go get it.
 
 ## OLDMAN_TWINS
 Twins. Down one, and they get

@@ -503,7 +503,7 @@ static void MakeRoom(const struct Page * page)
 
 void Page_LetSpeak(ProcPtr proc, int message)
 {
-    Gambler_Says(message, &sTexts[LINE_ABOUT], proc);
+    Gambler_Says(message, &sTexts[LINE_ABOUT], FALSE, proc);
 }
 
 /* Whether something comes before the player's turn on this page. It is drawn again afterwards */

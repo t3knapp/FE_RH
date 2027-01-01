@@ -616,13 +616,13 @@ You said yes to the whole page of lessons. These are the choices underneath.
 | Question | What we chose | Why | To change it |
 |---|---|---|---|
 | Does your save from 1.0 get the lessons? | He asks once, as the next run starts. "I know it all" keeps him quiet | You know the rules already, but may want to hear him | Leave it |
-| Does he interrupt with two lessons in a row? | Yes, up to two a turn and two when a screen opens. Warnings about bosses and kneeling captains come on top | More would be a lecture, fewer would leave things unsaid in the first bout | Easy: one number each |
+| Does he interrupt with two lessons in a row? | Not in a bout any more: one as the turn begins, one later in it. Only what the arena holds may follow the goal. When a screen opens, still two (B114) | Changed after version 1.1 was played: in a pile, lessons came late | Some work |
 | Trading places: when does he tell you? | When one of the two is under half health | Two neighbors are there on turn 1, when it is no use yet | Easy |
 | Where is his switch? | Last row in Options, now called Tutorial: on, off, reset | "just the options" | Easy |
 | Where is "Reset tutorial"? | Under New run, and in Options as "Reset". Both do the same: he forgets what he said, and is turned on | The decision was that the button only resets | Easy |
 | When is it there? | Once he has given a lesson. New run then takes one more press | On a first run there is nothing to reset | Easy |
 | What does a reset do to the hello? | Nothing. He says every lesson once more, but doesn't ask again who is new | He has the answer already | Easy |
-| His face hides part of the screen | He moves to the side with fewer fighters. On a page the right side is empty while he talks | The face is large. Smaller would be a new drawing | Some work |
+| His face hides part of the screen | In a bout and on the road it is small, on the corner of his box, at the side with fewer fighters. On a page it is large (B160) | Changed after version 1.1 was played: the large face covered the team | Easy |
 | **We changed older tests** | Three tests of the page "Before you begin" are gone with the page. One test of old saves now expects the older of the two copies to keep its old size after one save | He took that page's place, and each save writes over the older copy only | Say so if you want to look at each |
 | **The dropped weapon** | He speaks when a rival loses their weapon, and ends with "Fetch it before they do." The approved page had one of yours lose it | In the rules only rivals can lose theirs, so the lesson would never have come | Easy: one line, or leave the lesson out |
 

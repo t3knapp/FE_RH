@@ -17,7 +17,7 @@ The report is in pull request 52, and these are its numbers.
 
 The report is [playtests/version-1.1.md](playtests/version-1.1.md). Its faults 5 to 20 are not fixed yet.
 
-- **The guide still says Wait.** "Choose Wait in the menu, in place of an attack. That is Brace." (`RULE_BRACE_ABOUT`) and "Pick Take or Wait there." (`RULE_SAND_1_ABOUT`), in `game/text/guide.txt`. The command is called Brace on the screen. Found by the review of the four wording fixes.
+- **Show the crowd's wish during a bout.** It is only on the road map, so the gambler tells the player to remember it. Found while the lessons got their moments.
 
 ## Shelved ideas
 
