@@ -154,6 +154,21 @@ class Greed(Hall):
         self.assertEqual(len(self.game.unit("collector").items), 3, "not in their own hands")
         self.game.screenshot("collector_on_show")
 
+    def test_b156_what_we_put_down_can_end_up_on_show(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.game.write(self.game.unit_address("lord") + 30, TWO)
+        self.put(STEEL_AXE, (3, 8), kind=CROWD)
+        self.game.walk("lord", 3, 8)
+        self.game.choose("Take")
+        self.game.press("A", 30)
+        self.game.choose("Wait")
+        self.game.settle()
+        self.game.stand("lord", (1, 1))
+        self.game.stand("collector", (5, 8))
+        self.game.end_turn()
+        self.assertEqual((self.cases()[0], self.sand()), (STEEL_SWORD, []))
+
     def test_b96_leaves_a_relic_where_it_lies(self) -> None:
         self.alone()
         self.no_more_rain()
@@ -484,7 +499,7 @@ class Keep(Hall):
                     self.take("kesh", STEEL_LANCE, (4, 6))
                     self.game.end_turn()
                     self.nothing_in_the_air()
-                self.swap("kesh", STEEL_AXE, (4, 5), 1)
+                self.swap("kesh", STEEL_AXE, (5, 6), 1)
                 self.assertEqual([(i, kind) for i, _, _, kind in self.sand()], [(STEEL_LANCE, CROWD)])
                 self.win()
                 self.game.settle()

@@ -506,6 +506,31 @@ static struct Unit * HolderOf(struct Borrowed * borrowed)
     return NULL;
 }
 
+/* Theirs came last, so the last ones of a kind are the crowd's. */
+s8 Collector_IsPutDown(struct Unit * unit, int slot)
+{
+    struct Borrowed * found = NULL;
+    int item = GetItemIndex(unit->items[slot]);
+    int i, count = 0;
+
+    for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
+        if (gCollector.borrowed[i].item == item && item != 0 && HolderOf(&gCollector.borrowed[i]) == unit)
+        {
+            found = &gCollector.borrowed[i];
+            count++;
+        }
+
+    for (i = slot + 1; i < UNIT_ITEM_COUNT; i++)
+        if (unit->items[i] != 0 && GetItemIndex(unit->items[i]) == item)
+            count--;
+
+    if (count <= 0)
+        return FALSE;
+
+    found->item = 0;
+    return TRUE;
+}
+
 static int CountBorrowed(int item)
 {
     int i, count = 0;

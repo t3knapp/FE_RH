@@ -1,9 +1,12 @@
 ## TAKE_HELP
-Pick up what lies here. You
-can still act.
+Take what lies here, or swap
+for it. You can still act.
 
 ## TAKE_FULL
 Your hands are full.
+
+## TAKE_SWAPS
+Leave what for the 
 
 ## RIVAL_TAKES
  takes the 

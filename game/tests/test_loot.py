@@ -516,11 +516,15 @@ class Swapping(Loot):
         self.game.walk("kesh", 4, 6)
         self.game.choose("Take")
         self.game.screenshot("swap_list")
+        self.game.press("r", 40)
+        self.game.screenshot("swap_help")
+        self.game.press("B", 30)
         self.game.press("B", 30)
         self.assertIn("Take", self.game.menu())
         self.assertEqual(self.game.unit("kesh").items, [(STEEL_SWORD, 20), (STEEL_AXE, 7)])
         self.assertEqual(self.sand(), before)
-        self.game.press("B", 60)
+        for _ in range(2):  # back to where they came from, and let go of them
+            self.game.press("B", 60)
         self.game.walk("kesh", 4, 5)  # the step back is still free
 
     def test_b156_a_free_hand_is_never_asked(self) -> None:
@@ -572,8 +576,16 @@ class Swapping(Loot):
         self.put(IRON_LANCE, (4, 6))
         self.game.walk("kesh", 4, 6)
         self.leave(0)
-        owner = self.game.read(self.game.place("gSand") + 13 * 8 + 5, 1)[0]
-        self.assertEqual(owner, self.game.unit("kesh").slot, "ours, which rivals leave alone")
+        self.game.choose("Wait")
+        self.game.settle()
+        self.game.stand("kesh", (1, 1))
+        self.game.stand("rival", (5, 6))
+        self.game.set_state("rival", "held", 0)
+        self.game.set_state("rival", "disarmed", 1)
+        before = self.sand()
+        self.assertEqual(before[0][:3], (STEEL_SWORD, 20, (4, 6)))
+        self.game.end_turn()
+        self.assertEqual(self.sand(), before)
 
 
 class Hands(Loot):
