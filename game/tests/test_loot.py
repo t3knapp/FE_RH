@@ -572,20 +572,27 @@ class Swapping(Loot):
         self.assertIn(bytes([STEEL_SWORD, 20]), rack)
 
     def test_b156_a_rival_without_a_weapon_leaves_ours(self) -> None:
-        self.ready((STEEL_SWORD, 20), (STEEL_SWORD, 7))
-        self.put(IRON_LANCE, (4, 6))
-        self.game.walk("kesh", 4, 6)
-        self.leave(0)
-        self.game.choose("Wait")
-        self.game.settle()
-        self.game.stand("kesh", (1, 1))
-        self.game.stand("rival", (5, 6))
-        self.game.set_state("rival", "held", 0)
-        self.game.set_state("rival", "disarmed", 1)
-        before = self.sand()
-        self.assertEqual(before[0][:3], (STEEL_SWORD, 20, (4, 6)))
-        self.game.end_turn()
-        self.assertEqual(self.sand(), before)
+        """They would take the same lance if it were a rival's."""
+        for ours in (True, False):
+            with self.subTest(ours=ours):
+                self.setUp()
+                self.ready((IRON_LANCE, 20), (STEEL_AXE, 7))
+                self.game.stand("kesh", (8, 5))
+                self.put(STEEL_SWORD, (9, 6))
+                self.game.walk("kesh", 9, 6)
+                self.leave(0)
+                self.game.choose("Wait")
+                self.game.settle()
+                if not ours:
+                    self.put(IRON_LANCE, (9, 6))
+                self.game.stand("lord", (1, 2))
+                self.game.stand("kesh", (1, 1))
+                self.game.stand("rival", (8, 6))
+                self.game.set_state("rival", "held", 0)
+                self.game.set_state("rival", "disarmed", 1)
+                self.assertEqual([thing[:3] for thing in self.sand()], [(IRON_LANCE, 20, (9, 6))])
+                self.game.end_turn()
+                self.assertEqual(len(self.sand()), int(ours))
 
 
 class Hands(Loot):

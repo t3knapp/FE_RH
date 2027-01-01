@@ -485,6 +485,28 @@ class Keep(Hall):
         self.game.settle()
         self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE, STEEL_SWORD])
 
+    def test_b156_their_own_is_back_whichever_they_used_last(self) -> None:
+        """What someone attacks with moves to the front."""
+        for swords in ((19, 15), (15, 19)):
+            with self.subTest(swords=swords):
+                self.setUp()
+                self.ready()
+                self.take("kesh", STEEL_SWORD, (4, 6))
+                held = bytes([STEEL_SWORD, swords[0], STEEL_SWORD, swords[1]])
+                self.game.write(self.game.unit_address("kesh") + 30, held)
+                self.game.end_turn()
+                self.nothing_in_the_air()
+                self.put(IRON_LANCE, (5, 6))
+                self.game.walk("kesh", 5, 6)
+                self.game.choose("Take")
+                self.game.press("D", 8)
+                self.game.press("A", 30)
+                self.game.choose("Wait")
+                self.game.settle()
+                self.win()
+                self.game.settle()
+                self.assertEqual(self.items("kesh"), [STEEL_SWORD, IRON_LANCE, STEEL_SWORD])
+
     def test_b156_the_crowds_stays_the_crowds_when_it_is_put_down(self) -> None:
         """Whoever took it, or a friend they gave it to."""
         for friend in (False, True):

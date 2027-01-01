@@ -506,7 +506,7 @@ static struct Unit * HolderOf(struct Borrowed * borrowed)
     return NULL;
 }
 
-/* Theirs came last, so the last ones of a kind are the crowd's. */
+/* Only if what else they hold of this kind doesn't cover what they borrowed: one is as good as the other. */
 s8 Collector_IsPutDown(struct Unit * unit, int slot)
 {
     struct Borrowed * found = NULL;
@@ -520,8 +520,8 @@ s8 Collector_IsPutDown(struct Unit * unit, int slot)
             count++;
         }
 
-    for (i = slot + 1; i < UNIT_ITEM_COUNT; i++)
-        if (unit->items[i] != 0 && GetItemIndex(unit->items[i]) == item)
+    for (i = 0; i < UNIT_ITEM_COUNT; i++)
+        if (i != slot && unit->items[i] != 0 && GetItemIndex(unit->items[i]) == item)
             count--;
 
     if (count <= 0)
