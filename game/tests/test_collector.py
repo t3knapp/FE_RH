@@ -106,6 +106,25 @@ class Rain(Hall):
                 with self.subTest(seed=seed, roar=now):
                     self.assertTrue(ours < theirs if now >= 5 else theirs < ours, (at, ours, theirs))
 
+    def test_b74_never_behind_the_collector(self) -> None:
+        """Wherever the two stand, also side by side, where nothing is nearer to the Collector."""
+        self.only("lord", "collector")
+        for lord, collector in (((3, 4), (6, 4)), ((3, 4), (4, 4)), ((9, 7), (9, 3)), ((6, 5), (8, 5))):
+            self.game.stand("lord", lord)
+            self.game.stand("collector", collector)
+            theirs = self.steps(lord, collector)
+            for seed in range(6):
+                for roar in (1, 6):
+                    self.nothing_in_the_air()
+                    self.game.write(symbol("gRNSeeds"), struct.pack("<3H", 7919 * seed + 1, 104 * seed, 31 * seed))
+                    self.roar = roar
+                    self.side_begins(BLUE, 1)
+                    ((_, at, _),) = self.thrown()
+                    with self.subTest(lord=lord, collector=collector, seed=seed, roar=roar):
+                        self.assertLessEqual(self.steps(at, lord), theirs, at)
+                        if theirs == 1:
+                            self.assertLessEqual(self.steps(at, collector), 2, "as near to them as it can be")
+
     def test_b74_the_first_one_is_explained(self) -> None:
         self.only("lord", "collector")
         self.hold("collector")
@@ -182,6 +201,33 @@ class Greed(Hall):
         self.game.pass_turn("hit", "miss")
         self.assertEqual(self.cases()[0], STEEL_AXE)
         self.assertLess(self.game.unit("lord").health, 60)
+
+    def test_b165_picks_up_what_lies_under_them_and_goes_on(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.put(STEEL_AXE, (9, 4), kind=CROWD)
+        self.game.end_turn()
+        self.assertEqual((self.cases()[0], self.sand()), (STEEL_AXE, []))
+        self.assertLess(self.steps(self.game.unit("collector").at, FAR), self.steps((9, 4), FAR))
+
+    def test_b165_and_then_strikes_whoever_is_in_reach(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.game.stand("lord", (6, 4))
+        self.game.set("lord", speed=0, **TOUGH)
+        self.put(STEEL_AXE, (9, 4), kind=CROWD)
+        self.game.end_turn()
+        self.assertEqual(self.cases()[0], STEEL_AXE)
+        self.assertEqual(self.steps(self.game.unit("collector").at, (6, 4)), 1)
+
+    def test_b165_with_every_case_full_it_stays_where_it_lies(self) -> None:
+        self.alone()
+        self.no_more_rain()
+        self.show(*[STEEL_AXE] * 5)
+        self.put(STEEL_AXE, (9, 4), kind=CROWD)
+        self.game.end_turn()
+        self.assertEqual(len(self.sand()), 1)
+        self.assertNotEqual(self.game.unit("collector").at, (9, 4))
 
     def test_b74_a_trap_on_the_way_does_not_put_them_off(self) -> None:
         self.alone()

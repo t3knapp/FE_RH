@@ -290,6 +290,29 @@ class Gifts(Loot):
         self.assertIn((0x17, 10), self.game.unit("rival").items)
         self.assertEqual(self.sand(), [])
 
+    def test_b165_a_rival_takes_a_gift_from_under_their_feet_and_goes_on(self) -> None:
+        self.only("lord", "rival")
+        self.game.stand("lord", (1, 8))
+        self.game.stand("rival", (13, 1))
+        self.put(0x17, (13, 1), 10, GIFT)
+        self.end()
+        self.watch_popup("loot_rival_takes_here")
+        self.game.wait_for_turn()
+        self.assertIn((0x17, 10), self.game.unit("rival").items)
+        self.assertEqual(self.sand(), [])
+        self.assertNotEqual(self.game.unit("rival").at, (13, 1))
+
+    def test_b165_so_does_one_without_a_weapon(self) -> None:
+        self.only("lord", "rival")
+        self.game.stand("lord", (1, 8))
+        self.game.stand("rival", (13, 1))
+        self.game.set_state("rival", "disarmed")
+        self.put(IRON_LANCE, (13, 1), 10)
+        self.game.end_turn()
+        self.assertEqual(self.game.state("rival", "disarmed"), 0)
+        self.assertEqual(self.sand(), [])
+        self.assertNotEqual(self.game.unit("rival").at, (13, 1))
+
     def test_b8_and_drops_it_again_when_they_fall(self) -> None:
         self.only("lord", "rival", "captain")
         self.game.write(self.game.unit_address("rival") + 30, bytes([IRON_LANCE, 9, 0x17, 10]))
