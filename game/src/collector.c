@@ -127,11 +127,26 @@ struct Spot
     u8 x, y;
 };
 
-/* Lists where a weapon can land. Loud, the crowd throws it nearer ours, and otherwise nearer the Collector. */
-static int ListSpots(struct Unit * collector, s8 anywhere)
+#define ANYWHERE 64 /* more than any arena is long and wide */
+
+static int NearestOf(const struct Spot * ours, int size, int x, int y)
+{
+    int i, nearest = 0xFF;
+
+    for (i = 0; i < size; i++)
+        if (RECT_DISTANCE(ours[i].x, ours[i].y, x, y) < nearest)
+            nearest = RECT_DISTANCE(ours[i].x, ours[i].y, x, y);
+
+    return nearest;
+}
+
+/* Lists where a weapon can land. Loud, the crowd throws it nearer ours, and otherwise nearer the Collector, or at most so
+   many tiles further from them than from the others. Never behind the Collector, or they'd turn their back on the fight
+   for it. */
+static int ListSpots(struct Unit * collector, int further)
 {
     struct Spot ours[OURS];
-    int id, x, y, i, size = 0, count = 0;
+    int id, x, y, front, size = 0, count = 0;
     s8 loud = gCrowd.roar >= ROAR_LIVES;
 
     for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
@@ -146,18 +161,16 @@ static int ListSpots(struct Unit * collector, s8 anywhere)
         }
     }
 
+    front = further == ANYWHERE ? 0xFF : NearestOf(ours, size, collector->xPos, collector->yPos);
+
     for (y = 0; y < gBmMapSize.y; y++)
     {
         for (x = 0; x < gBmMapSize.x; x++)
         {
             int theirs = RECT_DISTANCE(collector->xPos, collector->yPos, x, y);
-            int nearest = 0xFF;
+            int nearest = NearestOf(ours, size, x, y);
 
-            for (i = 0; i < size; i++)
-                if (RECT_DISTANCE(ours[i].x, ours[i].y, x, y) < nearest)
-                    nearest = RECT_DISTANCE(ours[i].x, ours[i].y, x, y);
-
-            if (!anywhere && (loud ? nearest >= theirs : theirs >= nearest))
+            if (nearest > front || (loud ? nearest - theirs : theirs - nearest) >= further)
                 continue;
 
             if (!Throw_CanLand(x, y))
@@ -176,15 +189,13 @@ static int ListSpots(struct Unit * collector, s8 anywhere)
 static void ThrowNext(void)
 {
     struct Unit * collector = Collector_Here();
-    int count, pick;
+    int further, pick, count = 0;
 
     if (collector == NULL || gPlaySt.chapterTurnNumber + 1 > RAIN_LAST_TURN)
         return;
 
-    count = ListSpots(collector, FALSE);
-
-    if (count == 0)
-        count = ListSpots(collector, TRUE);
+    for (further = 0; further <= ANYWHERE && count == 0; further++)
+        count = ListSpots(collector, further);
 
     if (count == 0)
         return;
@@ -303,6 +314,15 @@ void Collector_Wants(struct Errand * errand)
         errand->x = x;
         errand->y = y;
     }
+}
+
+/* One lay under them as their go began */
+void Collector_SeesStay(struct Stays * stays)
+{
+    struct OnSand * thing = Sand_At(stays->unit->xPos, stays->unit->yPos);
+
+    if (stays->unit == Collector_Here() && FreeCase() != NULL && thing != NULL && IsForShow(thing->item))
+        stays->takes = TRUE;
 }
 
 /* Theirs goes into a case. While they stand, one of ours with full hands throws it out of the arena, so that getting

@@ -3,6 +3,7 @@ listen bout_begin Collector_BoutBegins
 listen side_begin Collector_SideBegins 70 # behind the crowd, whose roar says where, and behind what lands now
 listen errand Collector_Wants 40
 listen sand_end Collector_SeesMoveEnd
+listen rival_stays Collector_SeesStay
 listen blow Collector_ChangesBlow
 listen strike Collector_SeesStrike
 listen floor_laid Collector_DrawCases

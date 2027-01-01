@@ -57,6 +57,9 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
 void Floor_ShowHurt(struct Unit * unit, int damage, int how);
 void Floor_HurtShown(void);
 
+/* What the floor will do to someone who is there when it acts next, as things are now. The lion bites only the weakest. */
+int Floor_HarmAt(struct Unit * unit, int x, int y);
+
 /* Whether what was marked is still coming down. Something else may wait for it */
 bool Floor_IsFalling(void);
 
