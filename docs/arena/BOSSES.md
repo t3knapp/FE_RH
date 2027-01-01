@@ -60,7 +60,7 @@ Tyler, 2026-12-29, on five bosses that each bend one rule: "Yeah those sound oka
 
 **What you can do about it**
 
-- **Get there first.** Anyone who ends a move on a weapon takes it. If your hands are full, it goes out of the arena.
+- **Get there first.** Anyone who ends a move on a weapon takes it. If your hands are full, it goes out of the arena, unless you choose Take first and swap. But what you leave can end up in a glass case, and then it's gone for good.
 - **Use their greed.** You know where they're going, so put a trap or your best fighter there.
 - **Land a critical** and their newest weapon flies out onto a tile beside them. A sure critical works too.
 - **Mind where people fall.** Down their teammate next to them and you've fed them.

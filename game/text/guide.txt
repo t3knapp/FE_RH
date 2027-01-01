@@ -529,7 +529,7 @@ in the shop, and at a rest.
 Two weapons
 ## RULE_HANDS_1_ABOUT
 One more with the Big Belt. With
-full hands, nobody picks one up.
+full hands, Take lets you swap.
 ## RULE_HANDS_2
 One item, one charm
 ## RULE_HANDS_2_ABOUT

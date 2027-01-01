@@ -11,6 +11,8 @@
 #include "collector.h"
 #include "bm.h"
 #include "bmitem.h"
+#include "bb.h"
+#include "bmmenu.h"
 #include "bmmap.h"
 #include "bmmind.h"
 #include "bmudisp.h"
@@ -20,6 +22,7 @@
 #include "gear.h"
 #include "hardware.h"
 #include "icon.h"
+#include "statscreen.h"
 #include "popup.h"
 #include "soundwrapper.h"
 #include "uimenu.h"
@@ -140,9 +143,12 @@ s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
     if (!UnitAddItem(unit, thing->item))
         return FALSE;
 
-    taken.unit = unit;
-    taken.item = thing->item;
-    Tell_taken(&taken);
+    if (thing->from != FROM_SWAP && !(thing->from == FROM_COLLECTORS_CROWD && thing->owner != 0))
+    {
+        taken.unit = unit;
+        taken.item = thing->item;
+        Tell_taken(&taken);
+    }
 
     if (thing->from == FROM_COLLECTORS_CROWD && UNIT_FACTION(unit) == FACTION_BLUE)
         Collector_SeesTaken(unit, thing->item);
@@ -213,8 +219,11 @@ void Sand_BoutEnds(void)
         unit = gSand[i].item != 0 && gSand[i].owner != 0 && gSand[i].from != FROM_COLLECTORS_CROWD
             ? GetUnit(gSand[i].owner) : NULL;
 
-        if (unit != NULL && UNIT_IS_VALID(unit))
-            Sand_Give(unit, &gSand[i]);
+        if (unit != NULL && UNIT_IS_VALID(unit) && !Sand_Give(unit, &gSand[i]))
+        {
+            gSand[i].owner = TEAMS_OWN; /* they swapped so often that they can't hold it all */
+            continue;
+        }
 
         gSand[i].item = 0;
     }
@@ -263,8 +272,99 @@ static u8 Take_IsAvailable(const struct MenuItemDef * def, int number)
     if (Sand_InReach() == NULL || Is_Beast(gActiveUnit) || Is_Risen(gActiveUnit) || (gActiveUnit->state & US_CANTOING))
         return MENU_NOTSHOWN;
 
-    return Gear_HasHandsFor(gActiveUnit, Sand_InReach()->item) ? MENU_ENABLED : MENU_DISABLED;
+    if (Gear_HasHandsFor(gActiveUnit, Sand_InReach()->item)
+        || Gear_Held(gActiveUnit, Gear_KindOf(Sand_InReach()->item)) != 0)
+        return MENU_ENABLED;
+
+    return MENU_DISABLED;
 }
+
+/* ---------------------------------------------------------------- with full hands they leave something for it */
+
+static u8 Leave_IsAvailable(const struct MenuItemDef * def, int number)
+{
+    int item = gActiveUnit->items[number];
+
+    return item != 0 && Gear_KindOf(item) == Gear_KindOf(Sand_InReach()->item) ? MENU_ENABLED : MENU_NOTSHOWN;
+}
+
+static int Leave_Draw(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    DrawItemMenuLine(&item->text, gActiveUnit->items[item->itemNumber], TRUE,
+        gBG0TilemapBuffer + TILEMAP_INDEX(item->xTile, item->yTile));
+    BG_EnableSyncByMask(BG0_SYNC_BIT);
+    return 0;
+}
+
+static u8 Leave_Help(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    StartItemHelpBox(item->xTile * 8, item->yTile * 8, gActiveUnit->items[item->itemNumber]);
+    return 0;
+}
+
+static u8 Take_IsDone(void)
+{
+    gBmSt.taken_action |= TAKEN_ACTION_SAND;
+    gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
+    PlaySoundEffect(SONG_5A);
+
+    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_CLEAR;
+}
+
+/* They trade places. Ours lies where the other one did, also if that is a few tiles away. */
+static u8 Leave_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
+{
+    struct OnSand * thing = Sand_InReach();
+    int slot = item->itemNumber;
+    struct OnSand left;
+
+    left.item = gActiveUnit->items[slot];
+    left.x = thing->x;
+    left.y = thing->y;
+    left.from = Collector_IsPutDown(gActiveUnit, slot) ? FROM_COLLECTORS_CROWD : FROM_SWAP;
+    left.owner = gActiveUnit->index;
+
+    UnitRemoveItem(gActiveUnit, slot);
+    Sand_Give(gActiveUnit, thing);
+    *thing = left;
+
+    return Take_IsDone();
+}
+
+/* Says what they would get: the box in the corner only knows its kind. */
+static void Leave_Ask(ProcPtr menu)
+{
+    SCRATCH_DATA static char words[48] = { 0 };
+    char * to = words;
+    const char * from;
+
+    for (from = GetStringFromIndex(MSG_TAKE_SWAPS); *from > 1; from++)
+        *to++ = *from;
+    for (from = GetItemName(Sand_InReach()->item); *from > 1 && to < words + sizeof(words) - 2; from++)
+        *to++ = *from;
+    *to++ = '?';
+    *to = 0;
+
+    StartSubtitleHelp(menu, words);
+}
+
+static void Leave_Ends(struct MenuProc * menu)
+{
+    EndSubtitleHelp();
+}
+
+#define LEAVE { .name = "", .isAvailable = Leave_IsAvailable, .onDraw = Leave_Draw, .onSelected = Leave_Chosen }
+
+static CONST_DATA struct MenuItemDef sLeaveRows[] = { LEAVE, LEAVE, LEAVE, LEAVE, LEAVE, { 0 } };
+
+static CONST_DATA struct MenuDef sLeaveMenu = {
+    .rect = { 1, 3, 14, 0 },
+    .menuItems = sLeaveRows,
+    .onEnd = Leave_Ends,
+    .onBPress = ItemMenu_ButtonBPressed,
+    .onRPress = MenuAutoHelpBoxSelect,
+    .onHelpBox = Leave_Help,
+};
 
 /* It is free: the menu comes back, as it does after a visit to the supplies, but walking back is over. */
 static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
@@ -275,12 +375,15 @@ static u8 Take_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
         return MENU_ACT_SND6B;
     }
 
-    Sand_Give(gActiveUnit, Sand_InReach());
-    gBmSt.taken_action |= TAKEN_ACTION_SAND;
-    gActionData.unitActionType = UNIT_ACTION_TRADED_SUPPLY;
-    PlaySoundEffect(SONG_5A);
+    if (!Gear_HasHandsFor(gActiveUnit, Sand_InReach()->item))
+    {
+        ResetTextFont();
+        Leave_Ask(StartSemiCenteredOrphanMenu(&sLeaveMenu, gBmSt.cursorTarget.x - gBmSt.camera.x, 1, 15));
+        return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_SND6A | MENU_ACT_CLEAR;
+    }
 
-    return MENU_ACT_SKIPCURSOR | MENU_ACT_END | MENU_ACT_CLEAR;
+    Sand_Give(gActiveUnit, Sand_InReach());
+    return Take_IsDone();
 }
 
 CONST_DATA struct MenuItemDef gTakeCommand = {
