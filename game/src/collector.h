@@ -34,7 +34,7 @@ struct Collector
     u8 cases; /* how many the arena has */
     struct Case show[MOST_CASES];
     struct Borrowed borrowed[8];
-    u16 brought[16]; /* what each of ours had of the crowd's kinds as the bout began */
+    u16 own[16]; /* how many of each of the crowd's kinds ours hold that are theirs */
 };
 
 extern struct Collector gCollector;
@@ -63,6 +63,12 @@ void Collector_SaysTaken(ProcPtr proc, struct Unit * unit, int item);
 
 /* One of ours took something that the crowd threw for the Collector. */
 void Collector_SeesTaken(struct Unit * unit, int item);
+
+/* They get this many more of their own, or fewer. What a beast ate or what broke isn't told. */
+void Collector_SeesOwn(struct Unit * unit, int item, int more);
+
+/* Before anyone gets a weapon: a borrowed one that is used up is forgotten, or the new one would pass for it. */
+void Collector_ForgetsUsedUp(void);
 
 /* They fall and drop this. TRUE if it was one of those, which it is again. */
 s8 Collector_TakesBack(struct Unit * unit, int item);

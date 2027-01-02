@@ -140,6 +140,8 @@ s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 {
     struct Taken taken;
 
+    Collector_ForgetsUsedUp();
+
     if (!UnitAddItem(unit, thing->item))
         return FALSE;
 
@@ -152,6 +154,8 @@ s8 Sand_Give(struct Unit * unit, struct OnSand * thing)
 
     if (thing->from == FROM_COLLECTORS_CROWD && UNIT_FACTION(unit) == FACTION_BLUE)
         Collector_SeesTaken(unit, thing->item);
+    else
+        Collector_SeesOwn(unit, thing->item, 1);
 
     thing->item = 0;
     return TRUE;
@@ -197,6 +201,9 @@ void Sand_SeesFall(struct Fall * fall)
         }
 
         UnitRemoveItem(unit, i);
+
+        if (ours && !borrowed)
+            Collector_SeesOwn(unit, item, -1);
 
         if (ours)
             return;
@@ -323,6 +330,9 @@ static u8 Leave_Chosen(struct MenuProc * menu, struct MenuItemProc * item)
     left.y = thing->y;
     left.from = Collector_IsPutDown(gActiveUnit, slot) ? FROM_COLLECTORS_CROWD : FROM_SWAP;
     left.owner = gActiveUnit->index;
+
+    if (left.from == FROM_SWAP)
+        Collector_SeesOwn(gActiveUnit, left.item, -1);
 
     UnitRemoveItem(gActiveUnit, slot);
     Sand_Give(gActiveUnit, thing);

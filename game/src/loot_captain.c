@@ -3,6 +3,7 @@
 #include "loot.h"
 #include "room.h"
 #include "bosses.h"
+#include "collector.h"
 #include "beasts.h"
 #include "teams.h"
 #include "classes.h"
@@ -236,7 +237,9 @@ static void Kneel_HandOver(ProcPtr proc)
 {
     if (sKneeling.waits == 2)
     {
+        Collector_ForgetsUsedUp();
         UnitAddItem(GetUnit(sKneeling.by), sKneeling.item);
+        Collector_SeesOwn(GetUnit(sKneeling.by), sKneeling.item, 1);
         Sand_SaysGot(proc, sKneeling.item);
     }
     else if (sKneeling.waits == 3)

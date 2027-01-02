@@ -229,16 +229,40 @@ static int CountOf(struct Unit * unit, int item)
     return count;
 }
 
-/* How many of a kind one of ours had as the bout began */
-static int Brought(int id, int item)
+#define KIND_MOST ((1 << KIND_BITS) - 1)
+
+/* How many of a kind one of ours holds that are their own */
+static int OwnOf(int id, int item)
 {
     int i;
 
     for (i = 0; i < ARRAY_COUNT(sKinds); i++)
         if (sKinds[i] == item)
-            return (gCollector.brought[id - 1] >> (KIND_BITS * i)) & ((1 << KIND_BITS) - 1);
+            return (gCollector.own[id - 1] >> (KIND_BITS * i)) & KIND_MOST;
 
     return 0;
+}
+
+void Collector_SeesOwn(struct Unit * unit, int item, int more)
+{
+    int i, count;
+
+    if (gCollector.unit == 0 || UNIT_FACTION(unit) != FACTION_BLUE || unit->index > OURS)
+        return;
+
+    for (i = 0; i < ARRAY_COUNT(sKinds); i++)
+    {
+        if (sKinds[i] != GetItemIndex(item))
+            continue;
+
+        count = OwnOf(unit->index, sKinds[i]) + more;
+
+        if (count < 0 || count > KIND_MOST)
+            return;
+
+        gCollector.own[unit->index - 1] &= ~(KIND_MOST << (KIND_BITS * i));
+        gCollector.own[unit->index - 1] |= count << (KIND_BITS * i);
+    }
 }
 
 /* Everyone stands on the sand, and turn 1 is about to begin. */
@@ -262,7 +286,7 @@ void Collector_BoutBegins(void)
     for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
         if (UNIT_IS_VALID(GetUnit(id)))
             for (i = 0; i < ARRAY_COUNT(sKinds); i++)
-                gCollector.brought[id - 1] |= CountOf(GetUnit(id), sKinds[i]) << (KIND_BITS * i);
+                gCollector.own[id - 1] |= CountOf(GetUnit(id), sKinds[i]) << (KIND_BITS * i);
 
     gCollector.grip = gBout.fight == FIGHT_OF_RUN && CIRCUIT_OF(gRun.won + 1) > 1 ? GRIP_LATER : GRIP_FIRST;
 
@@ -511,7 +535,7 @@ static int SlotOf(struct Unit * unit, int item)
     return -1;
 }
 
-/* Whoever took it, or whoever they gave it to: someone with more of its kind than they brought. NULL if it is gone. */
+/* Whoever took it, or whoever they gave it to: someone with more of its kind than are their own. NULL if it is gone. */
 static struct Unit * HolderOf(struct Borrowed * borrowed)
 {
     int id;
@@ -520,10 +544,42 @@ static struct Unit * HolderOf(struct Borrowed * borrowed)
         return GetUnit(borrowed->by);
 
     for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
-        if (UNIT_IS_VALID(GetUnit(id)) && CountOf(GetUnit(id), borrowed->item) > Brought(id, borrowed->item))
+        if (UNIT_IS_VALID(GetUnit(id)) && CountOf(GetUnit(id), borrowed->item) > OwnOf(id, borrowed->item))
             return GetUnit(id);
 
     return NULL;
+}
+
+/* One weapon in someone's hands answers for one borrowed, never for two. */
+void Collector_ForgetsUsedUp(void)
+{
+    int i, j;
+
+    for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
+    {
+        struct Borrowed * borrowed = &gCollector.borrowed[i];
+        struct Unit * unit = borrowed->item != 0 ? HolderOf(borrowed) : NULL;
+        int room;
+
+        if (unit == NULL)
+        {
+            borrowed->item = 0;
+            continue;
+        }
+
+        /* What someone took themselves comes before what a friend may have given them. */
+        room = CountOf(unit, borrowed->item);
+        if (borrowed->by != (u8) unit->index)
+            room -= OwnOf(unit->index, borrowed->item);
+
+        for (j = 0; j < ARRAY_COUNT(gCollector.borrowed); j++)
+            if (j != i && (j < i || borrowed->by != (u8) unit->index)
+                && gCollector.borrowed[j].item == borrowed->item && HolderOf(&gCollector.borrowed[j]) == unit)
+                room--;
+
+        if (room <= 0)
+            borrowed->item = 0;
+    }
 }
 
 /* Only if what else they hold of this kind doesn't cover what they borrowed: one is as good as the other. */
@@ -643,7 +699,9 @@ void Collector_AsksWhichToKeep(ProcPtr proc)
     if (gCollector.unit == 0)
         return;
 
-    /* What broke or was left behind needs no answer. And what the dead still hold, the crowd takes. */
+    Collector_ForgetsUsedUp();
+
+    /* What the dead still hold, the crowd takes, and needs no answer. */
     for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
     {
         struct Borrowed * borrowed = &gCollector.borrowed[i];
