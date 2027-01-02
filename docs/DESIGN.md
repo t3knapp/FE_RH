@@ -261,6 +261,8 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 *B79 to B92 are the working rules in [LOW_BLOWS.md](arena/LOW_BLOWS.md) and [CROWD.md](arena/CROWD.md). Off balance (B86) is in on trial.*
 
 - **B79:** The player's whole team acts, in any order, then the rivals' whole team. Both teams start within reach of each other. *Proposal, 2026-12-30:* on the first turn, a rival who can reach nobody stops where none of the player's team can attack them, if there is such a tile.
+- **B165:** A rival whose go begins on the thing they want (the Collector on a weapon, a rival on the crowd's gift, or a rival without a weapon on one) picks it up, and then goes on as if their go had just begun.
+- **B166:** When a rival weighs an attack, the player's chance of a critical counts in what hits back: as more damage, and as the risk of falling to it.
 - **B80:** Damage is the attacker's power plus the weapon, minus the target's defense, or resistance for magic, and never below 0. The forecast shows damage and the chances to hit and to land a critical before the player commits.
 - **B81:** An attack can miss, and a miss does nothing (Tyler, 2026-12-30: "You should be able to miss."). There is no graze. The chance is the game's own, from [the library](library/stats.md) (Tyler: "let's lean on the FE feeling for hit and miss % to start"): the weapon's hit plus twice the attacker's skill, minus twice the target's speed, with 15 more for the winning weapon of the triangle and 15 less for the losing one, kept between 0 and 100. The game rolls it its own way, so a shown chance above 50 lands more often than shown. An attack on someone off balance, held or frozen always hits, and so does a critical paid for with roar.
 - **B82:** An attacker at least 4 faster than the target strikes twice.
@@ -280,7 +282,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 **On the sand**
 
 - **B13 to B15:** *Out of version 1: shoving. The old wording is in [CROWD.md](arena/CROWD.md).*
-- **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival leaves a marked tile if they can, unless staying is their only way to attack. *Proposal, 2026-12-30:* harmless changes are shown a turn before too: Memory Lane has four red corners around the part that changes, and the box about a tile there says so.
+- **B16:** The floor acts once a turn, after the rivals, and every change is striped on its tiles a whole turn before it happens. A rival ends on a marked tile only if it is their only way to attack and the attack is worth more than what the floor will do to them. They die for an attack only if it has a fair chance to bring down the noble. Whoever can't get off the marked tiles strikes all the same. *Proposal, 2026-12-30:* harmless changes are shown a turn before too: Memory Lane has four red corners around the part that changes, and the box about a tile there says so.
 - **B17:** Each arena can be crossed by both teams in every phase, or becomes crossable the turn after.
 - **B18:** A fallen unit's weapon stays on its tile with the uses it had. Any player fighter who ends a move there can take it. One of the player's own whom the crowd saves keeps theirs (a proposal, after the playtest of the first circuit). *Proposal, 2026-12-30:* attacking from that tile leaves it there, because Take is in the menu as well.
 - **B19:** Each bout type ends when its own win condition is met.
@@ -328,7 +330,7 @@ Working title: **The Colosseum** (Tyler, 2026-12-30: "For now change the working
 
 - **B43:** At most once a run, a blood bout can be a team led by a fighter from the hall, with the name, face, class and epithets they had.
 - **B73:** Each big fight's boss is picked from the ones BOSSES.md allows there, never repeats in a run, comes no earlier than its place from easy to hard (Tyler, 2026-12-31: "rank them and the easy ones come earlier"), and is shown on the road map with its rule from the circuit's first day.
-- **B74:** Against the Collector, a weapon lands every turn from turn 2 to turn 6 on a tile marked the turn before, nearer the player's team at roar 5 or more. Each weapon the Collector takes raises their damage, up to five. A critical on them knocks out the newest.
+- **B74:** Against the Collector, a weapon lands every turn from turn 2 to turn 6 on a tile marked the turn before, nearer the player's team at roar 5 or more and nearer the Collector below. It is never further from the player's team than the Collector is, unless nothing nearer is free. Each weapon the Collector takes raises their damage, up to five. A critical on them knocks out the newest.
 - **B75:** In the Beast Pit, two beasts start, two enter on turn 3 and two on turn 5, and the fight is won when all six are down.
 - **B76:** A downed Twin gets up at full health at the start of the player's next turn unless the other is down too. Only the first down of each pays roar. *Proposal, 2026-12-30:* a Twin downed on the rivals' own turn stays down through the player's next turn, and gets up as the one after begins.
 - **B77:** The Favorite's own meter changes as BOSSES.md says. At 4 or more the Favorite acts twice on the next rival turn, and 3 is taken off.

@@ -77,6 +77,9 @@ struct Blow
    or while listening to blow. */
 s8 Blow_Unbalances(struct BattleUnit * from, struct BattleUnit * to);
 
+/* What a critical would multiply the damage by. Only right after BattleGenerate..., too. */
+int Rules_CritTimes(struct BattleUnit * from, struct BattleUnit * to);
+
 /* TRUE if this Blow.endures kept them up already in this exchange. Only while listening to blow */
 s8 Rules_HasEndured(struct BattleUnit * who, int how);
 
@@ -162,6 +165,17 @@ struct Stays
     struct Unit * unit;
     u8 moved; /* set it if they are somewhere else now. Then they look around once more */
 };
+
+/* moment rival_begins: a rival is about to choose. Set takes if they want what lies under them: they pick it up as acted is
+   told, and then choose. */
+struct Begins
+{
+    struct Unit * unit;
+    u8 takes;
+};
+
+/* What the pickup is for the game: an action that is nothing in itself. It skips whoever goes nowhere and does nothing. */
+#define AI_TAKES AI_ACTION_REFRESH
 
 /* Whether a rival can end a move there. Only while listening to errand. */
 s8 Rival_CanStopAt(struct Unit * rival, int x, int y);

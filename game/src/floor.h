@@ -57,6 +57,9 @@ s8 Floor_Hurts(ProcPtr proc, struct Unit * unit, struct Unit * by, int damage, i
 void Floor_ShowHurt(struct Unit * unit, int damage, int how);
 void Floor_HurtShown(void);
 
+/* What the floor will do to someone who is there when it acts next, as things are now. The lion bites only the weakest. */
+int Floor_HarmAt(struct Unit * unit, int x, int y);
+
 /* Whether what was marked is still coming down. Something else may wait for it */
 bool Floor_IsFalling(void);
 
@@ -79,6 +82,7 @@ void Trap_Remove(int x, int y);
    used up so many steps, or none at all if steps is GOES_ANEW. */
 #define GOES_ANEW (-1)
 void Rival_GoesAgain(int steps);
+bool Rival_IsToGoOn(void); /* somebody has said so already, of the rival who has just acted */
 void Rival_Spends(int steps); /* the rival who acts now has used up so many, and goes on by themselves */
 int Rival_StepsLeft(struct Unit * unit);
 

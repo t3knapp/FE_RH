@@ -85,10 +85,10 @@ void Favorite_LosesStatue(void)
     Cheer(-1);
 }
 
-/* They have acted once */
+/* They have acted once. Not if they only picked something up, and go on anyway */
 void Favorite_Acted(ProcPtr proc)
 {
-    if (gPlaySt.faction != FACTION_RED || !gFavorite.twice || gActiveUnit != Here())
+    if (gPlaySt.faction != FACTION_RED || !gFavorite.twice || gActiveUnit != Here() || Rival_IsToGoOn())
         return;
 
     gFavorite.twice = FALSE;

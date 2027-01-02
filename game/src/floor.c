@@ -8,6 +8,7 @@
 #include "bosses.h"
 #include "crowdpleaser.h"
 #include "moving.h"
+#include "powers.h"
 #include "trouble.h"
 #include "bm.h"
 #include "bmio.h"
@@ -534,9 +535,34 @@ static void Fall_LookAt(struct FallProc * proc)
         EnsureCameraOntoPosition(proc, NextHurt(proc)->xPos, NextHurt(proc)->yPos);
 }
 
+static int DamageTo(struct Unit * unit)
+{
+    return Moving_Kind() == MOVES_NOT ? Harm_Now(PILLAR_DAMAGE) : Moving_Damage(unit);
+}
+
+int Floor_HarmAt(struct Unit * unit, int x, int y)
+{
+    int i;
+
+    if (Floor_Danger(x, y) == DANGER_NONE)
+        return 0;
+
+    if (Moving_Kind() == MOVES_LION)
+        for (i = 1; i < 0xC0; i++)
+        {
+            struct Unit * other = GetUnit(i);
+
+            if (other != unit && Is_OnSand(other) && IS_MARKED(other->xPos, other->yPos)
+                && Bar_HealthOf(other) < Bar_HealthOf(unit))
+                return 0;
+        }
+
+    return DamageTo(unit);
+}
+
 static int Fall_Damage(struct FallProc * proc)
 {
-    return Moving_Kind() == MOVES_NOT ? Harm_Now(PILLAR_DAMAGE) : Moving_Damage(NextHurt(proc));
+    return DamageTo(NextHurt(proc));
 }
 
 static void Fall_Show(struct FallProc * proc)

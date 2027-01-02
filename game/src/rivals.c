@@ -6,6 +6,7 @@
 #include "charms.h"
 #include "classes.h"
 #include "trouble.h"
+#include "floor.h"
 #include "moving.h"
 #include "bmidoten.h"
 #include "bmitem.h"
@@ -22,6 +23,8 @@
 #define IN_THE_OPEN 60     /* for each of ours who could reach them there */
 #define HURT_PERCENT 60    /* their own health counts less than ours */
 #define BESIDE_US 200      /* for someone who only shoots from afar, to stop next to one of ours */
+
+#define FAIR_CHANCE 50     /* in percent, to bring down the noble. Only for that do they die on the floor */
 
 #define WADING 2 /* tiles that they walk further rather than end in the water */
 
@@ -91,17 +94,17 @@ static int SafestDanger(struct Unit * rival)
     return safest;
 }
 
-/* Tiles that the floor changes next are the last resort, and one that falls away isn't even that, unless they can't
-   get off it: then it makes no difference. */
+/* Where they may walk. Tiles that the floor changes next are the last resort, and one that falls away isn't even that,
+   unless they can't get off it: then it makes no difference. */
 static int WorstDanger(struct Unit * rival)
 {
     return SafestDanger(rival) == DANGER_GONE ? DANGER_GONE : DANGER_HURTS;
 }
 
-/* The chance in percent that any of these strikes fells them. */
-static int ChanceToFell(int hit, int crit, int damage, int strikes, int health)
+/* The chance in percent that any of these strikes fells them. A critical does times the damage. */
+static int ChanceToFell(int hit, int crit, int times, int damage, int strikes, int health)
 {
-    int one = damage >= health ? hit : damage * 2 >= health ? hit * crit / 100 : 0;
+    int one = damage >= health ? hit : damage * times >= health ? hit * crit / 100 : 0;
 
     if (strikes < 2)
         return one;
@@ -129,11 +132,13 @@ static void AskErrand(struct Unit * rival, struct Errand * errand)
         errand->found = errand->first = errand->busy = FALSE;
 }
 
-/* What attacking them from here is worth. The practice battle's numbers stay behind for whoever wants them. */
-static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int slot)
+/* What attacking them from here is worth, or 0 if it isn't worth doing. harm is what the floor will do to them for it. The
+   practice battle's numbers stay behind for whoever wants them. */
+static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int slot, int harm)
 {
     struct BattleHit * strike;
     int damage, hit, crit, dealt, fell, worth;
+    bool isNoble = target->pCharacterData->number == PID_LORD || Bar_Covers(target); /* anyone's end is the run's */
     int strikes = 0, answers = 0;
     int health = target->curHP; /* what felling them takes */
 
@@ -163,7 +168,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
         health *= BAR_WORTH;
     }
 
-    fell = ChanceToFell(hit, crit, damage, strikes, health);
+    fell = ChanceToFell(hit, crit, 2, damage, strikes, health);
     dealt = strikes * hit * damage * (100 + crit) / 100;
 
     if (dealt > health * 100)
@@ -171,7 +176,7 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
 
     worth = ATTACKING + dealt + fell * FELLING / 100;
 
-    if (target->pCharacterData->number == PID_LORD || Bar_Covers(target)) /* anyone's end is the run's */
+    if (isNoble)
         worth += fell * FELLING_LORD / 100;
 
     /* The practice battle stops when someone falls, but the blow that fells them can still miss. */
@@ -184,12 +189,24 @@ static int Weigh(struct Unit * rival, struct Unit * target, int x, int y, int sl
 
         if (damage > 0)
         {
-            hit = gBattleTarget.battleEffectiveHitRate * (100 - fell) / 100;
-            worth -= hit * damage * answers * HURT_PERCENT / 100;
+            int times = Rules_CritTimes(&gBattleTarget, &gBattleActor);
 
-            if (damage >= rival->curHP)
-                worth -= hit * BEING_FELLED / 100;
+            hit = gBattleTarget.battleEffectiveHitRate * (100 - fell) / 100;
+            crit = gBattleTarget.battleEffectiveCritRate;
+            worth -= hit * damage * answers * (100 + crit * (times - 1)) / 100 * HURT_PERCENT / 100;
+            worth -= ChanceToFell(hit, crit, times, damage, 1, rival->curHP - harm) * BEING_FELLED / 100;
         }
+    }
+
+    if (harm != 0)
+    {
+        if (harm >= rival->curHP)
+            return isNoble && fell >= FAIR_CHANCE ? worth : 0;
+
+        worth -= harm * HURT_PERCENT;
+
+        if (worth <= ATTACKING)
+            return 0;
     }
 
     return worth;
@@ -299,7 +316,7 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int dan
         {
             for (x = 0; x < gBmMapSize.x; x++)
             {
-                int worth, soon = SOONEST_SPARE;
+                int worth, harm = 0, soon = SOONEST_SPARE;
 
                 if (!InRange(target, x, y, item) || !Rival_CanStopAt(rival, x, y) || Floor_Danger(x, y) > danger)
                     continue;
@@ -307,7 +324,11 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int dan
                 if (only != NULL && (x != only->x || y != only->y))
                     continue;
 
-                worth = Weigh(rival, target, x, y, slot);
+                /* What they can't get away from, or go to anyway, is no reason against an attack */
+                if (only == NULL && Floor_Danger(x, y) > SafestDanger(rival))
+                    harm = Floor_HarmAt(rival, x, y);
+
+                worth = Weigh(rival, target, x, y, slot, harm);
 
                 if (worth == 0)
                     continue;
@@ -347,10 +368,9 @@ static void WeighTarget(struct Unit * rival, int id, struct Plan * best, int dan
 static void BestAttack(struct Unit * rival, struct Plan * best)
 {
     struct Errand errand;
-    int id, danger, worst;
+    int id, danger;
 
     AskErrand(rival, &errand);
-    worst = WorstDanger(rival);
     best->target = 0;
     best->worth = 0;
     best->soon = SOONEST_SPARE;
@@ -358,7 +378,8 @@ static void BestAttack(struct Unit * rival, struct Plan * best)
     if (errand.busy)
         return;
 
-    for (danger = DANGER_NONE; danger <= worst && best->target == 0; danger++)
+    /* Where the floor does something next is the last resort, and then it has to be worth it */
+    for (danger = DANGER_NONE; danger <= DANGER_GONE && best->target == 0; danger++)
     {
         for (id = FACTION_BLUE + 1; id <= FACTION_BLUE + OURS; id++)
             WeighTarget(rival, id, best, danger, TRUE, errand.first ? &errand : NULL);
@@ -701,6 +722,16 @@ static bool MindsTheFloor(void)
     return danger <= (acts && gAiDecision.actionId != AI_ACTION_NONE ? WorstDanger(gActiveUnit) : SafestDanger(gActiveUnit));
 }
 
+static bool TakesWhatIsThere(void)
+{
+    struct Begins begins;
+
+    begins.unit = gActiveUnit;
+    begins.takes = FALSE;
+    Tell_rival_begins(&begins);
+    return begins.takes && !Fighter_Of(gActiveUnit)->solid;
+}
+
 void Rivals_Decide(void)
 {
     struct Plan plan;
@@ -725,6 +756,12 @@ void Rivals_Decide(void)
         LookAround(&plan);
     else
         PickNext(&plan);
+
+    if (TakesWhatIsThere())
+    {
+        AiSetDecision(gActiveUnit->xPos, gActiveUnit->yPos, AI_TAKES, gActiveUnitId, 0, 0, 0);
+        return;
+    }
 
     if (plan.target != 0)
     {

@@ -64,3 +64,7 @@ The report is [playtests/version-1.1.md](playtests/version-1.1.md). Its faults 5
   - Reset the game with the buttons while a captain kneels in the rivals' turn, and a second picture of the captain might stand there until the question is answered. Seen only in the code.
   - The line "On their turn: 2 hits" shows under the small forecast. The large one has no room for it.
   - The short wait of the hall's page and of "Now open" has no test of its own.
+- **Found by the review of the enemy AI repairs (2027-01-01) and left alone:**
+  - A beast that fights anyone (the Menagerie) still strikes from a tile that burns next, whatever it costs them.
+  - The crowd's gift at roar 8 lands anywhere, so in the Collector's fight it can still land behind them.
+  - A Giant with bars left can't die to a pillar or fire, but weighs them as if they could.

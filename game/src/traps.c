@@ -392,6 +392,11 @@ void Rival_Spends(int steps)
     sStepsTaken += steps;
 }
 
+bool Rival_IsToGoOn(void)
+{
+    return sGoesAgain == gActiveUnitId;
+}
+
 void Rival_GoesAgain(int steps)
 {
     if (steps == GOES_ANEW)

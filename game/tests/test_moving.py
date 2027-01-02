@@ -169,6 +169,7 @@ class FireLanes(Moving):
         for spot in ((6, 2), (8, 1)):  # so that only the two lanes beside the noble are left
             self.block(spot)
         self.game.stand("rival", (9, 2))
+        self.game.set("rival", power=20)  # strong enough for it to be worth the burns
         self.free("rival")
         self.game.end_turn()
         self.assertIn(self.game.unit("rival").at, {(5, 1), (7, 1)})
@@ -439,6 +440,23 @@ class LionsChain(Moving):
             self.assertNotIn(self.game.unit("rival").at, self.reach(2))
             self.assertEqual(self.health("rival"), before)
 
+    def test_b16_a_rival_comes_into_its_reach_if_it_bites_someone_else(self) -> None:
+        """The lion takes the weakest. So a scratch costs the rival nothing beside someone weaker, and too much if the
+        rival is the weakest."""
+        for health, comes in ((40, True), (10, False)):
+            with self.subTest(health=health):
+                self.begin("lions_chain", "lord", "orsa", "rival", "captain")  # the captain stays where they are
+                self.game.stand("lord", (1, 1))
+                self.game.stand("orsa", (7, 5))
+                self.game.set("orsa", max_health=60, health=30, defense=30)
+                self.game.stand("rival", (11, 5))
+                self.game.set("rival", max_health=60, health=health, defense=31)
+                self.free("rival")
+                self.game.end_turn()
+                rival = self.here("rival")
+                self.assertTrue(rival, "bitten to death")
+                self.assertEqual(self.game.unit("rival").at in self.reach(2), comes)
+
 
 class SinkingFloor(Moving):
     def test_b16_the_rings_are_striped_for_a_turn_and_then_gone(self) -> None:
@@ -493,6 +511,23 @@ class SinkingFloor(Moving):
         rival = self.game.unit("rival")
         self.assertNotIn(rival.at, ring(0))
         self.assertTrue(rival.alive)
+
+    def test_b16_unless_it_brings_down_the_noble(self) -> None:
+        self.begin("sinking_floor", "lord", "rival")
+        self.to_turn(2)
+        self.game.set("lord", health=1)
+        self.game.set_state("lord", "offBalance")
+        self.game.stand("lord", (1, 1))
+        self.game.stand("rival", (3, 1))
+        self.free("rival")
+        self.game.point(7, 5)
+        self.game.press("A", 40)
+        self.game.choose("End")
+        for _ in range(400):
+            if self.game.message == "BOUT_LOST" or self.game.turn != 2:
+                break
+            self.game.wait(5)
+        self.assertEqual(self.game.message, "BOUT_LOST")
 
     def test_b16_a_rival_who_cannot_leave_still_strikes(self) -> None:
         self.begin("sinking_floor", "lord", "orsa", "rival", "captain")

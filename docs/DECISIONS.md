@@ -10,6 +10,13 @@
 - **Price:** moments that pass quickly, such as a gift in the air, are missed more often and come in a later bout
 - **Rejected:** more lessons a turn, which is the pile again; saying a lesson late rather than waiting for its next moment
 
+## 2027-01-01 - The enemy AI is repaired, not rebuilt
+
+- **Decided:** four repairs. Rivals pick up what they stand on before they choose (B165). The Collector's weapons never land behind them (B74). Rivals count what the floor will do to them, and die on it only to bring down the noble (B16). They count the player's criticals in what hits back (B166)
+- **Why:** in 96 measured fights the Collector froze on a weapon under their feet three times, and turned their back on the fight for one behind them in 36 of 218 turns. The rest of the AI held up, so a new one wasn't worth it
+- **Stays:** the Collector goes for a weapon before anything else, even into fire. That is how they are lured
+- **Rejected:** changing criticals themselves. Landing one is what the crowd cheers for
+
 ## 2026-12-31 - Full hands can swap with the sand
 
 - **Decided:** with full hands, Take opens a list of what you carry, and the one you pick trades places with the one on the sand. For weapons and for potions (B167)

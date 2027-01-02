@@ -194,6 +194,14 @@ static void Weigh(struct Blow * blow, struct BattleUnit * from, struct BattleUni
         blow->damage = 0;
 }
 
+int Rules_CritTimes(struct BattleUnit * from, struct BattleUnit * to)
+{
+    struct Blow blow;
+
+    Weigh(&blow, from, to);
+    return blow.times;
+}
+
 static int DamageOf(struct Blow * blow, s8 crit)
 {
     int damage = crit ? blow->damage * blow->times : blow->damage;

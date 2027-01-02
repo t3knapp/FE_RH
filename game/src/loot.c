@@ -16,6 +16,7 @@
 #include "bmmap.h"
 #include "bmmind.h"
 #include "bmudisp.h"
+#include "cp_common.h"
 #include "ctc.h"
 #include "floor.h"
 #include "gear.h"
@@ -429,8 +430,22 @@ static s8 IsMissed(struct Unit * unit, struct OnSand * thing)
         && (GetItemAttributes(thing->item) & IA_WEAPON) && Gear_CanUse(unit, thing->item);
 }
 
-/* Everyone's move ends here. Rivals only care for gifts, unless they have lost their weapon. */
-void Sand_SeesMoveEnd(ProcPtr proc)
+/* Rivals only care for gifts, unless they have lost their weapon. */
+static bool Tempts(struct Unit * rival, struct OnSand * thing)
+{
+    return IsMissed(rival, thing) || (thing->from == FROM_GIFT && GetUnitItemCount(rival) != UNIT_ITEM_COUNT);
+}
+
+/* It lay under them as their go began */
+void Sand_SeesBegin(struct Begins * begins)
+{
+    struct OnSand * thing = Sand_At(begins->unit->xPos, begins->unit->yPos);
+
+    if (thing != NULL && !Is_Risen(begins->unit) && Tempts(begins->unit, thing))
+        begins->takes = TRUE;
+}
+
+static void PickUp(ProcPtr proc)
 {
     struct SandEnd end;
     struct Unit * unit = gActiveUnit;
@@ -477,11 +492,23 @@ void Sand_SeesMoveEnd(ProcPtr proc)
         Sand_Give(unit, end.thing);
         Sand_SaysGot(proc, item);
     }
-    else if (end.thing->from == FROM_GIFT && GetUnitItemCount(unit) < UNIT_ITEM_COUNT)
+    else if (Tempts(unit, end.thing))
     {
         Sand_Give(unit, end.thing);
         Sand_SaysTaken(proc, unit, item);
     }
+}
+
+/* Everyone's move ends here. */
+void Sand_SeesMoveEnd(ProcPtr proc)
+{
+    int x = gActiveUnit->xPos, y = gActiveUnit->yPos;
+
+    PickUp(proc);
+
+    /* Only once it is gone, or they'd take it for ever */
+    if (gPlaySt.faction == FACTION_RED && gAiDecision.actionId == AI_TAKES && Sand_At(x, y) == NULL)
+        Rival_GoesAgain(0);
 }
 
 /* With nobody to attack, a rival goes for a gift in reach, or for a weapon if theirs is gone. */
@@ -497,9 +524,7 @@ void Sand_TemptsRival(struct Errand * errand)
         if (gSand[i].item == 0)
             continue;
 
-        if ((IsMissed(errand->unit, &gSand[i])
-                || (gSand[i].from == FROM_GIFT && GetUnitItemCount(errand->unit) != UNIT_ITEM_COUNT))
-            && Rival_CanStopAt(errand->unit, gSand[i].x, gSand[i].y))
+        if (Tempts(errand->unit, &gSand[i]) && Rival_CanStopAt(errand->unit, gSand[i].x, gSand[i].y))
         {
             errand->found = TRUE;
             errand->x = gSand[i].x;

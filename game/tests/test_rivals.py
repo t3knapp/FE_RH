@@ -13,6 +13,7 @@ RIVALS = ("captain", "rival", "rival_brute", "rival_archer", "rival_blade")
 OURS = ("lord", "orsa", "kesh", "wick")
 OFF_BALANCE, BRACED, HELD = 0, 1, 4  # places in struct Fighter
 SPEED = 0x16
+PLACE = {"health": 0x13, "defense": 0x17}
 
 Tile = tuple[int, int]
 
@@ -59,6 +60,10 @@ class Rivals(unittest.TestCase):
     def hurt(self, game: Game, who: str) -> int:
         unit = game.unit(who)
         return unit.max_health - unit.health
+
+    def standing(self, game: Game) -> set[str]:
+        people = {unit.person for unit in game.units() if unit.alive}
+        return {who for who in (*RIVALS, *OURS) if constant(f"PID_{who.upper()}") in people}
 
     def watch(self, game: Game) -> list[tuple[str, dict[str, int]]]:
         """Ends our turn. Who acted, in order, and what each did to our people's health."""
@@ -115,6 +120,7 @@ class MarkedTiles(Rivals):
     def test_b16_a_rival_stays_when_it_is_their_only_way_to_attack(self) -> None:
         game = self.fight(lord=(1, 1), rival=(2, 1))
         self.mark(game, {(2, 1), (1, 2)})
+        game.write(game.unit_address("rival") + 0x14, b"\x14")  # strong enough for it to be worth the floor's harm
         game.end_turn()
         self.assertIn(game.unit("rival").at, {(2, 1), (1, 2)})
         self.assertGreater(self.hurt(game, "lord"), 0)
@@ -143,6 +149,74 @@ class MarkedTiles(Rivals):
                 game.end_turn()
                 self.assertEqual(game.unit("rival").at, (12, 8))
                 self.assertEqual(self.hurt(game, "lord") > 0, reached)
+
+
+class TheFloorsPrice(Rivals):
+    """Every tile beside ours is marked. A pillar does 12."""
+
+    def beside(self, ours: str = "lord", **target: int) -> Game:
+        places = {"lord": (13, 8), ours: (1, 1)}
+        game = self.fight(rival=(4, 2), **places)
+        self.mark(game, {(2, 1), (1, 2)})
+        for what, value in target.items():
+            game.write(game.unit_address(ours) + PLACE[what], bytes([value]))
+        return game
+
+    def test_b16_a_scratch_is_not_worth_what_the_floor_does(self) -> None:
+        game = self.beside(defense=30)
+        game.end_turn()
+        self.assertNotIn(game.unit("rival").at, {(2, 1), (1, 2)})
+
+    def test_b16_nobody_dies_for_a_hit_on_just_anyone(self) -> None:
+        game = self.beside("orsa", health=1)
+        game.write(game.unit_address("rival") + PLACE["health"], b"\x0c")
+        game.end_turn()
+        self.assertIn("orsa", self.standing(game))
+        self.assertEqual(game.unit("rival").health, 12)
+
+    def test_b16_but_they_do_to_bring_down_the_noble(self) -> None:
+        game = self.beside(health=1)
+        game.write(game.unit_address("rival") + PLACE["health"], b"\x0c")
+        game.write(self.fighter(game, "lord") + OFF_BALANCE, b"\x01")  # so they can't miss
+        self.assertTrue(self.is_lost(game))
+
+    def test_b16_whoever_is_held_there_strikes_all_the_same(self) -> None:
+        game = self.fight(lord=(1, 1), rival=(2, 1), captain=(13, 8))  # the captain goes on with the bout
+        self.mark(game, {(2, 1), (1, 2)})
+        game.write(game.unit_address("rival") + PLACE["health"], b"\x0c")
+        game.write(self.fighter(game, "rival") + HELD, b"\x01")
+        game.write(self.fighter(game, "lord") + OFF_BALANCE, b"\x01")
+        game.end_turn()
+        self.assertGreater(self.hurt(game, "lord"), 0)
+
+    def is_lost(self, game: Game) -> bool:
+        """Ends our turn. Whether the rivals win before the next."""
+        game.point(*game._empty_spot())
+        game.press("A", 40)
+        game.choose("End")
+        for _ in range(400):
+            if game.message == "BOUT_LOST" or game.turn != 1:
+                break
+            game.wait(5)
+        return game.message == "BOUT_LOST"
+
+
+class Criticals(Rivals):
+    def test_b166_a_rival_keeps_away_from_the_one_whose_critical_would_end_them(self) -> None:
+        """Two fighters alike and equally near, one with a killer's sword."""
+        for deadly, other in (("kesh", "wick"), ("wick", "kesh")):
+            with self.subTest(deadly):
+                game = self.fight(lord=(1, 8), kesh=(3, 3), wick=(3, 6), captain=(6, 5), rival=(13, 1))
+                for who in ("kesh", "wick"):
+                    at = game.unit_address(who)
+                    game.write(at + 0x14, bytes([5, 0, 0, 0, 0, 0]))  # strength, skill, speed, defense and so on
+                    edge = "ITEM_SWORD_KILLER" if who == deadly else "ITEM_SWORD_STEEL"
+                    game.write(at + 30, bytes([constant(edge), 20]).ljust(10, b"\0"))
+                captain = game.unit_address("captain")
+                game.write(captain + 0x15, b"\x14\0\0")  # sure to hit, easy to hit, nothing in the way
+                game.write(captain + PLACE["health"], b"\x14")
+                game.end_turn()
+                self.assertEqual((self.hurt(game, deadly), self.hurt(game, other) > 0), (0, True))
 
 
 class Plans(Rivals):
