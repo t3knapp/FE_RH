@@ -10,7 +10,7 @@ from test_whole_fight import TOUGH
 from game import constant, symbol
 
 STEEL_LANCE, GARM = 0x16, 0x93
-CROWD = 2  # FROM_COLLECTORS_CROWD
+CROWD, SWAPPED = 2, 3  # FROM_COLLECTORS_CROWD, FROM_SWAP
 KINDS = (STEEL_SWORD, STEEL_LANCE, STEEL_AXE)
 CASES = 5
 FAR = (1, 8)  # where nobody gets to in one turn
@@ -403,7 +403,7 @@ class Keep(Hall):
         self.game.act(who, at)
         self.game.settle()
 
-    def win(self) -> None:
+    def win(self, word: str = "Spare them") -> None:
         """The noble brings the Collector down, the last of them."""
         self.game.stand("collector", (5, 5))
         self.game.set("collector", health=1, defense=0, speed=0)
@@ -411,7 +411,7 @@ class Keep(Hall):
         self.game.aim("lord", (4, 5), "collector")
         self.game.dice("hit")
         self.game.press("A", 30)
-        self.answer("Spare them")
+        self.answer(word)
 
     def ready(self) -> None:
         self.only("lord", "kesh", "wick", "collector")
@@ -572,6 +572,81 @@ class Keep(Hall):
                 self.win()
                 self.game.settle()
                 self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
+
+    def hands(self, who: str, *items: int) -> None:
+        held = b"".join(bytes([item, 20]) for item in items)
+        self.game.write(self.game.unit_address(who) + 30, held.ljust(10, b"\0"))
+
+    def find(self, who: str, item: int, at: tuple[int, int]) -> None:
+        """Pick up what a rival left."""
+        self.put(item, at)
+        self.game.act(who, at)
+        self.game.settle()
+
+    def test_b74_what_we_found_ourselves_does_not_pay_for_a_used_up_one(self) -> None:
+        """Wick's borrowed axe broke, or a beast ate it, before or after Kesh found one."""
+        for first in (False, True):
+            with self.subTest(found_first=first):
+                self.setUp()
+                self.ready()
+                self.take("wick", STEEL_AXE, (3, 5))
+                if first:
+                    self.find("kesh", STEEL_AXE, (4, 6))
+                self.hands("wick", STEEL_SWORD)
+                if not first:
+                    self.find("kesh", STEEL_AXE, (4, 6))
+                self.take("lord", STEEL_LANCE, (3, 4))
+                self.game.end_turn()
+                self.nothing_in_the_air()
+                self.win()
+                self.game.settle()
+                self.assertEqual(self.game.message, "BOUT_WON", "there is nothing to choose")
+                self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
+                self.assertEqual(self.items("lord"), [STEEL_SWORD, STEEL_LANCE])
+
+    def test_b74_the_second_of_a_kind_can_be_kept_when_the_first_is_used_up(self) -> None:
+        self.ready()
+        self.take("kesh", STEEL_AXE, (4, 6))
+        self.hands("kesh", STEEL_SWORD)
+        self.game.end_turn()
+        self.nothing_in_the_air()
+        self.take("kesh", STEEL_AXE, (4, 7))
+        self.win()
+        self.game.settle()
+        self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
+
+    def test_b19_the_collectors_own_weapon_does_not_pay_for_a_used_up_one(self) -> None:
+        self.ready()
+        self.take("wick", STEEL_SWORD, (3, 5))
+        self.hands("wick")
+        self.take("kesh", STEEL_AXE, (4, 6))
+        self.win("Finish them")
+        self.game.settle()
+        self.assertEqual(self.game.message, "BOUT_WON", "there is nothing to choose")
+        self.assertEqual(self.items("lord"), [STEEL_SWORD, STEEL_SWORD])
+        self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
+
+    def test_b167_a_friend_who_put_down_the_same_kind_does_not_hide_the_crowds(self) -> None:
+        """Nobody can hand over a weapon during a bout. Should they ever, it stays the crowd's."""
+        self.ready()
+        self.hands("kesh", STEEL_SWORD, STEEL_AXE)
+        self.tell("bout_begin")  # that is what they brought
+        self.nothing_in_the_air()
+        self.take("wick", STEEL_SWORD, (3, 5))
+        self.put(IRON_LANCE, (4, 6))
+        self.game.walk("kesh", 4, 6)
+        self.game.choose("Take")
+        self.game.press("A", 30)
+        self.game.choose("Wait")
+        self.game.settle()
+        self.assertEqual([(item, kind) for item, _, _, kind in self.sand()], [(STEEL_SWORD, SWAPPED)])
+        self.hands("wick")
+        self.hands("kesh", STEEL_SWORD, IRON_LANCE)
+        self.game.end_turn()
+        self.hold("collector")
+        self.nothing_in_the_air()
+        self.swap("kesh", STEEL_AXE, (5, 6), 0)
+        self.assertEqual([(item, kind) for item, _, _, kind in self.sand()], [(STEEL_SWORD, CROWD)])
 
     def test_b74_with_only_one_nobody_asks(self) -> None:
         self.ready()
