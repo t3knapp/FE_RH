@@ -615,6 +615,27 @@ class Keep(Hall):
         self.game.settle()
         self.assertEqual(self.items("kesh"), [STEEL_SWORD, STEEL_AXE])
 
+    def test_b74_with_two_of_a_kind_borrowed_the_one_that_is_left_can_be_kept(self) -> None:
+        """Both by one fighter, or by two, also if the other has their own. One breaks, or a beast eats it."""
+        for second, own in (("wick", ()), ("kesh", ()), ("kesh", (STEEL_AXE,))):
+            with self.subTest(second=second, own=own):
+                self.setUp()
+                self.ready()
+                self.hands("wick")
+                self.hands("kesh", *own)
+                self.tell("bout_begin")  # that is what they brought
+                self.hold("collector")
+                self.nothing_in_the_air()
+                self.take("wick", STEEL_AXE, (3, 5))
+                if second == "wick":
+                    self.game.end_turn()
+                    self.nothing_in_the_air()
+                self.take(second, STEEL_AXE, (4, 6))
+                self.hands("wick", *[STEEL_AXE] * (second == "wick"))
+                self.win()
+                self.game.settle()
+                self.assertEqual(self.items(second).count(STEEL_AXE), 1 + len(own))
+
     def test_b19_the_collectors_own_weapon_does_not_pay_for_a_used_up_one(self) -> None:
         self.ready()
         self.take("wick", STEEL_SWORD, (3, 5))

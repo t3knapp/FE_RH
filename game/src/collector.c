@@ -550,13 +550,36 @@ static struct Unit * HolderOf(struct Borrowed * borrowed)
     return NULL;
 }
 
+/* One weapon in someone's hands answers for one borrowed, never for two. */
 void Collector_ForgetsUsedUp(void)
 {
-    int i;
+    int i, j;
 
     for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
-        if (gCollector.borrowed[i].item != 0 && HolderOf(&gCollector.borrowed[i]) == NULL)
-            gCollector.borrowed[i].item = 0;
+    {
+        struct Borrowed * borrowed = &gCollector.borrowed[i];
+        struct Unit * unit = borrowed->item != 0 ? HolderOf(borrowed) : NULL;
+        int room;
+
+        if (unit == NULL)
+        {
+            borrowed->item = 0;
+            continue;
+        }
+
+        /* What someone took themselves comes before what a friend may have given them. */
+        room = CountOf(unit, borrowed->item);
+        if (borrowed->by != (u8) unit->index)
+            room -= OwnOf(unit->index, borrowed->item);
+
+        for (j = 0; j < ARRAY_COUNT(gCollector.borrowed); j++)
+            if (j != i && (j < i || borrowed->by != (u8) unit->index)
+                && gCollector.borrowed[j].item == borrowed->item && HolderOf(&gCollector.borrowed[j]) == unit)
+                room--;
+
+        if (room <= 0)
+            borrowed->item = 0;
+    }
 }
 
 /* Only if what else they hold of this kind doesn't cover what they borrowed: one is as good as the other. */
@@ -676,7 +699,9 @@ void Collector_AsksWhichToKeep(ProcPtr proc)
     if (gCollector.unit == 0)
         return;
 
-    /* What broke or was left behind needs no answer. And what the dead still hold, the crowd takes. */
+    Collector_ForgetsUsedUp();
+
+    /* What the dead still hold, the crowd takes, and needs no answer. */
     for (i = 0; i < ARRAY_COUNT(gCollector.borrowed); i++)
     {
         struct Borrowed * borrowed = &gCollector.borrowed[i];
